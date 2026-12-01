@@ -37,6 +37,7 @@ extern void *__cdecl host_allocate(void **, unsigned long, unsigned long);
 extern void __cdecl host_free(void *);
 extern void __cdecl bulk_free(unsigned long);
 extern unsigned long __cdecl compact_all_wrapper(unsigned long);
+extern unsigned long __cdecl compact_pool(unsigned long, unsigned long);
 extern unsigned long __cdecl host_enable_clear_callbacks(void);
 extern void __cdecl host_invoke_callback_zero(void);
 extern void __cdecl empty_host_callback(void);
@@ -91,6 +92,8 @@ extern void __cdecl host_callback_42e0(unsigned long);
 extern void __cdecl host_packet_command_0a570(void *);
 extern void __cdecl host_packet_command_0a580(void *);
 extern void __cdecl host_packet_command_0a5d0(void *);
+extern void __cdecl host_packet_fields_0a5f0(void *, const unsigned long *);
+extern void __cdecl host_packet_fields_0a610(void *, const unsigned long *, unsigned short, unsigned short);
 extern void __cdecl host_01a00(int);
 extern void __cdecl host_015d0(void);
 extern void __cdecl host_01610(void);
@@ -172,6 +175,13 @@ static bool script_walk;
 static bool eng1_active;
 static unsigned long eng1_frame_watermark;
 static int eng1_probe_level = -1;
+static unsigned long eng1_training_ticks;
+static unsigned long eng1_training_tick;
+
+static bool training_checkpoint(unsigned long tick)
+{
+    return tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks;
+}
 void *g_host_engine_source_table_cell_365a0;
 BYTE g_host_engine_call_flag_7a01fc;
 extern void __cdecl host_engine_dispatch_5ec0(void);
@@ -431,9 +441,19 @@ int title_vram_move(const HerculesCommand01Move *move)
     HERC_TEX_RECT16 destination = {(short)move->destination_x, (short)move->destination_y,
                                   source.w, source.h};
     memcpy(&source_bounds, &source, sizeof(source_bounds));
-    if (move->destination_x != destination.x || move->destination_y != destination.y ||
-        !herc_tex_rect_supported(&source_bounds) || !herc_tex_rect_supported(&destination))
+    if (move->destination_x != destination.x || move->destination_y != destination.y)
         return 0;
+    if (source.y >= 512) {
+        /* A8F0 latches high-entry mapping for both endpoints. Stay within
+         * the observed 128-word panel page so the rectangle overlap test
+         * also describes the physical bytes. See texture_row_mapping.md. */
+        if (destination.y < 512 || source.x + source.w > 128 ||
+            destination.x + destination.width > 128 ||
+            !upload_rect_supported(&source_bounds) || !upload_rect_supported(&destination))
+            return 0;
+    } else if (!herc_tex_rect_supported(&source_bounds) || !herc_tex_rect_supported(&destination)) {
+        return 0;
+    }
     /* A8F0's fast path in the current canonical C uses memcpy, so restrict
      * it to a disjoint move. Native byte-forward overlap needs its own path. */
     if (source.x < destination.x + source.w && destination.x < source.x + source.w &&
@@ -534,6 +554,8 @@ void __cdecl host_engine_resolve(void)
         }
         eng1_frame_watermark = cpu_video_frames();
         eng1_active = true;
+        if (windowed && eng1_training_ticks == 1)
+            window_video_observe_present();
         return;
 #else
         exit(0);
@@ -577,6 +599,7 @@ static void initialize_title_host(void)
     host_table.slot_02c = (TitleSlot)host_file_progress; /* EXE 0x3f00, host_file_callbacks.c */
     host_table.slot_030 = host_frame_close_state; /* EXE 0x3d30, host_file_open_close.c */
     host_table.slot_034 = compact_title_pool;
+    bind_opaque_slot(&host_table.unused_038, (TitleSlot)compact_pool); /* EXE 0x48a0, host_pool_lifecycle_repaired.c */
     host_table.slot_03c = (TitleSlot)host_01d30; /* EXE 0x01d30, host_psx_shim_01bd0.c */
     host_table.slot_040 = release_title_block;
     host_table.slot_044 = (TitleSlot)bulk_free; /* EXE 0x47c0, host_pool_lifecycle_repaired.c */
@@ -680,6 +703,8 @@ static void initialize_title_host(void)
     host_table.slot_298 = host_zero_callback;
     host_table.slot_29c = host_zero_callback;
     host_table.slot_2a0 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
+    bind_opaque_slot(&host_table.unused_2a4, (TitleSlot)host_packet_fields_0a5f0); /* EXE 0xa5f0, packet_field_neighbors.c, F3 clipping packet */
+    bind_opaque_slot(&host_table.unused_2b0, (TitleSlot)host_packet_fields_0a610); /* EXE 0xa610, packet_field_neighbors.c, command 01 VRAM move */
     host_table.slot_2b4 = (TitleSlot)host_0a4c0; /* EXE 0xa4c0, host_gpu_0a3a0.c */
     host_table.slot_2b8 = (TitleSlot)host_0b970; /* EXE 0xb970, host_gte_0b2f0.c */
     host_table.slot_2bc = (TitleSlot)host_0b990; /* EXE 0xb990, host_gte_0b2f0.c */
@@ -764,6 +789,11 @@ int main(int argc, char **argv)
         } else if (strcmp(argv[arg], "--script-walk") == 0) {
             script_walk = true;
 #ifdef HERCULES_TRACE_ENG1
+        } else if (strcmp(argv[arg], "--eng1-training-ticks") == 0 && arg + 1 < argc) {
+            char *end;
+            eng1_training_ticks = strtoul(argv[++arg], &end, 10);
+            if (*end || eng1_training_ticks == 0 || eng1_training_ticks > 9600)
+                stop_host("ENG1 Training ticks", "expected 1 through 9600", 1);
         } else if (strcmp(argv[arg], "--eng1-level") == 0 && arg + 1 < argc) {
             char *end;
             long level = strtol(argv[++arg], &end, 10);
@@ -786,6 +816,8 @@ int main(int argc, char **argv)
 #ifdef HERCULES_TRACE_ENG1
     if (!script_walk)
         stop_host("ENG1 diagnostic", "use --script-walk to reach the engine switch", 1);
+    if (eng1_training_ticks && eng1_probe_level >= 0)
+        stop_host("ENG1 Training replay", "Training uses the unmodified TITLE selection", 1);
 #endif
     if (cd_cue && (script_exit || script_walk))
         stop_host("probe arguments", "scripted state comparisons use the software audio clock", 1);
@@ -833,7 +865,11 @@ int main(int argc, char **argv)
         if (script_walk) {
             probe_begin_slot_trace();
 #ifdef HERCULES_TRACE_ENG1
-            if (!eng1_active)
+            if (eng1_active && eng1_training_ticks) {
+                probe_eng1_training_controls(eng1_training_tick + 1);
+                if (windowed && training_checkpoint(eng1_training_tick + 1))
+                    window_video_observe_present();
+            } else if (!eng1_active)
 #endif
             probe_walk_controls();
         }
@@ -851,8 +887,24 @@ int main(int argc, char **argv)
         host_engine_dispatch_5ec0();
         if (eng1_active) {
             printf("{\"eng1_dispatch_return\":%lu}\n", step + 1);
-            if (cpu_video_frames() > eng1_frame_watermark) {
-                probe_report_eng1_frame_state(context);
+            if (eng1_training_ticks) {
+                unsigned long tick = ++eng1_training_tick;
+                if (context->tick_038 != tick)
+                    stop_host("ENG1 Training tick", "engine tick disagrees with completed dispatch count", 1);
+                probe_report_eng1_frame_state(context, true);
+                if (training_checkpoint(tick)) {
+                    char boundary[32];
+                    if (cpu_video_frames() <= previous_frame)
+                        stop_host("ENG1 Training frame", "no ENG1 publication at the capture tick", 1);
+                    SDL_snprintf(boundary, sizeof(boundary), "eng1_tick_%lu", tick);
+                    probe_report_frame(boundary);
+                    if (windowed)
+                        probe_report_presented(boundary);
+                }
+                if (tick == eng1_training_ticks)
+                    return 0;
+            } else if (cpu_video_frames() > eng1_frame_watermark) {
+                probe_report_eng1_frame_state(context, false);
                 probe_report_frame("eng1_complete_frame");
                 return 0;
             }

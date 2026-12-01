@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <bcrypt.h>
 #ifdef HERCULES_TRACE_ENG1
+#include "eng1_probe_driver.h"
 #include "../../src/pc/host_warm_delivery.h"
 #endif
 #include <inttypes.h>
@@ -122,6 +123,38 @@ void probe_walk_controls(void)
         push_key(held, true);
 }
 
+#ifdef HERCULES_TRACE_ENG1
+void probe_eng1_training_controls(unsigned long tick)
+{
+    /* Default virtual keys from EXE 0x36158 (host_startup_storage.c):
+     * Right, Z (Jump), X (Sword). Send transitions through the same SDL
+     * queue and EXE 0x7f30 keyboard filter as the TITLE walk. */
+    static const struct { unsigned long tick; SDL_Scancode key; bool down; } tape[] = {
+        {31, SDL_SCANCODE_RIGHT, true},
+        {61, SDL_SCANCODE_Z, true}, {69, SDL_SCANCODE_Z, false},
+        {91, SDL_SCANCODE_X, true}, {96, SDL_SCANCODE_X, false},
+        {121, SDL_SCANCODE_Z, true}, {129, SDL_SCANCODE_Z, false},
+        {145, SDL_SCANCODE_RIGHT, false},
+        {151, SDL_SCANCODE_X, true}, {156, SDL_SCANCODE_X, false},
+        {191, SDL_SCANCODE_RIGHT, true},
+        {206, SDL_SCANCODE_Z, true}, {214, SDL_SCANCODE_Z, false},
+        {228, SDL_SCANCODE_X, true}, {233, SDL_SCANCODE_X, false},
+        {240, SDL_SCANCODE_RIGHT, false},
+        {301, SDL_SCANCODE_RIGHT, true},
+        {321, SDL_SCANCODE_Z, true}, {329, SDL_SCANCODE_Z, false},
+        {348, SDL_SCANCODE_X, true}, {353, SDL_SCANCODE_X, false},
+        {365, SDL_SCANCODE_RIGHT, false},
+        {461, SDL_SCANCODE_Z, true}, {469, SDL_SCANCODE_Z, false},
+        {511, SDL_SCANCODE_X, true}, {516, SDL_SCANCODE_X, false},
+    };
+    static size_t cursor;
+    while (cursor < sizeof(tape) / sizeof(tape[0]) && tape[cursor].tick == tick) {
+        push_key(tape[cursor].key, tape[cursor].down);
+        ++cursor;
+    }
+}
+#endif
+
 void probe_report_input(unsigned long mask)
 {
     printf("{\"event\":{\"kind\":\"input\",\"site\":\"input.packet_sample\",\"depth\":1,\"mask\":%lu}}\n", mask);
@@ -171,9 +204,9 @@ static int hash_bytes(void *sink, const void *bytes, size_t count)
 }
 
 static void report_module_state(const ResourceCallbackContext *context,
-                                const unsigned char *pad, const char *boundary, bool eng1)
+                                const unsigned char *pad, const char *boundary, bool eng1, bool training)
 {
-    struct replay_field fields[] = {
+    const struct replay_field common_fields[] = {
         {"engine.module", REPLAY_ID, 0, eng1 ? "eng1" : "title"},
         {"engine.tick", REPLAY_U32, context->tick_038, NULL},
         {"input.packet_buttons_active_low", REPLAY_U16, pad ? pad[2] | (pad[3] << 8) : 0, NULL},
@@ -193,20 +226,48 @@ static void report_module_state(const ResourceCallbackContext *context,
         {"title.menu.phase", REPLAY_I32, eng1 ? -1 : menu_phase(), NULL},
         {"title.menu.subphase", REPLAY_I32, g_2a07c, NULL},
     };
-    size_t field_count = sizeof(fields) / sizeof(fields[0]);
+    enum { common_count = sizeof(common_fields) / sizeof(common_fields[0]), training_count = 9 };
+    struct replay_field fields[common_count + training_count];
+    size_t field_count = common_count;
     BCRYPT_ALG_HANDLE algorithm = NULL;
     BCRYPT_HASH_HANDLE hash = NULL;
     unsigned char digest[32];
     size_t i;
     int success = 0;
 
+    memcpy(fields, common_fields, sizeof(common_fields));
     if (eng1)
         field_count -= 4; /* TITLE process and menu state */
     if (!pad) {
         memmove(fields + 2, fields + 5, (field_count - 5) * sizeof(fields[0]));
         field_count -= 3;
     }
-
+#ifdef HERCULES_TRACE_ENG1
+    if (training) {
+        Eng1TrainingState state;
+        if (!eng1_probe_training_state(&state)) {
+            fputs("ENG1 Training probe: player state is unavailable\n", stderr);
+            exit(1);
+        }
+        const struct replay_field training_fields[training_count] = {
+            {"eng1.camera.x", REPLAY_I32, state.camera_x, NULL},
+            {"eng1.player.cruise", REPLAY_I32, state.cruise, NULL},
+            {"eng1.player.hits", REPLAY_I16, state.hits, NULL},
+            {"eng1.player.mode", REPLAY_U8, state.mode, NULL},
+            {"eng1.player.sprite", REPLAY_U16, state.sprite, NULL},
+            {"eng1.player.state", REPLAY_U16, state.state, NULL},
+            {"eng1.player.x", REPLAY_I32, state.x, NULL},
+            {"eng1.player.y", REPLAY_I32, state.y, NULL},
+            {"eng1.player.z", REPLAY_I32, state.z, NULL},
+        };
+        /* n4 requires lexicographic field order. eng1.* precedes engine.*. */
+        memmove(fields + training_count, fields, field_count * sizeof(fields[0]));
+        memcpy(fields, training_fields, sizeof(training_fields));
+        field_count += training_count;
+    }
+#else
+    (void)training;
+#endif
     if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, NULL, 0) >= 0 &&
         BCryptCreateHash(algorithm, &hash, NULL, 0, NULL, 0, 0) >= 0 &&
         replay_write_state(fields, field_count, hash_bytes, hash) &&
@@ -240,16 +301,16 @@ static void report_module_state(const ResourceCallbackContext *context,
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary)
 {
-    report_module_state(context, pad, boundary, false);
+    report_module_state(context, pad, boundary, false, false);
 }
 
 #ifdef HERCULES_TRACE_ENG1
-void probe_report_eng1_frame_state(const ResourceCallbackContext *context)
+void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool training)
 {
     const HostInputPacketPrefix *packet = g_host_input_packet_68e78c;
     const unsigned char *pad = packet && packet->byte_000 == 0 && packet->byte_001 == 0x40
         ? (const unsigned char *)packet : NULL;
-    report_module_state(context, pad, "eng1_frame_state", true);
+    report_module_state(context, pad, training ? "eng1_training_tick" : "eng1_frame_state", true, training);
 }
 #endif
 
@@ -263,9 +324,8 @@ static void print_hex(const unsigned char *data, size_t count)
     }
 }
 
-void probe_report_window(const char *boundary)
+static void report_window(const char *boundary, SDL_Surface *surface)
 {
-    SDL_Surface *surface = window_video_readback();
     SDL_IOStream *output = SDL_IOFromDynamicMem();
     const unsigned char *bytes;
     Sint64 length;
@@ -284,6 +344,23 @@ void probe_report_window(const char *boundary)
     SDL_DestroySurface(surface);
     SDL_CloseIO(output);
 }
+
+void probe_report_window(const char *boundary)
+{
+    report_window(boundary, window_video_readback());
+}
+
+#ifdef HERCULES_TRACE_ENG1
+void probe_report_presented(const char *boundary)
+{
+    SDL_Surface *surface = window_video_take_presented();
+    if (!surface) {
+        fputs("ENG1 Training probe: no SDL presentation at capture tick\n", stderr);
+        exit(1);
+    }
+    report_window(boundary, surface);
+}
+#endif
 
 void probe_report_frame(const char *boundary)
 {

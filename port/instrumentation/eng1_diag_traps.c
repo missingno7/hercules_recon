@@ -1,5 +1,5 @@
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#include "eng1_probe_driver.h"
+#include "../../src/eng1/actor_region.h"
 #include <dbghelp.h>
 
 #include <stdbool.h>
@@ -20,6 +20,24 @@ static const struct Gap {
 extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];
 static HANDLE process;
 static bool symbols_ready;
+
+extern Actor *g_normal_actor_pool;
+extern long g_player_cruise_707e8;
+extern long g_camera_x_70ca0;
+
+__declspec(dllexport) bool __cdecl eng1_diag_training_state(Eng1TrainingState *state)
+{
+    /* ENG1 0x374c0 selects the pool's first actor as the player. Read the
+     * integral actor view and camera cell used by camera.c (0x2fb70). */
+    const Actor *actor = g_normal_actor_pool;
+    if (!actor)
+        return false;
+    *state = (Eng1TrainingState){
+        actor->x, actor->y, actor->z, actor->mode, actor->state, actor->sprite,
+        actor->hits, g_player_cruise_707e8, g_camera_x_70ca0
+    };
+    return true;
+}
 
 static void json_string(const char *text)
 {

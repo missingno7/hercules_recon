@@ -143,3 +143,19 @@ palette, state and ordered events for equality.
 ```powershell
 python -B port/instrumentation/bring_up_eng1.py
 ```
+
+Pass repeated `--eng1-level` arguments to capture several level fixtures
+from one frozen overlay and one diagnostic link. Add `--include-training`
+to run the normal TITLE Start Game path first. Each path gets its own paired
+capture and ordered stop receipt.
+
+Add `--training-ticks 600 --compare-window` to the bring-up command for the
+Training replay. It uses TITLE's level selection and sends Right, Z (Jump)
+and X (Sword) as SDL key events through EXE `0xbcf0` warm delivery. The
+diagnostic checks the ENG1 simulation counter after each dispatch and hashes
+the n4 input, RNG, resource, player and camera fields. It captures the
+indexed PNG and 768-byte palette at ticks 30, 60, 120, 300 and the final tick.
+An earlier stop retains the verified prefix and updates `eng1_init_path.json`.
+Windowed runs use Pillow to compare the SDL backbuffer captured before
+presentation with the integer-scaled CPU pixels, and compare the indexed
+frames and tick hashes with the headless pair.

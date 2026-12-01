@@ -6,6 +6,10 @@ static SDL_Renderer *renderer;
 static SDL_Texture *texture;
 static bool keys[SDL_SCANCODE_COUNT];
 static bool quit_requested;
+#ifdef HERCULES_TRACE_ENG1
+static bool observe_present;
+static SDL_Surface *presented;
+#endif
 
 bool window_video_open(void)
 {
@@ -24,6 +28,10 @@ bool window_video_open(void)
 
 void window_video_close(void)
 {
+#ifdef HERCULES_TRACE_ENG1
+    SDL_DestroySurface(presented);
+    presented = NULL;
+#endif
     if (texture)
         SDL_DestroyTexture(texture);
     if (renderer)
@@ -53,8 +61,33 @@ bool window_video_present(const unsigned char *indexed, const unsigned char *pal
         }
     }
     SDL_UnlockTexture(texture);
-    return draw_window() && SDL_RenderPresent(renderer);
+    if (!draw_window())
+        return false;
+#ifdef HERCULES_TRACE_ENG1
+    if (observe_present) {
+        SDL_DestroySurface(presented);
+        presented = SDL_RenderReadPixels(renderer, NULL);
+        if (!presented)
+            return false;
+    }
+#endif
+    return SDL_RenderPresent(renderer);
 }
+
+#ifdef HERCULES_TRACE_ENG1
+void window_video_observe_present(void)
+{
+    observe_present = true;
+}
+
+SDL_Surface *window_video_take_presented(void)
+{
+    SDL_Surface *surface = presented;
+    presented = NULL;
+    observe_present = false;
+    return surface;
+}
+#endif
 
 SDL_Surface *window_video_readback(void)
 {

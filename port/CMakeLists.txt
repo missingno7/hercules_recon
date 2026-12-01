@@ -183,6 +183,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/graphics_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_graphics_tables.cpp"
     "${HERCULES_ROOT}/src/pc/packet_command_setters.c"
+    "${HERCULES_ROOT}/src/pc/packet_field_neighbors.c"
     "${HERCULES_ROOT}/src/pc/host_diagnostic.c"
     "${HERCULES_ROOT}/src/pc/host_pool_compact_format.c"
     "${HERCULES_ROOT}/src/pc/host_pool_counts.c"

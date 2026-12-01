@@ -9,7 +9,9 @@
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary);
 #ifdef HERCULES_TRACE_ENG1
-void probe_report_eng1_frame_state(const ResourceCallbackContext *context);
+void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool training);
+void probe_eng1_training_controls(unsigned long tick);
+void probe_report_presented(const char *boundary);
 #endif
 void probe_report_frame(const char *boundary);
 void probe_report_input(unsigned long mask);

@@ -147,6 +147,8 @@ def append_reach(report, result, folder, fingerprint, projection, names, scenari
     pass_name = folder.name
     reached = report["missing_reaches"]
     boundary = result.get("first_frame") or result["blocked_boundary"]
+    if "training_ticks" in result and result["process_exit_status"] == "0x00000000":
+        boundary = {"kind": "training_complete", "tick": result["training_ticks"], "tick_hashes": result["tick_hashes"]}
     if boundary is not None:
         boundary = {**boundary, "probe": pass_name}
     for record in result["missing_reaches"]:
@@ -154,6 +156,8 @@ def append_reach(report, result, folder, fingerprint, projection, names, scenari
         if prior is None:
             prior = {**record, "first_reach_order": len(reached) + 1, "probe": pass_name, "scenario": scenario,
                      "first_observed_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if "training_ticks" in result:
+                prior["completed_training_ticks"] = result["training_ticks"]
             reached.append(prior)
         elif record.get("access") == "execute" and prior["kind"] == "data":
             prior.update(kind=record["kind"], caller=record["caller"], confirmed_probe=pass_name)
@@ -170,6 +174,10 @@ def append_reach(report, result, folder, fingerprint, projection, names, scenari
         "process_exit_status": result["process_exit_status"],
         "matching_runs": result["identical_runs"], "completed_dispatches": len(result["completed_dispatches"]),
     })
+    if "training_ticks" in result:
+        report["probe_passes"][-1]["training_ticks"] = result["training_ticks"]
+        if boundary is not None:
+            boundary["completed_training_ticks"] = result["training_ticks"]
 
 
 def main(args):
@@ -181,18 +189,30 @@ def main(args):
     path = OUTPUT_ROOT / "eng1_init_path.json"
     report = json.loads(path.read_bytes())
     passes = report["probe_passes"]
-    scenario = "alternate_panel" if args.alternate_panel else "primary"
-    if args.eng1_level is not None:
-        scenario += f"_level_{args.eng1_level}"
+    scenario_prefix = "alternate_panel" if args.alternate_panel else "primary"
+    levels = args.eng1_level or [None]
+    if args.include_training:
+        levels = [None, *levels]
+    cases = {scenario_prefix if level is None else f"{scenario_prefix}_level_{level}": level
+             for level in levels}
+    if args.training_ticks is not None:
+        cases = {"training_replay": None}
     basis = {path: sha256((ROOT / path).read_bytes()) for path in ("recovery.json", "config/eng1/sources.json")}
     binding_data = (OUTPUT_ROOT / "eng1_init_bindings.json").read_bytes()
     basis["eng1_init_bindings.json"] = sha256(binding_data)
-    if not args.force and any(p.get("projection_sha256", p.get("overlay_sha256")) == fingerprint
-                              and p.get("input_basis") == basis and p.get("scenario", "primary") == scenario
-                              for p in passes):
+    if args.training_ticks is not None:
+        basis.update(training_target_ticks=args.training_ticks, compare_window=args.compare_window)
+    if not args.force:
+        complete = {p.get("scenario", "primary") for p in passes
+                    if p.get("projection_sha256", p.get("overlay_sha256")) == fingerprint
+                    and p.get("input_basis") == basis
+                    and (not args.compare_window or p.get("window_comparison"))}
+        cases = {scenario: level for scenario, level in cases.items() if scenario not in complete}
+    if not cases:
         print(f"F1 overlay {fingerprint[:16]} already probed.")
         return
-    folder = OUTPUT_ROOT / "eng1-round5" / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
+    captures = OUTPUT_ROOT / ("eng1-round8" if args.training_ticks is not None else "eng1-round5")
+    folder = captures / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
     folder.mkdir(parents=True, exist_ok=True)
     build = OUTPUT_ROOT / "build-eng1-loop"
     audit = folder / "link.log"
@@ -213,14 +233,35 @@ def main(args):
         invoke([*configure, f"-DHERCULES_ENG1_GAP_BINDINGS={bind_path}"], folder / "configure-bindings.log")
     invoke([*compile_target, "hercules_eng1_probe"], folder / "build.log")
     probe = build / "RelWithDebInfo/hercules_eng1_probe.exe"
-    result = capture_pair(probe, args.assets, args.steps, False, folder / "capture.json", args.eng1_level)
-    append_reach(report, result, folder, overlay_sha, projection, names, scenario)
-    report["probe_passes"][-1]["projection_sha256"] = fingerprint
-    report["probe_passes"][-1]["input_basis"] = basis
-    report["probe_passes"][-1]["diagnostic_bindings"] = bindings
-    save_json(path, report)
-    print(result["process_exit_status"], result.get("first_frame") or result["blocked_boundary"]
-          or result["missing_reaches"][0], flush=True)
+    for scenario, level in cases.items():
+        folder = captures / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
+        folder.mkdir(parents=True, exist_ok=True)
+        steps = max(args.steps, args.training_ticks + 400) if args.training_ticks is not None else args.steps
+        result = capture_pair(probe, args.assets, steps, False, folder / "capture.json", level, args.training_ticks)
+        append_reach(report, result, folder, overlay_sha, projection, names, scenario)
+        passes[-1].update(projection_sha256=fingerprint, input_basis=basis,
+                          diagnostic_bindings=bindings, link_audit=str(audit.relative_to(OUTPUT_ROOT)))
+        save_json(path, report)
+        boundary = report["parallel_boundaries"][scenario] if scenario != "primary" else report["current_boundary"]
+        print(scenario, result["process_exit_status"], boundary, flush=True)
+        if args.compare_window:
+            window_dir = folder / "window"
+            window_dir.mkdir(exist_ok=True)
+            presented = capture_pair(probe, args.assets, steps, True, window_dir / "capture.json", level,
+                                     args.training_ticks)
+            compare_fields = ("training_ticks", "tick_hashes", "training_checkpoints", "training_key_events",
+                              "missing_reaches", "process_exit_status", "blocked_boundary")
+            for field in compare_fields:
+                if presented[field] != result[field]:
+                    raise ValueError(f"windowed and headless Training disagree at {field}")
+            result["window_comparison"] = {
+                "capture": "window/capture.json", "identical_tick_hashes": True,
+                "identical_cpu_frames": True, "presented_frames": len(presented["window_checkpoints"]),
+            }
+            save_json(folder / "capture.json", result)
+            passes[-1]["window_comparison"] = result["window_comparison"]
+            save_json(path, report)
+            print("SDL presentation", result["window_comparison"], flush=True)
 
 
 if __name__ == "__main__":
@@ -235,7 +276,19 @@ if __name__ == "__main__":
     parser.add_argument("--reviewed-providers", type=Path, default=OUTPUT_ROOT / "eng1_init_units.json",
                         help="include hash-pinned source units from reviewed packages in the diagnostic projection")
     parser.add_argument("--alternate-panel", action="store_true", help="exercise the measured parallel panel provider")
-    parser.add_argument("--eng1-level", type=int, help="exercise a separate ENG1 context-level fixture")
+    parser.add_argument("--eng1-level", type=int, action="append",
+                        help="exercise an ENG1 context-level fixture; repeat to share one probe build")
+    parser.add_argument("--include-training", action="store_true",
+                        help="also run the normal TITLE Start Game path before the explicit levels")
     parser.add_argument("--steps", type=int, default=370)
+    parser.add_argument("--training-ticks", type=int,
+                        help="run the normal TITLE Start Game path through this many ENG1 simulation ticks")
+    parser.add_argument("--compare-window", action="store_true", help="repeat Training with SDL presentation")
     parser.add_argument("--force", action="store_true", help="repeat the current drop after a host change")
-    main(parser.parse_args())
+    args = parser.parse_args()
+    if args.training_ticks is not None and (not 1 <= args.training_ticks <= 9600 or
+                                           args.eng1_level or args.include_training or args.alternate_panel):
+        parser.error("--training-ticks requires 1 through 9600 ticks on the normal Training path")
+    if args.compare_window and args.training_ticks is None:
+        parser.error("--compare-window requires --training-ticks")
+    main(args)
