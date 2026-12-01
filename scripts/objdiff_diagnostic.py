@@ -11,8 +11,8 @@ from env import ROOT
 from coff import COFF
 from match import digest
 
-TOOL = Path(r'C:\tools\objdiff-3.7.0\objdiff-cli.exe')
-TOOL_SHA256 = '91f473c5753c7593253b53a9dbda839bb4d395fdabf449a7250940d3c4de05b4'
+TOOL = Path(r'C:\tools\objdiff-3.8.3\objdiff-cli.exe')
+TOOL_SHA256 = 'dd12dfb5e9e94a7f6c949a37e1815963cf2cffe4c87b4999b7ebc8c15b398a1f'
 
 
 def summarize(data, symbol, limit):
@@ -41,7 +41,7 @@ def compare_objects(baseline, candidate, symbol, limit=8):
     if not 1 <= limit <= 64:
         raise ValueError('Diagnostic instruction limit must be between 1 and 64')
     if digest(TOOL.read_bytes()) != TOOL_SHA256:
-        raise ValueError('Optional objdiff 3.7.0 CLI identity differs')
+        raise ValueError('Optional objdiff 3.8.3 CLI identity differs')
     baseline, candidate = Path(baseline).resolve(), Path(candidate).resolve()
     frozen = {path: digest(path.read_bytes()) for path in (baseline, candidate)}
     left, right = COFF(baseline).function(symbol), COFF(candidate).function(symbol)
