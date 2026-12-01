@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "src/eng1/player_unit_36030.c": "509a0349a6bc462c842bed75133431ae804ddd2c9fda45c5fa902eeb8a257a10",
+    "evidence/q7_42770_bindings_2026_11_26.json": "c9845c72d442026f7499f5a34167b458e306e3dc800ee86de678fe0b89292f4c",
+    "evidence/q7_native_review_2026_11_26.json": "0586f27595ad870392f90096a88347ac0eda1c0a0133ba12fb67a3a1021e7857",
+    "evidence/q7_42db0_bindings_2026_11_26.json": "adbfcd53d6a8bbf8ebd7a69f190f4b754fb55b183857ed30fdac8e5b11680672",
+    "evidence/q7_42220_bindings_2026_11_26.json": "89cedb2009226a45056826a1a85bd804b5a883943fd0fd58e3f2d1ae2fe4ede2",
+    "evidence/solSP_eng1_native_code_target_001d80_bindings_2026_11_02.json": "2e8cfd7a68334d0b9764c1aeb52565e774df60974b4014545503e5c0bbe1f8a3",
+    "evidence/owner_alias_references_2026_10_25.json": "d728c9fcb23170ad3ffa21c8e9606e85d261a0bfaf701f64f358763bd1f8b2b0",
+    "src/eng1/actor_control_cells.c": "2bc12ffd0ada012a7fa5d027c326123d6a4a8a192755279643bcfc17df27abb4",
+    "src/eng1/actor_control_cells.h": "b367659f10059f662f45acddd904ce50b19dc09d97ce3b495d7c6b5c1ecf2e6f",
+    "src/eng1/collision_pointer_owner_alias.h": "100934002a244e02bb1292616ae4f953ed1ce5ff42c42f43a297ab23f4461391",
+    "evidence/frame_callback_bindings_2026_10_26.json": "9592b0bce8b507bdc2e9f80b263fb562f28b5e67b12d2d06935d92af74c694ef",
+    "evidence/frame_callbacks_recovery_2026_10_26.json": "5bd607e949c2b0d4c2daa3713225784eaa3d307616ffba590c074568926a4f49",
+    "evidence/s1_reference_review_2026_12_01.json": "88814b0b08938e9d35f34289aa9c488ab18e230bf5c7e5cfe5195da6622bd70f"
+  },
+  "function_identities": {},
+  "functions": {
+    "eng1.361a0": {
+      "symbols": {
+        "_mark_actor_resource_for_release": {
+          "kind": "function",
+          "rva": 160848,
+          "size": 64,
+          "evidence": [
+            "evidence/q7_native_review_2026_11_26.json#callees.0x27450"
+          ],
+          "references": [
+            {
+              "offset": 53,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_spawn_at_group_300c0": {
+          "kind": "function",
+          "rva": 196800,
+          "size": 192,
+          "evidence": [
+            "evidence/q7_native_review_2026_11_26.json#callees.0x300c0"
+          ],
+          "references": [
+            {
+              "offset": 91,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 134,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 171,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 241,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 334,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_random_limit": {
+          "kind": "function",
+          "rva": 181344,
+          "size": 16,
+          "evidence": [
+            "evidence/q7_native_review_2026_11_26.json#callees.0x2c460"
+          ],
+          "references": [
+            {
+              "offset": 197,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 222,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 257,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 290,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 315,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 350,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_g_native_pointer_7217c": {
+          "kind": "bss",
+          "rva": 467324,
+          "size": 4,
+          "owner": {
+            "source": "src/eng1/actor_control_cells.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_collision_context"
+          },
+          "identity": {
+            "rva": 87043,
+            "size": 5,
+            "operand": 0,
+            "sha256": "5643f772837e8044d1c932dbfa548ad4224aeded6fadfc7193293340b1aab5c1"
+          },
+          "evidence": [
+            "evidence/owner_alias_references_2026_10_25.json#owners._g_native_pointer_7217c"
+          ],
+          "source_alias": {
+            "kind": "owner-compile-renaming",
+            "header": "src/eng1/collision_pointer_owner_alias.h",
+            "renames": {
+              "g_native_pointer_7217c": "g_collision_context"
+            },
+            "pointer_types": {
+              "g_native_pointer_7217c": "byte"
+            }
+          },
+          "references": [
+            {
+              "offset": 396,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        },
+        "_remove_actor": {
+          "kind": "function",
+          "rva": 160352,
+          "size": 432,
+          "evidence": [
+            "evidence/frame_callbacks_recovery_2026_10_26.json#independent_native_callee_entries[3]"
+          ],
+          "references": [
+            {
+              "offset": 549,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

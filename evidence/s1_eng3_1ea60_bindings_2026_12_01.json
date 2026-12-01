@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "src/eng3/actor_services_1e000.c": "866d6d520a945c250b45d519e4e2f48c5c0bb4879a49e14ec38b950659657bd1",
+    "evidence/w5c_eng3_eng3_1eaf0_bindings_2026_11_26.json": "f8e9ff7c82f1ac99d57c3b98ae88f3c8d925b0c69069f54fa394650a89fed448",
+    "evidence/w5c_eng3_tolerance_review_2026_11_26.json": "469f31e4b48fe89635888bf1e2e69371d078f46203111bc9b507ce766f4e483c",
+    "src/eng3/loader_zero_cells_c11_eng3.c": "f09689b958f6d480665acb2fecdac0c98f336bc9c98a04cb5137ea2781e0817d",
+    "evidence/caller_entry_matching_2026_10_25.json": "46b56b8fe8e03350a4b09e6d8386f8bac4e0c00da6b264fbe6bc1199707ff2ce",
+    "evidence/s1_reference_review_2026_12_01.json": "88814b0b08938e9d35f34289aa9c488ab18e230bf5c7e5cfe5195da6622bd70f"
+  },
+  "function_identities": {},
+  "functions": {
+    "eng3.1ea60": {
+      "symbols": {
+        "_g_eng3_step_tolerance_431e0": {
+          "kind": "bss",
+          "rva": 274912,
+          "size": 4,
+          "owner": {
+            "source": "src/eng3/loader_zero_cells_c11_eng3.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_eng3_step_tolerance_431e0"
+          },
+          "identity": {
+            "rva": 116855,
+            "size": 10,
+            "operand": 0,
+            "sha256": "4ad3b4ecf438f2d0c7c57db9e781b51189e3a4635cf72b5e8df1e31670b4f135"
+          },
+          "evidence": [
+            "evidence/w5c_eng3_tolerance_review_2026_11_26.json"
+          ],
+          "references": [
+            {
+              "offset": 43,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_1b2e0": {
+          "kind": "function",
+          "rva": 111328,
+          "size": 448,
+          "evidence": [
+            "evidence/caller_entry_matching_2026_10_25.json#callee_identities.eng3.eng3_1b2e0"
+          ],
+          "references": [
+            {
+              "offset": 75,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

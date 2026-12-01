@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "src/eng3/handlers_26b40.c": "29ba4cd9c1890c9ec5bd3685202f33e10afca24cb7435b0aff5dbd4e6797c69a",
+    "evidence/solOZ_eng3_14fd0_bindings_2026_11_01.json": "739d6552eef1b172ee6037442f869df3ddc68b95b412aebe2cf5d3457da23c2a",
+    "evidence/eng3_focus_review_2026_10_26.json": "64750b15ca6107a24e911002188a4033cc9bd4c67695a864a1f6ed325cf8fc6b",
+    "src/eng3/eng3_focus_storage.c": "03b79e19b56d4011ced296f0da346a349aee7cc887fc05a8157ec0db066b1e9d",
+    "evidence/c8_eng3_bindings_2026_10_26.json": "c9bc666328c4eb4831f5cc250eef07357cdc8dc3d8200b8808d6d59a86634e9b",
+    "evidence/repin_snapshots/91392c6de0e413bc93382d715b34055b57c1dab2afe9d311f188b5827ddfdb8d.txt": "91392c6de0e413bc93382d715b34055b57c1dab2afe9d311f188b5827ddfdb8d",
+    "evidence/eng3_mode_bindings_2026_10_26.json": "f7d2d1223059d20978fb71cdd78ee455cd4211b94400d067290a3dcd431b126e",
+    "evidence/repin_snapshots/1a34991c4f610ad78407d757e2f4443510408d4f62612962256e783d01f6dffc.txt": "1a34991c4f610ad78407d757e2f4443510408d4f62612962256e783d01f6dffc",
+    "evidence/w6_bindings_2026_11_26.json": "43a5a846aa390354fc4bee37b00425cf81546813352199039180cddf8d8f66ec",
+    "evidence/repin_snapshots/2e4a74793b42aa2db5ff5c457990e7714cf27acb0033f78e1b73ec93416b60c8.txt": "2e4a74793b42aa2db5ff5c457990e7714cf27acb0033f78e1b73ec93416b60c8",
+    "evidence/eng3_01010_bindings_2026_10_26.json": "63b7024a5028e293c5421417480ca56a0cf14192624c5986c05eeaac372336fe",
+    "evidence/engine_helper_matching_2026_10_24.json": "ef7a5225b7afad18d3cb64b64cbf395351e135837f88df580663e167a7184771",
+    "evidence/solOZ_eng3_14200_bindings_2026_11_01.json": "5f0d578d9e1cd4c47f64fadc59fc2c1a89079769eac36e6f4500a880225caadb",
+    "evidence/repin_snapshots/34afda28e73cfb3e89af54533089260d23c6e49adaea73cab443a7a3e19a319f.txt": "34afda28e73cfb3e89af54533089260d23c6e49adaea73cab443a7a3e19a319f",
+    "evidence/c7_eng3_review_2026_10_26.json": "4c7f28d0a9f8487bdfda7b2bdc4bb995729a4fc8c6f72220e3d8a53c9b03fd65",
+    "evidence/repin_snapshots/3e415a77c6e8b8d0ea0b54baeb7909cc763fc557097c53be2b09d89534d1686e.txt": "3e415a77c6e8b8d0ea0b54baeb7909cc763fc557097c53be2b09d89534d1686e",
+    "evidence/repin_snapshots/9ee60475338734cd7f83184eddd5cb24af578f3649c4d46f407407de672f5b22.txt": "9ee60475338734cd7f83184eddd5cb24af578f3649c4d46f407407de672f5b22",
+    "evidence/s1_reference_review_2026_12_01.json": "88814b0b08938e9d35f34289aa9c488ab18e230bf5c7e5cfe5195da6622bd70f"
+  },
+  "function_identities": {
+    "eng3.vec_diff_fixed_1420": {
+      "symbol": "_vec_diff_fixed_1420",
+      "rva": 5152,
+      "size": 64,
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "source": "src/eng3/actor_handlers.c",
+      "source_sha256": "91392c6de0e413bc93382d715b34055b57c1dab2afe9d311f188b5827ddfdb8d",
+      "ledger_status": "FUNCTION_MATCH",
+      "ledger_proof_scope": "complete relocation-free function COFF contribution",
+      "identity_basis": [
+        "evidence/eng3_focus_review_2026_10_26.json#function_identity_reviews._vec_diff_fixed_1420"
+      ]
+    },
+    "eng3.od_0bc47": {
+      "symbol": "_play_sound",
+      "rva": 48199,
+      "size": 2115,
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "source": "src/eng1/sound_od.c",
+      "source_sha256": "1a34991c4f610ad78407d757e2f4443510408d4f62612962256e783d01f6dffc",
+      "identity_method": "independent native function entry plus reviewed cross-module twin and accepted ENG1 _play_sound identity",
+      "eng3_native_segment": {
+        "rva": "0xbc47",
+        "end": "0xc48a",
+        "size": 2115,
+        "epilogue": "mov esp,ebp;pop ebp;ret",
+        "incoming": [
+          "call"
+        ],
+        "callers": [
+          "0x2120",
+          "0x21c7",
+          "0x2458",
+          "0x2bf9",
+          "0x2cfa",
+          "0x306e"
+        ],
+        "tables": [],
+        "padding_after": 0,
+        "eng1_twin": "0x6da0",
+        "symbol": "_LinkedSoundFx_6da0",
+        "identity": "LinkedSoundFx(id, owner) with file-scope pending row",
+        "title_optimized_copy": "title_054f0"
+      },
+      "eng1_twin_segment": {
+        "rva": "0x6da0",
+        "end": "0x75e3",
+        "size": 2115,
+        "epilogue": "mov esp,ebp;pop ebp;ret",
+        "incoming": [
+          "call"
+        ],
+        "callers": [
+          "0x2317",
+          "0x2340",
+          "0x236f",
+          "0x2399",
+          "0x8809",
+          "0x8939"
+        ],
+        "tables": [],
+        "padding_after": 0,
+        "eng3_twin": "0xbc47",
+        "symbol": "_LinkedSoundFx_6da0",
+        "identity": "LinkedSoundFx(id, owner) with file-scope pending row",
+        "title_optimized_copy": "title_054f0"
+      },
+      "accepted_eng1_identity": "evidence/owner_alias_references_2026_10_25.json#helpers._play_sound",
+      "source_entry": "LinkedSoundFx_6da0"
+    },
+    "eng3.eng3_1eaf0": {
+      "ledger_status": "RECONSTRUCTED",
+      "origin": "Independent pre-existing actor-services native recovery: evidence/eng3_actor_services_2026_10_20.json, own 0x1eaf0 entry and span to 0x1ec20. Native entry identity only; the recovered source still has instruction differences. This entry is independently reviewed from its own collision-query body and outside callers, not inferred from the selected transition helpers.",
+      "rva": 125680,
+      "size": 304,
+      "source": "src/eng3/actor_services_1e000.c",
+      "source_sha256": "2e4a74793b42aa2db5ff5c457990e7714cf27acb0033f78e1b73ec93416b60c8",
+      "symbol": "_eng3_1eaf0",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    "eng3.shared_1eff0": {
+      "ledger_status": "FUNCTION_MATCH_RELOCATED",
+      "origin": "recovery.json#functions.eng3.shared_1eff0; accepted row is the independent identity source",
+      "rva": 126960,
+      "size": 176,
+      "source": "src/eng1/actor_unit_282e0.cpp",
+      "source_sha256": "34afda28e73cfb3e89af54533089260d23c6e49adaea73cab443a7a3e19a319f",
+      "symbol": "_eng1_2a660",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    "eng3.19200": {
+      "symbol": "_eng3_19200",
+      "rva": 102912,
+      "size": 528,
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "source": "src/eng3/handlers_16240.cpp",
+      "source_sha256": "3e415a77c6e8b8d0ea0b54baeb7909cc763fc557097c53be2b09d89534d1686e",
+      "fresh_own_shape_equal": true,
+      "fresh_comparison": {
+        "masked_equal": true,
+        "compiled_size": 528,
+        "target_size": 528,
+        "differing_bytes": 0,
+        "mismatch_regions": [],
+        "symbols": {
+          "_RemoveFxIdLinks_7f8e": "0xce35",
+          "_eng3_18370": "0x18370",
+          "_eng3_19410": "0x19410",
+          "_eng3_19a30": "0x19a30",
+          "_g_eng3_3fae8": "0x3fae8",
+          "_g_eng3_3fb20": "0x3fb20",
+          "_g_eng3_3fb24": "0x3fb24",
+          "_g_eng3_3fb70": "0x3fb70",
+          "_g_eng3_3fb74": "0x3fb74",
+          "_g_eng3_3fb78": "0x3fb78",
+          "_g_eng3_3fb7c": "0x3fb7c",
+          "_g_eng3_actor_42540": "0x42540",
+          "_g_eng3_hud_40110": "0x40110",
+          "_g_eng3_image_37f50": "0x37f50",
+          "_g_eng3_image_37f88": "0x37f88",
+          "_g_eng3_mode_41cb4": "0x41cb4",
+          "_g_engine_interface": "0x407a0",
+          "_g_focus": "0x41d54"
+        },
+        "conflicts": [],
+        "unsupported": [],
+        "relocations": 36
+      },
+      "object": "build\\match\\compile-mqpl7ob1\\candidate.obj",
+      "object_sha256": "a07c1690df8d9ed5ddfe38b2824914b2b28b079cda16eafe4141adba93a4c271",
+      "toolchain_id": "msvc5_rtm",
+      "flags": [
+        "/O2"
+      ],
+      "method": "Fresh match.compile_source object and scripts.masked.masked_compare against the complete ledger extent; implied symbol destinations are recorded as diagnostics, not used as identities."
+    },
+    "eng3.1b920": {
+      "symbol": "_eng3_1b920",
+      "rva": 112928,
+      "size": 160,
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "source": "calibration/eng3/handlers_16240.cpp",
+      "source_sha256": "3e415a77c6e8b8d0ea0b54baeb7909cc763fc557097c53be2b09d89534d1686e",
+      "prior_evidence_sha256": "aadb6a0567e717ce4045f89d9454dd98b237cfd27a9f4b8f262de4bc30a004e0",
+      "prior_proof_scope": "relocation-masked diagnostic equality with consistent implied symbol map; not acceptance",
+      "prior_source_sha256": "3e415a77c6e8b8d0ea0b54baeb7909cc763fc557097c53be2b09d89534d1686e",
+      "fresh_own_shape_equal": true,
+      "fresh_own_masked_sha256": "6a053e9d81064fae9de5c38f0ba9d5a0a44bbf1ece4f94a3301c360eea1af5ec",
+      "origin": "Pre-promotion recovery own function record eng3.1b920; no caller implied symbols"
+    },
+    "eng3.remove_actor": {
+      "symbol": "_remove_actor",
+      "rva": 117648,
+      "size": 432,
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "source": "calibration/remove_actor.c",
+      "source_sha256": "9ee60475338734cd7f83184eddd5cb24af578f3649c4d46f407407de672f5b22",
+      "prior_evidence_sha256": "a2e3de3649d5104a85bb3b2d268dbccc2ef1e4e606ac08c9f26351f01d663cd7",
+      "prior_proof_scope": "relocation-masked diagnostic equality with consistent implied symbol map; not acceptance",
+      "prior_source_sha256": "9ee60475338734cd7f83184eddd5cb24af578f3649c4d46f407407de672f5b22",
+      "fresh_own_shape_equal": true,
+      "fresh_own_masked_sha256": "98aa0e731f9b09a4346108bb5b36b3b14f4a6a68ed41dd945362b321bfa0a81c",
+      "origin": "Pre-promotion recovery own function record eng3.remove_actor; no caller implied symbols"
+    }
+  },
+  "functions": {
+    "eng3.26fe0": {
+      "symbols": {
+        "_g_focus": {
+          "evidence": [
+            "evidence/eng3_focus_review_2026_10_26.json#focus_cell"
+          ],
+          "identity": {
+            "operand": 1,
+            "rva": 23360,
+            "sha256": "6048839605a1a032866a0e0c1a53e2060c7487dcd46cc3e42dca078c5695fd43",
+            "size": 6
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng3/eng3_focus_storage.c",
+            "symbol": "_g_focus"
+          },
+          "references": [
+            {
+              "offset": 2,
+              "type": 6,
+              "addend": 0
+            },
+            {
+              "offset": 201,
+              "type": 6,
+              "addend": 0
+            },
+            {
+              "offset": 220,
+              "type": 6,
+              "addend": 0
+            },
+            {
+              "offset": 232,
+              "type": 6,
+              "addend": 0
+            }
+          ],
+          "rva": 269652,
+          "size": 4
+        },
+        "_vec_diff_fixed_1420": {
+          "kind": "function",
+          "rva": 5152,
+          "size": 64,
+          "evidence": [
+            "function_identities:eng3.vec_diff_fixed_1420"
+          ],
+          "references": [
+            {
+              "offset": 23,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_play_sound": {
+          "kind": "function",
+          "rva": 48199,
+          "size": 2115,
+          "evidence": [
+            "function_identities:eng3.od_0bc47"
+          ],
+          "references": [
+            {
+              "offset": 80,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 125,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 276,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_1eaf0": {
+          "kind": "function",
+          "rva": 125680,
+          "size": 304,
+          "references": [
+            {
+              "offset": 107,
+              "type": 20,
+              "addend": 0
+            }
+          ],
+          "evidence": [
+            "function_identities:eng3.eng3_1eaf0"
+          ]
+        },
+        "_select_frame": {
+          "kind": "function",
+          "rva": 123616,
+          "size": 48,
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.select_frame"
+          ],
+          "references": [
+            {
+              "offset": 148,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 182,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng1_2a660": {
+          "evidence": [
+            "function_identities:eng3.shared_1eff0"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "offset": 208,
+              "type": 20,
+              "addend": 0
+            }
+          ],
+          "rva": 126960,
+          "size": 176
+        },
+        "_g_eng3_mode_41cb4": {
+          "kind": "bss",
+          "rva": 269492,
+          "size": 2,
+          "owner": {
+            "source": "src/eng3/eng3_focus_storage.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_eng3_mode_41cb4"
+          },
+          "identity": {
+            "rva": 23945,
+            "size": 8,
+            "operand": 0,
+            "sha256": "f4515d02688e5a61c2a6910ade44ef940e460ce8c1b85b329e1dfbe9d86740e2"
+          },
+          "evidence": [
+            "evidence/c7_eng3_review_2026_10_26.json#cells.g_eng3_mode_41cb4"
+          ],
+          "anchor_profile": "cmp-test-absolute-v1",
+          "references": [
+            {
+              "offset": 248,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_19200": {
+          "kind": "function",
+          "rva": 102912,
+          "size": 528,
+          "evidence": [
+            "function_identities:eng3.19200"
+          ],
+          "references": [
+            {
+              "offset": 256,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_1dbc0": {
+          "kind": "function",
+          "rva": 121792,
+          "size": 1088,
+          "evidence": [
+            "evidence/engine_helper_matching_2026_10_24.json#callee_identities.eng3.shared_1dbc0"
+          ],
+          "references": [
+            {
+              "offset": 292,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_1b920": {
+          "kind": "function",
+          "rva": 112928,
+          "size": 160,
+          "evidence": [
+            "function_identities:eng3.1b920"
+          ],
+          "references": [
+            {
+              "offset": 306,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_remove_actor": {
+          "kind": "function",
+          "rva": 117648,
+          "size": 432,
+          "evidence": [
+            "function_identities:eng3.remove_actor"
+          ],
+          "references": [
+            {
+              "offset": 319,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

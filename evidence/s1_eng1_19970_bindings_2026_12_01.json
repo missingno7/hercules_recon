@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "src/eng1/player_modes_remaining.c": "0886791a910246126433d219ac839fbc2238082b60c00b2fb15c82f6ff48b333",
+    "evidence/solZ_refresh_eng1_dispatch_local_1f40_bindings_2026_11_02.json": "d60aa9f45df828e2dec5ec582301734e84be598401d0291948680096d984f35c",
+    "evidence/engine_interface_storage_adoption_2026_10_11.json": "316fc2107510ad7d9ea47f687ea33714986e1fe81611b349f82aaf5cfb170085",
+    "evidence/engine_interface_binding.json": "14d9953831bf8788a7f44eb170806de745d1275dc0a7bdd1f7e6d4d5714fdc3f",
+    "evidence/source_layout_2026_10_25/review.json": "a168fdfd9be70c236db7ec9e54ad8760f1fb47f7eb45d4bba6f2184455d093d7",
+    "evidence/interface_transfer_review_2026_10_25.json": "427833ba30f811174b9631bae52250e9f768ee69d5186d54c8047dd911256664",
+    "src/shared/engine_interface_storage.c": "608a2ef0fa60071f45fb7efccc8bdb2ee7451b0998841a68ad8c7c6fb2e882b5",
+    "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+    "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+    "evidence/solOP_eng1_native_code_target_00266a0_bindings_2026_11_01.json": "fab9beda889cbb30fa24cad4b5f3598082149c805bef52b54bdfe15a0d4cf752",
+    "evidence/collision_owner_matching_2026_10_25.json": "c4c1efb99618c947a3436f1464de9a48dfda130e4ef0cbcfdc18a872fd6876f3",
+    "evidence/eng1_actor_control_cells.json": "b6ef2fece7113c278431fbc7e531368345cda120fa49bfa8b2451b93af43032d",
+    "src/eng1/actor_control_cells.c": "2bc12ffd0ada012a7fa5d027c326123d6a4a8a192755279643bcfc17df27abb4",
+    "src/eng1/actor_control_cells.h": "b367659f10059f662f45acddd904ce50b19dc09d97ce3b495d7c6b5c1ecf2e6f",
+    "evidence/source_layout_2026_10_25/target_actor_motion_bindings_2026_10_25.json": "4bfe5061d59e3abedf06b2d2da7cd7f5a1004c077e7e2b3dd4a7d50419a7f0c6",
+    "evidence/target_actor_motion_reference_2026_10_25.json": "dbdc79a64b80934909f6a036e1b12b1858fb238cd4e871f7a4eb80e900074cb0",
+    "evidence/anchor_f620f420b0fc_c20753c53b9b.json": "a522b30e38a16dbcc9c85bc2eccad7439c7072f0218ef1f8f3ad87fd670eef6c",
+    "src/eng1/actor_pipeline_storage.c": "6a2329e4ec6956ace03d9e5686a2c229050225cfbf4bde98d2651f1f50c690af",
+    "src/eng1/actor_pipeline_storage.h": "6dd3f88dcabd999167401b3924e9188eca46dde78906c02ec2428feb40eb044e",
+    "evidence/w5_eng1_20250_bindings_2026_11_26.json": "1824d9fbc818e8a2071ac34bb682c68a671fb3df6c6968556ce043f48e5f8c69",
+    "src/shared/bounds.c": "203ab5ed560c5f96bc75e4eac37203d436ebca49e2024bc013056c4165728533",
+    "evidence/s1_reference_review_2026_12_01.json": "88814b0b08938e9d35f34289aa9c488ab18e230bf5c7e5cfe5195da6622bd70f"
+  },
+  "function_identities": {
+    "eng1.point_in_box_2a810": {
+      "ledger_status": "CODEGEN_SIMILAR",
+      "origin": "Existing own callee ledger row and fresh own complete shape; caller-implied destination is navigation only",
+      "rva": 174096,
+      "size": 112,
+      "source": "src/shared/bounds.c",
+      "source_sha256": "203ab5ed560c5f96bc75e4eac37203d436ebca49e2024bc013056c4165728533",
+      "symbol": "_point_in_box_2a810",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    }
+  },
+  "functions": {
+    "eng1.19970": {
+      "symbols": {
+        "_g_engine_interface": {
+          "kind": "bss",
+          "rva": 462624,
+          "size": 1000,
+          "evidence": [
+            "evidence/engine_interface_storage_adoption_2026_10_11.json#oracles.ENG1.DLL",
+            "evidence/engine_interface_binding.json#destination_table",
+            "evidence/source_layout_2026_10_25/review.json#moves.calibration/engine_interface_storage.c",
+            "evidence/interface_transfer_review_2026_10_25.json#owners"
+          ],
+          "references": [
+            {
+              "offset": 1,
+              "type": 6,
+              "addend": 4
+            }
+          ],
+          "owner": {
+            "source": "src/shared/engine_interface_storage.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_engine_interface"
+          },
+          "identity": {
+            "rva": 180634,
+            "size": 5,
+            "operand": 1,
+            "sha256": "5d052be9cb3a2701ebf0d708801ceaf31160766215fffcd979d243a148234932"
+          },
+          "owner_storage": "zero-section-v1"
+        },
+        "_g_collision_context": {
+          "evidence": [
+            "evidence/collision_owner_matching_2026_10_25.json#collision_cell",
+            "evidence/eng1_actor_control_cells.json"
+          ],
+          "identity": {
+            "operand": 0,
+            "rva": 87043,
+            "sha256": "5643f772837e8044d1c932dbfa548ad4224aeded6fadfc7193293340b1aab5c1",
+            "size": 5
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng1/actor_control_cells.c",
+            "symbol": "_g_collision_context"
+          },
+          "references": [
+            {
+              "offset": 27,
+              "type": 6,
+              "addend": 0
+            }
+          ],
+          "rva": 467324,
+          "size": 4
+        },
+        "_actor_bounds_2a880": {
+          "kind": "function",
+          "rva": 174208,
+          "size": 208,
+          "evidence": [
+            "evidence/target_actor_motion_reference_2026_10_25.json#independent_bounds_entry"
+          ],
+          "references": [
+            {
+              "offset": 40,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_g_actor_pipeline_storage_71440": {
+          "evidence": [
+            "evidence/bindK3_proposal_2026_11_01.json#native_owner_review._g_actor_pipeline_storage_71440"
+          ],
+          "identity": {
+            "rva": 39961,
+            "size": 5,
+            "operand": 0,
+            "sha256": "a4eb0d421c2b2cede6b4070b518dc9e835f6928578000e435ee888f09398443f"
+          },
+          "kind": "bss",
+          "owner": {
+            "flags": [
+              "/O2"
+            ],
+            "source": "src/eng1/actor_pipeline_storage.c",
+            "symbol": "_g_actor_pipeline_storage_71440"
+          },
+          "references": [
+            {
+              "offset": 52,
+              "type": 6,
+              "addend": 1504
+            },
+            {
+              "offset": 67,
+              "type": 6,
+              "addend": 1508
+            },
+            {
+              "offset": 107,
+              "type": 6,
+              "addend": 1504
+            }
+          ],
+          "rva": 463936,
+          "size": 2240
+        },
+        "_point_in_box_2a810": {
+          "kind": "function",
+          "rva": 174096,
+          "size": 112,
+          "evidence": [
+            "function_identities:eng1.point_in_box_2a810"
+          ],
+          "references": [
+            {
+              "offset": 95,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}
