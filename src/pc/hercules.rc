@@ -1,0 +1,277 @@
+/* Statically recovered archive-baseline HERCULES.EXE resources.
+ * Artwork is supplied only by the user's hash-pinned install at build time.
+ * No binary artwork belongs in the repository. See the host link plan. */
+#include <winres.h>
+#include "hercules_resource.h"
+#include "hercules_asset_files.h"
+
+LANGUAGE 9, 2
+
+IDR_HERCULES_MAIN MENU
+BEGIN
+    POPUP "&Game"
+    BEGIN
+        MENUITEM "&Options\tF2", ID_HOST_OPTIONS
+        MENUITEM "&Restart Level\tF3", ID_HOST_RESTART
+        MENUITEM "", 0
+        MENUITEM "E&xit", ID_HOST_EXIT
+    END
+    POPUP "&Display"
+    BEGIN
+        MENUITEM "320x240 Fullscreen\tAlt+Enter", ID_HOST_FULLSCREEN
+        MENUITEM "", 0
+        MENUITEM "320x240 Window\t(Fastest)", ID_HOST_WINDOW_320
+        MENUITEM "480x360 Window\t(Average)", ID_HOST_WINDOW_480
+        MENUITEM "640x480 Window\t(Slowest)", ID_HOST_WINDOW_640
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "Help &Topics\tF1", ID_HOST_HELP
+        MENUITEM "", 0
+        MENUITEM "&About Hercules", ID_HOST_ABOUT
+    END
+END
+
+IDD_HOST_KEYBOARD DIALOG 0, 0, 282, 106
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "keys"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "up", IDC_HOST_0472, "Static", 0x50020002, 0, 8, 25, 8, 0x0
+    CONTROL "", IDC_HOST_040B, "Edit", 0x50810000, 30, 5, 45, 15, 0x0
+    CONTROL "down", IDC_HOST_0473, "Static", 0x50020002, 0, 28, 25, 8, 0x0
+    CONTROL "", IDC_HOST_040C, "Edit", 0x50810000, 30, 25, 45, 15, 0x0
+    CONTROL "left", IDC_HOST_0474, "Static", 0x50020002, 0, 48, 25, 8, 0x0
+    CONTROL "", IDC_HOST_040E, "Edit", 0x50810000, 30, 45, 45, 15, 0x0
+    CONTROL "right", IDC_HOST_0475, "Static", 0x50020002, 0, 68, 25, 8, 0x0
+    CONTROL "", IDC_HOST_040F, "Edit", 0x50810000, 30, 65, 45, 15, 0x0
+    CONTROL "sword", IDC_HOST_0476, "Static", 0x50020002, 100, 8, 25, 8, 0x0
+    CONTROL "", IDC_HOST_0410, "Edit", 0x50810000, 130, 5, 45, 15, 0x0
+    CONTROL "jump", IDC_HOST_0477, "Static", 0x50020002, 100, 28, 25, 8, 0x0
+    CONTROL "", IDC_HOST_0411, "Edit", 0x50810000, 130, 25, 45, 15, 0x0
+    CONTROL "punch", IDC_HOST_0478, "Static", 0x50020002, 100, 48, 25, 8, 0x0
+    CONTROL "", IDC_HOST_0412, "Edit", 0x50810000, 130, 45, 45, 15, 0x0
+    CONTROL "power punch", IDC_HOST_0479, "Static", 0x50020002, 80, 68, 45, 8, 0x0
+    CONTROL "", IDC_HOST_0413, "Edit", 0x50810000, 130, 65, 45, 15, 0x0
+    CONTROL "weapon", IDC_HOST_047A, "Static", 0x50020002, 90, 88, 35, 8, 0x0
+    CONTROL "", IDC_HOST_0416, "Edit", 0x50810000, 130, 85, 45, 15, 0x0
+    CONTROL "reset keys", IDC_HOST_044B, "Button", 0x50010000, 205, 15, 60, 15, 0x0
+    CONTROL "key1on", IDC_HOST_0424, "Button", 0x50010000, 205, 75, 60, 15, 0x0
+    CONTROL IDI_HOST_144, IDC_STATIC, "Static", 0x50000003, 225, 42, 20, 20, 0x0
+END
+
+IDD_HOST_JOYSTICK DIALOG 0, 0, 282, 106
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "gamepad"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", IDC_HOST_0431, "ListBox", 0x50a10103, 5, 5, 80, 95, 0x0
+    CONTROL "sword", IDC_HOST_046C, "Static", 0x50020002, 95, 8, 40, 8, 0x0
+    CONTROL "", IDC_HOST_03EA, "Edit", 0x50810880, 140, 5, 45, 15, 0x0
+    CONTROL "jump", IDC_HOST_046D, "Static", 0x50020002, 95, 28, 40, 8, 0x0
+    CONTROL "", IDC_HOST_03EB, "Edit", 0x50810880, 140, 25, 45, 15, 0x0
+    CONTROL "punch", IDC_HOST_046E, "Static", 0x50020002, 95, 48, 40, 8, 0x0
+    CONTROL "", IDC_HOST_03EC, "Edit", 0x50810880, 140, 45, 45, 15, 0x0
+    CONTROL "power punch", IDC_HOST_046F, "Static", 0x50020002, 90, 68, 45, 8, 0x0
+    CONTROL "", IDC_HOST_03ED, "Edit", 0x50810880, 140, 65, 45, 15, 0x0
+    CONTROL "weapon", IDC_HOST_0470, "Static", 0x50020002, 100, 88, 35, 8, 0x0
+    CONTROL "", IDC_HOST_03EF, "Edit", 0x50810880, 140, 85, 45, 15, 0x0
+    CONTROL "pause", IDC_HOST_0471, "Static", 0x50020002, 190, 8, 35, 8, 0x0
+    CONTROL "", IDC_HOST_03F0, "Edit", 0x50810880, 230, 5, 45, 15, 0x0
+    CONTROL "Hold SPACE to clear a button selection.", IDC_HOST_046B, "Static", 0x50020001, 190, 75, 90, 15, 0x0
+    CONTROL IDI_HOST_148, IDC_STATIC, "Static", 0x50000003, 225, 35, 20, 20, 0x0
+END
+
+IDD_HOST_SOUND DIALOG 0, 0, 282, 106
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "sound"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "sfxtog", IDC_HOST_045D, "Button", 0x50010000, 20, 20, 75, 15, 0x0
+    CONTROL "cdtog", IDC_HOST_045E, "Button", 0x50010000, 20, 70, 75, 15, 0x0
+    CONTROL "sound volume", IDC_HOST_0460, "Static", 0x50020001, 180, 47, 50, 10, 0x0
+    CONTROL "Slider1", IDC_HOST_045F, "msctls_trackbar32", 0x5001000b, 235, 10, 25, 85, 0x0
+    CONTROL IDI_HOST_147, IDC_STATIC, "Static", 0x50000003, 130, 42, 20, 20, 0x0
+END
+
+IDD_HOST_GAMEPLAY DIALOG 0, 0, 282, 106
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "game play"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "These options are only available during the Title's main menu.", IDC_HOST_0467, "Static", 0x50020201, 0, 0, 280, 15, 0x0
+    CONTROL "", IDC_HOST_0469, "Static", 0x50000010, 0, 15, 282, 1, 0x0
+    CONTROL "diff", IDC_HOST_0472, "Button", 0x50010000, 45, 25, 75, 15, 0x0
+    CONTROL "lives", IDC_HOST_0466, "Button", 0x50010000, 45, 65, 75, 15, 0x0
+    CONTROL IDI_HOST_145, IDC_STATIC, "Static", 0x50000003, 195, 42, 20, 20, 0x0
+END
+
+IDD_HOST_RESTART DIALOG 0, 0, 132, 126
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "restart level"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "CANCEL", IDCANCEL, "Button", 0x50010000, 75, 105, 50, 15, 0x0
+    CONTROL "training", IDC_HOST_046A, "Button", 0x50010000, 5, 5, 50, 15, 0x0
+    CONTROL "gauntlet", IDC_HOST_046B, "Button", 0x50010000, 5, 25, 50, 15, 0x0
+    CONTROL "forest", IDC_HOST_046C, "Button", 0x50010000, 5, 45, 50, 15, 0x0
+    CONTROL "thebes", IDC_HOST_046D, "Button", 0x50010000, 5, 65, 50, 15, 0x0
+    CONTROL "hydra", IDC_HOST_046E, "Button", 0x50010000, 5, 85, 50, 15, 0x0
+    CONTROL "medusa", IDC_HOST_046F, "Button", 0x50010000, 5, 105, 50, 15, 0x0
+    CONTROL "cyclops", IDC_HOST_0470, "Button", 0x50010000, 75, 5, 50, 15, 0x0
+    CONTROL "titans", IDC_HOST_0471, "Button", 0x50010000, 75, 25, 50, 15, 0x0
+    CONTROL "torment", IDC_HOST_0472, "Button", 0x50010000, 75, 45, 50, 15, 0x0
+    CONTROL "vortex", IDC_HOST_0473, "Button", 0x50010000, 75, 65, 50, 15, 0x0
+    CONTROL "", IDC_STATIC, "Static", 0x50000011, 65, 5, 1, 115, 0x0
+END
+
+/* Resource compiler assigns image IDs 1..7 in this source order. */
+IDR_HERCULES_MAIN ICON HERCULES_ICON_128
+IDI_HOST_144 ICON HERCULES_ICON_144
+IDI_HOST_145 ICON HERCULES_ICON_145
+IDI_HOST_146 ICON HERCULES_ICON_146
+IDI_HOST_147 ICON HERCULES_ICON_147
+IDI_HOST_148 ICON HERCULES_ICON_148
+
+LANGUAGE 9, 1
+/* Cursor image IDs 8 and 9 follow the seven icon images. */
+IDC_HOST_MFC_SPLIT CURSOR HERCULES_CURSOR_30977
+IDB_HOST_26567 BITMAP HERCULES_BITMAP_26567
+
+IDD_HOST_MFC_NEW DIALOG 9, 26, 183, 70
+STYLE 0x80c800c4
+EXSTYLE 0x0
+CAPTION "New"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&New ", IDC_STATIC, "Static", 0x50000000, 6, 5, 123, 8, 0x0
+    CONTROL "", IDC_HOST_0064, "ListBox", 0x50a10001, 6, 15, 125, 49, 0x0
+    CONTROL "OK", IDOK, "Button", 0x50010001, 137, 6, 40, 14, 0x0
+    CONTROL "Cancel", IDCANCEL, "Button", 0x50010000, 137, 23, 40, 14, 0x0
+    CONTROL "&Help", ID_HOST_HELP, "Button", 0x50010000, 137, 43, 40, 14, 0x0
+END
+
+IDB_HOST_30994 BITMAP HERCULES_BITMAP_30994
+IDB_HOST_30995 BITMAP HERCULES_BITMAP_30995
+IDB_HOST_30996 BITMAP HERCULES_BITMAP_30996
+
+STRINGTABLE
+BEGIN
+    61440 "Open"
+    61441 "Save As"
+    61442 "All Files (*.*)"
+    61443 "Untitled"
+    61446 "an unnamed file"
+END
+
+STRINGTABLE
+BEGIN
+    61457 "&Hide"
+END
+
+STRINGTABLE
+BEGIN
+    61472 "No error message is available."
+    61473 "An unsupported operation was attempted."
+    61474 "A required resource was unavailable."
+    61475 "Out of memory."
+    61476 "An unknown error has occurred."
+END
+
+STRINGTABLE
+BEGIN
+    61696 "Invalid filename."
+    61697 "Failed to open document."
+    61698 "Failed to save document."
+    61699 "Save changes to %1?"
+    61700 "Failed to create empty document."
+    61701 "The file is too large to open."
+    61702 "Could not start print job."
+    61703 "Failed to launch help."
+    61704 "Internal application error."
+    61705 "Command failed."
+    61706 "Insufficient memory to perform operation."
+    61707 "System registry entries have been removed and the INI file (if any) was deleted."
+    61708 "Not all of the system registry entries (or INI file) were removed."
+    61709 "This program requires the file %s, which was not found on this system."
+    61710 "This program is linked to the missing export %s in the file %s. This machine may have an incompatible version of %s."
+END
+
+STRINGTABLE
+BEGIN
+    61836 "Unable to read write-only property."
+    61837 "Unable to write read-only property."
+END
+
+STRINGTABLE
+BEGIN
+    61728 "Unexpected file format."
+    61729 "%1\nCannot find this file.\nPlease verify that the correct path and file name are given."
+    61730 "Destination disk drive is full."
+    61731 "Unable to read from %1, it is opened by someone else."
+    61732 "Unable to write to %1, it is read-only or opened by someone else."
+    61733 "An unexpected error occurred while reading %1."
+    61734 "An unexpected error occurred while writing %1."
+END
+
+STRINGTABLE
+BEGIN
+    61712 "Please enter an integer."
+    61713 "Please enter a number."
+    61714 "Please enter an integer between %1 and %2."
+    61715 "Please enter a number between %1 and %2."
+    61716 "Please enter no more than %1 characters."
+    61717 "Please select a button."
+    61718 "Please enter an integer between 0 and 255."
+    61719 "Please enter a positive integer."
+    61720 "Please enter a date and/or time."
+    61721 "Please enter a currency."
+END
+
+STRINGTABLE
+BEGIN
+    61856 "No error occurred."
+    61857 "An unknown error occurred while accessing %1."
+    61858 "%1 was not found."
+    61859 "%1 contains an invalid path."
+    61860 "%1 could not be opened because there are too many open files."
+    61861 "Access to %1 was denied."
+    61862 "An invalid file handle was associated with %1."
+    61863 "%1 could not be removed because it is the current directory."
+    61864 "%1 could not be created because the directory is full."
+    61865 "Seek failed on %1"
+    61866 "A hardware I/O error was reported while accessing %1."
+    61867 "A sharing violation occurred while accessing %1."
+    61868 "A locking violation occurred while accessing %1."
+    61869 "Disk full while accessing %1."
+    61870 "An attempt was made to access %1 past its end."
+END
+
+STRINGTABLE
+BEGIN
+    61872 "No error occurred."
+    61873 "An unknown error occurred while accessing %1."
+    61874 "An attempt was made to write to the reading %1."
+    61875 "An attempt was made to access %1 past its end."
+    61876 "An attempt was made to read from the writing %1."
+    61877 "%1 has a bad format."
+    61878 "%1 contained an unexpected object."
+    61879 "%1 contains an incorrect schema."
+END
+
+STRINGTABLE
+BEGIN
+    61840 "Unable to load mail system support."
+    61841 "Mail system DLL is invalid."
+    61842 "Send Mail failed to send message."
+END
+
+STRINGTABLE
+BEGIN
+    61888 "pixels"
+END

@@ -1,0 +1,1189 @@
+{
+  "schema": 1,
+  "scope": "Original-backed source recovery, not function matching, complete semantic equivalence, dependency closure or runtime proof.",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "functions": [
+    {
+      "id": "eng1.call_270c0",
+      "rva": "0x270c0",
+      "size": 272,
+      "original_span_sha256": "920eed6a01798e680955cfc14f3bf10415aaf079b5121b5716ae095caebb3b65",
+      "source": "src/eng1/actor_pool_allocators.c",
+      "candidate_sha256": "334d39cf45ffaf886ecfd5a37ca2a6f9757481aca85d044c8f3dbe586141f8c0",
+      "semantic_observations": "Normal worklist factory; initial kind is retained for allocation/callback, record kind and descriptor root reload for each asset store. Byte +0x0d OR; render flags snapshot follows the native y-coordinate read.",
+      "source_ownership": "Existing actor_pool_allocators.c already holds this entry and the analogous accepted 27c40 factory; same normal-pool and configuration roots.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x26320",
+          "target_rva": "0x270c0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x263df",
+          "target_rva": "0x270c0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x2642f",
+          "target_rva": "0x270c0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26480",
+          "instruction_rva": "0x26541",
+          "target_rva": "0x270c0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26480",
+          "instruction_rva": "0x265ed",
+          "target_rva": "0x270c0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x1f320",
+        "0x262a0",
+        "0x270c0"
+      ],
+      "recorded_queue_callers": [
+        "eng1.dispatch_local_262a0",
+        "eng1.call_26480"
+      ]
+    },
+    {
+      "id": "eng1.call_27720",
+      "rva": "0x27720",
+      "size": 192,
+      "original_span_sha256": "1cef7546932bbe9522eabca978218b59e42e637f39a88e17d0c04cb6f87b1072",
+      "source": "src/eng1/middle_actor_factory.cpp",
+      "candidate_sha256": "2edc71cb6e54cde0418edb350309c691b784de307bbcc3c7e0ed30dd5e49e5b6",
+      "semantic_observations": "Middle worklist factory with real allocation/initialization, native coordinate/saved-coordinate stores, direction inheritance, raw owner subtraction and cached low12 kind for descriptors/callback. No source-prefix guard is added.",
+      "source_ownership": "Native bracket is allocate_middle_actor 275d0 and spawn_middle_277e0; reuses that unit and its existing descriptors/owners.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x26332",
+          "target_rva": "0x27720",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x263f1",
+          "target_rva": "0x27720",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x262a0",
+          "instruction_rva": "0x26441",
+          "target_rva": "0x27720",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26480",
+          "instruction_rva": "0x26553",
+          "target_rva": "0x27720",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26480",
+          "instruction_rva": "0x265ff",
+          "target_rva": "0x27720",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x1f320",
+        "0x262a0",
+        "0x27720"
+      ],
+      "recorded_queue_callers": [
+        "eng1.dispatch_local_262a0",
+        "eng1.call_26480"
+      ]
+    },
+    {
+      "id": "eng1.frame_configuration_280f0",
+      "rva": "0x280f0",
+      "size": 416,
+      "original_span_sha256": "a151f3196e1813aea80fcd7dc6a4b203845db44186f02bddde506424027dc2c7",
+      "source": "src/shared/frame_configuration.c",
+      "candidate_sha256": "6979f1c383d07a5cc0f5dc3eb0810f23d4ddd907ca34374d02b8e3cb3a1687eb",
+      "semantic_observations": "Sentinel-999 configuration selection; signed context level, WORD +5 arithmetic, all observed configuration roots/cursors. Selected byte reuses the measured pipeline aggregate member.",
+      "source_ownership": "Reuse the already selected shared/frame_configuration.c rather than duplicate its existing implementation in actor_base_init.c.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1f0f0",
+          "instruction_rva": "0x1f0f1",
+          "target_rva": "0x280f0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x1f0f0",
+        "0x280f0"
+      ],
+      "recorded_queue_callers": [
+        "eng1.dispatch_local_1f0f0"
+      ]
+    },
+    {
+      "id": "eng1.initialize_command_table",
+      "rva": "0x28300",
+      "size": 96,
+      "original_span_sha256": "01ccdf56891f04a2ad4fd6efc4417badee40d8bfa70aaa15040c1d39bc5ff322",
+      "source": "src/eng1/command_table.c",
+      "candidate_sha256": "15d958bbb0bf8a7110cf7670903c832ed1b5e262c45c26911195a0f5b65d7c7b",
+      "semantic_observations": "Twenty output-pointer slots, actual allocator callback, low-WORD opcode write, partial allocations retained on failure, native decrement semantics including count zero.",
+      "source_ownership": "command_table.c is bracketed by reset at 282e0 and lookup at 28360.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1ac10",
+          "instruction_rva": "0x1acb6",
+          "target_rva": "0x28300",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x3ca10",
+          "instruction_rva": "0x3ca2c",
+          "target_rva": "0x28300",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": null,
+      "recorded_queue_callers": [
+        "eng1.native_code_target_001ac10",
+        "eng1.native_code_target_003ca10"
+      ]
+    },
+    {
+      "id": "eng1.actor_bounds_2a880",
+      "rva": "0x2a880",
+      "size": 208,
+      "original_span_sha256": "d414b3b121bc82b26edbc5f47a6e0c596e13d0c3db8e0f4ef8905680ce02ee24",
+      "source": "src/eng1/spatial_neighbor_helpers.cpp",
+      "candidate_sha256": "b886c95185194b7138fe8212ba899e9efca8101652fce44868bd140f7e4c1956",
+      "semantic_observations": "Low-WORD mode; reject failed/zero x-y extents before outputs; snapshot coordinates; x stores then reload direction byte for y; six low-WORD outputs. No volatile or added guard.",
+      "source_ownership": "Place before the 2a950 extent setter in spatial_neighbor_helpers.cpp; both consume the existing 30e40 extent producer.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x10f0",
+          "instruction_rva": "0x12af",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x13c0",
+          "instruction_rva": "0x157f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x873e",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x8799",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x886e",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x88c9",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x897d",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x86f0",
+          "instruction_rva": "0x89db",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x92c0",
+          "instruction_rva": "0x948b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x92c0",
+          "instruction_rva": "0x94e6",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x92c0",
+          "instruction_rva": "0x96fc",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x9a20",
+          "instruction_rva": "0x9ab3",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x9a20",
+          "instruction_rva": "0x9b14",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa670",
+          "instruction_rva": "0xa714",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa670",
+          "instruction_rva": "0xa77b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa910",
+          "instruction_rva": "0xaa14",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa910",
+          "instruction_rva": "0xaa6f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa910",
+          "instruction_rva": "0xabd1",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa910",
+          "instruction_rva": "0xac36",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xa910",
+          "instruction_rva": "0xacd7",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xb250",
+          "instruction_rva": "0xb28a",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xb250",
+          "instruction_rva": "0xb2e8",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xb3f0",
+          "instruction_rva": "0xb561",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xb3f0",
+          "instruction_rva": "0xb5c2",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xbc50",
+          "instruction_rva": "0xbef2",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xbc50",
+          "instruction_rva": "0xc0f0",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xbc50",
+          "instruction_rva": "0xc14b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xbc50",
+          "instruction_rva": "0xc4f9",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xbc50",
+          "instruction_rva": "0xc60d",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xc940",
+          "instruction_rva": "0xc98a",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xc940",
+          "instruction_rva": "0xc9e5",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xcc30",
+          "instruction_rva": "0xccec",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xcc30",
+          "instruction_rva": "0xcd47",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xd81d",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xd884",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xd969",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xd9c4",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xdb91",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xd7d0",
+          "instruction_rva": "0xdbe3",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xde50",
+          "instruction_rva": "0xde9d",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xde50",
+          "instruction_rva": "0xdef8",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xde50",
+          "instruction_rva": "0xe055",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0xde50",
+          "instruction_rva": "0xe0a9",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x13880",
+          "instruction_rva": "0x138bc",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x139f0",
+          "instruction_rva": "0x13a1e",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x17400",
+          "instruction_rva": "0x17462",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x17810",
+          "instruction_rva": "0x17824",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x19970",
+          "instruction_rva": "0x19997",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1ab00",
+          "instruction_rva": "0x1ab17",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x20030",
+          "instruction_rva": "0x2003f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x200e0",
+          "instruction_rva": "0x200ef",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x20250",
+          "instruction_rva": "0x20262",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x23b30",
+          "instruction_rva": "0x23e8a",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x25d00",
+          "instruction_rva": "0x25d27",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x25d00",
+          "instruction_rva": "0x25d41",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26cd0",
+          "instruction_rva": "0x26ceb",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26d50",
+          "instruction_rva": "0x26d6b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26d50",
+          "instruction_rva": "0x26d96",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x26de0",
+          "instruction_rva": "0x26df2",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a170",
+          "instruction_rva": "0x2a1a0",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a3d0",
+          "instruction_rva": "0x2a3df",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a3d0",
+          "instruction_rva": "0x2a3f7",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a460",
+          "instruction_rva": "0x2a46f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a660",
+          "instruction_rva": "0x2a66f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a660",
+          "instruction_rva": "0x2a68b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2a710",
+          "instruction_rva": "0x2a71f",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2b5e0",
+          "instruction_rva": "0x2b60d",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x352f0",
+          "instruction_rva": "0x354ab",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x352f0",
+          "instruction_rva": "0x35520",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x39530",
+          "instruction_rva": "0x395c0",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x39530",
+          "instruction_rva": "0x3961b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x39750",
+          "instruction_rva": "0x3979a",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x39750",
+          "instruction_rva": "0x397f5",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x3e770",
+          "instruction_rva": "0x3e86b",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x45a80",
+          "instruction_rva": "0x45ba6",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x45d50",
+          "instruction_rva": "0x45dd3",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x45ef0",
+          "instruction_rva": "0x46088",
+          "target_rva": "0x2a880",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x25d00",
+        "0x2a880"
+      ],
+      "recorded_queue_callers": [
+        "eng1.native_code_target_00bc50",
+        "eng1.17400",
+        "eng1.19970",
+        "eng1.dispatch_local_25d00",
+        "eng1.dispatch_local_2a170"
+      ]
+    },
+    {
+      "id": "eng1.native_code_target_002aea0",
+      "rva": "0x2aea0",
+      "size": 224,
+      "original_span_sha256": "95b3b7ec7479cb473438ba6b90b870fe47dfb085de437ae8528fe69d03a0bc48",
+      "source": "src/eng1/spatial_neighbor_helpers.cpp",
+      "candidate_sha256": "b886c95185194b7138fe8212ba899e9efca8101652fce44868bd140f7e4c1956",
+      "semantic_observations": "Reuse the existing nearest_actor implementation: captured signed count, signed-short wrapped deltas/absolute values, depth argument2, planar argument3, strict improvement retains first tie. Existing aggregate interior worklist view.",
+      "source_ownership": "Follows the native screen helper 2ae50 in spatial_neighbor_helpers.cpp, before the next allocation family at 2af80.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x19f50",
+          "instruction_rva": "0x1a080",
+          "target_rva": "0x2aea0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1a0f0",
+          "instruction_rva": "0x1a113",
+          "target_rva": "0x2aea0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": null,
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2df20",
+      "rva": "0x2df20",
+      "size": 1168,
+      "original_span_sha256": "0a5f90436e8583d2a2c97dbd6dcae816a3afc9546a9b10dd0eb0dddc9ce9c363",
+      "source": "src/eng1/control_unit_2c030.c",
+      "candidate_sha256": "d7ddc785c0367e84f102eb649d58cdccd96584bea58c5f098bc51cb3ff647ccb",
+      "semantic_observations": "Retain the complete existing native-unit mesh emitter, its preparation dispatch order, per-face winding tests, linked ordering-table writes, UV paths and packet cursor. Mask variable shift by31 to specify x86 SAR behavior.",
+      "source_ownership": "control_unit_2c030.c already brackets this entry after its traversal caller 2da90 and before the next mesh unit at2e3b0.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2da90",
+          "instruction_rva": "0x2dd9a",
+          "target_rva": "0x2df20",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2da90",
+          "instruction_rva": "0x2de24",
+          "target_rva": "0x2df20",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2da90",
+        "0x2df20"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2e3b0",
+      "rva": "0x2e3b0",
+      "size": 592,
+      "original_span_sha256": "bf127347c1d8c55c71405b84a51dfa3c149c0340da95f892c3660e5afac22109",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "candidate_sha256": "4f4fc6b786f780113740ece5fe0b73c4d56f4fbb547ea78362a4db8c9af4808f",
+      "semantic_observations": "Retain the existing transform/preparation body: cached cell, rotation/scale/translation callbacks, signed depth gates, projected cull flags and cached origins.",
+      "source_ownership": "First native entry of mesh_unit_2e3b0.c; accepted peers2e600/2e6c0 bracket its descendants.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2df20",
+          "instruction_rva": "0x2e02f",
+          "target_rva": "0x2e3b0",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2da90",
+        "0x2df20",
+        "0x2e3b0"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2ed10",
+      "rva": "0x2ed10",
+      "size": 592,
+      "original_span_sha256": "f06cbaa4f5797586135ae6c4395d072add938e96c3a166bedcb55f4241fa0d15",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "candidate_sha256": "4f4fc6b786f780113740ece5fe0b73c4d56f4fbb547ea78362a4db8c9af4808f",
+      "semantic_observations": "Retain the native-unit primitive body, prepared offsets, winding-specific interpolation and three truncating divisions on the nonwinding path. Source stream lookahead follows projection callback. Use existing resource pointer/color owner names.",
+      "source_ownership": "Inside mesh_unit_2e3b0.c between2ea50 and2ef60; do not substitute the selected alternative whose last nonwinding color division uses SAR.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2df20",
+          "instruction_rva": "0x2e065",
+          "target_rva": "0x2ed10",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2da90",
+        "0x2df20",
+        "0x2ed10"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2f340",
+      "rva": "0x2f340",
+      "size": 1280,
+      "original_span_sha256": "f4be53197ceef8685c68f454719c050aba85ffb3caac2061c4f28b9d7f1ae687",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "candidate_sha256": "4f4fc6b786f780113740ece5fe0b73c4d56f4fbb547ea78362a4db8c9af4808f",
+      "semantic_observations": "Retain four native variant/winding paths, signed-short angle/radius truncations, shared staging-vector callback pointers and bank-zero color table. Use existing resource/color names.",
+      "source_ownership": "Native mesh unit between2f120 and camera setup2f840; retaining this source avoids the selected alternative extra bank offset/local-vector behavior.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x2df20",
+          "instruction_rva": "0x2e020",
+          "target_rva": "0x2f340",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2da90",
+        "0x2df20",
+        "0x2f340"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2f840",
+      "rva": "0x2f840",
+      "size": 816,
+      "original_span_sha256": "985fdfbb06dd42fe22a518984b016d89fbaab61a6166498353f0e16734af61b7",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "candidate_sha256": "4f4fc6b786f780113740ece5fe0b73c4d56f4fbb547ea78362a4db8c9af4808f",
+      "semantic_observations": "Reuse existing camera.c logic in the native unit: low32 arithmetic, resource row clamps, packed-angle interpolation, signed actor coordinates, transform stores and live focal reload after screen callback. Adapt typed roots by explicit byte casts.",
+      "source_ownership": "Native camera/setup pair immediately follows2f340 and precedes2ff50 within mesh_unit_2e3b0.c.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1f320",
+          "instruction_rva": "0x1f646",
+          "target_rva": "0x2f840",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x20300",
+          "instruction_rva": "0x20533",
+          "target_rva": "0x2f840",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2f840"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_2fb70",
+      "rva": "0x2fb70",
+      "size": 992,
+      "original_span_sha256": "ea434f89ed0a3b4b7152ce2f41d1e41ddfa13884e3bed647d30f32b9e0357477",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "candidate_sha256": "4f4fc6b786f780113740ece5fe0b73c4d56f4fbb547ea78362a4db8c9af4808f",
+      "semantic_observations": "Reuse existing camera.c actor-follow logic: signed iteration count, actor/context reload after bounds callback, low32 arithmetic, threshold scanning, wrap/clamp behavior and step & (iteration>0).",
+      "source_ownership": "Same camera pair and native mesh unit as2f840; no second implementation is introduced.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x1f320",
+          "instruction_rva": "0x1f64b",
+          "target_rva": "0x2fb70",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x20300",
+          "instruction_rva": "0x2052e",
+          "target_rva": "0x2fb70",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x2fb70"
+      ],
+      "recorded_queue_callers": []
+    },
+    {
+      "id": "eng1.dispatch_local_33420",
+      "rva": "0x33420",
+      "size": 512,
+      "original_span_sha256": "df374f25035151b088569d611766fa5e6cec4d908c694a5dfaffc96aaff62a11",
+      "source": "src/eng1/status_panel_32b10.c",
+      "candidate_sha256": "91bfb677b73dc258dc39a6bdb4bc25c46e60538eba0eb7b0a256165e01955bf5",
+      "semantic_observations": "Retain panel blending/lowBYTE UV writer, full callback/link ordering and two40-byte packets. Read mode through the already defined cold-start owner. Fallback calls existing33620.",
+      "source_ownership": "status_panel_32b10.c between panel draw32bd0 and accepted sprite writer33620.",
+      "native_incoming_call_sites": [
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x33203",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x3322b",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x33254",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x332b2",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x332ea",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x3331d",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x33370",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        },
+        {
+          "kind": "direct_call",
+          "from_rva": "0x32bd0",
+          "instruction_rva": "0x333b2",
+          "target_rva": "0x33420",
+          "confidence": "native_call_verified_owner_span_lead",
+          "target_kind": "first_party_code_lead"
+        }
+      ],
+      "planning_root_path": [
+        "0x20300",
+        "0x32bd0",
+        "0x33420"
+      ],
+      "recorded_queue_callers": []
+    }
+  ],
+  "excluded": [
+    {
+      "rva": "0x26730",
+      "size": 1440,
+      "reason": "Existing bounded camera source has fail-on-entry/prefix guards. Native level6 empty-list color-equality path inspects two stack lanes not initialized by the six color loads; faithful ordinary-C closure needs original-backed stack/caller evidence. No new body or row delivered."
+    },
+    {
+      "rva": "0x2d970",
+      "size": 64,
+      "reason": "Not a function: 15-entry HIGHLOW switch table inside existing2d440..2d9b0 row, then4 NOPs. CMP EAX,14 at2d488 / JA2d962 / JMP [EAX*4+table] at2d491 bounds the table.",
+      "table_sha256": "6888ed474ca9d0dad8139d7d934a1a856687de4e9539d59e65cf2c6b285c140e",
+      "destinations": [
+        "0x2d96a",
+        "0x2d498",
+        "0x2d4aa",
+        "0x2d7df",
+        "0x2d5b9",
+        "0x2d5e7",
+        "0x2d6de",
+        "0x2d809",
+        "0x2d7f9",
+        "0x2d810",
+        "0x2d962",
+        "0x2d837",
+        "0x2d928",
+        "0x2d94b",
+        "0x2d96a"
+      ]
+    }
+  ],
+  "secondary_evidence": {
+    "psx": "evidence/psx_ov10_sym_types_2026_11_25.h: NStype/SPtype/TStype widths, offsets and roles corroborate factory views; do not establish PC function identity.",
+    "twins": "ENG1:270c0 / ENG3:1c9f0 and ENG1:27720 / ENG3:1d050 share masked native spans; neither ENG3 member has a ledger source to import. Existing PC source was reused. No exact native twin was reported for the other scope entries.",
+    "ghidra": "work/research_1201/gh1 seeds reuse recovery labels; no independent new function name for this gap.",
+    "community": "hercules-native objects/render notes and HerculesRemaster actor notes guided role searches only; original PC accesses/calls decide observations."
+  },
+  "preservation": {
+    "peer_receipt": "peer.json",
+    "accepted_rows": 91,
+    "pending_rows": 11,
+    "accepted_contributions_unchanged": true,
+    "pending_masked_equal": true,
+    "consistency": "check:0 new conflicts/defects,0 accepted address contradictions; eight candidate units with the validation-tree ledger."
+  },
+  "behavioral": {
+    "worklist_cases": 108,
+    "worklist_all_equal": true,
+    "spatial_cases": 476,
+    "spatial_all_equal": true,
+    "limits": "Finite synthetic pools/descriptors, interventions, bounds extent model and worklists; no original host/OS module execution, capacities or whole gameplay proof."
+  },
+  "link": {
+    "scope": "13 actual full source/data units through dependency_link.py; no aliases, stubs, fabricated production storage, placement controls or execution.",
+    "before": 248,
+    "after": 243,
+    "removed": [
+      "_actor_bounds_2a880",
+      "_eng1_call_27720",
+      "_g_configuration_selected_71860",
+      "_g_shade_corners_70d50",
+      "_g_shade_table_6f4e8"
+    ],
+    "added": [],
+    "full_module_link_claim": false,
+    "pending_reference_acceptances_unblocked": 0
+  }
+}

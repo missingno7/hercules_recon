@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "scope": "Original ENG3 setup transition call and data identities, checked against complete native code and current VC5 contributions.",
+  "target": "assets/pc/HERCULES/ENG3.DLL",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "rows": {
+    "eng3.shared_077f0": {
+      "rva": 30704,
+      "size": 48,
+      "native_sha256": "2367fe81d7d2b97b5e3e57158e1e26e40da7dbb20d383985f4a437fe41e49730",
+      "references": {
+        "_dispatch_engine_2c450": {
+          "accepted_entry": "eng3.1faa0"
+        },
+        "_title_0c4e0": {
+          "accepted_entry": "eng3.1fb00"
+        },
+        "_g_engine_interface": {
+          "accepted_row": "eng3.shared_1ffa0",
+          "binding": "evidence/bindM_bindings_2026_10_31.json"
+        },
+        "_g_eng1_setup_dword_6efac": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 30369
+        }
+      }
+    },
+    "eng3.shared_07820": {
+      "rva": 30752,
+      "size": 32,
+      "native_sha256": "acbb4617052dcfae40fafa51892f1b87ed27b67d812345d7617773ce9eb22557",
+      "references": {
+        "_dispatch_engine_2c590": {
+          "accepted_entry": "eng3.1fba0"
+        },
+        "_g_engine_interface": {
+          "accepted_row": "eng3.shared_1ffa0",
+          "binding": "evidence/bindM_bindings_2026_10_31.json"
+        },
+        "_g_eng1_setup_dword_6efac": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 30369
+        },
+        "_g_eng1_setup_dword_72114": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 96724
+        }
+      }
+    },
+    "eng3.shared_0a470": {
+      "rva": 42096,
+      "size": 576,
+      "native_sha256": "58e36b097c351a27e424f9f50f20b4b2e480d0546fde2d0844313f69f729c480",
+      "references": {
+        "_g_frame_actor_list_734f8": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 35684
+        },
+        "_g_frame_owner_list_73490": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 35674
+        },
+        "_title_04410": {
+          "accepted_row": "eng3.shared_22de0",
+          "binding": "evidence/fn_eng3_bindings_2026_10_26.json"
+        },
+        "_g_5cee0": {
+          "accepted_row": "eng3.shared_23860",
+          "binding": "evidence/q1_extents_eng3_shared_23860_bindings.json"
+        },
+        "_title_04d80": {
+          "accepted_row": "eng3.shared_23aa0",
+          "binding": "evidence/solRR_eng3_shared_23aa0_existing_unit_bindings_2026_11_01.json"
+        },
+        "_g_engine_interface": {
+          "accepted_row": "eng3.shared_1ffa0",
+          "binding": "evidence/bindM_bindings_2026_10_31.json"
+        },
+        "_g_6ee70": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 34662
+        },
+        "_title_195f0": {
+          "accepted_row": "eng3.shared_22de0",
+          "binding": "evidence/fn_eng3_bindings_2026_10_26.json"
+        },
+        "_g_context_sequence_phase": {
+          "accepted_row": "eng3.shared_07330",
+          "binding": "evidence/solZ_refresh_eng3_shared_07330_bindings_2026_11_02.json"
+        },
+        "_eng1_02400": {
+          "complete_compiled_entry": "eng3.shared_077f0",
+          "compiler_body_sha256": "0808541bed6a6813310c452c77c44c4a94c3c4aba6899babd99cc7ddf73d07a6"
+        },
+        "_g_frame_resource_list_734e4": {
+          "owner_review": "evidence/c9_eng3_review_2026_10_26.json",
+          "witness_rva": 35664
+        },
+        "_clear_actor": {
+          "accepted_row": "eng3.release_actor",
+          "binding": "evidence/solOU_eng3_release_actor_bindings_2026_11_01.json"
+        }
+      }
+    }
+  },
+  "setup_transition_owner": {
+    "native_rva": 260912,
+    "size": 4,
+    "witness_host": "eng3.shared_07680",
+    "witness_instruction_rva": 30369,
+    "witness_field_rva": 30371,
+    "all_fields": [
+      {
+        "host": "eng3.shared_07680",
+        "rva": 30371
+      },
+      {
+        "host": "eng3.shared_07680",
+        "rva": 30391
+      },
+      {
+        "host": "eng3.shared_07680",
+        "rva": 30640
+      },
+      {
+        "host": "eng3.shared_07680",
+        "rva": 30654
+      },
+      {
+        "host": "eng3.shared_07680",
+        "rva": 30668
+      },
+      {
+        "host": "eng3.shared_077f0",
+        "rva": 30729
+      },
+      {
+        "host": "eng3.shared_07820",
+        "rva": 30766
+      }
+    ],
+    "scope": "Seven complete direct DWORD writes in three distinct instruction-equal hosts. Keep the selected witness host outside the promotion group."
+  },
+  "refreshed_owner_inputs": {
+    "_g_6ee70": {
+      "source": "src/eng3/loader_zero_cells_c9_eng3.c",
+      "c9_sha256": "1c870402890fb5a510d2eaf891f6a8270b70c6d3ad58995cd42f6756673eb1c7",
+      "current_sha256": "faf2d1dd9444373902d6231a6b38dcb3a665418008c3e5d0581c32d32ce44c90",
+      "exact_common_bytes": 4
+    }
+  },
+  "immutable_entry_sources": {
+    "src/eng3/actor_services_1e000.c": {
+      "path": "evidence/s1r3_entry_actor_services_1e000_866d6d520a945c.txt",
+      "sha256": "866d6d520a945c250b45d519e4e2f48c5c0bb4879a49e14ec38b950659657bd1"
+    },
+    "src/title/r04d80.c": {
+      "path": "evidence/s1r3_entry_r04d80_3da3ac403e6a26.txt",
+      "sha256": "3da3ac403e6a26d434960c8e3db31d21161e32fb906ef551ae3f0581db035e74"
+    },
+    "src/eng1/level_frame_01e50.c": {
+      "path": "evidence/s1r3_entry_level_frame_01e50_1dca1f9dc722ed.txt",
+      "sha256": "1dca1f9dc722ed7c2c15a3f684356e19611e0fdcff6fa1c2cd92daac207006c3"
+    }
+  }
+}

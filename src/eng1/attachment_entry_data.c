@@ -12,37 +12,7 @@ typedef char attachment_data_word2[sizeof(unsigned short) == 2 ? 1 : -1];
 #define POINT(a,b,c,w,t) ENTRY16((a)*65536L, (b)*65536L, (c)*65536L, w, t)
 #define END_ENTRY ENTRY16(-1L, -1L, -1L, 0xffffU, 0xffffU)
 
-unsigned char g_entries_64510[464] = {
-    POINT(32, 0, 0, 1, 0),
-    POINT(0, 96, 32, 2, 0),
-    POINT(-32, 112, 0, 3, 0),
-    POINT(0, 0, -32, 4, 0),
-    POINT(32, 32, 0, 5, 0),
-    POINT(0, 64, 32, 1, 0),
-    POINT(32, 0, 32, 2, 0),
-    POINT(-64, 0, 0, 3, 0),
-    POINT(0, 112, -64, 4, 0),
-    POINT(64, 112, 0, 5, 0),
-    POINT(0, 96, 64, 1, 0),
-    POINT(-64, -32, 0, 2, 0),
-    POINT(0, -64, -64, 3, 0),
-    POINT(-64, 0, -64, 4, 0),
-    POINT(96, 0, 0, 5, 0),
-    POINT(0, 96, 96, 1, 0),
-    POINT(-96, 0, 0, 2, 0),
-    POINT(0, 112, -96, 3, 0),
-    POINT(96, 32, 0, 4, 0),
-    POINT(0, 96, 96, 5, 0),
-    POINT(96, 32, 96, 1, 0),
-    POINT(-112, 64, 0, 2, 0),
-    POINT(0, 0, -112, 3, 0),
-    POINT(112, 112, 0, 4, 0),
-    POINT(0, 0, 112, 5, 0),
-    POINT(-112, -112, 0, 1, 0),
-    POINT(0, -32, -112, 2, 0),
-    POINT(-112, 96, -112, 3, 0),
-    END_ENTRY
-};
+/* Typed definition is adjacent to its palette reader in train_effect_data.c. */
 
 unsigned char g_entries_646e0[240] = {
     POINT(0, 96, 32, 2, 0),

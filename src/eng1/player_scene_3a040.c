@@ -321,14 +321,7 @@ extern unsigned char g_player_palette_64270[];
 long g_effect_timer_64474 = 40;
 long g_effect_widths_64478[8] = {0, 100, 200, 350, -300, -200, -100, -400};
 extern EffectDescriptor g_effect_descriptor_644d0;
-SpawnPair g_spawn_offsets_644f8[6] = {
-    { 0, 0 },
-    { 56, 1 },
-    { 144, 2 },
-    { 32, 3 },
-    { 80, 5 },
-    { 192, 2 }
-};
+extern SpawnPair g_spawn_offsets_644f8[6];
 extern unsigned char g_entries_64510[];
 extern unsigned char g_entries_646e0[];
 extern unsigned char g_entries_647d0[];
@@ -519,7 +512,7 @@ void eng1_3a4a0(Actor *p)
 {
     dbg_printf("TTRAIN here\n");
     if (p->render_flags & 0x80000000) {
-        dbg_printf("TTRAIN training\n");
+        dbg_printf("TTRAIN raining\n");
         p->x = g_burst_origin_707e4->x + 0x200000;
         p->y = g_burst_origin_707e4->y + 0x200000;
         if (g_effect_timer_64474 < 0) {

@@ -1,0 +1,129 @@
+{
+  "scope": "Source-recovery evidence only. Independent references and strict equality are not granted.",
+  "base": "dd30e17aa1e087b375d5679ebfb464a93329843b",
+  "oracle": {
+    "path": "assets/pc/HERCULES/ENG1.DLL",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "entries": [
+    {
+      "id": "eng1.dispatch_local_11fc0",
+      "rva": "0x11fc0",
+      "size": 128,
+      "symbol": "_dispatch_local_11fc0",
+      "source": "src/eng1/setup_leaf_dependencies.c"
+    },
+    {
+      "id": "eng1.12040",
+      "rva": "0x12040",
+      "size": 1456,
+      "symbol": "_eng1_12040",
+      "source": "src/eng1/level_unit_10120.c"
+    },
+    {
+      "id": "eng1.native_code_target_014790",
+      "rva": "0x14790",
+      "size": 192,
+      "symbol": "_eng1_native_code_target_014790",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.native_code_target_014850",
+      "rva": "0x14850",
+      "size": 1024,
+      "symbol": "_eng1_native_code_target_014850",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.native_code_target_014c50",
+      "rva": "0x14c50",
+      "size": 160,
+      "symbol": "_eng1_native_code_target_014c50",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.native_code_target_014cf0",
+      "rva": "0x14cf0",
+      "size": 144,
+      "symbol": "_eng1_native_code_target_014cf0",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.native_code_target_014e10",
+      "rva": "0x14e10",
+      "size": 416,
+      "symbol": "_eng1_native_code_target_014e10",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.14d80",
+      "rva": "0x14d80",
+      "size": 96,
+      "symbol": "_eng1_14d80",
+      "source": "src/eng1/pickup_lift_unit_12620.c"
+    },
+    {
+      "id": "eng1.dispatch_local_15090",
+      "rva": "0x15090",
+      "size": 1392,
+      "symbol": "_dispatch_local_15090",
+      "source": "src/eng1/setup_source.c"
+    },
+    {
+      "id": "eng1.native_code_target_0015780",
+      "rva": "0x15780",
+      "size": 1408,
+      "symbol": "_eng1_native_code_target_0015780",
+      "source": "src/eng1/simulation_iteration.c"
+    },
+    {
+      "id": "eng1.dispatch_local_15d00",
+      "rva": "0x15d00",
+      "size": 2704,
+      "symbol": "_dispatch_local_15d00",
+      "source": "src/eng1/player_setup_continuation.c"
+    }
+  ],
+  "source_sha256": {
+    "src/eng1/pickup_lift_unit_12620.c": "962c5886580aa86ead9db98075dd111770d68dacbf1d23de72b128271fe098ea",
+    "src/eng1/simulation_iteration.c": "3355f7371735ce50210d113c9cdd4fff24e3d02fe21f3bb13896458dbad541b2",
+    "src/eng1/player_setup_continuation.c": "04ebc8f2d11ae0a3c12f4332bd187712faa995277c4389d1667b22424d17c16c",
+    "src/eng1/setup_source.c": "7f8021e3c2fc1e7d47dc5a23f65218751db906ea5a0da4b1f28b9b0c0b90a3fb",
+    "src/eng1/level_unit_10120.c": "ba0924d0b6b8d382968402ee20a2a208a4e4a3c9b592bd894c7522602eba469c",
+    "src/eng1/setup_leaf_dependencies.c": "931f703387a1b6c2679bd908837665da98921020cb8d61099bda24b63640221d"
+  },
+  "native_observations": {
+    "0x125f0": "Nine relocated jump entries at 0x125f0..0x12614 and 12-byte alignment; dispatch at 0x12424 belongs to 0x12040.",
+    "0x14e10": "Ten protected mode values (2,4,7,9,16,19,22,23,25,27) bypass 0x266a0; index map 0x14f94, slots 0x14f6c.",
+    "0x15d00": "52 negative opcodes, signed WORD timer/index, same-iteration command rewrite at -28, recursive restarts and live state reloads.",
+    "0x15780": "Separate 1408-byte entry, followed by 2704-byte interpreter at 0x15d00. Combined 4112-byte lead is two functions."
+  },
+  "behavioral": {
+    "case_count": 2321,
+    "failures": 0,
+    "comparison": "complete data/heap at every modeled call and return, ordered calls/arguments, defined EAX returns",
+    "ordered_machine_store_differences": {
+      "_eng1_native_code_target_014790": 288,
+      "_eng1_native_code_target_014c50": 288,
+      "_dispatch_local_15d00": 5,
+      "_dispatch_local_15090": 8
+    },
+    "services": "Explicit synthetic models; real callees and original host startup are outside this certificate.",
+    "excluded_inputs": "Null native descriptor roots at level slots 2,8,10; no source guards or replacement data added."
+  },
+  "peer_protection": {
+    "rows": 64,
+    "limits": "Two accepted and three diagnostic functions rename local labels at identical relative targets; reviewed repin still required."
+  },
+  "source_origins": {
+    "15780": "Reused velocity_q/c1 p34 canonical-key-local candidate; original PC checked anew.",
+    "15d00": "Reused velocity_q/q11 complete typed interpreter; current owner views and native signed comparisons audited anew.",
+    "hud": "Existing level/setup providers audited; panel view redirected to existing byte owner.",
+    "actors": "Same Actor and LiftRow layouts as native preceding lift siblings, independently checked against PC instructions and PSX NStype widths."
+  },
+  "limitations": [
+    "No production data definitions, placeholders or guessed capacities were added.",
+    "No first-party original OS module or host process was executed.",
+    "Ordinary compiler scheduling differs; matching and finite semantic evidence remain separate."
+  ]
+}

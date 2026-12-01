@@ -30,7 +30,8 @@ static const Eng1InitialReadLimit limits[] = {
     { g_eng1_initial_motion_066230, 0x66230UL, 6UL },
     { eng1_resource_byte_list_04fec0, 0x4fec0UL, 557UL },
     { eng1_resource_byte_list_050d88, 0x50d88UL, 167UL },
-    { &g_eng1_unreadable_initialized_identity_065750, 0x65750UL, 0UL }
+    { &g_eng1_unreadable_initialized_identity_065750, 0x65750UL,
+      sizeof(g_eng1_unreadable_initialized_identity_065750) }
 };
 
 void eng1_guard_initial_read(const void *base, unsigned long index,

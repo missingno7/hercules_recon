@@ -64,6 +64,9 @@ extern unsigned long g_configuration_dword_713bc;
 extern unsigned long g_context_default_dword_721a8;
 extern unsigned long g_context_default_dword_72190;
 
+/* Reuse the sole pipeline aggregate for its selected-byte member. */
+#include "../eng1/actor_pipeline_storage_views.h"
+
 void __cdecl frame_configuration_280f0(void)
 {
     ConfigurationRow72 *row;

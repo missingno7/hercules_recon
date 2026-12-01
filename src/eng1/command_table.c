@@ -31,12 +31,17 @@ int __cdecl initialize_command_table(unsigned long bytes,
     unsigned long index;
     unsigned long remaining;
     unsigned short *command;
+    unsigned short **slot;
 
     remaining = count;
     for (;;) {
-        for (index = 0; index < ENG1_COMMAND_SLOT_COUNT; ++index) {
-            if (!g_command_slot_storage_71320[index])
+        index = 0;
+        for (slot = g_command_slot_storage_71320;
+             slot < g_command_slot_storage_71320 + ENG1_COMMAND_SLOT_COUNT;
+             ++slot) {
+            if (!*slot)
                 break;
+            ++index;
         }
         if (index == ENG1_COMMAND_SLOT_COUNT)
             return 0;

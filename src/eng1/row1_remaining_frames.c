@@ -273,49 +273,10 @@ Eng1CommandPair g_eng1_row1_remaining_pair_066970[22] = {
 };
 
 /* RVA 0x66ef0: 4-byte command records through first native terminal. */
-Eng1CommandPair g_eng1_row1_remaining_pair_066ef0[10] = {
-    { 20, 2 },
-    { 21, 2 },
-    { 22, 2 },
-    { 23, 2 },
-    { 24, 2 },
-    { 25, 2 },
-    { 26, 2 },
-    { 27, 2 },
-    { 28, 2 },
-    { -4, 0 },
-};
 
 /* RVA 0x66f18: 4-byte command records through first native terminal. */
-Eng1CommandPair g_eng1_row1_remaining_pair_066f18[11] = {
-    { 20, 2 },
-    { 21, 2 },
-    { 22, 2 },
-    { 23, 2 },
-    { 24, 2 },
-    { 25, 2 },
-    { -40, 16455 },
-    { 26, 2 },
-    { 27, 2 },
-    { 28, 2 },
-    { -4, 0 },
-};
 
 /* RVA 0x66f48: 4-byte command records through first native terminal. */
-Eng1CommandPair g_eng1_row1_remaining_pair_066f48[12] = {
-    { 29, 2 },
-    { 30, 2 },
-    { 31, 2 },
-    { 32, 2 },
-    { 33, 2 },
-    { -40, 16456 },
-    { 34, 2 },
-    { 35, 2 },
-    { 36, 2 },
-    { 37, 2 },
-    { 37, 2 },
-    { -4, 0 },
-};
 
 /* RVA 0x686c8: 4-byte command records through first native terminal. */
 Eng1CommandPair g_eng1_row1_remaining_pair_0686c8[2] = {
@@ -582,54 +543,6 @@ void *g_eng1_row1_remaining_frames_0669c8[12] = {
 };
 
 /* Last relocated slot, then native null/index pair; alignment excluded. */
-void *g_eng1_row1_remaining_frames_066f78[46] = {
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f78 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f7c */
-    (void *)(g_eng1_row1_remaining_pair_066f48 + 0), /* RVA 0x66f80 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f84 */
-    (void *)(g_eng1_row1_remaining_pair_066f18 + 0), /* RVA 0x66f88 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f8c */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f90 */
-    (void *)(g_eng1_row1_remaining_pair_066f18 + 0), /* RVA 0x66f94 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f98 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66f9c */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fa0 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fa4 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fa8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fac */
-    (void *)(g_eng1_row1_remaining_pair_066f48 + 0), /* RVA 0x66fb0 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fb4 */
-    (void *)(g_eng1_row1_remaining_pair_066f48 + 0), /* RVA 0x66fb8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fbc */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fc0 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fc4 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fc8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fcc */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fd0 */
-    (void *)(g_eng1_row1_remaining_pair_066f48 + 0), /* RVA 0x66fd4 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fd8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fdc */
-    (void *)(g_eng1_row1_remaining_pair_066f18 + 0), /* RVA 0x66fe0 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fe4 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fe8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66fec */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66ff0 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66ff4 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66ff8 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x66ffc */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67000 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67004 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67008 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x6700c */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67010 */
-    (void *)(g_eng1_row1_remaining_pair_066f48 + 0), /* RVA 0x67014 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67018 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x6701c */
-    (void *)(g_eng1_row1_remaining_pair_066f18 + 0), /* RVA 0x67020 */
-    (void *)(g_eng1_row1_remaining_pair_066ef0 + 0), /* RVA 0x67024 */
-    0, /* RVA 0x67028 */
-    0, /* RVA 0x6702c */
-};
 
 /* Last relocated slot, then native null/index pair; alignment excluded. */
 void *g_eng1_row1_remaining_frames_068938[14] = {

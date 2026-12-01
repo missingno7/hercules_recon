@@ -25,16 +25,6 @@ typedef char eng1_setup_descriptor_row_is_24[
 typedef char eng1_setup_long_is_32[(sizeof(unsigned long) == 4) ? 1 : -1];
 typedef char eng1_setup_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 
-#define ENG1_READ_NORMAL_POOL() \
-    (*(void * volatile *)(void *)&g_normal_actor_pool)
-#define ENG1_READ_CONTEXT() \
-    (*(ResourceCallbackContext * volatile *)(void *)&g_engine_interface.context_004)
-#define ENG1_READ_COLLISION_CONTEXT() \
-    (*(eng1_setup_u8 * volatile *)(void *)&g_collision_context)
-
-/* The native body rereads this global pointer between several adjacent
- * stores.  Volatile qualifies this translation-unit view so those live loads
- * are preserved by the C compiler. */
 extern void *g_normal_actor_pool;        /* native 0x72860 */
 extern void *g_middle_actor_pool;                  /* native 0x73494 */
 extern void __cdecl initialize_middle_actor(void *actor);
@@ -51,13 +41,7 @@ extern void __cdecl eng1_native_code_target_002a290(void *actor);
 extern void *__cdecl eng1_native_code_target_0027d40(
     void *actor, unsigned long action);
 
-static ENG1_NORETURN void __cdecl eng1_candidate_missing(
-    unsigned long rva, const char *reason)
-{
-    eng1_incomplete_behavior(rva, reason);
-}
-
-/* Missing code is supplied only by the centralized transitional manifest. */
+/* Separate native dependency: no substitute implementation in this unit. */
 extern void __cdecl eng1_native_code_target_00374c0(void);
 
 /* Physical no-argument handler installed at table cell 10.  DWORD decrement
@@ -131,46 +115,45 @@ void __cdecl dispatch_local_15090(void)
     Eng1SetupDescriptorFields24 *descriptor;
     void *descriptor_root;
     unsigned long flags;
-    unsigned long row_count;
     int level;
     int subindex;
     unsigned long slot;
 
-    context = ENG1_READ_CONTEXT();
-    actor_at_entry = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
+    actor_at_entry = (eng1_setup_u8 *)g_normal_actor_pool;
 
 #include "setup_handler_assignments.inc"
 
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x22) = 0;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x24) = 0x80;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x26) =
         (flags & 0x200UL) ? 0xffU : 0U;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x28) =
         (flags & 0x400UL) ? 0xffU : 0U;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) =
         (flags & 0x800UL) ? 0xffU : 0U;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
     *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2c) =
         (flags & 0x1000UL) ? 0xffU : 0U;
 
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     if (((eng1_setup_u8 *)context)[0] == 9)
         *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) = 0;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     if (((eng1_setup_u8 *)context)[0] == 6 ||
         ((eng1_setup_u8 *)context)[0] == 7) {
         *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x26) = 0;
-        context = ENG1_READ_CONTEXT();
+        context = (ResourceCallbackContext *)g_engine_interface.context_004;
         *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x28) = 0;
-        context = ENG1_READ_CONTEXT();
+        context = (ResourceCallbackContext *)g_engine_interface.context_004;
         *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) = 0;
     }
 
@@ -186,7 +169,7 @@ void __cdecl dispatch_local_15090(void)
     initialize_middle_actor(g_eng1_setup_pointer_72018);
     initialize_middle_actor(g_eng1_setup_pointer_72164);
 
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     eng1_sim_state_72110 = 0;
     g_eng1_setup_dword_72014 = 0;
     eng1_sim_state_6feb4 = 0;
@@ -198,7 +181,7 @@ void __cdecl dispatch_local_15090(void)
 
     g_eng1_setup_dword_72118 = 0;
     g_eng1_setup_dword_72120 = 0;
-    actor = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     actor[0xec] = 0;
     g_eng1_setup_word_6ef74 = 0;
     g_eng1_setup_word_6ef78 = 0;
@@ -211,17 +194,17 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_word_6ef90 = 0;
     g_eng1_setup_word_6ef94 = 0;
     g_eng1_setup_dword_6efa0 = 0;
-    actor = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     *(unsigned long *)(void *)(actor + 0x4c) = 0;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     g_eng1_setup_dword_7216c = 0;
     g_eng1_setup_dword_6efac = 0;
     g_resource_transition_ticks_6efb0 = 0;
     g_eng1_setup_byte_6efb4 = 0;
     ((eng1_setup_u8 *)context)[5] = 0;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     ((eng1_setup_u8 *)context)[4] = 0;
-    actor = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     g_eng1_setup_word_72158 = 0;
     g_eng1_setup_dword_72114 = 0;
     g_eng1_setup_dword_6efa8 = 0;
@@ -235,38 +218,10 @@ void __cdecl dispatch_local_15090(void)
     initialize_normal_actor(actor);
     dispatch_local_15670();
 
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     level = (int)(signed char)((eng1_setup_u8 *)context)[0];
     subindex = (int)(signed char)((eng1_setup_u8 *)context)[1];
-    if (level < 0 || level > 11)
-        eng1_candidate_missing(0x5a69cUL,
-            "signed level root exceeds the measured 12-row descriptor prefix");
-    if (subindex < 0)
-        eng1_candidate_missing(0x5a69cUL,
-            "negative signed descriptor subindex precedes the measured prefix");
-
     descriptor_root = eng1_descriptor_rows_5a690[level].pointer_00c;
-    switch (level) {
-    case 0: row_count = 2; break;
-    case 1: row_count = 8; break;
-    case 2: row_count = 0; break;
-    case 3: row_count = 10; break;
-    case 4: row_count = 2; break;
-    case 5: row_count = 8; break;
-    case 6: row_count = 2; break;
-    case 7: row_count = 2; break;
-    case 8: row_count = 0; break;
-    case 9: row_count = 12; break;
-    case 10: row_count = 0; break;
-    case 11: row_count = 1; break;
-    default: row_count = 0; break;
-    }
-    if (descriptor_root == 0 || row_count == 0)
-        eng1_candidate_missing(0x5a69cUL,
-            "selected descriptor root has no source-owned child prefix");
-    if ((unsigned long)subindex >= row_count)
-        eng1_candidate_missing(0x5a69cUL,
-            "descriptor subindex exceeds the owned child-row prefix");
     descriptor = (Eng1SetupDescriptorFields24 *)
         ((eng1_setup_u8 *)descriptor_root + (unsigned long)subindex * 24UL);
 
@@ -293,49 +248,46 @@ void __cdecl dispatch_local_15090(void)
     g_camera_iterations_70cfd = 2;
     g_camera_flags_70d10 = 0x5e;
     g_eng1_setup_word_718e0 = 0;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     if (((eng1_setup_u8 *)context)[0] == 3)
         g_eng1_setup_word_718e0 = 0x2e1;
 
-    actor = (eng1_setup_u8 *)ENG1_READ_COLLISION_CONTEXT();
+    actor = (eng1_setup_u8 *)g_collision_context;
     *(eng1_setup_u16 *)(void *)(actor + 0x2e) = 1;
-    actor = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     actor[0x22] = 1;
     dispatch_local_16790();
 
-    actor = (eng1_setup_u8 *)ENG1_READ_NORMAL_POOL();
+    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     eng1_sim_state_72108 = 10;
     *(unsigned long *)(void *)(actor + 0x108) = 2;
-    context = ENG1_READ_CONTEXT();
+    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     level = (int)(signed char)((eng1_setup_u8 *)context)[0];
-    if (level < 0 || level > 8)
-        eng1_candidate_missing(0x55278UL,
-            "signed category index exceeds the measured nine-row prefix");
-    ((eng1_setup_u8 *)ENG1_READ_COLLISION_CONTEXT())[0x1c] =
+    ((eng1_setup_u8 *)g_collision_context)[0x1c] =
         g_eng1_setup_categories_55278[level][0];
 
     slot = (unsigned long)(eng1_sim_state_72108 & 0x7fffU);
     g_eng1_setup_handlers_72040[slot]();
 
-    actor = (eng1_setup_u8 *)ENG1_READ_COLLISION_CONTEXT();
+    actor = (eng1_setup_u8 *)g_collision_context;
     g_eng1_setup_dword_72180 = *(unsigned long *)(void *)(actor + 0xac);
     *(unsigned long *)(void *)(actor + 0x54) |= 0x00000600UL;
-    actor = (eng1_setup_u8 *)ENG1_READ_COLLISION_CONTEXT();
+    actor = (eng1_setup_u8 *)g_collision_context;
     *(eng1_setup_u16 *)(void *)(actor + 0x4a) = 0xe0;
     g_eng1_setup_word_7183c = 0;
     g_eng1_setup_word_71a12 = 0;
     g_eng1_setup_word_71a14 = 0;
     g_eng1_setup_word_71848 = 0;
     g_eng1_setup_word_7216a = 1;
-    (void)attach_actor(ENG1_READ_COLLISION_CONTEXT(), 0x2024);
+    (void)attach_actor(g_collision_context, 0x2024);
 
     actor = (eng1_setup_u8 *)eng1_native_code_target_0027d40(
-        ENG1_READ_COLLISION_CONTEXT(), 0xa007UL);
+        g_collision_context, 0xa007UL);
     if (actor != 0) {
         *(unsigned long *)(void *)(actor + 0x54) |= 0x04000605UL;
         *(eng1_setup_u16 *)(void *)(actor + 0x4a) = 0x80;
         *(eng1_setup_u16 *)(void *)(actor + 0x34) = 1;
-        actor = (eng1_setup_u8 *)ENG1_READ_COLLISION_CONTEXT();
+        actor = (eng1_setup_u8 *)g_collision_context;
         *(unsigned long *)(void *)(actor + 0x54) &= 0xff7fffffUL;
     }
 }

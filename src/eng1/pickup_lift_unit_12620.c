@@ -1326,3 +1326,235 @@ void eng1_native_code_target_0142d0(Actor *o)
         }
     }
 }
+
+/* Remaining lift/follow callbacks, native 0x14790..0x14fb0.
+ * Uses the same 10-byte placement rows and Actor view as the preceding lifts.
+ * The native 0x14e10 dispatch has nine separate labels with an empty body;
+ * their shared meaning is expressed by the grouped cases below. */
+extern LiftRow g_lift_rows_52e70[];
+/* Physical low-WORD view of the existing four-byte owner; no new storage. */
+extern unsigned char g_eng1_setup_cell_6ef9c[];
+extern unsigned short *g_configuration_dword_713bc;
+extern long g_eng1_dword_6ef14, g_eng1_dword_72178;
+extern Actor *g_frame_global_734f4;
+extern long g_camera_x_70ca0;
+extern unsigned long g_frame_global_70ce8;
+extern long g_lift_follow_y_target_6ef44;
+extern long g_lift_follow_x_6ef48, g_lift_follow_y_6ef4c, g_lift_follow_z_6ef54;
+extern unsigned short eng1_sim_state_72108;
+extern unsigned long g_eng1_setup_dword_72118;
+unsigned short grid_query_20d30(long x, long y, long z, int mode);
+void eng1_native_code_target_00266a0(unsigned long value, int command, int argument);
+
+void eng1_native_code_target_014790(Actor *o)
+{
+    o->sprite = 3;
+    o->unknown_11e = 3;
+    o->direction_z = 0xff;
+    o->direction_y = 0xff;
+    o->render_flags |= 0x10000000;
+    o->flags |= 0x140000;
+    o->unknown_0d8 = 7;
+    o->state = 1;
+    o->lifetime = 2;
+    o->unknown_0ed = 10;
+    o->motion_y_target = 0x60000;
+    o->motion_y_velocity = 0;
+    o->motion_y_unknown = 0x6000;
+    o->scale = 0x100;
+    o->delay = 0;
+    eng1_2a950(o, 0);
+    eng1_native_code_target_002a290(o);
+    o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+    o->motion_y_velocity = o->z;
+}
+
+void eng1_native_code_target_014850(Actor *o)
+{
+    long d;
+    o->render_flags &= ~0x30;
+    o->direction_x = g_frame_owner_72860->direction_x;
+    if (o->control_025 & 1) {
+        eng1_native_code_target_002a290(o);
+        if (!(o->control_025 & 1))
+            o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+        return;
+    }
+    if (o->delay == 1) {
+        if (g_eng1_setup_word_6ef98 == 0x2f)
+            o->delay = 2;
+        else if (g_eng1_setup_word_6ef98 == 0x30)
+            o->delay = 4;
+        else if (!g_eng1_setup_word_6ef98) {
+            eng1_native_code_target_002a290(o);
+            o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+            return;
+        } else {
+            d = g_lift_rows_52e70[0].x;
+            if (!g_frame_owner_72860->direction_x)
+                d = g_lift_rows_52e70[0].y;
+            d = (long)((unsigned long)d << 16);
+            o->y = (long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].y << 16)
+                - (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16) + g_frame_owner_72860->y;
+            o->angle_70 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_x;
+            o->angle_72 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_y;
+            o->saved_x = o->x;
+            o->angle_74 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_z;
+            if (g_frame_owner_72860->direction_x) {
+                o->x = ~(long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].x << 16)
+                    + d + g_frame_owner_72860->x;
+                o->angle_72 = ~o->angle_72 + 1;
+                o->angle_74 = ~o->angle_74 + 1;
+            } else {
+                o->x = (long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].x << 16)
+                    + d + g_frame_owner_72860->x;
+            }
+            o->angle_72 += (*(short *)(void *)g_eng1_setup_cell_6ef9c) >> 1;
+            if (eng1_14d80(o, 0x200000, 0, 7) && g_eng1_spatial_match_actor_6fedc != o)
+                o->x = o->saved_x;
+            return;
+        }
+    }
+    if (o->delay == 2) {
+        g_lift_sound_6ef60 = 0;
+        o->direction_z = 0xff;
+        o->direction_y = 0xff;
+        o->direction_x = g_frame_owner_72860->direction_x;
+        o->motion_x_target = 0x40000;
+        o->motion_x_velocity = 0x40000;
+        o->motion_x_unknown = 0x1000;
+        o->motion_y_target = 0x10000;
+        o->motion_y_velocity = 0x10000;
+        o->motion_y_unknown = 0x6000;
+        o->motion_y_rate = 0;
+        o->motion_z_velocity = 0;
+        o->motion_z_target = 0;
+        o->delay = 3;
+    }
+    if (o->delay == 3) {
+        if (o->angle_74 < 0) {
+            o->angle_74 += 2;
+            if (o->angle_74 > 0) o->angle_74 = 0;
+        }
+        if (o->angle_74 > 0) {
+            o->angle_74 -= 2;
+            if (o->angle_74 > 0x7f) o->angle_74 = 0;
+        }
+        o->y += (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+        o->saved_x = o->x;
+        if ((damped_contact_motion(o) & 1) && !g_lift_sound_6ef60) {
+            play_sound(0x4151, o);
+            g_lift_sound_6ef60 = 1;
+        }
+        if (damped_contact_motion(o) & 2) {
+            o->delay = 0;
+            o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+        } else {
+            o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
+            if (!o->direction_y) {
+                o->motion_y_target = 0xa0000;
+                o->motion_y_rate = 0x40000;
+                o->motion_y_unknown = 0;
+            }
+        }
+        if (eng1_14d80(o, 0x200000, 0, 7) && g_eng1_spatial_match_actor_6fedc != o)
+            o->x = o->saved_x;
+    }
+    if (o->delay == 4) {
+        o->direction_z = 0;
+        o->direction_y = 0xff;
+        o->direction_x = g_frame_owner_72860->direction_x;
+        o->motion_x_target = 0;
+        o->motion_x_velocity = 0;
+        o->motion_y_target = 0x10000;
+        o->motion_y_velocity = 0x10000;
+        o->motion_y_unknown = 0x3000;
+        o->motion_y_rate = 0;
+        o->motion_z_velocity = 0x80000;
+        o->motion_z_target = 0x80000;
+        o->motion_x_unknown = 0x2000;
+        o->motion_x_rate = 0;
+        o->delay = 3;
+    }
+}
+
+void eng1_native_code_target_014c50(Actor *o)
+{
+    o->sprite = 3;
+    o->unknown_11e = 3;
+    o->render_flags |= 0x10000000;
+    o->flags |= 0x140000;
+    o->unknown_0d8 = 7;
+    o->state = 1;
+    o->lifetime = 2;
+    o->unknown_0ed = 10;
+    o->direction_z = 0xff;
+    o->direction_y = 0xff;
+    o->motion_y_target = 0x60000;
+    o->motion_y_velocity = 0;
+    o->motion_y_unknown = 0x6000;
+    o->scale = 0x100;
+    eng1_2a950(o, 0);
+    o->delay = 0;
+}
+
+void eng1_native_code_target_014cf0(Actor *o)
+{
+    o->render_flags &= ~0x30;
+    if (o->delay == 1 && g_eng1_setup_word_6ef98) {
+        o->x = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].x << 16)
+            + g_frame_owner_72860->x;
+        o->y = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].y << 16)
+            + g_frame_owner_72860->y;
+        return;
+    }
+    eng1_native_code_target_002a290(o);
+}
+
+int eng1_14d80(Actor *p, long dx, long dy, int mode)
+{
+    unsigned short tile;
+    if (p->direction_x) dx = ~dx + 1;
+    tile = grid_query_20d30((p->x + dx) >> 16, (p->y + dy) >> 16, p->z >> 16, 0);
+    return (g_configuration_dword_713bc[tile] & (unsigned short)mode) != 0;
+}
+
+void eng1_native_code_target_014e10(Actor *o)
+{
+    if (!o->state && g_frame_owner_72860->x > o->x && g_frame_owner_72860->y > o->y) {
+        g_eng1_dword_6ef14 = 1;
+        g_frame_global_734f4 = o;
+        o->state = 1;
+        o->delay = 0;
+        g_lift_follow_x_6ef48 = 0;
+        g_lift_follow_y_6ef4c = 0;
+        g_lift_follow_z_6ef54 = -0x180000;
+    }
+    if (o->state != 1) return;
+    if (g_eng1_dword_72178) {
+        g_eng1_dword_72178 = 0;
+        switch (eng1_sim_state_72108) {
+        case 2: case 4: case 7: case 9: case 16: case 19:
+        case 22: case 23: case 25: case 27:
+            break;
+        default:
+            eng1_native_code_target_00266a0(g_eng1_setup_dword_72118, 0x22, 0);
+            break;
+        }
+    }
+    if (g_camera_x_70ca0 < (o->unknown_0d8 >> 16) + 0x50)
+        g_frame_global_70ce8 = g_camera_x_70ca0;
+    if (o->delay) {
+        g_lift_follow_y_6ef4c = ((0x3000000 - g_frame_owner_72860->y) >> 1) & 0xffff0000;
+    } else {
+        g_lift_follow_y_target_6ef44 = ((0x3000000 - g_frame_owner_72860->y) >> 1) & 0xffff0000;
+        if (g_lift_follow_y_target_6ef44 < 0) g_lift_follow_y_target_6ef44 = 0;
+        if (g_lift_follow_y_6ef4c >= g_lift_follow_y_target_6ef44)
+            o->delay = 1;
+        else
+            g_lift_follow_y_6ef4c += 0x20000;
+    }
+    o->x = g_lift_follow_x_6ef48 + g_frame_owner_72860->x;
+    o->y = g_frame_owner_72860->y + g_lift_follow_y_6ef4c;
+    o->z = g_frame_owner_72860->z + g_lift_follow_z_6ef54;
+}
