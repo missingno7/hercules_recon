@@ -98,7 +98,7 @@ extern eng1_u32 __cdecl eng1_native_code_target_002a9e0(Eng1CallbackActor *, eng
 extern void __cdecl eng1_native_code_target_00283e0(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_native_code_target_0026de0(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_native_code_target_0019b40(eng1_u32);
-extern void __cdecl eng1_native_code_target_001ab50(void);
+extern void __cdecl eng1_1ab50(void);
 extern void __cdecl eng1_native_code_target_0030290(eng1_u32, eng1_u32);
 extern int __cdecl eng1_native_code_target_0029c20(Eng1CallbackActor *);
 extern eng1_u32 __cdecl dispatch_local_2a170(long, long, long, int);
@@ -228,7 +228,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
                     ((eng1_u32)(eng1_u16)g_native_word_72168 ^ 0xffffffffUL) &
                     0x5f);
                 if (value != 0) {
-                    eng1_native_code_target_001ab50();
+                    eng1_1ab50();
                     if (actor->state_02a < 8) {
                         actor->progress_0ee -= value;
                         select_frame(actor, 0x0f);
@@ -319,7 +319,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
                     ((eng1_u32)(eng1_u16)g_native_word_72168 ^ 0xffffffffUL) &
                     0x5f);
                 if (value != 0) {
-                    eng1_native_code_target_001ab50();
+                    eng1_1ab50();
                     if (actor->state_02a < 8) {
                         actor->progress_0ee -= value;
                         select_frame(actor, 0x0f);

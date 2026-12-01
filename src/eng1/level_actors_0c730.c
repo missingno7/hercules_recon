@@ -542,11 +542,11 @@ unsigned char g_bob_profile_520a8[88] = {
     0
 };
 /* Sound/music bank loader state (0x6ef1c..0x6ef3c) and its initialized level selection (0x51690..). */
-extern int g_sfx_search_index_6ef1c;
-extern unsigned long g_sfx_file_size_6ef20;
+int g_sfx_search_index_6ef1c;
+unsigned long g_sfx_file_size_6ef20;
 extern int g_music_slot_6ef24;
-extern int g_sfx_replace_slot_6ef28;
-extern int g_sfx_bank_slot_6ef2c;
+int g_sfx_replace_slot_6ef28;
+int g_sfx_bank_slot_6ef2c;
 extern unsigned long g_music_file_size_6ef30;
 extern void *g_sfx_buffer_6ef34;
 extern int g_music_file_51690;

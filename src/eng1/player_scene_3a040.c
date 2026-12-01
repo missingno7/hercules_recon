@@ -317,8 +317,9 @@ typedef struct Callback8 {          /* 8-byte kind callbacks at g_configuration_
 
 extern short g_sine_table_5a848[];
 extern unsigned char g_player_palette_64270[];
-extern long g_effect_timer_64474;
-extern long g_effect_widths_64478[];
+/* Timer initial value and all eight choices are file-backed in ENG1. */
+long g_effect_timer_64474 = 40;
+long g_effect_widths_64478[8] = {0, 100, 200, 350, -300, -200, -100, -400};
 extern EffectDescriptor g_effect_descriptor_644d0;
 SpawnPair g_spawn_offsets_644f8[6] = {
     { 0, 0 },
@@ -345,8 +346,9 @@ extern long g_level_actors_6fe78[];
 extern unsigned short g_pipeline_word_6fec4;
 extern long g_script_index_6fff4;
 extern long g_spawn_phase_6fff8;
-extern long g_effect_width_707ec;
-extern long g_effect_width_target_707f0;
+/* Independent DWORD cells in the original loader-zero tail. */
+long g_effect_width_707ec;
+long g_effect_width_target_707f0;
 extern Callback8 *g_configuration_dword_7137c;
 
 void dbg_printf(const char *format, ...);

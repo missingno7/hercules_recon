@@ -1,0 +1,243 @@
+{
+  "scope": "ENG1 native access and typed source ownership review. Link deltas use a repaired scratch source projection.",
+  "base": "dd30e17aa1e087b375d5679ebfb464a93329843b",
+  "ledger_sha256": "6952fcc1b69b772e6d95ded4724b83bcbf9cdf2f98a645ad851db7305ca737ad",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "observations": {
+    "player_scene_3a040": {
+      "peers": {
+        "CODEGEN_SIMILAR": 19,
+        "FUNCTION_MATCH_RELOCATED": 95
+      },
+      "changes": [],
+      "storage": {
+        "_g_effect_timer_64474": {
+          "section": ".data",
+          "offset": 0,
+          "rva": "0x64474",
+          "extent": 4,
+          "file_equal": true,
+          "coff_zero": false
+        },
+        "_g_effect_widths_64478": {
+          "section": ".data",
+          "offset": 8,
+          "rva": "0x64478",
+          "extent": 32,
+          "file_equal": true,
+          "coff_zero": false
+        },
+        "_g_effect_width_707ec": {
+          "section": "COMMON",
+          "rva": "0x707ec",
+          "extent": 4,
+          "identity": {
+            "rva": 238715,
+            "size": 10,
+            "operand": 0,
+            "sha256": "92c31d5be97d454c9b8a658fd036a340171bdc4b5d02b5ab6f8dab23f09c180a"
+          },
+          "native_storage": {
+            "section": ".data",
+            "zero_start": 452608,
+            "zero_end": 476760,
+            "identity_rva": 238715
+          }
+        },
+        "_g_effect_width_target_707f0": {
+          "section": "COMMON",
+          "rva": "0x707f0",
+          "extent": 4,
+          "identity": {
+            "rva": 238494,
+            "size": 5,
+            "operand": 1,
+            "sha256": "0d0c06b78bef40ae81ff82ca5bdbc27a83fef3e2199c059264d63af9b5d1f83d"
+          },
+          "native_storage": {
+            "section": ".data",
+            "zero_start": 452608,
+            "zero_end": 476760,
+            "identity_rva": 238494
+          }
+        }
+      },
+      "contributions": [
+        {
+          "section": 2,
+          "name": ".data",
+          "size": 276,
+          "rva": null,
+          "rejection": "Contribution is absent from the native image"
+        },
+        {
+          "section": 12,
+          "name": ".data",
+          "size": 17,
+          "rva": null,
+          "rejection": "Contribution is absent from the native image"
+        },
+        {
+          "section": 13,
+          "name": ".data",
+          "size": 13,
+          "rva": 415304,
+          "rejection": null
+        },
+        {
+          "section": 54,
+          "name": ".data",
+          "size": 31,
+          "rva": 415320,
+          "rejection": null
+        }
+      ]
+    },
+    "level_actors_0c730": {
+      "peers": {
+        "FUNCTION_MATCH_RELOCATED": 52,
+        "CODEGEN_SIMILAR": 7
+      },
+      "changes": [],
+      "storage": {
+        "_g_sfx_search_index_6ef1c": {
+          "section": "COMMON",
+          "extent": 4
+        },
+        "_g_sfx_file_size_6ef20": {
+          "section": "COMMON",
+          "extent": 4
+        },
+        "_g_sfx_replace_slot_6ef28": {
+          "section": "COMMON",
+          "extent": 4
+        },
+        "_g_sfx_bank_slot_6ef2c": {
+          "section": "COMMON",
+          "extent": 4
+        }
+      }
+    },
+    "eng1_default_callbacks": {
+      "peers": {
+        "FUNCTION_MATCH_RELOCATED": 7
+      },
+      "changes": []
+    },
+    "sound_choice_1aba0": {
+      "peers": {
+        "FUNCTION_MATCH_RELOCATED": 1
+      },
+      "changes": [],
+      "new_function": {
+        "masked_equal": true,
+        "compiled_size": 80,
+        "target_size": 80,
+        "differing_bytes": 0,
+        "mismatch_regions": [],
+        "symbols": {
+          "_g_eng1_setup_word_72012": "0x72012",
+          "_g_normal_actor_pool": "0x72860",
+          "_play_sound": "0x6da0",
+          "_random_limit": "0x2c460"
+        },
+        "conflicts": [],
+        "unsupported": [],
+        "relocations": 7
+      }
+    }
+  },
+  "link_deltas": [
+    {
+      "family": "widths",
+      "before": 635,
+      "after": 631,
+      "removed": [
+        "_g_effect_timer_64474",
+        "_g_effect_width_707ec",
+        "_g_effect_width_target_707f0",
+        "_g_effect_widths_64478"
+      ],
+      "introduced": []
+    },
+    {
+      "family": "sound",
+      "before": 631,
+      "after": 629,
+      "removed": [
+        "_eng1_1ab50",
+        "_eng1_native_code_target_001ab50"
+      ],
+      "introduced": []
+    },
+    {
+      "family": "sfx",
+      "before": 629,
+      "after": 625,
+      "removed": [
+        "_g_sfx_bank_slot_6ef2c",
+        "_g_sfx_file_size_6ef20",
+        "_g_sfx_replace_slot_6ef28",
+        "_g_sfx_search_index_6ef1c"
+      ],
+      "introduced": []
+    }
+  ],
+  "sound_choice": {
+    "rva": 109392,
+    "size": 80,
+    "end": 109472,
+    "low_byte_mask": 24,
+    "rng_limit": 32768,
+    "unsigned_threshold": 16384,
+    "sounds": [
+      16,
+      36,
+      37
+    ],
+    "direct_native_call_sites": [
+      "0x1189",
+      "0x1459",
+      "0x9208",
+      "0x923f",
+      "0x416ce"
+    ],
+    "ownership": "Immediate predecessor to the same three-way selector at 0x1aba0. Both use the same two storage owners and two callees.",
+    "donor": "No exact cross-module twin in scripts/twins.py. The adjacent ENG1 selector supplies the source form."
+  },
+  "scene_width": {
+    "timer_anchor": "0x3a485, mov [0x10064474], 10",
+    "width_anchor": "0x3a3f8, DWORD indexed read; random_limit(8) and the next referenced root at 0x64498 bound all eight entries",
+    "initialized_interval": [
+      "0x64474",
+      "0x64498"
+    ],
+    "adjacent_root": "At 0x644ec a HIGHLOW points to the next root 0x64498. The descriptor at 0x644d0 has four pointer fixups and remains open.",
+    "extent_limits": "COFF offsets differ from native aggregate layout; equality is limited to complete typed object payloads."
+  },
+  "sfx_loader": {
+    "storage_sites": {
+      "0x6ef1c": [
+        "0xe757",
+        "0xe797"
+      ],
+      "0x6ef20": [
+        "0xe7dd",
+        "0xe7f3",
+        "0xe88c"
+      ],
+      "0x6ef28": [
+        "0xe74d",
+        "0xe76a",
+        "0xe85b"
+      ],
+      "0x6ef2c": [
+        "0xe866",
+        "0xe8de",
+        "0xe917"
+      ]
+    },
+    "limits": "Eight root relations in the bank loader; this package defines only four newly evidenced DWORD owners. Existing buffer owner is outside the active link projection."
+  }
+}

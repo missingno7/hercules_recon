@@ -9,6 +9,22 @@ extern void *g_normal_actor_pool;
 extern unsigned int __cdecl random_limit(int limit);
 extern void __cdecl play_sound(unsigned short id, void *owner);
 
+void __cdecl eng1_1ab50(void)
+{
+    unsigned int roll;
+
+    if ((*(unsigned char *)(void *)&g_eng1_setup_word_72012 & 0x18) != 0) {
+        play_sound(0x10, (void *)0);
+        return;
+    }
+
+    roll = random_limit(0x8000);
+    if (roll < 0x4000)
+        play_sound(0x24, g_normal_actor_pool);
+    else
+        play_sound(0x25, g_normal_actor_pool);
+}
+
 void __cdecl eng1_1aba0(void)
 {
     unsigned int roll;
