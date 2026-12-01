@@ -302,12 +302,14 @@ unsigned long __cdecl dispatch_local_15d00(void)
         case -45:
             child = ((PlayerActor *)g_collision_context)->child;
             if (child) {
+                unsigned char facing;
                 child->sprite = program[index].operand;
                 g_eng1_setup_dword_6efa0 = 5;
                 ((PlayerActor *)g_collision_context)->render_flags |= 0x800000;
                 child->render_flags = 0x4000605;
+                facing = ((PlayerActor *)g_collision_context)->facing;
                 child->category = 1;
-                child->render_flags |= ((PlayerActor *)g_collision_context)->facing & 0x10;
+                child->render_flags |= facing & 0x10;
                 if ((child->sprite == 0x1df || child->sprite == 0x1e0) &&
                     (((PlayerContext *)g_engine_interface.context_004)->level == 3 || ((PlayerContext *)g_engine_interface.context_004)->level == 1) &&
                     g_eng1_setup_word_718e0 &&

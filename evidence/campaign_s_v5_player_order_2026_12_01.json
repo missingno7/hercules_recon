@@ -1,0 +1,31 @@
+{
+  "target": "ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "id": "eng1.dispatch_local_15d00",
+  "rva": "0x15d00",
+  "size": 2704,
+  "native_instructions": "00016541 8b157c210710 mov edx, dword ptr [0x1007217c]\n00016547 8b5260 mov edx, dword ptr [edx + 0x60]\n0001654a 85d2 test edx, edx\n0001654c 0f841f010000 je 0x16671\n00016552 668b448802 mov ax, word ptr [eax + ecx*4 + 2]\n00016557 66894234 mov word ptr [edx + 0x34], ax\n0001655b a17c210710 mov eax, dword ptr [0x1007217c]\n00016560 c705a0ef061005000000 mov dword ptr [0x1006efa0], 5\n0001656a 8b6854 mov ebp, dword ptr [eax + 0x54]\n0001656d 0bee or ebp, esi\n0001656f 896854 mov dword ptr [eax + 0x54], ebp\n00016572 c7425405060004 mov dword ptr [edx + 0x54], 0x4000605\n00016579 8b0d7c210710 mov ecx, dword ptr [0x1007217c]\n0001657f 8a8194000000 mov al, byte ptr [ecx + 0x94]\n00016585 885a22 mov byte ptr [edx + 0x22], bl\n00016588 83e010 and eax, 0x10\n0001658b 0d05060004 or eax, 0x4000605\n00016590 894254 mov dword ptr [edx + 0x54], eax\n00016593 668b5234 mov dx, word ptr [edx + 0x34]\n00016597 6681fadf01 cmp dx, 0x1df\n0001659c 740b je 0x165a9\n0001659e 6681fae001 cmp dx, 0x1e0\n000165a3 0f85c8000000 jne 0x16671\n",
+  "before_source_sha256": "04ebc8f2d11ae0a3c12f4332bd187712faa995277c4389d1667b22424d17c16c",
+  "candidate_source_sha256": "019f33c3233197e320efbf7a2f179bbed1faac67ff82882565c193834c80bee0",
+  "input_case": {
+    "ordinal": 3,
+    "opcode": -45,
+    "operand": "0x1234",
+    "child": "collision + 0x72",
+    "facing": "0x10"
+  },
+  "first_final_divergence": {
+    "field": "collision+0xc6 (child+0x54 low byte)",
+    "native": "0x15",
+    "regressed": "0x05",
+    "fixed": "0x15"
+  },
+  "complete_flags": {
+    "native": "0x04000615",
+    "regressed": "0x04000605",
+    "fixed": "0x04000615"
+  },
+  "mechanism": "child+0x22 aliases collision+0x94; preserve the read before the category store",
+  "finite_scope": "8 original/source cases, 37 checks, plus one source mutation spy/7 checks; no full opcode or universal alias proof",
+  "acceptance": "Existing row remains RECONSTRUCTED; compiled size 2720 vs native extent 2704, no strict/masked acceptance"
+}
