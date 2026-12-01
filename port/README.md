@@ -55,7 +55,8 @@ pad collector. Use Up and Down to select a menu entry, Enter to activate it,
 and Escape to leave the Passwords screen. The native engine resolver reports
 an unavailable engine at the TITLE handoff.
 
-The windowed host sends ESF playback to the default SDL audio device. Pass
+The host mixes the reconstructed ESF playback lanes into 48 kHz stereo
+PCM and sends it through one SDL stream to the default playback device. Pass
 `--cd-cue <disc.cue>` to play the original CD audio from the single-image
 Hercules BIN/CUE layout. The disc image is opened read-only and streamed
 directly. The probe's deterministic scripts use the software audio clock.
@@ -159,3 +160,23 @@ An earlier stop retains the verified prefix and updates `eng1_init_path.json`.
 Windowed runs use Pillow to compare the SDL backbuffer captured before
 presentation with the integer-scaled CPU pixels, and compare the indexed
 frames and tick hashes with the headless pair.
+
+`--training-ticks 600 --training-pcm` writes `training.wav` in the paired
+capture directory. It records the same stereo mixer on the logical 33 ms
+clock, from the first Training dispatch through the interval following tick
+600. The capture checks both complete PCM streams before writing the WAV.
+
+`--sweep-seed 0x48455243` runs each TITLE level twice with a 3,000-tick target.
+The diagnostic uses Start Game for Training and enters later level passwords
+through SDL keys. The observer reads the password wheel's canonical state
+while TITLE handles the key presses and the resulting engine choice.
+Playroom and Nessus have separate context fixtures for the retained table
+entries. Repeat `--eng1-level` to rerun selected table indices.
+
+The sweep generates key changes with a private xorshift32 stream. It starts
+idle, then varies the cardinal direction and presses Jump, Sword, Punch,
+Power Punch and Weapon. A complete run checks that all nine controls reached
+the warm input packet. The ENG3 companion uses the reconstructed shared
+export and the selected canonical ENG3 code units in a separate diagnostic
+DLL. The sweep records the first boundary per level in `eng1_init_path.json`
+and exports the last published frame after a completed simulation tick.

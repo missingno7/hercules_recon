@@ -142,13 +142,14 @@ def invoke(command, log, *, allow_missing=False):
 
 
 def append_reach(report, result, folder, fingerprint, projection, names, scenario):
-    if result["title_handoff_state_sha256"] != report["title_handoff_state_sha256"]:
+    if "seed" not in result and result["title_handoff_state_sha256"] != report["title_handoff_state_sha256"]:
         raise ValueError("TITLE handoff hash changed during ENG1 bring-up")
     pass_name = folder.name
     reached = report["missing_reaches"]
     boundary = result.get("first_frame") or result["blocked_boundary"]
     if "training_ticks" in result and result["process_exit_status"] == "0x00000000":
-        boundary = {"kind": "training_complete", "tick": result["training_ticks"], "tick_hashes": result["tick_hashes"]}
+        boundary = {"kind": "sweep_complete" if "seed" in result else "training_complete",
+                    "tick": result["training_ticks"], "tick_hashes": result["tick_hashes"]}
     if boundary is not None:
         boundary = {**boundary, "probe": pass_name}
     for record in result["missing_reaches"]:
@@ -197,11 +198,20 @@ def main(args):
              for level in levels}
     if args.training_ticks is not None:
         cases = {"training_replay": None}
+    if args.sweep_seed is not None:
+        cases = {f"sweep_level_{row:02d}": row for row in (args.eng1_level or range(12))}
     basis = {path: sha256((ROOT / path).read_bytes()) for path in ("recovery.json", "config/eng1/sources.json")}
     binding_data = (OUTPUT_ROOT / "eng1_init_bindings.json").read_bytes()
     basis["eng1_init_bindings.json"] = sha256(binding_data)
     if args.training_ticks is not None:
         basis.update(training_target_ticks=args.training_ticks, compare_window=args.compare_window)
+    if args.sweep_seed is not None:
+        basis.update(sweep_seed=args.sweep_seed, sweep_target_ticks=args.sweep_ticks)
+        basis["config/eng3/sources.json"] = sha256((ROOT / "config/eng3/sources.json").read_bytes())
+        basis["port/instrumentation/startup_probe.c"] = sha256((ROOT / "port/instrumentation/startup_probe.c").read_bytes())
+        basis["port/title_host.c"] = sha256((ROOT / "port/title_host.c").read_bytes())
+    if args.training_pcm:
+        basis["training_pcm"] = True
     if not args.force:
         complete = {p.get("scenario", "primary") for p in passes
                     if p.get("projection_sha256", p.get("overlay_sha256")) == fingerprint
@@ -211,16 +221,21 @@ def main(args):
     if not cases:
         print(f"F1 overlay {fingerprint[:16]} already probed.")
         return
-    captures = OUTPUT_ROOT / ("eng1-round8" if args.training_ticks is not None else "eng1-round5")
+    if args.sweep_seed is not None or args.training_pcm:
+        captures = OUTPUT_ROOT / "eng1-round9"
+    else:
+        captures = OUTPUT_ROOT / ("eng1-round8" if args.training_ticks is not None else "eng1-round5")
     folder = captures / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
     folder.mkdir(parents=True, exist_ok=True)
     build = OUTPUT_ROOT / "build-eng1-loop"
     audit = folder / "link.log"
+    eng3_audit = folder / "eng3-link.log" if args.sweep_seed is not None and {2, 8, 10}.intersection(cases.values()) else None
     configure = [args.cmake, "--preset", "msvc-x86", "-B", str(build), "-DHERCULES_BUILD_ENG1_INIT_PROBE=ON",
                  f"-DHERCULES_ENG1_PROBE_OVERLAY={projection}", f"-DHERCULES_ENG1_GAP_LINK_LOG={audit}",
                  f"-DHERCULES_ENG1_PROBE_ALTERNATE_PANEL={'ON' if args.alternate_panel else 'OFF'}",
                  f"-DHERCULES_ENG1_L1_SELECTION={L1 / 'inputs/sources.json'}",
-                 f"-DHERCULES_ENG1_GAP_KINDS={L1 / 'link_baseline.json'}", "-DHERCULES_ENG1_GAP_BINDINGS="]
+                 f"-DHERCULES_ENG1_GAP_KINDS={L1 / 'link_baseline.json'}", "-DHERCULES_ENG1_GAP_BINDINGS=",
+                 f"-DHERCULES_ENG3_SWEEP_LINK_LOG={eng3_audit or ''}"]
     compile_target = [args.cmake, "--build", str(build), "--config", "RelWithDebInfo", "--target"]
     invoke(configure, folder / "configure.log")
     invoke([*compile_target, "hercules_eng1_probe_link_audit"], audit, allow_missing=True)
@@ -232,17 +247,47 @@ def main(args):
         save_json(bind_path, bindings)
         invoke([*configure, f"-DHERCULES_ENG1_GAP_BINDINGS={bind_path}"], folder / "configure-bindings.log")
     invoke([*compile_target, "hercules_eng1_probe"], folder / "build.log")
+    if eng3_audit:
+        invoke([*compile_target, "hercules_eng3_sweep_link_audit"], eng3_audit, allow_missing=True)
+        eng3_names = link_names(eng3_audit)
+        invoke([*compile_target, "hercules_eng3_diagnostic"], folder / "eng3-build.log")
     probe = build / "RelWithDebInfo/hercules_eng1_probe.exe"
-    for scenario, level in cases.items():
+    for scenario, row in cases.items():
         folder = captures / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
         folder.mkdir(parents=True, exist_ok=True)
-        steps = max(args.steps, args.training_ticks + 400) if args.training_ticks is not None else args.steps
-        result = capture_pair(probe, args.assets, steps, False, folder / "capture.json", level, args.training_ticks)
-        append_reach(report, result, folder, overlay_sha, projection, names, scenario)
+        if args.sweep_seed is not None:
+            # TITLE's dispatch skips Playroom (0) and routes case 4 to 5.
+            # Probe these retained table entries separately via the existing
+            # ENG1 context fixture. All other entries use TITLE's own choice.
+            level = row if row in (0, 4) else None
+            password = None if row in (0, 1, 4) else row
+            steps = min(10000, max(args.steps, args.sweep_ticks + 2500))
+            result = capture_pair(probe, args.assets, steps, False, folder / "capture.json",
+                                  level, args.sweep_ticks, seed=args.sweep_seed, password_level=password)
+        else:
+            level = row
+            steps = max(args.steps, args.training_ticks + 400) if args.training_ticks is not None else args.steps
+            result = capture_pair(probe, args.assets, steps, False, folder / "capture.json", level,
+                                  args.training_ticks, pcm=args.training_pcm)
+        eng3 = args.sweep_seed is not None and row in (2, 8, 10) and eng3_audit is not None
+        append_reach(report, result, folder, overlay_sha, projection, eng3_names if eng3 else names, scenario)
         passes[-1].update(projection_sha256=fingerprint, input_basis=basis,
-                          diagnostic_bindings=bindings, link_audit=str(audit.relative_to(OUTPUT_ROOT)))
-        save_json(path, report)
+                          diagnostic_bindings={} if eng3 else bindings,
+                          link_audit=str((eng3_audit if eng3 else audit).relative_to(OUTPUT_ROOT)))
         boundary = report["parallel_boundaries"][scenario] if scenario != "primary" else report["current_boundary"]
+        if args.sweep_seed is not None:
+            by_seed = report.setdefault("level_sweeps", {}).setdefault(result["seed"], {})
+            by_seed[str(row)] = {
+                "level": row, "selection_path": ("eng1_context_fixture" if level is not None else
+                                                 "title_password" if password is not None else "title_start_game"),
+                "title_selection": result["title_selection"], "ticks": result["training_ticks"],
+                "target_ticks": result["training_target_ticks"], "matching_runs": result["identical_runs"],
+                "sampled_button_mask": result["sampled_button_mask"],
+                "first_stop": None if result["process_exit_status"] == "0x00000000" else boundary,
+                "last_good_frame": result.get("last_good_frame"),
+                "capture": (folder / "capture.json").relative_to(OUTPUT_ROOT).as_posix(),
+            }
+        save_json(path, report)
         print(scenario, result["process_exit_status"], boundary, flush=True)
         if args.compare_window:
             window_dir = folder / "window"
@@ -284,6 +329,10 @@ if __name__ == "__main__":
     parser.add_argument("--training-ticks", type=int,
                         help="run the normal TITLE Start Game path through this many ENG1 simulation ticks")
     parser.add_argument("--compare-window", action="store_true", help="repeat Training with SDL presentation")
+    parser.add_argument("--training-pcm", action="store_true", help="export the paired 600-tick Training mix as WAV")
+    parser.add_argument("--sweep-seed", type=lambda value: int(value, 0),
+                        help="run the TITLE level table twice per level with this nonzero 32-bit seed")
+    parser.add_argument("--sweep-ticks", type=int, default=3000)
     parser.add_argument("--force", action="store_true", help="repeat the current drop after a host change")
     args = parser.parse_args()
     if args.training_ticks is not None and (not 1 <= args.training_ticks <= 9600 or
@@ -291,4 +340,11 @@ if __name__ == "__main__":
         parser.error("--training-ticks requires 1 through 9600 ticks on the normal Training path")
     if args.compare_window and args.training_ticks is None:
         parser.error("--compare-window requires --training-ticks")
+    if args.training_pcm and (args.training_ticks != 600 or args.compare_window):
+        parser.error("--training-pcm requires the headless --training-ticks 600 capture")
+    if args.sweep_seed is not None and (
+            not 1 <= args.sweep_seed <= 0xffffffff or not 1 <= args.sweep_ticks <= 8800 or
+            args.training_ticks is not None or args.include_training or args.alternate_panel or
+            any(level not in range(12) for level in args.eng1_level or [])):
+        parser.error("--sweep-seed requires a nonzero 32-bit seed, up to 8800 ticks, and optional TITLE level indices")
     main(args)

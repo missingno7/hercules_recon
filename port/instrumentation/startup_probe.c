@@ -11,6 +11,8 @@
 #ifdef HERCULES_TRACE_ENG1
 #include "eng1_probe_driver.h"
 #include "../../src/pc/host_warm_delivery.h"
+extern SDL_Scancode probe_title_password_key(int level);
+extern int g_2bb34, g_2bb38;
 #endif
 #include <inttypes.h>
 #include <stdio.h>
@@ -77,10 +79,11 @@ static void push_key(SDL_Scancode key, bool down)
            "\"args\":[[\"u32\",%u],[\"bool\",%s]],\"results\":[]}}\n", (unsigned int)key, down ? "true" : "false");
 }
 
-void probe_walk_controls(void)
+void probe_walk_controls(int password_level)
 {
     static SDL_Scancode held;
-    static enum { enter_menu, choose_passwords, leave_passwords, choose_start, wait_handoff } stage;
+    static enum { enter_menu, choose_passwords, leave_passwords, confirm_password,
+                  choose_start, wait_handoff } stage;
 
     if (process_phase(title_0f460) == 1)
         ++password_steps;
@@ -105,9 +108,22 @@ void probe_walk_controls(void)
         break;
     case leave_passwords:
         if (probe_passwords_visible()) {
-            held = SDL_SCANCODE_ESCAPE;
-            stage = choose_start;
+            if (password_level > 0) {
+                stage = confirm_password;
+            } else {
+                held = SDL_SCANCODE_ESCAPE;
+                stage = choose_start;
+            }
         }
+        break;
+    case confirm_password:
+#ifdef HERCULES_TRACE_ENG1
+        if (g_2bb34 && g_2bb38 == password_level) {
+            stage = choose_start;
+        } else {
+            held = probe_title_password_key(password_level);
+        }
+#endif
         break;
     case choose_start:
         if (process_phase(title_0f460) < 0 && probe_menu_interactive()) {
@@ -124,6 +140,55 @@ void probe_walk_controls(void)
 }
 
 #ifdef HERCULES_TRACE_ENG1
+static Uint32 advance_sweep_rng(Uint32 value)
+{
+    value ^= value << 13;
+    value ^= value >> 17;
+    return value ^ (value << 5);
+}
+
+void probe_eng1_seeded_controls(unsigned long tick, unsigned long seed)
+{
+    static const SDL_Scancode keys[] = {
+        SDL_SCANCODE_RIGHT, SDL_SCANCODE_LEFT, SDL_SCANCODE_UP, SDL_SCANCODE_DOWN,
+        SDL_SCANCODE_Z, SDL_SCANCODE_X, SDL_SCANCODE_C, SDL_SCANCODE_D, SDL_SCANCODE_S,
+    };
+    static Uint32 rng, next_direction, next_action;
+    static unsigned int direction, action, previous;
+    unsigned int buttons, i;
+
+    /* Separate xorshift32 stream. The engine's RNG state is untouched. */
+    if (tick == 1) {
+        rng = (Uint32)seed;
+        next_direction = 31;
+        next_action = 61;
+    }
+    if (tick == next_direction) {
+        unsigned int choice;
+        rng = advance_sweep_rng(rng);
+        choice = rng % 5;
+        direction = choice == 4 ? 0 : 1U << choice;
+        next_direction = (Uint32)tick + 12 + (rng >> 8) % 39;
+    }
+    if (tick == next_action) {
+        if (action) {
+            action = 0;
+            next_action = (Uint32)tick + 4 + (rng >> 16) % 16;
+        } else {
+            rng = advance_sweep_rng(rng);
+            action = 1U << (4 + rng % 5);
+            next_action = (Uint32)tick + 2 + (rng >> 8) % 8;
+        }
+    }
+    buttons = direction | action;
+    for (i = 0; i < sizeof(keys) / sizeof(keys[0]); ++i) {
+        unsigned int bit = 1U << i;
+        if ((buttons ^ previous) & bit)
+            push_key(keys[i], (buttons & bit) != 0);
+    }
+    previous = buttons;
+}
+
 void probe_eng1_training_controls(unsigned long tick)
 {
     /* Default virtual keys from EXE 0x36158 (host_startup_storage.c):
@@ -204,10 +269,11 @@ static int hash_bytes(void *sink, const void *bytes, size_t count)
 }
 
 static void report_module_state(const ResourceCallbackContext *context,
-                                const unsigned char *pad, const char *boundary, bool eng1, bool training)
+                                const unsigned char *pad, const char *boundary, const char *module, bool training)
 {
+    bool title = strcmp(module, "title") == 0;
     const struct replay_field common_fields[] = {
-        {"engine.module", REPLAY_ID, 0, eng1 ? "eng1" : "title"},
+        {"engine.module", REPLAY_ID, 0, module},
         {"engine.tick", REPLAY_U32, context->tick_038, NULL},
         {"input.packet_buttons_active_low", REPLAY_U16, pad ? pad[2] | (pad[3] << 8) : 0, NULL},
         {"input.packet_status", REPLAY_U8, pad ? pad[0] : 0, NULL},
@@ -223,7 +289,7 @@ static void report_module_state(const ResourceCallbackContext *context,
         {"rng.host.shared_second", REPLAY_U32, context->unknown_04c, NULL},
         {"title.menu.highlight", REPLAY_U32, g_2a030, NULL},
         {"title.menu.idle_ticks", REPLAY_I32, g_2a038, NULL},
-        {"title.menu.phase", REPLAY_I32, eng1 ? -1 : menu_phase(), NULL},
+        {"title.menu.phase", REPLAY_I32, title ? menu_phase() : -1, NULL},
         {"title.menu.subphase", REPLAY_I32, g_2a07c, NULL},
     };
     enum { common_count = sizeof(common_fields) / sizeof(common_fields[0]), training_count = 9 };
@@ -236,7 +302,7 @@ static void report_module_state(const ResourceCallbackContext *context,
     int success = 0;
 
     memcpy(fields, common_fields, sizeof(common_fields));
-    if (eng1)
+    if (!title)
         field_count -= 4; /* TITLE process and menu state */
     if (!pad) {
         memmove(fields + 2, fields + 5, (field_count - 5) * sizeof(fields[0]));
@@ -301,7 +367,7 @@ static void report_module_state(const ResourceCallbackContext *context,
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary)
 {
-    report_module_state(context, pad, boundary, false, false);
+    report_module_state(context, pad, boundary, "title", false);
 }
 
 #ifdef HERCULES_TRACE_ENG1
@@ -310,7 +376,15 @@ void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool 
     const HostInputPacketPrefix *packet = g_host_input_packet_68e78c;
     const unsigned char *pad = packet && packet->byte_000 == 0 && packet->byte_001 == 0x40
         ? (const unsigned char *)packet : NULL;
-    report_module_state(context, pad, training ? "eng1_training_tick" : "eng1_frame_state", true, training);
+    report_module_state(context, pad, training ? "eng1_training_tick" : "eng1_frame_state", "eng1", training);
+}
+
+void probe_report_eng3_tick_state(const ResourceCallbackContext *context)
+{
+    const HostInputPacketPrefix *packet = g_host_input_packet_68e78c;
+    const unsigned char *pad = packet && packet->byte_000 == 0 && packet->byte_001 == 0x40
+        ? (const unsigned char *)packet : NULL;
+    report_module_state(context, pad, "eng1_training_tick", "eng3", false);
 }
 #endif
 
@@ -323,6 +397,44 @@ static void print_hex(const unsigned char *data, size_t count)
         putchar(digits[data[i] & 15]);
     }
 }
+
+#ifdef HERCULES_TRACE_ENG1
+static struct {
+    unsigned long tick, ordinal;
+    unsigned char pixels[cpu_video_width * cpu_video_height], palette[256 * 3];
+} last_eng1_frame;
+
+void probe_remember_eng1_frame(unsigned long tick)
+{
+    unsigned long ordinal = cpu_video_frames();
+    if (ordinal == last_eng1_frame.ordinal)
+        return;
+    last_eng1_frame.tick = tick;
+    last_eng1_frame.ordinal = ordinal;
+    memcpy(last_eng1_frame.pixels, cpu_video_pixels(), sizeof(last_eng1_frame.pixels));
+    memcpy(last_eng1_frame.palette, cpu_video_palette(), sizeof(last_eng1_frame.palette));
+}
+
+void probe_report_last_eng1_frame(void)
+{
+    if (!last_eng1_frame.tick)
+        return;
+    printf("{\"frame_boundary\":\"eng1_last_good\",\"tick\":%lu,\"ordinal\":%lu,\"indexed\":\"",
+           last_eng1_frame.tick, last_eng1_frame.ordinal);
+    print_hex(last_eng1_frame.pixels, sizeof(last_eng1_frame.pixels));
+    fputs("\",\"palette_rgb\":\"", stdout);
+    print_hex(last_eng1_frame.palette, sizeof(last_eng1_frame.palette));
+    puts("\"}");
+    last_eng1_frame.tick = 0;
+}
+
+void probe_report_audio(const void *pcm, size_t bytes)
+{
+    fputs("{\"eng1_pcm_s16le\":\"", stdout);
+    print_hex(pcm, bytes);
+    puts("\"}");
+}
+#endif
 
 static void report_window(const char *boundary, SDL_Surface *surface)
 {

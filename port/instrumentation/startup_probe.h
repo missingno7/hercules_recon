@@ -10,7 +10,12 @@ void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary);
 #ifdef HERCULES_TRACE_ENG1
 void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool training);
+void probe_report_eng3_tick_state(const ResourceCallbackContext *context);
 void probe_eng1_training_controls(unsigned long tick);
+void probe_eng1_seeded_controls(unsigned long tick, unsigned long seed);
+void probe_remember_eng1_frame(unsigned long tick);
+void probe_report_last_eng1_frame(void);
+void probe_report_audio(const void *pcm, size_t bytes);
 void probe_report_presented(const char *boundary);
 #endif
 void probe_report_frame(const char *boundary);
@@ -18,7 +23,7 @@ void probe_report_input(unsigned long mask);
 void probe_report_sync(const char *prefix, const char *suffix, unsigned long requested, int result);
 unsigned long probe_script_input(void);
 bool probe_menu_interactive(void);
-void probe_walk_controls(void);
+void probe_walk_controls(int password_level);
 bool probe_passwords_visible(void);
 void probe_report_window(const char *boundary);
 void probe_report_engine(const char *site, const char *path, const char *suffix);

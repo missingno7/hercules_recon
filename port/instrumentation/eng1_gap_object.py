@@ -80,7 +80,7 @@ def link_names(log):
         names.add(name)
     counts = re.findall(r"LNK1120: (\d+) unresolved externals?", text)
     if not counts or len(names) != int(counts[-1]) or "error LNK2005" in text:
-        raise ValueError("expected one complete, duplicate-free ENG1 link failure")
+        raise ValueError("expected one complete, duplicate-free diagnostic link failure")
     return sorted(names)
 
 

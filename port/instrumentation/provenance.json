@@ -38,7 +38,14 @@
         "port/instrumentation/startup_probe.h",
         "src/eng1/actor_region.h",
         "src/eng1/player_unit_36030.c",
-        "src/eng1/camera.c"
+        "src/eng1/camera.c",
+        "port/cmake/Eng3SweepProbe.cmake",
+        "port/cmake/eng3_sources.py",
+        "port/instrumentation/title_password_probe.c",
+        "src/eng3/handlers_16240.cpp",
+        "src/eng3/interface_wrappers.c",
+        "src/eng3/actor_services_1e000.c",
+        "config/eng3/sources.json"
       ],
       "receipts": [
         {
@@ -66,7 +73,7 @@
           "limits": "Timed snapshots used distinct animation states and forced termination. This records neither a sealed startup handoff nor current execution authorization."
         }
       ],
-      "port_gap": "Source-built TITLE returns through scripted Exit and reaches ENG1 through the recorded menu switch. The isolated ENG1 diagnostic measures ordered stops and completes the 600-tick Training replay. Production ENG1 link closure and original-live comparison are open.",
+      "port_gap": "Source-built TITLE returns through scripted Exit and selects both engine exports through the original menu and password paths. Isolated ENG1 and ENG3 diagnostics record seeded level stops. Production engine link closure and original-live comparison are open.",
       "next_gate": "Compare a declared TITLE handoff and ordered service effects through the normal native startup path."
     },
     "timing": {
@@ -108,7 +115,9 @@
         "port/window_video.c",
         "port/window_video.h",
         "port/compat/host_units.py",
-        "src/pc/host_startup_storage.c"
+        "src/pc/host_startup_storage.c",
+        "port/instrumentation/title_password_probe.c",
+        "src/title/u0cc90.c"
       ],
       "receipts": [
         {
@@ -124,7 +133,7 @@
           "limits": "The sampler and COM effects are controlled. Normal message-loop and real devices remain open."
         }
       ],
-      "port_gap": "SDL keyboard events reach the canonical keyboard collector and warm packet dispatch. The Training tape confirms held and released Right, Jump and Sword bits. Joystick and catch-up sampling remain open.",
+      "port_gap": "SDL keyboard events reach the canonical keyboard collector and warm packet dispatch. The Training tape confirms held and released Right, Jump and Sword bits. Completed seeded replays check all nine movement and action inputs. Joystick and catch-up sampling remain open.",
       "next_gate": "Exercise both sampling sites with held inputs, release gating and skipped presentations."
     },
     "rng": {
@@ -284,7 +293,9 @@
         "src/pc/host_sound_decoder.c",
         "port/native_cd.c",
         "port/native_cd.h",
-        "src/pc/host_cd_startup.c"
+        "src/pc/host_cd_startup.c",
+        "port/audio_bank.h",
+        "port/instrumentation/capture_eng1_init.py"
       ],
       "receipts": [
         {
@@ -306,7 +317,7 @@
           "limits": "Static protocol evidence. Codec scheduling, live device effects and audiovisual output remain open."
         }
       ],
-      "port_gap": "Native ESF streams and read-only original CD sectors feed SDL playback. PCM comparison, optical drives and ETV decoding remain open.",
+      "port_gap": "The native ESF decoder feeds a clocked stereo mixer and SDL playback stream. The paired headless Training runs compare each PCM block, and the windowed probe counts submitted output frames. Original CD images supply their own read-only tracks. DirectSound sample parity, optical drives and ETV decoding remain open.",
       "next_gate": "Compare ordered request and status effects separately from optional PCM and movie image comparisons."
     },
     "profile_save": {
@@ -355,7 +366,7 @@
     "port/CMakeLists.txt": "ad9acfba41ec38c3704aa25d9c42cebb6cb5562faa89f210f6fff9d86f304d13",
     "port/asset_archive.c": "47cc4fcb6aa3c1d952349f51316e463ac5d7d8d8f814575d48396fe881d4439b",
     "port/asset_archive.h": "be0e13eeae16e7322afb931a16655a71ba1a0c18cb2d7e4eb66accf55fb34ceb",
-    "port/audio_bank.c": "9d19eb80cd5ec86eb1d2753ff929b75c7f8cce56b961b9b313b098309f8f543e",
+    "port/audio_bank.c": "e3d739fd32fada2c5c7ba3fbd4d8f2ff6ef7205a6aa985ef8b97a8884d471631",
     "port/compat/host_units.py": "1d0b1565245cde918a33fc446e4965cfe0d937e13cc78359698aadb8f4b74758",
     "port/compat/raster_unit.py": "934a6fda98a345beb921bfb2a2ca05671c962275362ad913abf162f451d79410",
     "port/compat/title_card_io.h": "0268300820f96e89be900ab51d81e038ff8b72b321a13a0a849efa53c3cb2ff4",
@@ -367,8 +378,8 @@
     "port/instrumentation/replay.py": "018fd5ccdbe9e1f505ad13356202735c81798f1b377927c3eb6359559ff7218a",
     "port/instrumentation/replay_state.c": "eec65258130220d9d0663ba48726d2b668b514478f10d8b38cbc0d6e3a7fc551",
     "port/instrumentation/replay_state.h": "9f677a7106fcbeffb2ebb9b6b47f157349d82f3be98d6020e4325c806e6668e6",
-    "port/instrumentation/startup_probe.c": "4e2383ef4e37c4532f9eb5811f25b7ddcc5459d090291268a44d5997d623c887",
-    "port/title_host.c": "b66129988c3e08d72c238524a24f168b14b5d028cac48562edf563a114f23e75",
+    "port/instrumentation/startup_probe.c": "69081a27e76a697c09685ae6383ce4837ec7b1b7b81949b5839a9877d148b003",
+    "port/title_host.c": "0b7753b2f1d95b862ac89a53905e1428d8ee7ea14fdc3ba35550599bff3a10cf",
     "renderer_contract/evidence/bootstrap_order.json": "ff1237e664d6779b400ec25dd9b7585f4db044bcf7a4c66888ac2fee08336832",
     "renderer_contract/evidence/composition_raster_phase20_replay.json": "0c55700a5dbaf3eea2a239758e1274eb2fc054172144bfb1cc758666768f67f7",
     "renderer_contract/evidence/eng1_resource_closure.json": "8ceb9c0d21bae16e290e2dcf006a917dc40c2de94f764b68035b1f3071f14712",
@@ -421,16 +432,16 @@
     "port/window_video.c": "772641b65a26efc9d13d267f2b3cf42e4ffae1f50477e7c5f60d293b32777d15",
     "port/window_video.h": "b90a0ff7bc34340353a1627d5a484dbd2b971f4664c1f52a864a92b6b5cc3d92",
     "src/pc/host_cd_startup.c": "0c39c6212f6e5357bc9e673fbde117c1d49d14c3654985021be2dcd883eac950",
-    "port/cmake/Eng1InitProbe.cmake": "53a1a8deb6640c2026bd9c8cc277ef73c39114afe9ed695bc203a5ae864bfbfc",
+    "port/cmake/Eng1InitProbe.cmake": "4b0262a4e148f899d9844215e7c9fbe04db9985a44aa6f02f3d7a70ecdc6d15a",
     "port/cmake/Eng1Sources.cmake": "2a044282f39db23e3ef3ad16b18f1cc7855c1535dde7f95b09700639bac959bf",
     "port/cmake/eng1_sources.py": "fc5c1b504fa927738cdb346faf3812ba1a8fd05abece73d6a5403669ebf18096",
-    "port/instrumentation/capture_eng1_init.py": "9698cb7f4bfcfbaa4eb6af0cc7d32855077e036b4fa768884ea730074785c411",
-    "port/instrumentation/eng1_diag_traps.c": "1876ccc9fc9766b186325b3bbae519ec3d3eeb8b8290392d5a01a50e82576a02",
-    "port/instrumentation/eng1_gap_object.py": "0668925ce121803c965ab76331e26308e9a2bfad76fbbce482ee9bf460ae839e",
-    "port/instrumentation/eng1_probe_driver.c": "9b55831ba9bdc7e07b6fa969e5cd3a3fcabf989c9738d9eb353c26bfc37b66c3",
-    "port/instrumentation/eng1_probe_driver.h": "33c239008c4d8a2372d896f9b963b0ea0c5c09fb9d5d95583c09fcb706b82bba",
+    "port/instrumentation/capture_eng1_init.py": "952cf4ae8b1027d0a457faf8da3b5ab48bc8bde5696f7f08aa265306bbcd067e",
+    "port/instrumentation/eng1_diag_traps.c": "61d3e4991933247ff6a9b85f81bcf3dd42c927a9abd6c67d6b88b7cac9ceebb7",
+    "port/instrumentation/eng1_gap_object.py": "55ad8be69a3b9231a9f91fae886b606c371d993ae5219354204fb8ce277b5e85",
+    "port/instrumentation/eng1_probe_driver.c": "05f59f091238fb4af1bce9026e37dd5bd8199c902f4013bd0e722f15537eb888",
+    "port/instrumentation/eng1_probe_driver.h": "304fcd41b2f23ec538483b85a8d4a537335d4b2fbb7f95b409b00c57853a3533",
     "port/compat/n2/forced.h": "2db0fb113d4571111c277c6bbbe704d387c1f6b51b18f0c096bcee905e795676",
-    "port/instrumentation/bring_up_eng1.py": "5b0de80c586b50ada6f3ffe904a7944335a574513aadab3a43a1af8e0b495461",
+    "port/instrumentation/bring_up_eng1.py": "06d6d6a7a47a3919b7fd7f179d3cd57fccdceca78a6de524b9d1fb7e7584ae7d",
     "src/pc/host_file_open_close.c": "bbe72d80de324943b3d05e4dfeeb77f9b5a3931c9ae1841afe8350c98223c749",
     "src/pc/host_sector_io.c": "58015138be5dada683de04342cb4970f43c0d14ebd6045af2de61a87a9d11dd7",
     "src/pc/host_graphics_06440.cpp": "443365f060c284b1b6585749acefac9be3320b6c0ce4ad24d05f64b5e924e2b0",
@@ -440,10 +451,19 @@
     "renderer_contract/hercules_staging.c": "d6c112e5ec5aecc095958292345ce03348ad267443efc2f9fb85fd64d1038d0b",
     "renderer_contract/hercules_sprite_geometry.c": "680ebba6b2bb09e71e4b7d03f9bc0e9f0b55835dc06b17375edfd477b2b1c07a",
     "renderer_contract/hercules_sprite_geometry.h": "46e8aa1711e9f158f54abe38c4bb2dbe4ad0c2ba66e6b1bb5394497a153612ea",
-    "port/instrumentation/startup_probe.h": "ff4c8cafaff3aea0fdd38d72c03311f2029b29b0a4c6a1594c5449399ec4da57",
+    "port/instrumentation/startup_probe.h": "d4e8808811f8b7d085971e12c58a20fc17a99f502f6c4b9a94bca2689dcd8193",
     "src/eng1/actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
     "src/eng1/player_unit_36030.c": "509a0349a6bc462c842bed75133431ae804ddd2c9fda45c5fa902eeb8a257a10",
     "src/eng1/camera.c": "7eed6fd9bee228fe1ffedc4e9982f184a8c340129f7c57499f84f5267ab08484",
-    "src/pc/host_startup_storage.c": "654dd90ddb9133cd45dfd434d347067082b4bd2772d4fa25b8e92071d7834c6e"
+    "src/pc/host_startup_storage.c": "654dd90ddb9133cd45dfd434d347067082b4bd2772d4fa25b8e92071d7834c6e",
+    "port/cmake/Eng3SweepProbe.cmake": "db257706354852d9c1ed373c9bc62ba874af7b42472ba95548e721538c6881a4",
+    "port/cmake/eng3_sources.py": "533919fdcf55634a13ac7d53b68e32c7ee6df536c8eed54b4491a46882ffac8f",
+    "port/instrumentation/title_password_probe.c": "ed5306d77644649ebdcf660580d41519c7e8db495b21c41c975eb27536a751f2",
+    "src/eng3/handlers_16240.cpp": "aee16b6f920b637f0f1f9e2f359e4a74bd71a91fd43aed1c0f55804a94c07393",
+    "src/eng3/interface_wrappers.c": "ccee95dcd60f0edf0a6ef34975d8678511c2c26b5879aa060fe2a4ea9628bc81",
+    "src/eng3/actor_services_1e000.c": "866d6d520a945c250b45d519e4e2f48c5c0bb4879a49e14ec38b950659657bd1",
+    "config/eng3/sources.json": "fc039f3392bdcce826de97ec514bd578c4e44aa119c39e0bd594f9eb31490e64",
+    "src/title/u0cc90.c": "b2a8aecac5c29ea111b3c16f243304e36b665520f4a645beb102b0fb28778b04",
+    "port/audio_bank.h": "c60c83d03ff25e8b8288fa01a3f39942897f9aa1aaf72910c6a717544abc4efa"
   }
 }

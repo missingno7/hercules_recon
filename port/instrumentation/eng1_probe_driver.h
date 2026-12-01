@@ -13,8 +13,10 @@ typedef struct Eng1TrainingState {
     long cruise, camera_x;
 } Eng1TrainingState;
 
-FARPROC eng1_probe_load(void);
+typedef void (__cdecl *Eng1StopObserver)(void);
+FARPROC eng1_probe_load(bool eng3, Eng1StopObserver observer);
 void eng1_probe_log_slot(unsigned int slot, const void *return_address);
+void eng1_probe_report_terminal_slot(void);
 bool eng1_probe_training_state(Eng1TrainingState *state);
 
 #endif

@@ -1,10 +1,13 @@
 #include "eng1_probe_driver.h"
+#ifndef HERCULES_ENG3_DIAGNOSTIC
 #include "../../src/eng1/actor_region.h"
+#endif
 #include <dbghelp.h>
 
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 enum { data_prefix = 4096, data_stride = 4096 + 65536 };
 #define GAP_STATUS_BASE 0xe1010000UL
@@ -20,7 +23,12 @@ static const struct Gap {
 extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];
 static HANDLE process;
 static bool symbols_ready;
+static Eng1StopObserver stop_observer;
+static bool reported_slots[250];
+static unsigned int last_slot;
+static uintptr_t last_return_address;
 
+#ifndef HERCULES_ENG3_DIAGNOSTIC
 extern Actor *g_normal_actor_pool;
 extern long g_player_cruise_707e8;
 extern long g_camera_x_70ca0;
@@ -38,6 +46,7 @@ __declspec(dllexport) bool __cdecl eng1_diag_training_state(Eng1TrainingState *s
     };
     return true;
 }
+#endif
 
 static void json_string(const char *text)
 {
@@ -87,16 +96,43 @@ static void print_caller(uintptr_t address)
     putchar('}');
 }
 
+static uintptr_t guard_caller(void)
+{
+    void *frames[32];
+    unsigned short count = CaptureStackBackTrace(0, 32, frames, NULL);
+    unsigned short i;
+    union {
+        SYMBOL_INFO symbol;
+        unsigned char bytes[sizeof(SYMBOL_INFO) + MAX_SYM_NAME];
+    } buffer = {0};
+    DWORD64 displacement;
+    if (!symbols_ready)
+        return 0;
+    buffer.symbol.SizeOfStruct = sizeof(buffer.symbol);
+    buffer.symbol.MaxNameLen = MAX_SYM_NAME;
+    for (i = 0; i + 1 < count; ++i) {
+        if (SymFromAddr(process, (uintptr_t)frames[i] - 1, &displacement, &buffer.symbol) &&
+            strcmp(buffer.symbol.Name, "eng1_incomplete_behavior") == 0)
+            return (uintptr_t)frames[i + 1] - 1;
+    }
+    return 0;
+}
+
 static _Noreturn void stop_at_gap(const struct Gap *gap, uintptr_t caller, bool data,
                                   const char *access, long offset)
 {
     DWORD status = GAP_STATUS_BASE + gap->id;
     printf("{\"eng1_missing\":{\"name\":\"%s\",\"kind\":\"%s\",\"first_reach_order\":1,\"status\":%lu,",
            gap->name, data ? "data" : "function", status);
+#ifdef HERCULES_ENG3_DIAGNOSTIC
+    fputs("\"module\":\"eng3\",", stdout);
+#endif
     print_caller(caller);
     if (access)
         printf(",\"access\":\"%s\",\"symbol_offset\":%ld", access, offset);
     puts("}}");
+    if (stop_observer)
+        stop_observer();
     fflush(stdout);
     ExitProcess(status);
 }
@@ -122,6 +158,17 @@ static LONG WINAPI on_data_access(EXCEPTION_POINTERS *exception)
     ULONG_PTR mode;
     uintptr_t caller;
 
+    /* src/eng1/incomplete.c deliberately raises this application exception
+     * on a measured source guard. Keep its failure status and avoid WER. */
+    if (stop_observer && record->ExceptionCode == 0xe0484731UL && record->NumberParameters == 2) {
+        printf("{\"eng1_source_guard\":{\"original_rva\":\"0x%lx\",",
+               (unsigned long)record->ExceptionInformation[0]);
+        print_caller(guard_caller());
+        puts("}}");
+        stop_observer();
+        fflush(stdout);
+        ExitProcess(record->ExceptionCode);
+    }
     if (record->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || record->NumberParameters < 2 ||
         address < begin || address >= end)
         return EXCEPTION_CONTINUE_SEARCH;
@@ -143,6 +190,20 @@ static LONG WINAPI on_data_access(EXCEPTION_POINTERS *exception)
                         (long)((address - begin) % data_stride) - data_prefix);
     }
     return EXCEPTION_CONTINUE_SEARCH;
+}
+
+static LONG WINAPI report_unhandled(EXCEPTION_POINTERS *exception)
+{
+    const EXCEPTION_RECORD *record = exception->ExceptionRecord;
+    printf("{\"eng1_process_exception\":{\"code\":%lu,", record->ExceptionCode);
+    print_caller((uintptr_t)record->ExceptionAddress);
+    if (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && record->NumberParameters >= 2 &&
+        record->ExceptionInformation[1] < 65536)
+        printf(",\"address\":\"0x%lx\"", (unsigned long)record->ExceptionInformation[1]);
+    puts("}}");
+    stop_observer();
+    fflush(stdout);
+    return EXCEPTION_EXECUTE_HANDLER;
 }
 
 __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
@@ -175,9 +236,34 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     return true;
 }
 
+static void report_slot(const char *event, unsigned int slot, uintptr_t return_address)
+{
+    printf("{\"%s\":{\"slot\":%u,\"offset\":\"0x%03x\",", event, slot, slot * 4);
+    print_caller(return_address - 1);
+    puts("}}");
+}
+
+__declspec(dllexport) void __cdecl eng1_diag_set_stop_observer(Eng1StopObserver observer)
+{
+    stop_observer = observer;
+    if (observer) {
+        SetErrorMode(SEM_NOGPFAULTERRORBOX | SEM_FAILCRITICALERRORS);
+        SetUnhandledExceptionFilter(report_unhandled);
+    }
+}
+
 __declspec(dllexport) void __cdecl eng1_diag_log_slot(unsigned int slot, const void *return_address)
 {
-    printf("{\"eng1_host_call\":{\"slot\":%u,\"offset\":\"0x%03x\",", slot, slot * 4);
-    print_caller((uintptr_t)return_address - 1);
-    puts("}}");
+    last_slot = slot;
+    last_return_address = (uintptr_t)return_address;
+    if (!stop_observer || !reported_slots[slot]) {
+        reported_slots[slot] = true;
+        report_slot("eng1_host_call", slot, last_return_address);
+    }
+}
+
+__declspec(dllexport) void __cdecl eng1_diag_report_terminal_slot(void)
+{
+    if (last_return_address)
+        report_slot("eng1_terminal_host_call", last_slot, last_return_address);
 }

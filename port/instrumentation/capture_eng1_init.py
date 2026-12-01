@@ -8,30 +8,44 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import wave
 
 from capture_title import HEIGHT, OUTPUT_ROOT, WIDTH, export_indexed_frame
 from replay import state_hash
 
 
-def capture(probe, assets, steps, windowed, level=None, training_ticks=None):
+def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
+            seed=None, password_level=None, pcm=False):
     args = [str(probe.resolve()), "--windowed" if windowed else "--headless",
             "--assets", str(assets.resolve()), "--script-walk", "--steps", str(steps)]
     if level is not None:
         args.extend(["--eng1-level", str(level)])
     if training_ticks is not None:
         args.extend(["--eng1-training-ticks", str(training_ticks)])
+    if seed is not None:
+        args.extend(["--eng1-sweep-seed", f"0x{seed:08x}"])
+    if password_level is not None:
+        args.extend(["--eng1-password-level", str(password_level)])
+    if pcm:
+        args.append("--eng1-pcm")
     timeout = steps if windowed else 120 if training_ticks is not None else 30
     run = subprocess.run(args, capture_output=True, timeout=timeout, check=False)
     records = [json.loads(line) for line in run.stdout.splitlines()]
     engine_start = next((index + 1 for index, record in enumerate(records) if "eng1_traps_armed" in record), len(records))
-    handoff = next((record for record in records if record.get("boundary") == "eng1_handoff"), None)
+    handoff = next((record for record in records if record.get("boundary") in
+                    {"eng1_handoff", "eng3_handoff"}), None)
     armed = [record["eng1_traps_armed"] for record in records if "eng1_traps_armed" in record]
     missing = [record["eng1_missing"] for record in records if "eng1_missing" in record]
     calls = [record["eng1_host_call"] for record in records if "eng1_host_call" in record]
+    terminal_call = next((record["eng1_terminal_host_call"] for record in records
+                          if "eng1_terminal_host_call" in record), calls[-1] if calls else None)
     returns = [record["eng1_dispatch_return"] for record in records if "eng1_dispatch_return" in record]
     frames = [record for record in records if record.get("frame_boundary") == "eng1_complete_frame"]
     frame_states = [record for record in records if record.get("boundary") == "eng1_frame_state"]
     level_record = next((record["eng1_probe_level"] for record in records if "eng1_probe_level" in record), None)
+    selection = next((record["title_level_selection"] for record in records if "title_level_selection" in record), None)
+    guard = next((record["eng1_source_guard"] for record in records if "eng1_source_guard" in record), None)
+    exception = next((record["eng1_process_exception"] for record in records if "eng1_process_exception" in record), None)
     reads = []
     for record in records[engine_start:]:
         event = record.get("event", {})
@@ -40,12 +54,15 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None):
             reads.append({"path": path, "requested_bytes": event["args"][1][1], "result": event["results"][0][1]})
     status = run.returncode & 0xFFFFFFFF
     error = run.stderr.decode("utf-8", errors="replace").splitlines()
-    if len(armed) != 1 or handoff is None:
+    if (len(armed) != 1 or handoff is None) and (seed is None or status == 0):
         raise ValueError(f"probe did not enter the armed ENG1 path (0x{status:08x}): {error[-5:]}")
-    if state_hash(sorted(handoff["state"]), handoff["state"]) != handoff["state_sha256"]:
+    if handoff and state_hash(sorted(handoff["state"]), handoff["state"]) != handoff["state_sha256"]:
         raise ValueError("TITLE handoff state is inconsistent with the n4 encoder")
-    if level is not None and (level_record is None or level_record["forced"] != level):
+    if level is not None and (seed is None or armed) and (level_record is None or level_record["forced"] != level):
         raise ValueError("ENG1 probe did not publish the requested level fixture")
+    if seed is not None and armed and not level_record and (
+            selection is None or selection["level"] != (password_level or 1)):
+        raise ValueError("TITLE reached an unexpected level")
     boundary = None
     if missing:
         if len(missing) != 1 or missing[0]["status"] != status or missing[0]["first_reach_order"] != 1 or frames:
@@ -60,13 +77,26 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None):
     elif status != 0:
         final = error[-1] if error else ""
         slot = re.fullmatch(r"TITLE host: unimplemented host slot (\d+) \(\+0x[0-9a-f]+\)", final)
-        if slot and calls and calls[-1]["slot"] == int(slot[1]):
-            boundary = {"kind": "host_slot", **calls[-1], "message": final}
+        member = re.fullmatch(r"TITLE host: archive: Archive member missing: (.+)", final)
+        if guard:
+            boundary = {"kind": "source_guard", "name": guard["original_rva"], **guard, "message": final}
+        elif exception:
+            boundary = {"kind": "process_exception", **exception, "message": final}
+        elif slot and terminal_call and terminal_call["slot"] == int(slot[1]):
+            boundary = {"kind": "host_slot", **terminal_call, "message": final}
+        elif slot:
+            boundary = {"kind": "host_slot", "slot": int(slot[1]), "message": final}
+        elif seed is not None and member:
+            boundary = {"kind": "archive_member", "name": member[1],
+                        "caller": terminal_call["caller"] if terminal_call else None, "message": final}
+        elif selection and selection["module"] == "eng3":
+            boundary = {"kind": "module", "name": "ENG3.DLL!PC_DLLEngineMain", "original_rva": "0x1f830",
+                        "caller": {"name": "host_engine_resolve"}, "message": final}
         else:
             boundary = {"kind": "runtime_stop", "message": final,
-                        "last_host_call": calls[-1] if calls else None}
-    result = {"title_handoff_state_sha256": handoff["state_sha256"],
-              "trap_inventory": armed[0], "engine_host_calls": calls,
+                        "last_host_call": terminal_call}
+    result = {"title_handoff_state_sha256": handoff["state_sha256"] if handoff else None,
+              "trap_inventory": armed[0] if armed else {}, "engine_host_calls": calls,
               "archive_reads": reads,
               "completed_dispatches": returns, "missing_reaches": missing,
               "process_exit_status": f"0x{status:08x}", "blocked_boundary": boundary,
@@ -74,9 +104,10 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None):
               "level_fixture": level_record}
     if training_ticks is not None:
         states = [record for record in records if record.get("boundary") == "eng1_training_tick"]
+        module = selection["module"] if selection else "eng1"
         for tick, record in enumerate(states, 1):
             state = record["state"]
-            if (state["engine.module"] != "eng1" or state["engine.tick"] != tick or
+            if (state["engine.module"] != module or (seed is None and state["engine.tick"] != tick) or
                     state_hash(sorted(state), state) != record["state_sha256"]):
                 raise ValueError(f"invalid ENG1 Training state at tick {tick}")
         if status == 0 and len(states) != training_ticks:
@@ -94,11 +125,35 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None):
                                       if record.get("window_boundary", "").startswith("eng1_tick_")]
         result["training_key_events"] = [record["event"]["args"] for record in records[engine_start:]
                                          if record.get("event", {}).get("site") == "input.script_key"]
-        checkpoints = sorted({30, 60, 120, 300, training_ticks} & set(range(1, len(states) + 1)))
+        checkpoints = [] if seed is not None else sorted(
+            {30, 60, 120, 300, training_ticks} & set(range(1, len(states) + 1)))
         labels = [f"eng1_tick_{tick}" for tick in checkpoints]
         if ([record["frame_boundary"] for record in result["training_frames"]] != labels or
                 [record["window_boundary"] for record in result["training_windows"]] != (labels if windowed else [])):
             raise ValueError("ENG1 Training capture checkpoints disagree with the completed tick prefix")
+        if seed is not None:
+            sampled = 0
+            for record in states:
+                pad = record["state"].get("input.packet_buttons_active_low", 0xffff)
+                sampled |= 0xffff ^ pad
+            if status == 0 and training_ticks >= 3000 and sampled & 0xf8f0 != 0xf8f0:
+                raise ValueError(f"seeded input did not reach all nine controls: sampled 0x{sampled:04x}")
+            result.update(seed=f"0x{seed:08x}", title_selection=selection,
+                          sampled_button_mask=f"0x{sampled:04x}",
+                          slot_observation="first call per slot with a terminal caller")
+            result["last_good_frame"] = next((record for record in records
+                                             if record.get("frame_boundary") == "eng1_last_good"), None)
+            for record in missing:
+                record["tick"] = len(states) + 1
+            if boundary:
+                boundary["tick"] = len(states) + 1 if armed else None
+    if pcm:
+        blocks = [bytes.fromhex(record["eng1_pcm_s16le"]) for record in records if "eng1_pcm_s16le" in record]
+        if status == 0 and len(blocks) != training_ticks:
+            raise ValueError("PCM block count disagrees with the completed tick sequence")
+        if any(len(block) != 1584 * 4 for block in blocks):
+            raise ValueError("PCM block has an invalid 33 ms sample-frame extent")
+        result["pcm"] = b"".join(blocks)
     return result
 
 
@@ -126,11 +181,13 @@ def compare_window_frames(frames, windows, directory):
     return receipts
 
 
-def capture_pair(probe, assets, steps, windowed, output, level=None, training_ticks=None):
+def capture_pair(probe, assets, steps, windowed, output, level=None, training_ticks=None, *,
+                 seed=None, password_level=None, pcm=False):
     output = output.resolve()
     if not output.is_relative_to(OUTPUT_ROOT):
         raise ValueError(f"output must be under {OUTPUT_ROOT}")
-    runs = [capture(probe, assets, steps, windowed, level, training_ticks) for _ in range(2)]
+    runs = [capture(probe, assets, steps, windowed, level, training_ticks,
+                    seed=seed, password_level=password_level, pcm=pcm) for _ in range(2)]
     if runs[0] != runs[1]:
         raise ValueError("ordered ENG1 prefix differs between runs")
     result = {"mode": "windowed" if windowed else "headless", "identical_runs": len(runs), **runs[0]}
@@ -151,8 +208,8 @@ def capture_pair(probe, assets, steps, windowed, output, level=None, training_ti
         result["training_checkpoints"] = []
         result["training_ticks"] = len(states)
         hashes = output.with_name("tick_hashes.json")
-        tape = [[record["state"]["engine.tick"], record["state_sha256"],
-                 record["state"].get("input.packet_buttons_active_low")] for record in states]
+        tape = [[tick, record["state_sha256"], record["state"].get("input.packet_buttons_active_low")]
+                for tick, record in enumerate(states, 1)]
         tape_bytes = (json.dumps(tape, indent=2) + "\n").encode("ascii")
         hashes.write_bytes(tape_bytes)
         result["tick_hashes"] = {"file": hashes.name, "sha256": hashlib.sha256(tape_bytes).hexdigest(),
@@ -167,6 +224,29 @@ def capture_pair(probe, assets, steps, windowed, output, level=None, training_ti
             })
         if windowed:
             result["window_checkpoints"] = compare_window_frames(frames, windows, output.parent)
+        if seed is not None:
+            last = result.pop("last_good_frame")
+            if last:
+                tick = last["tick"]
+                if not 1 <= tick <= len(states):
+                    raise ValueError("last-good frame has no completed state")
+                stem = output.parent / "eng1_last_good"
+                digest = export_indexed_frame(last, stem)
+                result["last_good_frame"] = {
+                    "tick": tick, "ordinal": last["ordinal"],
+                    "png": stem.with_suffix(".png").name, "palette": stem.with_suffix(".rgb").name,
+                    "indexed_and_palette_sha256": digest, **states[tick - 1],
+                }
+    if pcm:
+        samples = result.pop("pcm")
+        wav = output.with_name("training.wav")
+        with wave.open(str(wav), "wb") as stream:
+            stream.setparams((2, 2, 48000, 0, "NONE", "not compressed"))
+            stream.writeframes(samples)
+        result["audio_capture"] = {"file": wav.name, "sample_rate_hz": 48000, "channels": 2,
+                                   "sample_frames": len(samples) // 4,
+                                   "pcm_sha256": hashlib.sha256(samples).hexdigest(),
+                                   "wav_sha256": hashlib.sha256(wav.read_bytes()).hexdigest()}
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result
 

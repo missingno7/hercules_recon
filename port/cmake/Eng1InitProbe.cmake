@@ -83,7 +83,11 @@ add_title_host(hercules_eng1_probe)
 set_target_properties(hercules_eng1_probe PROPERTIES EXCLUDE_FROM_ALL TRUE)
 target_sources(hercules_eng1_probe PRIVATE
     instrumentation/startup_probe.c instrumentation/replay_state.c instrumentation/traced_slots.c
-    instrumentation/eng1_probe_driver.c "${HERCULES_ROOT}/src/pc/host_engine_dispatch.c")
+    instrumentation/eng1_probe_driver.c instrumentation/title_password_probe.c
+    "${HERCULES_ROOT}/src/pc/host_engine_dispatch.c")
 target_compile_definitions(hercules_eng1_probe PRIVATE HERCULES_TRACE_BOOT=1 HERCULES_TRACE_ENG1=1)
 target_link_libraries(hercules_eng1_probe PRIVATE bcrypt)
 add_dependencies(hercules_eng1_probe hercules_eng1_diagnostic)
+if(HERCULES_ENG3_SWEEP_LINK_LOG)
+    include("${CMAKE_CURRENT_LIST_DIR}/Eng3SweepProbe.cmake")
+endif()

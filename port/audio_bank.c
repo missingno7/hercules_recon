@@ -1,34 +1,45 @@
 #include <SDL3/SDL.h>
 #include <math.h>
 #include <string.h>
+#include "audio_bank.h"
 #include "native_cd.h"
 #include "../src/pc/host_sound_bank.h"
 #include "../src/pc/host_sound_decoder_tables.h"
 #include "../src/pc/host_sound_startup.h"
 
-enum { bank_count = 1200, lanes_per_bank = 4, voice_count = 24 };
+enum {
+    bank_count = 1200, lanes_per_bank = 4, voice_count = 24,
+    mix_rate = 48000, mix_channels = 2, mix_chunk_frames = 256,
+    gain_scale = 65536
+};
 
 typedef struct AudioLane {
-    SDL_AudioStream *stream;
-    SDL_AudioStream *right_stream;
-    int cursor;
-    unsigned int remainder;
+    unsigned int cursor, phase;
+    int left_gain, right_gain;
     bool playing;
 } AudioLane;
 
 typedef struct AudioBank {
     SDL_AudioSpec format;
     void *pcm;
-    void *stereo_pcm;
-    int bytes;
+    unsigned int bytes;
     AudioLane lanes[lanes_per_bank];
 } AudioBank;
 
-/* A bank owns decoded PCM shared by its four playback lanes. The headless
- * host drains mono streams with the software clock. */
+/* A bank owns the canonical decoder output. The software clock advances
+ * the four lanes and one stereo mix feeds either SDL or the probe sink. */
 static AudioBank banks[bank_count];
 static unsigned long logical_audio_ms;
 static SDL_AudioDeviceID audio_device;
+static SDL_AudioStream *mix_stream;
+#ifdef HERCULES_TRACE_ENG1
+static void (*capture_mix)(const void *, size_t);
+static unsigned long submitted_frames;
+/* One block is the maximum quantum used by the direct host drive. */
+enum { capture_frames = mix_rate * 33 / 1000 };
+static Sint16 captured_mix[capture_frames * mix_channels];
+static unsigned int captured_frames;
+#endif
 extern unsigned long g_host_audio_channel_ids_799848[24];
 extern unsigned long g_host_audio_channel_cursors_7998a8[24];
 extern unsigned char g_host_sound_loop_flags_698a18[1200];
@@ -49,14 +60,13 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     HostSoundHeaderPrefix *header = &g_host_sound_header_699838;
     signed char *compressed;
     short *decoded;
-    unsigned int lane, i;
+    unsigned int i;
     unsigned long bytes;
     bool narrow;
     int file;
     int decoder_state = 0;
 
-    /* EXE 0xf3d0, host_sound_bank.cpp. Decode the actual ESF payload via
-     * EXE 2410 and create four independent SDL streams for the bank. */
+    /* EXE 0xf3d0, host_sound_bank.cpp. Decode the ESF payload via EXE 2410. */
     if (index >= bank_count || banks[index].pcm)
         return;
     SDL_snprintf(name, sizeof(name), g_host_sound_filename_format, (long)index);
@@ -79,43 +89,13 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     bank = &banks[index];
     narrow = (header->flags & 0xff00) != 0;
     bank->pcm = decoded;
-    bank->bytes = (int)(narrow ? bytes / 2 : bytes);
+    bank->bytes = (unsigned int)(narrow ? bytes / 2 : bytes);
     bank->format = (SDL_AudioSpec){narrow ? SDL_AUDIO_U8 : SDL_AUDIO_S16LE, 1,
                                    (int)(header->rate_word & 0xffff)};
     if (narrow) {
         unsigned char *pcm = bank->pcm;
         for (i = 0; i < bytes / 2; ++i)
             pcm[i] = (unsigned char)(127 - (decoded[i] >> 8));
-    }
-    for (lane = 0; lane < lanes_per_bank; ++lane) {
-        AudioLane *voice = &bank->lanes[lane];
-        SDL_AudioSpec format = bank->format;
-        if (audio_device)
-            format.channels = 2;
-        voice->stream = SDL_CreateAudioStream(&format, &format);
-        if (!voice->stream)
-            archive_fatal(SDL_GetError());
-        if (audio_device) {
-            const int left[] = {0, -1}, right[] = {-1, 1};
-            voice->right_stream = SDL_CreateAudioStream(&format, &format);
-            if (!voice->right_stream || !SDL_SetAudioStreamInputChannelMap(voice->stream, left, 2) ||
-                !SDL_SetAudioStreamInputChannelMap(voice->right_stream, right, 2) ||
-                !SDL_BindAudioStream(audio_device, voice->stream) ||
-                !SDL_BindAudioStream(audio_device, voice->right_stream))
-                archive_fatal(SDL_GetError());
-        }
-    }
-    if (audio_device) {
-        size_t width = SDL_AUDIO_BYTESIZE(bank->format.format);
-        const unsigned char *mono = bank->pcm;
-        unsigned char *stereo = SDL_malloc(2 * bank->bytes);
-        if (!stereo)
-            archive_fatal(SDL_GetError());
-        bank->stereo_pcm = stereo;
-        for (i = 0; i < (unsigned int)bank->bytes; i += width) {
-            memcpy(stereo + 2 * i, mono + i, width);
-            memcpy(stereo + 2 * i + width, mono + i, width);
-        }
     }
     g_host_sound_bank_counters_698ed8[index] = 0;
     g_host_sound_loop_flags_698a18[index] = (unsigned char)header->flags;
@@ -169,10 +149,20 @@ void initialize_headless_audio(void)
 
 bool open_native_audio_device(void)
 {
+    const SDL_AudioSpec format = {SDL_AUDIO_S16LE, mix_channels, mix_rate};
     if (!SDL_InitSubSystem(SDL_INIT_AUDIO))
         return false;
-    audio_device = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, NULL);
-    return audio_device != 0;
+    audio_device = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &format);
+    if (!audio_device)
+        return false;
+    mix_stream = SDL_CreateAudioStream(&format, &format);
+    if (mix_stream && SDL_BindAudioStream(audio_device, mix_stream))
+        return true;
+    SDL_DestroyAudioStream(mix_stream);
+    SDL_CloseAudioDevice(audio_device);
+    mix_stream = NULL;
+    audio_device = 0;
+    return false;
 }
 
 bool mount_native_cd(const char *cue_path)
@@ -185,8 +175,11 @@ bool mount_native_cd(const char *cue_path)
 void close_native_audio_device(void)
 {
     native_cd_close();
+    SDL_DestroyAudioStream(mix_stream);
     if (audio_device)
         SDL_CloseAudioDevice(audio_device);
+    mix_stream = NULL;
+    audio_device = 0;
 }
 
 static AudioLane *voice_lane(unsigned long id)
@@ -196,26 +189,71 @@ static AudioLane *voice_lane(unsigned long id)
     return bank < bank_count && lane < lanes_per_bank && banks[bank].pcm ? &banks[bank].lanes[lane] : NULL;
 }
 
-static void queue_lane(AudioBank *bank, AudioLane *lane)
+static int sample_at(const AudioBank *bank, unsigned int cursor)
 {
-    if (lane->right_stream) {
-        if (!SDL_PutAudioStreamData(lane->stream, bank->stereo_pcm, 2 * bank->bytes) ||
-            !SDL_PutAudioStreamData(lane->right_stream, bank->stereo_pcm, 2 * bank->bytes) ||
-            !SDL_FlushAudioStream(lane->stream) || !SDL_FlushAudioStream(lane->right_stream))
-            archive_fatal(SDL_GetError());
-    } else if (!SDL_PutAudioStreamData(lane->stream, bank->pcm, bank->bytes) || !SDL_FlushAudioStream(lane->stream)) {
-        archive_fatal(SDL_GetError());
-    }
-    lane->playing = true;
-    lane->cursor = 0;
+    if (bank->format.format == SDL_AUDIO_U8)
+        return (((const unsigned char *)bank->pcm)[cursor] - 128) * 256;
+    return ((const Sint16 *)bank->pcm)[cursor / sizeof(Sint16)];
 }
 
-void advance_headless_audio(unsigned int elapsed_ms)
+static void mix_lane(const AudioBank *bank, AudioLane *lane, bool loops, int *mix, unsigned int frames)
 {
-    unsigned int bank_id, voice;
-    unsigned char scratch[512];
-    bool visited[bank_count][lanes_per_bank] = {{false}};
+    unsigned int frame;
+    unsigned int width = SDL_AUDIO_BYTESIZE(bank->format.format);
+    /* Cursor stays in decoded source bytes for EXE F820. Integer phase
+     * advances independently of SDL device requests and callback threads. */
+    for (frame = 0; frame < frames && lane->playing; ++frame) {
+        int sample = sample_at(bank, lane->cursor);
+        mix[frame * 2] += (sample * lane->left_gain) / gain_scale;
+        mix[frame * 2 + 1] += (sample * lane->right_gain) / gain_scale;
+        lane->phase += (unsigned int)bank->format.freq;
+        lane->cursor += (lane->phase / mix_rate) * width;
+        lane->phase %= mix_rate;
+        if (lane->cursor >= bank->bytes) {
+            if (loops)
+                lane->cursor %= bank->bytes;
+            else {
+                lane->cursor = bank->bytes;
+                lane->playing = false;
+            }
+        }
+    }
+}
 
+static void mix_block(unsigned int frames)
+{
+    unsigned int voice, i;
+    int mix[mix_chunk_frames * mix_channels] = {0};
+    Sint16 pcm[mix_chunk_frames * mix_channels];
+    bool visited[bank_count][lanes_per_bank] = {{false}};
+    for (voice = 0; voice < voice_count; ++voice) {
+        unsigned long id = g_host_audio_channel_ids_799848[voice];
+        AudioLane *lane = voice_lane(id);
+        unsigned int bank_id = id >> 16;
+        if (!lane || !lane->playing)
+            continue;
+        if (visited[bank_id][id & 0xffff])
+            continue;
+        visited[bank_id][id & 0xffff] = true;
+        mix_lane(&banks[bank_id], lane, g_host_sound_loop_flags_698a18[bank_id] != 0, mix, frames);
+    }
+    for (i = 0; i < frames * mix_channels; ++i)
+        pcm[i] = (Sint16)SDL_clamp(mix[i], -32768, 32767);
+    if (mix_stream && !SDL_PutAudioStreamData(mix_stream, pcm, (int)(frames * mix_channels * sizeof(*pcm))))
+        archive_fatal(SDL_GetError());
+#ifdef HERCULES_TRACE_ENG1
+    if (mix_stream)
+        submitted_frames += frames;
+    if (capture_mix) {
+        memcpy(captured_mix + captured_frames * mix_channels, pcm, frames * mix_channels * sizeof(*pcm));
+        captured_frames += frames;
+    }
+#endif
+}
+
+void advance_native_audio(unsigned int elapsed_ms)
+{
+    unsigned int frames = elapsed_ms * (mix_rate / 1000);
     logical_audio_ms += elapsed_ms;
     native_cd_pump();
     if (g_exe_96e62c && logical_audio_ms - g_exe_96e624 >=
@@ -223,54 +261,33 @@ void advance_headless_audio(unsigned int elapsed_ms)
          (g_exe_96e620 & 255) - (g_exe_96e61c & 255)) * 1000)
         /* EXE 0x9cd0, host_cd_timer.c. Repeat the requested range. */
         host_cd_play_9e60(g_exe_96e61c, g_exe_96e620);
-    for (voice = 0; voice < voice_count; ++voice) {
-        unsigned long id = g_host_audio_channel_ids_799848[voice];
-        AudioLane *lane = voice_lane(id);
-        AudioBank *bank;
-        unsigned int samples, remaining;
-        if (!lane || !lane->playing)
-            continue;
-        bank_id = id >> 16;
-        if (visited[bank_id][id & 0xffff])
-            continue;
-        visited[bank_id][id & 0xffff] = true;
-        bank = &banks[bank_id];
-        if (lane->right_stream) {
-            int queued = SDL_GetAudioStreamQueued(lane->stream);
-            int right_queued = SDL_GetAudioStreamQueued(lane->right_stream);
-            if (queued < 0 || right_queued < 0)
-                archive_fatal(SDL_GetError());
-            queued = SDL_max(queued, right_queued);
-            lane->cursor = bank->bytes - queued / 2;
-            if (queued == 0) {
-                if (g_host_sound_loop_flags_698a18[bank_id])
-                    queue_lane(bank, lane);
-                else
-                    lane->playing = false;
-            }
-            continue;
-        }
-        samples = (unsigned int)bank->format.freq * elapsed_ms + lane->remainder;
-        lane->remainder = samples % 1000;
-        remaining = (samples / 1000) * SDL_AUDIO_BYTESIZE(bank->format.format);
-        while (remaining && lane->playing) {
-            unsigned int wanted = remaining < sizeof(scratch) ? remaining : sizeof(scratch);
-            int read = SDL_GetAudioStreamData(lane->stream, scratch, (int)wanted);
-            if (read < 0)
-                archive_fatal(SDL_GetError());
-            if (!read && lane->cursor < bank->bytes)
-                archive_fatal("SDL audio stream ended before its decoded extent");
-            remaining -= (unsigned int)read;
-            lane->cursor += read;
-            if (read == 0 || lane->cursor >= bank->bytes) {
-                if (g_host_sound_loop_flags_698a18[bank_id])
-                    queue_lane(bank, lane);
-                else
-                    lane->playing = false;
-            }
-        }
+#ifdef HERCULES_TRACE_ENG1
+    captured_frames = 0;
+    if (capture_mix && frames > capture_frames)
+        archive_fatal("audio capture quantum exceeds one engine step");
+#endif
+    while (frames) {
+        unsigned int chunk = SDL_min(frames, mix_chunk_frames);
+        mix_block(chunk);
+        frames -= chunk;
     }
+#ifdef HERCULES_TRACE_ENG1
+    if (capture_mix && captured_frames)
+        capture_mix(captured_mix, captured_frames * mix_channels * sizeof(*captured_mix));
+#endif
 }
+
+#ifdef HERCULES_TRACE_ENG1
+void native_audio_capture(void (*observe)(const void *, size_t))
+{
+    capture_mix = observe;
+}
+
+unsigned long native_audio_submitted_frames(void)
+{
+    return submitted_frames;
+}
+#endif
 
 void __cdecl host_audio_poll_f820(void)
 {
@@ -312,15 +329,13 @@ short __cdecl host_0f940(unsigned int bank)
     /* EXE 0xf940, host_sound_voice_0f7c0.cpp. F900 owns voice selection. */
     if (bank >= bank_count || !banks[bank].pcm ||
         (!g_registry_config[14] && !g_host_sound_loop_flags_698a18[bank]))
-        archive_fatal("TITLE sound needs a loaded ESF bank and an available voice");
+        return -1;
     voice = host_0f900();
     if (voice < 0)
-        archive_fatal("TITLE sound voice pool is full");
+        return -1;
     lane = g_host_sound_bank_counters_698ed8[bank];
-    if (!SDL_SetAudioStreamGain(banks[bank].lanes[lane].stream, 0.00001f) ||
-        (banks[bank].lanes[lane].right_stream &&
-         !SDL_SetAudioStreamGain(banks[bank].lanes[lane].right_stream, 0.00001f)))
-        archive_fatal(SDL_GetError());
+    banks[bank].lanes[lane].left_gain = 0;
+    banks[bank].lanes[lane].right_gain = 0;
     g_host_audio_channel_ids_799848[voice] = (bank << 16) | lane;
     if (g_registry_config[14])
         g_host_sound_channel_lanes_79e408[voice] = (short)lane;
@@ -333,21 +348,17 @@ static void apply_lane_levels(AudioLane *lane, long packed)
     /* FB10 returns centibels. DirectSound pan attenuates the farther side. */
     int pan = (short)(packed >> 16);
     int volume = (short)packed;
-    int left = lane->right_stream ? volume - SDL_max(pan, 0) : volume;
+    int left = volume - SDL_max(pan, 0);
     int right = volume + SDL_min(pan, 0);
-    if (!SDL_SetAudioStreamGain(lane->stream, (float)pow(10.0, left / 2000.0)) ||
-        (lane->right_stream && !SDL_SetAudioStreamGain(lane->right_stream, (float)pow(10.0, right / 2000.0))))
-        archive_fatal(SDL_GetError());
+    lane->left_gain = (int)(gain_scale * pow(10.0, SDL_min(left, 0) / 2000.0) + 0.5);
+    lane->right_gain = (int)(gain_scale * pow(10.0, SDL_min(right, 0) / 2000.0) + 0.5);
 }
 
 static void stop_lane(AudioLane *lane)
 {
-    if ((lane->stream && !SDL_ClearAudioStream(lane->stream)) ||
-        (lane->right_stream && !SDL_ClearAudioStream(lane->right_stream)))
-        archive_fatal(SDL_GetError());
     lane->playing = false;
     lane->cursor = 0;
-    lane->remainder = 0;
+    lane->phase = 0;
 }
 
 void __cdecl audio_native_fa10(int bank, short voice)
@@ -388,9 +399,10 @@ void __cdecl host_0fbf0(int bank, short voice, short left, short right)
         /* EXE 0xfbf0, host_sound_voice_0f7c0.cpp. Creation and Play are
          * separate. Start the deferred buffer only on the first update. */
         if (g_registry_config[14] && g_host_sound_channel_lanes_79e408[voice] != -1) {
-            AudioBank *sample = &banks[id >> 16];
-            if (!lane->playing)
-                queue_lane(sample, lane);
+            if (!lane->playing) {
+                lane->cursor = 0;
+                lane->playing = true;
+            }
             g_host_sound_channel_lanes_79e408[voice] = -1;
         }
     } else if ((unsigned int)bank < bank_count && banks[bank].pcm) {
@@ -401,23 +413,15 @@ void __cdecl host_0fbf0(int bank, short voice, short left, short right)
     }
 }
 
-/* EXE 0xf710, src/pc/audio_bank_release.cpp. Destruction of an SDL stream
- * replaces Stop/Release. The reserved index 824 is kept for ordinary resets. */
+/* EXE 0xf710, src/pc/audio_bank_release.cpp. The reserved index 824 is
+ * kept for ordinary resets. Mix output already submitted remains queued. */
 void __cdecl cleanup_native_f710(unsigned int bank)
 {
-    unsigned int lane;
     AudioBank *sample;
     if (bank >= bank_count || (bank == 824 && g_audio_cleanup_iteration_flag == 0))
         return;
     sample = &banks[bank];
-    for (lane = 0; lane < lanes_per_bank; ++lane) {
-        if (sample->lanes[lane].stream)
-            SDL_DestroyAudioStream(sample->lanes[lane].stream);
-        if (sample->lanes[lane].right_stream)
-            SDL_DestroyAudioStream(sample->lanes[lane].right_stream);
-    }
     SDL_free(sample->pcm);
-    SDL_free(sample->stereo_pcm);
     memset(sample, 0, sizeof(*sample));
 }
 
