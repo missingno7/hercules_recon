@@ -21,9 +21,13 @@ struct Actor {
     Actor *attachment;
     unsigned char unknown_60[0x70 - 0x60];
     short speed, step;
-    unsigned char unknown_74[0x98 - 0x74];
+    unsigned char unknown_74[0x96 - 0x74];
+    unsigned char direction_z;
+    unsigned char unknown_97;
     short unknown_98;
-    unsigned char unknown_9a[0xd8 - 0x9a];
+    unsigned char unknown_9a[0xcc - 0x9a];
+    long z_max_acting, z_acc_acting;
+    unsigned char unknown_d4[4];
     long unknown_d8, unknown_dc, unknown_e0;
     unsigned char unknown_e4[0x116 - 0xe4];
     short unknown_116;
@@ -100,7 +104,7 @@ int eng3_01190(int start, PendingActionGroupView *group, int end, int radius)
     if (end - start > 0) {
         Actor **other = &group->entries[start + 1];
         int remaining = end - start;
-        short difference[6];
+        short difference[3];
 
         do {
             Actor *a = group->entries[start];
@@ -297,4 +301,50 @@ void eng3_01880(void)
 {
     if (*g_engine_interface.context_004 == 8)
         eng3_03610();
+}
+
+/* ENG3 0x1260/0x1300, adjacent to the existing proximity/vector family.
+ * The native tests use signed WORD deltas and the other actor's signed Z. */
+void eng3_01260(Actor *actor, Actor *other)
+{
+    short delta[3];
+    vec_diff_fixed_1420((const int *)actor, (const int *)other, delta);
+    if (delta[2] > -128 && delta[2] < 128 &&
+        delta[0] > -128 && delta[0] < 850) {
+        if (other->z <= 0) {
+            actor->state = 2;
+            actor->z_acc_acting = 0x8000;
+            actor->z_max_acting = 0x70000;
+            if (delta[0] > 0)
+                actor->direction_z = 0;
+        } else {
+            actor->state = 4;
+            actor->z_acc_acting = 0x8000;
+            actor->z_max_acting = 0x70000;
+            if (delta[0] > 0)
+                actor->direction_z = 0xff;
+        }
+    }
+}
+
+void eng3_01300(Actor *actor, Actor *other)
+{
+    short delta[3];
+    vec_diff_fixed_1420((const int *)actor, (const int *)other, delta);
+    if (delta[2] > -74 && delta[2] < 74 &&
+        delta[0] > -128 && delta[0] < 550) {
+        if (other->z <= 0) {
+            actor->state = 2;
+            actor->z_acc_acting = 0x7000;
+            actor->z_max_acting = 0x60000;
+            if (delta[0] > 0)
+                actor->direction_z = 0;
+        } else {
+            actor->state = 4;
+            actor->z_acc_acting = 0x7000;
+            actor->z_max_acting = 0x60000;
+            if (delta[0] > 0)
+                actor->direction_z = 0xff;
+        }
+    }
 }

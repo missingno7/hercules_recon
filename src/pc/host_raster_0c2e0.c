@@ -43,9 +43,7 @@ extern int g_exe_96e3e0;                /* CLUT remap rows differ */
 extern int g_host_graphics_reciprocal_68e918[2048];  /* 0xa8e918: 0x40000000 / n */
 /* 0x92c490 g_host_graphics_tables_52c490.remap[31][256], followed at 0x92e3d0 by the
  * average/add/subtract/half-add blend tables; 0x91c488 g_host_graphics_shade_51c488 */
-extern unsigned char g_host_graphics_remap[31][256];
-extern unsigned char g_host_graphics_blend[4][256][256];
-extern unsigned char g_host_graphics_shade[256][256];
+#include "host_graphics_table_storage.h"
 
 /* scan-conversion state */
 static long g_edge_dul;                        /* 0xa9091c */
@@ -227,8 +225,9 @@ void __cdecl host_0c700(void)
     if (g_raster_w <= 0 || g_raster_h <= 0)
         return;
     g_row_dest = g_exe_ba0210 + g_raster_y[0] * g_exe_ba0214 + g_raster_x[0];
-    g_blend_table = g_host_graphics_blend[g_tpage_abr & 3][0];
-    g_shade_table = g_host_graphics_shade[g_raster_color & 0xff];
+    g_blend_table = (unsigned char *)&g_host_graphics_tables_52c490 +
+        offsetof(HostGraphicsTableBlock, average) + ((g_tpage_abr & 3) << 16);
+    g_shade_table = g_host_graphics_shade_51c488[g_raster_color & 0xff];
     g_raster_texture += g_raster_u[0];
     v = g_raster_v[0] << 8;
     do {
@@ -299,7 +298,8 @@ void __cdecl host_0c8f0(void)
         return;
     g_row_dest = g_exe_ba0210 + g_raster_y[0] * g_exe_ba0214 + g_raster_x[0];
     g_raster_texture += g_raster_u[0];
-    g_blend_table = g_host_graphics_blend[g_tpage_abr & 3][0];
+    g_blend_table = (unsigned char *)&g_host_graphics_tables_52c490 +
+        offsetof(HostGraphicsTableBlock, average) + ((g_tpage_abr & 3) << 16);
     v = g_raster_v[0] << 8;
     do {
         __asm {
@@ -396,7 +396,7 @@ void __cdecl host_0cc50(void)
 {
     if (!g_exe_ba01f0 || !g_exe_ba0210)
         return;
-    g_clut_table = g_host_graphics_remap[g_raster_clut - 1];
+    g_clut_table = g_host_graphics_tables_52c490.remap[g_raster_clut - 1];
     g_y_end = g_y = g_raster_y[0];
     g_xl = g_xr = g_raster_x[0];
     g_left = 0;
@@ -634,7 +634,7 @@ void __cdecl host_0d420(void)
         g_raster_fill = g_raster_texture[((g_raster_v[0] + g_raster_v[1] + g_raster_v[2] + g_raster_v[3]) >> 18 << 8) +
                                          ((g_raster_u[0] + g_raster_u[1] + g_raster_u[2] + g_raster_u[3]) >> 18)];
         if (g_exe_96e3e0)
-            g_raster_fill = g_host_graphics_remap[g_raster_clut][g_raster_fill];
+            g_raster_fill = g_host_graphics_tables_52c490.remap[g_raster_clut][g_raster_fill];
         host_0c2e0();
         return;
     }
@@ -858,8 +858,9 @@ void __cdecl host_0dd70(void)
             return;
         }
     }
-    g_blend_table = g_host_graphics_blend[g_tpage_abr & 3][0];
-    g_shade_row = g_host_graphics_shade[g_raster_color & 0xff];
+    g_blend_table = (unsigned char *)&g_host_graphics_tables_52c490 +
+        offsetof(HostGraphicsTableBlock, average) + ((g_tpage_abr & 3) << 16);
+    g_shade_row = g_host_graphics_shade_51c488[g_raster_color & 0xff];
     g_y_end = g_y = g_raster_y[0];
     g_xl = g_xr = g_raster_x[0];
     g_left = 0;
@@ -1095,7 +1096,8 @@ void __cdecl host_0e680(void)
             return;
         }
     }
-    g_blend_table = g_host_graphics_blend[g_tpage_abr & 3][0];
+    g_blend_table = (unsigned char *)&g_host_graphics_tables_52c490 +
+        offsetof(HostGraphicsTableBlock, average) + ((g_tpage_abr & 3) << 16);
     g_y_end = g_y = g_raster_y[0];
     g_xl = g_xr = g_raster_x[0];
     g_left = 0;

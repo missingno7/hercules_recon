@@ -271,3 +271,22 @@ finish:
         g_frame_global_73484 = (u32)(unsigned long)cursor;
     }
 }
+
+extern long g_camera_x_70ca0;
+extern long g_camera_y_70ca4;
+typedef struct TileEngineInterfaceHead {
+    unsigned long signature;
+    unsigned char *context_004;
+} TileEngineInterfaceHead;
+extern TileEngineInterfaceHead g_engine_interface;
+
+/* ENG1 0x2fa0: signed division truncates toward zero on both axes. */
+void eng1_frame_target_002fa0(void)
+{
+    long coordinates[2];
+    coordinates[0] = g_camera_x_70ca0 / 8;
+    coordinates[1] = g_camera_y_70ca4 / 4;
+    if (g_engine_interface.context_004[0] == 11)
+        coordinates[1] -= 0x40;
+    eng1_tile_draw_2ff0((const u32 *)coordinates);
+}

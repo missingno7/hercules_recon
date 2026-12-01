@@ -1,14 +1,13 @@
 #include "color_transition_views.h"
 #include "actor_pipeline_storage.h"
 #include "../shared/engine_interface.h"
-#include "incomplete.h"
 
 extern unsigned int __cdecl random_limit(int limit);
 extern void __cdecl play_sound(unsigned short effect, void *actor);
 
 /* ENG1:1ebf0. Services may change the actor, transition state and context.
- * Preserve their order and the late reloads. Bounded behavior recovery only;
- * historical source spelling, original capacities and byte identity are unknown. */
+ * Preserve their order and the late reloads. Native body recovery;
+ * historical source spelling and original allocation capacities are unknown. */
 void __cdecl eng1_native_code_target_01ebf0(void *object)
 {
     short *selection;
@@ -38,15 +37,11 @@ void __cdecl eng1_native_code_target_01ebf0(void *object)
             play_sound(0x19c, 0);
     }
     if (*selection < 0) return;
-    /* Ten observed rows and the existing shared owner, not an original maximum.
-     * Check after services: native callbacks may change the actor and count. */
-    if (*selection >= 10)
-        eng1_incomplete_behavior(0x1ebf0, "color row outside measured ten-row prefix");
+    /* Native indexing has no prefix guards. Data allocation capacities
+     * remain a separate owner obligation; preserve the late state reloads. */
     context = g_engine_interface.context_004;
     row = g_eng1_color_list_rows_58a20[*selection];
     count = (long)g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4];
-    if (count < 0 || count >= 135)
-        eng1_incomplete_behavior(0x1ebf0, "color append outside measured shared-list prefix");
     g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4] = count + 1;
     g_actor_pipeline_storage_71440.dword_cells[0x6a4 / 4 + count] =
         (unsigned long)row;

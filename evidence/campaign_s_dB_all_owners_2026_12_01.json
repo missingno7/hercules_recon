@@ -1,0 +1,1491 @@
+{
+  "schema": 1,
+  "scope": "Original ENG1 initialized-object extents and all decoded direct/data-pointer operands in the d3x supplied survey; computed aliases and unknown dynamic index domains remain outside this static inventory. No function or ownership acceptance is granted by this receipt.",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "reference_replay_count": 397,
+  "objects": [
+    {
+      "family": "bursts",
+      "source": "src/eng1/burst_records_632b8.c",
+      "symbol": "_g_burst_records_632b8",
+      "rva": 406200,
+      "size": 96,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x36e90 has 8-byte stride and six/12 iterations from 0x632bc (+4); native 0x38880 strides +8 from 0x63c84 (+4) to exclusive 0x63ce4. Four 16-bit fields x/y/z/kind.",
+      "native_sha256": "c043b7b00426bd3157383ce4325257dec58707c2783c16a9f9ee1e622cda5e8e",
+      "direct_consumers": [
+        {
+          "field_rva": 224941,
+          "target_rva": 406204,
+          "instruction_rva": 224940,
+          "function_rva": 224912,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.36e90",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov edi, 0x100632bc",
+          "instruction_size": 5,
+          "instruction_sha256": "66d90426469954cb15d10e2617875d3b6e1d82f29a4203ff6859403e2fc8e457"
+        },
+        {
+          "field_rva": 225171,
+          "target_rva": 406252,
+          "instruction_rva": 225169,
+          "function_rva": 224912,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "cmp",
+          "row": "eng1.36e90",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "cmp edi, 0x100632ec",
+          "instruction_size": 6,
+          "instruction_sha256": "f8fa47daa813c3080fca22a5d6135bb2cc5fe5a23b838433cd02b1d1398d31e6"
+        },
+        {
+          "field_rva": 225184,
+          "target_rva": 406204,
+          "instruction_rva": 225183,
+          "function_rva": 224912,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.36e90",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov edi, 0x100632bc",
+          "instruction_size": 5,
+          "instruction_sha256": "66d90426469954cb15d10e2617875d3b6e1d82f29a4203ff6859403e2fc8e457"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "bursts",
+      "source": "src/eng1/burst_records_63c80.c",
+      "symbol": "_g_burst_records_63c80",
+      "rva": 408704,
+      "size": 96,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x36e90 has 8-byte stride and six/12 iterations from 0x632bc (+4); native 0x38880 strides +8 from 0x63c84 (+4) to exclusive 0x63ce4. Four 16-bit fields x/y/z/kind.",
+      "native_sha256": "da755ccf0ed16b2f8e0816a1eea698cfceb9bc99783f0c823d3776b18779555a",
+      "direct_consumers": [
+        {
+          "field_rva": 231607,
+          "target_rva": 408708,
+          "instruction_rva": 231606,
+          "function_rva": 231552,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.38880",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov esi, 0x10063c84",
+          "instruction_size": 5,
+          "instruction_sha256": "2fa46d17e135ac37e9fcd623ba8660496c5c78e8435319c43abd69e83e5d1c28"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "bursts",
+      "source": "src/eng1/camera_shake_638f8.c",
+      "symbol": "_g_camera_shake_638f8",
+      "rva": 407800,
+      "size": 68,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x3811c loads signed DWORDs indexed by the incremented shake cursor, and stops/reset at first zero. 16 nonzero values then zero at 0x63938. Complete finite sequence, not a larger capacity claim.",
+      "native_sha256": "56fb1543f8d76233246302d179418a7815bf74dd05664de73771d75f7ea5a6de",
+      "direct_consumers": [
+        {
+          "field_rva": 229663,
+          "target_rva": 407800,
+          "instruction_rva": 229660,
+          "function_rva": 229632,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "eax",
+          "row": "eng1.38100",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov eax, dword ptr [eax*4 + 0x100638f8]",
+          "instruction_size": 7,
+          "instruction_sha256": "73da69d4fab62cb5c4a328255b661ab47ef362225459517338f86d5a8c3c306b"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "bursts",
+      "source": "src/eng1/burst_entries_65b98.c",
+      "symbol": "_g_eng1_burst_65b98",
+      "rva": 416664,
+      "size": 156,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x42390 tests kind at +6, strides 12, reads program at +8 and direction low byte at +10; first kind-zero record at 0x65c28 is included whole. 12 payload rows and terminal row.",
+      "native_sha256": "12c1e459d23a0f647f4a6e363b7352878fd9fd1816c970c7a463f50993e373a5",
+      "direct_consumers": [
+        {
+          "field_rva": 271283,
+          "target_rva": 416670,
+          "instruction_rva": 271280,
+          "function_rva": 271248,
+          "operand": 1,
+          "kind": "direct",
+          "mnemonic": "movsx",
+          "width": 2,
+          "access": 1,
+          "scale": 1,
+          "base_register": null,
+          "index_register": null,
+          "row": "eng1.42390",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "movsx eax, word ptr [0x10065b9e]",
+          "instruction_size": 7,
+          "instruction_sha256": "a9e15d3d8387fe9823c494109a981d623d2df2f90d1284c2884d5146a9b70327"
+        },
+        {
+          "field_rva": 271303,
+          "target_rva": 416666,
+          "instruction_rva": 271302,
+          "function_rva": 271248,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.42390",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "mov edi, 0x10065b9a",
+          "instruction_size": 5,
+          "instruction_sha256": "69d495893dc79cd5422174f87874a7f9ed319e37a4ae388c208e8ee09d153dc9"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "bursts",
+      "source": "src/eng1/fragments_68970.c",
+      "symbol": "_g_eng1_fragments_68970",
+      "rva": 428400,
+      "size": 192,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44000 starts z cursor at 0x68974 and advances by eight to exclusive 0x68a34; exactly 24 four-WORD records, ending at 0x68a30. The exclusive z cursor is +4 past this allocation and does not read the adjacent WORD pool.",
+      "native_sha256": "4d004053711a400f3beed43eed428f293c2110dfebdc70e3a005bbe17262a4da",
+      "direct_consumers": [
+        {
+          "field_rva": 278538,
+          "target_rva": 428404,
+          "instruction_rva": 278537,
+          "function_rva": 278512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.43ff0",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "mov edi, 0x10068974",
+          "instruction_size": 5,
+          "instruction_sha256": "44933b82cd092a48336c17fc4218c007973ac62eb55ad2dc27e05f6e80fed712"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_atan_68d78",
+      "rva": 429432,
+      "size": 1026,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x46110 uses floor(smaller*512/larger), ordinary nonnegative ratio 0..511 after equal-case branch. Native file holds 513 nonzero-or-zero mathematical samples including endpoint index512 before six zero bytes and independently addressed next program at 0x69180. The full companion contribution disambiguates the byte-identical lookup at 0x55c28; neither original allocation end nor overflow-domain index safety is claimed.",
+      "native_sha256": "1b2c3bc4bb0236b140e2f9afd678417a2a0df270e564eba8648450a7a19d070a",
+      "direct_consumers": [
+        {
+          "field_rva": 287071,
+          "target_rva": 429432,
+          "instruction_rva": 287067,
+          "function_rva": 286992,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "movsx",
+          "width": 2,
+          "access": 1,
+          "scale": 2,
+          "base_register": null,
+          "index_register": "eax",
+          "row": "eng1.46110",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "movsx eax, word ptr [eax*2 + 0x10068d78]",
+          "instruction_size": 8,
+          "instruction_sha256": "a4b3d35fbe4aad98df80f278b540385b0d0d461fea184f04f6000fecd7b95e0e"
+        },
+        {
+          "field_rva": 287089,
+          "target_rva": 429432,
+          "instruction_rva": 287085,
+          "function_rva": 286992,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "movsx",
+          "width": 2,
+          "access": 1,
+          "scale": 2,
+          "base_register": null,
+          "index_register": "eax",
+          "row": "eng1.46110",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "movsx ecx, word ptr [eax*2 + 0x10068d78]",
+          "instruction_size": 8,
+          "instruction_sha256": "cdf76d06ca6d35172084b43ae32bf5c28f19039ddee60204e1c76b7fff3731ae"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_bounds_69358",
+      "rva": 430936,
+      "size": 24,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44c16..0x44c50 explicitly loops indices 0..5 with DWORD scale four; independent bases are 0x69358 and 0x69370. Exactly six observed bounds per array.",
+      "native_sha256": "c145433440225186ad38a5853c08c306d77915d27822d1846dd251b5dc016d43",
+      "direct_consumers": [
+        {
+          "field_rva": 281627,
+          "target_rva": 430936,
+          "instruction_rva": 281624,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "ecx",
+          "instruction": "mov edx, dword ptr [ecx*4 + 0x10069358]",
+          "instruction_size": 7,
+          "instruction_sha256": "ccbc5cbe4db32d734a274b5453127555137a881144f8f19245a90a4cd4e2fb6a"
+        },
+        {
+          "field_rva": 281689,
+          "target_rva": 430936,
+          "instruction_rva": 281686,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "ecx",
+          "instruction": "mov eax, dword ptr [ecx*4 + 0x10069358]",
+          "instruction_size": 7,
+          "instruction_sha256": "0ccf2656ac64fbace135aa504bae3ddd1e17eb87f166cf5b14b7202c55a6ec3a"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_bounds_69370",
+      "rva": 430960,
+      "size": 24,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44c16..0x44c50 explicitly loops indices 0..5 with DWORD scale four; independent bases are 0x69358 and 0x69370. Exactly six observed bounds per array.",
+      "native_sha256": "fb06772fd3bf87aec69e4e9ea690bd7e41c2810e9dace8908350dbc067be048d",
+      "direct_consumers": [
+        {
+          "field_rva": 281653,
+          "target_rva": 430960,
+          "instruction_rva": 281650,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "ecx",
+          "instruction": "mov edx, dword ptr [ecx*4 + 0x10069370]",
+          "instruction_size": 7,
+          "instruction_sha256": "501f27e86e0a7f9a78fa9e1ad50ad7273ec7703b3b4416ba38bb012427b4ea1d"
+        },
+        {
+          "field_rva": 281702,
+          "target_rva": 430960,
+          "instruction_rva": 281699,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "ecx",
+          "instruction": "mov eax, dword ptr [ecx*4 + 0x10069370]",
+          "instruction_size": 7,
+          "instruction_sha256": "b61f361c755e5fdb3b469f145a2458dd33dfdd2520ab56546eaad4b7ebf3742c"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_word_loops.c",
+      "symbol": "_g_player_program_63350",
+      "rva": 406352,
+      "size": 36,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "117b22f3b89a81eed2aa165b91b6abdb031b8aab5ab0225c919e3ea917b38df0",
+      "direct_consumers": [
+        {
+          "field_rva": 229172,
+          "target_rva": 406352,
+          "instruction_rva": 229169,
+          "function_rva": 228912,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.37e30",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov dword ptr [edx + 0x64], 0x10063350",
+          "instruction_size": 7,
+          "instruction_sha256": "0a65dd2e374ece47f61c6696a65edfa53d934cd4faf6d23784eae0b3a67f2d86"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_word_loops.c",
+      "symbol": "_g_player_program_63378",
+      "rva": 406392,
+      "size": 36,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "117b22f3b89a81eed2aa165b91b6abdb031b8aab5ab0225c919e3ea917b38df0",
+      "direct_consumers": [
+        {
+          "field_rva": 229214,
+          "target_rva": 406392,
+          "instruction_rva": 229211,
+          "function_rva": 228912,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.37e30",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov dword ptr [edx + 0x64], 0x10063378",
+          "instruction_size": 7,
+          "instruction_sha256": "a7612ce277d281059353c22a3bea4406e40dd78c24d7fd987fdf6aebcddd2f75"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_word_634d8.c",
+      "symbol": "_g_player_program_634d8",
+      "rva": 406744,
+      "size": 6,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "422885eef1d88959f582682ab3d6cc3af8e8e218e2ce35de58e47cc1c3e00020",
+      "direct_consumers": [
+        {
+          "field_rva": 225659,
+          "target_rva": 406744,
+          "instruction_rva": 225656,
+          "function_rva": 225408,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.37080",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov dword ptr [ecx + 0x64], 0x100634d8",
+          "instruction_size": 7,
+          "instruction_sha256": "983831f7812e112a03aa56948875e41c9e6db1572690bb410664e9751d8534c7"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pairs_633a0.c",
+      "symbol": "_g_player_program_633a0",
+      "rva": 406432,
+      "size": 68,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "6b655963f2e082021dc71fe3c7e1771a3f1e3fa6147a06e63bbe48f4fa054c36",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406836,
+          "target_rva": 406432,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pairs_63410.c",
+      "symbol": "_g_player_program_63410",
+      "rva": 406544,
+      "size": 68,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "00dc6a65bb388a7690aea08486d226f2dda0939dcccfafef65859bfd2dc9b029",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406840,
+          "target_rva": 406544,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pair_sequences.c",
+      "symbol": "_g_player_program_63458",
+      "rva": 406616,
+      "size": 24,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "12b502936c7e8d8dff65dddc21468a4d311b057b9a853074c05884d5e87ef994",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406844,
+          "target_rva": 406616,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pair_sequences.c",
+      "symbol": "_g_player_program_63470",
+      "rva": 406640,
+      "size": 12,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "d23742f430865f1393d46f49b6dd5991168b064ceb470a23df0eb2fafd50baac",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406848,
+          "target_rva": 406640,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pair_sequences.c",
+      "symbol": "_g_player_program_63480",
+      "rva": 406656,
+      "size": 16,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "b40239a9d5fbfb3079670374a9ba90cedd22cdd31b3364030d4de6d713baffbc",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406852,
+          "target_rva": 406656,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pair_sequences.c",
+      "symbol": "_g_player_program_63490",
+      "rva": 406672,
+      "size": 16,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "c0c6c52b9dd197e024688d06d3053fa92d4c0ec9992bc03cfe2e183af69496d7",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406856,
+          "target_rva": 406672,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_pair_sequences.c",
+      "symbol": "_g_player_program_634a0",
+      "rva": 406688,
+      "size": 12,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "d23742f430865f1393d46f49b6dd5991168b064ceb470a23df0eb2fafd50baac",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406860,
+          "target_rva": 406688,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_frame_table.c",
+      "symbol": "_g_player_program_634f8",
+      "rva": 406776,
+      "size": 28,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "31e7801b6b5b85987fc17c676856dd77f5ce3bce2af4349d796c0f0938c027d4",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406864,
+          "target_rva": 406776,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_frame_table.c",
+      "symbol": "_g_player_program_63518",
+      "rva": 406808,
+      "size": 20,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native table 0x63530 points at this stream. Signed-pair interpreter uses four-byte records, command/operand WORDs, through first -1/-4 terminal; native HIGHLOW table fields establish roots independently of adjacency.",
+      "native_sha256": "c33bfb5bce7a611f46dbcdecb9b1c28559c9647893cc0c9a0e82ef52f26cfea2",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 406868,
+          "target_rva": 406808,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "player_animation",
+      "source": "src/eng1/player_frame_table.c",
+      "symbol": "_g_player_table_63530",
+      "rva": 406832,
+      "size": 48,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x376d5 assigns this table to player frames. Ten relocated frame cells followed by the null/restart-index pair consumed by advance_frame at 0x292a0. Keep terminal null and restart zero in the owner; do not treat them as unrelated padding.",
+      "native_sha256": "3c1261d7954e5c9fe8b5c51427e59780fc6bcfa5df25529e990ac6451c72bb7c",
+      "direct_consumers": [
+        {
+          "field_rva": 227035,
+          "target_rva": 406832,
+          "instruction_rva": 227029,
+          "function_rva": 226496,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.374c0",
+          "source": "src/eng1/player_unit_36030.c",
+          "instruction": "mov dword ptr [ecx + 0x110], 0x10063530",
+          "instruction_size": 10,
+          "instruction_sha256": "fde0b37c88ad8ef36a20a8831ccc3d6d3ed5bb2b0a118f948357bf27e0bedf44"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": [
+        {
+          "field_rva": 406832,
+          "target_rva": 406504,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406836,
+          "target_rva": 406432,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406840,
+          "target_rva": 406544,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406844,
+          "target_rva": 406616,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406848,
+          "target_rva": 406640,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406852,
+          "target_rva": 406656,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406856,
+          "target_rva": 406672,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406860,
+          "target_rva": 406688,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406864,
+          "target_rva": 406776,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 406868,
+          "target_rva": 406808,
+          "target_region": ".data"
+        }
+      ]
+    },
+    {
+      "family": "level_images",
+      "source": "src/eng1/level_image_programs.c",
+      "symbol": "_g_level_image_program_5e600",
+      "rva": 386560,
+      "size": 34,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "356e6afe23947415d5cd51af0133cc4991e3e18204c9774cabdcf847d2727526",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 386680,
+          "target_rva": 386560,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "level_images",
+      "source": "src/eng1/level_image_programs.c",
+      "symbol": "_g_level_image_program_5e628",
+      "rva": 386600,
+      "size": 40,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "c21eb982d4aacb18be601a83ac478fd9093e66049b78797e8eed9f6cca422667",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 386684,
+          "target_rva": 386600,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "level_images",
+      "source": "src/eng1/level_image_programs.c",
+      "symbol": "_g_level_image_program_5e650",
+      "rva": 386640,
+      "size": 34,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "4b4e26ed373a7399301aa9255d7f7f6e506ab6526bea57e2158ba87e0bd3c657",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 386688,
+          "target_rva": 386640,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "level_images",
+      "source": "src/eng1/level_image_programs.c",
+      "symbol": "_g_level_images_5e678",
+      "rva": 386680,
+      "size": 12,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x33d8e uses random_limit(3), scale four. Three relocated roots point at the preceding duration-headed WORD programs; complete bounded three-cell table.",
+      "native_sha256": "227da74b96758d54860396e8680a14e12338891f08f00086cc5f66417bfcdb0c",
+      "direct_consumers": [
+        {
+          "field_rva": 212369,
+          "target_rva": 386680,
+          "instruction_rva": 212366,
+          "function_rva": 212336,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "eax",
+          "row": "eng1.33d70",
+          "source": "src/eng1/status_panel_32b10.c",
+          "instruction": "mov eax, dword ptr [eax*4 + 0x1005e678]",
+          "instruction_size": 7,
+          "instruction_sha256": "9e00985e0d51286b273571fcac7caabafec6e9a507beb235c6e42d2c0224b7b8"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": [
+        {
+          "field_rva": 386680,
+          "target_rva": 386560,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 386684,
+          "target_rva": 386600,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 386688,
+          "target_rva": 386640,
+          "target_region": ".data"
+        }
+      ]
+    },
+    {
+      "family": "burst_programs",
+      "source": "src/eng1/burst_frame_programs.c",
+      "symbol": "_g_burst_frame_program_67050",
+      "rva": 421968,
+      "size": 12,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "b4d904c6d95b5db72f044b54afcd004e304077acc248d42a6995e3a1d3d30c2b",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 422000,
+          "target_rva": 421968,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "burst_programs",
+      "source": "src/eng1/burst_frame_programs.c",
+      "symbol": "_g_burst_frame_program_67060",
+      "rva": 421984,
+      "size": 12,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Duration-headed WORD grammar in eng1_interpret_word_stream: header followed by scalar commands, through first restart/end terminal. Native source consumer assigns this root then calls that interpreter.",
+      "native_sha256": "a50c68c6b95ea2dae3b5244e5cd0c29e7d3751939cc7515c3a273319aa78e235",
+      "direct_consumers": [],
+      "incoming_pointer_cells": [
+        {
+          "field_rva": 422004,
+          "target_rva": 421984,
+          "target_region": ".data"
+        }
+      ],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "burst_programs",
+      "source": "src/eng1/burst_frame_programs.c",
+      "symbol": "_g_eng1_programs_67070",
+      "rva": 422000,
+      "size": 8,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x42411 indexes this table using burst-row program field at +8. The twelve independently walked rows contain only 0 and 1; both HIGHLOW cells target the preceding complete WORD programs.",
+      "native_sha256": "3d896ccb43d88410de46aaed0814c763c79fe6bc9cce43f8ce59ef66877d506d",
+      "direct_consumers": [
+        {
+          "field_rva": 271380,
+          "target_rva": 422000,
+          "instruction_rva": 271377,
+          "function_rva": 271248,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "edx",
+          "row": "eng1.42390",
+          "source": "src/eng1/actor_handlers_high.c",
+          "instruction": "mov eax, dword ptr [edx*4 + 0x10067070]",
+          "instruction_size": 7,
+          "instruction_sha256": "ee4623ad3a56fcf18dd234b83e13b62d3f4cfee70defb4e9c9d55700ff0440fd"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": [
+        {
+          "field_rva": 422000,
+          "target_rva": 421968,
+          "target_region": ".data"
+        },
+        {
+          "field_rva": 422004,
+          "target_rva": 421984,
+          "target_region": ".data"
+        }
+      ]
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69988",
+      "rva": 432520,
+      "size": 300,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "5afb562976bf6250859692a3e3bb4f08f75b21ed6e443c1756b7b055319e9baa",
+      "direct_consumers": [
+        {
+          "field_rva": 282119,
+          "target_rva": 432520,
+          "instruction_rva": 282118,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069988",
+          "instruction_size": 5,
+          "instruction_sha256": "7ef96607d3d9d4004302252509414a28857c11e5706c089be817ef1d4067afb1"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69ab8",
+      "rva": 432824,
+      "size": 300,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "4202a4dfc8ba4fecffa3a138a3847a27fbb8e01ec76d5627eff7fec5101f07a7",
+      "direct_consumers": [
+        {
+          "field_rva": 282156,
+          "target_rva": 432824,
+          "instruction_rva": 282155,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov ecx, 0x10069ab8",
+          "instruction_size": 5,
+          "instruction_sha256": "cd9d2bda5549b6b119a01d349f958f6428f08a2940800361f0a1db8d00cadeb0"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69be8",
+      "rva": 433128,
+      "size": 180,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "9974ba537e2ab5948420f2730dcbd8330129396b6bb50d1fe4590050c0f2b0b8",
+      "direct_consumers": [
+        {
+          "field_rva": 280051,
+          "target_rva": 433128,
+          "instruction_rva": 280050,
+          "function_rva": 279968,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov ecx, 0x10069be8",
+          "instruction_size": 5,
+          "instruction_sha256": "e764d252ced61310dc1c9ec6be0cb686464e4fff7fc7b0a522b1c524697950a0"
+        },
+        {
+          "field_rva": 281103,
+          "target_rva": 433128,
+          "instruction_rva": 281102,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069be8",
+          "instruction_size": 5,
+          "instruction_sha256": "7711f9f3304ed810e0083a612860591932e86f03f5b70f3fafc212733b17e751"
+        },
+        {
+          "field_rva": 281120,
+          "target_rva": 433128,
+          "instruction_rva": 281119,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069be8",
+          "instruction_size": 5,
+          "instruction_sha256": "7711f9f3304ed810e0083a612860591932e86f03f5b70f3fafc212733b17e751"
+        },
+        {
+          "field_rva": 281270,
+          "target_rva": 433128,
+          "instruction_rva": 281269,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069be8",
+          "instruction_size": 5,
+          "instruction_sha256": "7711f9f3304ed810e0083a612860591932e86f03f5b70f3fafc212733b17e751"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69ca0",
+      "rva": 433312,
+      "size": 180,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "01c874774b238820cecb98a556de863afe13e11f90e8a6d6758209c54045aaaa",
+      "direct_consumers": [
+        {
+          "field_rva": 280089,
+          "target_rva": 433312,
+          "instruction_rva": 280088,
+          "function_rva": 279968,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069ca0",
+          "instruction_size": 5,
+          "instruction_sha256": "4091880c99cde124e4e4e9cc74ca88271e4234e49a2d15c61fb0da709e3baa6e"
+        },
+        {
+          "field_rva": 281308,
+          "target_rva": 433312,
+          "instruction_rva": 281307,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069ca0",
+          "instruction_size": 5,
+          "instruction_sha256": "4091880c99cde124e4e4e9cc74ca88271e4234e49a2d15c61fb0da709e3baa6e"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69d58",
+      "rva": 433496,
+      "size": 148,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "3d299faebdde8227fe9a5c8652be0046d9465a13898930d09ee51dc04fd41e7a",
+      "direct_consumers": [
+        {
+          "field_rva": 280971,
+          "target_rva": 433496,
+          "instruction_rva": 280970,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov ecx, 0x10069d58",
+          "instruction_size": 5,
+          "instruction_sha256": "a4c80814b439fb278cec361d765bddbd0943559a0444dd4ce02afb909127c163"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69df0",
+      "rva": 433648,
+      "size": 148,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "41760705d4d23f0df86e91848d12a0e65f6e11fd97cf1aecdfa90b49933d5db5",
+      "direct_consumers": [
+        {
+          "field_rva": 281011,
+          "target_rva": 433648,
+          "instruction_rva": 281010,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069df0",
+          "instruction_size": 5,
+          "instruction_sha256": "c698e20f7d2642fb6578b16c828b5cd97281815762553c1da0faf4d7dcc73960"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_69e88",
+      "rva": 433800,
+      "size": 388,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "a4b1f60eb6fb760d022f2f5dd4f0e5702b2fc8e1c603a4bb21b4e1956a3aaf7c",
+      "direct_consumers": [
+        {
+          "field_rva": 281225,
+          "target_rva": 433800,
+          "instruction_rva": 281224,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x10069e88",
+          "instruction_size": 5,
+          "instruction_sha256": "d5c6f0bdc2598e6d5781bce1cabf42f2ef362ba6a5aaa55805c18cf1f9b40ea7"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_6a010",
+      "rva": 434192,
+      "size": 388,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "9692ff63e0b2b4755e59f451b2e3b244ae18ffe3b7c23606c31035cea1f50580",
+      "direct_consumers": [
+        {
+          "field_rva": 281263,
+          "target_rva": 434192,
+          "instruction_rva": 281262,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x1006a010",
+          "instruction_size": 5,
+          "instruction_sha256": "43767187852db50277daea9d2f3fd20e62ae22af2304f1f23320a253ae16c3a6"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_6a198",
+      "rva": 434584,
+      "size": 624,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "e774d59cce511b10a3eb73606f7a19b70beb0449306132a6665f2ffa31c40a92",
+      "direct_consumers": [
+        {
+          "field_rva": 281113,
+          "target_rva": 434584,
+          "instruction_rva": 281112,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x1006a198",
+          "instruction_size": 5,
+          "instruction_sha256": "b892dedf4d6273622583d2f1146520a39b46db35554d819d1b65b4055fdd56f7"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_programs",
+      "source": "src/eng1/boss_programs.c",
+      "symbol": "_g_eng1_program_6a408",
+      "rva": 435208,
+      "size": 688,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native eng1_447c0 DWORD interpreter: -4/-2/-1 consume one argument, -3 has none, positive sprite consumes one duration DWORD (low WORD read), zero returns to state. Extent ends at reached zero command, including it.",
+      "native_sha256": "129cf25477d10d35a3cf85e006a28d3a339d3fe2604450ad089e60bf2ede3b81",
+      "direct_consumers": [
+        {
+          "field_rva": 281165,
+          "target_rva": 435208,
+          "instruction_rva": 281164,
+          "function_rva": 280512,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "instruction": "mov eax, 0x1006a408",
+          "instruction_size": 5,
+          "instruction_sha256": "5b9eafd98a31f8f2143663fa26b82eef8ba00db7c81a599a8fe797290bb06728"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_native_program_0069180",
+      "rva": 430464,
+      "size": 160,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44120 selects three independently addressed roots. Native 0x44f80 reads DWORDs: zero consumes two probability arguments, negative resets cursor to the selected root, positive returns. Includes first negative restart; excludes following alignment.",
+      "native_sha256": "cc7d896aa449a3576fdf34f60d3123c36ea50223ba51b26cd0918e0ac2b19e91",
+      "direct_consumers": [
+        {
+          "field_rva": 279079,
+          "target_rva": 430464,
+          "instruction_rva": 279073,
+          "function_rva": 278816,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.native_code_target_0044120",
+          "source": "src/eng1/context_sequence_targets.c",
+          "instruction": "mov dword ptr [0x10070198], 0x10069180",
+          "instruction_size": 10,
+          "instruction_sha256": "6ece624acf7cac3e8f81148bfe01d001d5241f2390f4b8ed12e6db38303fe274"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_native_program_0069220",
+      "rva": 430624,
+      "size": 148,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44120 selects three independently addressed roots. Native 0x44f80 reads DWORDs: zero consumes two probability arguments, negative resets cursor to the selected root, positive returns. Includes first negative restart; excludes following alignment.",
+      "native_sha256": "fabce29f9909583a1e57d1b513f61e879da6f418b32e9a5b38ee694f959bc97f",
+      "direct_consumers": [
+        {
+          "field_rva": 279054,
+          "target_rva": 430624,
+          "instruction_rva": 279048,
+          "function_rva": 278816,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.native_code_target_0044120",
+          "source": "src/eng1/context_sequence_targets.c",
+          "instruction": "mov dword ptr [0x10070198], 0x10069220",
+          "instruction_size": 10,
+          "instruction_sha256": "12dffb024827e8b4ee1adcfc2d984586f97bb0a894210ca6695723b91b7e96a6"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "boss_context",
+      "source": "src/eng1/boss_context_tables.c",
+      "symbol": "_g_eng1_native_program_00692b8",
+      "rva": 430776,
+      "size": 156,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x44120 selects three independently addressed roots. Native 0x44f80 reads DWORDs: zero consumes two probability arguments, negative resets cursor to the selected root, positive returns. Includes first negative restart; excludes following alignment.",
+      "native_sha256": "49d37a320035f1d413121e46680f72503b0125113177cb1308f4dde34c0dc4b2",
+      "direct_consumers": [
+        {
+          "field_rva": 279029,
+          "target_rva": 430776,
+          "instruction_rva": 279023,
+          "function_rva": 278816,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.native_code_target_0044120",
+          "source": "src/eng1/context_sequence_targets.c",
+          "instruction": "mov dword ptr [0x10070198], 0x100692b8",
+          "instruction_size": 10,
+          "instruction_sha256": "13d682cd97b97be7bf2974da61310729fc31bb5e36f60149bb9a90e2d81b5c97"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "sound",
+      "source": "src/eng1/sound_rows_66738.c",
+      "symbol": "_g_burst_sound_rows_66738",
+      "rva": 419640,
+      "size": 64,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x40453 uses random_limit(4), four iterations, row stride sixteen.",
+      "native_sha256": "31d4ce876f093f1ecfdfb9814dceb5ddffaed895a1b481a94c36cf95b70675cc",
+      "direct_consumers": [
+        {
+          "field_rva": 263254,
+          "target_rva": 419640,
+          "instruction_rva": 263251,
+          "function_rva": 261936,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "edx",
+          "row": "eng1.eng1_3ff30",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov eax, dword ptr [edx*4 + 0x10066738]",
+          "instruction_size": 7,
+          "instruction_sha256": "5c1911c42357934ac9e7ac329d673fbf93249cfbfc5d21c3bc0839681fbae09a"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "sound",
+      "source": "src/eng1/sound_rows_66ea0.c",
+      "symbol": "_g_switch_sound_rows_66ea0",
+      "rva": 421536,
+      "size": 80,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Five complete four-DWORD rows before independently pointed stream at 0x66ef0. Native 0x3f720 indexes by completed switches before marking the current incomplete switch. This is the five observed rows, not a claim about all corrupted-index or alias inputs.",
+      "native_sha256": "a587b648123972869917317dd3fd04963468da9d53ecaddadbf31bdec9d685ff",
+      "direct_consumers": [
+        {
+          "field_rva": 260090,
+          "target_rva": 421536,
+          "instruction_rva": 260088,
+          "function_rva": 259872,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 1,
+          "base_register": "edi",
+          "index_register": null,
+          "row": "eng1.3f720",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov edx, dword ptr [edi + 0x10066ea0]",
+          "instruction_size": 6,
+          "instruction_sha256": "557845be34efdcf2331f8a7185c1775ae1800f799e7c78a799d2f404366f5a53"
+        },
+        {
+          "field_rva": 260107,
+          "target_rva": 421540,
+          "instruction_rva": 260105,
+          "function_rva": 259872,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 1,
+          "base_register": "edi",
+          "index_register": null,
+          "row": "eng1.3f720",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov eax, dword ptr [edi + 0x10066ea4]",
+          "instruction_size": 6,
+          "instruction_sha256": "a08802f93d8261fa15e1f4dad48701d84e11f2a8c7db1635c437e4b31736fa96"
+        },
+        {
+          "field_rva": 260133,
+          "target_rva": 421544,
+          "instruction_rva": 260131,
+          "function_rva": 259872,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 1,
+          "base_register": "edi",
+          "index_register": null,
+          "row": "eng1.3f720",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov ecx, dword ptr [edi + 0x10066ea8]",
+          "instruction_size": 6,
+          "instruction_sha256": "3ef9e488d9e287bb6a7d777b2d33e26590aebc6946a8acf5c4253a6124106651"
+        },
+        {
+          "field_rva": 260159,
+          "target_rva": 421548,
+          "instruction_rva": 260157,
+          "function_rva": 259872,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 1,
+          "base_register": "edi",
+          "index_register": null,
+          "row": "eng1.3f720",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov edx, dword ptr [edi + 0x10066eac]",
+          "instruction_size": 6,
+          "instruction_sha256": "a2e3764dbdb0db661ed20cf3bb87fc14635d3c3fc9491f1bac91c2a980a0eaa3"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "status_scalars",
+      "source": "src/eng1/level_noise_5ef88.c",
+      "symbol": "_g_level_noise_5ef88",
+      "rva": 389000,
+      "size": 80,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native status update guards sprite-0x22 with d>0 && d<40, then reads WORD base 0x5ef88 +2*d at 0x344cf. Forty-word prefix covers every guarded direct index; it does not assert original array capacity.",
+      "native_sha256": "d85c457af81f8706ca8518a2e3f5eaca4407617cfa476eaaaae80f01e649946c",
+      "direct_consumers": [
+        {
+          "field_rva": 214227,
+          "target_rva": 389000,
+          "instruction_rva": 214223,
+          "function_rva": 213984,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 2,
+          "access": 1,
+          "scale": 2,
+          "base_register": null,
+          "index_register": "edi",
+          "row": "eng1.eng1_343e0",
+          "source": "src/eng1/status_panel_32b10.c",
+          "instruction": "mov dx, word ptr [edi*2 + 0x1005ef88]",
+          "instruction_size": 8,
+          "instruction_sha256": "21c513ddb1add7cb8e75f67d02949adf7bc0e3977d0211f84578f60df36b793f"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "status_scalars",
+      "source": "src/eng1/level_sound_words_60268.c",
+      "symbol": "_g_level_sound_words_60268",
+      "rva": 393832,
+      "size": 16,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x33712 installs this WORD pointer in pipeline sound root. Eight observed WORDs occupy the interval before the independently rooted Eng1SpawnRecord owner 0x60278; minimum observed storage only, no dynamic sound-index capacity claim.",
+      "native_sha256": "a7f0dca6722d381db3a115e5c08fdae356b14e4a2756f857b7bb17ba38dca0ff",
+      "direct_consumers": [
+        {
+          "field_rva": 210712,
+          "target_rva": 393832,
+          "instruction_rva": 210706,
+          "function_rva": 210688,
+          "operand": 1,
+          "kind": "immediate",
+          "mnemonic": "mov",
+          "row": "eng1.33700",
+          "source": "src/eng1/status_panel_32b10.c",
+          "instruction": "mov dword ptr [0x10071714], 0x10060268",
+          "instruction_size": 10,
+          "instruction_sha256": "d4154d31eced1bcadb45ceffff2cf164990968de839e1e1a019e7978f670d1e3"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    },
+    {
+      "family": "scene_scalars",
+      "source": "src/eng1/script_starts_65580.c",
+      "symbol": "_g_script_starts_65580",
+      "rva": 415104,
+      "size": 36,
+      "storage_claim": "typed observed footprint, not original allocation capacity",
+      "extent_evidence": "Native 0x3c18a reads DWORD start indices at this base. Nine complete DWORDs precede independently defined PlayerDustSequence at 0x655a4, whose index/payload loads begin at 0x3c460. Minimum observed storage, not a proof of all signed context-index inputs.",
+      "native_sha256": "15f215b5ccc09cc94b354934a6807c5d1303d19a1a7e25491f792ff79323ed52",
+      "direct_consumers": [
+        {
+          "field_rva": 246157,
+          "target_rva": 415104,
+          "instruction_rva": 246154,
+          "function_rva": 246128,
+          "operand": 1,
+          "kind": "indexed",
+          "mnemonic": "mov",
+          "width": 4,
+          "access": 1,
+          "scale": 4,
+          "base_register": null,
+          "index_register": "ecx",
+          "row": "eng1.3c170",
+          "source": "src/eng1/player_scene_3a040.c",
+          "instruction": "mov edx, dword ptr [ecx*4 + 0x10065580]",
+          "instruction_size": 7,
+          "instruction_sha256": "2fe5ad2b717409476dd0a1ab0e4548b8ae5228d74d12ae09228e62921fa2c123"
+        }
+      ],
+      "incoming_pointer_cells": [],
+      "contained_pointer_cells": []
+    }
+  ],
+  "families": [
+    "boss_context",
+    "boss_programs",
+    "burst_programs",
+    "bursts",
+    "level_images",
+    "player_animation",
+    "scene_scalars",
+    "sound",
+    "status_scalars"
+  ]
+}

@@ -1,5 +1,4 @@
-/* ENG1 scene-state functions at 0x1abf0 and 0x1ac10 (0x1ae00, the next native function of
- * this gap, is not reconstructed to equality yet and is left out).
+/* ENG1 scene-state functions at 0x1abf0, 0x1ac10 and 0x1ae00.
  * Their native behavior covers level setup, camera/color state and a staged
  * actor sequence. The adjacent sound and alternate-pool files do not own this
  * group. Translation-unit ownership remains unproved; this is a new unit.
@@ -168,4 +167,132 @@ void __cdecl eng1_native_code_target_001ac10(void)
     actor = spawn_normal(0, 0, 0, 0x35);
     if (actor != 0)
         g_configuration_dword_71370[0x35].initialize(actor);
+}
+
+/* Loader-zero cells, each witnessed by complete native DWORD access. */
+long g_scene_cell_6f180;
+SceneActor *g_scene_actor_6efbc;
+
+extern long g_6f460, g_6f464, g_6f468;
+extern void *g_6f3f4;
+extern void eng1_19240(void);
+extern void title_0c4d0(int);
+
+/* Native 1ae00 shares the scene roots and the staged finish sequence with
+ * 1ac10. Keep the worklist count and context reads live. */
+void __cdecl eng1_native_code_target_001ae00(void)
+{
+    SceneActor *actor, *left, *right;
+    unsigned long *item;
+    long count, pass, i, distance;
+    unsigned char *context;
+
+    --g_scene_wait_6f458;
+    --g_scene_countdown_6f45c;
+    g_6f468 = 1;
+    g_6f464 = 1;
+    g_6f460 = 1;
+    for (i = 1; i <= (long)g_actor_worklist_71580[0]; ++i) {
+        actor = (SceneActor *)g_actor_worklist_71580[i];
+        distance = (long)((unsigned long)actor->x - (unsigned long)g_normal_actor_pool->x);
+        if (distance < 0) distance = (long)(0UL - (unsigned long)distance);
+        actor->sort_value_10c = distance >> 16;
+        context = (unsigned char *)g_engine_interface.context_004;
+        if ((*(unsigned short *)(void *)(context + 0x5e) & 0x9000) == 0x9000 &&
+            (*(unsigned long *)(void *)(context + 0x30) & 0x400000)) {
+            eng1_native_code_target_001d6c0(actor);
+            return;
+        }
+    }
+    count = (long)g_actor_worklist_71580[0];
+    if (count > 1) {
+        for (pass = count; pass > 0; --pass) {
+            item = g_actor_worklist_71580 + 1;
+            for (i = pass - 1; i > 0; --i, ++item) {
+                left = (SceneActor *)item[0];
+                right = (SceneActor *)item[1];
+                if (left->sort_value_10c > right->sort_value_10c) {
+                    item[0] = (unsigned long)right;
+                    item[1] = (unsigned long)left;
+                }
+            }
+        }
+    }
+    eng1_native_code_target_001bab0(g_6f3f4);
+    eng1_native_code_target_001e140(g_6f3f4);
+    eng1_empty_22180();
+    if (g_scene_cell_6efb8 > 0) return;
+    switch (g_scene_state_6f3e0) {
+    case 0:
+        g_scene_wait_6f458 = 60;
+        g_scene_cell_6f180 = 900;
+        g_scene_state_6f3e0 = 1;
+        break;
+    case 1:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_native_code_target_001b1d0(0x202f);
+        actor = spawn_kind(0, 0, 0, 0x202e);
+        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        actor->sprite = 0x4b;
+        g_scene_wait_6f458 = 30;
+        ++g_scene_state_6f3e0;
+        title_0c4d0(0x2a);
+        break;
+    case 2:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_native_code_target_001b1d0(0x202f);
+        actor = spawn_kind(0, 0, 0, 0x202e);
+        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        actor->sprite = 0x4b;
+        actor->x = 0x8a0000;
+        actor->z = 0x1340000;
+        actor->scale = 0x27b;
+        g_scene_wait_6f458 = 30;
+        ++g_scene_state_6f3e0;
+        break;
+    case 3:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_native_code_target_001b1d0(0x202f);
+        actor = spawn_kind(0, 0, 0, 0x202e);
+        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        actor->x = 0x8a00000;
+        actor->z = 0xda0000;
+        actor->scale = 0x180;
+        *(short *)(void *)actor->unknown_030 = 0x3bb;
+        g_scene_wait_6f458 = 30;
+        ++g_scene_state_6f3e0;
+        break;
+    case 4:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_native_code_target_001b1d0(0x202f);
+        actor = spawn_kind(0, 0, 0, 0x202e);
+        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        actor->x = 0xc180000;
+        actor->z = 0xda0000;
+        actor->scale = 0x1dd;
+        actor->sprite = 0x4c;
+        *(short *)(void *)actor->unknown_030 = 0x3c1;
+        g_scene_wait_6f458 = 30;
+        ++g_scene_state_6f3e0;
+        break;
+    case 5:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_native_code_target_001b1d0(0x202f);
+        actor = spawn_kind(0, 0, 0, 0x202e);
+        if (actor) g_configuration_dword_7139c[0x202e & 0x3ff].initialize(actor);
+        g_scene_actor_6efbc = actor;
+        actor->x = 0x4ca0000;
+        actor->z = 0xda0000;
+        actor->scale = 0x1dd;
+        actor->sprite = 0x4d;
+        *(short *)(void *)actor->unknown_030 = 0x3bf;
+        g_scene_wait_6f458 = 60;
+        ++g_scene_state_6f3e0;
+        break;
+    case 6:
+        if (g_scene_wait_6f458 > 0) break;
+        eng1_19240();
+        ++g_scene_state_6f3e0;
+        break;
+    }
 }

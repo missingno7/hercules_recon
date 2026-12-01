@@ -1,0 +1,1897 @@
+{
+ "scope": "Typed initialized minimum owners and original-backed extents. No function matching, historical TU identity, original object-end/capacity, natural link placement or runtime completeness is claimed.",
+ "module": "ENG1.DLL",
+ "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+ "family": "render",
+ "owners": [
+  {
+   "file": "matrix_5ce28_data.c",
+   "rva": 380456,
+   "size": 32,
+   "symbol": "g_render_identity_5ce28",
+   "source_sha256": "d0382328f53860eaed211192c0a67a76d18fbd9e970cec107fa57e9c1ec3312a",
+   "sha256": "8ce566323727be8948713a1f920ba0eb8e0c035774aad055562e25494ea518bd",
+   "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+  },
+  {
+   "file": "matrix_5ce50_data.c",
+   "rva": 380496,
+   "size": 32,
+   "symbol": "g_5ce50",
+   "source_sha256": "3a7e9e7a4db496b3d329f6c50dc4aa2606e084fe93ea3d885fdbaac867aa4d92",
+   "sha256": "30a2425cefb863c6f71d315c334f68844b1715bd3b5907a9d2f1a0dccfeac147",
+   "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+  },
+  {
+   "file": "matrix_5ce70_data.c",
+   "rva": 380528,
+   "size": 32,
+   "symbol": "g_5ce70",
+   "source_sha256": "62eda68197302992c6e9267e973d0dc119a82c0aac5965c78d3c9a10f9fc6f0b",
+   "sha256": "8ce566323727be8948713a1f920ba0eb8e0c035774aad055562e25494ea518bd",
+   "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+  },
+  {
+   "file": "matrix_5ce90_data.c",
+   "rva": 380560,
+   "size": 32,
+   "symbol": "g_5ce90",
+   "source_sha256": "73ea4ee8f8c7a37609d541f1b3ec70b6dfe6a90d120e8bc883d8418051960138",
+   "sha256": "8ce566323727be8948713a1f920ba0eb8e0c035774aad055562e25494ea518bd",
+   "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+  },
+  {
+   "file": "mesh_scale_data.c",
+   "rva": 380592,
+   "size": 12,
+   "symbol": "g_mesh_scale_5ceb0",
+   "source_sha256": "7a8fa21893d2398f72220abdf99c3b6e8a8712e703acee5a75878f5492d74a3f",
+   "sha256": "b7a7208ece899f2cc519a94cc460545a0d709fdd4c3446b8da5ef154ad291dd3",
+   "extent_evidence": "three-axis scale vector passed by 0x324c6 and mesh_unit users to the original three-component matrix scaler."
+  },
+  {
+   "file": "rect_4d800_data.c",
+   "rva": 317440,
+   "size": 16,
+   "symbol": "g_4d800",
+   "source_sha256": "7b3c0a58375c8c9c150b2894fcb5e9b80f2039f8c1c59a3ddf9c0c4f58c8f178",
+   "sha256": "7b242d4d828d403b44570360e7ff8b700b17f41931169535b5e8613150697e75",
+   "extent_evidence": "PSX RECT shape from title_gpu.h; native 0x5970..0x59f5 accesses both clipping rectangles."
+  },
+  {
+   "file": "rect_4d7f0_data.c",
+   "rva": 317424,
+   "size": 8,
+   "symbol": "g_effect_rect_4d7f0",
+   "source_sha256": "de8ef2dc4b515b5524ce3ec527638ae8de885008495b2cfcbd5718ddbb8adc88",
+   "sha256": "7cb5fa8339605b47b4c78d755379d70ed821ce29673fd2c48da75dcd6377866f",
+   "extent_evidence": "native 0x2878..0x28d7 reads x,y,h and passes the four-WORD rectangle to the host."
+  }
+ ],
+ "storage": {
+  "profile": "focused-typed-owner-diagnostics",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "compiler_calls": 7,
+  "owners": [
+   {
+    "symbol": "_g_render_identity_5ce28",
+    "rva": "0x5ce28",
+    "size": 32,
+    "source_sha256": "d0382328f53860eaed211192c0a67a76d18fbd9e970cec107fa57e9c1ec3312a",
+    "object_sha256": "1b76e7367b7d3ac14cce82d697903e9e5d5e2621d0fe72d83eba3c242cdeb87a",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-aw5tzpsf\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\matrix_5ce28_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 32,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_render_identity_5ce28"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 187045,
+       "size": 5,
+       "operand": 1,
+       "sha256": "343805d062af3b99611c6be76d4feb3061081bbc5887f25ea1b1f32adbb93d05"
+      },
+      "result": {
+       "identity_rva": 187045,
+       "field": 187046,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 187062,
+       "size": 5,
+       "operand": 1,
+       "sha256": "343805d062af3b99611c6be76d4feb3061081bbc5887f25ea1b1f32adbb93d05"
+      },
+      "result": {
+       "identity_rva": 187062,
+       "field": 187063,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+   },
+   {
+    "symbol": "_g_5ce50",
+    "rva": "0x5ce50",
+    "size": 32,
+    "source_sha256": "3a7e9e7a4db496b3d329f6c50dc4aa2606e084fe93ea3d885fdbaac867aa4d92",
+    "object_sha256": "0d542aa0c95660b5ce657701ddec1b5a3155d88ed36e9efd12309a07da34f5c9",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-m8at_7cb\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\matrix_5ce50_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 32,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_5ce50"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 198551,
+       "size": 5,
+       "operand": 0,
+       "sha256": "1a65b7ad89e88078d341570a373b93d689436f8e4cbf65952dbcbe17b381493c"
+      },
+      "result": {
+       "identity_rva": 198551,
+       "field": 198552,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+   },
+   {
+    "symbol": "_g_5ce70",
+    "rva": "0x5ce70",
+    "size": 32,
+    "source_sha256": "62eda68197302992c6e9267e973d0dc119a82c0aac5965c78d3c9a10f9fc6f0b",
+    "object_sha256": "adf926d23b6c25aefae6e8f15f1b4764894a3eecc9d9f130ae1cbfb0d67447e6",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-7npxxou_\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\matrix_5ce70_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 32,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_5ce70"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 205504,
+       "size": 5,
+       "operand": 0,
+       "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+      },
+      "result": {
+       "identity_rva": 205504,
+       "field": 205505,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206332,
+       "size": 5,
+       "operand": 0,
+       "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+      },
+      "result": {
+       "identity_rva": 206332,
+       "field": 206333,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206455,
+       "size": 5,
+       "operand": 0,
+       "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+      },
+      "result": {
+       "identity_rva": 206455,
+       "field": 206456,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206476,
+       "size": 5,
+       "operand": 0,
+       "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+      },
+      "result": {
+       "identity_rva": 206476,
+       "field": 206477,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206728,
+       "size": 5,
+       "operand": 0,
+       "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+      },
+      "result": {
+       "identity_rva": 206728,
+       "field": 206729,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+   },
+   {
+    "symbol": "_g_5ce90",
+    "rva": "0x5ce90",
+    "size": 32,
+    "source_sha256": "73ea4ee8f8c7a37609d541f1b3ec70b6dfe6a90d120e8bc883d8418051960138",
+    "object_sha256": "7d19605c380a902cd71ec6eda9e306b0f32d1c1ce5f56e6e24dd185d12f61286",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-z81yfr5_\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\matrix_5ce90_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 32,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_5ce90"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 205900,
+       "size": 5,
+       "operand": 0,
+       "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+      },
+      "result": {
+       "identity_rva": 205900,
+       "field": 205901,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206027,
+       "size": 5,
+       "operand": 0,
+       "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+      },
+      "result": {
+       "identity_rva": 206027,
+       "field": 206028,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206044,
+       "size": 5,
+       "operand": 0,
+       "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+      },
+      "result": {
+       "identity_rva": 206044,
+       "field": 206045,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206057,
+       "size": 5,
+       "operand": 0,
+       "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+      },
+      "result": {
+       "identity_rva": 206057,
+       "field": 206058,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "PSX MATRIX layout: nine signed WORD coefficients, aligned three DWORD translations; existing control/render users and host matrix reader access this shape."
+   },
+   {
+    "symbol": "_g_mesh_scale_5ceb0",
+    "rva": "0x5ceb0",
+    "size": 12,
+    "source_sha256": "7a8fa21893d2398f72220abdf99c3b6e8a8712e703acee5a75878f5492d74a3f",
+    "object_sha256": "06d4c40ad7c9abc0cadc72a78f10e70c03c0f774a7bf338fc641df4490099be4",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-tl_evfl2\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\mesh_scale_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 12,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_mesh_scale_5ceb0"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 189597,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 189597,
+       "field": 189598,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 190726,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 190726,
+       "field": 190727,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 192715,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 192715,
+       "field": 192716,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206022,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 206022,
+       "field": 206023,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 206450,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 206450,
+       "field": 206451,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 207093,
+       "size": 5,
+       "operand": 0,
+       "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+      },
+      "result": {
+       "identity_rva": 207093,
+       "field": 207094,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "three-axis scale vector passed by 0x324c6 and mesh_unit users to the original three-component matrix scaler."
+   },
+   {
+    "symbol": "_g_4d800",
+    "rva": "0x4d800",
+    "size": 16,
+    "source_sha256": "7b3c0a58375c8c9c150b2894fcb5e9b80f2039f8c1c59a3ddf9c0c4f58c8f178",
+    "object_sha256": "24873db7f432e44c4d9f554fece1327dbcc6c1c2512e1f452e7b2eb96f2812e1",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-nsfu_7gn\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\rect_4d800_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 16,
+      "alignment": 8,
+      "base_rva": 317440,
+      "native_section": ".data",
+      "compared_bytes": 16,
+      "nonzero_bytes": 6,
+      "relocations": [],
+      "contribution_sha256": "7b242d4d828d403b44570360e7ff8b700b17f41931169535b5e8613150697e75",
+      "symbols": {
+       "_g_4d800": {
+        "offset": 0,
+        "rva": 317440,
+        "size": 16,
+        "extent_kind": "allocation-interval",
+        "sha256": "7b242d4d828d403b44570360e7ff8b700b17f41931169535b5e8613150697e75",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 22981,
+       "size": 5,
+       "operand": 0,
+       "sha256": "0191c945b26484ce758bbaa74a0904559c962fda161f0c3aeb49a67bb0add621"
+      },
+      "result": {
+       "identity_rva": 22981,
+       "field": 22982,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "PSX RECT shape from title_gpu.h; native 0x5970..0x59f5 accesses both clipping rectangles."
+   },
+   {
+    "symbol": "_g_effect_rect_4d7f0",
+    "rva": "0x4d7f0",
+    "size": 8,
+    "source_sha256": "de8ef2dc4b515b5524ce3ec527638ae8de885008495b2cfcbd5718ddbb8adc88",
+    "object_sha256": "c08f572ee156e350ffa29aad2faf6307275f0926c94fc61e4b6e7a1df81f6f51",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-qqlhloh7\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\render\\inputs\\rect_4d7f0_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 8,
+      "alignment": 8,
+      "base_rva": 317424,
+      "native_section": ".data",
+      "compared_bytes": 8,
+      "nonzero_bytes": 4,
+      "relocations": [],
+      "contribution_sha256": "7cb5fa8339605b47b4c78d755379d70ed821ce29673fd2c48da75dcd6377866f",
+      "symbols": {
+       "_g_effect_rect_4d7f0": {
+        "offset": 0,
+        "rva": 317424,
+        "size": 8,
+        "extent_kind": "allocation-interval",
+        "sha256": "7cb5fa8339605b47b4c78d755379d70ed821ce29673fd2c48da75dcd6377866f",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 10371,
+       "size": 9,
+       "operand": 0,
+       "sha256": "ab4f0244209f77fd111c1dfba1ca2f06ec8821fa8a39993d81732d4c0192ed3d"
+      },
+      "result": {
+       "identity_rva": 10371,
+       "field": 10374,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 2
+      }
+     },
+     {
+      "instruction": {
+       "rva": 10390,
+       "size": 5,
+       "operand": 0,
+       "sha256": "cab0abd6111f9fc12754de04aed7813a82b896e6991df8cb077915e6bff56323"
+      },
+      "result": {
+       "identity_rva": 10390,
+       "field": 10391,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 10425,
+       "size": 9,
+       "operand": 0,
+       "sha256": "ab4f0244209f77fd111c1dfba1ca2f06ec8821fa8a39993d81732d4c0192ed3d"
+      },
+      "result": {
+       "identity_rva": 10425,
+       "field": 10428,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 2
+      }
+     },
+     {
+      "instruction": {
+       "rva": 10455,
+       "size": 5,
+       "operand": 0,
+       "sha256": "cab0abd6111f9fc12754de04aed7813a82b896e6991df8cb077915e6bff56323"
+      },
+      "result": {
+       "identity_rva": 10455,
+       "field": 10456,
+       "form": "immediate",
+       "mnemonic": "push",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "native 0x2878..0x28d7 reads x,y,h and passes the four-WORD rectangle to the host."
+   }
+  ]
+ },
+ "native_text_references": [
+  {
+   "field_rva": "0x287b",
+   "target_rva": "0x4d7f6",
+   "decoded": [
+    {
+     "field_rva": 10363,
+     "target_rva": 317430,
+     "instruction_rva": 10360,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66893df6d70410",
+     "size": 7,
+     "operands": "word ptr [0x1004d7f6], di",
+     "sha256": "ecc78f477cf54637d14d29961162d616a6e280967de46d1880165f46512308ca"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2886",
+   "target_rva": "0x4d7f0",
+   "decoded": [
+    {
+     "field_rva": 10374,
+     "target_rva": 317424,
+     "instruction_rva": 10371,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66c705f0d704107f00",
+     "size": 9,
+     "operands": "word ptr [0x1004d7f0], 0x7f",
+     "sha256": "ab4f0244209f77fd111c1dfba1ca2f06ec8821fa8a39993d81732d4c0192ed3d"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x288e",
+   "target_rva": "0x4d7f2",
+   "decoded": [
+    {
+     "field_rva": 10382,
+     "target_rva": 317426,
+     "instruction_rva": 10380,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66a3f2d70410",
+     "size": 6,
+     "operands": "word ptr [0x1004d7f2], ax",
+     "sha256": "9bf3b29d21eb4c6e808e6f4f759f3e00b122ac2b4745a0ff27007ccfd9842c40"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2897",
+   "target_rva": "0x4d7f0",
+   "decoded": [
+    {
+     "field_rva": 10391,
+     "target_rva": 317424,
+     "instruction_rva": 10390,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "bytes": "68f0d70410",
+     "size": 5,
+     "operands": "0x1004d7f0",
+     "sha256": "cab0abd6111f9fc12754de04aed7813a82b896e6991df8cb077915e6bff56323"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x28a3",
+   "target_rva": "0x4d7f2",
+   "decoded": [
+    {
+     "field_rva": 10403,
+     "target_rva": 317426,
+     "instruction_rva": 10400,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66c705f2d704100001",
+     "size": 9,
+     "operands": "word ptr [0x1004d7f2], 0x100",
+     "sha256": "8735bab5e3491fd5ee51d7242ba5305e276e02ce66099989030c0a3f2bd4b738"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x28b2",
+   "target_rva": "0x4d7f6",
+   "decoded": [
+    {
+     "field_rva": 10418,
+     "target_rva": 317430,
+     "instruction_rva": 10415,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "668915f6d70410",
+     "size": 7,
+     "operands": "word ptr [0x1004d7f6], dx",
+     "sha256": "7a7a64e0ca813d007c1ce53f5e08c8a2202a80571ad3b598979f87d52ba45052"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x28bc",
+   "target_rva": "0x4d7f0",
+   "decoded": [
+    {
+     "field_rva": 10428,
+     "target_rva": 317424,
+     "instruction_rva": 10425,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66c705f0d704107f00",
+     "size": 9,
+     "operands": "word ptr [0x1004d7f0], 0x7f",
+     "sha256": "ab4f0244209f77fd111c1dfba1ca2f06ec8821fa8a39993d81732d4c0192ed3d"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x28c5",
+   "target_rva": "0x4d7f2",
+   "decoded": [
+    {
+     "field_rva": 10437,
+     "target_rva": 317426,
+     "instruction_rva": 10434,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66c705f2d704100002",
+     "size": 9,
+     "operands": "word ptr [0x1004d7f2], 0x200",
+     "sha256": "4ac14ac4e5f9801c149b8b9fcac8d06800abd737462092f51e6d1e10a08ee6b3"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x28d8",
+   "target_rva": "0x4d7f0",
+   "decoded": [
+    {
+     "field_rva": 10456,
+     "target_rva": 317424,
+     "instruction_rva": 10455,
+     "function_rva": 10144,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "bytes": "68f0d70410",
+     "size": 5,
+     "operands": "0x1004d7f0",
+     "sha256": "cab0abd6111f9fc12754de04aed7813a82b896e6991df8cb077915e6bff56323"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3af4",
+   "target_rva": "0x4d806",
+   "decoded": [
+    {
+     "field_rva": 15092,
+     "target_rva": 317446,
+     "instruction_rva": 15089,
+     "function_rva": 14928,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66c70506d80410f000",
+     "size": 9,
+     "operands": "word ptr [0x1004d806], 0xf0",
+     "sha256": "7ec6ed270e4c3990da3d18b30218154ce3a348babce14b356da3d724db8959a5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3b02",
+   "target_rva": "0x4d802",
+   "decoded": [
+    {
+     "field_rva": 15106,
+     "target_rva": 317442,
+     "instruction_rva": 15104,
+     "function_rva": 14928,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "bytes": "66a302d80410",
+     "size": 6,
+     "operands": "word ptr [0x1004d802], ax",
+     "sha256": "f1ebc3617feb4462ef901377481b20e59a23c06c2a8ad6fbe3610572ea8f27b1"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x5972",
+   "target_rva": "0x4d802",
+   "decoded": [
+    {
+     "field_rva": 22898,
+     "target_rva": 317442,
+     "instruction_rva": 22896,
+     "function_rva": 22752,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "66a102d80410",
+     "size": 6,
+     "operands": "ax, word ptr [0x1004d802]",
+     "sha256": "7b9f88b5b9361207d133ce57a4c631f8d54110c7ed2c8e5390385cc0854948b6"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x5979",
+   "target_rva": "0x4d80e",
+   "decoded": [
+    {
+     "field_rva": 22905,
+     "target_rva": 317454,
+     "instruction_rva": 22902,
+     "function_rva": 22752,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "66893d0ed80410",
+     "size": 7,
+     "operands": "word ptr [0x1004d80e], di",
+     "sha256": "86a19a382e43716de2c32f965ec971b1d3f32e9287f038f8140f46904c2758d8"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x597f",
+   "target_rva": "0x4d80a",
+   "decoded": [
+    {
+     "field_rva": 22911,
+     "target_rva": 317450,
+     "instruction_rva": 22909,
+     "function_rva": 22752,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "66a30ad80410",
+     "size": 6,
+     "operands": "word ptr [0x1004d80a], ax",
+     "sha256": "9c4f3438b82d950addd4e6bd861605f24e883e476a816939a2140207005b77f7"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59a1",
+   "target_rva": "0x4d806",
+   "decoded": [
+    {
+     "field_rva": 22945,
+     "target_rva": 317446,
+     "instruction_rva": 22942,
+     "function_rva": 22752,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "668b1506d80410",
+     "size": 7,
+     "operands": "dx, word ptr [0x1004d806]",
+     "sha256": "07680a0a83f4e06648fbb1fde4e63ceaf884901f6a337176f8cd2454ca8ffa50"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59ab",
+   "target_rva": "0x4d802",
+   "decoded": [
+    {
+     "field_rva": 22955,
+     "target_rva": 317442,
+     "instruction_rva": 22952,
+     "function_rva": 22752,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "add",
+     "width": 2,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "66030d02d80410",
+     "size": 7,
+     "operands": "cx, word ptr [0x1004d802]",
+     "sha256": "2f88c8b51418eacfb2a4bbaf03da34cd0b3573fcb8f747aaa491048e13117f93"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59b5",
+   "target_rva": "0x4d80e",
+   "decoded": [
+    {
+     "field_rva": 22965,
+     "target_rva": 317454,
+     "instruction_rva": 22962,
+     "function_rva": 22752,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "6689150ed80410",
+     "size": 7,
+     "operands": "word ptr [0x1004d80e], dx",
+     "sha256": "b0f5be5478a1beec50e88fbe3744615d01f0846f309f1e0c370fe0bdb2019430"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59bc",
+   "target_rva": "0x4d80a",
+   "decoded": [
+    {
+     "field_rva": 22972,
+     "target_rva": 317450,
+     "instruction_rva": 22969,
+     "function_rva": 22752,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "66890d0ad80410",
+     "size": 7,
+     "operands": "word ptr [0x1004d80a], cx",
+     "sha256": "e3818e095c4b471335e1006baf56db2a8e58040a0eb2917cf622bab8bf1bf1de"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59c6",
+   "target_rva": "0x4d800",
+   "decoded": [
+    {
+     "field_rva": 22982,
+     "target_rva": 317440,
+     "instruction_rva": 22981,
+     "function_rva": 22752,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.058e0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "6800d80410",
+     "size": 5,
+     "operands": "0x1004d800",
+     "sha256": "0191c945b26484ce758bbaa74a0904559c962fda161f0c3aeb49a67bb0add621"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x59f6",
+   "target_rva": "0x4d808",
+   "decoded": [
+    {
+     "field_rva": 23030,
+     "target_rva": 317448,
+     "instruction_rva": 23029,
+     "function_rva": 23024,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.059f0",
+     "source": "src/eng1/sprite_unit_03cd0.c",
+     "bytes": "6808d80410",
+     "size": 5,
+     "operands": "0x1004d808",
+     "sha256": "a436d393469531bcc70597702d3746d0b02a88a5aeebcccb19e4853ad9759cd5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2daa6",
+   "target_rva": "0x5ce28",
+   "decoded": [
+    {
+     "field_rva": 187046,
+     "target_rva": 380456,
+     "instruction_rva": 187045,
+     "function_rva": 187024,
+     "operand": 1,
+     "kind": "immediate",
+     "mnemonic": "mov",
+     "row": "eng1.dispatch_local_2da90",
+     "source": "src/eng1/control_unit_2c030.c",
+     "bytes": "be28ce0510",
+     "size": 5,
+     "operands": "esi, 0x1005ce28",
+     "sha256": "343805d062af3b99611c6be76d4feb3061081bbc5887f25ea1b1f32adbb93d05"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2dab7",
+   "target_rva": "0x5ce28",
+   "decoded": [
+    {
+     "field_rva": 187063,
+     "target_rva": 380456,
+     "instruction_rva": 187062,
+     "function_rva": 187024,
+     "operand": 1,
+     "kind": "immediate",
+     "mnemonic": "mov",
+     "row": "eng1.dispatch_local_2da90",
+     "source": "src/eng1/control_unit_2c030.c",
+     "bytes": "be28ce0510",
+     "size": 5,
+     "operands": "esi, 0x1005ce28",
+     "sha256": "343805d062af3b99611c6be76d4feb3061081bbc5887f25ea1b1f32adbb93d05"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2e49e",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 189598,
+     "target_rva": 380592,
+     "instruction_rva": 189597,
+     "function_rva": 189360,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2e907",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 190727,
+     "target_rva": 380592,
+     "instruction_rva": 190726,
+     "function_rva": 190368,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.dispatch_local_2e7a0",
+     "source": "src/eng1/mesh_unit_2e3b0.c",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x2f0cc",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 192716,
+     "target_rva": 380592,
+     "instruction_rva": 192715,
+     "function_rva": 192352,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.dispatch_local_2ef60",
+     "source": "src/eng1/mesh_unit_2e3b0.c",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x30798",
+   "target_rva": "0x5ce50",
+   "decoded": [
+    {
+     "field_rva": 198552,
+     "target_rva": 380496,
+     "instruction_rva": 198551,
+     "function_rva": 198544,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_30790",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6850ce0510",
+     "size": 5,
+     "operands": "0x1005ce50",
+     "sha256": "1a65b7ad89e88078d341570a373b93d689436f8e4cbf65952dbcbe17b381493c"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32243",
+   "target_rva": "0x5ce84",
+   "decoded": [
+    {
+     "field_rva": 205379,
+     "target_rva": 380548,
+     "instruction_rva": 205377,
+     "function_rva": 205104,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32130",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b3d84ce0510",
+     "size": 6,
+     "operands": "edi, dword ptr [0x1005ce84]",
+     "sha256": "2a532e2efd890ffdc4a52f7e8709f5f399424c7012a34221d99f2986d0c3055e"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3224b",
+   "target_rva": "0x5ce88",
+   "decoded": [
+    {
+     "field_rva": 205387,
+     "target_rva": 380552,
+     "instruction_rva": 205385,
+     "function_rva": 205104,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32130",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b1588ce0510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x1005ce88]",
+     "sha256": "4e275e6233f8b72e8503c7ddfb6e0d03a03bcf72e60afd684933385eac5f31b1"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32262",
+   "target_rva": "0x5ce8c",
+   "decoded": [
+    {
+     "field_rva": 205410,
+     "target_rva": 380556,
+     "instruction_rva": 205408,
+     "function_rva": 205104,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32130",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b158cce0510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x1005ce8c]",
+     "sha256": "48b080cbb9d4fe2e5e21dfd796052c4227b655e8921072e809a9b3fed80e5127"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x322c1",
+   "target_rva": "0x5ce70",
+   "decoded": [
+    {
+     "field_rva": 205505,
+     "target_rva": 380528,
+     "instruction_rva": 205504,
+     "function_rva": 205104,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32130",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6870ce0510",
+     "size": 5,
+     "operands": "0x1005ce70",
+     "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3244d",
+   "target_rva": "0x5ce90",
+   "decoded": [
+    {
+     "field_rva": 205901,
+     "target_rva": 380560,
+     "instruction_rva": 205900,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6890ce0510",
+     "size": 5,
+     "operands": "0x1005ce90",
+     "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32486",
+   "target_rva": "0x5cea4",
+   "decoded": [
+    {
+     "field_rva": 205958,
+     "target_rva": 380580,
+     "instruction_rva": 205957,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "a3a4ce0510",
+     "size": 5,
+     "operands": "dword ptr [0x1005cea4], eax",
+     "sha256": "ae812ae52eadfe4f30fbd400a1a7c80ce9d0d29ae2d191206d8b9a84464fc442"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324a3",
+   "target_rva": "0x5cea8",
+   "decoded": [
+    {
+     "field_rva": 205987,
+     "target_rva": 380584,
+     "instruction_rva": 205986,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "a3a8ce0510",
+     "size": 5,
+     "operands": "dword ptr [0x1005cea8], eax",
+     "sha256": "891dd11ab99d6995a1afd2ab081115e5405255640dd58048f4538ba7e178fc6d"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324ba",
+   "target_rva": "0x5ceac",
+   "decoded": [
+    {
+     "field_rva": 206010,
+     "target_rva": 380588,
+     "instruction_rva": 206008,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "893dacce0510",
+     "size": 6,
+     "operands": "dword ptr [0x1005ceac], edi",
+     "sha256": "5b315642e847c33ca1859c676da9ebac8288b67e0c96e3331941f0aecd849f27"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324c7",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 206023,
+     "target_rva": 380592,
+     "instruction_rva": 206022,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324cc",
+   "target_rva": "0x5ce90",
+   "decoded": [
+    {
+     "field_rva": 206028,
+     "target_rva": 380560,
+     "instruction_rva": 206027,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6890ce0510",
+     "size": 5,
+     "operands": "0x1005ce90",
+     "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324dd",
+   "target_rva": "0x5ce90",
+   "decoded": [
+    {
+     "field_rva": 206045,
+     "target_rva": 380560,
+     "instruction_rva": 206044,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6890ce0510",
+     "size": 5,
+     "operands": "0x1005ce90",
+     "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x324ea",
+   "target_rva": "0x5ce90",
+   "decoded": [
+    {
+     "field_rva": 206058,
+     "target_rva": 380560,
+     "instruction_rva": 206057,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6890ce0510",
+     "size": 5,
+     "operands": "0x1005ce90",
+     "sha256": "6afea14f43aa91985c80cc1f47fd188cdfc8e27dcc26499ad8b55c26f7bae7e9"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x325fd",
+   "target_rva": "0x5ce70",
+   "decoded": [
+    {
+     "field_rva": 206333,
+     "target_rva": 380528,
+     "instruction_rva": 206332,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6870ce0510",
+     "size": 5,
+     "operands": "0x1005ce70",
+     "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32636",
+   "target_rva": "0x5ce88",
+   "decoded": [
+    {
+     "field_rva": 206390,
+     "target_rva": 380552,
+     "instruction_rva": 206388,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "890d88ce0510",
+     "size": 6,
+     "operands": "dword ptr [0x1005ce88], ecx",
+     "sha256": "a4f1867fcf49c543bb85a77592360e98ea2dc824463cb1f3dd97c6148f5f8d2b"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3263c",
+   "target_rva": "0x5ce84",
+   "decoded": [
+    {
+     "field_rva": 206396,
+     "target_rva": 380548,
+     "instruction_rva": 206394,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "891584ce0510",
+     "size": 6,
+     "operands": "dword ptr [0x1005ce84], edx",
+     "sha256": "6de21b07c51e8e72e7368e48b4d0e37068e4261b57c52b1cd53955d46aba1095"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32661",
+   "target_rva": "0x5ce8c",
+   "decoded": [
+    {
+     "field_rva": 206433,
+     "target_rva": 380556,
+     "instruction_rva": 206432,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 2,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "a38cce0510",
+     "size": 5,
+     "operands": "dword ptr [0x1005ce8c], eax",
+     "sha256": "59e7f64f3ee10cd7f083a61249be01b1376fee5ae697602b8091c4dc1e79bf89"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32673",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 206451,
+     "target_rva": 380592,
+     "instruction_rva": 206450,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32678",
+   "target_rva": "0x5ce70",
+   "decoded": [
+    {
+     "field_rva": 206456,
+     "target_rva": 380528,
+     "instruction_rva": 206455,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6870ce0510",
+     "size": 5,
+     "operands": "0x1005ce70",
+     "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3268d",
+   "target_rva": "0x5ce70",
+   "decoded": [
+    {
+     "field_rva": 206477,
+     "target_rva": 380528,
+     "instruction_rva": 206476,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6870ce0510",
+     "size": 5,
+     "operands": "0x1005ce70",
+     "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32745",
+   "target_rva": "0x5ce84",
+   "decoded": [
+    {
+     "field_rva": 206661,
+     "target_rva": 380548,
+     "instruction_rva": 206659,
+     "function_rva": 205568,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b3584ce0510",
+     "size": 6,
+     "operands": "esi, dword ptr [0x1005ce84]",
+     "sha256": "f1da864574614ba06979b0963536c7d92be37912cd66a972b3fe429e25d2e63c"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3274d",
+   "target_rva": "0x5ce88",
+   "decoded": [
+    {
+     "field_rva": 206669,
+     "target_rva": 380552,
+     "instruction_rva": 206667,
+     "function_rva": 205568,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b1588ce0510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x1005ce88]",
+     "sha256": "4e275e6233f8b72e8503c7ddfb6e0d03a03bcf72e60afd684933385eac5f31b1"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32764",
+   "target_rva": "0x5ce8c",
+   "decoded": [
+    {
+     "field_rva": 206692,
+     "target_rva": 380556,
+     "instruction_rva": 206690,
+     "function_rva": 205568,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "8b158cce0510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x1005ce8c]",
+     "sha256": "48b080cbb9d4fe2e5e21dfd796052c4227b655e8921072e809a9b3fed80e5127"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32789",
+   "target_rva": "0x5ce70",
+   "decoded": [
+    {
+     "field_rva": 206729,
+     "target_rva": 380528,
+     "instruction_rva": 206728,
+     "function_rva": 205568,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32300",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "6870ce0510",
+     "size": 5,
+     "operands": "0x1005ce70",
+     "sha256": "b555e4f5b93f1714fae49791de2575ed0a4fd76b642d629aba211860b526a051"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x328f6",
+   "target_rva": "0x5ceb0",
+   "decoded": [
+    {
+     "field_rva": 207094,
+     "target_rva": 380592,
+     "instruction_rva": 207093,
+     "function_rva": 206864,
+     "operand": 0,
+     "kind": "immediate",
+     "mnemonic": "push",
+     "row": "eng1.eng1_32810",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "68b0ce0510",
+     "size": 5,
+     "operands": "0x1005ceb0",
+     "sha256": "4bd1d48b9ac4250895479dc8cff50e9c8a09dc4ecf8e8ef80cc163a3b286c8b5"
+    }
+   ]
+  }
+ ],
+ "native_data_references": [],
+ "undecoded_text_fields": [],
+ "proof_boundary": "A complete uniquely placed COFF contribution is stronger than a single anchored owner. Low-entropy pointer/scalar payloads use the recorded typed-owner/anchor or independently placed symbolic pointee checks. Indexed displacements do not by themselves prove runtime bounds."
+}

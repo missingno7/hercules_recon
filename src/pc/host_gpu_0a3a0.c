@@ -165,7 +165,7 @@ extern unsigned char g_exe_96e698, g_exe_96e699, g_exe_96e69a, g_exe_96e69b;
 
 extern void __cdecl graphics_native_06ee0(unsigned char, unsigned char, unsigned char);
 extern int __cdecl graphics_native_06ff0(void);
-extern void __cdecl graphics_native_070c0(int);
+extern void __cdecl host_070c0(unsigned char);
 extern int __cdecl graphics_native_07140(void);
 extern void __cdecl graphics_native_06620(void);
 extern void __cdecl host_0d420(void);
@@ -349,7 +349,7 @@ void __cdecl host_0ac60(unsigned long *ot)
         }
     }
     if (!g_exe_ba01fc) {
-        graphics_native_070c0(0xff);
+        host_070c0(0xff);
         graphics_native_07140();
         graphics_native_06620();
     }

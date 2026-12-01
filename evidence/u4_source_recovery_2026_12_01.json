@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "scope": "Original-backed ordinary source recovery; no matching or whole-game acceptance.",
+  "oracle": "assets/pc/HERCULES/ENG1.DLL",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "coverage": {
+    "functions": 30,
+    "native_function_bytes": 11008,
+    "newly_written_functions": 22,
+    "newly_written_bytes": 5200,
+    "completed_existing_guarded_functions": 1,
+    "completed_existing_guarded_bytes": 272,
+    "reused_existing_functions": 7,
+    "reused_existing_bytes": 5536,
+    "nonfunction_spans": [
+      {
+        "rva": "0x1d050",
+        "size": 32,
+        "owner": "eng1.native_code_target_001cf50",
+        "reason": "inline switch table"
+      }
+    ],
+    "status_counts": {
+      "RECONSTRUCTED": 20,
+      "CODEGEN_SIMILAR": 10
+    },
+    "status_bytes": {
+      "RECONSTRUCTED": 9952,
+      "CODEGEN_SIMILAR": 1056
+    },
+    "added_scalar_pointer_objects": 4,
+    "added_object_bytes": 16
+  },
+  "objects": [
+    {
+      "symbol": "_g_scene_cell_6f180",
+      "rva": "0x6f180",
+      "size": 4,
+      "source": "src/eng1/scene_state_1abf0.c",
+      "native_storage": "loader-zero .data tail",
+      "compiled_storage": "4-byte COMMON",
+      "witnesses": [
+        {
+          "instruction_rva": "0x1af21",
+          "size": 10,
+          "sha256": "ef842bb1816409ecac39ec3c2f50cb6babfc7cfeaca1d6e63c686b6e1265bf02",
+          "instruction": "mov dword ptr [0x1006f180], 0x384"
+        },
+        {
+          "instruction_rva": "0x1e110",
+          "size": 5,
+          "sha256": "abc0f8b9aed54e75bda459edf700b7cf3760e70ae3ea8f0f47b45394f947432b",
+          "instruction": "mov eax, dword ptr [0x1006f180]"
+        },
+        {
+          "instruction_rva": "0x1e12e",
+          "size": 5,
+          "sha256": "90fe63af52ff36de11017e9c3c811054024b1183856b317ba4167c8ed982e762",
+          "instruction": "mov dword ptr [0x1006f180], eax"
+        }
+      ]
+    },
+    {
+      "symbol": "_g_scene_actor_6efbc",
+      "rva": "0x6efbc",
+      "size": 4,
+      "source": "src/eng1/scene_state_1abf0.c",
+      "native_storage": "loader-zero .data tail",
+      "compiled_storage": "4-byte COMMON",
+      "witnesses": [
+        {
+          "instruction_rva": "0x1b14e",
+          "size": 6,
+          "sha256": "564b7b01c66917b9db67179b8c2c12239781b939878124346b9e34db7632d4f5",
+          "instruction": "mov dword ptr [0x1006efbc], esi"
+        }
+      ]
+    },
+    {
+      "symbol": "_g_scene_effect_wait_6f4a4",
+      "rva": "0x6f4a4",
+      "size": 4,
+      "source": "src/eng1/effect_handlers.c",
+      "native_storage": "loader-zero .data tail",
+      "compiled_storage": "4-byte COMMON",
+      "witnesses": [
+        {
+          "instruction_rva": "0x1e14d",
+          "size": 5,
+          "sha256": "03ce2fae9f173c7531f28eb0b28243d2be096552843ca6cf3898c9066551bf0c",
+          "instruction": "mov eax, dword ptr [0x1006f4a4]"
+        },
+        {
+          "instruction_rva": "0x1e155",
+          "size": 5,
+          "sha256": "5fc58de7470c334702aaf939ddf7babadbdfb4402033a900197e421f8aa67a88",
+          "instruction": "mov dword ptr [0x1006f4a4], eax"
+        },
+        {
+          "instruction_rva": "0x1e16d",
+          "size": 5,
+          "sha256": "5fc58de7470c334702aaf939ddf7babadbdfb4402033a900197e421f8aa67a88",
+          "instruction": "mov dword ptr [0x1006f4a4], eax"
+        }
+      ]
+    },
+    {
+      "symbol": "_g_6f468",
+      "rva": "0x6f468",
+      "size": 4,
+      "source": "src/eng1/effect_handlers.c",
+      "native_storage": "loader-zero .data tail",
+      "compiled_storage": "4-byte COMMON",
+      "witnesses": [
+        {
+          "instruction_rva": "0x1ae2c",
+          "size": 6,
+          "sha256": "8ad880ca03052c9e3af03da1c051fc97c102bf75ea2c2fb51bdfc7901657c288",
+          "instruction": "mov dword ptr [0x1006f468], ebp"
+        },
+        {
+          "instruction_rva": "0x1b8ea",
+          "size": 6,
+          "sha256": "55c831a2064dd67aa839142acecd30dce2a9f19dc27338dab538386eb563f27b",
+          "instruction": "cmp dword ptr [0x1006f468], ebp"
+        },
+        {
+          "instruction_rva": "0x1b8f8",
+          "size": 6,
+          "sha256": "8ad880ca03052c9e3af03da1c051fc97c102bf75ea2c2fb51bdfc7901657c288",
+          "instruction": "mov dword ptr [0x1006f468], ebp"
+        }
+      ]
+    }
+  ],
+  "source_inputs": [
+    {
+      "source": "src/eng1/scene_state_1abf0.c",
+      "before_sha256": "d05e2276c602204e6c8693c2f5740b192888f7869ab7bac5c751659805ac992c",
+      "after_sha256": "be2a5aec31a05b1754e3b46d554b75ddf51f9ceafda30336f9550f08d343b502"
+    },
+    {
+      "source": "src/eng1/effect_handlers.c",
+      "before_sha256": "73344bb63019bbdd569824cc2ce10a51b527cf9b0be2873d33e06ebb970d10e9",
+      "after_sha256": "e6abc6fc1464b8cef418dd54a0c78ea2c66999f81351c9ba42344205a86a4d90"
+    },
+    {
+      "source": "src/eng1/color_transition_init.c",
+      "before_sha256": "a6e1b808b9c24257d5c577a26035138885996911aabfcc6a2fdc35f21712b60d",
+      "after_sha256": "08f60415c16b6e5e6b3af7c625c7c03cf7acbc58a7c249a4828e55967ab12593"
+    },
+    {
+      "source": "src/eng1/color_list_producer_1ebf0.c",
+      "before_sha256": "f475ac7baaaac53e2ffa3fbcc27745a16dad319b61a1b971110957e611316d52",
+      "after_sha256": "e48b78b476f02ac2a10a20c95dd71e8ad396297ccc44287fb543bcf61b268d8f"
+    }
+  ],
+  "psx_type_evidence": {
+    "path": "evidence/psx_ov10_sym_types_2026_11_25.h",
+    "sha256": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908"
+  },
+  "observations": "# u4 source-family recovery\n\nQuestion: can the level-6 scene, neck-stream, falling-effect, lighting and backdrop families become ordinary source providers while preserving the original service order and all existing unit peers? The falsifiers were a native/source state or call mismatch, a changed accepted peer, or a new name/definition conflict. Matching was secondary; no compiler expression sweep was performed.\n\nThe requested map frontier contains 31 spans, 11,040 bytes. Thirty are callable extents totaling 11,008 bytes. `0x1d050..0x1d070` is the inline table owned by the already recorded `0x1cf50`; it is not registered. Seven unledgered bodies already existed in `effect_handlers.c` (5,536 bytes); they were audited and reused. Twenty-two bodies are newly written (5,200 bytes). The existing 272-byte producer at `0x1ebf0` is completed by removing nonnative prefix guards. All four files remain in their current compiler units. No alternate gameplay implementation or canonical ledger was created.\n\n## Families and ownership\n\n1. Scene update `1ae00` belongs with `1abf0/1ac10` in `scene_state_1abf0.c`: it shares their scene roots, ordered worklist, staged finish state and the body actor initialized by `1ac10`. The native level-selector-6 tail transfer from `1fd90` identifies its gameplay entry. The stock dependency graph does not include that tail jump or exhaust indirect callbacks, so it reports no direct path from engine-main. This is a reachability boundary, not evidence of dead code.\n2. The neck/body/rock/effect group remains in `effect_handlers.c`, between its retained `1b230..1dc00` family and its existing effect initializers through `1ea30`. `1dd50` is a distinct six-byte signed stream interpreter called by `1c4d0/1d0b0`, not a duplicate of the generic triples interpreter. Native negative commands are -42 (select stream), -24 (set Yaim/Pindex), -4 (advance frame) and -1 (loop). It writes Xaim, Zaim, Ptable/Pindex/Pspeed at the actual PC offsets. Original PsyQ NStype types support the field widths; PC instructions decide the repurposed fields and semantics.\n3. `1eb60`, `1ed00`, `1ed30` and the `1efa0/1efe0` backdrop pair extend `color_transition_init.c`, around its existing `1eba0` initializer and before the next dispatch unit. They share the transition owner, descriptor fields, level palette root and frame cursor. `1ed30` deliberately retains the original early return when previous_selection equals selection; it is not converted into a conventional every-tick interpolation loop. The packet writer preserves its 20-byte record fields, ordering-table insertion and frame-pointer reloads.\n4. `1ebf0` stays in its existing `color_list_producer_1ebf0.c`. Its sound/RNG order and late selection/context/count reads are retained. The original does not test the reconstructor's 10-row or 135-pointer bounds. The measured data owners are reused without defining guessed larger arrays. Their total capacities remain separate obligations.\n\nThese are reviewed placements in the current source organization, not proof of original TU identity. Fresh `twins.py` scanning finds no exact masked cross-module twin for any requested span. The seven existing native bodies and established provider symbols are reused instead of duplicated.\n\n## Findings that changed source\n\nThe pre-existing `1d170` expression loaded player X after RNG under a root-changing callback. Native `1d204` captures X before the draw at `1d208`. An explicit snapshot fixes the difference; 50 focused cases pass. `corrections.json` records the first mismatch. The stream interpreter's native fields are at d8/dc/e0/f0/f4/f8; the first draft's similarly named reacting fields were wrong, and the 116-case stream comparison rejects that draft and passes the corrected body.\n\n`1e600` draws RNG once before its particle loop and again at every loop test. Its draw count is not cached. Spawn callbacks, sound calls, state reloads, short wraps, unsigned frame comparisons, signed division and ordered state changes are preserved. No volatile, padding, dummy local, byte-function body, instruction patch, original-host dispatch or compiler-flag tuning is used.\n\nA final native field audit fixes the retained 84-byte Placement view: minimum/maximum X are at +64/+68 and extra-effect X/Y/Z at +72/+76/+80. The old declaration put them eight bytes early. Native 1cf33/1cf3b and 1cc17/1cc25/1cc3a establish the offsets, while the record's coordinate base and stride stay unchanged. A new extra-actor case fails against the old body, then all 157 geometry cases and 35 bounds cases pass after the correction. The CODEGEN_SIMILAR 1cf10 peer stays masked-equal, and its inferred table base becomes the same 574d8 used by the other consumers. This repays the one focused consistency conflict without changing an accepted function or granting reference acceptance.\n\nThe one-name audit uses the current ledger symbols for `title_0c4d0`, `eng1_19240`, `eng1_native_code_target_002a710` and the other existing callees. New scene reads use the existing `g_6f460/g_6f464/g_6f468/g_6f3f4` names. The old unused scene extern spellings are not emitted as new references. The unledgered `1b7f0` provider adopts the existing pending `01b7f0` spelling; the callback root uses `g_configuration_dword_7139c`, eliminating `_g_7139c` rather than adding an alias wrapper.\n\nFour actual scalar/pointer cells (16 bytes) are supplied: `g_scene_cell_6f180`, `g_scene_actor_6efbc`, `g_scene_effect_wait_6f4a4`, `g_6f468`. Each has complete native DWORD access, lies in the loader-zero data tail, and compiles as one four-byte COMMON. `objects.json` records native instruction hashes and the exact scope. This establishes no historical aggregate, allocation capacity, PE placement or matching acceptance.\n\n## Verification\n\n`peer.json` runs the stock `match.py candidate` path freshly for every one of the 44 existing ledger peers. All 22 RAW/RELOCATED rows preserve complete bytes and references; all 22 CODEGEN_SIMILAR peers stay masked-equal. Four switch-owning peers have only compiler-private `$L` renumbering with unchanged label offsets and references. The existing CODEGEN_SIMILAR bounds peer at 1cf10 keeps masked equality while its two placement-field addends are corrected; no accepted contribution or binding changes.\n\n`differential_final.json` covers 30 entries and 1,283 finite cases plus 35 existing-bounds-peer cases. Original instructions execute only inside the selected contribution in Unicorn 2.1.4; every outside call is an explicit interception model. No original OS module, host entry or window runs. Fixtures cover the sorting/finish sequence, stream commands and duration boundaries, root-changing services, falling/particle paths, lighting callbacks and frame packets. The final focused run covers the changed scene/predicate references and completed producer. The other 27 complete compiler contributions are byte-identical after ordinary fixture linking to their fully tested versions. This transfers those finite tests only; it is not an original matching or full-runtime proof. The producer's finite cases use its measured row/list prefixes, not an asserted total capacity.\n\nThe disposable focused rehearsal includes the four touched units, the seven owners named by their accepted bindings, unchanged includes, original target bytes and original ENG1 refs. Stock `similar.py stage` passes for ten new masked rows plus the scene's existing masked context refresh. Stock `consistency.py check` passes before and after: the old `_g_574d8` address conflict is repaid, leaving zero conflicts, zero defects, zero new conflicts/defects and zero accepted address disagreement. This is not a full-image regression. Scratch trees are removed after recording receipts.\n\nEarly focused-rehearsal failures were plumbing: an absolute metrics path was outside the scratch root; then the reduced database lacked refs; then `.inc` include recursion omitted a header. Final rehearsal copies the original refs, follows `.inc` includes, has no compiler failures, and uses the prescribed metrics path. One failed rehearsal's 21 compiler events were removed with its scratch tree before export; its 19 consistency compiles plus two stage compiles are separately accounted for. The final events and required protection/rehearsal calls are recorded separately from research builds.\n\nThe previous `1ae00` matching stop (wave k04, about 601 nonreference bytes) is not retried as a matching campaign. This lane's new mechanism is family closure and original/source service-boundary checks. The final ordinary source still has code-generation differences and is delivered RECONSTRUCTED. Community Hydra notes and the Remaster plans supplied investigation leads only; PC operands, field widths and target bytes decide the implementation. The named sibling/tool reports supplied workflow cautions, not Hercules identity claims.\n\nThe first remaining family blocker is initialized descriptor storage at `0x588e0` and palette presets at `0x589f8`, including their pointer identities and full owner extents. They remain declarations. Existing matching caller `eng1.dispatch_local_1fd90` changes from function_unknown to function_near under a proposed registration; it does not become matching-ready.\n\nThe existing g_6f188 owner is explicitly only a seven-record minimum. Native initialization selects record 7 before the 72-byte clear, so a separate owner/alias review must account for the eighth record and the old g_6f380 view. This lane preserves that accepted data owner and adds no guessed capacity; function-source coverage does not settle that allocation.\n"
+}

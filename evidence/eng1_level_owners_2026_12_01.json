@@ -1,0 +1,2788 @@
+{
+ "scope": "Typed initialized minimum owners and original-backed extents. No function matching, historical TU identity, original object-end/capacity, natural link placement or runtime completeness is claimed.",
+ "module": "ENG1.DLL",
+ "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+ "family": "level",
+ "owners": [
+  {
+   "file": "spawn_records_52100_data.c",
+   "rva": 336128,
+   "size": 96,
+   "symbol": "g_eng1_spawn_records_52100",
+   "source_sha256": "8bb9999f99231a23c2526a7bd925973521e020c9afb5b2544216a272b93e0c1b",
+   "sha256": "534f92e4d677fe2717c5a6173341c69a77ae616c822873bf2a664eaca6c83e90",
+   "extent_evidence": "native 0x119a0 calls random_limit(12) and loads all four WORD fields with an eight-byte index stride."
+  },
+  {
+   "file": "level_audio_51690_data.c",
+   "rva": 333456,
+   "size": 4,
+   "symbol": "g_music_file_51690",
+   "source_sha256": "4fe569bd43ded99833573b077b9731eeced06a894874aa7d6853f6f258afe1ab",
+   "sha256": "dcd1430b981b4550707e196a4954598d6bd8a4f078fd0ab883eb9e857242811d",
+   "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+  },
+  {
+   "file": "level_audio_51694_data.c",
+   "rva": 333460,
+   "size": 4,
+   "symbol": "g_sfx_bank_51694",
+   "source_sha256": "173966bfe13971c1f108b58b94eaab8e0c33743885e8915b859064a09bd4a98f",
+   "sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+   "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+  },
+  {
+   "file": "level_audio_51698_data.c",
+   "rva": 333464,
+   "size": 4,
+   "symbol": "g_sfx_file_51698",
+   "source_sha256": "9f55f5e5dd8d6ff52b978627e6a2d847b957c9e6dc16ed7d1a7b42fffb41a278",
+   "sha256": "84fc05949dc1e486652a4ed316afb6434e9437eb30b714594a1d0b4205776602",
+   "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+  },
+  {
+   "file": "level_audio_directories_data.c",
+   "rva": 333472,
+   "size": 304,
+   "symbol": "g_level_files_516a0",
+   "source_sha256": "988348ce564fa808271569d4bfb8f590eaa920314264cbe33f4b55d435f68889",
+   "sha256": "609d1a6c2e3401d349f3d2353d3656965315692326117edfa0ea788536c1e6a8",
+   "extent_evidence": "native 0xebd6 uses initial music index 37 from 0x51690; consumers read eight-byte directory/size records. This is the minimum 38-record prefix through that observed index, not the original object end or capacity. The following tally record is excluded."
+  },
+  {
+   "file": "panel_file_data.c",
+   "rva": 317976,
+   "size": 4,
+   "symbol": "g_panel_file_4da18",
+   "source_sha256": "7a5b1aa27d67f057c73f6aa6a0777b687304d110931a4e938d9526082fe08a8f",
+   "sha256": "1ab54c66604d63e6f12cda4e1af714712fed751ca90bcf89e112c77334e02f57",
+   "extent_evidence": "native 0x32b83 loads the path pointer; pooled path literal is independently uniquely placed at 0x4db00."
+  },
+  {
+   "file": "event_kinds_data.c",
+   "rva": 334528,
+   "size": 128,
+   "symbol": "g_51ac0",
+   "source_sha256": "aaa008aaa43012e6792eedfc96c856a32cfed1dcbb2e63f613d6a0bceea484f2",
+   "sha256": "0763e9d04908eac94ab5a224449b441a7b4d514994481d1f5115f7e3af33441d",
+   "extent_evidence": "native 0x30290 masks actor kind by 15 and uses eight-byte row stride with event WORD index; row 1 is also read by the small-integer producer."
+  }
+ ],
+ "storage": {
+  "profile": "focused-typed-owner-diagnostics",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "compiler_calls": 7,
+  "owners": [
+   {
+    "symbol": "_g_eng1_spawn_records_52100",
+    "rva": "0x52100",
+    "size": 96,
+    "source_sha256": "8bb9999f99231a23c2526a7bd925973521e020c9afb5b2544216a272b93e0c1b",
+    "object_sha256": "30df237f18379bf9bcc72b1d2352c0622c0d64498f04fd955583eaedc2cab915",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-fupiyp6v\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\spawn_records_52100_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 96,
+      "alignment": 8,
+      "base_rva": 336128,
+      "native_section": ".data",
+      "compared_bytes": 96,
+      "nonzero_bytes": 66,
+      "relocations": [],
+      "contribution_sha256": "534f92e4d677fe2717c5a6173341c69a77ae616c822873bf2a664eaca6c83e90",
+      "symbols": {
+       "_g_eng1_spawn_records_52100": {
+        "offset": 0,
+        "rva": 336128,
+        "size": 96,
+        "extent_kind": "allocation-interval",
+        "sha256": "534f92e4d677fe2717c5a6173341c69a77ae616c822873bf2a664eaca6c83e90",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [],
+    "extent_evidence": "native 0x119a0 calls random_limit(12) and loads all four WORD fields with an eight-byte index stride."
+   },
+   {
+    "symbol": "_g_music_file_51690",
+    "rva": "0x51690",
+    "size": 4,
+    "source_sha256": "4fe569bd43ded99833573b077b9731eeced06a894874aa7d6853f6f258afe1ab",
+    "object_sha256": "b5a9cdae764f8ce32607fdaac1e746a9f0ad635405fc8d307476e8f6f63ea6b6",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-388z2t9v\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\level_audio_51690_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 4,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_music_file_51690"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 60374,
+       "size": 5,
+       "operand": 1,
+       "sha256": "ae76239713038f68f5648ee7764d5009afa6c3a0dc5e27eb7c82e43600afb32a"
+      },
+      "result": {
+       "identity_rva": 60374,
+       "field": 60375,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     }
+    ],
+    "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+   },
+   {
+    "symbol": "_g_sfx_bank_51694",
+    "rva": "0x51694",
+    "size": 4,
+    "source_sha256": "173966bfe13971c1f108b58b94eaab8e0c33743885e8915b859064a09bd4a98f",
+    "object_sha256": "b99ec1043c49fa22535a8a8a5db6fc3c7c05f6302fabddcb9590534fd7a83067",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-twsczv3q\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\level_audio_51694_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 4,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_sfx_bank_51694"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 59205,
+       "size": 6,
+       "operand": 1,
+       "sha256": "58379a9a99dbfd6ce86c7ab15d7a06a1f5015be70b4cae4d0fd0de6a4c43eb54"
+      },
+      "result": {
+       "identity_rva": 59205,
+       "field": 59207,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     },
+     {
+      "instruction": {
+       "rva": 59292,
+       "size": 6,
+       "operand": 1,
+       "sha256": "58379a9a99dbfd6ce86c7ab15d7a06a1f5015be70b4cae4d0fd0de6a4c43eb54"
+      },
+      "result": {
+       "identity_rva": 59292,
+       "field": 59294,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     }
+    ],
+    "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+   },
+   {
+    "symbol": "_g_sfx_file_51698",
+    "rva": "0x51698",
+    "size": 4,
+    "source_sha256": "9f55f5e5dd8d6ff52b978627e6a2d847b957c9e6dc16ed7d1a7b42fffb41a278",
+    "object_sha256": "fd54fcc3ba1a19373b9243c7a9bde92334dd19034346150696175038dee01f46",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-v4cylt9m\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\level_audio_51698_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 4,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_sfx_file_51698"
+      ]
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 59326,
+       "size": 5,
+       "operand": 1,
+       "sha256": "91c5c71677cb6239b774550c7844073a187537b5d3561c7194b08484aba88587"
+      },
+      "result": {
+       "identity_rva": 59326,
+       "field": 59327,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     },
+     {
+      "instruction": {
+       "rva": 59526,
+       "size": 6,
+       "operand": 1,
+       "sha256": "ac154bb7c5cf448c9600fcb21dba4d3a9b09a0b28f24bb1c01c5656e506416ba"
+      },
+      "result": {
+       "identity_rva": 59526,
+       "field": 59528,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     },
+     {
+      "instruction": {
+       "rva": 59671,
+       "size": 8,
+       "operand": 1,
+       "sha256": "e4d2e45a78978898e21c8e49b4de3f6d8de26ac7454f40ada61ab1300dcf0e8e"
+      },
+      "result": {
+       "identity_rva": 59671,
+       "field": 59675,
+       "form": "direct",
+       "mnemonic": "movzx",
+       "width": 1
+      }
+     }
+    ],
+    "extent_evidence": "native level audio loader reads this complete initialized DWORD; no adjacent bytes claimed."
+   },
+   {
+    "symbol": "_g_level_files_516a0",
+    "rva": "0x516a0",
+    "size": 304,
+    "source_sha256": "988348ce564fa808271569d4bfb8f590eaa920314264cbe33f4b55d435f68889",
+    "object_sha256": "2c58f14415c0886436ee78ca35d1761d221b01561d043a04b22d87a7bdc3bdbb",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-e3qojuu8\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\level_audio_directories_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 304,
+      "alignment": 8,
+      "base_rva": 333472,
+      "native_section": ".data",
+      "compared_bytes": 152,
+      "nonzero_bytes": 109,
+      "relocations": [
+       {
+        "offset": 0,
+        "symbol": "??_C@_0N@NJPG@q?3?2PLAYROOM?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334124,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 8,
+        "symbol": "??_C@_0N@GPLP@q?3?2TRAINING?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334108,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 16,
+        "symbol": "??_C@_0N@CIOE@q?3?2GAUNTLET?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334092,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 24,
+        "symbol": "??_C@_0L@JCEJ@q?3?2FOREST?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334080,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 32,
+        "symbol": "??_C@_0L@MHGP@q?3?2NESSUS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334068,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 40,
+        "symbol": "??_C@_0L@PKAB@q?3?2THEBES?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334056,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 48,
+        "symbol": "??_C@_09JGC@q?3?2HYDRA?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334044,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 56,
+        "symbol": "??_C@_0L@KCBJ@q?3?2MEDUSA?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334032,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 64,
+        "symbol": "??_C@_0M@MKHK@q?3?2CYCLOPS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334020,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 72,
+        "symbol": "??_C@_0L@MEKJ@q?3?2TITANS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334008,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 80,
+        "symbol": "??_C@_0M@INDD@q?3?2TORMENT?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333996,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 88,
+        "symbol": "??_C@_0L@CJID@q?3?2VORTEX?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333984,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 96,
+        "symbol": "??_C@_0M@DOPG@q?3?2OPTIONS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333972,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 104,
+        "symbol": "??_C@_0N@NJPG@q?3?2PLAYROOM?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334124,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 112,
+        "symbol": "??_C@_0N@GPLP@q?3?2TRAINING?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334108,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 120,
+        "symbol": "??_C@_0N@CIOE@q?3?2GAUNTLET?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334092,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 128,
+        "symbol": "??_C@_0L@JCEJ@q?3?2FOREST?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334080,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 136,
+        "symbol": "??_C@_0L@MHGP@q?3?2NESSUS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334068,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 144,
+        "symbol": "??_C@_0L@PKAB@q?3?2THEBES?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334056,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 152,
+        "symbol": "??_C@_09JGC@q?3?2HYDRA?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334044,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 160,
+        "symbol": "??_C@_0L@KCBJ@q?3?2MEDUSA?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334032,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 168,
+        "symbol": "??_C@_0M@MKHK@q?3?2CYCLOPS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334020,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 176,
+        "symbol": "??_C@_0L@MEKJ@q?3?2TITANS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334008,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 184,
+        "symbol": "??_C@_0M@INDD@q?3?2TORMENT?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333996,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 192,
+        "symbol": "??_C@_0L@CJID@q?3?2VORTEX?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333984,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 200,
+        "symbol": "??_C@_0M@DOPG@q?3?2OPTIONS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333972,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 208,
+        "symbol": "??_C@_0N@NFHI@q?3?2HERC_TRA?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333956,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 216,
+        "symbol": "??_C@_0N@IPN@q?3?2HERC_GAU?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333940,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 224,
+        "symbol": "??_C@_0N@DADI@q?3?2HERC_FOR?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333924,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 232,
+        "symbol": "??_C@_0N@DIJK@q?3?2HERC_NES?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333908,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 240,
+        "symbol": "??_C@_0N@JKCA@q?3?2HERC_THE?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333892,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 248,
+        "symbol": "??_C@_0N@BFAP@q?3?2HERC_HYD?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333876,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 256,
+        "symbol": "??_C@_0N@FMJA@q?3?2HERC_MED?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333860,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 264,
+        "symbol": "??_C@_0N@DBDM@q?3?2HERC_CYC?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333844,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 272,
+        "symbol": "??_C@_0N@LEDF@q?3?2HERC_TIT?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333828,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 280,
+        "symbol": "??_C@_0N@CPLN@q?3?2HERC_TOR?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333812,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 288,
+        "symbol": "??_C@_0N@GFBJ@q?3?2HERC_VOR?2?$AA@",
+        "addend": 0,
+        "destination_rva": 333796,
+        "basis": "placed-contribution"
+       },
+       {
+        "offset": 296,
+        "symbol": "??_C@_0L@MHGP@q?3?2NESSUS?2?$AA@",
+        "addend": 0,
+        "destination_rva": 334068,
+        "basis": "placed-contribution"
+       }
+      ],
+      "contribution_sha256": "609d1a6c2e3401d349f3d2353d3656965315692326117edfa0ea788536c1e6a8",
+      "symbols": {
+       "_g_level_files_516a0": {
+        "offset": 0,
+        "rva": 333472,
+        "size": 304,
+        "extent_kind": "allocation-interval",
+        "sha256": "609d1a6c2e3401d349f3d2353d3656965315692326117edfa0ea788536c1e6a8",
+        "relocated_fields": [
+         0,
+         8,
+         16,
+         24,
+         32,
+         40,
+         48,
+         56,
+         64,
+         72,
+         80,
+         88,
+         96,
+         104,
+         112,
+         120,
+         128,
+         136,
+         144,
+         152,
+         160,
+         168,
+         176,
+         184,
+         192,
+         200,
+         208,
+         216,
+         224,
+         232,
+         240,
+         248,
+         256,
+         264,
+         272,
+         280,
+         288,
+         296
+        ]
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 3,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333796,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "c5788f327eb6b92313ad7f9a928cd8a39814a7a18e8a73680cee5a9a53aba2e0",
+      "symbols": {
+       "??_C@_0N@GFBJ@q?3?2HERC_VOR?2?$AA@": {
+        "offset": 0,
+        "rva": 333796,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "c5788f327eb6b92313ad7f9a928cd8a39814a7a18e8a73680cee5a9a53aba2e0",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 4,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333812,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "ea4dca5f325dda60e67422210cafbe25f3d42a8c06f61b19c09248c504d9f8c8",
+      "symbols": {
+       "??_C@_0N@CPLN@q?3?2HERC_TOR?2?$AA@": {
+        "offset": 0,
+        "rva": 333812,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "ea4dca5f325dda60e67422210cafbe25f3d42a8c06f61b19c09248c504d9f8c8",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 5,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333828,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "b804a6fedab68e76ea0fd8ef0efc7395ede57e022c3e3e386a5356da536baf1a",
+      "symbols": {
+       "??_C@_0N@LEDF@q?3?2HERC_TIT?2?$AA@": {
+        "offset": 0,
+        "rva": 333828,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "b804a6fedab68e76ea0fd8ef0efc7395ede57e022c3e3e386a5356da536baf1a",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 6,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333844,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "aa7f4df72f29637a2d2ebb33939956b4dbd35b315c607a49312539491b120aa6",
+      "symbols": {
+       "??_C@_0N@DBDM@q?3?2HERC_CYC?2?$AA@": {
+        "offset": 0,
+        "rva": 333844,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "aa7f4df72f29637a2d2ebb33939956b4dbd35b315c607a49312539491b120aa6",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 7,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333860,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "2fbb1c095cff301b2d0761ab5af646cbbe5e5c92d5a3c00b746714476d01c0cd",
+      "symbols": {
+       "??_C@_0N@FMJA@q?3?2HERC_MED?2?$AA@": {
+        "offset": 0,
+        "rva": 333860,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "2fbb1c095cff301b2d0761ab5af646cbbe5e5c92d5a3c00b746714476d01c0cd",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 8,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333876,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "da30f342799bf52cf9ec4a3aa8a05413125e9a83bb97c1f7e9339bc19c3216b7",
+      "symbols": {
+       "??_C@_0N@BFAP@q?3?2HERC_HYD?2?$AA@": {
+        "offset": 0,
+        "rva": 333876,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "da30f342799bf52cf9ec4a3aa8a05413125e9a83bb97c1f7e9339bc19c3216b7",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 9,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333892,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "3ce271da4b0f0d60764830289c0133eedb4a6c3831aa224298e985413bd9a0aa",
+      "symbols": {
+       "??_C@_0N@JKCA@q?3?2HERC_THE?2?$AA@": {
+        "offset": 0,
+        "rva": 333892,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "3ce271da4b0f0d60764830289c0133eedb4a6c3831aa224298e985413bd9a0aa",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 10,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333908,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "a3bc24d52d7faad3261a501542f42d5ac1ac3901a3686083ceb3b74700cd31df",
+      "symbols": {
+       "??_C@_0N@DIJK@q?3?2HERC_NES?2?$AA@": {
+        "offset": 0,
+        "rva": 333908,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "a3bc24d52d7faad3261a501542f42d5ac1ac3901a3686083ceb3b74700cd31df",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 11,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333924,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "ea4833678c6b108889ca3d0d99bd86c96686267d0157acc15cc238c8de84c7b0",
+      "symbols": {
+       "??_C@_0N@DADI@q?3?2HERC_FOR?2?$AA@": {
+        "offset": 0,
+        "rva": 333924,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "ea4833678c6b108889ca3d0d99bd86c96686267d0157acc15cc238c8de84c7b0",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 12,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333940,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "ae9cb860028af5f1dcb4f20802571f57b4a863b39cd363f642e7b14a68f96067",
+      "symbols": {
+       "??_C@_0N@IPN@q?3?2HERC_GAU?2?$AA@": {
+        "offset": 0,
+        "rva": 333940,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "ae9cb860028af5f1dcb4f20802571f57b4a863b39cd363f642e7b14a68f96067",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 13,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 333956,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "031b4602c13219acd71f63fbed12e5c723db178b62eccc55903410e53f0bf199",
+      "symbols": {
+       "??_C@_0N@NFHI@q?3?2HERC_TRA?2?$AA@": {
+        "offset": 0,
+        "rva": 333956,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "031b4602c13219acd71f63fbed12e5c723db178b62eccc55903410e53f0bf199",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 14,
+      "name": ".data",
+      "comdat": true,
+      "size": 12,
+      "alignment": 4,
+      "base_rva": 333972,
+      "native_section": ".data",
+      "compared_bytes": 12,
+      "nonzero_bytes": 11,
+      "relocations": [],
+      "contribution_sha256": "765635a00359ca0ebb1814e0a85021fb2f93039cbdc6e83eba4ab106c1d31eae",
+      "symbols": {
+       "??_C@_0M@DOPG@q?3?2OPTIONS?2?$AA@": {
+        "offset": 0,
+        "rva": 333972,
+        "size": 12,
+        "extent_kind": "allocation-interval",
+        "sha256": "765635a00359ca0ebb1814e0a85021fb2f93039cbdc6e83eba4ab106c1d31eae",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 15,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 333984,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "505b1cecb059dcf31b7da5423b4aa9e8c5b423f6ef994e70fad4d37994e88067",
+      "symbols": {
+       "??_C@_0L@CJID@q?3?2VORTEX?2?$AA@": {
+        "offset": 0,
+        "rva": 333984,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "505b1cecb059dcf31b7da5423b4aa9e8c5b423f6ef994e70fad4d37994e88067",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 16,
+      "name": ".data",
+      "comdat": true,
+      "size": 12,
+      "alignment": 4,
+      "base_rva": 333996,
+      "native_section": ".data",
+      "compared_bytes": 12,
+      "nonzero_bytes": 11,
+      "relocations": [],
+      "contribution_sha256": "01b755f9779e264c7cedb80d3b5d9877c053e66893ad9f2ef9fb724f6cfdb27b",
+      "symbols": {
+       "??_C@_0M@INDD@q?3?2TORMENT?2?$AA@": {
+        "offset": 0,
+        "rva": 333996,
+        "size": 12,
+        "extent_kind": "allocation-interval",
+        "sha256": "01b755f9779e264c7cedb80d3b5d9877c053e66893ad9f2ef9fb724f6cfdb27b",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 17,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 334008,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "cfc8ae68d993ae33d83a72c6b496c98721b7fd664f05d8b15186ed664a64455e",
+      "symbols": {
+       "??_C@_0L@MEKJ@q?3?2TITANS?2?$AA@": {
+        "offset": 0,
+        "rva": 334008,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "cfc8ae68d993ae33d83a72c6b496c98721b7fd664f05d8b15186ed664a64455e",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 18,
+      "name": ".data",
+      "comdat": true,
+      "size": 12,
+      "alignment": 4,
+      "base_rva": 334020,
+      "native_section": ".data",
+      "compared_bytes": 12,
+      "nonzero_bytes": 11,
+      "relocations": [],
+      "contribution_sha256": "99886b123d9bf59c9532bac432a03758fbfaca50a13848edb788f1d56842c693",
+      "symbols": {
+       "??_C@_0M@MKHK@q?3?2CYCLOPS?2?$AA@": {
+        "offset": 0,
+        "rva": 334020,
+        "size": 12,
+        "extent_kind": "allocation-interval",
+        "sha256": "99886b123d9bf59c9532bac432a03758fbfaca50a13848edb788f1d56842c693",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 19,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 334032,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "ff2cd825519ca0f4891fc190f3c55001cae97812132f67daa2abd60bcda0ae29",
+      "symbols": {
+       "??_C@_0L@KCBJ@q?3?2MEDUSA?2?$AA@": {
+        "offset": 0,
+        "rva": 334032,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "ff2cd825519ca0f4891fc190f3c55001cae97812132f67daa2abd60bcda0ae29",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 20,
+      "name": ".data",
+      "comdat": true,
+      "size": 10,
+      "alignment": 4,
+      "base_rva": 334044,
+      "native_section": ".data",
+      "compared_bytes": 10,
+      "nonzero_bytes": 9,
+      "relocations": [],
+      "contribution_sha256": "381b520a44cff4d275a5a49259a68994ea182777bc39ad4ffc80e42e61255b99",
+      "symbols": {
+       "??_C@_09JGC@q?3?2HYDRA?2?$AA@": {
+        "offset": 0,
+        "rva": 334044,
+        "size": 10,
+        "extent_kind": "allocation-interval",
+        "sha256": "381b520a44cff4d275a5a49259a68994ea182777bc39ad4ffc80e42e61255b99",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 21,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 334056,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "16fb5173a695951809defbdafc55fd5201b2a9d8d2ac7f6873e81ccab7178d8b",
+      "symbols": {
+       "??_C@_0L@PKAB@q?3?2THEBES?2?$AA@": {
+        "offset": 0,
+        "rva": 334056,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "16fb5173a695951809defbdafc55fd5201b2a9d8d2ac7f6873e81ccab7178d8b",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 22,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 334068,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "a0114d1d38855d6a66d191090d63aa28aa568c228ee4093de32f28ff48289c82",
+      "symbols": {
+       "??_C@_0L@MHGP@q?3?2NESSUS?2?$AA@": {
+        "offset": 0,
+        "rva": 334068,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "a0114d1d38855d6a66d191090d63aa28aa568c228ee4093de32f28ff48289c82",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 23,
+      "name": ".data",
+      "comdat": true,
+      "size": 11,
+      "alignment": 4,
+      "base_rva": 334080,
+      "native_section": ".data",
+      "compared_bytes": 11,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "a0fc6f0c2ef768b0a4e4dd8ad36bb7151a5335b6be9557492f7000950bd40682",
+      "symbols": {
+       "??_C@_0L@JCEJ@q?3?2FOREST?2?$AA@": {
+        "offset": 0,
+        "rva": 334080,
+        "size": 11,
+        "extent_kind": "allocation-interval",
+        "sha256": "a0fc6f0c2ef768b0a4e4dd8ad36bb7151a5335b6be9557492f7000950bd40682",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 24,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 334092,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "b38efc4075d839424397eefbe2cd9ebb918d5fca6b835a12ad42b6a5d4603189",
+      "symbols": {
+       "??_C@_0N@CIOE@q?3?2GAUNTLET?2?$AA@": {
+        "offset": 0,
+        "rva": 334092,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "b38efc4075d839424397eefbe2cd9ebb918d5fca6b835a12ad42b6a5d4603189",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 25,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 334108,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "fb30ae749d6f40d9c66ca1650311cd892a3c5516f985c9774876f1db916b03a6",
+      "symbols": {
+       "??_C@_0N@GPLP@q?3?2TRAINING?2?$AA@": {
+        "offset": 0,
+        "rva": 334108,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "fb30ae749d6f40d9c66ca1650311cd892a3c5516f985c9774876f1db916b03a6",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 26,
+      "name": ".data",
+      "comdat": true,
+      "size": 13,
+      "alignment": 4,
+      "base_rva": 334124,
+      "native_section": ".data",
+      "compared_bytes": 13,
+      "nonzero_bytes": 12,
+      "relocations": [],
+      "contribution_sha256": "abaaffd571d9bdbd5f40f5996c322a25e360180ddc50e5f4c2e8ecf67a660946",
+      "symbols": {
+       "??_C@_0N@NJPG@q?3?2PLAYROOM?2?$AA@": {
+        "offset": 0,
+        "rva": 334124,
+        "size": 13,
+        "extent_kind": "allocation-interval",
+        "sha256": "abaaffd571d9bdbd5f40f5996c322a25e360180ddc50e5f4c2e8ecf67a660946",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": {
+     "check": "complete typed storage plus symbolic payload identities",
+     "payload": {
+      "data_profile": "relocated-data-v1",
+      "rva": 333472,
+      "size": 304,
+      "sha256": "609d1a6c2e3401d349f3d2353d3656965315692326117edfa0ea788536c1e6a8",
+      "payload_bindings": {
+       "symbols": {
+        "??_C@_0N@NJPG@q?3?2PLAYROOM?2?$AA@": {
+         "kind": "data",
+         "rva": 334124,
+         "size": 13,
+         "sha256": "abaaffd571d9bdbd5f40f5996c322a25e360180ddc50e5f4c2e8ecf67a660946",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 0,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 104,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@GPLP@q?3?2TRAINING?2?$AA@": {
+         "kind": "data",
+         "rva": 334108,
+         "size": 13,
+         "sha256": "fb30ae749d6f40d9c66ca1650311cd892a3c5516f985c9774876f1db916b03a6",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 8,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 112,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@CIOE@q?3?2GAUNTLET?2?$AA@": {
+         "kind": "data",
+         "rva": 334092,
+         "size": 13,
+         "sha256": "b38efc4075d839424397eefbe2cd9ebb918d5fca6b835a12ad42b6a5d4603189",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 16,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 120,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@JCEJ@q?3?2FOREST?2?$AA@": {
+         "kind": "data",
+         "rva": 334080,
+         "size": 11,
+         "sha256": "a0fc6f0c2ef768b0a4e4dd8ad36bb7151a5335b6be9557492f7000950bd40682",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 24,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 128,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@MHGP@q?3?2NESSUS?2?$AA@": {
+         "kind": "data",
+         "rva": 334068,
+         "size": 11,
+         "sha256": "a0114d1d38855d6a66d191090d63aa28aa568c228ee4093de32f28ff48289c82",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 32,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 136,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 296,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@PKAB@q?3?2THEBES?2?$AA@": {
+         "kind": "data",
+         "rva": 334056,
+         "size": 11,
+         "sha256": "16fb5173a695951809defbdafc55fd5201b2a9d8d2ac7f6873e81ccab7178d8b",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 40,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 144,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_09JGC@q?3?2HYDRA?2?$AA@": {
+         "kind": "data",
+         "rva": 334044,
+         "size": 10,
+         "sha256": "381b520a44cff4d275a5a49259a68994ea182777bc39ad4ffc80e42e61255b99",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 48,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 152,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@KCBJ@q?3?2MEDUSA?2?$AA@": {
+         "kind": "data",
+         "rva": 334032,
+         "size": 11,
+         "sha256": "ff2cd825519ca0f4891fc190f3c55001cae97812132f67daa2abd60bcda0ae29",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 56,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 160,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0M@MKHK@q?3?2CYCLOPS?2?$AA@": {
+         "kind": "data",
+         "rva": 334020,
+         "size": 12,
+         "sha256": "99886b123d9bf59c9532bac432a03758fbfaca50a13848edb788f1d56842c693",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 64,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 168,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@MEKJ@q?3?2TITANS?2?$AA@": {
+         "kind": "data",
+         "rva": 334008,
+         "size": 11,
+         "sha256": "cfc8ae68d993ae33d83a72c6b496c98721b7fd664f05d8b15186ed664a64455e",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 72,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 176,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0M@INDD@q?3?2TORMENT?2?$AA@": {
+         "kind": "data",
+         "rva": 333996,
+         "size": 12,
+         "sha256": "01b755f9779e264c7cedb80d3b5d9877c053e66893ad9f2ef9fb724f6cfdb27b",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 80,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 184,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0L@CJID@q?3?2VORTEX?2?$AA@": {
+         "kind": "data",
+         "rva": 333984,
+         "size": 11,
+         "sha256": "505b1cecb059dcf31b7da5423b4aa9e8c5b423f6ef994e70fad4d37994e88067",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 88,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 192,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0M@DOPG@q?3?2OPTIONS?2?$AA@": {
+         "kind": "data",
+         "rva": 333972,
+         "size": 12,
+         "sha256": "765635a00359ca0ebb1814e0a85021fb2f93039cbdc6e83eba4ab106c1d31eae",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 96,
+           "type": 6,
+           "addend": 0
+          },
+          {
+           "offset": 200,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@NFHI@q?3?2HERC_TRA?2?$AA@": {
+         "kind": "data",
+         "rva": 333956,
+         "size": 13,
+         "sha256": "031b4602c13219acd71f63fbed12e5c723db178b62eccc55903410e53f0bf199",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 208,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@IPN@q?3?2HERC_GAU?2?$AA@": {
+         "kind": "data",
+         "rva": 333940,
+         "size": 13,
+         "sha256": "ae9cb860028af5f1dcb4f20802571f57b4a863b39cd363f642e7b14a68f96067",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 216,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@DADI@q?3?2HERC_FOR?2?$AA@": {
+         "kind": "data",
+         "rva": 333924,
+         "size": 13,
+         "sha256": "ea4833678c6b108889ca3d0d99bd86c96686267d0157acc15cc238c8de84c7b0",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 224,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@DIJK@q?3?2HERC_NES?2?$AA@": {
+         "kind": "data",
+         "rva": 333908,
+         "size": 13,
+         "sha256": "a3bc24d52d7faad3261a501542f42d5ac1ac3901a3686083ceb3b74700cd31df",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 232,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@JKCA@q?3?2HERC_THE?2?$AA@": {
+         "kind": "data",
+         "rva": 333892,
+         "size": 13,
+         "sha256": "3ce271da4b0f0d60764830289c0133eedb4a6c3831aa224298e985413bd9a0aa",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 240,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@BFAP@q?3?2HERC_HYD?2?$AA@": {
+         "kind": "data",
+         "rva": 333876,
+         "size": 13,
+         "sha256": "da30f342799bf52cf9ec4a3aa8a05413125e9a83bb97c1f7e9339bc19c3216b7",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 248,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@FMJA@q?3?2HERC_MED?2?$AA@": {
+         "kind": "data",
+         "rva": 333860,
+         "size": 13,
+         "sha256": "2fbb1c095cff301b2d0761ab5af646cbbe5e5c92d5a3c00b746714476d01c0cd",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 256,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@DBDM@q?3?2HERC_CYC?2?$AA@": {
+         "kind": "data",
+         "rva": 333844,
+         "size": 13,
+         "sha256": "aa7f4df72f29637a2d2ebb33939956b4dbd35b315c607a49312539491b120aa6",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 264,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@LEDF@q?3?2HERC_TIT?2?$AA@": {
+         "kind": "data",
+         "rva": 333828,
+         "size": 13,
+         "sha256": "b804a6fedab68e76ea0fd8ef0efc7395ede57e022c3e3e386a5356da536baf1a",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 272,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@CPLN@q?3?2HERC_TOR?2?$AA@": {
+         "kind": "data",
+         "rva": 333812,
+         "size": 13,
+         "sha256": "ea4dca5f325dda60e67422210cafbe25f3d42a8c06f61b19c09248c504d9f8c8",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 280,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        },
+        "??_C@_0N@GFBJ@q?3?2HERC_VOR?2?$AA@": {
+         "kind": "data",
+         "rva": 333796,
+         "size": 13,
+         "sha256": "c5788f327eb6b92313ad7f9a928cd8a39814a7a18e8a73680cee5a9a53aba2e0",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 288,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "anchors": [],
+    "extent_evidence": "native 0xebd6 uses initial music index 37 from 0x51690; consumers read eight-byte directory/size records. This is the minimum 38-record prefix through that observed index, not the original object end or capacity. The following tally record is excluded."
+   },
+   {
+    "symbol": "_g_panel_file_4da18",
+    "rva": "0x4da18",
+    "size": 4,
+    "source_sha256": "7a5b1aa27d67f057c73f6aa6a0777b687304d110931a4e938d9526082fe08a8f",
+    "object_sha256": "c3582847a627b630080edf97a3fa557ce2385c049e8c2df670df9efb63375966",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-rtys_zep\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\panel_file_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "size": 4,
+      "rejected": "Too little compared content to identify a placement",
+      "symbols": [
+       "_g_panel_file_4da18"
+      ]
+     },
+     {
+      "profile": "data-contribution-v1",
+      "section": 3,
+      "name": ".data",
+      "comdat": true,
+      "size": 33,
+      "alignment": 4,
+      "base_rva": 318208,
+      "native_section": ".data",
+      "compared_bytes": 33,
+      "nonzero_bytes": 32,
+      "relocations": [],
+      "contribution_sha256": "131c8a1ad77a2e0be004247b90d2975bb67791e06548d27445a1e7b5a9cd421e",
+      "symbols": {
+       "??_C@_0CB@NJEN@m?3?2language?2srclang?2stpanel1?4dat@": {
+        "offset": 0,
+        "rva": 318208,
+        "size": 33,
+        "extent_kind": "allocation-interval",
+        "sha256": "131c8a1ad77a2e0be004247b90d2975bb67791e06548d27445a1e7b5a9cd421e",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": {
+     "check": "complete typed storage plus symbolic payload identities",
+     "payload": {
+      "data_profile": "relocated-data-v1",
+      "rva": 317976,
+      "size": 4,
+      "sha256": "1ab54c66604d63e6f12cda4e1af714712fed751ca90bcf89e112c77334e02f57",
+      "payload_bindings": {
+       "symbols": {
+        "??_C@_0CB@NJEN@m?3?2language?2srclang?2stpanel1?4dat@": {
+         "kind": "data",
+         "rva": 318208,
+         "size": 33,
+         "sha256": "131c8a1ad77a2e0be004247b90d2975bb67791e06548d27445a1e7b5a9cd421e",
+         "evidence": [
+          "independent unique whole string contribution placement, including exact native fixup inventory"
+         ],
+         "references": [
+          {
+           "offset": 0,
+           "type": 6,
+           "addend": 0
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 207747,
+       "size": 6,
+       "operand": 1,
+       "sha256": "3c86b435c2e443165e55d1b8dcb3928e4ea2e30235a4e23ea51a4d596962bc49"
+      },
+      "result": {
+       "identity_rva": 207747,
+       "field": 207749,
+       "form": "direct",
+       "mnemonic": "mov",
+       "width": 4
+      }
+     }
+    ],
+    "extent_evidence": "native 0x32b83 loads the path pointer; pooled path literal is independently uniquely placed at 0x4db00."
+   },
+   {
+    "symbol": "_g_51ac0",
+    "rva": "0x51ac0",
+    "size": 128,
+    "source_sha256": "aaa008aaa43012e6792eedfc96c856a32cfed1dcbb2e63f613d6a0bceea484f2",
+    "object_sha256": "91bbeb4ab8f0418b8896458795d809bcd9b9b5a78e67432fcf655e2536241b8d",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\build\\match\\compile-jpp1ezik\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\level\\inputs\\event_kinds_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 128,
+      "alignment": 8,
+      "base_rva": 334528,
+      "native_section": ".data",
+      "compared_bytes": 128,
+      "nonzero_bytes": 25,
+      "relocations": [],
+      "contribution_sha256": "0763e9d04908eac94ab5a224449b441a7b4d514994481d1f5115f7e3af33441d",
+      "symbols": {
+       "_g_51ac0": {
+        "offset": 0,
+        "rva": 334528,
+        "size": 128,
+        "extent_kind": "allocation-interval",
+        "sha256": "0763e9d04908eac94ab5a224449b441a7b4d514994481d1f5115f7e3af33441d",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [],
+    "extent_evidence": "native 0x30290 masks actor kind by 15 and uses eight-byte row stride with event WORD index; row 1 is also read by the small-integer producer."
+   }
+  ]
+ },
+ "native_text_references": [
+  {
+   "field_rva": "0xe747",
+   "target_rva": "0x51694",
+   "decoded": [
+    {
+     "field_rva": 59207,
+     "target_rva": 333460,
+     "instruction_rva": 59205,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b1594160510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x10051694]",
+     "sha256": "58379a9a99dbfd6ce86c7ab15d7a06a1f5015be70b4cae4d0fd0de6a4c43eb54"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe79e",
+   "target_rva": "0x51694",
+   "decoded": [
+    {
+     "field_rva": 59294,
+     "target_rva": 333460,
+     "instruction_rva": 59292,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b1594160510",
+     "size": 6,
+     "operands": "edx, dword ptr [0x10051694]",
+     "sha256": "58379a9a99dbfd6ce86c7ab15d7a06a1f5015be70b4cae4d0fd0de6a4c43eb54"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe7bf",
+   "target_rva": "0x51698",
+   "decoded": [
+    {
+     "field_rva": 59327,
+     "target_rva": 333464,
+     "instruction_rva": 59326,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "a198160510",
+     "size": 5,
+     "operands": "eax, dword ptr [0x10051698]",
+     "sha256": "91c5c71677cb6239b774550c7844073a187537b5d3561c7194b08484aba88587"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe7d2",
+   "target_rva": "0x516a4",
+   "decoded": [
+    {
+     "field_rva": 59346,
+     "target_rva": 333476,
+     "instruction_rva": 59344,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": "eax",
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b90a4160510",
+     "size": 6,
+     "operands": "edx, dword ptr [eax + 0x100516a4]",
+     "sha256": "37a2b3ea645439dde79a7236294b8c78ecd403535914e0bc302d3ba5a742f78a"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe7d8",
+   "target_rva": "0x516a0",
+   "decoded": [
+    {
+     "field_rva": 59352,
+     "target_rva": 333472,
+     "instruction_rva": 59350,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": "eax",
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b80a0160510",
+     "size": 6,
+     "operands": "eax, dword ptr [eax + 0x100516a0]",
+     "sha256": "a61faa5cc5e578fa0bf39d94af86f7ca30f71ed156d5c6e267772bb19fda41db"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe888",
+   "target_rva": "0x51698",
+   "decoded": [
+    {
+     "field_rva": 59528,
+     "target_rva": 333464,
+     "instruction_rva": 59526,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b0d98160510",
+     "size": 6,
+     "operands": "ecx, dword ptr [0x10051698]",
+     "sha256": "ac154bb7c5cf448c9600fcb21dba4d3a9b09a0b28f24bb1c01c5656e506416ba"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe8a4",
+   "target_rva": "0x516a0",
+   "decoded": [
+    {
+     "field_rva": 59556,
+     "target_rva": 333472,
+     "instruction_rva": 59553,
+     "function_rva": 59168,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 8,
+     "base_register": null,
+     "index_register": "ecx",
+     "row": "eng1.0e720",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b14cda0160510",
+     "size": 7,
+     "operands": "edx, dword ptr [ecx*8 + 0x100516a0]",
+     "sha256": "8bd684f0b96bd68907d83c3dd91bed2350857a731df38d203a399f11bc629f50"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xe91b",
+   "target_rva": "0x51698",
+   "decoded": [
+    {
+     "field_rva": 59675,
+     "target_rva": 333464,
+     "instruction_rva": 59671,
+     "function_rva": 59600,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "movzx",
+     "width": 1,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_0e8d0",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "660fb61598160510",
+     "size": 8,
+     "operands": "dx, byte ptr [0x10051698]",
+     "sha256": "e4d2e45a78978898e21c8e49b4de3f6d8de26ac7454f40ada61ab1300dcf0e8e"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xebd7",
+   "target_rva": "0x51690",
+   "decoded": [
+    {
+     "field_rva": 60375,
+     "target_rva": 333456,
+     "instruction_rva": 60374,
+     "function_rva": 60368,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.eng1_0ebd0",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "a190160510",
+     "size": 5,
+     "operands": "eax, dword ptr [0x10051690]",
+     "sha256": "ae76239713038f68f5648ee7764d5009afa6c3a0dc5e27eb7c82e43600afb32a"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xec10",
+   "target_rva": "0x516a4",
+   "decoded": [
+    {
+     "field_rva": 60432,
+     "target_rva": 333476,
+     "instruction_rva": 60430,
+     "function_rva": 60368,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": "esi",
+     "index_register": null,
+     "row": "eng1.eng1_0ebd0",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b8ea4160510",
+     "size": 6,
+     "operands": "ecx, dword ptr [esi + 0x100516a4]",
+     "sha256": "0e5ff31041b487576b729c59cf86a20ae9e011261e72e8c905fcf69e1b918386"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xec41",
+   "target_rva": "0x516a0",
+   "decoded": [
+    {
+     "field_rva": 60481,
+     "target_rva": 333472,
+     "instruction_rva": 60479,
+     "function_rva": 60368,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": "esi",
+     "index_register": null,
+     "row": "eng1.eng1_0ebd0",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b8ea0160510",
+     "size": 6,
+     "operands": "ecx, dword ptr [esi + 0x100516a0]",
+     "sha256": "417b659695599d58252e545de7a04816ed564aa501efac048da36bf65df0fa5b"
+    }
+   ]
+  },
+  {
+   "field_rva": "0xed19",
+   "target_rva": "0x516a0",
+   "decoded": [
+    {
+     "field_rva": 60697,
+     "target_rva": 333472,
+     "instruction_rva": 60695,
+     "function_rva": 60368,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": "esi",
+     "index_register": null,
+     "row": "eng1.eng1_0ebd0",
+     "source": "src/eng1/level_actors_0c730.c",
+     "bytes": "8b96a0160510",
+     "size": 6,
+     "operands": "edx, dword ptr [esi + 0x100516a0]",
+     "sha256": "c19db84b065a7d06a65c79fa463b4565c6446cef39c87736e3d7a350d7adde78"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x11a35",
+   "target_rva": "0x52106",
+   "decoded": [
+    {
+     "field_rva": 72245,
+     "target_rva": 336134,
+     "instruction_rva": 72241,
+     "function_rva": 72096,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 8,
+     "base_register": null,
+     "index_register": "edi",
+     "row": "eng1.native_code_target_0119a0",
+     "source": "src/eng1/level_unit_10120.c",
+     "bytes": "668b14fd06210510",
+     "size": 8,
+     "operands": "dx, word ptr [edi*8 + 0x10052106]",
+     "sha256": "a350e926dce948853a9a17d5750b9ae1e7e8da5c5d2f06b8216b26409ce83026"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x11a41",
+   "target_rva": "0x52104",
+   "decoded": [
+    {
+     "field_rva": 72257,
+     "target_rva": 336132,
+     "instruction_rva": 72253,
+     "function_rva": 72096,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 8,
+     "base_register": null,
+     "index_register": "edi",
+     "row": "eng1.native_code_target_0119a0",
+     "source": "src/eng1/level_unit_10120.c",
+     "bytes": "668b04fd04210510",
+     "size": 8,
+     "operands": "ax, word ptr [edi*8 + 0x10052104]",
+     "sha256": "d35e6a512519fb7e579fdb750ddf6b69e33a6fde0ae36e21b80c5c0736033f1c"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x11a4e",
+   "target_rva": "0x52102",
+   "decoded": [
+    {
+     "field_rva": 72270,
+     "target_rva": 336130,
+     "instruction_rva": 72266,
+     "function_rva": 72096,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 8,
+     "base_register": null,
+     "index_register": "edi",
+     "row": "eng1.native_code_target_0119a0",
+     "source": "src/eng1/level_unit_10120.c",
+     "bytes": "668b0cfd02210510",
+     "size": 8,
+     "operands": "cx, word ptr [edi*8 + 0x10052102]",
+     "sha256": "8b8020c2517a2a034c195a7a3bf912f5405a43ded9e1cd3014d7c7c3d77585d3"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x11a56",
+   "target_rva": "0x52100",
+   "decoded": [
+    {
+     "field_rva": 72278,
+     "target_rva": 336128,
+     "instruction_rva": 72274,
+     "function_rva": 72096,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 8,
+     "base_register": null,
+     "index_register": "edi",
+     "row": "eng1.native_code_target_0119a0",
+     "source": "src/eng1/level_unit_10120.c",
+     "bytes": "668b14fd00210510",
+     "size": 8,
+     "operands": "dx, word ptr [edi*8 + 0x10052100]",
+     "sha256": "bd67a1e02ec6cc8003d186d716635b170c2745e0bf9135bcd6471f7a784cb588"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x302b3",
+   "target_rva": "0x51ac8",
+   "decoded": [
+    {
+     "field_rva": 197299,
+     "target_rva": 334536,
+     "instruction_rva": 197295,
+     "function_rva": 197264,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 2,
+     "base_register": null,
+     "index_register": "eax",
+     "row": "eng1.30290",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "668b0c45c81a0510",
+     "size": 8,
+     "operands": "cx, word ptr [eax*2 + 0x10051ac8]",
+     "sha256": "d37be2ee0b9a0a8afeb3097ddc349b9bb3aa24645d56ec61c4721a96bb12ce2d"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x3031f",
+   "target_rva": "0x51ac0",
+   "decoded": [
+    {
+     "field_rva": 197407,
+     "target_rva": 334528,
+     "instruction_rva": 197403,
+     "function_rva": 197264,
+     "operand": 1,
+     "kind": "indexed",
+     "mnemonic": "mov",
+     "width": 2,
+     "access": 1,
+     "scale": 2,
+     "base_register": null,
+     "index_register": "eax",
+     "row": "eng1.30290",
+     "source": "src/eng1/render_unit_30010.cpp",
+     "bytes": "668b0c45c01a0510",
+     "size": 8,
+     "operands": "cx, word ptr [eax*2 + 0x10051ac0]",
+     "sha256": "fef33088431b0df6c374c298dee49227bdab5050b1dd828c10056c056ae64d53"
+    }
+   ]
+  },
+  {
+   "field_rva": "0x32b85",
+   "target_rva": "0x4da18",
+   "decoded": [
+    {
+     "field_rva": 207749,
+     "target_rva": 317976,
+     "instruction_rva": 207747,
+     "function_rva": 207632,
+     "operand": 1,
+     "kind": "direct",
+     "mnemonic": "mov",
+     "width": 4,
+     "access": 1,
+     "scale": 1,
+     "base_register": null,
+     "index_register": null,
+     "row": "eng1.dispatch_local_32b10",
+     "source": "src/eng1/status_panel_32b10.c",
+     "bytes": "8b1518da0410",
+     "size": 6,
+     "operands": "edx, dword ptr [0x1004da18]",
+     "sha256": "3c86b435c2e443165e55d1b8dcb3928e4ea2e30235a4e23ea51a4d596962bc49"
+    }
+   ]
+  }
+ ],
+ "native_data_references": [
+  {
+   "field_rva": 317976,
+   "target_rva": 318208,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 319328,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 319344,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 322592,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333472,
+   "target_rva": 334124,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333480,
+   "target_rva": 334108,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333488,
+   "target_rva": 334092,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333496,
+   "target_rva": 334080,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333504,
+   "target_rva": 334068,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333512,
+   "target_rva": 334056,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333520,
+   "target_rva": 334044,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333528,
+   "target_rva": 334032,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333536,
+   "target_rva": 334020,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333544,
+   "target_rva": 334008,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333552,
+   "target_rva": 333996,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333560,
+   "target_rva": 333984,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333568,
+   "target_rva": 333972,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333576,
+   "target_rva": 334124,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333584,
+   "target_rva": 334108,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333592,
+   "target_rva": 334092,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333600,
+   "target_rva": 334080,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333608,
+   "target_rva": 334068,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333616,
+   "target_rva": 334056,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333624,
+   "target_rva": 334044,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333632,
+   "target_rva": 334032,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333640,
+   "target_rva": 334020,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333648,
+   "target_rva": 334008,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333656,
+   "target_rva": 333996,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333664,
+   "target_rva": 333984,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333672,
+   "target_rva": 333972,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333680,
+   "target_rva": 333956,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333688,
+   "target_rva": 333940,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333696,
+   "target_rva": 333924,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333704,
+   "target_rva": 333908,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333712,
+   "target_rva": 333892,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333720,
+   "target_rva": 333876,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333728,
+   "target_rva": 333860,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333736,
+   "target_rva": 333844,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333744,
+   "target_rva": 333828,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333752,
+   "target_rva": 333812,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333760,
+   "target_rva": 333796,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 333768,
+   "target_rva": 334068,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 359960,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 359976,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 361784,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 366120,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 366136,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 367960,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 378480,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 378496,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 379896,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394544,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394560,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394592,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394608,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394624,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394640,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394752,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394848,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394864,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394880,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 394928,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 395024,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 397040,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 400040,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 400056,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 404016,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 422784,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 422800,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 425712,
+   "target_rva": 334624,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 436512,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 436528,
+   "target_rva": 334632,
+   "target_region": ".data"
+  },
+  {
+   "field_rva": 438016,
+   "target_rva": 334624,
+   "target_region": ".data"
+  }
+ ],
+ "undecoded_text_fields": [],
+ "proof_boundary": "A complete uniquely placed COFF contribution is stronger than a single anchored owner. Low-entropy pointer/scalar payloads use the recorded typed-owner/anchor or independently placed symbolic pointee checks. Indexed displacements do not by themselves prove runtime bounds."
+}

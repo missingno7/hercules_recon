@@ -1,0 +1,19 @@
+/* ENG3 address-taken frame programs. Signed (opcode, operand) words.
+ * Each initializer ends at its observed {-1,0} restart record.
+ * Reconstructed readable prefix; no original allocation/capacity claim.
+ * Native roots, all incoming fields, interpreter and extent receipts:
+ * evidence/campaign_s_dC_early_2026_12_01.json. */
+typedef struct Eng3CommandPair { short opcode; short operand; } Eng3CommandPair;
+
+/* RVA 0x337d0: 9 observed pairs. */
+Eng3CommandPair g_eng3_script_337d0[9] = {
+    { 312, 2 },
+    { 313, 2 },
+    { 314, 2 },
+    { 315, 2 },
+    { 316, 2 },
+    { 317, 2 },
+    { 318, 2 },
+    { 319, 2 },
+    { -1, 0 },
+};

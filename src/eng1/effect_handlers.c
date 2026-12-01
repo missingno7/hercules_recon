@@ -135,7 +135,7 @@ typedef struct Slot {
  NStype *actor,*effect,*extra;
  long program,old_x,target_x,bend,shift,state,fall,timer,delay,tracking,sound,unknown_38,override,aim,sequence;
 } Slot;
-typedef struct Placement { long x,y,z,ax,ay,az,ox,oy,oz,bend,unused0,unused1,unused2,follow,min_x,max_x,ex,ey,ez,unused3,unused4; } Placement;
+typedef struct Placement { long x,y,z,ax,ay,az,ox,oy,oz,bend,unused0,unused1,unused2,follow,unused3,unused4,min_x,max_x,ex,ey,ez; } Placement;
 typedef struct Flash { NStype *actor; long x,y,z,ax,ay,az,index,state,timer; } Flash;
 extern long g_6f3ec,g_scene_cell_6f44c,g_scene_cell_6efb8,g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f454,g_6f468,g_scene_cell_6f3e4,g_6f480,g_5602c,g_56030,g_6f3e8,g_6f440,eng1_sim_state_72110,g_56040,g_6f460,g_6f464,g_boss_threshold_72184,g_eng1_color_transition_timer_71ecc,g_6f3d8,g_6ffbc,g_6f3d4,g_6f380;
 extern unsigned long g_6f46c,g_6f470;
@@ -154,7 +154,7 @@ extern short g_pipeline_word_71740[],g_pipeline_word_71720[],g_pipeline_word_71c
 extern long g_6f488,g_6f48c,g_6f484,g_70cd0,g_70cd4,g_70d18;
 extern short g_6f490,g_camera_adjust_y_70d04;
 extern unsigned long g_actor_worklist_71580[];
-extern void (**g_configuration_dword_71370)(NStype *),(**g_7139c)(NStype *);
+extern void (**g_configuration_dword_71370)(NStype *),(**g_configuration_dword_7139c)(NStype *);
 extern void (*g_562d0[])(NStype *);
 extern char g_56240[],g_56680[],g_56208[],g_561f0[],g_56220[],g_562a0[],g_56270[],g_56288[],g_56258[];
 extern unsigned int random_limit(int);
@@ -244,7 +244,7 @@ int eng1_native_code_target_001b760(void)
  if(g_6f46c>=random_limit(g_6f470)+1 && g_6f46c!=g_6f470){--g_scene_current_palette_6f3c8;return 0;}
  return value;
 }
-void eng1_native_code_target_001b7f0(NStype *p)
+void eng1_native_code_target_01b7f0(NStype *p)
 {
  Slot *s=&g_6f188[p->Special1];NStype *q=s->actor;int done=0;
  if(eng1_interpret_animation_triples(p))switch(s->state){
@@ -452,7 +452,7 @@ void eng1_native_code_target_001c720(NStype *p)
  }
  if(changed){
   if(s->extra){s->extra->Xpos=x+g_574d8[index].ex;s->extra->Ypos=y+g_574d8[index].ey;s->extra->Zpos=z-g_574d8[index].ez;}
-  effect=spawn_kind(x,y,z,0x202f);if(effect)g_7139c[0x178/4](effect);
+  effect=spawn_kind(x,y,z,0x202f);if(effect)g_configuration_dword_7139c[0x178/4](effect);
  }
  s->tracking=0;effect=s->effect;
  if(!effect || p->NAStatus==1 || p->NAStatus==2)return;
@@ -510,7 +510,8 @@ void eng1_native_code_target_001d170(NStype *p)
  int index=p->Aux2Index,i,clear;Slot *s;long target;
  p->Zmove+=6;
  if(g_6f3e8 && g_6f188[index].delay--<=0 && !eng1_sim_state_72110 && g_56040 && eng1_native_code_target_001cf10(p) && !g_6f188[index].state && g_scene_cell_6efb8>0){
-  target=g_normal_actor_pool->Xpos+((random_limit(32)-16)<<16)+(g_574d8[index].ox<<7);
+  target=g_normal_actor_pool->Xpos;
+  target=(long)((unsigned long)target+((random_limit(32)-16)<<16)+(g_574d8[index].ox<<7));
   if(target<0x4800000)target=0x4800000;if(target>0xcf00000)target=0xcf00000;
   clear=1;
   for(i=0;i<7;i++){s=&g_6f188[i];if(s->actor&&s->actor->NAStatus==4){
@@ -612,4 +613,346 @@ void eng1_native_code_target_001dc00(NStype *p)
 {
  g_70cd0=g_6f488;g_70cd4=g_6f48c;g_camera_adjust_y_70d04=g_6f490;g_70d18=g_6f484;
  g_pipeline_word_71740[++g_pipeline_word_71740[0]]=(short)g_70cd0;g_pipeline_word_71720[++g_pipeline_word_71720[0]]=(short)g_70cd4;g_pipeline_word_71ca0[++g_pipeline_word_71ca0[0]]=(short)g_70d18;
+}
+/* Appended to the existing effect_handlers.c candidate. Native PC code is
+ * authoritative; these are ordinary typed bodies, with no storage guesses. */
+extern long g_scene_cell_6f180, g_scene_countdown_6f45c;
+extern long g_scene_cell_6f450, g_scene_cell_6f3d0, g_scene_cell_6f454;
+extern long g_camera_offset_y_70cbc;
+/* Complete native DWORD timer at 6f4a4; loader-zero before the first tick. */
+long g_scene_effect_wait_6f4a4;
+long g_6f468;
+extern int release_actor(NStype *);
+extern void attach_actor(NStype *, int);
+extern int eng1_native_code_target_002a710(void *, NStype *);
+extern void RemoveFxIdLinks_7f8e(int, NStype *);
+
+/* Native 1dd00: this callback uses ScaleZ, not Scale. */
+void eng1_native_code_target_01dd00(NStype *p)
+{
+    p->ScaleZ = 0x200;
+    p->pCtrl |= 0x10000000;
+    if (p->Xpos > 0x8b00000) {
+        p->Xpos = 0xdea0000;
+        p->Frame = 10;
+        p->Zpos = 0x800000;
+    } else {
+        p->Xpos = 0x3940000;
+        p->Frame = 9;
+        p->Zpos = 0x800000;
+    }
+}
+
+/* Native 1dd50: six-byte signed animation records. -42 selects another
+ * stream, -24 sets its transition, -4 advances the ordinary frame, -1 loops.
+ * This interpreter is distinct from the existing triples interpreter. */
+int eng1_native_code_target_001dd50(NStype *p)
+{
+    int changed = 0, code, duration, value;
+    short *record;
+    if (--p->Aspeed < 0) {
+        do {
+            ++p->Aindex;
+            record = (short *)p->Atable + p->Aindex * 3;
+            code = record[0];
+            if (code < 0) {
+                switch (code) {
+                case -42:
+                    g_6f440 = record[1];
+                    p->Atable = ((void **)p->Aux1Ptr)[g_6f440];
+                    p->Aindex = -1;
+                    changed = 1;
+                    break;
+                case -24:
+                    p->Yaim = record[2];
+                    p->Pindex = record[1];
+                    break;
+                case -4:
+                    advance_frame(p);
+                    if (p->Atable == (void *)-1) return 1;
+                    p->Aindex = -1;
+                    changed = 1;
+                    break;
+                case -1:
+                    p->Aindex = -1;
+                    changed = 1;
+                    break;
+                }
+            }
+        } while (code < 0);
+        p->Xaim = code & 0xffff;
+        duration = ((short *)p->Atable)[p->Aindex * 3 + 2];
+        if (duration & 0x4000) {
+            value = random_limit(6);
+            duration = (duration & 0x3fff) + value;
+        }
+        if (g_6f188[p->Aux2Index].tracking &&
+            g_6f188[p->Aux2Index].program <= 7) {
+            duration /= 3;
+            if (duration < 1) duration = 1;
+        }
+        p->Aspeed = (short)duration;
+        value = ((short *)p->Atable)[p->Aindex * 3 + 1];
+        if (value < 0) {
+            p->Ptable = (long)((unsigned long)value << 8);
+            p->Pspeed = (long)((0UL - (unsigned long)value) << 8);
+        } else {
+            p->Zaim = (long)((unsigned long)value << 8);
+            p->Ptable = (long)((unsigned long)value << 8);
+            if (duration < 1) duration = 1;
+            p->Pspeed =
+                (long)(((unsigned long)p->Pindex - value) << 8) / duration;
+        }
+    } else if (p->Aspeed != 0) {
+        p->Zaim = (long)((unsigned long)p->Zaim + p->Pspeed);
+    } else if (p->Ptable >= 0) {
+        p->Zaim = (long)((unsigned long)p->Pindex << 8);
+    }
+    return changed;
+}
+
+void eng1_native_code_target_01dfc0(NStype *p)
+{
+    p->Class |= 0x20000;
+    p->pCtrl |= 0x80000000;
+    p->Angle.x = (short)(random_limit(30) - 15);
+    p->Angle.y = (short)(-4 - random_limit(8));
+    p->Angle.z = 0;
+    p->Frame = 15;
+    p->Aindex = 3;
+    p->Scale = 0x200;
+}
+
+void eng1_native_code_target_01e020(NStype *p)
+{
+    p->Xpos = (long)((unsigned long)p->Xpos + ((unsigned long)p->Angle.x << 16));
+    p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->Angle.y << 16));
+    p->Zpos = (long)((unsigned long)p->Zpos + ((unsigned long)p->Angle.z << 16));
+    p->Angle.y += 2;
+    if (--p->Aindex == 0) {
+        ++p->Frame;
+        p->Aindex = 3;
+        if (p->Frame > 20) release_actor(p);
+    }
+}
+
+void eng1_1e110(void)
+{
+    if (!g_scene_cell_6f180)
+        g_scene_cell_6f180 = (long)((8UL - g_scene_cell_6efb8) * 30UL);
+}
+
+void eng1_native_code_target_001e140(NStype *p)
+{
+    NStype *player, *q;
+    long x, z, offset, shake;
+    if (g_scene_cell_6efb8 > 0 && --g_scene_effect_wait_6f4a4 <= 0) {
+        g_scene_effect_wait_6f4a4 = random_limit(75) + 30;
+        if (!((unsigned long)g_normal_actor_pool->XvelActing & 0xffff0000UL)) {
+            offset = random_limit(96) - 48;
+            player = g_normal_actor_pool;
+        } else {
+            offset = random_limit(64) + 234;
+            player = g_normal_actor_pool;
+            if (player->Xdir) offset = -offset;
+        }
+        x = (long)((unsigned long)player->Xpos + ((unsigned long)offset << 16));
+        if (x < 0x4200000) x = 0x4200000;
+        if (x > 0xd600000) x = 0xd600000;
+        q = spawn_normal(x, 0xc00000, player->Zpos, 0x33);
+        if (q) g_configuration_dword_71370[0x264 / 4](q);
+    }
+    if (g_scene_cell_6f180 > 0) {
+        --g_scene_cell_6f180;
+        if (!((unsigned char)g_scene_countdown_6f45c & 3)) {
+            z = (long)((256UL - random_limit(128)) << 16);
+            x = (long)((unsigned long)random_limit(4096) << 16);
+            q = spawn_normal(x, 0xc00000, z, 0x2f);
+            if (q) g_configuration_dword_71370[0x234 / 4](q);
+            z = (long)((256UL - random_limit(128)) << 16);
+            x = (long)((unsigned long)random_limit(4096) << 16);
+            q = spawn_kind(x, 0xc00000, z, 0x202d);
+            if (q) g_configuration_dword_7139c[0x168 / 4](q);
+        }
+        g_scene_cell_6f450 = 0x30000;
+        if (g_scene_cell_6f180 <= 0) g_scene_cell_6f450 = 0;
+    }
+    shake = g_scene_cell_6f450;
+    if (g_scene_cell_6f3d0 > 0) {
+        --g_scene_cell_6f3d0;
+        shake = 0x90000;
+    }
+    g_camera_offset_y_70cbc = shake;
+    if (shake && !((unsigned char)g_scene_countdown_6f45c & 1))
+        g_camera_offset_y_70cbc = (long)(0UL - (unsigned long)shake);
+}
+
+void eng1_native_code_target_01e320(NStype *p)
+{
+    p->pCtrl = 0x90000000;
+    switch (random_limit(4)) {
+    case 0: p->Frame = 0x42; break;
+    case 1: p->Frame = 0x44; break;
+    case 2: p->Frame = 0x40; break;
+    case 3: p->Frame = 0x45; break;
+    }
+    p->YvelActing = 0;
+    p->Angle.x = (short)random_limit(4096);
+    p->Angle.y = (short)random_limit(4096);
+    p->Angle.z = (short)random_limit(4096);
+    p->Xaim = random_limit(64) - 32;
+    p->Yaim = random_limit(64) - 32;
+    p->Zaim = random_limit(64) - 32;
+}
+
+void eng1_native_code_target_01e3f0(NStype *p)
+{
+    p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->YvelActing << 16));
+    p->YvelActing += 2;
+    p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
+    p->Angle.x = (short)((p->Angle.x + p->Xaim) & 0xfff);
+    p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
+    if (p->Ypos >= 0x3d80000) {
+        g_scene_cell_6f3d0 = 1;
+        if (!random_limit(2)) switch (random_limit(9)) {
+        case 0: case 1: case 2: play_sound(0x188, 0); break;
+        case 3: case 4: case 5: play_sound(0x189, 0); break;
+        case 6: case 7: case 8: play_sound(0x18a, 0); break;
+        }
+        remove_actor(p);
+    }
+}
+
+void eng1_native_code_target_01e500(NStype *p)
+{
+    p->pCtrl = 0x90000000;
+    attach_actor(p, 0x2030);
+    switch (random_limit(4)) {
+    case 0: p->Frame = 0x42; ((NStype *)p->Shadow)->StepRate = 20; break;
+    case 1: p->Frame = 0x44; ((NStype *)p->Shadow)->StepRate = 32; break;
+    case 2: p->Frame = 0x40; ((NStype *)p->Shadow)->StepRate = 15; break;
+    case 3: p->Frame = 0x45; ((NStype *)p->Shadow)->StepRate = 24; break;
+    }
+    p->YvelActing = 0;
+    p->Angle.x = (short)random_limit(4096);
+    p->Angle.y = (short)random_limit(4096);
+    p->Angle.z = (short)random_limit(4096);
+    p->Xaim = random_limit(64) - 32;
+    p->Yaim = random_limit(64) - 32;
+    p->Zaim = random_limit(64) - 32;
+}
+
+void eng1_native_code_target_01e600(NStype *p)
+{
+    NStype *q, *player;
+    unsigned int i;
+    int hit, code, kind;
+    p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->YvelActing << 16));
+    ++p->YvelActing;
+    p->Angle.x = (short)((p->Angle.x + p->Xaim) & 0xfff);
+    p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
+    p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
+    hit = eng1_native_code_target_002a710((unsigned char *)g_collision_context + 0x88, p);
+    if (p->Ypos < 0x3d80000 && !hit) return;
+    if (!hit) p->Ypos = 0x3d80000;
+    else eng1_native_code_target_00266a0(p, 0, 0);
+    /* Native draws once before the first iteration, then again at every
+     * loop test. Its draw count must not be cached as a conventional bound. */
+    random_limit(4);
+    i = 0;
+    do {
+        q = spawn_kind(p->Xpos, p->Ypos, p->Zpos, 0x202d);
+        if (q) g_configuration_dword_7139c[0x168 / 4](q);
+        ++i;
+    } while (i <= random_limit(4));
+    q = spawn_kind(p->Xpos, p->Ypos + 0x100000, p->Zpos, 0x2032);
+    if (q) g_configuration_dword_7139c[0x190 / 4](q);
+    g_scene_cell_6f3d0 = 1;
+    switch (random_limit(9)) {
+    case 0: case 1: case 2: play_sound(0x188, 0); break;
+    case 3: case 4: case 5: play_sound(0x189, 0); break;
+    case 6: case 7: case 8: play_sound(0x18a, 0); break;
+    }
+    if (!hit && (code = eng1_native_code_target_001b760()) != 0) {
+        player = g_normal_actor_pool;
+        kind = 0x280;
+        if (player->Xpos <= 0x4e00000) kind = 0x220;
+        if (player->Xpos >= 0xca00000) kind = 0x240;
+        eng1_131c0(p->Xpos, p->Ypos, player->Zpos, kind | code);
+    }
+    remove_actor(p);
+}
+
+void eng1_native_code_target_01e870(NStype *p)
+{
+    p->Class |= 0x20000;
+    p->pCtrl |= 0x80000007;
+    p->Frame = 0x2e;
+    p->Scale = 0x200;
+    p->Aspeed = (short)(random_limit(5) + 1);
+}
+
+void eng1_native_code_target_01e8b0(NStype *p)
+{
+    p->Ypos = (long)((unsigned long)p->Ypos - ((unsigned long)p->Aspeed << 15));
+    if (((unsigned char)g_scene_countdown_6f45c & 1) == 1) {
+        if (++p->Frame >= 0x3e) release_actor(p);
+    }
+}
+
+void eng1_native_code_target_01e910(NStype *p)
+{
+    if (--p->Aspeed <= 0) {
+        p->Aspeed = 2;
+        if (!p->Frame) p->Frame = 0x3f;
+        else ++p->Frame;
+        if (p->Frame >= 0x4d) release_actor(p);
+    }
+}
+
+void eng1_native_code_target_01e950(NStype *p)
+{
+    p->Class |= 0x20000;
+    p->pCtrl |= 0x80000000;
+    p->Angle.x = (short)(random_limit(12) - 6);
+    p->Angle.y = (short)(-4 - random_limit(8));
+    p->Angle.z = 0;
+    p->Frame = (unsigned short)(random_limit(8) + 1);
+    p->Scale = 0x100;
+    if (!random_limit(2)) p->pCtrl |= 0x10;
+}
+
+void eng1_native_code_target_01e9d0(NStype *p)
+{
+    p->Xpos = (long)((unsigned long)p->Xpos + ((unsigned long)p->Angle.x << 16));
+    p->Scale -= 4;
+    p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->Angle.y << 16));
+    p->Zpos = (long)((unsigned long)p->Zpos + ((unsigned long)p->Angle.z << 16));
+    ++p->Angle.y;
+    if (p->Scale <= 5 || p->Ypos >= 0x3d80000) release_actor(p);
+}
+
+void eng1_native_code_target_01ea90(NStype *p)
+{
+    NStype *q;
+    unsigned short velocity;
+    if (!p->ScaleY) {
+        velocity = p->NAStatus;
+        p->NAStatus += 2;
+        p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)velocity << 16));
+        if ((p->Ypos >> 16) >= p->Aspeed) {
+            p->Ypos = (long)((unsigned long)p->Aspeed << 16);
+            g_scene_cell_6f3d0 = 1;
+            ++p->ScaleY;
+            play_sound(0x188, 0);
+            if (++g_scene_cell_6f454 == 1) {
+                eng1_native_code_target_001c660(0x2f);
+                q = spawn_normal(0, 0, 0, 0x32);
+                if (q) g_configuration_dword_71370[0x258 / 4](q);
+                play_sound(0x19f, 0);
+                play_sound(0x193, 0);
+                RemoveFxIdLinks_7f8e(0x180, 0);
+            }
+        }
+    }
 }

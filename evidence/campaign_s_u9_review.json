@@ -1,0 +1,297 @@
+{
+  "schema": "campaign-s-u9-original-source-review-v1",
+  "scope": "Five existing first-party function bodies verified and proposed as RECONSTRUCTED. Source coverage, finite behavior, link closure, and matching acceptance remain distinct. No canonical state mutation, original host execution, strict or masked acceptance.",
+  "oracle": {
+    "target": "work/discs/pc_install/HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "baseline": "Archive DATA32.Z EXE per docs/psx.md. Installed/no-CD variant differs only at RVA 0xa0b0, outside these spans."
+  },
+  "canonical_source_preimages": {
+    "src/pc/host_gpu_0a3a0.c": "72697b9fb6964ce0f47ba64174d78ea2447d1862ad623acf01e34042109b1a47",
+    "src/pc/host_gte_0b2f0.c": "0af6c0f63d84a2ccb83110f98583f1c253b9c7bb63feedd0641ee9370378b013",
+    "src/pc/host_raster_0c2e0.c": "854c8ea7137f9e22b027da98bc315fe464752958edc6ce777b7e1c25bea85393"
+  },
+  "candidate_sources": {
+    "src/pc/host_gpu_0a3a0.c": "98efa5905eaed0773a221203a00fa6bed74e423002cb4b4547fb69860d078d64",
+    "src/pc/host_gte_0b2f0.c": "0af6c0f63d84a2ccb83110f98583f1c253b9c7bb63feedd0641ee9370378b013",
+    "src/pc/host_raster_0c2e0.c": "e493d1fc6feaf4649e73812aa722f35f6e3dd860cd5c98fc34cb12e085595996"
+  },
+  "existing_header": {
+    "path": "src/pc/host_graphics_table_storage.h",
+    "sha256": "adc12f46ff64d03a984d65ed738d767ac113644725366b4143de39d4ed93bda3"
+  },
+  "functions": [
+    {
+      "id": "exe.host_0a640",
+      "rva": "0xa640",
+      "native_size": 208,
+      "symbol": "_host_0a640",
+      "source": "src/pc/host_gpu_0a3a0.c",
+      "semantics": "Uploads a stack RECT with signed 16-bit x/y/w/h to host_0a710, then reloads host_zero_callback once or twice in short-circuit order and returns the mode-dependent 16-bit texture-page encoding. Fifteen finite comparisons include mode changes between calls and truncated rectangle arguments. Complete contribution equality is false; no strict or masked acceptance.",
+      "native_calls": [
+        {
+          "site": "0xa675",
+          "target": "0xa710"
+        },
+        {
+          "site": "0xa67d",
+          "target": "0xa340"
+        },
+        {
+          "site": "0xa687",
+          "target": "0xa340"
+        }
+      ],
+      "native_return_rvas": [
+        "0xa6cf",
+        "0xa700"
+      ],
+      "comparison": {
+        "id": "exe.host_0a640",
+        "compiled_size": 192,
+        "native_size": 208,
+        "raw_equal": false,
+        "masked_equal": false,
+        "nonreference_differences": 70,
+        "compiled_sha256": "ebb7bea05f7811da74855c86b31e9d59478c40977f3950518ab4f92e314cae86",
+        "native_extent_sha256": "b9f1644697543d991535e6066d2eb4f8ed5070c115df9f9f2f123c9d4de4ad7d"
+      },
+      "finite_paired_cases": 15
+    },
+    {
+      "id": "exe.host_0ac60",
+      "rva": "0xac60",
+      "native_size": 1680,
+      "symbol": "_host_0ac60",
+      "source": "src/pc/host_gpu_0a3a0.c",
+      "semantics": "Walks 32-bit linked order-table packets with adjacent-cell skipping; reloads suppression at each primitive family and presentation; decodes signed XY and unsigned UV/CLUT, dispatches original packet codes, preserves the case-0x24 repeated v[3] store and untouched u[3], updates draw environment/clamps, and preserves presentation/callback order. Forty finite comparisons cover recognized/ignored codes, semitransparency, suppression and mixed lists. Complete contribution equality is false; no strict or masked acceptance.",
+      "native_calls": [
+        {
+          "site": "0xac8a",
+          "target": "0x6ee0"
+        },
+        {
+          "site": "0xac92",
+          "target": "0x6ff0"
+        },
+        {
+          "site": "0xb03a",
+          "target": "0xe680"
+        },
+        {
+          "site": "0xb044",
+          "target": "0xd420"
+        },
+        {
+          "site": "0xb162",
+          "target": "0xc8f0"
+        },
+        {
+          "site": "0xb16c",
+          "target": "0xcab0"
+        },
+        {
+          "site": "0xb1e7",
+          "target": "0xa8f0"
+        },
+        {
+          "site": "0xb2d0",
+          "target": "0x70c0"
+        },
+        {
+          "site": "0xb2d8",
+          "target": "0x7140"
+        },
+        {
+          "site": "0xb2dd",
+          "target": "0x6620"
+        },
+        {
+          "site": "0xb2e2",
+          "target": "0xbd80"
+        }
+      ],
+      "native_return_rvas": [
+        "0xb2eb"
+      ],
+      "comparison": {
+        "id": "exe.host_0ac60",
+        "compiled_size": 1712,
+        "native_size": 1680,
+        "raw_equal": false,
+        "masked_equal": false,
+        "nonreference_differences": 903,
+        "compiled_sha256": "a4d743a13fdd710ae0de55387f1fa22114dfbd7d346932782e824f38c5a7f888",
+        "native_extent_sha256": "f7724c04bef582e378b183a12550ba841df1a6fa3660be51da71154aa5c525af"
+      },
+      "finite_paired_cases": 40
+    },
+    {
+      "id": "exe.host_0b9e0",
+      "rva": "0xb9e0",
+      "native_size": 288,
+      "symbol": "_host_0b9e0",
+      "source": "src/pc/host_gte_0b2f0.c",
+      "semantics": "Reads the existing signed sine-table pointer, masks each signed angle to 12 bits, uses angle-minus-0x400 for cosine, preserves multiply/negate/arithmetic-shift order and signed-16 intermediate truncation, writes only the nine matrix halfwords, returns m. Eighty finite comparisons use original and extreme signed table fixtures; translation and guards stay untouched. Complete contribution equality is false; no strict or masked acceptance.",
+      "native_calls": [],
+      "native_return_rvas": [
+        "0xbaf7"
+      ],
+      "comparison": {
+        "id": "exe.host_0b9e0",
+        "compiled_size": 304,
+        "native_size": 288,
+        "raw_equal": false,
+        "masked_equal": false,
+        "nonreference_differences": 283,
+        "compiled_sha256": "e2fbdb19f4b78684f9b831993624932b82ba638a9f1e406439d6e8be89ed178e",
+        "native_extent_sha256": "1ce21208d054ec65dec31788b813939f8d0acc35553e057a20aa7ec43ab3f278"
+      },
+      "finite_paired_cases": 80
+    },
+    {
+      "id": "exe.host_0c700",
+      "rva": "0xc700",
+      "native_size": 496,
+      "symbol": "_host_0c700",
+      "source": "src/pc/host_raster_0c2e0.c",
+      "semantics": "Original clipping and 16-bit width/height mutations, texture pointer advance, byte-row wrap, transparent texel-zero skip and backward pixel order. Nonzero texels map through shade[color&255] then blend[abr&3] with destination low-byte and shaded source high-byte. Fifty-two finite comparisons cover four blend modes, clipping, disabled/null destinations, empty extents, and row wrapping. Existing inline assembly provenance is evidence/exe_rasterizer_2026_10_20.json. Complete contribution equality is false; no strict or masked acceptance.",
+      "native_calls": [],
+      "native_return_rvas": [
+        "0xc8e2"
+      ],
+      "comparison": {
+        "id": "exe.host_0c700",
+        "compiled_size": 480,
+        "native_size": 496,
+        "raw_equal": false,
+        "masked_equal": false,
+        "nonreference_differences": 267,
+        "compiled_sha256": "668c846e87c7fd171d6e3e307a217ad6c297b9fe978522f560562e485251decc",
+        "native_extent_sha256": "b81741c75b775d15bc06622ee9e11a4095385c92e8b6c0a3b2c641e80924a567"
+      },
+      "finite_paired_cases": 52
+    },
+    {
+      "id": "exe.host_0cab0",
+      "rva": "0xcab0",
+      "native_size": 416,
+      "symbol": "_host_0cab0",
+      "source": "src/pc/host_raster_0c2e0.c",
+      "semantics": "Same original sprite clipping/state mutations and backward scan as 0xc700, copies nonzero texels, wraps the row offset, decrements height and sets dirty only after drawing. Thirteen finite comparisons cover clipped/empty/disabled/null cases and byte-row wrapping. Existing inline assembly provenance is evidence/exe_rasterizer_2026_10_20.json. Complete contribution equality is false; no strict or masked acceptance.",
+      "native_calls": [],
+      "native_return_rvas": [
+        "0xcc44"
+      ],
+      "comparison": {
+        "id": "exe.host_0cab0",
+        "compiled_size": 400,
+        "native_size": 416,
+        "raw_equal": false,
+        "masked_equal": false,
+        "nonreference_differences": 216,
+        "compiled_sha256": "6600956106133a29994986dd30765d5e19f81044a715f0875c697a567e4c4252",
+        "native_extent_sha256": "fe6c00a7e9109250e2e5aa4c3c3419c7381cf9758422d42d319b3e4648d12609"
+      },
+      "finite_paired_cases": 13
+    }
+  ],
+  "unit_ownership": [
+    {
+      "source": "src/pc/host_gpu_0a3a0.c",
+      "basis": "Existing GPU packet/VRAM family a3a0..ac60. a640 lies between packet setters and a710; ac60 follows callback leaves and feeds the adjacent raster family. Existing function names and native callee identities retained; typo at native 70c0 corrected to existing host_070c0."
+    },
+    {
+      "source": "src/pc/host_gte_0b2f0.c",
+      "basis": "Existing GTE matrix family b2f0..bcd0. b9e0 is bracketed by b9c0 and bb00, shares signed table pointer and matrix types; no cross-module body twin found."
+    },
+    {
+      "source": "src/pc/host_raster_0c2e0.c",
+      "basis": "Existing software raster family c2e0..ef5f. c700/cab0 share clipping, texture state and native assembly idioms with c8f0 and polygon dispatchers. Existing table owner/header now used directly."
+    }
+  ],
+  "contribution_classification": [
+    {
+      "rva": "0x9410",
+      "extent": 16,
+      "classification": "compiler-generated vcall thunk associated with first-party MFC message map; no independent missing authored body",
+      "native": "mov eax,[ecx]; jmp [eax+0xdc]; eight int3 alignment bytes",
+      "compiler_symbol": "??_9@$BNM@AE",
+      "compiled_instruction_extent": 8,
+      "compiled_instruction_equal": true,
+      "message_map": {
+        "rva": "0x2e440",
+        "message": "WM_COMMAND",
+        "control_id": "0x44b",
+        "handler_rva": "0x9410",
+        "source": "ON_BN_CLICKED(0x44b, OnReset) in src/pc/host_options_classes.cpp"
+      },
+      "limit": "Not a strict 16-byte function match; generated contribution is 8 bytes and full span padding is separate."
+    },
+    {
+      "rva": "0x10a20",
+      "extent": 16,
+      "classification": "two import-library/linker jump contributions, no first-party bodies",
+      "entries": [
+        {
+          "rva": "0x10a20",
+          "iat_va": "0xba5648",
+          "dll": "DDRAW.dll",
+          "symbol": "DirectDrawCreate",
+          "size": 6
+        },
+        {
+          "rva": "0x10a26",
+          "iat_va": "0xba5650",
+          "dll": "DSOUND.dll",
+          "symbol": "DirectSoundCreate",
+          "size": 6
+        }
+      ],
+      "tail": "four int3 alignment bytes"
+    }
+  ],
+  "behavior": {
+    "cases": 200,
+    "case_counts": {
+      "0xa640": 15,
+      "0xb9e0": 80,
+      "0xc700": 52,
+      "0xcab0": 13,
+      "0xac60": 40
+    },
+    "all_equal": true,
+    "scope": "Finite isolated x86 emulation of original functions and fresh COFF contributions, with generated relocations resolved to existing object addresses. Only function body executes; callees are modeled event boundaries. No game process, devices, gameplay/runtime completeness or acceptance claim.",
+    "limits": "Finite fixtures only; upload/raster/presentation callees are modeled event endpoints. Does not prove arbitrary aliasing/malformed inputs, complete renderer, host runtime or gameplay."
+  },
+  "peer_protection": {
+    "accepted": 27,
+    "similar": 7,
+    "final_gpu_existing_rows_bytes_and_relocations_unchanged": 9,
+    "final_raster_similar": 1,
+    "consistency_exit": 0,
+    "new_conflicts_or_defects": 0
+  },
+  "closure": {
+    "before": 38,
+    "after": 34,
+    "removed": [
+      "_g_host_graphics_blend",
+      "_g_host_graphics_remap",
+      "_g_host_graphics_shade",
+      "_graphics_native_070c0"
+    ],
+    "new_pending_masked_rows_unblocked": 0,
+    "limitation": "Selected three already-existing EXE units plus actual unchanged 0x70c0 and table-storage providers. Before/after changes the GPU callee name and raster table references to existing owners; row registration itself changes no selected bodies. Linker settings mirror scripts/dependency_link.py; its accepted_id input requires RAW providers or prior region receipts, neither is available for this family. No full-host or playable-runtime closure claim."
+  },
+  "evidence_inputs": {
+    "docs/psx.md": "1c601c91a5fbd3dfaf437f589a91a78d48e72b8d1041fc31ac7bf3581284b021",
+    "evidence/exe_rasterizer_2026_10_20.json": "134f5fcafbb96a0857087da299d2c7bdb091a836eb13be5ad00ec60d872da849",
+    "evidence/host_options_class_recovery.json": "336b2ae5657c0d5f2927a61f6f243db7d686341f8c72e705b19cc6094ebc0c45",
+    "evidence/interface_slot_catalog_2026_10_26.json": "779cdf0bb8639b5037595ffe8eda2e44a2d574cc48478de654f20fd1d0b10c55",
+    "src/pc/host_options_classes.cpp": "daf4f0949f4f40415c310d1d24c426dd575ea23617754a8ed34a55d0f81df3aa",
+    "src/pc/host_graphics_06440.cpp": "443365f060c284b1b6585749acefac9be3320b6c0ce4ad24d05f64b5e924e2b0",
+    "src/pc/host_graphics_table_storage.c": "33b2a4c23c1020591e2ab88eb25a2e854e2da99930399c96b54a53d82d844bf3"
+  },
+  "secondary_evidence": "PSX OV10 type/header evidence supplies no proved function-level mapping for these host GPU/GTE/raster bodies. Ghidra seed labels are ledger-derived and absent at all seven starts. The existing twins inventory has no cross-module twin for the five spans; community e1 labels only guided checks and were not used as identity/semantic proof."
+}
