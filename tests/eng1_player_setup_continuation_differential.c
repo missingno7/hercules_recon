@@ -16,6 +16,21 @@ extern u8 *g_collision_context;
 extern unsigned short eng1_sim_state_72108;
 extern u32 __cdecl dispatch_local_15d00(void);
 
+
+/* Fixture data inputs point at original mapped .data. No substitute owner or
+ * capacity is created; these programs are outside the selected eight paths. */
+void *g_eng1_image_53930;
+void *g_eng1_program_pair_53c40;
+void *g_eng1_image_53f20;
+void *g_eng1_image_54018;
+void *g_eng1_image_54078;
+void *g_eng1_image_541b0;
+void *g_eng1_image_541d8;
+void *g_eng1_image_54470;
+void *g_eng1_image_547e8;
+void *g_eng1_image_54850;
+void *g_eng1_image_54890;
+
 static HMODULE oracle;
 static int cases, checks, failures;
 static int event_count;
@@ -87,7 +102,7 @@ static u8 *source_program_storage(void)
 static void normalize_pointer(u8 *bytes, u32 offset, u32 value)
 { *(u32 *)(void *)(bytes + offset) = value; }
 
-u32 __cdecl eng1_native_code_target_0030010(u32 x, u32 y, u32 z, u32 flags)
+u32 __cdecl dispatch_local_30010(long x, long y, long z, unsigned short flags)
 {
     if (!allow_query_rng_spy)
         unexpected_fixture_service("0x30010 query");
@@ -99,7 +114,7 @@ u32 __cdecl eng1_native_code_target_0030010(u32 x, u32 y, u32 z, u32 flags)
         g_normal_actor_pool = query_actor_replacement;
     return 0;
 }
-void *__cdecl eng1_native_dep_0300c0(u32 x, u32 y, u32 z, u32 operand, u32 zero)
+void *__cdecl spawn_at_group_300c0(long x, long y, long z, unsigned short operand, long zero)
 { (void)x; (void)y; (void)z; (void)operand; (void)zero;
   unexpected_fixture_service("0x300c0 actor operation"); return 0; }
 void __cdecl spawn_actor_with_owner(void *p, long x, long y, long z, unsigned short operand)
@@ -113,7 +128,7 @@ void __cdecl eng1_native_code_target_001a3e0(void)
 { unexpected_fixture_service("0x1a3e0"); }
 void __cdecl eng1_native_code_target_001a410(void)
 { unexpected_fixture_service("0x1a410"); }
-void __cdecl eng1_native_code_target_0007f8e(int id, void *p)
+void __cdecl RemoveFxIdLinks_7f8e(unsigned short id, void *p)
 { (void)id; (void)p; unexpected_fixture_service("0x7f8e event"); }
 
 unsigned int __cdecl random_limit(int limit)
@@ -374,6 +389,10 @@ static void differential_minus_45_collision_byte_alias(void)
           "-45 alias case writes the measured global dword value 5");
     check(native_actor[0x94] == 0 && native_collision[0x94] == 1,
           "-45 test distinguishes normal actor+94 from the aliased live collision byte");
+    if (*(u32 *)(void *)(native_child + 0x54) != *(u32 *)(void *)(source_child + 0x54))
+    printf("FIRST_DIVERGENCE -45 child+54 native=%08lx source=%08lx collision+c6 native=%02x source=%02x\n",
+           *(u32 *)(void *)(native_child + 0x54), *(u32 *)(void *)(source_child + 0x54),
+           native_collision[0xc6], source_collision[0xc6]);
     check((*(u32 *)(void *)(source_child + 0x54) & 0x10UL) != 0,
           "-45 child flags use collision+94 bit 0x10 read before aliased child+22 store");
     memcpy(source_record, source_saved, sizeof(source_saved));
@@ -491,6 +510,17 @@ int main(int argc, char **argv)
         printf("LoadLibraryExA failed %lu\n", GetLastError());
         return 3;
     }
+    g_eng1_image_53930 = native_cell(0x53930);
+    g_eng1_program_pair_53c40 = native_cell(0x53c40);
+    g_eng1_image_53f20 = native_cell(0x53f20);
+    g_eng1_image_54018 = native_cell(0x54018);
+    g_eng1_image_54078 = native_cell(0x54078);
+    g_eng1_image_541b0 = native_cell(0x541b0);
+    g_eng1_image_541d8 = native_cell(0x541d8);
+    g_eng1_image_54470 = native_cell(0x54470);
+    g_eng1_image_547e8 = native_cell(0x547e8);
+    g_eng1_image_54850 = native_cell(0x54850);
+    g_eng1_image_54890 = native_cell(0x54890);
     differential_default_prefix();
     differential_alternate_program_prefix();
     timer_short_circuit();

@@ -37,8 +37,14 @@ PROFILES = {
                  'src/eng1/actor_pipeline_storage.c',
                  'src/eng1/incomplete.c'],
         flags={'tests/eng1_color_differential.c':['/DLEVEL6_COLOR_TEST','/DCOLOR_LIST_PRODUCER_TEST']},
-        spans=[(0x1ebf0,272),(0x26730,1438),(0x6da0,0x843)], cases=74,
-        scope='74 original/source list-producer cases, real copied RNG/audio bridges and silent-bank sound paths; composed26730/5a60 outputs, raw service transcript, live callback mutations, actor/count alias, full actor/context/pipeline, measured rows, frames/LUT, ESP and module audit. Existing2484 color states rerun. Four source-only guards reject unsupported ten-row/shared-list prefixes after native-order service effects; no game or byte-identity claim.'),
+        fixture_adaptations={p: [dict(
+            before='#include "actor_pipeline_storage.h"',
+            after='#include "../../tests/eng1_color_producer_fixture_storage.h"')]
+            for p in ['src/eng1/color_list_producer_1ebf0.c',
+                      'src/eng1/camera_smoothing_26730.c',
+                      'src/eng1/actor_pipeline_storage.c']},
+        spans=[(0x1ebf0,272),(0x26730,1438),(0x6da0,0x843)], cases=78,
+        scope='78 original/source list-producer cases, real copied RNG/audio bridges and silent-bank sound paths; composed26730/5a60 outputs, raw service transcript, live callback mutations, actor/count alias, full actor/context/pipeline, measured rows, frames/LUT, ESP and module audit. Existing2484 color states rerun. Four paired boundary cases use explicit synthetic tail backing and undereferenced one-past row pointers after native-order service effects; no game or byte-identity claim.'),
     'level6-color': dict(
         sources=['tests/eng1_color_differential.c',
                  'src/eng1/camera_smoothing_26730.c',
@@ -75,6 +81,10 @@ PROFILES = {
         sources=['tests/eng1_color_transition_init_differential.c',
                  'src/eng1/color_transition_init.c',
                  'src/eng1/color_transition_storage.c'],
+        fixture_omissions={'src/eng1/color_transition_init.c': [
+            'eng1_native_code_target_001eb60', 'eng1_native_code_target_01ed00',
+            'eng1_native_code_target_01ed30', 'eng1_frame_target_01efa0',
+            'eng1_native_code_target_001efe0']},
         spans=[(0x1eba0,79)], cases=5,
         scope='Five original/source color-transition initializer comparisons/178 checks: complete node128/state32/timer4, unequal row0 values including unsigned edges, exact pair64 and initial zero-state/timer prefixes. Original image mapped without imports or DLL initialization; no game process, FUNCTION_MATCH or full color-producer closure.'),
     'resource-mask': dict(
@@ -94,6 +104,7 @@ PROFILES = {
         sources=['tests/eng1_tile_draw_differential.c',
                  'src/eng1/tile_draw_2ff0.c',
                  'src/eng1/tile_draw_storage.c'],
+        fixture_omissions={'src/eng1/tile_draw_2ff0.c': ['eng1_frame_target_002fa0']},
         spans=[(0x2ff0,640)], cases=5,
         scope='Five original/source tile writer comparisons/26 checks: joined runs, signed row clipping, column wrap, four packet kinds/list selection, nonzero packet WORD, head rotation and zero-width divide-error. Only known pointer fields normalized; controlled resource/frame/output buffers, no pixel or arbitrary allocation-capacity claim.'),
     'frame-palette': dict(
@@ -103,6 +114,7 @@ PROFILES = {
                  'src/eng1/tile_draw_storage.c',
                  'src/eng1/color.c',
                  'src/eng1/color_storage.c'],
+        fixture_omissions={'src/eng1/tile_draw_2ff0.c': ['eng1_frame_target_002fa0']},
         spans=[(0x42320,109),(0x5a30,46),(0x2ff0,640)], cases=8,
         scope='Eight original/source comparisons/43 checks: three RGB5a30 pairs and five full42320/tile/color call-chain pairs under width1,height0. Actual source tile/storage/color units; signed thresholds, camera arithmetic, RGB, cursor and normalized frame state. Packet rows separately tested, broader renderer/pixel/EAX/extent behavior unproved.'),
     'state-initializer': dict(
@@ -465,6 +477,15 @@ PROFILES = {
                  'src/eng1/actor_pipeline_storage.c',
                  'src/eng1/dispatch_storage.c',
                  'src/shared/engine_interface_storage.c'],
+        fixture_adaptations={'src/eng1/player_setup_continuation.c': [
+            {'before': 'extern PlayerCommand g_eng1_image_53930[79], g_eng1_program_pair_53c40[32];',
+             'after': 'extern PlayerCommand *g_eng1_image_53930, *g_eng1_program_pair_53c40;'},
+            {'before': 'extern PlayerCommand g_eng1_image_53f20[], g_eng1_image_54018[], g_eng1_image_54078[];',
+             'after': 'extern PlayerCommand *g_eng1_image_53f20, *g_eng1_image_54018, *g_eng1_image_54078;'},
+            {'before': 'extern PlayerCommand g_eng1_image_541b0[], g_eng1_image_541d8[], g_eng1_image_54470[];',
+             'after': 'extern PlayerCommand *g_eng1_image_541b0, *g_eng1_image_541d8, *g_eng1_image_54470;'},
+            {'before': 'extern PlayerCommand g_eng1_image_547e8[10], g_eng1_image_54850[], g_eng1_image_54890[];',
+             'after': 'extern PlayerCommand *g_eng1_image_547e8, *g_eng1_image_54850, *g_eng1_image_54890;'}]},
         spans=[(0x15d00, 2704)], cases=8,
         scope='Eight finite original-x86 player dispatcher cases: default53820 to53830, bounded54558 record21, timer return, child orientation aliasing and four collision-script operand discriminators. Separate source-only query/RNG mutation spy. Missing services are fixture endpoints; no full opcode, downstream service, gameplay or universal equivalence claim.'),
     'setup-leaves': dict(
@@ -742,6 +763,8 @@ def run(profile, oracle, captured_payload=None):
         compiler_input = source
         omitted = graph_config.get('omit_functions', {}).get(name, []) if graph_config else []
         adaptations = graph_config.get('source_adaptations', {}).get(name, []) if cfg.get('production_adaptations') else []
+        adaptations = list(adaptations) + cfg.get('fixture_adaptations', {}).get(name, [])
+        omitted = list(omitted) + [dict(function=name) for name in cfg.get('fixture_omissions', {}).get(name, [])]
         if omitted or adaptations:
             source_text = source.read_text(encoding='utf-8')
             for row in omitted:
@@ -801,10 +824,10 @@ def run(profile, oracle, captured_payload=None):
         report.update(run_exit_code=tested.returncode, stdout=tested.stdout, stderr=tested.stderr, executable_sha256=sha(exe))
         if profile == 'color-list-producer':
             match=re.search(r'color_producer_native_cases=(\d+) checks=(\d+) failures=(\d+)',tested.stdout)
-            guard=re.search(r'color_producer_source_guard_cases=(\d+) checks=(\d+) failures=(\d+)',tested.stdout)
+            guard=re.search(r'color_producer_boundary_cases=(\d+) checks=(\d+) failures=(\d+)',tested.stdout)
             baseline=re.search(r'native_states=(\d+) checks=(\d+) failures=(\d+) raw_callback_differences=(\d+)',tested.stdout)
             if match:report.update(cases=int(match[1]),checks=int(match[2]),failures=int(match[3]))
-            if guard:report.update(source_guard_cases=int(guard[1]),source_guard_checks=int(guard[2]),source_guard_failures=int(guard[3]))
+            if guard:report.update(boundary_cases=int(guard[1]),boundary_checks=int(guard[2]),boundary_failures=int(guard[3]))
             if baseline:report.update(all_color_states=int(baseline[1]),all_color_checks=int(baseline[2]),all_color_failures=int(baseline[3]),raw_callback_differences=int(baseline[4]))
         elif profile == 'level6-color':
             match=re.search(r'level6_native_cases=(\d+) checks=(\d+) failures=(\d+)',tested.stdout)
@@ -898,7 +921,7 @@ def run(profile, oracle, captured_payload=None):
     report['inputs_unchanged'] = all(sha(ROOT / p)==value for p,value in before.items()) and sha(oracle)==report['oracle_sha256']
     coverage = report.get('cases') == cfg['cases'] and (profile=='command-writers' or 'success_marker' in cfg or report.get('checks',0)>0)
     if profile == 'color-list-producer':
-        coverage = coverage and report.get('source_guard_cases')==4 and report.get('source_guard_failures')==0 and report.get('all_color_states')==2558 and report.get('all_color_failures')==0
+        coverage = coverage and report.get('boundary_cases')==4 and report.get('boundary_failures')==0 and report.get('all_color_states')==2562 and report.get('all_color_failures')==0
     if profile == 'level6-color':
         coverage = coverage and report.get('source_guard_cases')==6 and report.get('source_guard_failures')==0 and report.get('all_color_states')==2585 and report.get('all_color_failures')==0 and report.get('stack_discriminator',{}).get('all_expected') is True
     if profile == 'camera-chain':

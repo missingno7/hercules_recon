@@ -9,11 +9,15 @@
 #include "../src/shared/engine_interface.h"
 
 #ifdef LEVEL6_COLOR_TEST
+#ifdef COLOR_LIST_PRODUCER_TEST
+#include "eng1_color_producer_fixture_storage.h"
+#else
 #include "../src/eng1/actor_pipeline_storage.h"
+#endif
 #include "../src/eng1/initial_spatial_roots.h"
 static int level6_active;
 #ifdef COLOR_LIST_PRODUCER_TEST
-static int producer_active;
+static int producer_active, producer_initial_count;
 #endif
 #endif
 
@@ -137,6 +141,7 @@ static void module_before(void)
 static int permitted_output(eng1_u32 rva)
 {
 #ifdef COLOR_LIST_PRODUCER_TEST
+    if(producer_active && producer_initial_count==135 && rva>=0x71d00 && rva<0x71d04)return 1;
     if(producer_active && ((rva>=0x71ae0 && rva<0x71d00) || (rva>=0x6f4a8 && rva<0x6f4c8) ||
        (rva>=0x70f24 && rva<0x70f28) || (rva>=0x70cbc && rva<0x70cc0) ||
        (rva>=0x6ee88 && rva<0x6ee8c) || (rva>=0x6ee90 && rva<0x6ee98)))return 1;
@@ -447,7 +452,7 @@ static unsigned long producer_invoke(Producer fn,void *actor)
 static void producer_bind(int selection,int tick,int count,int inactive,unsigned long current)
 {
     Snapshot start;int i,j;EngineInterface *native_interface=(EngineInterface *)cell(0x70f20);
-    initial(&start,producer_cases);bind_fixture(&start);producer_active=1;
+    initial(&start,producer_cases);bind_fixture(&start);producer_active=1;producer_initial_count=count;
     memset(producer_events,0,sizeof producer_events);memset(producer_event_count,0,sizeof producer_event_count);
     memset(producer_rng_count,0,sizeof producer_rng_count);memset(producer_actors,0xb6,sizeof producer_actors);
     memset(producer_contexts,0,sizeof producer_contexts);
@@ -486,10 +491,15 @@ static void producer_bind(int selection,int tick,int count,int inactive,unsigned
 }
 static void producer_compare_pipeline(void)
 {
-    unsigned char copy[0x8c0];int i;unsigned long *p=(unsigned long *)(copy+0x6a4);
+    unsigned char copy[0x8c4];int i;unsigned long *p=(unsigned long *)(copy+0x6a4);
     memcpy(copy,cell(0x71440),sizeof copy);
-    for(i=0;i<135;++i){unsigned long address=p[i],base=(unsigned long)cell(0x58a20);
-        if(address>=base && address<base+60)p[i]=(unsigned long)g_eng1_color_list_rows_58a20+address-base;
+    /* Count -1 stores the row pointer over the count itself. Row 10 is a
+     * one-past pointer only; the fixture never dereferences or consumes it. */
+    if(producer_initial_count==-1)
+        *(unsigned long *)(copy+0x6a0)=(unsigned long)g_eng1_color_list_rows_58a20+
+            (*(unsigned long *)(copy+0x6a0)-(unsigned long)cell(0x58a20));
+    for(i=0;i<136;++i){unsigned long address=p[i],base=(unsigned long)cell(0x58a20);
+        if(address>=base && address<=base+60)p[i]=(unsigned long)g_eng1_color_list_rows_58a20+address-base;
     }
     check(memcmp(copy,&g_actor_pipeline_storage_71440,sizeof copy)==0,"1ebf0","entire pipeline; only measured row pointers normalized");
 }
@@ -531,7 +541,7 @@ static void producer_run(int selection,int tick,int count,int inactive,unsigned 
 }
 static void producer_suite(void)
 {
-    int i,j,k,old_checks=checks;unsigned long fault;unsigned char pipeline[0x8c0];
+    int i,j,k,old_checks=checks,boundary_checks;
     static unsigned long edge_limits[]={1,100,0x80000001UL,0xffffffffUL};
     static unsigned long random_results[]={0,1,2,0xffffffffUL};
     static int negatives[]={-32768,-70,-1};
@@ -551,19 +561,16 @@ static void producer_suite(void)
     producer_run(2,0,0,0,100,1,11,0,6,1);
     producer_run(3,0,3,0,100,1,11,0,8,1);
     producer_run(3,1,3,0,100,1,11,0,8,1);
+    boundary_checks=checks;
+    /* Replace obsolete source-only rejection expectations with paired original
+     * execution of the same four inputs. Count 135 has explicit synthetic
+     * backing; row 10 is retained as a pointer and never dereferenced. */
+    producer_run(10,1,0,0,100,1,11,11,0,0);
+    producer_run(2,1,-1,0,100,1,11,11,0,0);
+    producer_run(2,1,135,0,100,1,11,11,0,0);
+    producer_run(2,1,0,0,100,0,1,11,7,0);
+    printf("color_producer_boundary_cases=4 checks=%d failures=%d\n",checks-boundary_checks,failures);
     printf("color_producer_native_cases=%d checks=%d failures=%d\n",producer_cases,checks-old_checks,failures);
-    old_checks=checks;
-    for(i=0;i<4;++i){
-        producer_mode=i==3?7:0;producer_returns[0]=i==3?0:1;producer_returns[1]=i==3?1:11;producer_returns[2]=11;
-        producer_bind(i==0?10:2,1,i==1?-1:(i==2?135:0),0,100);
-        memcpy(pipeline,&g_actor_pipeline_storage_71440,sizeof pipeline);
-        side=1;fault=producer_invoke(eng1_native_code_target_01ebf0,producer_actors[1]+16);
-        check(fault==0xe0484731UL,"1ebf0-guard","explicit unsupported diagnostic after services");
-        check(memcmp(pipeline,&g_actor_pipeline_storage_71440,sizeof pipeline)==0,"1ebf0-guard","no append beyond measured prefix");
-        check(*producer_actor()==(i==0||i==3?10:2),"1ebf0-guard","no decrement after rejection; service mutations retained");
-    }
-    producer_active=0;
-    printf("color_producer_source_guard_cases=4 checks=%d failures=%d\n",checks-old_checks,failures);
 }
 #endif
 
