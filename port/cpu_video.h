@@ -1,0 +1,19 @@
+#ifndef HERCULES_PORT_CPU_VIDEO_H
+#define HERCULES_PORT_CPU_VIDEO_H
+
+#include "hercules_frame.h"
+#include <stdbool.h>
+
+enum { cpu_video_width = 320, cpu_video_height = 240 };
+
+void cpu_video_initialize(void);
+bool cpu_video_add_region(void *base, renderer_u32 length);
+int cpu_video_submit(renderer_raw32 table, bool suppress);
+const unsigned char *cpu_video_pixels(void);
+const unsigned char *cpu_video_palette(void);
+unsigned long cpu_video_frames(void);
+const char *cpu_video_error(void);
+int __cdecl cpu_video_set_shade(int shade);
+int __cdecl cpu_video_load_palette(int level, const char *path);
+
+#endif

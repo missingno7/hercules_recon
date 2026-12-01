@@ -1,0 +1,36 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "msvc-x86",
+      "displayName": "Visual Studio 2022, Windows x86",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Win32",
+      "binaryDir": "${sourceDir}/../work/campaign_s/n1/build-msvc-x86",
+      "cacheVariables": {
+        "SDL3_DIR": "C:/tools/sdl3-3.4.16-i686/lib/cmake/SDL3"
+      }
+    },
+    {
+      "name": "mingw32",
+      "displayName": "MSYS2 MinGW-w64 GCC, Windows x86",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/../work/campaign_s/n1/build-mingw32",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "C:/msys64/mingw32/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/mingw32/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/mingw32/bin/mingw32-make.exe",
+        "HERCULES_MSVC_RASTER_COMPILER": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x86/cl.exe",
+        "SDL3_DIR": "C:/tools/sdl3-3.4.16-mingw/SDL3-3.4.16/i686-w64-mingw32/lib/cmake/SDL3"
+      },
+      "environment": {
+        "PATH": "C:/msys64/mingw32/bin;$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "msvc-x86", "configurePreset": "msvc-x86", "configuration": "RelWithDebInfo", "jobs": 1},
+    {"name": "mingw32", "configurePreset": "mingw32", "jobs": 4}
+  ]
+}
