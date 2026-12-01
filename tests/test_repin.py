@@ -161,6 +161,68 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(result['sections'],c.sections);self.assertEqual(result['symbols'][4],c.symbols[4])
         self.assertEqual(c.symbols,before)
 
+    def test_inventory_rebase_reindexes_only_file_slots(self):
+        from types import SimpleNamespace
+
+        canonical = Path(self.root.anchor) / 'p'
+        scratch = canonical / ('s' * 34)
+        name = 'x' * (53 - len(str(canonical / 'src')) - 3) + '.c'
+        paths = (Path('src') / name, Path('src') / ('y' + name[1:]))
+        sections = [
+            dict(data=b'code', relocations=[dict(offset=1, type=6, symbol='_data')]),
+            dict(data=b'data', relocations=[]),
+        ]
+        data_symbol = dict(name='_data', section=2, storage=2, value=0, type=0, aux=[b'aux data'])
+
+        def file_record(root, relative):
+            payload = str(root / relative).encode('ascii') + b'\0'
+            padded = payload.ljust((len(payload) + 17) // 18 * 18, b'\0')
+            return dict(name='.file', storage=103, section=-2, value=0, type=0,
+                        aux=[padded[i:i+18] for i in range(0, len(padded), 18)])
+
+        def inventory(root):
+            first, second = [file_record(root, path) for path in paths]
+            stride = 1 + len(first['aux'])
+            return SimpleNamespace(sections=copy.deepcopy(sections), symbols={
+                0: first, stride: copy.deepcopy(data_symbol), stride + 2: second,
+                2 * stride + 2: dict(data_symbol, name='_other', aux=[]),
+            })
+
+        short, long = inventory(canonical), inventory(scratch)
+        self.assertEqual(len(short.symbols[0]['aux']), 3)
+        self.assertEqual(len(long.symbols[0]['aux']), 5)
+        for obj, source, target, expected in ((long, scratch, canonical, short),
+                                               (short, canonical, scratch, long)):
+            before = copy.deepcopy(obj)
+            self.assertEqual(inventory_with_original_paths(obj, source, target), vars(expected))
+            self.assertEqual(vars(obj), vars(before))
+        for key in ('code', 'data', 'relocation', 'aux', 'metadata'):
+            with self.subTest(key=key):
+                changed = copy.deepcopy(long)
+                if key == 'code':
+                    changed.sections[0]['data'] = b'CODE'
+                elif key == 'data':
+                    changed.sections[1]['data'] = b'DATA'
+                elif key == 'relocation':
+                    changed.sections[0]['relocations'][0]['symbol'] = '_other'
+                elif key == 'aux':
+                    changed.symbols[6]['aux'] = [b'different aux']
+                else:
+                    changed.symbols[0]['value'] = 1
+                self.assertNotEqual(inventory_with_original_paths(changed, scratch, canonical), vars(short))
+
+    def test_inventory_rebase_refuses_nonpath_file_payload_bytes(self):
+        from types import SimpleNamespace
+
+        path = str(self.root / 'src/x.c').encode('ascii') + b'\0'
+        padded = path.ljust((len(path) + 17) // 18 * 18, b'\0')
+        # A nonzero byte after the NUL is not part of the checkout path.
+        bad = padded + b'x'.ljust(18, b'\0')
+        obj = SimpleNamespace(sections=[], symbols={0: dict(
+            storage=103, aux=[bad[i:i+18] for i in range(0, len(bad), 18)])})
+        with self.assertRaisesRegex(ValueError, 'Malformed COFF FILE path payload'):
+            inventory_with_original_paths(obj, self.root, self.root)
+
 
 class ContextAdditionTests(unittest.TestCase):
     def setUp(self):

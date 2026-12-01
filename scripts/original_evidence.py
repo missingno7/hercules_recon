@@ -7,25 +7,34 @@ from evidence_keys import confined_path, repository_key
 def inventory_with_original_paths(coff, root, original_root):
     """Relocate only COFF FILE provenance, then require the OLD inventory hash.
 
-    No object is written; every section and every other symbol/aux byte remains
-    in the inventory. Absolute paths are the sole checkout-dependent metadata.
+    No object is written. Sections already identify relocation targets by
+    symbol name. Recompute the position of each primary symbol after changing
+    FILE slot counts, retaining every section and every other symbol/aux field.
     """
     import copy
-    symbols = copy.deepcopy(coff.symbols)
-    for symbol in symbols.values():
+    symbols = {}
+    shift = 0
+    local = Path(root).resolve()
+    canonical = Path(original_root).resolve()
+    for index, record in sorted(coff.symbols.items()):
+        symbol = copy.deepcopy(record)
+        symbols[index + shift] = symbol
         if symbol['storage'] != 103:
             continue
-        payload = b''.join(symbol['aux'])
-        name = payload.rstrip(b'\0').decode('ascii')
-        path = Path(name)
-        if not path.is_absolute() or not path.is_relative_to(root.resolve()):
+        aux = symbol['aux']
+        payload = b''.join(aux)
+        name, terminator, padding = payload.partition(b'\0')
+        if (not terminator or any(padding) or any(len(slot) != 18 for slot in aux)
+                or len(aux) != (len(name) + 18) // 18):
+            raise ValueError('Malformed COFF FILE path payload')
+        path = Path(name.decode('ascii'))
+        if not path.is_absolute() or path != path.resolve() or not path.is_relative_to(local):
             raise ValueError('Unexpected COFF FILE provenance')
-        replacement = str(Path(original_root).resolve() / path.relative_to(root.resolve())).encode('ascii') + b'\0'
-        # Equal-size checkout prefixes avoid changing symbol/aux indices.
-        padded = replacement.ljust(len(payload), b'\0')
-        if len(padded) != len(payload) or (len(replacement) + 17) // 18 != len(symbol['aux']):
-            raise ValueError('COFF FILE rebase would alter symbol indices')
+        replacement = str(canonical / path.relative_to(local)).encode('ascii') + b'\0'
+        count = (len(replacement) + 17) // 18
+        padded = replacement.ljust(count * 18, b'\0')
         symbol['aux'] = [padded[i:i+18] for i in range(0, len(padded), 18)]
+        shift += count - len(aux)
     return dict(sections=coff.sections, symbols=symbols)
 
 
