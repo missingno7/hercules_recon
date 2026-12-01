@@ -1,0 +1,849 @@
+{
+  "schema": 1,
+  "family": "eng3_step_tolerance",
+  "scope": "ENG3 step-tolerance decision at 0x1ec20. Synthetic complete actor buffers and signed tolerance, with finite cases around the query sentinel, zero low word, signed high word, threshold and wrapped 32-bit coordinates. The track query is stubbed, including one case that changes actor Y before the caller reloads it.",
+  "functions": [
+    "eng3.eng3_1ec20"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x61001000",
+      "size": 308,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "tolerance",
+      "rva": "0x431e0",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_eng3_step_tolerance_431e0": "$tolerance"
+  },
+  "stubs": {
+    "track_query": {
+      "rva": "0x1b2e0",
+      "symbols": [
+        "_eng3_1b2e0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u16"
+      ],
+      "observe": [
+        "tolerance"
+      ],
+      "default": {
+        "eax": "$query"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "no_cell_sentinel",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 2147450879
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "low_half_zero",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 2147418112
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "threshold_equal",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 524289
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "threshold_minus_one",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 458753
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "threshold_plus_one",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 589825
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_correction",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 4294836225
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "minus_32768_axis",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -2147483648,
+        "y": 131072,
+        "z": -131072,
+        "px": 0,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 65537
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed_tolerance",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": -6,
+        "query": 1
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "wrap_y_result",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 2147418113,
+        "z": -131072,
+        "px": -196609,
+        "py": 2147418113,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 4294836225
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "reload_y_after_query",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 524289
+      },
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      },
+      "responses": {
+        "track_query": [
+          {
+            "eax": "$query",
+            "writes": [
+              [
+                "$actor",
+                4,
+                "u32",
+                305432421
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "signed_deltas",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {},
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      },
+      "seed": 125984,
+      "count": 26,
+      "generate": {
+        "x": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "y": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "z": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "px": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "py": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "pz": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "group": {
+          "min": 0,
+          "max": 65535
+        },
+        "step_tolerance": {
+          "min": -150000,
+          "max": 1000
+        },
+        "query": {
+          "choices": [
+            2147450879,
+            2147549184,
+            1,
+            65537,
+            4294836225,
+            2147483649,
+            2147437244
+          ]
+        }
+      }
+    }
+  ]
+}

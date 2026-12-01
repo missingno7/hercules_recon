@@ -1,0 +1,7724 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "eng3_step_tolerance",
+  "selector": "eng3_step_tolerance",
+  "scope": "ENG3 step-tolerance decision at 0x1ec20. Synthetic complete actor buffers and signed tolerance, with finite cases around the query sentinel, zero low word, signed high word, threshold and wrapped 32-bit coordinates. The track query is stubbed, including one case that changes actor Y before the caller reloads it.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "48217916f7283cce476d8aeea4ed1af328a7796c",
+    "recovery_sha256": "6952fcc1b69b772e6d95ded4724b83bcbf9cdf2f98a645ad851db7305ca737ad",
+    "fixture_sha256": "bc9438ab016ed5a7bc7e0a262a8619b0f71e23f528913dd9569d6de8b6afde12",
+    "harness_sha256": "7d1334787fca011b15f20e180a135723a2044d943f1258f903686d603e08115c",
+    "target": "assets/pc/HERCULES/ENG3.DLL",
+    "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng3/actor_services_1e000.c": "866d6d520a945c250b45d519e4e2f48c5c0bb4879a49e14ec38b950659657bd1",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+      "toolchain/include/stdio.h": "b8347d1031e2425177c047a69121adffa39d41932c38c95a45b71c1c59378652",
+      "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng3/actor_services_1e000.c",
+      "flags": [
+        "/Gy",
+        "/O2"
+      ],
+      "object_sha256": "637164818278fa4f33195ee12fcdbed7095f10fc540543cb474063d294139d65"
+    }
+  ],
+  "compiler_calls": 1,
+  "functions": [
+    {
+      "id": "eng3.eng3_1ec20",
+      "status": "RECONSTRUCTED",
+      "rva": "0x1ec20",
+      "size": 208,
+      "source": "src/eng3/actor_services_1e000.c",
+      "symbol": "_eng3_1ec20",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "45a39c2fa96ab63d24723e9ad58dbf6ee7cf2e20374638d7b2e1558eb3b80411",
+      "candidate_va": 1879048192,
+      "candidate_size": 208,
+      "candidate_sha256": "6c63497deb2810d5d5269a3ad3b932372a7dc98093c4431f8ba2f2befb8a04d2"
+    }
+  ],
+  "regions": {
+    "actor": {
+      "va": 1627394048,
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": "0xa5"
+      },
+      "initial_sha256": "3f5a1d6dc1725f2459c7a6a1629f3a3a6cbce1c12b790c05cf3ee1d72054b9b0",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "tolerance": {
+      "va": 268710368,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": "0xa5"
+      },
+      "initial_sha256": "e51245c8418dd3f3629da3001ddfed530dc7b5d85c74ecc4acf507e073938422",
+      "writable": false,
+      "trace_writes": false,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_eng3_step_tolerance_431e0": 268710368,
+    "_eng3_1b2e0": 268546784
+  },
+  "stubs": {
+    "track_query": {
+      "rva": "0x1b2e0",
+      "symbols": [
+        "_eng3_1b2e0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u16"
+      ],
+      "observe": [
+        "tolerance"
+      ],
+      "default": {
+        "eax": "$query"
+      },
+      "resolved_va": 268546784
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "actor": 1627394048,
+    "tolerance": 268710368
+  },
+  "random_cases": [
+    {
+      "name": "signed_deltas",
+      "entry": "eng3.eng3_1ec20",
+      "vars": {},
+      "args": [
+        "$actor"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            "$x"
+          ],
+          [
+            4,
+            "u32",
+            "$y"
+          ],
+          [
+            8,
+            "u32",
+            "$z"
+          ],
+          [
+            "0x38",
+            "u16",
+            "$group"
+          ],
+          [
+            "0x9c",
+            "u32",
+            "$px"
+          ],
+          [
+            "0xa0",
+            "u32",
+            "$py"
+          ],
+          [
+            "0xa4",
+            "u32",
+            "$pz"
+          ]
+        ],
+        "tolerance": [
+          [
+            0,
+            "u32",
+            "$step_tolerance"
+          ]
+        ]
+      },
+      "seed": 125984,
+      "count": 26,
+      "generate": {
+        "x": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "y": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "z": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "px": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "py": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "pz": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "group": {
+          "min": 0,
+          "max": 65535
+        },
+        "step_tolerance": {
+          "min": -150000,
+          "max": 1000
+        },
+        "query": {
+          "choices": [
+            2147450879,
+            2147549184,
+            1,
+            65537,
+            4294836225,
+            2147483649,
+            2147437244
+          ]
+        }
+      }
+    }
+  ],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 36,
+  "passed": 36,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "no_cell_sentinel",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "no_cell_sentinel",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 2147450879
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "low_half_zero",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "low_half_zero",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 2147418112
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 2147418112
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147418112
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147418112
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "threshold_equal",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "threshold_equal",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 524289
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 524289
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 524289
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "0000faff",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 524289
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "0000faff",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "0200",
+              "after": "faff"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "0200",
+              "after": "faff"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "threshold_minus_one",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "threshold_minus_one",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 458753
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 458753
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 458753
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "0000fbff",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 458753
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "0000fbff",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "0200",
+              "after": "fbff"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "0200",
+              "after": "fbff"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "threshold_plus_one",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "threshold_plus_one",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 589825
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 589825
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 589825
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 589825
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "negative_correction",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "negative_correction",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 4294836225
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 4294836225
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "00000400",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "00000400",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "02",
+              "after": "04"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "02",
+              "after": "04"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "minus_32768_axis",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "minus_32768_axis",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -2147483648,
+          "y": 131072,
+          "z": -131072,
+          "px": 0,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 65537
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -2147483648,
+        "y": 131072,
+        "z": -131072,
+        "px": 0,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 65537
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "9a204498b08fbed729b09b713ba8b0e7fc20011244467036acef275878a7922c",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294934528,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294934528,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_tolerance",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "signed_tolerance",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": -6,
+          "query": 1
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": -6,
+        "query": 1
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "fcd04ecb4a5b36f9f092c7c47141908f25c274f1a1758e78731a16d0fd4897d7"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "faffffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "faffffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "faffffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "faffffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "wrap_y_result",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "wrap_y_result",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 2147418113,
+          "z": -131072,
+          "px": -196609,
+          "py": 2147418113,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 4294836225
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 2147418113,
+        "z": -131072,
+        "px": -196609,
+        "py": 2147418113,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 4294836225
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "0e2777a26c4c2806e57b219e9cbded0e11578b5bfff9462cb9deea76399fe807",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              32767,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "0100ff7f",
+            "after": "01000180",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              32767,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "0100ff7f",
+            "after": "01000180",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "ff7f",
+              "after": "0180"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "ff7f",
+              "after": "0180"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "reload_y_after_query",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "name": "reload_y_after_query",
+        "entry": "eng3.eng3_1ec20",
+        "vars": {
+          "x": -131073,
+          "y": 131072,
+          "z": -131072,
+          "px": -196609,
+          "py": 0,
+          "pz": 0,
+          "group": 65535,
+          "step_tolerance": 3,
+          "query": 524289
+        },
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "responses": {
+          "track_query": [
+            {
+              "eax": "$query",
+              "writes": [
+                [
+                  "$actor",
+                  4,
+                  "u32",
+                  305432421
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "resolved_variables": {
+        "x": -131073,
+        "y": 131072,
+        "z": -131072,
+        "px": -196609,
+        "py": 0,
+        "pz": 0,
+        "group": 65535,
+        "step_tolerance": 3,
+        "query": 524289
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "81dadf632820280b39b2465205d40ab6d03bf0bf79933c411656b1f9ba0fcb7e",
+        "tolerance": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [
+              {
+                "va": 1627394052,
+                "bytes": "65873412"
+              }
+            ],
+            "register_outputs": {
+              "eax": 524289
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "65873412",
+            "origin": "track_query",
+            "calls_entered": 1
+          },
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "65873412",
+            "after": "65872c12",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294967293,
+              2,
+              4294967294,
+              65535
+            ],
+            "before": {
+              "tolerance": "03000000"
+            },
+            "writes": [
+              {
+                "va": 1627394052,
+                "bytes": "65873412"
+              }
+            ],
+            "register_outputs": {
+              "eax": 524289
+            },
+            "after": {
+              "tolerance": "03000000"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00000200",
+            "after": "65873412",
+            "origin": "track_query",
+            "calls_entered": 1
+          },
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "65873412",
+            "after": "65872c12",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 4,
+              "before": "00000200",
+              "after": "65872c12"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4,
+              "before": "00000200",
+              "after": "65872c12"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/0",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/0",
+        "vars": {
+          "x": -168340174,
+          "y": -478054359,
+          "z": 867375288,
+          "px": 2125280336,
+          "py": -42353543,
+          "pz": -309066524,
+          "group": 15318,
+          "step_tolerance": -26040,
+          "query": 4294836225
+        },
+        "random": {
+          "seed": 125984,
+          "index": 0
+        }
+      },
+      "resolved_variables": {
+        "x": -168340174,
+        "y": -478054359,
+        "z": 867375288,
+        "px": 2125280336,
+        "py": -42353543,
+        "pz": -309066524,
+        "group": 15318,
+        "step_tolerance": -26040,
+        "query": 4294836225
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "0db205ab0824b38602e373cb9e3720d3b690bb89145f1937af087a384b062ba4",
+        "tolerance": "1897860bc68eac9fc021916b45721ac8c013a2955f3fbc82b6bcb7ed2b2d732d"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294964727,
+              4294960001,
+              13235,
+              15318
+            ],
+            "before": {
+              "tolerance": "489affff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "489affff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "297881e3",
+            "after": "297883e3",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294964727,
+              4294960001,
+              13235,
+              15318
+            ],
+            "before": {
+              "tolerance": "489affff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "489affff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "297881e3",
+            "after": "297883e3",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "81",
+              "after": "83"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "81",
+              "after": "83"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/1",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/1",
+        "vars": {
+          "x": 763247311,
+          "y": -1864418046,
+          "z": -1421498623,
+          "px": 431591302,
+          "py": -22056164,
+          "pz": 1108460059,
+          "group": 34005,
+          "step_tolerance": -18260,
+          "query": 2147483649
+        },
+        "random": {
+          "seed": 125984,
+          "index": 1
+        }
+      },
+      "resolved_variables": {
+        "x": 763247311,
+        "y": -1864418046,
+        "z": -1421498623,
+        "px": 431591302,
+        "py": -22056164,
+        "pz": 1108460059,
+        "group": 34005,
+        "step_tolerance": -18260,
+        "query": 2147483649
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "ea2c8c6b3a87d89802e8c4a9903a175587edee0adcb5fa67ce9e87cfefb45266",
+        "tolerance": "40012b7810440380b1eda49dbfac36914c0d52d120c63fa0b2db8520cf5dbbb8"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              11646,
+              4294938847,
+              4294945605,
+              34005
+            ],
+            "before": {
+              "tolerance": "acb8ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "acb8ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "023ddf90",
+            "after": "023ddf10",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              11646,
+              4294938847,
+              4294945605,
+              34005
+            ],
+            "before": {
+              "tolerance": "acb8ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "acb8ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "023ddf90",
+            "after": "023ddf10",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 7,
+              "before": "90",
+              "after": "10"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 7,
+              "before": "90",
+              "after": "10"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/2",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/2",
+        "vars": {
+          "x": -1725048370,
+          "y": 1725929540,
+          "z": 1909812002,
+          "px": -1758140981,
+          "py": -1169151793,
+          "pz": 1260071137,
+          "group": 50974,
+          "step_tolerance": -63574,
+          "query": 4294836225
+        },
+        "random": {
+          "seed": 125984,
+          "index": 2
+        }
+      },
+      "resolved_variables": {
+        "x": -1725048370,
+        "y": 1725929540,
+        "z": 1909812002,
+        "px": -1758140981,
+        "py": -1169151793,
+        "pz": 1260071137,
+        "group": 50974,
+        "step_tolerance": -63574,
+        "query": 4294836225
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "d6449d9e7e595d2ccf13028860010d07de724f2beb29212742e74765377a2a11",
+        "tolerance": "73fa1ad8b18ff0ddba874ab6ff09ae7644b5c574d89e0c917480de93abe8a545"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294940973,
+              26335,
+              29141,
+              50974
+            ],
+            "before": {
+              "tolerance": "aa07ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "aa07ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294940973,
+              26335,
+              29141,
+              50974
+            ],
+            "before": {
+              "tolerance": "aa07ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294836225
+            },
+            "after": {
+              "tolerance": "aa07ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/3",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/3",
+        "vars": {
+          "x": 1002265314,
+          "y": -368750937,
+          "z": 257443684,
+          "px": -1763402298,
+          "py": 884224356,
+          "pz": -910661734,
+          "group": 47909,
+          "step_tolerance": -48776,
+          "query": 2147450879
+        },
+        "random": {
+          "seed": 125984,
+          "index": 3
+        }
+      },
+      "resolved_variables": {
+        "x": 1002265314,
+        "y": -368750937,
+        "z": 257443684,
+        "px": -1763402298,
+        "py": 884224356,
+        "pz": -910661734,
+        "group": 47909,
+        "step_tolerance": -48776,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "15ff5facec113dc7e90bbbac1fd405db4408ced3b69b6ee434a96acefd90ad7c",
+        "tolerance": "ca3d97aa8dfa939101af9e7679d9a3b6215620ad79674fe81a29c6b32450d50b"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              15293,
+              4294961669,
+              3928,
+              47909
+            ],
+            "before": {
+              "tolerance": "7841ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "7841ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              15293,
+              4294961669,
+              3928,
+              47909
+            ],
+            "before": {
+              "tolerance": "7841ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "7841ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/4",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/4",
+        "vars": {
+          "x": -848256966,
+          "y": 1143703627,
+          "z": 1326694142,
+          "px": 794509696,
+          "py": -563486423,
+          "pz": 548894038,
+          "group": 7086,
+          "step_tolerance": -72158,
+          "query": 2147483649
+        },
+        "random": {
+          "seed": 125984,
+          "index": 4
+        }
+      },
+      "resolved_variables": {
+        "x": -848256966,
+        "y": 1143703627,
+        "z": 1326694142,
+        "px": 794509696,
+        "py": -563486423,
+        "pz": 548894038,
+        "group": 7086,
+        "step_tolerance": -72158,
+        "query": 2147483649
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "aacba845163be35a0cb63463e4c2faf78ded1fec3ebd1c19b717c182b8b1b1b5",
+        "tolerance": "7d11dae47b9cd9bca76d38b0f7d7e2fc63d9c4dd95917fdbf181a7cd7d9af019"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294954352,
+              17451,
+              20243,
+              7086
+            ],
+            "before": {
+              "tolerance": "22e6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "22e6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "4b882b44",
+            "after": "4b882bc4",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294954352,
+              17451,
+              20243,
+              7086
+            ],
+            "before": {
+              "tolerance": "22e6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "22e6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "4b882b44",
+            "after": "4b882bc4",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 7,
+              "before": "44",
+              "after": "c4"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 7,
+              "before": "44",
+              "after": "c4"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/5",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/5",
+        "vars": {
+          "x": 1975793688,
+          "y": 2113751729,
+          "z": 2110200397,
+          "px": 2077821089,
+          "py": -615649556,
+          "pz": 1267667387,
+          "group": 64566,
+          "step_tolerance": -76099,
+          "query": 2147549184
+        },
+        "random": {
+          "seed": 125984,
+          "index": 5
+        }
+      },
+      "resolved_variables": {
+        "x": 1975793688,
+        "y": 2113751729,
+        "z": 2110200397,
+        "px": 2077821089,
+        "py": -615649556,
+        "pz": 1267667387,
+        "group": 64566,
+        "step_tolerance": -76099,
+        "query": 2147549184
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "44988805bc1849511297f9adf010eacb0e0eb89d6fbeedc2c889646273b43e5a",
+        "tolerance": "3b842d5bfd0b1b5e46a60c70682c951a2361a3351255306c1188eb309177a168"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              30148,
+              32253,
+              32199,
+              64566
+            ],
+            "before": {
+              "tolerance": "bdd6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "bdd6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              30148,
+              32253,
+              32199,
+              64566
+            ],
+            "before": {
+              "tolerance": "bdd6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "bdd6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/6",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/6",
+        "vars": {
+          "x": -1156050268,
+          "y": 1926540661,
+          "z": -930779625,
+          "px": 29488570,
+          "py": -693149537,
+          "pz": -1348704885,
+          "group": 31333,
+          "step_tolerance": -82876,
+          "query": 65537
+        },
+        "random": {
+          "seed": 125984,
+          "index": 6
+        }
+      },
+      "resolved_variables": {
+        "x": -1156050268,
+        "y": 1926540661,
+        "z": -930779625,
+        "px": 29488570,
+        "py": -693149537,
+        "pz": -1348704885,
+        "group": 31333,
+        "step_tolerance": -82876,
+        "query": 65537
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "f87ca3c4ad624aed23daeccf141bfff34208582e85fc29b5ef2074c474237513",
+        "tolerance": "f7c1e3049210d95d2a5abc18acbaab4c8d249825e4346edf6e4774d67733dcca"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294949656,
+              29396,
+              4294953093,
+              31333
+            ],
+            "before": {
+              "tolerance": "44bcfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "44bcfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294949656,
+              29396,
+              4294953093,
+              31333
+            ],
+            "before": {
+              "tolerance": "44bcfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "44bcfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/7",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/7",
+        "vars": {
+          "x": 148095328,
+          "y": -86292355,
+          "z": 778500518,
+          "px": 1948686301,
+          "py": 1685349978,
+          "pz": 1970921874,
+          "group": 8800,
+          "step_tolerance": -61696,
+          "query": 2147437244
+        },
+        "random": {
+          "seed": 125984,
+          "index": 7
+        }
+      },
+      "resolved_variables": {
+        "x": 148095328,
+        "y": -86292355,
+        "z": 778500518,
+        "px": 1948686301,
+        "py": 1685349978,
+        "pz": 1970921874,
+        "group": 8800,
+        "step_tolerance": -61696,
+        "query": 2147437244
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "cc78b7999534636c71eff4cae25bb26e44629abe59bbe348da92e53fe5efbe74",
+        "tolerance": "c4ef00349855b60f34bebc59e7637a40fd73442a3655adb1729a59dc2472de16"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              2259,
+              4294965979,
+              11878,
+              8800
+            ],
+            "before": {
+              "tolerance": "000fffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "000fffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              2259,
+              4294965979,
+              11878,
+              8800
+            ],
+            "before": {
+              "tolerance": "000fffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "000fffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/8",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/8",
+        "vars": {
+          "x": 381248240,
+          "y": 1195417140,
+          "z": -711746887,
+          "px": -1536422645,
+          "py": -1500614192,
+          "pz": 1003334965,
+          "group": 25590,
+          "step_tolerance": -133541,
+          "query": 2147450879
+        },
+        "random": {
+          "seed": 125984,
+          "index": 8
+        }
+      },
+      "resolved_variables": {
+        "x": 381248240,
+        "y": 1195417140,
+        "z": -711746887,
+        "px": -1536422645,
+        "py": -1500614192,
+        "pz": 1003334965,
+        "group": 25590,
+        "step_tolerance": -133541,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "6bd74ff8bd5b7f4be12442658ccc383eb962e3993931bdbc13fd990d1eb322e9",
+        "tolerance": "5ebd59a4db2828f9870c8547717e336f8c1c18d3051fb0c4a564b6832a8eda29"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              5817,
+              18240,
+              4294956435,
+              25590
+            ],
+            "before": {
+              "tolerance": "5bf6fdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "5bf6fdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              5817,
+              18240,
+              4294956435,
+              25590
+            ],
+            "before": {
+              "tolerance": "5bf6fdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "5bf6fdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/9",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/9",
+        "vars": {
+          "x": 1124138976,
+          "y": -1516700648,
+          "z": -1988365891,
+          "px": 148757505,
+          "py": -1225522073,
+          "pz": -138262149,
+          "group": 42827,
+          "step_tolerance": -122076,
+          "query": 65537
+        },
+        "random": {
+          "seed": 125984,
+          "index": 9
+        }
+      },
+      "resolved_variables": {
+        "x": 1124138976,
+        "y": -1516700648,
+        "z": -1988365891,
+        "px": 148757505,
+        "py": -1225522073,
+        "pz": -138262149,
+        "group": 42827,
+        "step_tolerance": -122076,
+        "query": 65537
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "27b6294657a7db8de705b7487e70db5f8ba667fef68e2dc441fed1550e9632af",
+        "tolerance": "b70cc203827e962c8f5b897e20e8f086dc168b8416fa33b2c4e05825679fd905"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              17152,
+              4294944152,
+              4294936955,
+              42827
+            ],
+            "before": {
+              "tolerance": "2423feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "2423feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              17152,
+              4294944152,
+              4294936955,
+              42827
+            ],
+            "before": {
+              "tolerance": "2423feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "2423feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/10",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/10",
+        "vars": {
+          "x": -1270705512,
+          "y": 1810238924,
+          "z": -399666736,
+          "px": -773586473,
+          "py": -1483226894,
+          "pz": -1643542463,
+          "group": 48395,
+          "step_tolerance": -115682,
+          "query": 1
+        },
+        "random": {
+          "seed": 125984,
+          "index": 10
+        }
+      },
+      "resolved_variables": {
+        "x": -1270705512,
+        "y": 1810238924,
+        "z": -399666736,
+        "px": -773586473,
+        "py": -1483226894,
+        "pz": -1643542463,
+        "group": 48395,
+        "step_tolerance": -115682,
+        "query": 1
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "cce8576d96bca3edd4ce82ccb1c2bef65f456ac33952ac5d08deae7ee62037ea",
+        "tolerance": "1a97ffe91b00ca3d68601506988556ed1bb5afe160fb37f3ce3ed67ac2212775"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294947906,
+              27622,
+              4294961197,
+              48395
+            ],
+            "before": {
+              "tolerance": "1e3cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "1e3cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294947906,
+              27622,
+              4294961197,
+              48395
+            ],
+            "before": {
+              "tolerance": "1e3cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "1e3cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/11",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/11",
+        "vars": {
+          "x": -1532271854,
+          "y": -917182124,
+          "z": 229357879,
+          "px": -1514003595,
+          "py": -44224649,
+          "pz": 1280533750,
+          "group": 4875,
+          "step_tolerance": -13468,
+          "query": 1
+        },
+        "random": {
+          "seed": 125984,
+          "index": 11
+        }
+      },
+      "resolved_variables": {
+        "x": -1532271854,
+        "y": -917182124,
+        "z": 229357879,
+        "px": -1514003595,
+        "py": -44224649,
+        "pz": 1280533750,
+        "group": 4875,
+        "step_tolerance": -13468,
+        "query": 1
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "078dadc8823c9d4b46e5064bba4be18f08c5555b17aaed1d882f6bce1f990a06",
+        "tolerance": "55dd823c059f29b153dbe5aebf9075a9de3d7a8a6f5babc77472958d084ddabe"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294943915,
+              4294953300,
+              3499,
+              4875
+            ],
+            "before": {
+              "tolerance": "64cbffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "64cbffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "54e954c9",
+            "after": "54e954c9",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294943915,
+              4294953300,
+              3499,
+              4875
+            ],
+            "before": {
+              "tolerance": "64cbffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "64cbffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "54e954c9",
+            "after": "54e954c9",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/12",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/12",
+        "vars": {
+          "x": 88102199,
+          "y": -1797602429,
+          "z": 1953329401,
+          "px": -295871550,
+          "py": 156135963,
+          "pz": 305829601,
+          "group": 15408,
+          "step_tolerance": -140197,
+          "query": 65537
+        },
+        "random": {
+          "seed": 125984,
+          "index": 12
+        }
+      },
+      "resolved_variables": {
+        "x": 88102199,
+        "y": -1797602429,
+        "z": 1953329401,
+        "px": -295871550,
+        "py": 156135963,
+        "pz": 305829601,
+        "group": 15408,
+        "step_tolerance": -140197,
+        "query": 65537
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "5761804b947374d7700b1e37e77669d56fe6864b502baec25d7a9cdbbcda8c46",
+        "tolerance": "792f8d76faf2ef1243b85f5fd1b1ed3f288fa594c4fda8c0c510ff4334fcd09d"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              1344,
+              4294939866,
+              29805,
+              15408
+            ],
+            "before": {
+              "tolerance": "5bdcfdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "5bdcfdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              1344,
+              4294939866,
+              29805,
+              15408
+            ],
+            "before": {
+              "tolerance": "5bdcfdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "5bdcfdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/13",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/13",
+        "vars": {
+          "x": -1099228620,
+          "y": -1167785405,
+          "z": -928452616,
+          "px": 1529943255,
+          "py": -1003711528,
+          "pz": 546517702,
+          "group": 5384,
+          "step_tolerance": -146876,
+          "query": 1
+        },
+        "random": {
+          "seed": 125984,
+          "index": 13
+        }
+      },
+      "resolved_variables": {
+        "x": -1099228620,
+        "y": -1167785405,
+        "z": -928452616,
+        "px": 1529943255,
+        "py": -1003711528,
+        "pz": 546517702,
+        "group": 5384,
+        "step_tolerance": -146876,
+        "query": 1
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "0a031d73bc6525a102a6249508f1d3b27b5340963e5bcb8c1a3e121e12f5bc9c",
+        "tolerance": "8816a87ae37e435ef63f98bff7e0a7e75c9ed2036cd92b199513f4b8bfe9d6b5"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294950523,
+              4294949477,
+              4294953128,
+              5384
+            ],
+            "before": {
+              "tolerance": "44c2fdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "44c2fdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294950523,
+              4294949477,
+              4294953128,
+              5384
+            ],
+            "before": {
+              "tolerance": "44c2fdff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "44c2fdff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/14",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/14",
+        "vars": {
+          "x": -522295897,
+          "y": 692649628,
+          "z": -979153367,
+          "px": -1836524609,
+          "py": -1627607915,
+          "pz": 1042809930,
+          "group": 19576,
+          "step_tolerance": -46504,
+          "query": 2147450879
+        },
+        "random": {
+          "seed": 125984,
+          "index": 14
+        }
+      },
+      "resolved_variables": {
+        "x": -522295897,
+        "y": 692649628,
+        "z": -979153367,
+        "px": -1836524609,
+        "py": -1627607915,
+        "pz": 1042809930,
+        "group": 19576,
+        "step_tolerance": -46504,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "5c0528a0779301f1fee496120e5a6246952051dbf0a9d08d14b4ce745168bb98",
+        "tolerance": "67f636343fd234ff9d9b86a945c8d8325f25e956e74f4532c196b32c9bc19560"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294959326,
+              10568,
+              4294952355,
+              19576
+            ],
+            "before": {
+              "tolerance": "584affff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "584affff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294959326,
+              10568,
+              4294952355,
+              19576
+            ],
+            "before": {
+              "tolerance": "584affff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "584affff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/15",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/15",
+        "vars": {
+          "x": -552089756,
+          "y": -324154676,
+          "z": -1973794448,
+          "px": 223466270,
+          "py": 554008954,
+          "pz": 774645595,
+          "group": 2246,
+          "step_tolerance": -31317,
+          "query": 2147437244
+        },
+        "random": {
+          "seed": 125984,
+          "index": 15
+        }
+      },
+      "resolved_variables": {
+        "x": -552089756,
+        "y": -324154676,
+        "z": -1973794448,
+        "px": 223466270,
+        "py": 554008954,
+        "pz": 774645595,
+        "group": 2246,
+        "step_tolerance": -31317,
+        "query": 2147437244
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "bc5f7fd9a9b5fff5c9e4ee23a0fff89801c3abc31c335cb3fd2fe4425ecaab45",
+        "tolerance": "c68c925cc9496bf2807945b29235aa3be960261619b7b9cbe2c085870f7cb90a"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294958871,
+              4294962349,
+              4294937178,
+              2246
+            ],
+            "before": {
+              "tolerance": "ab85ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "ab85ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294958871,
+              4294962349,
+              4294937178,
+              2246
+            ],
+            "before": {
+              "tolerance": "ab85ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "ab85ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/16",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/16",
+        "vars": {
+          "x": -1172643580,
+          "y": 500740525,
+          "z": -1171455548,
+          "px": 402774767,
+          "py": -403863325,
+          "pz": 461102667,
+          "group": 61534,
+          "step_tolerance": -379,
+          "query": 1
+        },
+        "random": {
+          "seed": 125984,
+          "index": 16
+        }
+      },
+      "resolved_variables": {
+        "x": -1172643580,
+        "y": 500740525,
+        "z": -1171455548,
+        "px": 402774767,
+        "py": -403863325,
+        "pz": 461102667,
+        "group": 61534,
+        "step_tolerance": -379,
+        "query": 1
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "7bd27b2d56f9ae3b0d7763311adaffd82f01c2f2c0498af21f469c90d8171090",
+        "tolerance": "c10008cda2c7a6bcbe3333c5ce1ba7bc9c2c662c3e8552e9729fb0ed77cfd1bd"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294949402,
+              7640,
+              4294949421,
+              61534
+            ],
+            "before": {
+              "tolerance": "85feffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "85feffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "adb1d81d",
+            "after": "adb1d81d",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294949402,
+              7640,
+              4294949421,
+              61534
+            ],
+            "before": {
+              "tolerance": "85feffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {
+              "tolerance": "85feffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "adb1d81d",
+            "after": "adb1d81d",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/17",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/17",
+        "vars": {
+          "x": 1355622613,
+          "y": -219100003,
+          "z": 1067572842,
+          "px": -1180721960,
+          "py": 370692226,
+          "pz": 235929021,
+          "group": 22933,
+          "step_tolerance": -95755,
+          "query": 65537
+        },
+        "random": {
+          "seed": 125984,
+          "index": 17
+        }
+      },
+      "resolved_variables": {
+        "x": 1355622613,
+        "y": -219100003,
+        "z": 1067572842,
+        "px": -1180721960,
+        "py": 370692226,
+        "pz": 235929021,
+        "group": 22933,
+        "step_tolerance": -95755,
+        "query": 65537
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "19d2297abb8d2eeaf03c72ca77cdfe138de6b916a670e2c643e562a8a839c915",
+        "tolerance": "487af7bbdfa5019d9ad8fe16785678ec024907c712e5a3f09e960201a14c0716"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              20685,
+              4294963952,
+              16289,
+              22933
+            ],
+            "before": {
+              "tolerance": "f589feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "f589feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              20685,
+              4294963952,
+              16289,
+              22933
+            ],
+            "before": {
+              "tolerance": "f589feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 65537
+            },
+            "after": {
+              "tolerance": "f589feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/18",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/18",
+        "vars": {
+          "x": -709245926,
+          "y": -1068687813,
+          "z": -827869956,
+          "px": 1413589635,
+          "py": -1972200001,
+          "pz": -1409200570,
+          "group": 13449,
+          "step_tolerance": -123718,
+          "query": 2147549184
+        },
+        "random": {
+          "seed": 125984,
+          "index": 18
+        }
+      },
+      "resolved_variables": {
+        "x": -709245926,
+        "y": -1068687813,
+        "z": -827869956,
+        "px": 1413589635,
+        "py": -1972200001,
+        "pz": -1409200570,
+        "group": 13449,
+        "step_tolerance": -123718,
+        "query": 2147549184
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "0b2b66dc665897bcbd1ddbcf2178fe4e186791337e429787c57ff8bd0649bc88",
+        "tolerance": "cbfcd9a9a00369e597355e88681e8232e7fd1e736a94a048e39017c5ec0fb5cf"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294956473,
+              4294950989,
+              4294954663,
+              13449
+            ],
+            "before": {
+              "tolerance": "ba1cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "ba1cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294956473,
+              4294950989,
+              4294954663,
+              13449
+            ],
+            "before": {
+              "tolerance": "ba1cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "ba1cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/19",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/19",
+        "vars": {
+          "x": -2109581055,
+          "y": 1938468797,
+          "z": -537886855,
+          "px": -1594597844,
+          "py": -1658745698,
+          "pz": -1093165806,
+          "group": 52594,
+          "step_tolerance": -67433,
+          "query": 2147549184
+        },
+        "random": {
+          "seed": 125984,
+          "index": 19
+        }
+      },
+      "resolved_variables": {
+        "x": -2109581055,
+        "y": 1938468797,
+        "z": -537886855,
+        "px": -1594597844,
+        "py": -1658745698,
+        "pz": -1093165806,
+        "group": 52594,
+        "step_tolerance": -67433,
+        "query": 2147549184
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "d31e49441570562fc55799685f1abd7467d64e0603ac26c0c934746acd3a7c5d",
+        "tolerance": "e7e19c35e59e717fb393c110d6760588090707cd3e0ad5691b368156d93b3407"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294935106,
+              29578,
+              4294959088,
+              52594
+            ],
+            "before": {
+              "tolerance": "97f8feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "97f8feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294935106,
+              29578,
+              4294959088,
+              52594
+            ],
+            "before": {
+              "tolerance": "97f8feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147549184
+            },
+            "after": {
+              "tolerance": "97f8feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/20",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/20",
+        "vars": {
+          "x": 1068026602,
+          "y": -1891142692,
+          "z": -832939779,
+          "px": 529417529,
+          "py": 116999889,
+          "pz": 1911159329,
+          "group": 53401,
+          "step_tolerance": -80222,
+          "query": 2147450879
+        },
+        "random": {
+          "seed": 125984,
+          "index": 20
+        }
+      },
+      "resolved_variables": {
+        "x": 1068026602,
+        "y": -1891142692,
+        "z": -832939779,
+        "px": 529417529,
+        "py": 116999889,
+        "pz": 1911159329,
+        "group": 53401,
+        "step_tolerance": -80222,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "6d96bcd515c396dd5c98c93bce3180215d2f852adfdcdf82feb374a145da4ccc",
+        "tolerance": "3630b3c469890af66d3c75d1ab5873a1c97edcb5cee3bb563266b46d33ad5367"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              16296,
+              4294938439,
+              4294954586,
+              53401
+            ],
+            "before": {
+              "tolerance": "a2c6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "a2c6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              16296,
+              4294938439,
+              4294954586,
+              53401
+            ],
+            "before": {
+              "tolerance": "a2c6feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "a2c6feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/21",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/21",
+        "vars": {
+          "x": -1817627288,
+          "y": -1155609506,
+          "z": -1500289885,
+          "px": -51188318,
+          "py": -242864733,
+          "pz": 690515227,
+          "group": 44392,
+          "step_tolerance": -116646,
+          "query": 2147450879
+        },
+        "random": {
+          "seed": 125984,
+          "index": 21
+        }
+      },
+      "resolved_variables": {
+        "x": -1817627288,
+        "y": -1155609506,
+        "z": -1500289885,
+        "px": -51188318,
+        "py": -242864733,
+        "pz": 690515227,
+        "group": 44392,
+        "step_tolerance": -116646,
+        "query": 2147450879
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "d072d1bf339b92257e4372ba4e48057cff58729895033e28fcbab2004d94f1a5",
+        "tolerance": "73857756ccc3db05035862a6ef0e24e2e63637b2da712e24bf9adc54a922133d"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294939561,
+              4294949662,
+              4294944403,
+              44392
+            ],
+            "before": {
+              "tolerance": "5a38feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "5a38feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294939561,
+              4294949662,
+              4294944403,
+              44392
+            ],
+            "before": {
+              "tolerance": "5a38feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147450879
+            },
+            "after": {
+              "tolerance": "5a38feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/22",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/22",
+        "vars": {
+          "x": -2128065756,
+          "y": -330046060,
+          "z": -1076093433,
+          "px": 12138930,
+          "py": -1320156672,
+          "pz": -148910281,
+          "group": 49621,
+          "step_tolerance": -85141,
+          "query": 2147483649
+        },
+        "random": {
+          "seed": 125984,
+          "index": 22
+        }
+      },
+      "resolved_variables": {
+        "x": -2128065756,
+        "y": -330046060,
+        "z": -1076093433,
+        "px": 12138930,
+        "py": -1320156672,
+        "pz": -148910281,
+        "group": 49621,
+        "step_tolerance": -85141,
+        "query": 2147483649
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "4c44956beac57fee04568aa3cf7f09f45b9f3c12f0c2cfb5ce896a6b9e3b79d0",
+        "tolerance": "7b0e90298bf9596ce15deb21298a79b4733db33e7282f43315135af1a1a2398f"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294934824,
+              4294962259,
+              4294950876,
+              49621
+            ],
+            "before": {
+              "tolerance": "6bb3feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "6bb3feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "94e553ec",
+            "after": "94e5536c",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294934824,
+              4294962259,
+              4294950876,
+              49621
+            ],
+            "before": {
+              "tolerance": "6bb3feff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "6bb3feff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "94e553ec",
+            "after": "94e5536c",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 7,
+              "before": "ec",
+              "after": "6c"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 7,
+              "before": "ec",
+              "after": "6c"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/23",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/23",
+        "vars": {
+          "x": 690304862,
+          "y": 2030731795,
+          "z": -1797040172,
+          "px": -416785303,
+          "py": -592590788,
+          "pz": -1320670597,
+          "group": 14144,
+          "step_tolerance": -64046,
+          "query": 2147437244
+        },
+        "random": {
+          "seed": 125984,
+          "index": 23
+        }
+      },
+      "resolved_variables": {
+        "x": 690304862,
+        "y": 2030731795,
+        "z": -1797040172,
+        "px": -416785303,
+        "py": -592590788,
+        "pz": -1320670597,
+        "group": 14144,
+        "step_tolerance": -64046,
+        "query": 2147437244
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "72dcfc5fc30472912adebc86197a578acb7ff65c68055b99634dbce682809ab3",
+        "tolerance": "258a2471686116705f3471ffc48fb03ef5e665112abc24935de0ac4bf1f6bf33"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              10533,
+              30986,
+              4294939875,
+              14144
+            ],
+            "before": {
+              "tolerance": "d205ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "d205ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              10533,
+              30986,
+              4294939875,
+              14144
+            ],
+            "before": {
+              "tolerance": "d205ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147437244
+            },
+            "after": {
+              "tolerance": "d205ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/24",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/24",
+        "vars": {
+          "x": -978805956,
+          "y": 1159551952,
+          "z": -1373028115,
+          "px": 220955970,
+          "py": 607639448,
+          "pz": -507746513,
+          "group": 46426,
+          "step_tolerance": -65333,
+          "query": 2147483649
+        },
+        "random": {
+          "seed": 125984,
+          "index": 24
+        }
+      },
+      "resolved_variables": {
+        "x": -978805956,
+        "y": 1159551952,
+        "z": -1373028115,
+        "px": 220955970,
+        "py": 607639448,
+        "pz": -507746513,
+        "group": 46426,
+        "step_tolerance": -65333,
+        "query": 2147483649
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "b4ad906cf8a84ee6c1560b7effa8aa3cb25f9c1227f1264fe7383db58fa5f9b5",
+        "tolerance": "532a7a8719ea225262be47ae9275503876138d9e175a23bed02b1b8eb1b4b2cf"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294952360,
+              17693,
+              4294946345,
+              46426
+            ],
+            "before": {
+              "tolerance": "cb00ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "cb00ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "d05b1d45",
+            "after": "d05b1dc5",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 1
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294952360,
+              17693,
+              4294946345,
+              46426
+            ],
+            "before": {
+              "tolerance": "cb00ffff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "cb00ffff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "d05b1d45",
+            "after": "d05b1dc5",
+            "origin": "machine",
+            "calls_entered": 1
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [
+            {
+              "offset": 7,
+              "before": "45",
+              "after": "c5"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 7,
+              "before": "45",
+              "after": "c5"
+            }
+          ],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "signed_deltas/25",
+      "entry": "eng3.eng3_1ec20",
+      "inputs": {
+        "entry": "eng3.eng3_1ec20",
+        "args": [
+          "$actor"
+        ],
+        "returns": [
+          "eax:u32"
+        ],
+        "writes": {
+          "actor": [
+            [
+              0,
+              "u32",
+              "$x"
+            ],
+            [
+              4,
+              "u32",
+              "$y"
+            ],
+            [
+              8,
+              "u32",
+              "$z"
+            ],
+            [
+              "0x38",
+              "u16",
+              "$group"
+            ],
+            [
+              "0x9c",
+              "u32",
+              "$px"
+            ],
+            [
+              "0xa0",
+              "u32",
+              "$py"
+            ],
+            [
+              "0xa4",
+              "u32",
+              "$pz"
+            ]
+          ],
+          "tolerance": [
+            [
+              0,
+              "u32",
+              "$step_tolerance"
+            ]
+          ]
+        },
+        "name": "signed_deltas/25",
+        "vars": {
+          "x": -2003584297,
+          "y": 1033650790,
+          "z": -340487188,
+          "px": -571569246,
+          "py": -1569212464,
+          "pz": -834067527,
+          "group": 18090,
+          "step_tolerance": -127756,
+          "query": 2147483649
+        },
+        "random": {
+          "seed": 125984,
+          "index": 25
+        }
+      },
+      "resolved_variables": {
+        "x": -2003584297,
+        "y": 1033650790,
+        "z": -340487188,
+        "px": -571569246,
+        "py": -1569212464,
+        "pz": -834067527,
+        "group": 18090,
+        "step_tolerance": -127756,
+        "query": 2147483649
+      },
+      "stack_args": [
+        1627394048
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor": "4261c9723f13eaf91794ecfe4b244a4e6f809ba96ac8658e50f8059508606070",
+        "tolerance": "c44a3bc3ac92a50747d1c5d584e8014935edc2a5f022bf62097b95e02f1f2ff7"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294936723,
+              15772,
+              4294962100,
+              18090
+            ],
+            "before": {
+              "tolerance": "f40cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "f40cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "track_query",
+            "stubbed": true,
+            "arguments": [
+              4294936723,
+              15772,
+              4294962100,
+              18090
+            ],
+            "before": {
+              "tolerance": "f40cfeff"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2147483649
+            },
+            "after": {
+              "tolerance": "f40cfeff"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "tolerance": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "family": "eng1_actor_home",
+  "scope": "ENG1 climbing-creature ground and air home-state initialization. Full 0x134-byte actors, paired signed coordinate records, null owner path, native 32-word home-Z table, cursor wrap, bounded RNG replay, and frame selection boundary. Position records and owner pointers are synthetic. Random-limit and frame selection bodies are stubbed.",
+  "functions": [
+    "eng1.eng1_10a40",
+    "eng1.eng1_10cc0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x61001000",
+      "size": 308,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": []
+    },
+    {
+      "name": "kind_info",
+      "rva": "0x6fee8",
+      "size": 32,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          "$positions"
+        ],
+        [
+          8,
+          "u32",
+          "$positions"
+        ],
+        [
+          16,
+          "u32",
+          "$positions"
+        ]
+      ]
+    },
+    {
+      "name": "positions",
+      "va": "0x61002000",
+      "size": 48,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          -65537
+        ],
+        [
+          4,
+          "u32",
+          2147418112
+        ],
+        [
+          8,
+          "u32",
+          -1
+        ],
+        [
+          12,
+          "u32",
+          305397761
+        ],
+        [
+          16,
+          "u32",
+          -1379139585
+        ],
+        [
+          20,
+          "u32",
+          2147483647
+        ],
+        [
+          24,
+          "u32",
+          -2147483648
+        ],
+        [
+          28,
+          "u32",
+          17
+        ],
+        [
+          32,
+          "u32",
+          -151517
+        ],
+        [
+          36,
+          "u32",
+          0
+        ],
+        [
+          40,
+          "u32",
+          1
+        ],
+        [
+          44,
+          "u32",
+          -2
+        ]
+      ]
+    },
+    {
+      "name": "home_z_table",
+      "rva": "0x52790",
+      "size": 64,
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x52790"
+      },
+      "writes": []
+    },
+    {
+      "name": "cursor",
+      "rva": "0x721ac",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "rng_state",
+      "va": "0x61003000",
+      "size": 4,
+      "kind": "rng",
+      "writable": true,
+      "initial": {
+        "hex": "78563412"
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_kind_info": "$kind_info",
+    "_g_eng1_words_52790": "$home_z_table",
+    "_g_eng1_cursor_721ac": "$cursor"
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor",
+        "cursor",
+        "rng_state"
+      ],
+      "default": {
+        "eax": "$sample",
+        "writes": [
+          [
+            "$rng_state",
+            0,
+            "u32",
+            "$next_rng"
+          ]
+        ]
+      }
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor",
+        "cursor",
+        "rng_state"
+      ],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "ground_null_owner",
+      "entry": "eng1.eng1_10a40",
+      "vars": {
+        "profile": 3,
+        "record_offset": 0,
+        "cursor_index": 8
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ground_record_at_base",
+      "entry": "eng1.eng1_10a40",
+      "vars": {
+        "profile": 0,
+        "record_offset": 0,
+        "cursor_index": 0
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ground_record_at_offset",
+      "entry": "eng1.eng1_10a40",
+      "vars": {
+        "profile": 2,
+        "record_offset": 24,
+        "cursor_index": 31
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "air_null_owner",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {
+        "profile": 3,
+        "record_offset": 0,
+        "cursor_index": 31
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "air_minus_64",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {
+        "profile": 1,
+        "record_offset": 12,
+        "cursor_index": 0,
+        "sample": 0,
+        "next_rng": 2468413440
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "air_zero",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {
+        "profile": 1,
+        "record_offset": 12,
+        "cursor_index": 15,
+        "sample": 64,
+        "next_rng": 2468413455
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "air_plus_63_and_cursor_wrap",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {
+        "profile": 1,
+        "record_offset": 12,
+        "cursor_index": 31,
+        "sample": 127,
+        "next_rng": 2468413471
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "air_reads_home_after_rng",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {
+        "profile": 0,
+        "record_offset": 0,
+        "cursor_index": 4,
+        "sample": 64,
+        "next_rng": 35516
+      },
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": "$sample",
+            "writes": [
+              [
+                "$rng_state",
+                0,
+                "u32",
+                "$next_rng"
+              ],
+              [
+                "$positions",
+                0,
+                "u32",
+                591751049
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "ground_seeded",
+      "entry": "eng1.eng1_10a40",
+      "vars": {},
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      },
+      "seed": 68160,
+      "count": 12,
+      "generate": {
+        "profile": {
+          "min": 0,
+          "max": 2
+        },
+        "record_offset": {
+          "choices": [
+            0,
+            12,
+            24,
+            36
+          ]
+        },
+        "cursor_index": {
+          "min": 0,
+          "max": 31
+        }
+      }
+    },
+    {
+      "name": "air_seeded",
+      "entry": "eng1.eng1_10cc0",
+      "vars": {},
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            "0x38",
+            "u16",
+            "$profile"
+          ],
+          [
+            "0x58",
+            "u32",
+            "$record_offset"
+          ]
+        ],
+        "cursor": [
+          [
+            0,
+            "u32",
+            "$cursor_index"
+          ]
+        ]
+      },
+      "seed": 68800,
+      "count": 20,
+      "generate": {
+        "profile": {
+          "min": 0,
+          "max": 2
+        },
+        "record_offset": {
+          "choices": [
+            0,
+            12,
+            24,
+            36
+          ]
+        },
+        "cursor_index": {
+          "min": 0,
+          "max": 31
+        },
+        "sample": {
+          "min": 0,
+          "max": 127
+        },
+        "next_rng": {
+          "min": 0,
+          "max": 4294967295
+        }
+      }
+    }
+  ]
+}
