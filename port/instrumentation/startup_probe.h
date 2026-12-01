@@ -8,11 +8,18 @@
  * or allocation addresses are included in n4's state projection. */
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary);
+#ifdef HERCULES_TRACE_ENG1
+void probe_report_eng1_frame_state(const ResourceCallbackContext *context);
+#endif
 void probe_report_frame(const char *boundary);
 void probe_report_input(unsigned long mask);
 void probe_report_sync(const char *prefix, const char *suffix, unsigned long requested, int result);
 unsigned long probe_script_input(void);
 bool probe_menu_interactive(void);
+void probe_walk_controls(void);
+bool probe_passwords_visible(void);
+void probe_report_window(const char *boundary);
+void probe_report_engine(const char *site, const char *path, const char *suffix);
 int probe_renderer_fixture(void);
 
 #endif

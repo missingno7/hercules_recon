@@ -19,7 +19,8 @@ cmake --build --preset mingw32
 The presets name the installed SDL3 x86 packages. The `mingw32` preset uses GCC
 for TITLE and for the host, plus the installed x86 MSVC compiler for the
 canonical rasterizer's Microsoft-style inline assembly. Override
-`HERCULES_MSVC_RASTER_COMPILER` if that compiler has a different location.
+`HERCULES_MSVC_RASTER_COMPILER` and `HERCULES_MSVC_RASTER_SDK` for a different
+MSVC installation.
 Generated compatibility views and build artifacts stay under ignored `work/`.
 
 Run the optional probe from the repository root. The plan drives TITLE with
@@ -45,3 +46,100 @@ Unbound callbacks print the table index and byte offset and exit with status 2.
 Card I/O and present-but-undecoded ETV media also use status 2. Invalid assets
 or invalid arguments use status 1. The lane receipt lists observed runtime
 coverage and the remaining slot inventory. [Lane report](../work/campaign_s/n1/host_gaps.md)
+
+## Window and keyboard
+
+`hercules_title_host.exe --windowed --assets <HERCULES directory>` opens an
+integer-scaled SDL window and routes its keyboard events through the canonical
+pad collector. Use Up and Down to select a menu entry, Enter to activate it,
+and Escape to leave the Passwords screen. The native engine resolver reports
+an unavailable engine at the TITLE handoff.
+
+The windowed host sends ESF playback to the default SDL audio device. Pass
+`--cd-cue <disc.cue>` to play the original CD audio from the single-image
+Hercules BIN/CUE layout. The disc image is opened read-only and streamed
+directly. The probe's deterministic scripts use the software audio clock.
+
+Run the probe from the repository root to drive the same route through SDL
+keyboard events and capture the menu and Passwords window images. The script
+returns to the main menu, selects Start Game, and records the ordered host
+slot calls, request strings and resolution path at the ENG1 boundary.
+
+```powershell
+python -B port/instrumentation/capture_title.py $probe --assets assets/pc/HERCULES --windowed --script-walk --steps 350 --output work/campaign_s/n1/walk-windowed
+```
+
+## ENG1 build and link audit
+
+The optional static-library target compiles the active ENG1 sources using
+the n2 C and C++ compatibility headers. Its separate link probe includes all
+objects so the linker reports missing definitions and duplicate providers.
+Run the following from `port/` using either x86 preset.
+
+```powershell
+cmake --build --preset msvc-x86 --target hercules_eng1
+cmake --build --preset msvc-x86 --target hercules_eng1_link_probe
+```
+
+## ENG1 initialisation diagnostic
+
+The opt-in MSVC x86 `hercules_eng1_probe` target follows the SDL Start Game
+walk into the canonical host dispatcher and a separate source-built ENG1
+diagnostic image. The regular host and TITLE probe do not link the trap
+object. The probe records engine host calls in order and stops at the first
+missing function call or protected data access. These failures have distinct
+Windows process statuses. After a provider lands, refresh the link audit and
+rerun the diagnostic to measure the next boundary.
+
+From `port/`, configure the diagnostic and capture its all-object
+audit with English diagnostics. A failed link ending in `LNK1120` is expected.
+The L1 option applies its four provider decisions to the diagnostic archive.
+
+```powershell
+$env:VSLANG = '1033'
+$lane = (Resolve-Path ../work/campaign_s/n1).Path
+$kinds = (Resolve-Path ../work/campaign_s/L1/link_baseline.json).Path
+$selection = (Resolve-Path ../work/campaign_s/L1/inputs/sources.json).Path
+cmake --preset msvc-x86 -DHERCULES_BUILD_ENG1_INIT_PROBE=ON "-DHERCULES_ENG1_GAP_LINK_LOG=$lane/init-link-audit.log" "-DHERCULES_ENG1_GAP_KINDS=$kinds" "-DHERCULES_ENG1_L1_SELECTION=$selection"
+cmd /d /c 'cmake --build --preset msvc-x86 --target hercules_eng1_probe_link_audit > ..\work\campaign_s\n1\init-link-audit.log 2>&1'
+cmake --build --preset msvc-x86 --target hercules_eng1_probe
+```
+
+From the repository root, capture the same prefix twice and verify both
+the ordered calls and the terminal symbol.
+
+```powershell
+python -B port/instrumentation/capture_eng1_init.py work/campaign_s/n1/build-msvc-x86/RelWithDebInfo/hercules_eng1_probe.exe --assets assets/pc/HERCULES --output work/campaign_s/n1/eng1_init_capture.json
+```
+
+A follow-on probe can use `HERCULES_ENG1_GAP_BINDINGS` to bind a missing
+spelling to an existing compiled provider. Each JSON entry names the missing
+symbol, its `provider`, and the original `evidence`. Data bindings also give
+the measured `bytes` for a compiled common-storage provider. This affects
+only the diagnostic DLL. Clear the option to restore the full trap inventory.
+
+For F1 drops, run the bring-up command from the repository root. It copies the
+hash-pinned candidate translation units into the n1 lane, audits and links
+the isolated diagnostic projection, and appends the measured first stop to
+`eng1_init_path.json`. Use `--force` after binding a newly reached host slot
+to rerun the same drop. `--canonical-unit` selects an already reconstructed
+ENG1 provider for the diagnostic if its source is awaiting selection.
+`--verified-views` supplies original-backed references to existing providers
+when the linker cannot represent a subobject as a separate symbol. Each
+reference applies an exact source replacement to the frozen probe copy and
+records its evidence in the projection. `--alternate-panel` exercises the
+separately verified cold-panel provider. `--eng1-level 3` sets up the forest
+descriptor as a parallel diagnostic after the same recorded TITLE handoff.
+Each scenario keeps its own current stop in the reach report.
+`--reviewed-providers` can add hash-pinned units and their headers from a
+reviewed lane package. A replacement unit must match the reviewed canonical
+preimage.
+
+The first completed ENG1 dispatch that publishes a frame produces
+`eng1_first_frame.png`, its 768-byte RGB palette, and the n4 hash of the
+recorded host-boundary state. The capture runs twice and checks the frame,
+palette, state and ordered events for equality.
+
+```powershell
+python -B port/instrumentation/bring_up_eng1.py
+```

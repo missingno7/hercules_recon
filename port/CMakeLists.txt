@@ -11,10 +11,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(HERCULES_BUILD_BOOT_PROBE "Build a separate host with startup tracing" OFF)
+option(HERCULES_BUILD_ENG1_INIT_PROBE "Enable the separate ENG1 fail-on-entry diagnostic" OFF)
 
 find_package(SDL3 3.4.16 EXACT REQUIRED CONFIG COMPONENTS SDL3-shared)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 include(cmake/TitleSources.cmake)
+include(cmake/Eng1Sources.cmake)
 add_subdirectory("${HERCULES_ROOT}/renderer_contract" renderer_contract EXCLUDE_FROM_ALL)
 
 set(compat_title_units r16110)
@@ -66,6 +68,7 @@ file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/title_host_slots.inc" CONTENT
 
 set(host_compat_sources "")
 foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
+        host_movie_05350.cpp host_graphics_06440.cpp
         host_sound_015d0.cpp host_music.c host_libsnd_0bf20.c audio_cleanup_dependencies.c
         host_sound_voice_0f7c0.cpp host_warm_delivery.cpp host_input.c audio_small_helpers.c)
     set(original "${HERCULES_ROOT}/src/pc/${unit}")
@@ -88,17 +91,23 @@ add_custom_command(OUTPUT "${raster_view}"
     DEPENDS "${raster_original}" "${CMAKE_CURRENT_SOURCE_DIR}/compat/raster_unit.py"
     VERBATIM)
 set(raster_provider "${raster_view}")
+set_source_files_properties("${raster_view}" PROPERTIES INCLUDE_DIRECTORIES "${HERCULES_ROOT}/src/pc")
 if(MINGW)
     # This one canonical TU uses MS inline assembly. Its x86 COFF object
     # has the same cdecl boundary and no MSVC runtime dependency.
     if(NOT EXISTS "${HERCULES_MSVC_RASTER_COMPILER}")
         message(FATAL_ERROR "Set HERCULES_MSVC_RASTER_COMPILER to the x86 MSVC cl.exe.")
     endif()
+    get_filename_component(raster_tool_bin "${HERCULES_MSVC_RASTER_COMPILER}" DIRECTORY)
+    get_filename_component(raster_tool_headers "${raster_tool_bin}/../../../include" ABSOLUTE)
     set(raster_provider "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.obj")
     add_custom_command(OUTPUT "${raster_provider}"
-        COMMAND "${HERCULES_MSVC_RASTER_COMPILER}" /nologo /c /O2 /TC /Zl
+        COMMAND "${HERCULES_MSVC_RASTER_COMPILER}" /nologo /c /O2 /TC /Zl /DWIN32_LEAN_AND_MEAN
+            "/I${HERCULES_ROOT}/src/pc" "/I${raster_tool_headers}"
+            "/I${HERCULES_MSVC_RASTER_SDK}/um" "/I${HERCULES_MSVC_RASTER_SDK}/shared"
+            "/I${HERCULES_MSVC_RASTER_SDK}/ucrt"
             "/Fo${raster_provider}" "${raster_view}"
-        DEPENDS "${raster_view}"
+        DEPENDS "${raster_view}" "${HERCULES_ROOT}/src/pc/host_graphics_table_storage.h"
         VERBATIM)
     set_source_files_properties("${raster_provider}" PROPERTIES EXTERNAL_OBJECT TRUE)
 endif()
@@ -117,6 +126,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_file_callbacks.c"
     "${HERCULES_ROOT}/src/pc/host_file_callback_formats.c"
     "${HERCULES_ROOT}/src/pc/host_file_open_close.c"
+    "${HERCULES_ROOT}/src/pc/host_sector_io.c"
     "${HERCULES_ROOT}/src/pc/host_resource_storage.c"
     "${HERCULES_ROOT}/src/pc/host_source_backing_storage.c"
     "${HERCULES_ROOT}/src/pc/host_music_storage.c"
@@ -139,8 +149,14 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_startup_guard.c"
     "${HERCULES_ROOT}/src/pc/host_config_helpers.c"
     "${HERCULES_ROOT}/src/pc/host_config_context_setters.c"
+    "${HERCULES_ROOT}/src/pc/host_engine_switch.c"
+    "${HERCULES_ROOT}/src/pc/host_engine_select.c"
+    "${HERCULES_ROOT}/src/pc/host_engine_storage.c"
+    "${HERCULES_ROOT}/src/pc/host_engine_buffer_storage.c"
     "${HERCULES_ROOT}/src/pc/host_restart_selector.c"
     "${HERCULES_ROOT}/src/pc/host_restart_state.c"
+    "${HERCULES_ROOT}/src/pc/host_packed_code.c"
+    "${HERCULES_ROOT}/src/pc/host_registry_04b10.c"
     "${HERCULES_ROOT}/src/pc/audio_gain_storage.c"
     "${HERCULES_ROOT}/src/shared/registry_storage.c"
     "${HERCULES_ROOT}/src/pc/host_zero_callback.c"
@@ -150,6 +166,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_return_one.c"
     "${HERCULES_ROOT}/src/pc/frame_chain_write.c"
     "${HERCULES_ROOT}/src/pc/host_frame_adapters.c"
+    "${HERCULES_ROOT}/src/pc/host_mode_packet.c"
     "${HERCULES_ROOT}/src/pc/host_psx_shim_041a0.c"
     "${HERCULES_ROOT}/src/pc/host_psx_storage.c"
     "${HERCULES_ROOT}/src/pc/host_gpu_storage.c"
@@ -184,7 +201,7 @@ if(MINGW)
 endif()
 
 function(add_title_host target)
-    add_executable(${target} title_host.c asset_archive.c host_context.c audio_bank.c cpu_video.c)
+    add_executable(${target} title_host.c asset_archive.c host_context.c audio_bank.c native_cd.c cpu_video.c window_video.c)
     if(MINGW)
         target_link_options(${target} PRIVATE -static-libgcc -static-libstdc++)
     endif()
@@ -201,7 +218,10 @@ add_title_host(hercules_title_host)
 if(HERCULES_BUILD_BOOT_PROBE)
     add_title_host(hercules_title_probe)
     target_sources(hercules_title_probe PRIVATE
-        instrumentation/startup_probe.c instrumentation/replay_state.c)
+        instrumentation/startup_probe.c instrumentation/replay_state.c instrumentation/traced_slots.c)
     target_link_libraries(hercules_title_probe PRIVATE bcrypt)
     target_compile_definitions(hercules_title_probe PRIVATE HERCULES_TRACE_BOOT=1)
+endif()
+if(HERCULES_BUILD_ENG1_INIT_PROBE)
+    include(cmake/Eng1InitProbe.cmake)
 endif()

@@ -1,0 +1,241 @@
+"""Freeze a published F1 drop, audit its link and update the ENG1 reach list."""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from capture_eng1_init import capture_pair
+from capture_title import OUTPUT_ROOT, ROOT
+from eng1_gap_object import link_names
+
+
+F1 = ROOT / "work/campaign_s/F1/init/probe_overlay"
+L1 = ROOT / "work/campaign_s/L1"
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def save(path, data):
+    if not path.is_file() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
+def save_json(path, value):
+    save(path, (json.dumps(value, indent=2) + "\n").encode("utf-8"))
+
+
+def snapshot(overlay, canonical_units, views_path, providers_path):
+    published = overlay / "files.json"
+    if not published.is_file():
+        return None
+    manifest = published.read_bytes()
+    release = json.loads(manifest)
+    if release["schema"] != 1:
+        raise ValueError("unsupported F1 overlay schema")
+    overlay_sha = sha256(manifest)
+    extra = {}
+    for source in canonical_units:
+        if not source.is_relative_to("src/eng1") or ".." in source.parts or source.suffix not in {".c", ".cpp"}:
+            raise ValueError(f"invalid existing ENG1 source unit {source}")
+        extra[source.as_posix()] = (ROOT / source).read_bytes()
+    files = {}
+    diffs = {}
+    for row in release["files"]:
+        source = Path(row["source"])
+        candidate = (ROOT / row["candidate"]).resolve()
+        diff = (ROOT / row["diff"]).resolve()
+        if (source.is_absolute() or ".." in source.parts or len(source.parts) < 3 or
+                source.parts[0] != "src" or source.suffix not in {".c", ".cpp", ".h"} or
+                not candidate.is_relative_to(overlay) or not diff.is_relative_to(overlay)):
+            raise ValueError(f"invalid F1 candidate path for {source}")
+        payload = candidate.read_bytes()
+        if sha256(payload) != row["sha256"]:
+            raise ValueError(f"F1 publication changed while reading {source}")
+        source_file = ROOT / source
+        original = source_file.read_bytes() if source_file.is_file() else b""
+        verified_bases = {sha256(original), sha256(original.replace(b"\r\n", b"\n"))}
+        if not source_file.is_file():
+            verified_bases.add(None)
+        if original.replace(b"\r\n", b"\n") != payload and row["base_sha256"] not in verified_bases:
+            raise ValueError(f"F1 overlay has a changed canonical preimage for {source}")
+        files[source.as_posix()] = payload
+        diffs[source.as_posix()] = sha256(diff.read_bytes())
+    if published.read_bytes() != manifest:
+        raise ValueError("F1 updated files.json while it was being frozen")
+    files = extra | files
+    providers = json.loads(providers_path.read_bytes()) if providers_path.is_file() else []
+    for provider in providers:
+        source = Path(provider["source"])
+        candidate = (ROOT / provider["candidate"]).resolve()
+        if (not source.is_relative_to("src/eng1") or ".." in source.parts or
+                source.suffix not in {".c", ".cpp", ".h"} or
+                not candidate.is_relative_to(ROOT / "work/campaign_s")):
+            raise ValueError(f"invalid reviewed ENG1 provider: {source}")
+        payload = candidate.read_bytes()
+        if sha256(payload) != provider["sha256"]:
+            raise ValueError(f"reviewed ENG1 provider changed: {candidate}")
+        name = source.as_posix()
+        if name in files and files[name].replace(b"\r\n", b"\n") != payload:
+            raise ValueError(f"published ENG1 providers conflict for {source}")
+        source_file = ROOT / source
+        if source_file.is_file():
+            canonical = source_file.read_bytes().replace(b"\r\n", b"\n")
+            if canonical != payload and sha256(canonical) != provider.get("base_sha256"):
+                raise ValueError(f"canonical ENG1 provider differs from the reviewed inputs: {source}")
+        files[name] = payload
+    views = []
+    for view in json.loads(views_path.read_bytes()) if views_path.is_file() else []:
+        if "owner" in view:
+            owner = view["owner"]
+            owner_data = files.get(owner["source"])
+            if owner_data is None:
+                owner_data = (ROOT / owner["source"]).read_bytes()
+            if owner["defined"].encode() in owner_data:
+                continue
+            if owner["view"].encode() not in owner_data:
+                raise ValueError(f"verified view owner changed: {view['symbol']} in {owner['source']}")
+        source = Path(view["source"])
+        if not source.is_relative_to("src/eng1") or ".." in source.parts or source.suffix not in {".c", ".cpp"}:
+            raise ValueError(f"invalid verified ENG1 view source {source}")
+        source = source.as_posix()
+        payload = files[source] if source in files else (ROOT / source).read_bytes()
+        payload = payload.replace(b"\r\n", b"\n")
+        before, after = view["before"].encode(), view["after"].encode()
+        count = view.get("count", 1)
+        if payload.count(before) == count and not payload.count(after):
+            payload = payload.replace(before, after, count)
+        elif payload.count(before) or payload.count(after) != count:
+            raise ValueError(f"verified view no longer has the expected references: {view['symbol']} in {source}")
+        files[source] = payload
+        views.append(view)
+    hashes = {source: sha256(data) for source, data in sorted(files.items())}
+    fingerprint = sha256(manifest + json.dumps([hashes, views, providers]).encode("ascii"))
+    folder = OUTPUT_ROOT / "eng1-overlay-inputs" / fingerprint[:16]
+    folder.mkdir(parents=True, exist_ok=True)
+    for source, payload in files.items():
+        out = folder / source
+        out.parent.mkdir(parents=True, exist_ok=True)
+        save(out, payload)
+    save(folder / "files.json", manifest)
+    projection = folder / "projection.json"
+    save_json(projection, {"files": {source: source for source in files if Path(source).suffix != ".h"},
+                           "headers": {source: source for source in files if Path(source).suffix == ".h"},
+                           "overlay_sha256": overlay_sha,
+                           "input_sha256": fingerprint, "diff_sha256": diffs, "file_sha256": hashes,
+                           "verified_views": views, "reviewed_providers": providers})
+    return overlay_sha, fingerprint, projection
+
+
+def invoke(command, log, *, allow_missing=False):
+    env = dict(os.environ, VSLANG="1033",
+               HERCULES_COMPILE_METRICS_DIR=str(OUTPUT_ROOT.parent / "compiler_events"))
+    with log.open("wb") as stream:
+        run = subprocess.run(command, cwd=ROOT / "port", env=env, stdout=stream, stderr=subprocess.STDOUT)
+    if run.returncode and not allow_missing:
+        raise RuntimeError(f"build failed ({run.returncode}); see {log}")
+
+
+def append_reach(report, result, folder, fingerprint, projection, names, scenario):
+    if result["title_handoff_state_sha256"] != report["title_handoff_state_sha256"]:
+        raise ValueError("TITLE handoff hash changed during ENG1 bring-up")
+    pass_name = folder.name
+    reached = report["missing_reaches"]
+    boundary = result.get("first_frame") or result["blocked_boundary"]
+    if boundary is not None:
+        boundary = {**boundary, "probe": pass_name}
+    for record in result["missing_reaches"]:
+        prior = next((item for item in reached if item["name"] == record["name"]), None)
+        if prior is None:
+            prior = {**record, "first_reach_order": len(reached) + 1, "probe": pass_name, "scenario": scenario,
+                     "first_observed_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            reached.append(prior)
+        elif record.get("access") == "execute" and prior["kind"] == "data":
+            prior.update(kind=record["kind"], caller=record["caller"], confirmed_probe=pass_name)
+        boundary = {**record, "first_reach_order": prior["first_reach_order"], "probe": pass_name}
+    key = "current_boundary" if scenario == "primary" else "parallel_boundary"
+    report[key] = boundary
+    if scenario != "primary":
+        report.setdefault("parallel_boundaries", {})[scenario] = boundary
+    report["probe_passes"].append({
+        "name": pass_name, "overlay_sha256": fingerprint, "projection": str(projection.relative_to(OUTPUT_ROOT)),
+        "scenario": scenario,
+        "captures": str((folder / "capture.json").relative_to(OUTPUT_ROOT)),
+        "ordinary_unresolved_names": len(names), "symbols_armed": sum(result["trap_inventory"].values()),
+        "process_exit_status": result["process_exit_status"],
+        "matching_runs": result["identical_runs"], "completed_dispatches": len(result["completed_dispatches"]),
+    })
+
+
+def main(args):
+    published = snapshot(args.overlay.resolve(), args.canonical_unit, args.verified_views, args.reviewed_providers)
+    if published is None:
+        print("F1 overlay has no published files.json.")
+        return
+    overlay_sha, fingerprint, projection = published
+    path = OUTPUT_ROOT / "eng1_init_path.json"
+    report = json.loads(path.read_bytes())
+    passes = report["probe_passes"]
+    scenario = "alternate_panel" if args.alternate_panel else "primary"
+    if args.eng1_level is not None:
+        scenario += f"_level_{args.eng1_level}"
+    basis = {path: sha256((ROOT / path).read_bytes()) for path in ("recovery.json", "config/eng1/sources.json")}
+    binding_data = (OUTPUT_ROOT / "eng1_init_bindings.json").read_bytes()
+    basis["eng1_init_bindings.json"] = sha256(binding_data)
+    if not args.force and any(p.get("projection_sha256", p.get("overlay_sha256")) == fingerprint
+                              and p.get("input_basis") == basis and p.get("scenario", "primary") == scenario
+                              for p in passes):
+        print(f"F1 overlay {fingerprint[:16]} already probed.")
+        return
+    folder = OUTPUT_ROOT / "eng1-round5" / f"{len(passes) + 1:02d}-{fingerprint[:12]}"
+    folder.mkdir(parents=True, exist_ok=True)
+    build = OUTPUT_ROOT / "build-eng1-loop"
+    audit = folder / "link.log"
+    configure = [args.cmake, "--preset", "msvc-x86", "-B", str(build), "-DHERCULES_BUILD_ENG1_INIT_PROBE=ON",
+                 f"-DHERCULES_ENG1_PROBE_OVERLAY={projection}", f"-DHERCULES_ENG1_GAP_LINK_LOG={audit}",
+                 f"-DHERCULES_ENG1_PROBE_ALTERNATE_PANEL={'ON' if args.alternate_panel else 'OFF'}",
+                 f"-DHERCULES_ENG1_L1_SELECTION={L1 / 'inputs/sources.json'}",
+                 f"-DHERCULES_ENG1_GAP_KINDS={L1 / 'link_baseline.json'}", "-DHERCULES_ENG1_GAP_BINDINGS="]
+    compile_target = [args.cmake, "--build", str(build), "--config", "RelWithDebInfo", "--target"]
+    invoke(configure, folder / "configure.log")
+    invoke([*compile_target, "hercules_eng1_probe_link_audit"], audit, allow_missing=True)
+    names = link_names(audit)
+    bindings = json.loads(binding_data)
+    bindings = {name: binding for name, binding in bindings.items() if name in names}
+    if bindings:
+        bind_path = folder / "bindings.json"
+        save_json(bind_path, bindings)
+        invoke([*configure, f"-DHERCULES_ENG1_GAP_BINDINGS={bind_path}"], folder / "configure-bindings.log")
+    invoke([*compile_target, "hercules_eng1_probe"], folder / "build.log")
+    probe = build / "RelWithDebInfo/hercules_eng1_probe.exe"
+    result = capture_pair(probe, args.assets, args.steps, False, folder / "capture.json", args.eng1_level)
+    append_reach(report, result, folder, overlay_sha, projection, names, scenario)
+    report["probe_passes"][-1]["projection_sha256"] = fingerprint
+    report["probe_passes"][-1]["input_basis"] = basis
+    report["probe_passes"][-1]["diagnostic_bindings"] = bindings
+    save_json(path, report)
+    print(result["process_exit_status"], result.get("first_frame") or result["blocked_boundary"]
+          or result["missing_reaches"][0], flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cmake", default="cmake")
+    parser.add_argument("--overlay", type=Path, default=F1)
+    parser.add_argument("--assets", type=Path, default=ROOT / "assets/pc/HERCULES")
+    parser.add_argument("--canonical-unit", type=Path, action="append", default=[],
+                        help="select an already reconstructed ENG1 provider for this diagnostic")
+    parser.add_argument("--verified-views", type=Path, default=OUTPUT_ROOT / "eng1_init_views.json",
+                        help="apply exact original-backed provider references to the diagnostic source view")
+    parser.add_argument("--reviewed-providers", type=Path, default=OUTPUT_ROOT / "eng1_init_units.json",
+                        help="include hash-pinned source units from reviewed packages in the diagnostic projection")
+    parser.add_argument("--alternate-panel", action="store_true", help="exercise the measured parallel panel provider")
+    parser.add_argument("--eng1-level", type=int, help="exercise a separate ENG1 context-level fixture")
+    parser.add_argument("--steps", type=int, default=370)
+    parser.add_argument("--force", action="store_true", help="repeat the current drop after a host change")
+    main(parser.parse_args())

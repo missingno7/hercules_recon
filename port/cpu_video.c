@@ -1,7 +1,5 @@
 #include "cpu_video.h"
-#include "asset_archive.h"
 #include "indexed_texture.h"
-#include "hercules_cif.h"
 #include "hercules_sprite_raster.h"
 #include "../src/pc/host_graphics_table_storage.h"
 
@@ -27,7 +25,6 @@ extern void __cdecl host_0e680(void);
 
 /* AC60 staging and the canonical polygon rasterizer share these cells. */
 extern long g_tpage_abr;
-extern int g_exe_96e3e0;
 unsigned char (*const g_host_graphics_remap)[256] = g_host_graphics_tables_52c490.remap;
 unsigned char (*const g_host_graphics_blend[4])[256] = {
     g_host_graphics_tables_52c490.average, g_host_graphics_tables_52c490.add,
@@ -40,9 +37,9 @@ static unsigned char pixels[surface_bytes];
 static unsigned char palette[256 * 3];
 static unsigned char next_palette[sizeof(palette)];
 static unsigned char shade = 0x80;
-static unsigned char cif[HERCULES_CIF_REQUIRED_BYTES];
 static unsigned long frames;
 static bool dirty;
+static bool (*present_frame)(const unsigned char *, const unsigned char *);
 static RendererAc60StateView staging;
 static FrameRaw32Region regions[region_limit];
 static size_t region_count;
@@ -86,6 +83,11 @@ void cpu_video_initialize(void)
     graphics_native_071a0(); /* Canonical startup palette and tables. */
 }
 
+void cpu_video_set_presenter(bool (*present)(const unsigned char *, const unsigned char *))
+{
+    present_frame = present;
+}
+
 bool cpu_video_add_region(void *base, renderer_u32 length)
 {
     if (region_count == region_limit || length == 0)
@@ -117,52 +119,6 @@ int __cdecl cpu_video_set_shade(int value)
         return 0; /* The public slot has no current lock at this call site. */
     shade = (unsigned char)value;
     return 0;
-}
-
-/* EXE 0x5760/0x68c0, renderer_contract/hercules_cif.h. This slice covers
- * TITLE's CIF presets and the named TGA palette branch. */
-int __cdecl cpu_video_load_palette(int level, const char *path)
-{
-    static const char *const paths[] = {
-        "o:\\title\\cheat\\map_psx.cif", "o:\\title\\credits\\map_psx.cif",
-        "o:\\title\\loadlev\\map_psx.cif", "o:\\title\\mainmenu\\map_psx.cif",
-        "o:\\title\\pswd\\map_psx.cif", "o:\\title\\tally\\map_psx.cif"
-    };
-    size_t read;
-    unsigned int i;
-    HerculesCifView table;
-
-    if (path) {
-        if (!asset_archive_read("", path, cif, 0x312, &read) || read != 0x312)
-            return 0;
-        for (i = 0; i < 128; ++i) {
-            const unsigned char *bgr = cif + 0x12 + i * 3;
-            graphics_native_06780((short)i, bgr[2], bgr[1], bgr[0]);
-        }
-    } else {
-        if (level < -6 || level > -1)
-            return level == 0 || level == 4;
-        if (!asset_archive_read("", paths[-level - 1], cif, sizeof(cif), &read) ||
-            hercules_cif_view(cif, read, &table) != HERCULES_CIF_OK)
-            return 0;
-        memcpy(g_host_graphics_tables_52c490.average, table.blend_tables, HERCULES_CIF_BLEND_BYTES);
-        memcpy(g_host_graphics_shade_51c488, table.shade_table, HERCULES_CIF_SHADE_BYTES);
-        memcpy(g_host_graphics_tables_52c490.remap, table.clut_rows, HERCULES_CIF_CLUT_BYTES);
-        /* EXE 0x68c0 tests consecutive remap rows, including the last
-         * comparison across the shared remap/placement boundary. */
-        g_exe_96e3e0 = 0;
-        for (i = 1; i < 32; ++i) {
-            const unsigned char *lut = (const unsigned char *)&g_host_graphics_tables_52c490;
-            if (memcmp(lut + i * 256, lut + (i - 1) * 256, 256) != 0)
-                g_exe_96e3e0 = 1;
-        }
-        for (i = 0; i < 256; ++i) {
-            const unsigned char *rgb = table.palette_rgb + i * 3;
-            graphics_native_06780((short)i, rgb[0], rgb[1], rgb[2]);
-        }
-    }
-    graphics_native_069a0(1);
-    return 1;
 }
 
 static int read_table(void *table, renderer_u32 offset, renderer_u8 *value)
@@ -218,7 +174,8 @@ static int draw_packet(const RendererDecodedPacket *packet, renderer_u16 length)
     };
     HerculesRectangleEffects effects;
 
-    if (offset > indexed_texture_bytes - 0x10000)
+    /* Packet page decode supports the native alternate 0x180 bank. */
+    if (offset > sizeof(g_host_vram) - 0x10000)
         return 0;
     texture = (HerculesRectangleTextureView){page, indexed_vram + offset, 0x10000, 256, 256, 256};
     if (packet->kind == RENDERER_PACKET_FT3 || packet->kind == RENDERER_PACKET_FT4 ||
@@ -338,8 +295,13 @@ int cpu_video_submit(renderer_raw32 table, bool suppress)
             for (i = 0; i < sizeof(pixels); ++i)
                 pixels[i] = row[pixels[i]];
         }
-        if (dirty)
+        if (dirty) {
+            if (present_frame && !present_frame(pixels, palette)) {
+                SDL_snprintf(error, sizeof(error), "window presentation: %s", SDL_GetError());
+                return 0;
+            }
             ++frames;
+        }
         dirty = false;
     }
     host_invoke_callback_zero();

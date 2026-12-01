@@ -1,0 +1,14 @@
+#ifndef HERCULES_WINDOW_VIDEO_H
+#define HERCULES_WINDOW_VIDEO_H
+
+#include <SDL3/SDL.h>
+
+bool window_video_open(void);
+void window_video_close(void);
+bool window_video_present(const unsigned char *indexed, const unsigned char *palette);
+SDL_Surface *window_video_readback(void);
+void window_video_events(void);
+bool window_video_quit_requested(void);
+short __cdecl window_virtual_key(int key);
+
+#endif

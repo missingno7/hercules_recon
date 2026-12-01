@@ -40,7 +40,7 @@ def export_indexed_frame(frame, stem):
 def capture(probe, args, folder, ordinal):
     run = subprocess.run([probe, *args], cwd=folder, capture_output=True, timeout=30)
     (folder / f"run-{ordinal}.stderr.txt").write_bytes(run.stderr)
-    states, frames, events = [], [], []
+    states, frames, events, windows = [], [], [], []
     for line in run.stdout.splitlines():
         record = parse_json(line.decode("ascii"))
         if "event" in record:
@@ -51,6 +51,16 @@ def capture(probe, args, folder, ordinal):
                     "native state digest disagrees with n4 Python encoding")
             states.append({**record, "events": events})
             events = []
+        elif "window_png" in record:
+            boundary = record["window_boundary"]
+            require(boundary in {"interactive_menu", "passwords"}, "unexpected window boundary")
+            image = bytes.fromhex(record["window_png"])
+            require(image.startswith(b"\x89PNG\r\n\x1a\n"), "invalid window PNG")
+            filename = f"run-{ordinal}-window-{boundary}.png"
+            (folder / filename).write_bytes(image)
+            windows.append({"boundary": boundary, "file": filename,
+                            "size": struct.unpack_from(">II", image, 16),
+                            "sha256": hashlib.sha256(image).hexdigest()})
         else:
             frame_boundary = record["frame_boundary"]
             require(frame_boundary in {"completed_dispatch", "renderer_fixture", "interactive_menu"},
@@ -59,7 +69,8 @@ def capture(probe, args, folder, ordinal):
             digest = export_indexed_frame(record, stem)
             frames.append({"boundary": frame_boundary, "ordinal": record["ordinal"], "file": stem.name,
                            "indexed_and_palette_sha256": digest})
-    return {"exit_code": run.returncode, "states": states, "frames": frames, "tail_events": events}
+    return {"exit_code": run.returncode, "states": states, "frames": frames, "windows": windows,
+            "tail_events": events}
 
 
 def native_startup_trace(run, probe_sha):
@@ -88,7 +99,10 @@ def main():
     mode.add_argument("--assets", type=Path)
     mode.add_argument("--renderer-fixture", action="store_true")
     parser.add_argument("--steps", type=int, default=2)
-    parser.add_argument("--script-exit", action="store_true")
+    parser.add_argument("--windowed", action="store_true")
+    script = parser.add_mutually_exclusive_group()
+    script.add_argument("--script-exit", action="store_true")
+    script.add_argument("--script-walk", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     try:
@@ -96,10 +110,14 @@ def main():
         require(output.is_relative_to(OUTPUT_ROOT), f"output must be under {OUTPUT_ROOT}")
         output.mkdir(parents=True, exist_ok=True)
         args = (["--renderer-fixture"] if options.renderer_fixture else
-                ["--headless", "--assets", str(options.assets.resolve()), "--steps", str(options.steps)])
+                ["--windowed" if options.windowed else "--headless", "--assets", str(options.assets.resolve()),
+                 "--steps", str(options.steps)])
         if options.script_exit:
             require(options.assets is not None, "scripted Exit requires the TITLE boot mode")
             args.append("--script-exit")
+        if options.script_walk:
+            require(options.assets is not None, "scripted walk requires the TITLE boot mode")
+            args.append("--script-walk")
         runs = [capture(options.probe.resolve(), args, output, i) for i in (1, 2)]
         equal = all(runs[0][key] == runs[1][key] for key in ("states", "tail_events"))
         frames_equal = ([{k: v for k, v in f.items() if k != "file"} for f in runs[0]["frames"]]
@@ -110,10 +128,15 @@ def main():
         menu_exit = all(any(f["boundary"] == "interactive_menu" for f in run["frames"])
                         and any(s["boundary"] == "normal_exit" for s in run["states"])
                         and run["exit_code"] == 0 for run in runs)
-        report = {"mode": "renderer_fixture" if options.renderer_fixture else "headless_title",
+        walk = all({"interactive_menu", "passwords", "eng1_handoff"} <= {s["boundary"] for s in run["states"]}
+                   and run["exit_code"] == 0 and (not options.windowed or len(run["windows"]) == 2)
+                   for run in runs)
+        report = {"mode": ("renderer_fixture" if options.renderer_fixture else
+                           "windowed_title" if options.windowed else "headless_title"),
                   "equal_observed_states_and_events": equal, "startup_comparison": startup,
                   "equal_observed_frames": frames_equal,
                   "scripted_menu_exit_complete": options.script_exit and equal and frames_equal and menu_exit,
+                  "scripted_walk_complete": options.script_walk and equal and frames_equal and walk,
                   "runs": runs}
         (output / "capture.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for i, run in enumerate(runs, 1):
@@ -122,7 +145,7 @@ def main():
                 if row["boundary"] != "direct_engine_return" or row == run["states"][-1]:
                     print(f"  {row['boundary']} {row['state_sha256']}")
         return int(not equal or not frames_equal or any(run["exit_code"] for run in runs)
-                   or (options.script_exit and not menu_exit))
+                   or (options.script_exit and not menu_exit) or (options.script_walk and not walk))
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         print(f"capture failed: {error}", file=sys.stderr)
         return 2

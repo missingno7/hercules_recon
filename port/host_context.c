@@ -18,12 +18,11 @@ void bind_host_context(ResourceCallbackContext *context, void *arena, unsigned l
     g_host_engine_interface.arena_bytes_00c = bytes;
 }
 
-bool register_native_packet_regions(void)
+bool register_packet_image(void *module)
 {
-    /* Canonical TITLE emits packets from the arena and from static producer
-     * objects in its own linked image. Resolve tokens against that image's
-     * writable sections, without treating any input address as a pointer. */
-    unsigned char *image = (unsigned char *)GetModuleHandleW(NULL);
+    /* Modules emit packets from both the arena and static producer storage.
+     * Register writable PE sections as checked token ranges. */
+    unsigned char *image = module;
     IMAGE_DOS_HEADER *dos = (IMAGE_DOS_HEADER *)image;
     IMAGE_NT_HEADERS *pe;
     IMAGE_SECTION_HEADER *section;
@@ -41,4 +40,26 @@ bool register_native_packet_regions(void)
             return false;
     }
     return true;
+}
+
+bool register_native_packet_regions(void)
+{
+    return register_packet_image(GetModuleHandleW(NULL));
+}
+
+bool host_stack_contains(const void *destination, size_t bytes)
+{
+    const NT_TIB *thread = (const NT_TIB *)NtCurrentTeb();
+    ULONG_PTR low = (ULONG_PTR)thread->StackLimit;
+    ULONG_PTR high = (ULONG_PTR)thread->StackBase;
+    ULONG_PTR address = (ULONG_PTR)destination;
+    MEMORY_BASIC_INFORMATION memory;
+    size_t offset;
+
+    if (address < low || address >= high || bytes > high - address ||
+        !VirtualQuery(destination, &memory, sizeof(memory)) || memory.State != MEM_COMMIT ||
+        memory.Protect != PAGE_READWRITE)
+        return false;
+    offset = address - (ULONG_PTR)memory.BaseAddress;
+    return bytes <= memory.RegionSize - offset;
 }

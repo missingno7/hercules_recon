@@ -22,7 +22,19 @@
         "port/instrumentation/replay_state.h",
         "port/instrumentation/capture_title.py",
         "src/pc/host_source_backing_storage.c",
-        "src/pc/host_gte_lookup_storage.c"
+        "src/pc/host_gte_lookup_storage.c",
+        "port/instrumentation/traced_slots.c",
+        "port/instrumentation/traced_slots.h",
+        "port/cmake/Eng1Sources.cmake",
+        "port/cmake/Eng1InitProbe.cmake",
+        "port/cmake/eng1_sources.py",
+        "port/instrumentation/capture_eng1_init.py",
+        "port/instrumentation/eng1_probe_driver.c",
+        "port/instrumentation/eng1_probe_driver.h",
+        "port/instrumentation/eng1_diag_traps.c",
+        "port/instrumentation/eng1_gap_object.py",
+        "port/compat/n2/forced.h",
+        "port/instrumentation/bring_up_eng1.py"
       ],
       "receipts": [
         {
@@ -50,7 +62,7 @@
           "limits": "Timed snapshots used distinct animation states and forced termination. This records neither a sealed startup handoff nor current execution authorization."
         }
       ],
-      "port_gap": "Native TITLE export return, menu and Exit are measured. Original-live, timed dispatch and engine switches remain open.",
+      "port_gap": "Native TITLE export return, menu, Exit and canonical switch request are measured. The isolated ENG1 probe exercises overlays and measures ordered initialization stops. The first completed frame and the original-live comparison remain open.",
       "next_gate": "Compare a declared TITLE handoff and ordered service effects through the normal native startup path."
     },
     "timing": {
@@ -77,7 +89,7 @@
           "limits": "Clock, CD helper and export boundaries use controlled endpoints."
         }
       ],
-      "port_gap": "The native probe drives direct unflagged calls and advances audio by 33 ms. The production timed scheduler remains open.",
+      "port_gap": "The native host drives direct unflagged calls at a 33 ms quantum. Flagged catch-up and native clock resets remain open.",
       "next_gate": "Compare both flagged and unflagged dispatches with clock resets and the same recorded clock inputs."
     },
     "input": {
@@ -88,7 +100,10 @@
         "src/pc/host_psx_shim_041a0.c",
         "port/title_host.c",
         "port/instrumentation/startup_probe.c",
-        "src/pc/host_input_packet_storage.c"
+        "src/pc/host_input_packet_storage.c",
+        "port/window_video.c",
+        "port/window_video.h",
+        "port/compat/host_units.py"
       ],
       "receipts": [
         {
@@ -104,7 +119,7 @@
           "limits": "The sampler and COM effects are controlled. Normal message-loop and real devices remain open."
         }
       ],
-      "port_gap": "Native canonical packet delivery has a repeatable menu script. Physical device mapping and the direct-poll path remain open.",
+      "port_gap": "SDL keyboard events reach the canonical keyboard collector and warm packet dispatch. Joystick and catch-up sampling remain open.",
       "next_gate": "Exercise both sampling sites with held inputs, release gating and skipped presentations."
     },
     "rng": {
@@ -153,7 +168,9 @@
         "port/instrumentation/startup_probe.c",
         "port/asset_archive.h",
         "src/pc/archive_scratch_storage.c",
-        "src/pc/host_source_backing_storage.c"
+        "src/pc/host_source_backing_storage.c",
+        "src/pc/host_file_open_close.c",
+        "src/pc/host_sector_io.c"
       ],
       "receipts": [
         {
@@ -184,7 +201,8 @@
         "port/indexed_texture.h",
         "port/title_host.c",
         "src/pc/host_gpu_storage.c",
-        "src/pc/host_raster_0c2e0.c"
+        "src/pc/host_raster_0c2e0.c",
+        "src/pc/host_mode_packet.c"
       ],
       "receipts": [
         {
@@ -217,7 +235,12 @@
         "dropin_renderer/README.md",
         "src/pc/display_mode_transition.cpp",
         "port/cpu_video.c",
-        "port/instrumentation/capture_title.py"
+        "port/instrumentation/capture_title.py",
+        "port/window_video.c",
+        "port/window_video.h",
+        "port/cpu_video.h",
+        "src/pc/host_graphics_06440.cpp",
+        "src/pc/host_movie_05350.cpp"
       ],
       "receipts": [
         {
@@ -233,7 +256,7 @@
           "limits": "Synthetic modules only. Window, actual devices and original post-entry execution were outside scope."
         }
       ],
-      "port_gap": "Native headless menu PNG and RGB palette agree across four runs. Window presentation and display restoration remain open.",
+      "port_gap": "Native headless menu and SDL window client images agree at integer scale. Display restoration and resize cases remain open.",
       "next_gate": "Compare issues and returns within the presenting bracket and keep image hashes diagnostic."
     },
     "audio_media": {
@@ -247,7 +270,10 @@
         "port/title_host.c",
         "src/pc/host_libsnd_storage.c",
         "src/pc/host_psx_storage.c",
-        "src/pc/host_sound_decoder.c"
+        "src/pc/host_sound_decoder.c",
+        "port/native_cd.c",
+        "port/native_cd.h",
+        "src/pc/host_cd_startup.c"
       ],
       "receipts": [
         {
@@ -269,7 +295,7 @@
           "limits": "Static protocol evidence. Codec scheduling, live device effects and audiovisual output remain open."
         }
       ],
-      "port_gap": "Native ESF decoding and SDL software streams drive menu audio status. Optical media, physical playback, ETV decoding and output comparison remain open.",
+      "port_gap": "Native ESF streams and read-only original CD sectors feed SDL playback. PCM comparison, optical drives and ETV decoding remain open.",
       "next_gate": "Compare ordered request and status effects separately from optional PCM and movie image comparisons."
     },
     "profile_save": {
@@ -315,23 +341,23 @@
     "evidence/movie_callback_protocol_2026_10_11.json": "e107d0ae262d3e63be77c89d2025f5dba1bc3d5b03070538aa5a7f3b62bb4ab4",
     "evidence/title_behavioral_runtime.json": "9f5d78e00dacc755245dced52af7cd3f434899b8e6609e0f590b6359ed7e4e37",
     "evidence/title_password_data.json": "bcf404094e42a734985c7452ce90c0e4d389b80a0e6770c32a57358aba58ac43",
-    "port/CMakeLists.txt": "2b3c21d9bccb3aa44932edbc246293d267016a7f13d3a976366b7ebfcb62860e",
+    "port/CMakeLists.txt": "6278665ab6e227f248902f5ae27aca364e175cfebe5eac8726c14d64db244745",
     "port/asset_archive.c": "47cc4fcb6aa3c1d952349f51316e463ac5d7d8d8f814575d48396fe881d4439b",
     "port/asset_archive.h": "be0e13eeae16e7322afb931a16655a71ba1a0c18cb2d7e4eb66accf55fb34ceb",
-    "port/audio_bank.c": "98a9dde2c9636d343a752513125e23ab4737caca0ecccdabfe5f3929e460fd1b",
-    "port/compat/host_units.py": "3dd4aa045182dc98e8719b7c0653921cd37fc5dbed6d8726e42bb05a13574275",
-    "port/compat/raster_unit.py": "1657ac2f9fe1e6638e6617f6b0c924739f90ba4f68ffbf052809f2645ed1e8b6",
+    "port/audio_bank.c": "9d19eb80cd5ec86eb1d2753ff929b75c7f8cce56b961b9b313b098309f8f543e",
+    "port/compat/host_units.py": "1d0b1565245cde918a33fc446e4965cfe0d937e13cc78359698aadb8f4b74758",
+    "port/compat/raster_unit.py": "934a6fda98a345beb921bfb2a2ca05671c962275362ad913abf162f451d79410",
     "port/compat/title_card_io.h": "0268300820f96e89be900ab51d81e038ff8b72b321a13a0a849efa53c3cb2ff4",
     "port/compat/title_unit.py": "5918b972abbc878fe66a33b79bd0bf203226cc95605105e8de8cf7248bedc594",
-    "port/cpu_video.c": "dae09abce2fdc3e1c0864a0862c8603226ce638a22325923be941a7aab4cd167",
-    "port/host_context.c": "bb271e1411dd565c65126e05106b6fbe262f14e556b9b564ec9ddffce1d1503f",
+    "port/cpu_video.c": "c6a73998b63cb5a91a68a2822f2976a3173108550e23b1b9e40c9aafd01245ee",
+    "port/host_context.c": "b2d18f4135725a3e0f69f1b2adbbf405d6bd6ba1cc17ceea00b3c354602b71e8",
     "port/indexed_texture.h": "7b83e91d4f0228263d3d62e77d166f31f067af4dac22fdde3a03cdbf3250b82b",
-    "port/instrumentation/capture_title.py": "48328e3fe3eaac7539ae516f10f408f15d05cf50e62ae482e897e55076563187",
+    "port/instrumentation/capture_title.py": "d557313f8d2226da9ac909afe6b461e8b2690861a6307063ab899837436f54b8",
     "port/instrumentation/replay.py": "018fd5ccdbe9e1f505ad13356202735c81798f1b377927c3eb6359559ff7218a",
     "port/instrumentation/replay_state.c": "eec65258130220d9d0663ba48726d2b668b514478f10d8b38cbc0d6e3a7fc551",
     "port/instrumentation/replay_state.h": "9f677a7106fcbeffb2ebb9b6b47f157349d82f3be98d6020e4325c806e6668e6",
-    "port/instrumentation/startup_probe.c": "ba4d134292d60683fc8335975a172d01b744adb7f0e9fb6e880995f91e5a82a7",
-    "port/title_host.c": "ec94d1543a2a24b9f305e46685eaf9cea12dd9ed93f269503aae0a22ad4e9c4f",
+    "port/instrumentation/startup_probe.c": "c6aeb215d912f5855076ad500e84b8cc4a3abc6db06b3e1e7059f696cee25843",
+    "port/title_host.c": "6a61d3ca6df77551ce14a383fa3fd9802f4b89907f77892bdf5dfe42df8a0a46",
     "renderer_contract/evidence/bootstrap_order.json": "ff1237e664d6779b400ec25dd9b7585f4db044bcf7a4c66888ac2fee08336832",
     "renderer_contract/evidence/composition_raster_phase20_replay.json": "0c55700a5dbaf3eea2a239758e1274eb2fc054172144bfb1cc758666768f67f7",
     "renderer_contract/evidence/eng1_resource_closure.json": "8ceb9c0d21bae16e290e2dcf006a917dc40c2de94f764b68035b1f3071f14712",
@@ -365,7 +391,7 @@
     "src/pc/host_movie_player_03140.cpp": "77556122072a6937b8187c9c48dbbe369e12b2fb38042782ad0ca59519fe133f",
     "src/pc/host_psx_shim_041a0.c": "c0247b8c7b9ba283cd056ea68609405a09ca91c7d4514a5990c9a1de1580e351",
     "src/pc/host_psx_storage.c": "baa0c13135bbcc0fb56e176ec59c6c72b21de896aaef14da321cf53d115656a9",
-    "src/pc/host_raster_0c2e0.c": "854c8ea7137f9e22b027da98bc315fe464752958edc6ce777b7e1c25bea85393",
+    "src/pc/host_raster_0c2e0.c": "e493d1fc6feaf4649e73812aa722f35f6e3dd860cd5c98fc34cb12e085595996",
     "src/pc/host_registry_04b10.c": "d3eebc32e3e3f293a9863e6210be01271992d547a984faee36ca8f4d4a67daa3",
     "src/pc/host_sound_channels.cpp": "149301a9fc599e10d2020d3f6c01fca764822b2b3ccaf1b59181d34688357985",
     "src/pc/host_sound_decoder.c": "b7ffbc16ef332706736df410188a1af478f5cca29ad029799e8adbcb9d8a99b8",
@@ -375,6 +401,29 @@
     "src/shared/engine_dispatch.c": "f5cf7440a83100a4c27f9a3f1b91ccc58fe84de9073af0b1bb2b95245ed7b668",
     "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
     "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
-    "src/shared/resource_readiness.c": "d431881a13b544a3e9bc9b4b799f680d47d079927b5834076b52e3592ba69c07"
+    "src/shared/resource_readiness.c": "d431881a13b544a3e9bc9b4b799f680d47d079927b5834076b52e3592ba69c07",
+    "port/cpu_video.h": "8af28ac0a2a93e0e0499e11008b664bbdf8085713639da1889572499316bd7dc",
+    "port/instrumentation/traced_slots.c": "3bebfd9501b06ceedec467ea4bafb369c4f40438ba60ee7715b0d6fa676a5a0e",
+    "port/instrumentation/traced_slots.h": "d25e2111e47181cb559a46f4cf6efba73d36622aa3235ae7e177e714470ca8b4",
+    "port/native_cd.c": "cf617e5079966aff62f1de8733e7c9f9fcb4453bd671539ebf9e078b64c9b107",
+    "port/native_cd.h": "ac12e19803735345ab9703b2835a46c989c6022935ef14d7109134c30f12db13",
+    "port/window_video.c": "ab875b83ff215d9bd07707ed252396875ab3a08bb1ec423581568cfbdd89cb08",
+    "port/window_video.h": "550501884f7489748c5d354c3645f9d56c3e1b6694b964bd571adada91be0080",
+    "src/pc/host_cd_startup.c": "0c39c6212f6e5357bc9e673fbde117c1d49d14c3654985021be2dcd883eac950",
+    "port/cmake/Eng1InitProbe.cmake": "53a1a8deb6640c2026bd9c8cc277ef73c39114afe9ed695bc203a5ae864bfbfc",
+    "port/cmake/Eng1Sources.cmake": "2a044282f39db23e3ef3ad16b18f1cc7855c1535dde7f95b09700639bac959bf",
+    "port/cmake/eng1_sources.py": "fc5c1b504fa927738cdb346faf3812ba1a8fd05abece73d6a5403669ebf18096",
+    "port/instrumentation/capture_eng1_init.py": "8ab23c50b7695140ad65fb0f798f547f4a75aa52046415cd77658bbb74df50f6",
+    "port/instrumentation/eng1_diag_traps.c": "3a815eb5897c9da6343e38b4cccee45cabdca5476730746c0e30f88b2e0fcf0f",
+    "port/instrumentation/eng1_gap_object.py": "0668925ce121803c965ab76331e26308e9a2bfad76fbbce482ee9bf460ae839e",
+    "port/instrumentation/eng1_probe_driver.c": "6c1b9df1abed3da6dc4dfc46d7d4bcecaaac08f8b52e35a4f7d35fff89c9d078",
+    "port/instrumentation/eng1_probe_driver.h": "bfaa8b768fcf522425df8b1a27e6c589a1ed80bb88ee270b8b17fbe3eaf0fc27",
+    "port/compat/n2/forced.h": "2db0fb113d4571111c277c6bbbe704d387c1f6b51b18f0c096bcee905e795676",
+    "port/instrumentation/bring_up_eng1.py": "81f91ed797d51d1135a8a547819fa1c3cebe611ee9db5fffd822ca5334de8846",
+    "src/pc/host_file_open_close.c": "bbe72d80de324943b3d05e4dfeeb77f9b5a3931c9ae1841afe8350c98223c749",
+    "src/pc/host_sector_io.c": "58015138be5dada683de04342cb4970f43c0d14ebd6045af2de61a87a9d11dd7",
+    "src/pc/host_graphics_06440.cpp": "443365f060c284b1b6585749acefac9be3320b6c0ce4ad24d05f64b5e924e2b0",
+    "src/pc/host_movie_05350.cpp": "86696e83dac3a5883b2a84ed9488b2745a3b362547d8fc3f9dcbf8ccc5aaea65",
+    "src/pc/host_mode_packet.c": "ee2cc748de687792a1f20ac13061ddbe86f6fd4583e7477fd9ded2c5131c4236"
   }
 }

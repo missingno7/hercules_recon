@@ -2,11 +2,15 @@
 #include "replay_state.h"
 #include "../cpu_video.h"
 #include "../indexed_texture.h"
+#include "../window_video.h"
 #include "../../src/title/title_proc.h"
 #include "hercules_packets.h"
 
 #include <windows.h>
 #include <bcrypt.h>
+#ifdef HERCULES_TRACE_ENG1
+#include "../../src/pc/host_warm_delivery.h"
+#endif
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,16 +18,22 @@
 
 extern TitleProc g_29e18[16];
 extern void title_07510(TitleProc *);
+extern void title_0f460(TitleProc *);
 extern int g_2a07c, g_2a038, g_2a068;
 extern unsigned int g_2a030;
 
-static long menu_phase(void)
+static long process_phase(void (*callback)(TitleProc *))
 {
     size_t i;
     for (i = 0; i < sizeof(g_29e18) / sizeof(g_29e18[0]); ++i)
-        if (g_29e18[i].fn_00 == title_07510)
+        if (g_29e18[i].fn_00 == callback)
             return (long)g_29e18[i].state_04;
     return -1;
+}
+
+static long menu_phase(void)
+{
+    return process_phase(title_07510);
 }
 
 bool probe_menu_interactive(void)
@@ -45,6 +55,73 @@ unsigned long probe_script_input(void)
     return previous;
 }
 
+static unsigned int password_steps;
+
+bool probe_passwords_visible(void)
+{
+    return password_steps >= 14 && process_phase(title_0f460) == 1;
+}
+
+static void push_key(SDL_Scancode key, bool down)
+{
+    SDL_Event event = {0};
+    event.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+    event.key.scancode = key;
+    event.key.down = down;
+    if (!SDL_PushEvent(&event)) {
+        fprintf(stderr, "TITLE probe: SDL input event: %s\n", SDL_GetError());
+        exit(1);
+    }
+    printf("{\"event\":{\"kind\":\"call\",\"site\":\"input.script_key\",\"depth\":0,"
+           "\"args\":[[\"u32\",%u],[\"bool\",%s]],\"results\":[]}}\n", (unsigned int)key, down ? "true" : "false");
+}
+
+void probe_walk_controls(void)
+{
+    static SDL_Scancode held;
+    static enum { enter_menu, choose_passwords, leave_passwords, choose_start, wait_handoff } stage;
+
+    if (process_phase(title_0f460) == 1)
+        ++password_steps;
+    if (held) {
+        push_key(held, false);
+        held = SDL_SCANCODE_UNKNOWN;
+        return;
+    }
+    switch (stage) {
+    case enter_menu:
+        if (menu_phase() == 2) {
+            held = g_2a07c == 2 ? SDL_SCANCODE_DOWN : SDL_SCANCODE_RETURN;
+            if (held == SDL_SCANCODE_DOWN)
+                stage = choose_passwords;
+        }
+        break;
+    case choose_passwords:
+        if (probe_menu_interactive() && g_2a030 == 1) {
+            held = SDL_SCANCODE_RETURN;
+            stage = leave_passwords;
+        }
+        break;
+    case leave_passwords:
+        if (probe_passwords_visible()) {
+            held = SDL_SCANCODE_ESCAPE;
+            stage = choose_start;
+        }
+        break;
+    case choose_start:
+        if (process_phase(title_0f460) < 0 && probe_menu_interactive()) {
+            held = g_2a030 == 0 ? SDL_SCANCODE_RETURN : SDL_SCANCODE_UP;
+            if (held == SDL_SCANCODE_RETURN)
+                stage = wait_handoff;
+        }
+        break;
+    case wait_handoff:
+        break;
+    }
+    if (held)
+        push_key(held, true);
+}
+
 void probe_report_input(unsigned long mask)
 {
     printf("{\"event\":{\"kind\":\"input\",\"site\":\"input.packet_sample\",\"depth\":1,\"mask\":%lu}}\n", mask);
@@ -59,6 +136,21 @@ static void print_archive_id(const char *path)
         putchar(digits[byte >> 4]);
         putchar(digits[byte & 15]);
     }
+}
+
+void probe_report_engine(const char *site, const char *path, const char *suffix)
+{
+    printf("{\"event\":{\"kind\":\"call\",\"site\":\"%s\",\"depth\":0,\"args\":[[\"id\",\"path", site);
+    if (path && *path) {
+        putchar('.');
+        print_archive_id(path);
+    }
+    fputs("\"],[\"id\",\"path", stdout);
+    if (suffix && *suffix) {
+        putchar('.');
+        print_archive_id(suffix);
+    }
+    puts("\"]],\"results\":[]}}");
 }
 
 void probe_report_sync(const char *prefix, const char *suffix, unsigned long requested, int result)
@@ -78,15 +170,15 @@ static int hash_bytes(void *sink, const void *bytes, size_t count)
     return BCryptHashData((BCRYPT_HASH_HANDLE)sink, (PUCHAR)bytes, (ULONG)count, 0) >= 0;
 }
 
-void probe_report_state(const ResourceCallbackContext *context,
-                        const unsigned char pad[4], const char *boundary)
+static void report_module_state(const ResourceCallbackContext *context,
+                                const unsigned char *pad, const char *boundary, bool eng1)
 {
-    const struct replay_field fields[] = {
-        {"engine.module", REPLAY_ID, 0, "title"},
+    struct replay_field fields[] = {
+        {"engine.module", REPLAY_ID, 0, eng1 ? "eng1" : "title"},
         {"engine.tick", REPLAY_U32, context->tick_038, NULL},
-        {"input.packet_buttons_active_low", REPLAY_U16, pad[2] | (pad[3] << 8), NULL},
-        {"input.packet_status", REPLAY_U8, pad[0], NULL},
-        {"input.packet_type", REPLAY_U8, pad[1], NULL},
+        {"input.packet_buttons_active_low", REPLAY_U16, pad ? pad[2] | (pad[3] << 8) : 0, NULL},
+        {"input.packet_status", REPLAY_U8, pad ? pad[0] : 0, NULL},
+        {"input.packet_type", REPLAY_U8, pad ? pad[1] : 0, NULL},
         {"resource.blocked", REPLAY_U8, context->blocked_0df, NULL},
         {"resource.countdown", REPLAY_U32, context->countdown_0bc, NULL},
         {"resource.mode", REPLAY_U16, context->mode_09c, NULL},
@@ -98,15 +190,22 @@ void probe_report_state(const ResourceCallbackContext *context,
         {"rng.host.shared_second", REPLAY_U32, context->unknown_04c, NULL},
         {"title.menu.highlight", REPLAY_U32, g_2a030, NULL},
         {"title.menu.idle_ticks", REPLAY_I32, g_2a038, NULL},
-        {"title.menu.phase", REPLAY_I32, menu_phase(), NULL},
+        {"title.menu.phase", REPLAY_I32, eng1 ? -1 : menu_phase(), NULL},
         {"title.menu.subphase", REPLAY_I32, g_2a07c, NULL},
     };
-    const size_t field_count = sizeof(fields) / sizeof(fields[0]);
+    size_t field_count = sizeof(fields) / sizeof(fields[0]);
     BCRYPT_ALG_HANDLE algorithm = NULL;
     BCRYPT_HASH_HANDLE hash = NULL;
     unsigned char digest[32];
     size_t i;
     int success = 0;
+
+    if (eng1)
+        field_count -= 4; /* TITLE process and menu state */
+    if (!pad) {
+        memmove(fields + 2, fields + 5, (field_count - 5) * sizeof(fields[0]));
+        field_count -= 3;
+    }
 
     if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, NULL, 0) >= 0 &&
         BCryptCreateHash(algorithm, &hash, NULL, 0, NULL, 0, 0) >= 0 &&
@@ -138,6 +237,22 @@ void probe_report_state(const ResourceCallbackContext *context,
     puts("}}");
 }
 
+void probe_report_state(const ResourceCallbackContext *context,
+                        const unsigned char pad[4], const char *boundary)
+{
+    report_module_state(context, pad, boundary, false);
+}
+
+#ifdef HERCULES_TRACE_ENG1
+void probe_report_eng1_frame_state(const ResourceCallbackContext *context)
+{
+    const HostInputPacketPrefix *packet = g_host_input_packet_68e78c;
+    const unsigned char *pad = packet && packet->byte_000 == 0 && packet->byte_001 == 0x40
+        ? (const unsigned char *)packet : NULL;
+    report_module_state(context, pad, "eng1_frame_state", true);
+}
+#endif
+
 static void print_hex(const unsigned char *data, size_t count)
 {
     static const char digits[] = "0123456789abcdef";
@@ -146,6 +261,28 @@ static void print_hex(const unsigned char *data, size_t count)
         putchar(digits[data[i] >> 4]);
         putchar(digits[data[i] & 15]);
     }
+}
+
+void probe_report_window(const char *boundary)
+{
+    SDL_Surface *surface = window_video_readback();
+    SDL_IOStream *output = SDL_IOFromDynamicMem();
+    const unsigned char *bytes;
+    Sint64 length;
+
+    if (!surface || !output || !SDL_SavePNG_IO(surface, output, false)) {
+        fprintf(stderr, "TITLE probe: window readback: %s\n", SDL_GetError());
+        exit(1);
+    }
+    length = SDL_TellIO(output);
+    bytes = SDL_GetPointerProperty(SDL_GetIOProperties(output), SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER, NULL);
+    if (!bytes || length <= 0 || length > 16 * 1024 * 1024)
+        exit(1);
+    printf("{\"window_boundary\":\"%s\",\"window_png\":\"", boundary);
+    print_hex(bytes, (size_t)length);
+    puts("\"}");
+    SDL_DestroySurface(surface);
+    SDL_CloseIO(output);
 }
 
 void probe_report_frame(const char *boundary)

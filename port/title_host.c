@@ -1,8 +1,13 @@
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>
+#ifdef HERCULES_TRACE_ENG1
+#include "instrumentation/eng1_probe_driver.h"
+#include "../src/pc/host_engine_cells.h"
+#endif
 #include <SDL3/SDL_main.h>
 
 #include <stdint.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +18,7 @@
 #include "hercules_host_abi.h"
 #include "indexed_texture.h"
 #include "cpu_video.h"
+#include "window_video.h"
 #include "hercules_state.h"
 
 typedef int (__cdecl *TitleSlot)();
@@ -39,13 +45,18 @@ extern unsigned long __cdecl host_sequence_next(int); /* EXE 0xac10 */
 extern void __cdecl host_resource_reset_10760(unsigned long);
 extern void __cdecl host_01bd0(short, short, int, int, short);
 extern void __cdecl host_01d00(void);
+extern void __cdecl host_01d30(void);
+extern long __cdecl host_01dd0(int);
+extern void __cdecl host_01e90(void);
 extern void __cdecl host_01f50(void);
 extern void __cdecl host_01d80(void);
 extern int __cdecl host_01ee0(void);
 extern void __cdecl host_041a0(void);
 extern unsigned long __cdecl host_04260(unsigned long);
+extern unsigned long __cdecl host_04280(void);
 extern void __cdecl host_04240(void *);
 extern void __cdecl host_pair_frame_initialize(void *, void *);
+extern void __cdecl host_mode_packet_adapter(void *, unsigned long, unsigned long, unsigned long, unsigned long);
 extern int __cdecl host_frame_header_copy(const unsigned long *);
 extern int __cdecl host_frame_notify_zero(const void *, unsigned long, unsigned long, unsigned long);
 extern int __cdecl frame_chain_write(void *, unsigned long);
@@ -54,6 +65,7 @@ extern unsigned short __cdecl host_0a640(unsigned char *, int, int, int, int, in
 extern int __cdecl host_0a8f0(HostRect *, int, int);
 extern void __cdecl host_0ac40(void);
 extern void __cdecl host_0a4c0(unsigned char *, int, int, int);
+extern unsigned short __cdecl host_0a3a0(int, int);
 extern unsigned short __cdecl host_0a3f0(int, int, int, int);
 extern void __cdecl host_0b2f0(HostVector *);
 extern void __cdecl host_0b310(long *);
@@ -70,15 +82,21 @@ extern void __cdecl host_0b840(void);
 extern void __cdecl host_0b870(short *);
 extern void __cdecl host_0b880(HostMatrix *);
 extern void __cdecl host_0b8c0(HostVector *);
+extern void __cdecl host_0b8f0(HostMatrix *);
 extern void __cdecl host_0b920(void);
 extern void __cdecl host_0b970(long, long);
 extern void __cdecl host_0b990(long);
 extern void __cdecl host_callback_ac50(void *, void *);
 extern void __cdecl host_callback_42e0(unsigned long);
 extern void __cdecl host_packet_command_0a570(void *);
+extern void __cdecl host_packet_command_0a580(void *);
 extern void __cdecl host_packet_command_0a5d0(void *);
 extern void __cdecl host_01a00(int);
+extern void __cdecl host_015d0(void);
+extern void __cdecl host_01610(void);
+extern int __cdecl host_016b0(unsigned char *);
 extern void __cdecl host_017d0(unsigned char, unsigned char);
+extern void __cdecl host_018f0(unsigned char, unsigned char);
 extern void __cdecl host_01b90(int);
 extern void __cdecl host_music_apply_1000(void);
 extern void __cdecl host_music_set_bases_10b0(unsigned long, unsigned long);
@@ -87,6 +105,7 @@ extern int __cdecl host_sfx_load_1330(unsigned int, unsigned int);
 extern int __cdecl host_0c0f0(int);
 extern void __cdecl host_0c0e0(short, long *);
 extern void __cdecl host_0c200(short, short);
+extern void __cdecl host_0c220(int);
 extern short __cdecl host_0bf20(short, short, short, short, short, short, short);
 extern short __cdecl host_0c160(short, short, short);
 extern short __cdecl host_0c1c0(short, short *, short *);
@@ -95,18 +114,38 @@ extern void __cdecl host_input_packets_initialize_4180(void);
 extern void __cdecl host_input_set_last_state_7f10(unsigned long, unsigned long);
 extern void __cdecl host_set_config_apply_guard_5750(unsigned long);
 extern void (__cdecl * __cdecl host_set_callback_one(void (__cdecl *)(void)))(void);
+extern void (__cdecl * __cdecl host_set_callback_zero(void (__cdecl *)(void)))(void);
 extern int __cdecl host_return_one(void);
+extern int __cdecl identity_value(int);
+extern long __cdecl host_0bcd0(long, long);
+extern HostMatrix *__cdecl host_0bb00(HostSVector *, HostMatrix *);
+extern HostMatrix *__cdecl host_0bc30(HostMatrix *, HostVector *);
+extern void __cdecl host_sound_bank_initialize_f3d0(unsigned int);
+extern void __cdecl cleanup_native_f710(unsigned int);
+extern short __cdecl host_0c140(short);
+extern void __cdecl host_04b10(int, int);
+extern long __cdecl host_packed_code_04bc0(long);
+extern int __cdecl host_service_4040(const char *, const char *);
+extern unsigned long __cdecl native_input_collect(void);
+extern char g_host_engine_path_91bbd8[1024];
 extern unsigned char g_host_setup_input_buffer1_7a2a40[];
 extern short *g_exe_4361cc;
 void bind_host_context(ResourceCallbackContext *, void *, unsigned long);
 void initialize_headless_audio(void);
 void advance_headless_audio(unsigned int);
+bool open_native_audio_device(void);
+bool mount_native_cd(const char *cue_path);
+void close_native_audio_device(void);
 void __cdecl cleanup_native_9e10(void);
 extern void __cdecl cleanup_native_ff40(int);
 extern unsigned char g_fatal_entered;
+extern void *__cdecl shrink_relocate(void *, unsigned long, unsigned long, unsigned long);
+extern long __cdecl host_sector_seek(unsigned long);
+extern size_t __cdecl host_sector_read(void *, unsigned long);
 extern int __cdecl cleanup_native_4b50(int);
 extern void __cdecl cleanup_native_4be0(void);
 bool register_native_packet_regions(void);
+bool host_stack_contains(const void *destination, size_t bytes);
 
 enum { arena_bytes = 0x300000, unsupported_service_exit = 2 };
 
@@ -122,10 +161,22 @@ static ResourceCallbackContext *const context = &g_resource_context_storage;
 static unsigned char *const arena = g_host_source_arena;
 static const char *asset_root;
 static TitleEngineInterface host_table;
+static bool windowed;
 
 #ifdef HERCULES_TRACE_BOOT
 #include "instrumentation/startup_probe.h"
+#include "instrumentation/traced_slots.h"
 static unsigned long scripted_mask;
+static bool script_walk;
+#ifdef HERCULES_TRACE_ENG1
+static bool eng1_active;
+static unsigned long eng1_frame_watermark;
+static int eng1_probe_level = -1;
+void *g_host_engine_source_table_cell_365a0;
+BYTE g_host_engine_call_flag_7a01fc;
+extern void __cdecl host_engine_dispatch_5ec0(void);
+#endif
+static bool script_exit;
 #define BOOT_TRACE(...) fprintf(stderr, __VA_ARGS__)
 #define REPORT_STATE(boundary) probe_report_state(context, g_host_setup_input_buffer1_7a2a40, boundary)
 #else
@@ -221,10 +272,22 @@ static void check_resource_name(const char *prefix, const char *suffix)
         stop_host("archive path", "resource name exceeds the port buffer", 1);
 }
 
-static void check_arena_span(uintptr_t destination, size_t bytes)
+static int __cdecl open_title_resource(const char *prefix, const char *suffix)
+{
+    /* EXE 0x3c50, host_file_open_close.c, with SDL archive backing. */
+    check_resource_name(prefix, suffix);
+    return host_file_open_only(prefix, suffix);
+}
+
+static bool arena_contains(uintptr_t destination, size_t bytes)
 {
     uintptr_t offset = destination - (uintptr_t)arena;
-    if (offset > arena_bytes || bytes > arena_bytes - offset)
+    return offset <= arena_bytes && bytes <= arena_bytes - offset;
+}
+
+static void check_arena_span(uintptr_t destination, size_t bytes)
+{
+    if (!arena_contains(destination, bytes))
         stop_host("archive read", "destination outside the TITLE arena", 1);
 }
 
@@ -234,7 +297,10 @@ static int __cdecl load_title_resource(const char *prefix, const char *suffix, v
     /* EXE 0x3b50, host_file_callbacks.c. The provider keeps the native
      * request-size result on a short archive member. */
     check_resource_name(prefix, suffix);
-    check_arena_span((uintptr_t)destination, requested);
+    /* ENG1 dispatch_local_1f750 (0x1f750) first reads the eight-byte file
+     * header into its stack frame, then requests the payload into the arena. */
+    if (!arena_contains((uintptr_t)destination, requested) && !host_stack_contains(destination, requested))
+        stop_host("archive read", "destination outside the arena or writable caller stack", 1);
     BOOT_TRACE("TITLE archive read (+0x068): %s%s (request %lu)\n", prefix, suffix, requested);
     result = (int)host_file_sync(prefix, suffix, destination, requested);
 #ifdef HERCULES_TRACE_BOOT
@@ -264,22 +330,48 @@ static int __cdecl title_resource_length(const char *prefix, const char *suffix)
     return (int)resource_file_length(prefix, suffix);
 }
 
+unsigned long __cdecl host_input_sample_7c50(int device)
+{
+    (void)device;
+    stop_host("SDL input", "joystick configuration has no SDL device adapter", unsupported_service_exit);
+}
+
 unsigned long __cdecl host_input_collect_8040(void)
 {
-    /* EXE 0x8040 (host_input.c). The headless device supplies a neutral mask. */
-    SDL_PumpEvents();
+    unsigned long mask;
+    /* EXE 0x8040 is called by BCF0 before its packet write, audio poll
+     * and two callbacks. Its Win32 key provider now queries SDL events. */
+    window_video_events();
+    mask = native_input_collect();
 #ifdef HERCULES_TRACE_BOOT
-    probe_report_input(scripted_mask);
-    return scripted_mask;
-#else
-    return 0;
+    if (script_exit)
+        mask = scripted_mask;
+    probe_report_input(mask);
 #endif
+    return mask;
 }
 
 static int __cdecl original_empty_callback(void)
 {
     empty_host_callback(); /* EXE 0xbe30, shared by several original slots. */
     return 0; /* EAX ignored by title_1d380. */
+}
+
+static bool upload_rect_supported(const HERC_TEX_RECT16 *rect)
+{
+    renderer_u32 last_byte;
+    int right = rect->x + rect->width;
+    int bottom = rect->y + rect->height;
+
+    if (herc_tex_rect_supported(rect))
+        return true;
+    /* A710's cold-panel upload starts at y=512 and fills the last two
+     * pages. The high-entry mapping is latched, as documented by
+     * renderer_contract/texture_producer_domains.md. */
+    return rect->x >= 0 && rect->width > 0 && rect->height > 0 &&
+           rect->y >= 512 && right <= 1024 && bottom <= 1024 &&
+           herc_tex_upload_high_y_byte_address((short)(right - 1), (short)(bottom - 1), 1, &last_byte) &&
+           last_byte - HERC_TEX_MAP_BASE < sizeof(g_host_vram);
 }
 
 static int __cdecl upload_title_rect(int rect_address, int pixels)
@@ -290,7 +382,7 @@ static int __cdecl upload_title_rect(int rect_address, int pixels)
     unsigned long bytes;
 
     memcpy(&rect, (const void *)(uintptr_t)rect_address, sizeof(rect));
-    if (!herc_tex_rect_supported(&rect))
+    if (!upload_rect_supported(&rect))
         stop_host("texture upload slot 129 (+0x204)", "unsupported texture rectangle", unsupported_service_exit);
     bytes = (unsigned long)rect.width * rect.height * 2;
     if (offset > arena_bytes || bytes > arena_bytes - offset)
@@ -302,7 +394,8 @@ static int __cdecl upload_title_rect(int rect_address, int pixels)
     {
         uint32_t hash = UINT32_C(2166136261);
         size_t i;
-        for (i = 0; i < indexed_texture_bytes; ++i) {
+        size_t extent = rect.y >= 512 ? sizeof(g_host_vram) : indexed_texture_bytes;
+        for (i = 0; i < extent; ++i) {
             hash ^= indexed_vram[i];
             hash *= UINT32_C(16777619);
         }
@@ -325,7 +418,7 @@ static int __cdecl upload_title_page(unsigned char *pixels, int tp, int abr,
     /* EXE 0xa640, host_gpu_0a3a0.c. Low WORDs are rectangle coordinates,
      * while full DWORD arguments matter to the packed return. */
     HERC_TEX_RECT16 rect = {(short)x, (short)y, (short)width, (short)height};
-    if (!herc_tex_rect_supported(&rect))
+    if (!upload_rect_supported(&rect))
         stop_host("texture page slot 130 (+0x208)", "unsupported texture rectangle", unsupported_service_exit);
     check_arena_span((uintptr_t)pixels, (size_t)rect.width * rect.height * 2);
     return host_0a640(pixels, tp, abr, x, y, width, height);
@@ -371,9 +464,8 @@ static int __cdecl submit_title_frame(unsigned long *table)
 
 static int __cdecl apply_title_palette(int level, const char *path)
 {
-    if (!cpu_video_load_palette(level, path))
-        stop_host("palette slot 145 (+0x244)", "unavailable or unsupported palette resource",
-                  unsupported_service_exit);
+    extern void __cdecl host_05760(int, const char *);
+    host_05760(level, path); /* EXE 0x5760, host_movie_05350.cpp. */
     return 0; /* The original writer's caller ignores EAX. */
 }
 
@@ -410,6 +502,52 @@ static int __cdecl normal_title_exit(void)
     exit(0);
 }
 
+static int __cdecl request_title_engine(const char *prefix, const char *suffix)
+{
+#ifdef HERCULES_TRACE_BOOT
+    probe_report_engine("engine.switch_request", prefix, suffix);
+#endif
+    return host_service_4040(prefix, suffix); /* EXE 0x4040, host_engine_switch.c */
+}
+
+/* Host EngineSelect at 0x5b30 normalizes the request before resolution. */
+void __cdecl host_engine_resolve(void)
+{
+#ifdef HERCULES_TRACE_BOOT
+    probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
+    if (script_walk && SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng1\\release\\eng1.dll") == 0) {
+        probe_report_slot_trace();
+        REPORT_STATE("eng1_handoff");
+#ifdef HERCULES_TRACE_ENG1
+        /* EXE 0x5c10, host_engine_loader.c. Resume the active dispatcher
+         * with the resolved entry of the separate source-built image. */
+        g_host_engine_gate_91c460 = 0;
+        g_host_engine_entry_91c45c = eng1_probe_load();
+        if (!g_host_engine_entry_91c45c)
+            stop_host("ENG1 diagnostic load", SDL_GetError(), 1);
+        if (eng1_probe_level >= 0) {
+            /* A diagnostic level variant at the copied-context boundary.
+             * The regular scripted scenario keeps TITLE's selection. */
+            printf("{\"eng1_probe_level\":{\"title\":%u,\"forced\":%d}}\n",
+                   (unsigned int)context->unknown_000[0], eng1_probe_level);
+            context->unknown_000[0] = (unsigned char)eng1_probe_level;
+        }
+        eng1_frame_watermark = cpu_video_frames();
+        eng1_active = true;
+        return;
+#else
+        exit(0);
+#endif
+    }
+#endif
+    stop_host("native engine resolution", g_host_engine_path_91bbd8, unsupported_service_exit);
+}
+
+static void bind_opaque_slot(unsigned long *word, TitleSlot provider)
+{
+    memcpy(word, &provider, sizeof(provider));
+}
+
 static void initialize_title_host(void)
 {
     static const unsigned short input_defaults[] = {
@@ -432,49 +570,71 @@ static void initialize_title_host(void)
     host_table.data_010 = g_host_source_auxiliary;
     host_table.data_014 = g_exe_4361cc;
     host_table.slot_018 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
+    host_table.slot_01c = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_020 = load_title_resource_async;
     host_table.slot_024 = host_cancel_load; /* EXE 0x3ea0, host_file_callbacks.c */
     host_table.slot_028 = (TitleSlot)host_music_apply_1000; /* EXE 0x1000, host_music.c */
     host_table.slot_02c = (TitleSlot)host_file_progress; /* EXE 0x3f00, host_file_callbacks.c */
     host_table.slot_030 = host_frame_close_state; /* EXE 0x3d30, host_file_open_close.c */
     host_table.slot_034 = compact_title_pool;
+    host_table.slot_03c = (TitleSlot)host_01d30; /* EXE 0x01d30, host_psx_shim_01bd0.c */
     host_table.slot_040 = release_title_block;
+    host_table.slot_044 = (TitleSlot)bulk_free; /* EXE 0x47c0, host_pool_lifecycle_repaired.c */
     host_table.slot_048 = title_resource_length;
     host_table.slot_04c = (TitleSlot)host_01bd0; /* EXE 0x01bd0, host_psx_shim_01bd0.c */
     host_table.slot_050 = save_title_arena;
     host_table.slot_05c = reset_title_resources;
     host_table.slot_060 = reset_display_context;
+    host_table.slot_064 = request_title_engine;
     host_table.slot_068 = load_title_resource;
+    bind_opaque_slot(&host_table.unused_06c, (TitleSlot)host_016b0); /* EXE 0x16b0, host_sound_015d0.cpp */
     host_table.slot_070 = host_music_load_1110; /* EXE 0x1110, host_music.c */
     host_table.slot_074 = host_sfx_load_1330; /* EXE 0x1330, host_sfx.c */
     host_table.slot_078 = allocate_title_block;
+    bind_opaque_slot(&host_table.unused_080, open_title_resource); /* EXE 0x3c50, host_file_open_close.c */
     /* EXE 0x41a0, 0x4260, 0x4240: host_psx_shim_041a0.c. */
     host_table.slot_084 = (TitleSlot)host_041a0;
     host_table.slot_088 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_08c = (TitleSlot)host_01d80; /* EXE 0x01d80, host_psx_shim_01bd0.c */
     host_table.slot_094 = (TitleSlot)host_04260;
+    bind_opaque_slot(&host_table.unused_098, (TitleSlot)host_04280); /* EXE 0x4280, host_psx_shim_041a0.c */
+    bind_opaque_slot(&host_table.unused_09c, (TitleSlot)host_sector_read); /* EXE 0x3d00, host_sector_io.c */
+    bind_opaque_slot(&host_table.unused_0a0, (TitleSlot)shrink_relocate); /* EXE 0x4690, host_pool_shrink.c */
     host_table.slot_0a4 = reinitialize_title_pool;
     host_table.slot_0ac = host_01ee0; /* EXE 0x01ee0, host_psx_shim_01bd0.c */
+    host_table.slot_0b0 = (TitleSlot)host_01dd0; /* EXE 0x01dd0, host_psx_shim_01bd0.c */
+    host_table.slot_0b4 = (TitleSlot)host_01e90; /* EXE 0x01e90, host_psx_shim_01bd0.c */
     host_table.slot_0b8 = (TitleSlot)host_01b90; /* EXE 0x1b90, host_sound_015d0.cpp */
+    bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)host_sector_seek); /* EXE 0x3ce0, host_sector_io.c */
     host_table.slot_0c4 = (TitleSlot)host_music_set_bases_10b0; /* EXE 0x10b0, host_music.c */
     /* EXE 0x4300, 0xa4a0: host_frame_adapters.c. */
     host_table.slot_0c8 = (TitleSlot)host_pair_frame_initialize;
     host_table.slot_280 = (TitleSlot)host_frame_header_copy;
+    bind_opaque_slot(&host_table.unused_2ac, (TitleSlot)host_mode_packet_adapter); /* EXE 0xa540, host_mode_packet.c */
     host_table.slot_0cc = (TitleSlot)host_callback_42e0; /* EXE 0x42e0 */
     host_table.slot_0d0 = (TitleSlot)host_01a00; /* EXE 0x1a00, host_sound_015d0.cpp */
     host_table.slot_0d4 = (TitleSlot)host_017d0; /* EXE 0x17d0, host_sound_015d0.cpp */
+    host_table.slot_0d8 = (TitleSlot)host_018f0; /* EXE 0x18f0, host_sound_015d0.cpp */
+    host_table.slot_0dc = (TitleSlot)host_015d0; /* EXE 0x15d0, host_sound_015d0.cpp */
     host_table.slot_0e0 = (TitleSlot)host_04240;
+    host_table.slot_0e4 = (TitleSlot)host_01610; /* EXE 0x1610, host_sound_015d0.cpp */
     host_table.slot_0ec = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_0f0 = (TitleSlot)host_01f50; /* EXE 0x01f50, host_psx_shim_01bd0.c */
     host_table.slot_0f4 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
+    host_table.slot_0f8 = host_return_one; /* EXE 0xbd40, host_return_one.c */
+    host_table.slot_0fc = host_return_one;
+    host_table.slot_100 = host_return_one;
+    host_table.slot_104 = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_108 = (TitleSlot)host_callback_ac50; /* EXE 0xac50, host_callback_leaves.c */
     host_table.slot_140 = (TitleSlot)host_frame_notify_zero; /* EXE 0xac00, host_setup.c */
     host_table.slot_144 = (TitleSlot)frame_chain_write; /* EXE 0xac20, frame_chain_write.c */
     host_table.slot_164 = submit_title_frame; /* EXE 0xac60, renderer_contract/screen_ownership.md */
     host_table.slot_168 = (TitleSlot)host_0ac40; /* EXE 0xac40, host_gpu_0a3a0.c */
     host_table.slot_16c = host_zero_callback;
+    host_table.slot_170 = (TitleSlot)host_set_callback_zero; /* EXE 0xbda0, host_callback_protocol.c */
     host_table.slot_178 = original_empty_callback;
     host_table.slot_180 = original_empty_callback;
+    host_table.slot_184 = (TitleSlot)host_0bcd0; /* EXE 0xbcd0, host_gte_0b2f0.c */
     host_table.slot_18c = host_return_one; /* EXE 0xbd40, host_return_one.c */
     /* Each suffix below is the original EXE RVA, host_gte_0b2f0.c. */
     host_table.slot_190 = (TitleSlot)host_0b6b0;
@@ -485,6 +645,7 @@ static void initialize_title_host(void)
     host_table.slot_1a8 = (TitleSlot)host_0b920;
     host_table.slot_1ac = (TitleSlot)host_0b320;
     host_table.slot_1b0 = (TitleSlot)host_0b880;
+    bind_opaque_slot(&host_table.unused_1b4, (TitleSlot)host_0b8f0); /* EXE 0xb8f0, host_gte_0b2f0.c */
     host_table.slot_1b8 = (TitleSlot)host_0b8c0;
     host_table.slot_1bc = (TitleSlot)host_0b2f0;
     host_table.slot_1c0 = (TitleSlot)host_0b4a0;
@@ -493,21 +654,29 @@ static void initialize_title_host(void)
     host_table.slot_1d8 = (TitleSlot)host_0b570;
     host_table.slot_1e0 = (TitleSlot)host_0b310;
     host_table.slot_1e4 = (TitleSlot)host_0b870;
+    bind_opaque_slot(&host_table.unused_1e8, (TitleSlot)host_0a3a0); /* EXE 0xa3a0, host_gpu_0a3a0.c */
     host_table.slot_1f4 = pack_projection_page;
     host_table.slot_1f8 = original_empty_callback;
     host_table.slot_204 = upload_title_rect;
     host_table.slot_208 = upload_title_page;
     host_table.slot_20c = move_title_rect;
+    host_table.slot_210 = identity_value; /* EXE 0xbce0, exe_helpers.c */
     host_table.slot_224 = cleanup_native_4b50; /* EXE 0x4b50, host_restart_selector.c */
+    host_table.slot_22c = (TitleSlot)host_sound_bank_initialize_f3d0; /* EXE 0xf3d0, host_sound_bank.cpp */
+    host_table.slot_230 = (TitleSlot)cleanup_native_f710; /* EXE 0xf710, audio_bank_release.cpp */
     host_table.slot_234 = (TitleSlot)host_set_config_apply_guard_5750; /* EXE 0x5750, host_startup_guard.c */
     host_table.slot_238 = normal_title_exit;
     host_table.slot_23c = cpu_video_set_shade;
+    host_table.slot_240 = (TitleSlot)host_04b10; /* EXE 0x4b10, host_registry_04b10.c */
     host_table.slot_244 = apply_title_palette;
+    host_table.slot_248 = (TitleSlot)host_packed_code_04bc0; /* EXE 0x4bc0, host_packed_code.c */
     host_table.slot_24c = (TitleSlot)host_input_set_last_state_7f10; /* EXE 0x7f10, host_input.c */
     host_table.slot_250 = play_title_movie;
     host_table.slot_258 = (TitleSlot)host_warm_delivery_bcf0; /* EXE 0xbcf0, host_warm_delivery.cpp */
     host_table.slot_27c = host_zero_callback;
     host_table.slot_284 = (TitleSlot)host_enable_clear_callbacks; /* EXE 0xbdf0, host_callback_protocol.c */
+    host_table.slot_290 = (TitleSlot)host_0bb00; /* EXE 0xbb00, host_gte_0b2f0.c */
+    host_table.slot_294 = (TitleSlot)host_0bc30; /* EXE 0xbc30, host_gte_0b2f0.c */
     host_table.slot_298 = host_zero_callback;
     host_table.slot_29c = host_zero_callback;
     host_table.slot_2a0 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
@@ -515,16 +684,22 @@ static void initialize_title_host(void)
     host_table.slot_2b8 = (TitleSlot)host_0b970; /* EXE 0xb970, host_gte_0b2f0.c */
     host_table.slot_2bc = (TitleSlot)host_0b990; /* EXE 0xb990, host_gte_0b2f0.c */
     host_table.slot_2c8 = (TitleSlot)host_packet_command_0a570; /* EXE 0xa570, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2cc, (TitleSlot)host_packet_command_0a580); /* EXE 0xa580, packet_command_setters.c */
     host_table.slot_2e0 = (TitleSlot)host_packet_command_0a5d0; /* EXE 0xa5d0, packet_command_setters.c */
     host_table.slot_2ec = host_zero_callback;
     host_table.slot_300 = host_0c0f0; /* EXE 0xc0f0, host_libsnd_0bf20.c */
     host_table.slot_310 = (TitleSlot)host_0c0e0; /* EXE 0xc0e0, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_324, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_330 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_35c = (TitleSlot)host_0c200; /* EXE 0xc200, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_368, (TitleSlot)host_0c220); /* EXE 0xc220, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_36c, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_370 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_374 = (TitleSlot)host_0c1c0; /* EXE 0xc1c0, host_libsnd_0bf20.c */
+    host_table.slot_384 = (TitleSlot)host_0c140; /* EXE 0xc140, host_libsnd_0bf20.c */
     host_table.slot_388 = (TitleSlot)host_0bf20; /* EXE 0xbf20, host_libsnd_0bf20.c */
     host_table.slot_390 = (TitleSlot)host_0c160; /* EXE 0xc160, host_libsnd_0bf20.c */
+    host_table.slot_3d8 = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_3e0 = (TitleSlot)host_sequence_next;
     host_table.slot_3e4 = (TitleSlot)host_set_callback_one; /* EXE 0xbdd0, host_callback_protocol.c */
 
@@ -550,7 +725,9 @@ static void close_host(void)
 {
     cleanup_native_9e10();
     cleanup_native_ff40(1);
+    close_native_audio_device();
     asset_archive_close();
+    window_video_close();
     SDL_Quit();
 }
 
@@ -558,28 +735,65 @@ int main(int argc, char **argv)
 {
     unsigned long steps = 1;
     unsigned long step;
+    const char *cd_cue = NULL;
+    int arg;
 #ifdef HERCULES_TRACE_BOOT
-    bool script_exit = argc == 7 && strcmp(argv[6], "--script-exit") == 0;
     bool menu_reported = false;
-    if (script_exit)
-        --argc;
+    bool passwords_reported = false;
     setvbuf(stdout, NULL, _IONBF, 0);
     if (argc == 2 && strcmp(argv[1], "--renderer-fixture") == 0)
         return probe_renderer_fixture();
-    if (argc == 6 && strcmp(argv[4], "--steps") == 0) {
-        char *end;
-        steps = strtoul(argv[5], &end, 10);
-        if (*end || steps == 0 || steps > 10000)
-            stop_host("probe steps", "expected 1 through 10000", 1);
-        argc = 4;
-    }
 #endif
-    if (argc != 4 || strcmp(argv[1], "--headless") != 0 || strcmp(argv[2], "--assets") != 0) {
-        fputs("Usage: hercules_title_host --headless --assets <HERCULES directory>\n", stderr);
+    if (argc < 4 || (strcmp(argv[1], "--headless") != 0 && strcmp(argv[1], "--windowed") != 0) ||
+        strcmp(argv[2], "--assets") != 0) {
+        fputs("Usage: hercules_title_host (--headless | --windowed) --assets <HERCULES directory> [--cd-cue <disc.cue>]\n", stderr);
         return 1;
     }
+    windowed = strcmp(argv[1], "--windowed") == 0;
+    if (windowed)
+        steps = ULONG_MAX;
+    for (arg = 4; arg < argc; ++arg) {
+#ifdef HERCULES_TRACE_BOOT
+        if (strcmp(argv[arg], "--steps") == 0 && arg + 1 < argc) {
+            char *end;
+            steps = strtoul(argv[++arg], &end, 10);
+            if (*end || steps == 0 || steps > 10000)
+                stop_host("probe steps", "expected 1 through 10000", 1);
+        } else if (strcmp(argv[arg], "--script-exit") == 0) {
+            script_exit = true;
+        } else if (strcmp(argv[arg], "--script-walk") == 0) {
+            script_walk = true;
+#ifdef HERCULES_TRACE_ENG1
+        } else if (strcmp(argv[arg], "--eng1-level") == 0 && arg + 1 < argc) {
+            char *end;
+            long level = strtol(argv[++arg], &end, 10);
+            /* Non-null ENG1 descriptor rows in src/eng1/frame_data.c. */
+            if (end == argv[arg] || *end || level < 0 || level > 11 || level == 2 || level == 8 || level == 10)
+                stop_host("ENG1 diagnostic level", "expected a populated ENG1 descriptor row", 1);
+            eng1_probe_level = (int)level;
+#endif
+        } else
+#endif
+        if (strcmp(argv[arg], "--cd-cue") == 0 && arg + 1 < argc && !cd_cue) {
+            cd_cue = argv[++arg];
+        } else {
+            stop_host("arguments", argv[arg], 1);
+        }
+    }
+#ifdef HERCULES_TRACE_BOOT
+    if (script_exit && script_walk)
+        stop_host("probe arguments", "choose one script", 1);
+#ifdef HERCULES_TRACE_ENG1
+    if (!script_walk)
+        stop_host("ENG1 diagnostic", "use --script-walk to reach the engine switch", 1);
+#endif
+    if (cd_cue && (script_exit || script_walk))
+        stop_host("probe arguments", "scripted state comparisons use the software audio clock", 1);
+#endif
+    if (cd_cue && !windowed)
+        stop_host("CD audio", "--cd-cue requires --windowed", 1);
     SDL_SetMainReady();
-    if (!SDL_Init(SDL_INIT_EVENTS))
+    if (!SDL_Init(SDL_INIT_EVENTS | (windowed ? SDL_INIT_VIDEO : 0)))
         stop_host("SDL init", SDL_GetError(), 1);
     if (atexit(close_host) != 0) {
         SDL_Quit();
@@ -590,32 +804,92 @@ int main(int argc, char **argv)
         stop_host("read-only HERCULES.FS mount", SDL_GetError(), 1);
 
     initialize_title_host();
+#ifdef HERCULES_TRACE_ENG1
+    g_host_engine_source_table_cell_365a0 = &host_table;
+    g_host_engine_entry_91c45c = (FARPROC)title_0c1f0;
+#endif
+#ifdef HERCULES_TRACE_BOOT
+    if (script_walk)
+        probe_install_slot_trace(&host_table);
+#endif
     cpu_video_initialize();
     if (!register_native_packet_regions())
         stop_host("renderer initialization", "cannot register TITLE packet storage", 1);
+    if (windowed) {
+        if (!window_video_open())
+            stop_host("SDL window", SDL_GetError(), 1);
+        cpu_video_set_presenter(window_video_present);
+#ifdef HERCULES_TRACE_BOOT
+        if (!script_exit && !script_walk)
+#endif
+            if (!open_native_audio_device())
+                SDL_Log("SDL audio device unavailable: %s", SDL_GetError());
+        if (cd_cue && !mount_native_cd(cd_cue))
+            stop_host("CD audio mount", SDL_GetError(), 1);
+    }
     for (step = 0; step < steps; ++step) {
-        /* This direct step drive uses the frame-pacing contract's 33 ms quantum. */
-        advance_headless_audio(step ? 33 : 0);
 #ifdef HERCULES_TRACE_BOOT
         unsigned long previous_frame = cpu_video_frames();
+        if (script_walk) {
+            probe_begin_slot_trace();
+#ifdef HERCULES_TRACE_ENG1
+            if (!eng1_active)
+#endif
+            probe_walk_controls();
+        }
         if (script_exit)
             scripted_mask = probe_script_input();
 #endif
+        Uint64 next_step = windowed ? SDL_GetTicks() + 33 : 0;
+        window_video_events();
+        if (window_video_quit_requested())
+            break;
+        /* This direct step drive uses the frame-pacing contract's 33 ms quantum. */
+        advance_headless_audio(step ? 33 : 0);
         BOOT_TRACE("TITLE host calling PC_DLLEngineMain (step %lu, flags=0)\n", step + 1);
+#ifdef HERCULES_TRACE_ENG1
+        host_engine_dispatch_5ec0();
+        if (eng1_active) {
+            printf("{\"eng1_dispatch_return\":%lu}\n", step + 1);
+            if (cpu_video_frames() > eng1_frame_watermark) {
+                probe_report_eng1_frame_state(context);
+                probe_report_frame("eng1_complete_frame");
+                return 0;
+            }
+            goto pace;
+        }
+#else
         title_0c1f0(&host_table, 0);
+#endif
         REPORT_STATE(step == 0 ? "startup_handoff" : "direct_engine_return");
 #ifdef HERCULES_TRACE_BOOT
         if (!menu_reported && cpu_video_frames() > previous_frame && probe_menu_interactive()) {
             menu_reported = true;
             probe_report_frame("interactive_menu");
+            if (windowed)
+                probe_report_window("interactive_menu");
             REPORT_STATE("interactive_menu");
         }
+        if (script_walk && !passwords_reported && cpu_video_frames() > previous_frame && probe_passwords_visible()) {
+            passwords_reported = true;
+            if (windowed)
+                probe_report_window("passwords");
+            REPORT_STATE("passwords");
+        }
 #endif
+#ifdef HERCULES_TRACE_ENG1
+    pace:
+#endif
+        if (windowed) {
+            Uint64 now = SDL_GetTicks();
+            if (next_step > now)
+                SDL_Delay((Uint32)(next_step - now));
+        }
     }
 #ifdef HERCULES_TRACE_BOOT
     probe_report_frame("completed_dispatch");
-    if (script_exit)
-        stop_host("scripted Exit", "step budget ended before TITLE called slot 142 (+0x238)", 1);
+    if (script_exit || script_walk)
+        stop_host("TITLE script", "step budget or window closed before the scripted boundary", 1);
 #endif
     return 0;
 }
