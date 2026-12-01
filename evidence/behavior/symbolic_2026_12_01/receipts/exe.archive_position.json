@@ -1,0 +1,65 @@
+{
+  "id": "exe.archive_position",
+  "status_at_input": "CODEGEN_SIMILAR",
+  "source": "src/pc/archive_positions.c",
+  "symbol": "_archive_position",
+  "target": "work/discs/pc_install/HERCULES.EXE",
+  "rva": "0x5340",
+  "size": 16,
+  "original_image_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+  "original_extent_sha256": "48fc4fc555ef9207ab7280da33552fa1ef687f1da73e7e63eeb0ca7b2511b0c5",
+  "compiled_contribution_sha256": "98b243ff444ad2a812dc3f49232d5f3a76dfb84262975cb2a457173cdeb03efa",
+  "build": {
+    "source": "src/pc/archive_positions.c",
+    "flags": [
+      "/O2"
+    ],
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\v2\\receipts\\build\\6\\unit.obj",
+      "D:\\Prog\\hercules_recon\\src\\pc\\archive_positions.c"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.125,
+    "context": {
+      "src\\pc\\archive_positions.c": "5fe0c3028cc40915434423f5fb015bb0270875fd53d13e2db73b2644023ee260"
+    },
+    "toolchain_id": "msvc5_rtm",
+    "lane": "v2",
+    "object": "work\\campaign_s\\v2\\receipts\\build\\6\\unit.obj",
+    "object_sha256": "c0a1c825e8cb294138c5652c8de856260e221afe98bad85b09e446a473d09288"
+  },
+  "scope": {
+    "return_bits": 32,
+    "args": [
+      {
+        "min": 1,
+        "max": 16
+      }
+    ]
+  },
+  "binding_assumptions": {
+    "_g_archive_logical_positions": "0x91a7d0"
+  },
+  "comparison": "Declared-width return; complete final memory outside private [entry ESP-4096,entry ESP+4+4*argument_count); caller argument copies are private; ESP, return PC and all nonvolatile registers; flat valid little-endian memory, no external calls; compiler-specific integer semantics.",
+  "input_domain_satisfiable": "sat",
+  "solver_reason": null,
+  "result": "unsat",
+  "termination_coverage": "unsat",
+  "paths": [
+    1,
+    1
+  ],
+  "max_steps": [
+    3,
+    3
+  ],
+  "seconds": 0.0,
+  "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+  "counterexample": null,
+  "smt2_sha256": "1d41c212a441a28347c40a99d8a7a0cbc37849b6ab2366a234b3e6b2f1563a54"
+}

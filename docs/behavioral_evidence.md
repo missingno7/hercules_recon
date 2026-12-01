@@ -1,0 +1,27 @@
+# Behavioral evidence
+
+Behavioral evidence answers the semantics question in [project direction](project_direction.md): does
+reconstructed source behave like the original? It is separate from matching. A behavioral result never changes a
+`recovery.json` status and is never counted as strict, relocated, linked or consistency-tier credit.
+
+Each result records its scope: the function, the original image and extent hashes, the compiled source and object
+hashes, the inputs or symbolic domains covered, every stub or binding assumption, and what was compared. A finite
+differential run proves only its cases. A symbolic proof proves only its declared domains and assumptions.
+
+## Kinds
+
+| Kind | Tool | Scope |
+| --- | --- | --- |
+| Finite original-x86 differential | `scripts/*_differential.py` | Listed cases; original function bytes run in an emulator against freshly compiled source with synthetic fixtures. No game process. |
+| Bounded symbolic equivalence | `scripts/prove_equivalence.py` | Z3 counterexample query over declared argument domains and pointer placements; `UNSAT` means no observable difference within that scope. |
+
+## Symbolic proofs, 2026-12-01
+
+`evidence/behavior/symbolic_2026_12_01/` holds 24 proofs: 22 CODEGEN_SIMILAR rows and 2 RECONSTRUCTED rows,
+covering 1,248 bytes of ledger extent. 14 depend on explicit global-binding assumptions, listed per receipt.
+`proof_cases.json` defines the domains, `receipts/` holds one JSON receipt and one SMT-LIB query per function, and
+`findings.md` gives the lane's calibration and self-tests. Replay:
+
+    python scripts/prove_equivalence.py --cases evidence/behavior/symbolic_2026_12_01/proof_cases.json --output work/behavior/replay
+
+Add `--ids <id> ...` for a subset. Outputs stay under the given `work/` directory.

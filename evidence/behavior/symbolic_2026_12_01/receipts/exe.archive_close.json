@@ -1,0 +1,65 @@
+{
+  "id": "exe.archive_close",
+  "status_at_input": "CODEGEN_SIMILAR",
+  "source": "src/pc/archive_positions.c",
+  "symbol": "_archive_close",
+  "target": "work/discs/pc_install/HERCULES.EXE",
+  "rva": "0x51f0",
+  "size": 32,
+  "original_image_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+  "original_extent_sha256": "68a5b3e9e3da016d6fdb28456826ba02d0bb05b111e33e2693466444e2ffdda7",
+  "compiled_contribution_sha256": "b4c94af8458055ae9ecf540d9610528a56dc57aa184202da301d8d7b53286f92",
+  "build": {
+    "source": "src/pc/archive_positions.c",
+    "flags": [
+      "/O2"
+    ],
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\v2\\receipts\\build\\6\\unit.obj",
+      "D:\\Prog\\hercules_recon\\src\\pc\\archive_positions.c"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.125,
+    "context": {
+      "src\\pc\\archive_positions.c": "5fe0c3028cc40915434423f5fb015bb0270875fd53d13e2db73b2644023ee260"
+    },
+    "toolchain_id": "msvc5_rtm",
+    "lane": "v2",
+    "object": "work\\campaign_s\\v2\\receipts\\build\\6\\unit.obj",
+    "object_sha256": "c0a1c825e8cb294138c5652c8de856260e221afe98bad85b09e446a473d09288"
+  },
+  "scope": {
+    "return_bits": 32,
+    "args": [
+      {
+        "min": 1,
+        "max": 16
+      }
+    ]
+  },
+  "binding_assumptions": {
+    "_g_archive_logical_positions": "0x91a7d0"
+  },
+  "comparison": "Declared-width return; complete final memory outside private [entry ESP-4096,entry ESP+4+4*argument_count); caller argument copies are private; ESP, return PC and all nonvolatile registers; flat valid little-endian memory, no external calls; compiler-specific integer semantics.",
+  "input_domain_satisfiable": "sat",
+  "solver_reason": null,
+  "result": "unsat",
+  "termination_coverage": "unsat",
+  "paths": [
+    1,
+    1
+  ],
+  "max_steps": [
+    4,
+    4
+  ],
+  "seconds": 0.014999999999417923,
+  "query_sha256": "5956fb7907948f58a59256ba3cd353bc8d32bf7404a9e2e7dfffd78ff634da8f",
+  "counterexample": null,
+  "smt2_sha256": "bc41676984e0edbe3dc92521ef77784d6a604d8b19dbe53529551d5ffca631fc"
+}
