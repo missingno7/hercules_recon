@@ -137,3 +137,12 @@ exploration. Do not make it a dependency of any audit or acceptance gate.
 2. Always seed from `make_seeds.py`. Extend it to all four modules' table wrappers and `recovery.json` entries.
 3. Use it for wide "who references X" sweeps and second-opinion pseudocode on large functions before strict matching.
 4. Re-derive every claim with a byte-level audit before it enters `renderer_contract/` or `docs/`, as done here.
+
+## DLL and host name seeds (2026-12-01)
+
+`make_dll_seeds.py` writes Ghidra seed JSON for HERCULES.EXE, TITLE.DLL, ENG1.DLL and ENG3.DLL from
+`recovery.json` (every row, any status, as a function label with an `id | status | source` plate comment) and
+directly mapped data addresses of accepted rows. Names with several addresses and addresses with several names are
+refused and listed in `report.json`. Output stays under ignored `work/research_1201/gh1/` by default.
+`ApplyReviewedSeeds.java` applies one module's seed in Ghidra 12.1 (headless or GUI) and is idempotent. Labels are
+analysis aids, not evidence of original names.
