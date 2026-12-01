@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "family": "host_movie_player_early_return",
+  "scope": "HERCULES.EXE 0x37a0 with a valid synthetic palette-pointer argument and short volume domain {0x80}. The original zero-filled movie-player control and header/buffer globals are mapped at their native RVAs; the two compiler float constants are read from original .rdata at RVA 0x2e000 (1000.0f and -0.5f). Cases cover the inactive-media return (active count 0) and busy-media cancellation (active count 1, busy flag set), which records the host_03680 call. Audio, timer, sleep, thread and palette processing paths are excluded. Their original import slots and callees are declared only to satisfy linkage; none are read or called in these cases. No multimedia API or game process is executed.",
+  "functions": [
+    "exe.host_037a0"
+  ],
+  "regions": [
+    {
+      "name": "movie_header_and_buffers",
+      "rva": "0xa3818",
+      "size": "0x378",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "audio_state",
+      "rva": "0x201b80",
+      "size": "0x10",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "player_state",
+      "rva": "0x215b88",
+      "size": "0x48",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "float_constants",
+      "rva": "0x2e000",
+      "size": 8,
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x2e000"
+      },
+      "writes": []
+    },
+    {
+      "name": "import_slots",
+      "rva": "0x7a5768",
+      "size": "0x3c0",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "palette_pointer",
+      "va": "0x61010000",
+      "size": 4,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_exe_4a3820": "0x4a3820",
+    "_g_exe_4a3828": "0x4a3828",
+    "_g_exe_4a382c": "0x4a382c",
+    "_g_exe_4a3830": "0x4a3830",
+    "_g_exe_4a3838": "0x4a3818",
+    "_g_exe_4a3b80": "0x4a3b80",
+    "_g_exe_601b80": "0x601b80",
+    "_g_exe_601b88": "0x601b88",
+    "_g_exe_615b88": "0x615b88",
+    "_g_exe_615b8c": "0x615b8c",
+    "_g_exe_615b9c": "0x615b9c",
+    "_g_exe_615ba0": "0x615ba0",
+    "_g_exe_615ba8": "0x615ba8",
+    "_g_exe_615bac": "0x615bac",
+    "_g_exe_615bb0": "0x615bb0",
+    "_g_exe_615bbc": "0x615bbc",
+    "_g_exe_615bc0": "0x615bc0",
+    "_g_exe_615bc4": "0x615bc4",
+    "_g_exe_615bc8": "0x615bc8",
+    "_g_exe_615bcc": "0x615bcc",
+    "$T29308": "0x42e000",
+    "$T29309": "0x42e004",
+    "__imp__ResumeThread@4": "0xba5768",
+    "__imp__Sleep@4": "0xba58b0",
+    "__imp__timeGetTime@0": "0xba5b24"
+  },
+  "stubs": {
+    "audio_start": {
+      "rva": "0x35d0",
+      "symbols": [
+        "_audio_native_035d0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "host_02130": {
+      "rva": "0x2130",
+      "symbols": [
+        "_host_02130"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "host_021e0": {
+      "rva": "0x21e0",
+      "symbols": [
+        "_host_021e0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "host_03680": {
+      "rva": "0x3680",
+      "symbols": [
+        "_host_03680"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "ftol": {
+      "rva": "0x10d90",
+      "symbols": [
+        "__ftol"
+      ],
+      "args": [],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "inactive_media_negative_control",
+      "entry": "exe.host_037a0",
+      "args": [
+        "$palette_pointer",
+        128
+      ],
+      "writes": {
+        "player_state": [
+          [
+            36,
+            "u32",
+            0
+          ],
+          [
+            68,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "busy_media_cancel",
+      "entry": "exe.host_037a0",
+      "args": [
+        "$palette_pointer",
+        128
+      ],
+      "writes": {
+        "player_state": [
+          [
+            36,
+            "u32",
+            1
+          ],
+          [
+            68,
+            "u32",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

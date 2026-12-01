@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "family": "title_tally_exit",
+  "scope": "TITLE 0x1c500's terminal case-4 exit path with a synthetic TitleProc and 0x60-byte context. The original file-backed TITLE .data bytes are mapped at their preferred RVAs, while the virtual BSS is zero-filled and seeded with the context and two engine callback pointers. The selected case exercises the matched 0xc4e0 and 0xc5a0 wrappers and records their callback order; the case-0 no-op is the negative control. The error literal is exact source text bound to a synthetic buffer only for an unselected allocation-failure branch. Other uncalled helpers are explicit synthetic traps.",
+  "functions": [
+    "title.title_1c500",
+    "title.0c4e0",
+    "title.0c5a0"
+  ],
+  "regions": [
+    {
+      "name": "title_data",
+      "rva": "0x22000",
+      "size": "0x7200",
+      "kind": "resource",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x22000"
+      },
+      "writes": []
+    },
+    {
+      "name": "title_bss",
+      "rva": "0x29200",
+      "size": "0x5ef8",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          "0x2944",
+          "u32",
+          "0x61001100"
+        ],
+        [
+          "0x29f4",
+          "u32",
+          "0x61002000"
+        ],
+        [
+          "0x2a1c",
+          "u32",
+          "0x61002010"
+        ]
+      ],
+      "trace_writes": true
+    },
+    {
+      "name": "proc",
+      "va": "0x61001000",
+      "size": "0x18",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "context",
+      "va": "0x61001100",
+      "size": "0x60",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          "0x5c",
+          "u16",
+          0
+        ],
+        [
+          "0x5e",
+          "u16",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "unused_error_literal",
+      "va": "0x61001200",
+      "size": 50,
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "hex": "0a204572726f7220556e61626c6520746f206d616c6c6f63206d656d6f727920666f722074616c6c792073637265656e2000"
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_25a30": "0x10025a30",
+    "_g_29128": "0x10029128",
+    "_g_2acf8$S21884": "0x1002acf8",
+    "_g_2acfc$S21885": "0x1002acfc",
+    "_g_2adc4$S21843": "0x1002adc4",
+    "_g_2ae88$S21906": "0x1002ae88",
+    "_g_2af68$S21902": "0x1002af68",
+    "_g_2afc0$S22467": "0x1002afc0",
+    "_g_2afc4$S21882": "0x1002afc4",
+    "_g_2afcc$S21914": "0x1002afcc",
+    "_g_2afd4$S21844": "0x1002afd4",
+    "_g_2afd8$S22471": "0x1002afd8",
+    "_g_2afdc$S21845": "0x1002afdc",
+    "_g_2afe0$S21846": "0x1002afe0",
+    "_g_2afe4$S21847": "0x1002afe4",
+    "_g_2afe8$S21848": "0x1002afe8",
+    "_g_2afec$S21883": "0x1002afec",
+    "_g_2aff0$S21849": "0x1002aff0",
+    "_g_2aff8$S21893": "0x1002aff8",
+    "_g_2b010$S21918": "0x1002b010",
+    "_g_2b05c$S21901": "0x1002b05c",
+    "_g_2b088$S22469": "0x1002b088",
+    "_g_2b08c$S21853": "0x1002b08c",
+    "_g_2b090$S21852": "0x1002b090",
+    "_g_2b0ec$S21854": "0x1002b0ec",
+    "_g_2b0f0$S21881": "0x1002b0f0",
+    "_g_2b100$S21897": "0x1002b100",
+    "_g_2b108$S21900": "0x1002b108",
+    "_g_2b178$S21894": "0x1002b178",
+    "_g_2b1d0$S21842": "0x1002b1d0",
+    "_g_2b1d4$S22468": "0x1002b1d4",
+    "_g_2b310$S22470": "0x1002b310",
+    "_g_2b314$S22472": "0x1002b314",
+    "_g_2b318$S21855": "0x1002b318",
+    "_g_2b320$S21912": "0x1002b320",
+    "_g_2b324$S21856": "0x1002b324",
+    "_g_2b328$S21857": "0x1002b328",
+    "_g_2b330$S21905": "0x1002b330",
+    "_g_2b36c$S22473": "0x1002b36c",
+    "_g_2cc64": "0x1002cc64",
+    "_g_engine_interface": "0x1002bb40",
+    "_g_sequence_files": "0x100222f8",
+    "??_C@_0DC@EKJM@?6?5Error?5Unable?5to?5malloc?5memory?5@": "$unused_error_literal"
+  },
+  "stubs": {
+    "engine_slot_0b4": {
+      "va": "0x61002000",
+      "args": [],
+      "observe": [
+        "title_bss"
+      ],
+      "default": {}
+    },
+    "engine_slot_0dc": {
+      "va": "0x61002010",
+      "args": [],
+      "observe": [
+        "title_bss"
+      ],
+      "default": {}
+    },
+    "unused_title_016e0": {
+      "va": "0x61003000",
+      "symbols": [
+        "_title_016e0"
+      ],
+      "args": []
+    },
+    "unused_title_01dd0": {
+      "va": "0x61003010",
+      "symbols": [
+        "_title_01dd0"
+      ],
+      "args": []
+    },
+    "unused_title_01de0": {
+      "va": "0x61003020",
+      "symbols": [
+        "_title_01de0"
+      ],
+      "args": []
+    },
+    "unused_title_028c0": {
+      "va": "0x61003030",
+      "symbols": [
+        "_title_028c0"
+      ],
+      "args": []
+    },
+    "unused_title_04b70": {
+      "va": "0x61003040",
+      "symbols": [
+        "_title_04b70"
+      ],
+      "args": []
+    },
+    "unused_title_04ea0": {
+      "va": "0x61003050",
+      "symbols": [
+        "_title_04ea0"
+      ],
+      "args": []
+    },
+    "unused_title_054f0": {
+      "va": "0x61003060",
+      "symbols": [
+        "_title_054f0"
+      ],
+      "args": []
+    },
+    "unused_title_05db0": {
+      "va": "0x61003070",
+      "symbols": [
+        "_title_05db0"
+      ],
+      "args": []
+    },
+    "unused_title_05e90": {
+      "va": "0x61003080",
+      "symbols": [
+        "_title_05e90"
+      ],
+      "args": []
+    },
+    "unused_title_05f10": {
+      "va": "0x61003090",
+      "symbols": [
+        "_title_05f10"
+      ],
+      "args": []
+    },
+    "unused_title_0c330": {
+      "va": "0x610030a0",
+      "symbols": [
+        "_title_0c330"
+      ],
+      "args": []
+    },
+    "unused_title_0c3c0": {
+      "va": "0x610030b0",
+      "symbols": [
+        "_title_0c3c0"
+      ],
+      "args": []
+    },
+    "unused_title_0c3f0": {
+      "va": "0x610030c0",
+      "symbols": [
+        "_title_0c3f0"
+      ],
+      "args": []
+    },
+    "unused_title_0c450": {
+      "va": "0x610030d0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": []
+    },
+    "unused_title_0c4f0": {
+      "va": "0x610030e0",
+      "symbols": [
+        "_title_0c4f0"
+      ],
+      "args": []
+    },
+    "unused_title_0c560": {
+      "va": "0x610030f0",
+      "symbols": [
+        "_title_0c560"
+      ],
+      "args": []
+    },
+    "unused_title_0c5d0": {
+      "va": "0x61003100",
+      "symbols": [
+        "_title_0c5d0"
+      ],
+      "args": []
+    },
+    "unused_title_0c6d0": {
+      "va": "0x61003110",
+      "symbols": [
+        "_title_0c6d0"
+      ],
+      "args": []
+    },
+    "unused_title_0c8b0": {
+      "va": "0x61003120",
+      "symbols": [
+        "_title_0c8b0"
+      ],
+      "args": []
+    },
+    "unused_title_0c920": {
+      "va": "0x61003130",
+      "symbols": [
+        "_title_0c920"
+      ],
+      "args": []
+    },
+    "unused_title_0c930": {
+      "va": "0x61003140",
+      "symbols": [
+        "_title_0c930"
+      ],
+      "args": []
+    },
+    "unused_title_0c970": {
+      "va": "0x61003150",
+      "symbols": [
+        "_title_0c970"
+      ],
+      "args": []
+    },
+    "unused_title_0c990": {
+      "va": "0x61003160",
+      "symbols": [
+        "_title_0c990"
+      ],
+      "args": []
+    },
+    "unused_title_0c9b0": {
+      "va": "0x61003170",
+      "symbols": [
+        "_title_0c9b0"
+      ],
+      "args": []
+    },
+    "unused_title_0c9c0": {
+      "va": "0x61003180",
+      "symbols": [
+        "_title_0c9c0"
+      ],
+      "args": []
+    },
+    "unused_title_102f0": {
+      "va": "0x61003190",
+      "symbols": [
+        "_title_102f0"
+      ],
+      "args": []
+    },
+    "unused_title_164b0": {
+      "va": "0x610031a0",
+      "symbols": [
+        "_title_164b0"
+      ],
+      "args": []
+    },
+    "unused_title_197f0": {
+      "va": "0x610031b0",
+      "symbols": [
+        "_title_197f0"
+      ],
+      "args": []
+    },
+    "unused_title_19870": {
+      "va": "0x610031c0",
+      "symbols": [
+        "_title_19870"
+      ],
+      "args": []
+    },
+    "unused_title_19b40": {
+      "va": "0x610031d0",
+      "symbols": [
+        "_title_19b40"
+      ],
+      "args": []
+    },
+    "unused_title_19c90": {
+      "va": "0x610031e0",
+      "symbols": [
+        "_title_19c90"
+      ],
+      "args": []
+    },
+    "unused_title_19fa0": {
+      "va": "0x610031f0",
+      "symbols": [
+        "_title_19fa0"
+      ],
+      "args": []
+    },
+    "unused_title_1a180": {
+      "va": "0x61003200",
+      "symbols": [
+        "_title_1a180"
+      ],
+      "args": []
+    },
+    "unused_title_1a3a0": {
+      "va": "0x61003210",
+      "symbols": [
+        "_title_1a3a0"
+      ],
+      "args": []
+    },
+    "unused_title_1a630": {
+      "va": "0x61003220",
+      "symbols": [
+        "_title_1a630"
+      ],
+      "args": []
+    },
+    "unused_title_1a7c0": {
+      "va": "0x61003230",
+      "symbols": [
+        "_title_1a7c0"
+      ],
+      "args": []
+    },
+    "unused_title_1ac90": {
+      "va": "0x61003240",
+      "symbols": [
+        "_title_1ac90"
+      ],
+      "args": []
+    },
+    "unused_title_1b150": {
+      "va": "0x61003250",
+      "symbols": [
+        "_title_1b150"
+      ],
+      "args": []
+    },
+    "unused_title_1b710": {
+      "va": "0x61003260",
+      "symbols": [
+        "_title_1b710"
+      ],
+      "args": []
+    },
+    "unused_title_1b900": {
+      "va": "0x61003270",
+      "symbols": [
+        "_title_1b900"
+      ],
+      "args": []
+    },
+    "unused_title_1bab0": {
+      "va": "0x61003280",
+      "symbols": [
+        "_title_1bab0"
+      ],
+      "args": []
+    },
+    "unused_title_1bc60": {
+      "va": "0x61003290",
+      "symbols": [
+        "_title_1bc60"
+      ],
+      "args": []
+    },
+    "unused_title_1bcf0": {
+      "va": "0x610032a0",
+      "symbols": [
+        "_title_1bcf0"
+      ],
+      "args": []
+    },
+    "unused_title_1bdc0": {
+      "va": "0x610032b0",
+      "symbols": [
+        "_title_1bdc0"
+      ],
+      "args": []
+    },
+    "unused_title_1beb0": {
+      "va": "0x610032c0",
+      "symbols": [
+        "_title_1beb0"
+      ],
+      "args": []
+    },
+    "unused_title_1c240": {
+      "va": "0x610032d0",
+      "symbols": [
+        "_title_1c240"
+      ],
+      "args": []
+    },
+    "unused_title_1c430": {
+      "va": "0x610032e0",
+      "symbols": [
+        "_title_1c430"
+      ],
+      "args": []
+    },
+    "unused_title_1d770": {
+      "va": "0x610032f0",
+      "symbols": [
+        "_title_1d770"
+      ],
+      "args": []
+    },
+    "unused_title_1d790": {
+      "va": "0x61003300",
+      "symbols": [
+        "_title_1d790"
+      ],
+      "args": []
+    }
+  },
+  "trace_helpers": {
+    "title.0c4e0": {
+      "args": [],
+      "observe": [
+        "title_bss"
+      ]
+    },
+    "title.0c5a0": {
+      "args": [],
+      "observe": [
+        "title_bss"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "case4_exit_sets_terminal_state_and_calls_slots_in_order",
+      "entry": "title.title_1c500",
+      "args": [
+        "$proc"
+      ],
+      "writes": {
+        "proc": [
+          [
+            4,
+            "u32",
+            4
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ],
+        "title_bss": [
+          [
+            "0x216c",
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_control_state0_is_noop",
+      "entry": "title.title_1c500",
+      "args": [
+        "$proc"
+      ],
+      "writes": {
+        "proc": [
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ],
+        "title_bss": [
+          [
+            "0x216c",
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "wrapper_0c4e0_callback",
+      "entry": "title.0c4e0",
+      "args": []
+    },
+    {
+      "name": "wrapper_0c5a0_callback",
+      "entry": "title.0c5a0",
+      "args": []
+    }
+  ]
+}

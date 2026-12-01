@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "family": "eng1_animation_triples",
+  "scope": "ENG1.DLL 0x28aa0 with one synthetic Actor and a declared command resource. The active sequence contains opcode -3 (toggle render bit 0x10) followed by positive command 2 with target 8 and four ticks; the declared control block starts at x_target 20. A countdown case checks the non-command interpolation path, and a null command pointer is the negative control. The original zero-filled configuration/kind-info global addresses are declared for linking, but these cases do not dereference them. Randomization and helper opcodes are excluded; their original in-image callees are stubbed with call-order recording.",
+  "functions": [
+    "eng1.eng1_interpret_animation_triples"
+  ],
+  "regions": [
+    {
+      "name": "eng1_globals",
+      "rva": "0x6fee8",
+      "size": "0x14a0",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "actor",
+      "va": "0x61010000",
+      "size": "0x130",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "control",
+      "va": "0x61011000",
+      "size": "0x14",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "command_table",
+      "va": "0x61012000",
+      "size": "0x12",
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          -3
+        ],
+        [
+          2,
+          "u16",
+          0
+        ],
+        [
+          4,
+          "u16",
+          0
+        ],
+        [
+          6,
+          "u16",
+          2
+        ],
+        [
+          8,
+          "u16",
+          8
+        ],
+        [
+          10,
+          "u16",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "command_pointer",
+      "va": "0x61013000",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_configuration_dword_71384": "0x10071384",
+    "_g_kind_info": "0x1006fee8"
+  },
+  "stubs": {
+    "advance_frame": {
+      "rva": "0x29270",
+      "symbols": [
+        "_advance_frame"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "dispatch_engine": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_dispatch_engine_2c460"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "mark_resource": {
+      "rva": "0x27450",
+      "symbols": [
+        "_mark_actor_resource_for_release"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "remove_preserving": {
+      "rva": "0x27410",
+      "symbols": [
+        "_remove_actor_preserving_resource"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "spawn_actor": {
+      "rva": "0x30180",
+      "symbols": [
+        "_spawn_actor_with_owner"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "stop_sounds": {
+      "rva": "0x7ef6",
+      "symbols": [
+        "_stop_actor_sounds"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "wrapped_ratio": {
+      "rva": "0x2c060",
+      "symbols": [
+        "_wrapped_ratio"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "random_limit": {
+      "va": "0x610400a0",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "negative_toggle_then_positive_command",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            0
+          ],
+          [
+            50,
+            "u16",
+            -1
+          ],
+          [
+            84,
+            "u32",
+            32
+          ],
+          [
+            100,
+            "u32",
+            "$command_table"
+          ],
+          [
+            296,
+            "u32",
+            "$command_pointer"
+          ]
+        ],
+        "control": [
+          [
+            4,
+            "u16",
+            20
+          ]
+        ],
+        "command_pointer": [
+          [
+            0,
+            "u32",
+            "$control"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "countdown_interpolation",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            3
+          ],
+          [
+            50,
+            "u16",
+            0
+          ],
+          [
+            76,
+            "u32",
+            10
+          ],
+          [
+            100,
+            "u32",
+            "$command_table"
+          ],
+          [
+            296,
+            "u32",
+            "$command_pointer"
+          ]
+        ],
+        "control": [
+          [
+            4,
+            "u16",
+            20
+          ],
+          [
+            6,
+            "u16",
+            3
+          ]
+        ],
+        "command_pointer": [
+          [
+            0,
+            "u32",
+            "$control"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_control_null_command",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            4
+          ],
+          [
+            50,
+            "u16",
+            0
+          ],
+          [
+            296,
+            "u32",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

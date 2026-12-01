@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "family": "eng3_mode5_movement",
+  "scope": "ENG3.DLL 0x195d0 with original file-backed .data at RVAs 0x33000..0x3f3ff, loader-zero BSS at 0x3f400..0x44333 and three synthetic 0x134-byte Actor records. Calls to eng1_29c20, eng3_1a110 and the common-tail eng3_18370 are recorded; the movement case sets both eng1_29c20 returns to 1 and eng3_18370 to 0 so later actor-spawn and completion paths are excluded. Cases cover state 2 with a negative target z (leftward x/z movement and render bit 0x10 set), and state 0 as the negative control. Other switch states, vector difference, RNG, actor creation, collision and rendering are excluded. No game process is executed.",
+  "functions": [
+    "eng3.eng3_195d0"
+  ],
+  "regions": [
+    {
+      "name": "eng3_data",
+      "rva": "0x33000",
+      "size": "0xc400",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x33000"
+      },
+      "writes": []
+    },
+    {
+      "name": "eng3_bss",
+      "rva": "0x3f400",
+      "size": "0x4f34",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "focus",
+      "va": "0x61010000",
+      "size": "0x134",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "target",
+      "va": "0x61010200",
+      "size": "0x134",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "level_actor",
+      "va": "0x61010400",
+      "size": "0x134",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_eng3_actor_42540": "0x10042540",
+    "_g_focus": "0x10041d54",
+    "_g_eng3_3fae4": "0x1003fae4",
+    "_g_eng3_3fb78": "0x1003fb78",
+    "_g_eng3_3fba0": "0x1003fba0",
+    "_g_eng3_41cb8": "0x10041cb8",
+    "_g_eng3_image_37fb8": "0x10037fb8"
+  },
+  "stubs": {
+    "eng1_29c20": {
+      "rva": "0x1e8e0",
+      "symbols": [
+        "_eng1_29c20"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 1
+      }
+    },
+    "eng3_1a110": {
+      "rva": "0x1a110",
+      "symbols": [
+        "_eng3_1a110"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "eng3_19f30": {
+      "va": "0x61040020",
+      "symbols": [
+        "_eng3_19f30"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "eng3_1a180": {
+      "va": "0x61040030",
+      "symbols": [
+        "_eng3_1a180"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "eng3_18370": {
+      "rva": "0x18370",
+      "symbols": [
+        "_eng3_18370"
+      ],
+      "args": [],
+      "default": {
+        "eax": 0
+      }
+    },
+    "eng3_18690": {
+      "va": "0x61040050",
+      "symbols": [
+        "_eng3_18690"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "vec_diff": {
+      "va": "0x61040060",
+      "symbols": [
+        "_vec_diff_fixed_1420"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "mode2_negative_target_z_sets_render_bit_and_moves",
+      "entry": "eng3.eng3_195d0",
+      "args": [],
+      "writes": {
+        "eng3_bss": [
+          [
+            "0x3140",
+            "u32",
+            "$level_actor"
+          ],
+          [
+            "0x2954",
+            "u32",
+            "$focus"
+          ]
+        ],
+        "focus": [
+          [
+            0,
+            "u32",
+            5242880
+          ],
+          [
+            4,
+            "u32",
+            3145728
+          ],
+          [
+            8,
+            "u32",
+            1048576
+          ],
+          [
+            84,
+            "u32",
+            0
+          ],
+          [
+            236,
+            "u8",
+            0
+          ],
+          [
+            272,
+            "u32",
+            "$target"
+          ],
+          [
+            278,
+            "u16",
+            2
+          ]
+        ],
+        "target": [
+          [
+            8,
+            "u32",
+            -2097152
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state0_out_of_switch_negative_control",
+      "entry": "eng3.eng3_195d0",
+      "args": [],
+      "writes": {
+        "eng3_bss": [
+          [
+            "0x3140",
+            "u32",
+            "$level_actor"
+          ],
+          [
+            "0x2954",
+            "u32",
+            "$focus"
+          ]
+        ],
+        "focus": [
+          [
+            0,
+            "u32",
+            5242880
+          ],
+          [
+            4,
+            "u32",
+            3145728
+          ],
+          [
+            8,
+            "u32",
+            1048576
+          ],
+          [
+            84,
+            "u32",
+            0
+          ],
+          [
+            236,
+            "u8",
+            0
+          ],
+          [
+            272,
+            "u32",
+            "$target"
+          ],
+          [
+            278,
+            "u16",
+            0
+          ]
+        ],
+        "target": [
+          [
+            8,
+            "u32",
+            -2097152
+          ]
+        ]
+      }
+    }
+  ]
+}

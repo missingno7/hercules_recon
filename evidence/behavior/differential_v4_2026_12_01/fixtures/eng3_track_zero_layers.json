@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "family": "eng3_track_zero_layers",
+  "scope": "ENG3.DLL 0x22790 with original file-backed .data at RVAs 0x33000..0x3f3ff and loader-zero BSS at 0x3f400..0x44333. Both cases set layer_count to zero, so layer tables, sine values and cell geometry are not read. One case has a null range pointer as the negative control; the other supplies a synthetic existing range buffer and records its release before the zero-byte allocation call. Allocation and release helpers are stubs with argument/call-order recording; no allocation semantics, renderer work, RNG, or game process is claimed.",
+  "functions": [
+    "eng3.eng3_22790"
+  ],
+  "regions": [
+    {
+      "name": "eng3_data",
+      "rva": "0x33000",
+      "size": "0xc400",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x33000"
+      },
+      "writes": []
+    },
+    {
+      "name": "eng3_bss",
+      "rva": "0x3f400",
+      "size": "0x4f34",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "old_ranges",
+      "va": "0x61010000",
+      "size": "0x10",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_eng3_cells_40540": "0x10040540",
+    "_g_eng3_lane_rows_40704": "0x10040704",
+    "_g_eng3_layer_count_40786": "0x10040786",
+    "_g_eng3_layers_40674": "0x10040674",
+    "_g_eng3_ranges_4078c": "0x1004078c",
+    "_g_eng3_track_40794": "0x10040794",
+    "_g_engine_interface": "0x100407a0"
+  },
+  "stubs": {
+    "free_ranges": {
+      "rva": "0x1f960",
+      "symbols": [
+        "_title_0c330"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "allocate_ranges": {
+      "rva": "0x1fa50",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "build_one_cell": {
+      "rva": "0x22690",
+      "symbols": [
+        "_eng3_22690"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "build_curve_cells": {
+      "rva": "0x22710",
+      "symbols": [
+        "_eng3_22710"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "null_ranges_negative_control",
+      "entry": "eng3.eng3_22790",
+      "args": [],
+      "writes": {
+        "eng3_bss": [
+          [
+            "0x1386",
+            "u8",
+            0
+          ],
+          [
+            "0x138c",
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "old_ranges_released_before_zero_byte_allocation",
+      "entry": "eng3.eng3_22790",
+      "args": [],
+      "writes": {
+        "eng3_bss": [
+          [
+            "0x1386",
+            "u8",
+            0
+          ],
+          [
+            "0x138c",
+            "u32",
+            "$old_ranges"
+          ]
+        ]
+      }
+    }
+  ]
+}

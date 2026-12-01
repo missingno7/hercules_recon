@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "family": "eng1_control_record_dispatch",
+  "scope": "ENG1.DLL 0x2d440 with one Actor and a two-record synthetic control stream. Record 0 is an opcode-0 no-op negative control; record 1 is opcode 1 or 2 with declared signed-coordinate values. Cases cover opcode-1 fixed-point x/y assignment and cursor advance, opcode-0 stability, negative-cursor clamp, and opcode-2 frame/direction selection. The original classifier table bytes and zero-filled global area are mapped at their native RVAs; selected records do not read the classifier or resource-group tables. Frame and sound callees are stubbed with call-order recording; no RNG path is selected.",
+  "functions": [
+    "eng1.eng1_native_dep_002d440"
+  ],
+  "regions": [
+    {
+      "name": "eng1_globals",
+      "rva": "0x70e4c",
+      "size": "0x1334",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "classifier_table",
+      "rva": "0x65678",
+      "size": "0x100",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x65678"
+      },
+      "writes": []
+    },
+    {
+      "name": "actor",
+      "va": "0x61010000",
+      "size": "0x128",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "step_records",
+      "va": "0x61011000",
+      "size": "0x0c",
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_collision_context": "0x1007217c",
+    "_g_eng1_classifier_rows_65678": "0x10065678",
+    "_g_eng1_control_70ede": "0x10070ede",
+    "_g_eng1_control_70eea": "0x10070eea",
+    "_g_eng1_control_70ef2": "0x10070ef2",
+    "_g_eng1_control_70f06": "0x10070f06",
+    "_g_eng1_control_70f0a": "0x10070f0a",
+    "_g_eng1_control_actor_70eec": "0x10070eec",
+    "_g_eng1_control_actor_70ef8": "0x10070ef8",
+    "_g_resource_group_state_70e4c": "0x10070e4c"
+  },
+  "stubs": {
+    "linked_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_LinkedSoundFx_6da0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "opcode1_assign_and_advance",
+      "entry": "eng1.eng1_native_dep_002d440",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            42,
+            "u16",
+            0
+          ],
+          [
+            148,
+            "u8",
+            255
+          ],
+          [
+            280,
+            "u32",
+            "$step_records"
+          ],
+          [
+            284,
+            "u16",
+            0
+          ]
+        ],
+        "step_records": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            12
+          ],
+          [
+            4,
+            "u16",
+            -3
+          ],
+          [
+            6,
+            "u16",
+            0
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            10,
+            "u16",
+            1
+          ]
+        ],
+        "eng1_globals": [
+          [
+            "0xa0",
+            "u32",
+            0
+          ],
+          [
+            "0xac",
+            "u32",
+            0
+          ],
+          [
+            "0xba",
+            "u16",
+            0
+          ],
+          [
+            "0x92",
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "opcode0_negative_control",
+      "entry": "eng1.eng1_native_dep_002d440",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            42,
+            "u16",
+            0
+          ],
+          [
+            148,
+            "u8",
+            255
+          ],
+          [
+            280,
+            "u32",
+            "$step_records"
+          ],
+          [
+            284,
+            "u16",
+            0
+          ]
+        ],
+        "step_records": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            9
+          ],
+          [
+            4,
+            "u16",
+            4
+          ],
+          [
+            6,
+            "u16",
+            0
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            10,
+            "u16",
+            1
+          ]
+        ],
+        "eng1_globals": [
+          [
+            "0xa0",
+            "u32",
+            0
+          ],
+          [
+            "0xac",
+            "u32",
+            0
+          ],
+          [
+            "0xba",
+            "u16",
+            0
+          ],
+          [
+            "0x92",
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_cursor_clamped_to_record0",
+      "entry": "eng1.eng1_native_dep_002d440",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            42,
+            "u16",
+            0
+          ],
+          [
+            148,
+            "u8",
+            255
+          ],
+          [
+            280,
+            "u32",
+            "$step_records"
+          ],
+          [
+            284,
+            "u16",
+            -1
+          ]
+        ],
+        "step_records": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            -5
+          ],
+          [
+            4,
+            "u16",
+            6
+          ],
+          [
+            6,
+            "u16",
+            0
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            10,
+            "u16",
+            1
+          ]
+        ],
+        "eng1_globals": [
+          [
+            "0xa0",
+            "u32",
+            0
+          ],
+          [
+            "0xac",
+            "u32",
+            0
+          ],
+          [
+            "0xba",
+            "u16",
+            0
+          ],
+          [
+            "0x92",
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "opcode2_selects_direction",
+      "entry": "eng1.eng1_native_dep_002d440",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "actor": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            42,
+            "u16",
+            2
+          ],
+          [
+            148,
+            "u8",
+            255
+          ],
+          [
+            280,
+            "u32",
+            "$step_records"
+          ],
+          [
+            284,
+            "u16",
+            0
+          ]
+        ],
+        "step_records": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            0
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            10,
+            "u16",
+            1
+          ]
+        ],
+        "eng1_globals": [
+          [
+            "0xa0",
+            "u32",
+            0
+          ],
+          [
+            "0xac",
+            "u32",
+            0
+          ],
+          [
+            "0xba",
+            "u16",
+            0
+          ],
+          [
+            "0x92",
+            "u16",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "family": "title_options_state",
+  "scope": "TITLE.DLL 0x09c90 with file-backed .data bytes at RVAs 0x22000..0x291ff and zero-filled BSS at 0x29200..0x2f0f7. A synthetic 0x134-byte TitleObject is passed to the recorded title_054f0 stub in state 1. Cases cover the state-1 transition to state 2 with sequence index reset, state 2 at index 26 consuming the real g_25600 terminal sequence pair (entry 26 = 1, entry 27 = -1), and state 0 as the negative control. No other option states or called helper bodies are executed.",
+  "functions": [
+    "title.title_09c90"
+  ],
+  "regions": [
+    {
+      "name": "title_data",
+      "rva": "0x22000",
+      "size": "0x7200",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x22000"
+      },
+      "writes": []
+    },
+    {
+      "name": "title_bss",
+      "rva": "0x29200",
+      "size": "0x5ef8",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "title_object",
+      "va": "0x61010000",
+      "size": "0x134",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_25600": "0x10025600",
+    "_g_25638": "0x10025638",
+    "_g_25680": "0x10025680",
+    "_g_256c8": "0x100256c8",
+    "_g_2a1c4$S116": "0x1002a1c4",
+    "_g_2a1d8$S171": "0x1002a1d8",
+    "_g_2a1e0$S117": "0x1002a1e0",
+    "_g_2a1e8$S118": "0x1002a1e8",
+    "_g_2a228$S187": "0x1002a228",
+    "_g_2a230$S189": "0x1002a230",
+    "_g_2a234$S190": "0x1002a234"
+  },
+  "stubs": {
+    "title_054f0": {
+      "rva": "0x54f0",
+      "symbols": [
+        "_title_054f0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "state0_negative_control_no_change",
+      "entry": "title.title_09c90",
+      "args": [],
+      "writes": {
+        "title_bss": [
+          [
+            "0xfd8",
+            "u32",
+            7
+          ],
+          [
+            "0xfe0",
+            "u32",
+            0
+          ],
+          [
+            "0x1030",
+            "u32",
+            "$title_object"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state1_calls_option_setup_and_resets_sequence",
+      "entry": "title.title_09c90",
+      "args": [],
+      "writes": {
+        "title_bss": [
+          [
+            "0xfd8",
+            "u32",
+            7
+          ],
+          [
+            "0xfe0",
+            "u32",
+            1
+          ],
+          [
+            "0x1030",
+            "u32",
+            "$title_object"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state2_consumes_terminal_sequence_sentinel",
+      "entry": "title.title_09c90",
+      "args": [],
+      "writes": {
+        "title_bss": [
+          [
+            "0xfd8",
+            "u32",
+            26
+          ],
+          [
+            "0xfe0",
+            "u32",
+            2
+          ],
+          [
+            "0x1030",
+            "u32",
+            "$title_object"
+          ]
+        ]
+      }
+    }
+  ]
+}

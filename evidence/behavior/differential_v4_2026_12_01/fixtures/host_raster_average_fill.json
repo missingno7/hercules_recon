@@ -1,0 +1,1291 @@
+{
+  "schema": 1,
+  "family": "host_raster_average_fill",
+  "scope": "HERCULES.EXE 0xd420 average-texel and CLUT paths, plus reconstructed 0xcc50, 0xdd70 and 0xe680 entry paths. The original .data clip rectangle and zero-filled BSS are mapped at native RVAs. The CLUT trapezoid uses texture index 6, an explicit row-0 CLUT mapping to 0x5a and reciprocal entries floor(2^30/n) for n=1..16; these initialize only the runtime BSS cells read by that case. The 0xdd70 and 0xe680 cases use the documented axis-aligned unscaled-UV sprite fast paths, which return through recorded helper stubs before reading shade/blend tables. The 320x240 destination starts with 0x33 bytes. The CODEGEN_SIMILAR flat-fill helper 0xc2e0 and reconstructed CLUT helper 0xcc50 execute as real helpers from 0xd420. Renderer-disabled is the negative control.",
+  "functions": [
+    "exe.host_0d420",
+    "exe.host_0c2e0",
+    "exe.host_0cc50",
+    "exe.host_0dd70",
+    "exe.host_0e680"
+  ],
+  "regions": [
+    {
+      "name": "clip_and_dirty",
+      "rva": "0x3a488",
+      "size": "0x10c",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x3a488"
+      },
+      "writes": [
+        [
+          "0x108",
+          "u8",
+          0
+        ]
+      ],
+      "trace_writes": true
+    },
+    {
+      "name": "raster_state",
+      "rva": "0x69091c",
+      "size": "0xf8",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "host_flags",
+      "rva": "0x56e3e0",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "framebuffer_globals",
+      "rva": "0x7a01f0",
+      "size": "0x28",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          "0x20",
+          "u32",
+          "$framebuffer"
+        ],
+        [
+          "0x24",
+          "u32",
+          320
+        ]
+      ]
+    },
+    {
+      "name": "reciprocal_bss",
+      "rva": "0x68e918",
+      "size": "0x2000",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1073741824
+        ],
+        [
+          8,
+          "u32",
+          536870912
+        ],
+        [
+          12,
+          "u32",
+          357913941
+        ],
+        [
+          16,
+          "u32",
+          268435456
+        ],
+        [
+          20,
+          "u32",
+          214748364
+        ],
+        [
+          24,
+          "u32",
+          178956970
+        ],
+        [
+          28,
+          "u32",
+          153391689
+        ],
+        [
+          32,
+          "u32",
+          134217728
+        ],
+        [
+          36,
+          "u32",
+          119304647
+        ],
+        [
+          40,
+          "u32",
+          107374182
+        ],
+        [
+          44,
+          "u32",
+          97612893
+        ],
+        [
+          48,
+          "u32",
+          89478485
+        ],
+        [
+          52,
+          "u32",
+          82595524
+        ],
+        [
+          56,
+          "u32",
+          76695844
+        ],
+        [
+          60,
+          "u32",
+          71582788
+        ],
+        [
+          64,
+          "u32",
+          67108864
+        ]
+      ]
+    },
+    {
+      "name": "remap_bss",
+      "rva": "0x52c490",
+      "size": "0x1f00",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          6,
+          "u8",
+          90
+        ]
+      ]
+    },
+    {
+      "name": "blend_bss",
+      "rva": "0x52e3d0",
+      "size": "0x2000",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "shade_bss",
+      "rva": "0x51c488",
+      "size": "0x10000",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "tpage_state",
+      "rva": "0x68e6f8",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "texture",
+      "va": "0x61001000",
+      "size": "0x10000",
+      "kind": "resource",
+      "writable": false,
+      "initial": {
+        "fill": 6
+      },
+      "writes": []
+    },
+    {
+      "name": "framebuffer",
+      "va": "0x61020000",
+      "size": 76800,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": "0x33"
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_dy$S127": "0xa9097c",
+    "_g_clut_table$S117": "0xa90954",
+    "_g_blend_table$S115": "0xa90948",
+    "_g_edge_dul$S104": "0xa9091c",
+    "_g_edge_dur$S107": "0xa90928",
+    "_g_edge_dvl$S105": "0xa90920",
+    "_g_edge_dvr$S109": "0xa90930",
+    "_g_edge_dxl$S106": "0xa90924",
+    "_g_edge_dxr$S110": "0xa90934",
+    "_g_exe_43a590": "0x43a590",
+    "_g_exe_96e3e0": "0x96e3e0",
+    "_g_exe_ba01f0": "0xba01f0",
+    "_g_exe_ba0210": "0xba0210",
+    "_g_exe_ba0214": "0xba0214",
+    "_g_host_graphics_reciprocal_68e918": "0xa8e918",
+    "_g_host_graphics_remap": "0x92c490",
+    "_g_host_graphics_tables_52c490": "0x92c490",
+    "_g_host_graphics_blend": "0x92e3d0",
+    "_g_host_graphics_shade": "0x91c488",
+    "_g_host_graphics_shade_51c488": "0x91c488",
+    "_g_left$S116": "0xa90950",
+    "_g_left_end$S121": "0xa90964",
+    "_g_lines$S132": "0xa909a4",
+    "_g_n$S123": "0xa9096c",
+    "_g_raster_clip_y0": "0xa909b4",
+    "_g_raster_clip_y1": "0x43a48c",
+    "_g_raster_color": "0xa90a00",
+    "_g_raster_clut": "0xa90a04",
+    "_g_raster_count": "0xa909f8",
+    "_g_raster_fill": "0xa90a08",
+    "_g_raster_h": "0xa90a10",
+    "_g_raster_texture": "0xa909fc",
+    "_g_raster_u": "0xa909d8",
+    "_g_raster_v": "0xa909e8",
+    "_g_raster_w": "0xa90a0c",
+    "_g_raster_x": "0xa909b8",
+    "_g_raster_y": "0xa909c8",
+    "_g_right$S124": "0xa90970",
+    "_g_right_end$S131": "0xa9098c",
+    "_g_row_dest$S114": "0xa90944",
+    "_g_span_dest$S113": "0xa90940",
+    "_g_span_du$S111": "0xa90938",
+    "_g_span_dv$S112": "0xa9093c",
+    "_g_span_dv_int$S126": "0xa90978",
+    "_g_span_frac_step$S135": "0xa90998",
+    "_g_span_int_step$S136": "0xa9099c",
+    "_g_span_shade$S137": "0xa909a0",
+    "_g_shade_row$S108": "0xa9092c",
+    "_g_shade_table": "0xa909ac",
+    "_g_span_u$S133": "0xa90990",
+    "_g_span_v$S134": "0xa90994",
+    "_g_ul$S118": "0xa90958",
+    "_g_ur$S128": "0xa90980",
+    "_g_vl$S119": "0xa9095c",
+    "_g_vr$S129": "0xa90984",
+    "_g_tpage_abr": "0xa8e6f8",
+    "_g_x_end$S125": "0xa90974",
+    "_g_xl$S120": "0xa90960",
+    "_g_xr$S130": "0xa90988",
+    "_g_y$S122": "0xa90968",
+    "_g_y_end$S138": "0xa909a8"
+  },
+  "stubs": {
+    "unused_host_0cab0": {
+      "va": "0x61040000",
+      "symbols": [
+        "_host_0cab0"
+      ],
+      "args": []
+    },
+    "semi_transparent_quad_helper": {
+      "rva": "0xc700",
+      "symbols": [
+        "_host_0c700"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "opaque_quad_helper": {
+      "rva": "0xc8f0",
+      "symbols": [
+        "_host_0c8f0"
+      ],
+      "args": [],
+      "default": {}
+    }
+  },
+  "trace_helpers": {
+    "exe.host_0c2e0": {
+      "args": [],
+      "observe": [
+        "raster_state"
+      ]
+    },
+    "exe.host_0cc50": {
+      "args": [],
+      "observe": [
+        "raster_state",
+        "framebuffer"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "average_texel_trapezoid",
+      "entry": "exe.host_0d420",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            15
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            9
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            25
+          ],
+          [
+            "0xb8",
+            "u32",
+            25
+          ],
+          [
+            "0xbc",
+            "u32",
+            262144
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            524288
+          ],
+          [
+            "0xc8",
+            "u32",
+            196608
+          ],
+          [
+            "0xcc",
+            "u32",
+            65536
+          ],
+          [
+            "0xd0",
+            "u32",
+            65536
+          ],
+          [
+            "0xd4",
+            "u32",
+            393216
+          ],
+          [
+            "0xd8",
+            "u32",
+            393216
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xe4",
+            "u32",
+            0
+          ],
+          [
+            "0xe8",
+            "u32",
+            "0x7804"
+          ],
+          [
+            "0xec",
+            "u8",
+            0
+          ]
+        ],
+        "host_flags": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "average_texel_clipped_trapezoid",
+      "entry": "exe.host_0d420",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            -2
+          ],
+          [
+            "0xa0",
+            "u32",
+            4
+          ],
+          [
+            "0xa4",
+            "u32",
+            4
+          ],
+          [
+            "0xa8",
+            "u32",
+            -2
+          ],
+          [
+            "0xac",
+            "u32",
+            -1
+          ],
+          [
+            "0xb0",
+            "u32",
+            -1
+          ],
+          [
+            "0xb4",
+            "u32",
+            4
+          ],
+          [
+            "0xb8",
+            "u32",
+            4
+          ],
+          [
+            "0xbc",
+            "u32",
+            262144
+          ],
+          [
+            "0xc0",
+            "u32",
+            720896
+          ],
+          [
+            "0xc4",
+            "u32",
+            589824
+          ],
+          [
+            "0xc8",
+            "u32",
+            131072
+          ],
+          [
+            "0xcc",
+            "u32",
+            65536
+          ],
+          [
+            "0xd0",
+            "u32",
+            65536
+          ],
+          [
+            "0xd4",
+            "u32",
+            393216
+          ],
+          [
+            "0xd8",
+            "u32",
+            393216
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xe4",
+            "u32",
+            0
+          ],
+          [
+            "0xe8",
+            "u32",
+            "0x7804"
+          ],
+          [
+            "0xec",
+            "u8",
+            0
+          ]
+        ],
+        "host_flags": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_control_renderer_disabled",
+      "entry": "exe.host_0d420",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            15
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            9
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            25
+          ],
+          [
+            "0xb8",
+            "u32",
+            25
+          ],
+          [
+            "0xbc",
+            "u32",
+            262144
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            524288
+          ],
+          [
+            "0xc8",
+            "u32",
+            196608
+          ],
+          [
+            "0xcc",
+            "u32",
+            65536
+          ],
+          [
+            "0xd0",
+            "u32",
+            65536
+          ],
+          [
+            "0xd4",
+            "u32",
+            393216
+          ],
+          [
+            "0xd8",
+            "u32",
+            393216
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xe4",
+            "u32",
+            0
+          ],
+          [
+            "0xe8",
+            "u32",
+            "0x7804"
+          ],
+          [
+            "0xec",
+            "u8",
+            0
+          ]
+        ],
+        "host_flags": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "flat_helper_fill_control",
+      "entry": "exe.host_0c2e0",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            15
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            9
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            25
+          ],
+          [
+            "0xb8",
+            "u32",
+            25
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xec",
+            "u8",
+            "0x5a"
+          ]
+        ],
+        "host_flags": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "clut_trapezoid_through_dispatch",
+      "entry": "exe.host_0d420",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            15
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            9
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            25
+          ],
+          [
+            "0xb8",
+            "u32",
+            25
+          ],
+          [
+            "0xbc",
+            "u32",
+            262144
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            524288
+          ],
+          [
+            "0xc8",
+            "u32",
+            196608
+          ],
+          [
+            "0xcc",
+            "u32",
+            65536
+          ],
+          [
+            "0xd0",
+            "u32",
+            65536
+          ],
+          [
+            "0xd4",
+            "u32",
+            393216
+          ],
+          [
+            "0xd8",
+            "u32",
+            393216
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xe4",
+            "u32",
+            0
+          ],
+          [
+            "0xe8",
+            "u32",
+            "0x7804"
+          ]
+        ],
+        "host_flags": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "direct_clut_trapezoid",
+      "entry": "exe.host_0cc50",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x98",
+            "u32",
+            0
+          ],
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            15
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            9
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            25
+          ],
+          [
+            "0xb8",
+            "u32",
+            25
+          ],
+          [
+            "0xbc",
+            "u32",
+            262144
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            524288
+          ],
+          [
+            "0xc8",
+            "u32",
+            196608
+          ],
+          [
+            "0xcc",
+            "u32",
+            65536
+          ],
+          [
+            "0xd0",
+            "u32",
+            65536
+          ],
+          [
+            "0xd4",
+            "u32",
+            393216
+          ],
+          [
+            "0xd8",
+            "u32",
+            393216
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe0",
+            "u32",
+            "$texture"
+          ],
+          [
+            "0xe8",
+            "u32",
+            1
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "shaded_sprite_quad_fast_path",
+      "entry": "exe.host_0dd70",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            14
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            10
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            24
+          ],
+          [
+            "0xb8",
+            "u32",
+            24
+          ],
+          [
+            "0xbc",
+            "u32",
+            327680
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            589824
+          ],
+          [
+            "0xc8",
+            "u32",
+            327680
+          ],
+          [
+            "0xcc",
+            "u32",
+            524288
+          ],
+          [
+            "0xd0",
+            "u32",
+            524288
+          ],
+          [
+            "0xd4",
+            "u32",
+            786432
+          ],
+          [
+            "0xd8",
+            "u32",
+            786432
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xec",
+            "u32",
+            64
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "opaque_sprite_quad_fast_path",
+      "entry": "exe.host_0e680",
+      "args": [],
+      "writes": {
+        "raster_state": [
+          [
+            "0x9c",
+            "u32",
+            10
+          ],
+          [
+            "0xa0",
+            "u32",
+            14
+          ],
+          [
+            "0xa4",
+            "u32",
+            14
+          ],
+          [
+            "0xa8",
+            "u32",
+            10
+          ],
+          [
+            "0xac",
+            "u32",
+            20
+          ],
+          [
+            "0xb0",
+            "u32",
+            20
+          ],
+          [
+            "0xb4",
+            "u32",
+            24
+          ],
+          [
+            "0xb8",
+            "u32",
+            24
+          ],
+          [
+            "0xbc",
+            "u32",
+            327680
+          ],
+          [
+            "0xc0",
+            "u32",
+            589824
+          ],
+          [
+            "0xc4",
+            "u32",
+            589824
+          ],
+          [
+            "0xc8",
+            "u32",
+            327680
+          ],
+          [
+            "0xcc",
+            "u32",
+            524288
+          ],
+          [
+            "0xd0",
+            "u32",
+            524288
+          ],
+          [
+            "0xd4",
+            "u32",
+            786432
+          ],
+          [
+            "0xd8",
+            "u32",
+            786432
+          ],
+          [
+            "0xdc",
+            "u32",
+            4
+          ],
+          [
+            "0xe4",
+            "u32",
+            128
+          ]
+        ],
+        "framebuffer_globals": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

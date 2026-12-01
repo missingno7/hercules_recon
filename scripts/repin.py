@@ -278,8 +278,11 @@ def check_owner_pins(rows, renames, document_of):
         redirects = proof.get('reference_snapshots', {})
         for source, item in revisions.items():
             moved = {k for k, v in pins.items() if v == item['after']}
-            kept = {k for k, v in pins.items() if v == item['before']}
             snapshot_of_before = 'evidence/repin_snapshots/' + item['before'] + '.txt'
+            # This exact content-addressed pin already preserves the old bytes.
+            # Only live pins need a redirect to that immutable snapshot.
+            kept = {k for k, v in pins.items()
+                    if v == item['before'] and k != snapshot_of_before}
             if (moved & set(redirects) or any(redirects.get(k) != snapshot_of_before for k in kept) or
                     (row['id'] in item['rows'] and (kept or not moved)) or
                     (row['id'] in item.get('caller_rows', ()) and proof['source_sha256'] != item['after'])):

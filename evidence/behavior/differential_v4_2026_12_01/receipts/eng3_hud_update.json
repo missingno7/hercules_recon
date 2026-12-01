@@ -1,0 +1,3387 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "eng3_hud_update",
+  "selector": "eng3_hud_update",
+  "scope": "ENG3.DLL 0x250f0 HUD update/draw routine. The original HUD coordinate bytes at RVA 0x396e8 are mapped directly; the changed-cell case reads entries 0 and 1 and records the rectangle helper calls. The original zero-filled global area is initialized with an explicit context, HUD state, frame-list pointer and primitive buffer. Cases cover active bar stepping, a paused negative control, mode-3 timer zero-crossing, and changed-cell/gauge draws. Sprite, rectangle, finish and upload helpers are stubbed and recorded in order; this does not execute helper renderer bodies or the game process.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "55f7a9dc3804c0a08d09d6603fd16b9eae34649d",
+    "recovery_sha256": "ee08155025e722687ac1a07bfe08e086f6c29a8ea254c5869ed4a4f51fafc429",
+    "fixture_sha256": "1a597f5925e2ce16d50f51e0ec0b36ed46944c3a92c7bff93b070161bf87f2f3",
+    "harness_sha256": "99541d37a8b2f2d8f8ffddb25b1913a07065261ad1adb86d2c8f8d51bfd4589d",
+    "target": "assets/pc/HERCULES/ENG3.DLL",
+    "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng3/handlers_25040.c": "db4c9a53a6f640014b73fb76bb21d1b37c77cdf124c324ccb5bc3365106fbd64",
+      "toolchain/include/windows.h": "1de22ddc1b079d330a8f5b02338a5ad5681b060cf3ac86f984a243ff2bdd9303",
+      "toolchain/include/winresrc.h": "11b7cb81346fdb5868a17e28e6d478a33e63a0e30cab57b9fb0fdf7b77620cdf",
+      "toolchain/include/dlgs.h": "574abaa60ee96ca80c660badf12201a26d705f0aa0d2fd8461b3dfb2f3a64c44",
+      "toolchain/include/winver.h": "3300c37a50556184b9350efed0340bd745543c90e5b4eb732b545c0e5ffbd9ab",
+      "toolchain/include/excpt.h": "f55feba8c0b082fd6fcb4b0c4994f45524663268201caacdd6debe7a11c57f40",
+      "toolchain/include/stdarg.h": "0b757d642e8c3825d898f8856c810c3d5b30709a28b76fb0f832f3c71b9b7a35",
+      "toolchain/include/windef.h": "766cb00a0cfef84ae773f88426b3daf2be078651e3edb7f1e9c37a0ccdc55cd6",
+      "toolchain/include/winnt.h": "1dd56925da5382831a1cc2ce3dd35421608f495d5e17600ed49a723a265f6ea2",
+      "toolchain/include/ctype.h": "0e78f9365bbefc267bc828eb62a284b9e264242735e1f8d62978a1d41a8aabf6",
+      "toolchain/include/pshpack4.h": "e7fe25e42321b87ddac3f409523d363179b9d48841c013924a06df1f7dbfe416",
+      "toolchain/include/poppack.h": "2285f7d4b158ae700dd5c2840fea412613238e7b90384ef8853bd5350e417e67",
+      "toolchain/include/pshpack2.h": "e9bab3bee620c8af1adf83c49eb75910bb3cdd2a049123a13e6a60f5296ee921",
+      "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+      "toolchain/include/winbase.h": "343f4e188107520e0e215bcb074c95924a999d0debf36ecd5a74fbedc43c9e2f",
+      "toolchain/include/winerror.h": "c0c74a389028deb19cb407b2159bee4fc1c789f25f8bf212b46ee15083f119ce",
+      "toolchain/include/wingdi.h": "23f25eec95cf776f75add1c694f0cb920e8e54dd9bf26320755e864ac76f0554",
+      "toolchain/include/pshpack1.h": "28725bcd47f82df5b75ee8e8057cbbb9818386533f12ad538d8fbe0c1bc00953",
+      "toolchain/include/winuser.h": "df89c70f2c4392643f25d8b7e70d19b2052041d3bf4e2cb08f671ee6483a20ea",
+      "toolchain/include/winnls.h": "7fff71440b5eb8bc49ee2fef8586d815159c4f0632b513d7b3b9ef9d02012249",
+      "toolchain/include/wincon.h": "e5f81f33185cade977c962bb25f46255dc71a51352a1cde230025f2cfdb3af8f",
+      "toolchain/include/winreg.h": "0737d6be515977cf2e3574e9071b8f2f1d6e7bd835db538ab91d5ee4ca758f1d",
+      "toolchain/include/winnetwk.h": "3ec8a55f41ea158638963d32fafdd068688e53083686416c3e106ea82bfe4cea",
+      "toolchain/include/cderr.h": "da0d72c38f6268810b94f721845fb745979f290b2813e40796b7ea8f76fff2b0",
+      "toolchain/include/dde.h": "ef0fa2aa9775651ba62e96ea1ebdad1f038b0c220d5a2faa3fabe2bfd0f99758",
+      "toolchain/include/ddeml.h": "87280ef211e489bb59249143d61953843aa7b733a3f524b8face8731d59c0c75",
+      "toolchain/include/lzexpand.h": "a425be116f26a76708161a4ce687ab3cd3d4aa60efae9cb818f5498a60b9c452",
+      "toolchain/include/mmsystem.h": "3ba7c98ffc53b070a60d3ea18fb3b0cdb4c0ceb1743fad6239d6dda9cb8c09f0",
+      "toolchain/include/nb30.h": "ea9df4be61e7a50a2aae841d5da8344d45692c5a39bb0b327858509fb762fe72",
+      "toolchain/include/rpc.h": "3d7e3afb3600d79164e3a63d7192ac70750e40d1cda11b8759d46e27a7cf03b4",
+      "toolchain/include/rpcdce.h": "8c23d02c36ae0e5a91996d8ffc1530ac0fc07c24f638d5349bbd8c7325049775",
+      "toolchain/include/rpcdcep.h": "05de5cf218e56e213ea9658341eaf60e393954309a880b05ac69ed4366ed7ac2",
+      "toolchain/include/rpcnsi.h": "b9fb67d0f6b53dd16a262ded2d5099ef07465c9db8450b9ebfdc6d4a5ea4a8bf",
+      "toolchain/include/rpcnterr.h": "380678ead8758442cc7ad69e99c8b0fb887af547a7e522ee89afa28390cabdfa",
+      "toolchain/include/shellapi.h": "494520fe788d0538cb27158d2dad7f6a5366852ad86f840643a8dc702f146e31",
+      "toolchain/include/winperf.h": "cd783635384bc6c59a79c17b1ff3c4045a2103fb827158d809f8a32c6dc3de15",
+      "toolchain/include/winsock2.h": "4865b037234d0852380d27f192cbf8cf731fba8b61af81812945e84ff092a2cb",
+      "toolchain/include/mswsock.h": "c34752d2456927fb4079f65b7c2268a0664b7fab0f15427cb27a33b2a92403bd",
+      "toolchain/include/winsock.h": "4f74706eb39d851b15bfb2d05b473e9ec1f3ca331ac917e686081ad0d2fbbb11",
+      "toolchain/include/wincrypt.h": "169cafded4dd1da79b1b86eaee91d73fb8ed3b4a35a83ba75304015bee48c38d",
+      "toolchain/include/commdlg.h": "b7a108e6a73169d950e27f5e6cf66c673f52ec4b22088c8072fa3d88f962ec3d",
+      "toolchain/include/winspool.h": "9b94359ceaf4fa70e634e688c19345b5648dff46a9fba26380648a52fa961f71",
+      "toolchain/include/prsht.h": "21989b733a0ea8e0f74e95865239ebb349084608902aabf7bf7b13cd6d060bcd",
+      "toolchain/include/ole.h": "a3a8c2c7fe2913fa103b09c6ede7b31dec9443c15e4662ddd2db617c75986071",
+      "toolchain/include/ole2.h": "a22c4339e6e64a90e7ef75fcdbacc752c59852e11bc15649cae3cdf5813d55ae",
+      "toolchain/include/pshpack8.h": "52d62aa2959c87054194387de0e84f223fa88e8b4092e28f312f7e636dfc8658",
+      "toolchain/include/objbase.h": "17bb4450555c046ad995c8af7d921296b510cf30f916f56f23c232b800b6c418",
+      "toolchain/include/rpcndr.h": "a2af090d449fe24f8218367e79630e803fcbaf992a432c98483cf4bf291a671f",
+      "toolchain/include/rpcnsip.h": "389e9ab616c887452ad891a7efea363a9f15c4bfe37b56c7ffa791bc83455972",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+      "toolchain/include/wtypes.h": "b78d73651e374bdb981ce3be29d255b9733165c8ea88234a36d68849357f6b7f",
+      "toolchain/include/unknwn.h": "c8aa825b43be35df38faea40dd4c6eda2874fbd50dd3af62ebf2896ecbe92ca1",
+      "toolchain/include/objidl.h": "dbfb3320d07a3944de5769fd8efba3b31e3e160921c35e2661889dfbff81226f",
+      "toolchain/include/cguid.h": "8febc26d3a317c29a53e1da0a7e9af9bf1e44c6e91b695970c8e860e90e08669",
+      "toolchain/include/oleauto.h": "a34e06ca11208ed48bf83e3631a2901772088687d21bb949c9d41623d5ba5271",
+      "toolchain/include/oaidl.h": "7907293e23cab3f5f6993eb2f206d57692811b2da99eae9d180fe7a367d1ee73",
+      "toolchain/include/oleidl.h": "06d9e9bd79bd50902d56ced82d6dc310f3478e4d98f77cb0a98026e27d998f3d",
+      "toolchain/include/winsvc.h": "fef31bda20de40b9f769317ede721d0f3b897ebce4d9c1617d04c6617bd7fd42",
+      "toolchain/include/mcx.h": "10e6cd5919883ed49ba3ea3fcf792b8c521cb9b2c9c80e2bcb6d7b04131927ac",
+      "toolchain/include/imm.h": "d024b7cd9fd5db3fd5dbcf1431e0eb3744c1710409a790c40e6c44c4f1d83e5a"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng3/handlers_25040.c",
+      "flags": [
+        "/Gy",
+        "/O2"
+      ],
+      "object_sha256": "2dcf4109a05fad0b3c73aae28d120da4d6550364c196c9f73e022eec55119d75"
+    }
+  ],
+  "compiler_calls": 1,
+  "functions": [
+    {
+      "id": "eng3.eng3_250f0",
+      "status": "RECONSTRUCTED",
+      "rva": "0x250f0",
+      "size": 1328,
+      "source": "src/eng3/handlers_25040.c",
+      "symbol": "_eng3_250f0",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "483a7f2236bfc3c787d732b66fd947baec902d1c006e03a39018aea2a3a8069f",
+      "candidate_va": 1879048192,
+      "candidate_size": 1328,
+      "candidate_sha256": "4103e5a450522bf55e20cfba8d2a37cc817ad78da0820e8cd2ea7c71e8b46235"
+    }
+  ],
+  "regions": {
+    "eng3_globals": {
+      "va": 268696232,
+      "size": 14020,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "673dbd1c7225641e32865fff55b68cfff5a0eae26f4d35f1321b8a1d33b749ef",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "hud_coordinate_table": {
+      "va": 268670696,
+      "size": 256,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x396e8"
+      },
+      "initial_sha256": "c0c30ea3fa83c2843c34727972e45e886b2e5224079d721c76d9f529f198f99c",
+      "writable": false,
+      "trace_writes": false,
+      "writes": []
+    },
+    "context": {
+      "va": 1627455488,
+      "size": 40,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "frame": {
+      "va": 1627459584,
+      "size": 8308,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "51bc88f4ac0f4c42c81fee7b9558ab1d4d645831e1efa0976a4cb260e80a73d8",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "prim_buffer": {
+      "va": 1627471872,
+      "size": 1024,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_eng3_frame_41448": 268702792,
+    "_g_eng3_hud_40110": 268697872,
+    "_g_eng3_hud_cells_396e8": 268670696,
+    "_g_eng3_prim_43164": 268710244,
+    "_g_eng3_timer_3faa8": 268696232,
+    "_g_engine_interface": 268699552,
+    "_g_eng3_color_43168": 268710248,
+    "_dispatch_local_2c60": 268468224,
+    "_dispatch_local_1f40": 268464944,
+    "_dispatch_engine_2c980": 268566432,
+    "_eng3_25620": 268588576,
+    "_eng3_slot_2ac": 1627652096
+  },
+  "stubs": {
+    "draw_rect": {
+      "rva": "0x8000",
+      "symbols": [
+        "_dispatch_local_2c60"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 268468224
+    },
+    "finish_hud": {
+      "rva": "0x7330",
+      "symbols": [
+        "_dispatch_local_1f40"
+      ],
+      "args": [],
+      "default": {},
+      "resolved_va": 268464944
+    },
+    "upload_prim": {
+      "rva": "0x1ffa0",
+      "symbols": [
+        "_dispatch_engine_2c980"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 268566432
+    },
+    "draw_sprite": {
+      "rva": "0x25620",
+      "symbols": [
+        "_eng3_25620"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 268588576
+    },
+    "unused_slot": {
+      "va": "0x61040000",
+      "symbols": [
+        "_eng3_slot_2ac"
+      ],
+      "args": [],
+      "default": {},
+      "resolved_va": 1627652096
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "eng3_globals": 268696232,
+    "hud_coordinate_table": 268670696,
+    "context": 1627455488,
+    "frame": 1627459584,
+    "prim_buffer": 1627471872
+  },
+  "random_cases": [],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 4,
+  "passed": 4,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "active_bar_steps",
+      "entry": "eng3.eng3_250f0",
+      "inputs": {
+        "name": "active_bar_steps",
+        "entry": "eng3.eng3_250f0",
+        "args": [],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0x0",
+              "u32",
+              61
+            ],
+            [
+              "0xcfc",
+              "u32",
+              "$context"
+            ],
+            [
+              "0x19a0",
+              "u32",
+              "$frame"
+            ],
+            [
+              "0x36bc",
+              "u32",
+              "$prim_buffer"
+            ],
+            [
+              "0x668",
+              "u16",
+              0
+            ],
+            [
+              "0x66a",
+              "u16",
+              1
+            ],
+            [
+              "0x66c",
+              "u16",
+              0
+            ],
+            [
+              "0x66e",
+              "u16",
+              1
+            ],
+            [
+              "0x670",
+              "u16",
+              0
+            ]
+          ],
+          "context": [
+            [
+              3,
+              "u8",
+              0
+            ],
+            [
+              4,
+              "u8",
+              0
+            ],
+            [
+              6,
+              "u8",
+              0
+            ],
+            [
+              30,
+              "u16",
+              10
+            ],
+            [
+              32,
+              "u16",
+              8
+            ],
+            [
+              34,
+              "u16",
+              5
+            ],
+            [
+              36,
+              "u16",
+              6
+            ]
+          ],
+          "frame": [
+            [
+              8304,
+              "u32",
+              "$prim_buffer"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "62ba31337d3675120f597c30649076663563d1885960efd0d33239a30e859543",
+        "hud_coordinate_table": "c0c30ea3fa83c2843c34727972e45e886b2e5224079d721c76d9f529f198f99c",
+        "context": "877c114ff59afe0dae863c7da0f0b343d9d58b6224769b90363fbd9465446cc2",
+        "frame": "e5052c07f5522f9f156d91fa6cd9e1647ce87691f5ca0f80d71fde25827bbe01",
+        "prim_buffer": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              3,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              85,
+              205,
+              3,
+              48,
+              21,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "context",
+            "offset": 34,
+            "before": "0500",
+            "after": "0600",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0800",
+            "after": "0900",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0900",
+            "after": "0a00",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 12
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              3,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              85,
+              205,
+              3,
+              48,
+              21,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "context",
+            "offset": 34,
+            "before": "0500",
+            "after": "0600",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0800",
+            "after": "0900",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0900",
+            "after": "0a00",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 12
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "equal": true
+        },
+        "hud_coordinate_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "context": {
+          "original": [
+            {
+              "offset": 32,
+              "before": "08",
+              "after": "0a"
+            },
+            {
+              "offset": 34,
+              "before": "05",
+              "after": "06"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 32,
+              "before": "08",
+              "after": "0a"
+            },
+            {
+              "offset": 34,
+              "before": "05",
+              "after": "06"
+            }
+          ],
+          "equal": true
+        },
+        "frame": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "prim_buffer": {
+          "original": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "paused_negative_control",
+      "entry": "eng3.eng3_250f0",
+      "inputs": {
+        "name": "paused_negative_control",
+        "entry": "eng3.eng3_250f0",
+        "args": [],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0x0",
+              "u32",
+              61
+            ],
+            [
+              "0xcfc",
+              "u32",
+              "$context"
+            ],
+            [
+              "0x19a0",
+              "u32",
+              "$frame"
+            ],
+            [
+              "0x36bc",
+              "u32",
+              "$prim_buffer"
+            ],
+            [
+              "0x668",
+              "u16",
+              0
+            ],
+            [
+              "0x66a",
+              "u16",
+              1
+            ],
+            [
+              "0x66c",
+              "u16",
+              0
+            ],
+            [
+              "0x66e",
+              "u16",
+              1
+            ],
+            [
+              "0x670",
+              "u16",
+              0
+            ]
+          ],
+          "context": [
+            [
+              3,
+              "u8",
+              0
+            ],
+            [
+              4,
+              "u8",
+              1
+            ],
+            [
+              6,
+              "u8",
+              0
+            ],
+            [
+              30,
+              "u16",
+              10
+            ],
+            [
+              32,
+              "u16",
+              8
+            ],
+            [
+              34,
+              "u16",
+              5
+            ],
+            [
+              36,
+              "u16",
+              6
+            ]
+          ],
+          "frame": [
+            [
+              8304,
+              "u32",
+              "$prim_buffer"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "62ba31337d3675120f597c30649076663563d1885960efd0d33239a30e859543",
+        "hud_coordinate_table": "c0c30ea3fa83c2843c34727972e45e886b2e5224079d721c76d9f529f198f99c",
+        "context": "eac0b01f261847365e532948b96c23f97b4977e3a4d933faedea073d1cbcc4f8",
+        "frame": "e5052c07f5522f9f156d91fa6cd9e1647ce87691f5ca0f80d71fde25827bbe01",
+        "prim_buffer": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              2,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              84,
+              205,
+              2,
+              48,
+              22,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 12
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              2,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              84,
+              205,
+              2,
+              48,
+              22,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 12
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 12
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "equal": true
+        },
+        "hud_coordinate_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "frame": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "prim_buffer": {
+          "original": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "mode3_timer_zero_crossing",
+      "entry": "eng3.eng3_250f0",
+      "inputs": {
+        "name": "mode3_timer_zero_crossing",
+        "entry": "eng3.eng3_250f0",
+        "args": [],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0x0",
+              "u32",
+              0
+            ],
+            [
+              "0xcfc",
+              "u32",
+              "$context"
+            ],
+            [
+              "0x19a0",
+              "u32",
+              "$frame"
+            ],
+            [
+              "0x36bc",
+              "u32",
+              "$prim_buffer"
+            ],
+            [
+              "0x668",
+              "u16",
+              0
+            ],
+            [
+              "0x66a",
+              "u16",
+              1
+            ],
+            [
+              "0x66c",
+              "u16",
+              0
+            ],
+            [
+              "0x66e",
+              "u16",
+              1
+            ],
+            [
+              "0x670",
+              "u16",
+              0
+            ]
+          ],
+          "context": [
+            [
+              3,
+              "u8",
+              0
+            ],
+            [
+              4,
+              "u8",
+              1
+            ],
+            [
+              6,
+              "u8",
+              3
+            ],
+            [
+              30,
+              "u16",
+              10
+            ],
+            [
+              32,
+              "u16",
+              8
+            ],
+            [
+              34,
+              "u16",
+              5
+            ],
+            [
+              36,
+              "u16",
+              6
+            ]
+          ],
+          "frame": [
+            [
+              8304,
+              "u32",
+              "$prim_buffer"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "4872d202ca404101d28cb99083909d5dd3141490d20de3f74978736e712c0fd2",
+        "hud_coordinate_table": "c0c30ea3fa83c2843c34727972e45e886b2e5224079d721c76d9f529f198f99c",
+        "context": "2a019e4230678233e32fa8642a0ba70670474a34e92921b18f09c0275c0ccc6c",
+        "frame": "e5052c07f5522f9f156d91fa6cd9e1647ce87691f5ca0f80d71fde25827bbe01",
+        "prim_buffer": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              24,
+              32,
+              240,
+              40,
+              16,
+              16,
+              3
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              37,
+              32,
+              240,
+              40,
+              16,
+              16,
+              3
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              2,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              84,
+              205,
+              2,
+              48,
+              22,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "eng3_globals",
+            "offset": 0,
+            "before": "00000000",
+            "after": "ffffffff",
+            "origin": "machine",
+            "calls_entered": 2
+          },
+          {
+            "region": "context",
+            "offset": 3,
+            "before": "00",
+            "after": "13",
+            "origin": "machine",
+            "calls_entered": 2
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 14
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 14
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 14
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              24,
+              32,
+              240,
+              40,
+              16,
+              16,
+              3
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              37,
+              32,
+              240,
+              40,
+              16,
+              16,
+              3
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              2,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              84,
+              205,
+              2,
+              48,
+              22,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "eng3_globals",
+            "offset": 0,
+            "before": "00000000",
+            "after": "ffffffff",
+            "origin": "machine",
+            "calls_entered": 2
+          },
+          {
+            "region": "context",
+            "offset": 3,
+            "before": "00",
+            "after": "13",
+            "origin": "machine",
+            "calls_entered": 2
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 14
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 14
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 14
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00000000",
+              "after": "ffffffff"
+            },
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00000000",
+              "after": "ffffffff"
+            },
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "equal": true
+        },
+        "hud_coordinate_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "context": {
+          "original": [
+            {
+              "offset": 3,
+              "before": "00",
+              "after": "13"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 3,
+              "before": "00",
+              "after": "13"
+            }
+          ],
+          "equal": true
+        },
+        "frame": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "prim_buffer": {
+          "original": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "changed_cells_and_gauge",
+      "entry": "eng3.eng3_250f0",
+      "inputs": {
+        "name": "changed_cells_and_gauge",
+        "entry": "eng3.eng3_250f0",
+        "args": [],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0x0",
+              "u32",
+              61
+            ],
+            [
+              "0xcfc",
+              "u32",
+              "$context"
+            ],
+            [
+              "0x19a0",
+              "u32",
+              "$frame"
+            ],
+            [
+              "0x36bc",
+              "u32",
+              "$prim_buffer"
+            ],
+            [
+              "0x668",
+              "u16",
+              0
+            ],
+            [
+              "0x66a",
+              "u16",
+              1
+            ],
+            [
+              "0x66c",
+              "u16",
+              65535
+            ],
+            [
+              "0x66e",
+              "u16",
+              65535
+            ],
+            [
+              "0x670",
+              "u16",
+              80
+            ]
+          ],
+          "context": [
+            [
+              3,
+              "u8",
+              0
+            ],
+            [
+              4,
+              "u8",
+              0
+            ],
+            [
+              6,
+              "u8",
+              0
+            ],
+            [
+              30,
+              "u16",
+              10
+            ],
+            [
+              32,
+              "u16",
+              8
+            ],
+            [
+              34,
+              "u16",
+              5
+            ],
+            [
+              36,
+              "u16",
+              6
+            ]
+          ],
+          "frame": [
+            [
+              8304,
+              "u32",
+              "$prim_buffer"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "1c4eedaefe2b080f3cf3257ceb3d395aaef50f6d1e93ecf1b0b6d6e2818d90ee",
+        "hud_coordinate_table": "c0c30ea3fa83c2843c34727972e45e886b2e5224079d721c76d9f529f198f99c",
+        "context": "877c114ff59afe0dae863c7da0f0b343d9d58b6224769b90363fbd9465446cc2",
+        "frame": "e5052c07f5522f9f156d91fa6cd9e1647ce87691f5ca0f80d71fde25827bbe01",
+        "prim_buffer": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_rect",
+            "stubbed": true,
+            "arguments": [
+              1644199928,
+              0,
+              568
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_rect",
+            "stubbed": true,
+            "arguments": [
+              1644199928,
+              12,
+              568
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              279,
+              197,
+              200,
+              12,
+              24,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              3,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              85,
+              205,
+              3,
+              48,
+              21,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "context",
+            "offset": 34,
+            "before": "0500",
+            "after": "0600",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0800",
+            "after": "0900",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0900",
+            "after": "0a00",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 1644,
+            "before": "ffff",
+            "after": "0000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 1646,
+            "before": "ffff",
+            "after": "0100",
+            "origin": "machine",
+            "calls_entered": 1
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 15
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 15
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 15
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "draw_rect",
+            "stubbed": true,
+            "arguments": [
+              1644199928,
+              0,
+              568
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_rect",
+            "stubbed": true,
+            "arguments": [
+              1644199928,
+              12,
+              568
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              279,
+              197,
+              200,
+              12,
+              24,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              236,
+              184,
+              136,
+              0,
+              64,
+              31,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              93,
+              199,
+              200,
+              80,
+              36,
+              16,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              16,
+              184,
+              0,
+              0,
+              80,
+              37,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              96,
+              212,
+              192,
+              32,
+              16,
+              5,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              43,
+              187,
+              0,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              259,
+              187,
+              24,
+              56,
+              24,
+              24,
+              2
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              92,
+              202,
+              24,
+              40,
+              16,
+              13,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              82,
+              205,
+              0,
+              40,
+              3,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              85,
+              205,
+              3,
+              48,
+              21,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "draw_sprite",
+            "stubbed": true,
+            "arguments": [
+              106,
+              205,
+              0,
+              48,
+              4,
+              6,
+              1
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "finish_hud",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "upload_prim",
+            "stubbed": true,
+            "arguments": [
+              1627471872,
+              0,
+              0,
+              384,
+              0
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {},
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "context",
+            "offset": 34,
+            "before": "0500",
+            "after": "0600",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0800",
+            "after": "0900",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "context",
+            "offset": 32,
+            "before": "0900",
+            "after": "0a00",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 1644,
+            "before": "ffff",
+            "after": "0000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 1646,
+            "before": "ffff",
+            "after": "0100",
+            "origin": "machine",
+            "calls_entered": 1
+          },
+          {
+            "region": "prim_buffer",
+            "offset": 0,
+            "before": "00000000",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 15
+          },
+          {
+            "region": "frame",
+            "offset": 8304,
+            "before": "00400161",
+            "after": "00400161",
+            "origin": "machine",
+            "calls_entered": 15
+          },
+          {
+            "region": "eng3_globals",
+            "offset": 14012,
+            "before": "00400161",
+            "after": "0c400161",
+            "origin": "machine",
+            "calls_entered": 15
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [
+            {
+              "offset": 1644,
+              "before": "ffffffff",
+              "after": "00000100"
+            },
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 1644,
+              "before": "ffffffff",
+              "after": "00000100"
+            },
+            {
+              "offset": 14012,
+              "before": "00",
+              "after": "0c"
+            }
+          ],
+          "equal": true
+        },
+        "hud_coordinate_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "context": {
+          "original": [
+            {
+              "offset": 32,
+              "before": "08",
+              "after": "0a"
+            },
+            {
+              "offset": 34,
+              "before": "05",
+              "after": "06"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 32,
+              "before": "08",
+              "after": "0a"
+            },
+            {
+              "offset": 34,
+              "before": "05",
+              "after": "06"
+            }
+          ],
+          "equal": true
+        },
+        "frame": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "prim_buffer": {
+          "original": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 1,
+              "before": "000000",
+              "after": "400161"
+            }
+          ],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

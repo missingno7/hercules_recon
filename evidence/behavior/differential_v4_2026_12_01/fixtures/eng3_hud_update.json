@@ -1,0 +1,532 @@
+{
+  "schema": 1,
+  "family": "eng3_hud_update",
+  "scope": "ENG3.DLL 0x250f0 HUD update/draw routine. The original HUD coordinate bytes at RVA 0x396e8 are mapped directly; the changed-cell case reads entries 0 and 1 and records the rectangle helper calls. The original zero-filled global area is initialized with an explicit context, HUD state, frame-list pointer and primitive buffer. Cases cover active bar stepping, a paused negative control, mode-3 timer zero-crossing, and changed-cell/gauge draws. Sprite, rectangle, finish and upload helpers are stubbed and recorded in order; this does not execute helper renderer bodies or the game process.",
+  "functions": [
+    "eng3.eng3_250f0"
+  ],
+  "regions": [
+    {
+      "name": "eng3_globals",
+      "rva": "0x3faa8",
+      "size": "0x36c4",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "hud_coordinate_table",
+      "rva": "0x396e8",
+      "size": "0x100",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x396e8"
+      },
+      "writes": []
+    },
+    {
+      "name": "context",
+      "va": "0x61010000",
+      "size": "0x28",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "frame",
+      "va": "0x61011000",
+      "size": "0x2074",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "prim_buffer",
+      "va": "0x61014000",
+      "size": "0x400",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_frame_41448": "0x10041448",
+    "_g_eng3_hud_40110": "0x10040110",
+    "_g_eng3_hud_cells_396e8": "0x100396e8",
+    "_g_eng3_prim_43164": "0x10043164",
+    "_g_eng3_timer_3faa8": "0x1003faa8",
+    "_g_engine_interface": "0x100407a0",
+    "_g_eng3_color_43168": "0x10043168"
+  },
+  "stubs": {
+    "draw_rect": {
+      "rva": "0x8000",
+      "symbols": [
+        "_dispatch_local_2c60"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "finish_hud": {
+      "rva": "0x7330",
+      "symbols": [
+        "_dispatch_local_1f40"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "upload_prim": {
+      "rva": "0x1ffa0",
+      "symbols": [
+        "_dispatch_engine_2c980"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "draw_sprite": {
+      "rva": "0x25620",
+      "symbols": [
+        "_eng3_25620"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "unused_slot": {
+      "va": "0x61040000",
+      "symbols": [
+        "_eng3_slot_2ac"
+      ],
+      "args": [],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "active_bar_steps",
+      "entry": "eng3.eng3_250f0",
+      "args": [],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0xcfc",
+            "u32",
+            "$context"
+          ],
+          [
+            "0x19a0",
+            "u32",
+            "$frame"
+          ],
+          [
+            "0x36bc",
+            "u32",
+            "$prim_buffer"
+          ],
+          [
+            "0x668",
+            "u16",
+            0
+          ],
+          [
+            "0x66a",
+            "u16",
+            1
+          ],
+          [
+            "0x66c",
+            "u16",
+            0
+          ],
+          [
+            "0x66e",
+            "u16",
+            1
+          ],
+          [
+            "0x670",
+            "u16",
+            0
+          ]
+        ],
+        "context": [
+          [
+            3,
+            "u8",
+            0
+          ],
+          [
+            4,
+            "u8",
+            0
+          ],
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            5
+          ],
+          [
+            36,
+            "u16",
+            6
+          ]
+        ],
+        "frame": [
+          [
+            8304,
+            "u32",
+            "$prim_buffer"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paused_negative_control",
+      "entry": "eng3.eng3_250f0",
+      "args": [],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0xcfc",
+            "u32",
+            "$context"
+          ],
+          [
+            "0x19a0",
+            "u32",
+            "$frame"
+          ],
+          [
+            "0x36bc",
+            "u32",
+            "$prim_buffer"
+          ],
+          [
+            "0x668",
+            "u16",
+            0
+          ],
+          [
+            "0x66a",
+            "u16",
+            1
+          ],
+          [
+            "0x66c",
+            "u16",
+            0
+          ],
+          [
+            "0x66e",
+            "u16",
+            1
+          ],
+          [
+            "0x670",
+            "u16",
+            0
+          ]
+        ],
+        "context": [
+          [
+            3,
+            "u8",
+            0
+          ],
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            5
+          ],
+          [
+            36,
+            "u16",
+            6
+          ]
+        ],
+        "frame": [
+          [
+            8304,
+            "u32",
+            "$prim_buffer"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mode3_timer_zero_crossing",
+      "entry": "eng3.eng3_250f0",
+      "args": [],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x0",
+            "u32",
+            0
+          ],
+          [
+            "0xcfc",
+            "u32",
+            "$context"
+          ],
+          [
+            "0x19a0",
+            "u32",
+            "$frame"
+          ],
+          [
+            "0x36bc",
+            "u32",
+            "$prim_buffer"
+          ],
+          [
+            "0x668",
+            "u16",
+            0
+          ],
+          [
+            "0x66a",
+            "u16",
+            1
+          ],
+          [
+            "0x66c",
+            "u16",
+            0
+          ],
+          [
+            "0x66e",
+            "u16",
+            1
+          ],
+          [
+            "0x670",
+            "u16",
+            0
+          ]
+        ],
+        "context": [
+          [
+            3,
+            "u8",
+            0
+          ],
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            6,
+            "u8",
+            3
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            5
+          ],
+          [
+            36,
+            "u16",
+            6
+          ]
+        ],
+        "frame": [
+          [
+            8304,
+            "u32",
+            "$prim_buffer"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "changed_cells_and_gauge",
+      "entry": "eng3.eng3_250f0",
+      "args": [],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0xcfc",
+            "u32",
+            "$context"
+          ],
+          [
+            "0x19a0",
+            "u32",
+            "$frame"
+          ],
+          [
+            "0x36bc",
+            "u32",
+            "$prim_buffer"
+          ],
+          [
+            "0x668",
+            "u16",
+            0
+          ],
+          [
+            "0x66a",
+            "u16",
+            1
+          ],
+          [
+            "0x66c",
+            "u16",
+            65535
+          ],
+          [
+            "0x66e",
+            "u16",
+            65535
+          ],
+          [
+            "0x670",
+            "u16",
+            80
+          ]
+        ],
+        "context": [
+          [
+            3,
+            "u8",
+            0
+          ],
+          [
+            4,
+            "u8",
+            0
+          ],
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            5
+          ],
+          [
+            36,
+            "u16",
+            6
+          ]
+        ],
+        "frame": [
+          [
+            8304,
+            "u32",
+            "$prim_buffer"
+          ]
+        ]
+      }
+    }
+  ]
+}

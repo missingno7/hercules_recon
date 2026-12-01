@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "family": "eng1_bounds_overlap",
+  "scope": "ENG1.DLL 0x20030 with a synthetic 12-byte Query2a170Bounds input and Actor pointer. actor_bounds_2a880 is stubbed at native RVA 0x2a880 with call-order recording; the positive response writes a declared six-short bounds value to the helper's output pointer. Cases cover helper failure returning 0 as the negative control and overlapping signed x/y intervals returning 1. The selected values stay within signed-short bounds and avoid the +/-2048 horizontal wrap adjustments. No spatial tables, renderer, or game process are read or executed.",
+  "functions": [
+    "eng1.20030"
+  ],
+  "regions": [
+    {
+      "name": "area",
+      "va": "0x61010000",
+      "size": 12,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "actor",
+      "va": "0x61010200",
+      "size": "0x134",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "actor_bounds": {
+      "rva": "0x2a880",
+      "symbols": [
+        "_actor_bounds_2a880"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "bounds_helper_failure_negative_control",
+      "entry": "eng1.20030",
+      "args": [
+        "$area",
+        "$actor"
+      ],
+      "writes": {
+        "area": [
+          [
+            0,
+            "u16",
+            10
+          ],
+          [
+            2,
+            "u16",
+            30
+          ],
+          [
+            4,
+            "u16",
+            0
+          ],
+          [
+            6,
+            "u16",
+            20
+          ],
+          [
+            8,
+            "u16",
+            40
+          ],
+          [
+            10,
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "overlapping_bounds_return_one",
+      "entry": "eng1.20030",
+      "args": [
+        "$area",
+        "$actor"
+      ],
+      "writes": {
+        "area": [
+          [
+            0,
+            "u16",
+            10
+          ],
+          [
+            2,
+            "u16",
+            30
+          ],
+          [
+            4,
+            "u16",
+            0
+          ],
+          [
+            6,
+            "u16",
+            20
+          ],
+          [
+            8,
+            "u16",
+            40
+          ],
+          [
+            10,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "actor_bounds": [
+          {
+            "eax": 1,
+            "writes": [
+              [
+                {
+                  "arg": 1
+                },
+                0,
+                "u16",
+                15
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                2,
+                "u16",
+                35
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                4,
+                "u16",
+                0
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                6,
+                "u16",
+                25
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                8,
+                "u16",
+                45
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                10,
+                "u16",
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

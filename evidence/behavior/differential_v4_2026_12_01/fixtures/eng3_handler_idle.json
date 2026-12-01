@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "family": "eng3_handler_idle",
+  "scope": "ENG3.DLL 0x0eeb0 with a valid Actor and focus pointer, unknown_dc zero, and state bits clear. The original zero-filled globals are mapped at native RVAs. Cases cover the idle vector/update path, the unknown_116/unknown_11e two-field frame gate, and a pending-frame positive call with a mismatched profile to avoid the later collision/particle path. Vector, select-frame and follow-up helpers are stubbed with call-order recording; the sine table, RNG and actor-spawn paths are not read or reached.",
+  "functions": [
+    "eng3.eng3_0eeb0"
+  ],
+  "regions": [
+    {
+      "name": "eng3_globals",
+      "rva": "0x407a0",
+      "size": "0x15b8",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "actor",
+      "va": "0x61010000",
+      "size": "0x130",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "focus",
+      "va": "0x61011000",
+      "size": "0x130",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_game_40b8c": "0x10040b8c",
+    "_g_eng3_host_40bb4": "0x10040bb4",
+    "_g_eng3_middle_actions_40b98": "0x10040b98",
+    "_g_eng3_mode_41cb4": "0x10041cb4",
+    "_g_eng3_table_407b4": "0x100407b4",
+    "_g_engine_interface": "0x100407a0",
+    "_g_focus": "0x10041d54"
+  },
+  "stubs": {
+    "create_kind_actor": {
+      "rva": "0x1d670",
+      "symbols": [
+        "_create_eng3_kind_actor"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "create_middle_actor": {
+      "rva": "0x1d110",
+      "symbols": [
+        "_create_eng3_middle_actor"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "eng3_01010": {
+      "rva": "0x1010",
+      "symbols": [
+        "_eng3_01010"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "eng3_19200": {
+      "rva": "0x19200",
+      "symbols": [
+        "_eng3_19200"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "eng3_1b920": {
+      "rva": "0x1b920",
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "eng3_1cb00": {
+      "rva": "0x1cb00",
+      "symbols": [
+        "_eng3_1cb00"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "eng3_1dbc0": {
+      "rva": "0x1dbc0",
+      "symbols": [
+        "_eng3_1dbc0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "play_sound": {
+      "va": "0x61040000",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "random_limit": {
+      "rva": "0x1fab0",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "remove_actor": {
+      "rva": "0x1cb90",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "select_frame": {
+      "rva": "0x1e2e0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "title_08a50": {
+      "va": "0x61040010",
+      "symbols": [
+        "_title_08a50"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "vec_diff": {
+      "rva": "0x1420",
+      "symbols": [
+        "_vec_diff_fixed_1420"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "idle_vector_and_followup",
+      "entry": "eng3.eng3_0eeb0",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x15b4",
+            "u32",
+            "$focus"
+          ]
+        ],
+        "actor": [
+          [
+            56,
+            "u16",
+            1
+          ],
+          [
+            152,
+            "u16",
+            0
+          ],
+          [
+            220,
+            "u32",
+            0
+          ],
+          [
+            278,
+            "u16",
+            0
+          ],
+          [
+            286,
+            "u16",
+            0
+          ]
+        ],
+        "focus": [
+          [
+            56,
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "two_field_frame_gate_negative_control",
+      "entry": "eng3.eng3_0eeb0",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x15b4",
+            "u32",
+            "$focus"
+          ]
+        ],
+        "actor": [
+          [
+            56,
+            "u16",
+            1
+          ],
+          [
+            152,
+            "u16",
+            0
+          ],
+          [
+            220,
+            "u32",
+            0
+          ],
+          [
+            278,
+            "u16",
+            1
+          ],
+          [
+            286,
+            "u16",
+            0
+          ]
+        ],
+        "focus": [
+          [
+            56,
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pending_frame_with_profile_mismatch",
+      "entry": "eng3.eng3_0eeb0",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0x15b4",
+            "u32",
+            "$focus"
+          ]
+        ],
+        "actor": [
+          [
+            56,
+            "u16",
+            1
+          ],
+          [
+            152,
+            "u16",
+            0
+          ],
+          [
+            220,
+            "u32",
+            0
+          ],
+          [
+            278,
+            "u16",
+            1
+          ],
+          [
+            286,
+            "u16",
+            1
+          ]
+        ],
+        "focus": [
+          [
+            56,
+            "u16",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

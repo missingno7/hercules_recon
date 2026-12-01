@@ -1,0 +1,1028 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "eng1_animation_triples",
+  "selector": "eng1_animation_triples",
+  "scope": "ENG1.DLL 0x28aa0 with one synthetic Actor and a declared command resource. The active sequence contains opcode -3 (toggle render bit 0x10) followed by positive command 2 with target 8 and four ticks; the declared control block starts at x_target 20. A countdown case checks the non-command interpolation path, and a null command pointer is the negative control. The original zero-filled configuration/kind-info global addresses are declared for linking, but these cases do not dereference them. Randomization and helper opcodes are excluded; their original in-image callees are stubbed with call-order recording.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "55f7a9dc3804c0a08d09d6603fd16b9eae34649d",
+    "recovery_sha256": "ee08155025e722687ac1a07bfe08e086f6c29a8ea254c5869ed4a4f51fafc429",
+    "fixture_sha256": "0cf9e163cac0a36b0618b536055b54e2057165c41fdd06ef0d8441d070a4d4e9",
+    "harness_sha256": "99541d37a8b2f2d8f8ffddb25b1913a07065261ad1adb86d2c8f8d51bfd4589d",
+    "target": "assets/pc/HERCULES/ENG1.DLL",
+    "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng1/actor_unit_282e0.cpp": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+      "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+      "src/eng1/actor_pipeline_storage.h": "6dd3f88dcabd999167401b3924e9188eca46dde78906c02ec2428feb40eb044e"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng1/actor_unit_282e0.cpp",
+      "flags": [
+        "/Gy",
+        "/O2"
+      ],
+      "object_sha256": "a389df59b8e303b4a4cb2a7888214628d1ceec8ef864e076334c1c8efecc8b44"
+    }
+  ],
+  "compiler_calls": 1,
+  "functions": [
+    {
+      "id": "eng1.eng1_interpret_animation_triples",
+      "status": "RECONSTRUCTED",
+      "rva": "0x28aa0",
+      "size": 1728,
+      "source": "src/eng1/actor_unit_282e0.cpp",
+      "symbol": "_eng1_interpret_animation_triples",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "2cec16ddcc12e85914585b82209a4a00ec1f0597a633c3fd44b8bd8d276177b4",
+      "candidate_va": 1879048192,
+      "candidate_size": 1728,
+      "candidate_sha256": "7a6da55d7cc2051f67ccd3c7122383f97d4477996170d3f67d530b0a2eb27ba9"
+    }
+  ],
+  "regions": {
+    "eng1_globals": {
+      "va": 268893928,
+      "size": 5280,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "569cfdcf139f915b2f1dabdfbc86320ec1c7d54e28c12a93132dae8ef4f91c83",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "actor": {
+      "va": 1627455488,
+      "size": 304,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "control": {
+      "va": 1627459584,
+      "size": 20,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "command_table": {
+      "va": 1627463680,
+      "size": 18,
+      "kind": "resource",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4",
+      "writable": false,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u16",
+          -3
+        ],
+        [
+          2,
+          "u16",
+          0
+        ],
+        [
+          4,
+          "u16",
+          0
+        ],
+        [
+          6,
+          "u16",
+          2
+        ],
+        [
+          8,
+          "u16",
+          8
+        ],
+        [
+          10,
+          "u16",
+          4
+        ]
+      ]
+    },
+    "command_pointer": {
+      "va": 1627467776,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_configuration_dword_71384": 268899204,
+    "_g_kind_info": 268893928,
+    "_advance_frame": 268604016,
+    "_dispatch_engine_2c460": 268616800,
+    "_mark_actor_resource_for_release": 268596304,
+    "_play_sound": 268463520,
+    "_remove_actor": 268595808,
+    "_remove_actor_preserving_resource": 268596240,
+    "_select_frame": 268604144,
+    "_spawn_actor_with_owner": 268632448,
+    "_stop_actor_sounds": 268467958,
+    "_wrapped_ratio": 268615776,
+    "_random_limit": 1627652256
+  },
+  "stubs": {
+    "advance_frame": {
+      "rva": "0x29270",
+      "symbols": [
+        "_advance_frame"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268604016
+    },
+    "dispatch_engine": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_dispatch_engine_2c460"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268616800
+    },
+    "mark_resource": {
+      "rva": "0x27450",
+      "symbols": [
+        "_mark_actor_resource_for_release"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268596304
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268463520
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268595808
+    },
+    "remove_preserving": {
+      "rva": "0x27410",
+      "symbols": [
+        "_remove_actor_preserving_resource"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268596240
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268604144
+    },
+    "spawn_actor": {
+      "rva": "0x30180",
+      "symbols": [
+        "_spawn_actor_with_owner"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268632448
+    },
+    "stop_sounds": {
+      "rva": "0x7ef6",
+      "symbols": [
+        "_stop_actor_sounds"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268467958
+    },
+    "wrapped_ratio": {
+      "rva": "0x2c060",
+      "symbols": [
+        "_wrapped_ratio"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268615776
+    },
+    "random_limit": {
+      "va": "0x610400a0",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 1627652256
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "eng1_globals": 268893928,
+    "actor": 1627455488,
+    "control": 1627459584,
+    "command_table": 1627463680,
+    "command_pointer": 1627467776
+  },
+  "random_cases": [],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 3,
+  "passed": 3,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "negative_toggle_then_positive_command",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "inputs": {
+        "name": "negative_toggle_then_positive_command",
+        "entry": "eng1.eng1_interpret_animation_triples",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "actor": [
+            [
+              48,
+              "u16",
+              0
+            ],
+            [
+              50,
+              "u16",
+              -1
+            ],
+            [
+              84,
+              "u32",
+              32
+            ],
+            [
+              100,
+              "u32",
+              "$command_table"
+            ],
+            [
+              296,
+              "u32",
+              "$command_pointer"
+            ]
+          ],
+          "control": [
+            [
+              4,
+              "u16",
+              20
+            ]
+          ],
+          "command_pointer": [
+            [
+              0,
+              "u32",
+              "$control"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng1_globals": "569cfdcf139f915b2f1dabdfbc86320ec1c7d54e28c12a93132dae8ef4f91c83",
+        "actor": "9bbc9cc6396f431750e453ce962f94fea52bc27c2eb81655b9d74d740da39ebd",
+        "control": "451e11db8aa6773dcee6c9d43eb286c411057296248831592061e8c586f3e5a6",
+        "command_table": "857791ae36145b0bf34c4cb4aa6d6564fba394bd26059e600683461e429581b4",
+        "command_pointer": "6a06c2c3f6d2bbcf6787ae1954eaf1a9a970f0bafe919dfa00729bf35cfa2a0b"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "0000",
+            "after": "ffff",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 50,
+            "before": "ffff",
+            "after": "0000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 84,
+            "before": "20000000",
+            "after": "30000000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 50,
+            "before": "0000",
+            "after": "0100",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 52,
+            "before": "0000",
+            "after": "0200",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "ffff",
+            "after": "0400",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 76,
+            "before": "00000000",
+            "after": "08000000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "control",
+            "offset": 2,
+            "before": "0000",
+            "after": "0800",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "control",
+            "offset": 6,
+            "before": "0000",
+            "after": "0300",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "0000",
+            "after": "ffff",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 50,
+            "before": "ffff",
+            "after": "0000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 84,
+            "before": "20000000",
+            "after": "30000000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 50,
+            "before": "0000",
+            "after": "0100",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 52,
+            "before": "0000",
+            "after": "0200",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "ffff",
+            "after": "0400",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 76,
+            "before": "00000000",
+            "after": "08000000",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "control",
+            "offset": 2,
+            "before": "0000",
+            "after": "0800",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "control",
+            "offset": 6,
+            "before": "0000",
+            "after": "0300",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng1_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [
+            {
+              "offset": 48,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 50,
+              "before": "ffff00",
+              "after": "010002"
+            },
+            {
+              "offset": 76,
+              "before": "00",
+              "after": "08"
+            },
+            {
+              "offset": 84,
+              "before": "20",
+              "after": "30"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 48,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 50,
+              "before": "ffff00",
+              "after": "010002"
+            },
+            {
+              "offset": 76,
+              "before": "00",
+              "after": "08"
+            },
+            {
+              "offset": 84,
+              "before": "20",
+              "after": "30"
+            }
+          ],
+          "equal": true
+        },
+        "control": {
+          "original": [
+            {
+              "offset": 2,
+              "before": "00",
+              "after": "08"
+            },
+            {
+              "offset": 6,
+              "before": "00",
+              "after": "03"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 2,
+              "before": "00",
+              "after": "08"
+            },
+            {
+              "offset": 6,
+              "before": "00",
+              "after": "03"
+            }
+          ],
+          "equal": true
+        },
+        "command_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "command_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "countdown_interpolation",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "inputs": {
+        "name": "countdown_interpolation",
+        "entry": "eng1.eng1_interpret_animation_triples",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "actor": [
+            [
+              48,
+              "u16",
+              3
+            ],
+            [
+              50,
+              "u16",
+              0
+            ],
+            [
+              76,
+              "u32",
+              10
+            ],
+            [
+              100,
+              "u32",
+              "$command_table"
+            ],
+            [
+              296,
+              "u32",
+              "$command_pointer"
+            ]
+          ],
+          "control": [
+            [
+              4,
+              "u16",
+              20
+            ],
+            [
+              6,
+              "u16",
+              3
+            ]
+          ],
+          "command_pointer": [
+            [
+              0,
+              "u32",
+              "$control"
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng1_globals": "569cfdcf139f915b2f1dabdfbc86320ec1c7d54e28c12a93132dae8ef4f91c83",
+        "actor": "229beda19e9da58f44ef1889537da3fcdf342e2ba1d6707ede2f53044f7e78d7",
+        "control": "fa1d2f375649cd569ebad258a5fdedf1e21a7d09026ed24a6a9b82c5ea590d8d",
+        "command_table": "857791ae36145b0bf34c4cb4aa6d6564fba394bd26059e600683461e429581b4",
+        "command_pointer": "6a06c2c3f6d2bbcf6787ae1954eaf1a9a970f0bafe919dfa00729bf35cfa2a0b"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "0300",
+            "after": "0200",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 76,
+            "before": "0a000000",
+            "after": "0d000000",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 48,
+            "before": "0300",
+            "after": "0200",
+            "origin": "machine",
+            "calls_entered": 0
+          },
+          {
+            "region": "actor",
+            "offset": 76,
+            "before": "0a000000",
+            "after": "0d000000",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng1_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [
+            {
+              "offset": 48,
+              "before": "03",
+              "after": "02"
+            },
+            {
+              "offset": 76,
+              "before": "0a",
+              "after": "0d"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 48,
+              "before": "03",
+              "after": "02"
+            },
+            {
+              "offset": 76,
+              "before": "0a",
+              "after": "0d"
+            }
+          ],
+          "equal": true
+        },
+        "control": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "command_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "command_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "negative_control_null_command",
+      "entry": "eng1.eng1_interpret_animation_triples",
+      "inputs": {
+        "name": "negative_control_null_command",
+        "entry": "eng1.eng1_interpret_animation_triples",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "actor": [
+            [
+              48,
+              "u16",
+              4
+            ],
+            [
+              50,
+              "u16",
+              0
+            ],
+            [
+              296,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng1_globals": "569cfdcf139f915b2f1dabdfbc86320ec1c7d54e28c12a93132dae8ef4f91c83",
+        "actor": "49488e78eeb84639edcdd4c45714e66ba1defd361a1bcf7ba806e9159d2d298e",
+        "control": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
+        "command_table": "857791ae36145b0bf34c4cb4aa6d6564fba394bd26059e600683461e429581b4",
+        "command_pointer": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng1_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "control": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "command_table": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "command_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

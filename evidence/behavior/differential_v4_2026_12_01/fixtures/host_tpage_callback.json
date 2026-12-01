@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "host_tpage_callback",
+  "scope": "HERCULES.EXE 0x0a3f0 for the declared finite argument domain tp={2}, abr={1}, x={704}, y={256}. The original host_zero_callback target at RVA 0x0a340 is stubbed with per-case return sequences and call-order recording. Cases cover callback value 0 selecting TPAGE_LO as the negative control, value 1 selecting TPAGE_HI on the first call, and 0 then 2 selecting TPAGE_HI on the second predicate with the short-circuit call counts preserved. No other GPU state or game process is executed.",
+  "functions": [
+    "exe.host_0a3f0"
+  ],
+  "regions": [],
+  "bindings": {},
+  "stubs": {
+    "host_zero_callback": {
+      "rva": "0xa340",
+      "symbols": [
+        "_host_zero_callback"
+      ],
+      "args": [],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "callback_zero_negative_control_selects_low_page",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "callback_one_selects_high_page_first_call",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "callback_two_selects_high_page_second_call",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 2
+          }
+        ]
+      }
+    }
+  ]
+}

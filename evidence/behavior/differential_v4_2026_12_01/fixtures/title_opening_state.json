@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "family": "title_opening_state",
+  "scope": "Finite TITLE 0xd910 state-machine paths with a complete synthetic 0x134-byte TitleObject. The file-backed TITLE .data bytes are loaded from the pinned PC image, including the real g_257e8 motion table and sequence arrays; virtual BSS is zero-filled at its original RVA. Cases cover two state-0 frame positions, the state-2 audio boundary, the matched 0xc4d0 wrapper forwarding to a scripted engine slot, and a negative paused-state control. Other helper symbols are bound to unused synthetic traps because the selected paths do not call them.",
+  "functions": [
+    "title.title_0d910",
+    "title.0c4d0"
+  ],
+  "regions": [
+    {
+      "name": "title_data",
+      "rva": "0x22000",
+      "size": "0x7200",
+      "kind": "resource",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x22000"
+      },
+      "writes": []
+    },
+    {
+      "name": "title_bss",
+      "rva": "0x29200",
+      "size": "0x5ef8",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          "0x29f0",
+          "u32",
+          "0x61002000"
+        ]
+      ],
+      "trace_writes": true
+    },
+    {
+      "name": "actor",
+      "va": "0x61001000",
+      "size": "0x134",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          "0x54",
+          "u32",
+          16
+        ]
+      ],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_257e8": "0x100257e8",
+    "_g_25860": "0x10025860",
+    "_g_25878": "0x10025878",
+    "_g_25890": "0x10025890",
+    "_g_258b0": "0x100258b0",
+    "_g_25900": "0x10025900",
+    "_g_25950": "0x10025950",
+    "_g_25968": "0x10025968",
+    "_g_259b8": "0x100259b8",
+    "_g_259d0": "0x100259d0",
+    "_g_259e8": "0x100259e8",
+    "_g_25a28": "0x10025a28",
+    "_g_25e20": "0x10025e20",
+    "_g_29128": "0x10029128",
+    "_g_29f98": "0x10029f98",
+    "_g_2a254$S239": "0x1002a254",
+    "_g_2a25c$S296": "0x1002a25c",
+    "_g_2a270$S258": "0x1002a270",
+    "_g_2a274$S238": "0x1002a274",
+    "_g_2a278$S235": "0x1002a278",
+    "_g_2a27c$S236": "0x1002a27c",
+    "_g_2a280$S237": "0x1002a280",
+    "_g_2a284$S285": "0x1002a284",
+    "_g_2a288$S251": "0x1002a288",
+    "_g_2a390$S297": "0x1002a390",
+    "_g_2a394$S288": "0x1002a394",
+    "_g_2a39c$S261": "0x1002a39c",
+    "_g_2a3a0$S260": "0x1002a3a0",
+    "_g_2a3ac$S259": "0x1002a3ac",
+    "_g_2a3b0$S291": "0x1002a3b0",
+    "_g_2a3b8$S292": "0x1002a3b8",
+    "_g_2a538$S293": "0x1002a538",
+    "_g_2a6b8$S294": "0x1002a6b8",
+    "_g_2a838$S295": "0x1002a838",
+    "_g_2bb34": "0x1002bb34",
+    "_g_2bb38": "0x1002bb38",
+    "_g_2bb3c": "0x1002bb3c",
+    "_g_engine_interface": "0x1002bb40",
+    "_g_sequence_files": "0x100222f8"
+  },
+  "stubs": {
+    "engine_slot_0b0": {
+      "va": "0x61002000",
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "title_bss"
+      ],
+      "default": {
+        "eax": 5
+      }
+    },
+    "unused_sentinel_count": {
+      "va": "0x61003000",
+      "symbols": [
+        "_sentinel_count"
+      ],
+      "args": []
+    },
+    "unused_title_016e0": {
+      "va": "0x61003010",
+      "symbols": [
+        "_title_016e0"
+      ],
+      "args": []
+    },
+    "unused_title_01dd0": {
+      "va": "0x61003020",
+      "symbols": [
+        "_title_01dd0"
+      ],
+      "args": []
+    },
+    "unused_title_054f0": {
+      "va": "0x61003030",
+      "symbols": [
+        "_title_054f0"
+      ],
+      "args": []
+    },
+    "unused_title_0c2a0": {
+      "va": "0x61003040",
+      "symbols": [
+        "_title_0c2a0"
+      ],
+      "args": []
+    },
+    "unused_title_0c330": {
+      "va": "0x61003050",
+      "symbols": [
+        "_title_0c330"
+      ],
+      "args": []
+    },
+    "unused_title_0c450": {
+      "va": "0x61003060",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": []
+    },
+    "unused_title_0c4a0": {
+      "va": "0x61003070",
+      "symbols": [
+        "_title_0c4a0"
+      ],
+      "args": []
+    },
+    "unused_title_0c4e0": {
+      "va": "0x61003080",
+      "symbols": [
+        "_title_0c4e0"
+      ],
+      "args": []
+    },
+    "unused_title_0c4f0": {
+      "va": "0x61003090",
+      "symbols": [
+        "_title_0c4f0"
+      ],
+      "args": []
+    },
+    "unused_title_0c6d0": {
+      "va": "0x610030a0",
+      "symbols": [
+        "_title_0c6d0"
+      ],
+      "args": []
+    },
+    "unused_title_0c8b0": {
+      "va": "0x610030b0",
+      "symbols": [
+        "_title_0c8b0"
+      ],
+      "args": []
+    },
+    "unused_title_0c990": {
+      "va": "0x610030c0",
+      "symbols": [
+        "_title_0c990"
+      ],
+      "args": []
+    },
+    "unused_title_0cc90": {
+      "va": "0x610030d0",
+      "symbols": [
+        "_title_0cc90"
+      ],
+      "args": []
+    },
+    "unused_title_0cce0": {
+      "va": "0x610030e0",
+      "symbols": [
+        "_title_0cce0"
+      ],
+      "args": []
+    },
+    "unused_title_0d380": {
+      "va": "0x610030f0",
+      "symbols": [
+        "_title_0d380"
+      ],
+      "args": []
+    },
+    "unused_title_0d4b0": {
+      "va": "0x61003100",
+      "symbols": [
+        "_title_0d4b0"
+      ],
+      "args": []
+    },
+    "unused_title_0d6c0": {
+      "va": "0x61003110",
+      "symbols": [
+        "_title_0d6c0"
+      ],
+      "args": []
+    },
+    "unused_title_0d720": {
+      "va": "0x61003120",
+      "symbols": [
+        "_title_0d720"
+      ],
+      "args": []
+    },
+    "unused_title_17ad0": {
+      "va": "0x61003130",
+      "symbols": [
+        "_title_17ad0"
+      ],
+      "args": []
+    }
+  },
+  "trace_helpers": {
+    "title.0c4d0": {
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "title_bss"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "state0_motion_table_index_20",
+      "entry": "title.title_0d910",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "title_bss": [
+          [
+            "0xd98",
+            "u32",
+            0
+          ],
+          [
+            "0x1054",
+            "u32",
+            0
+          ],
+          [
+            "0x1070",
+            "u32",
+            0
+          ],
+          [
+            "0x1190",
+            "u32",
+            0
+          ],
+          [
+            "0x11ac",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            0,
+            "u32",
+            "0x10000"
+          ],
+          [
+            "0x34",
+            "u16",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state0_last_frame_wraps_to_state1",
+      "entry": "title.title_0d910",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "title_bss": [
+          [
+            "0xd98",
+            "u32",
+            0
+          ],
+          [
+            "0x1054",
+            "u32",
+            0
+          ],
+          [
+            "0x1070",
+            "u32",
+            0
+          ],
+          [
+            "0x1190",
+            "u32",
+            0
+          ],
+          [
+            "0x11ac",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            0,
+            "u32",
+            "0x10000"
+          ],
+          [
+            "0x34",
+            "u16",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state2_audio_selector_boundary",
+      "entry": "title.title_0d910",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "title_bss": [
+          [
+            "0xd98",
+            "u32",
+            0
+          ],
+          [
+            "0x1054",
+            "u32",
+            2
+          ],
+          [
+            "0x1070",
+            "u32",
+            0
+          ],
+          [
+            "0x1190",
+            "u32",
+            0
+          ],
+          [
+            "0x11ac",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            "0x34",
+            "u16",
+            170
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative_control_paused_state_has_no_tick_or_audio",
+      "entry": "title.title_0d910",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "title_bss": [
+          [
+            "0xd98",
+            "u32",
+            1
+          ],
+          [
+            "0x1054",
+            "u32",
+            2
+          ],
+          [
+            "0x1070",
+            "u32",
+            0
+          ],
+          [
+            "0x1190",
+            "u32",
+            0
+          ],
+          [
+            "0x11ac",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            "0x34",
+            "u16",
+            170
+          ]
+        ]
+      }
+    },
+    {
+      "name": "matched_wrapper_forwards_selector_zero",
+      "entry": "title.0c4d0",
+      "args": [
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ]
+    },
+    {
+      "name": "matched_wrapper_forwards_selector_14",
+      "entry": "title.0c4d0",
+      "args": [
+        20
+      ],
+      "returns": [
+        "eax:u32"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "family": "eng1_status_panel_update",
+  "scope": "ENG1.DLL 0x32bd0 update/draw routine under finite status-panel inputs. The panel coordinate table is loaded from original PE bytes; one case changes both displayed digits to exercise those reads and the two rectangle helper calls. Panel/context/frame globals use the image's zero-filled global area, with callback memory allocated as fixture buffers. Original helper entries for rectangle draw, sprite draw, blended draw, panel finish and upload are stubbed and their calls/arguments recorded. Cases cover unpaused rate stepping, a paused negative control, countdown zero-crossing, and mode-2 fade. This does not execute renderer helpers or the game process.",
+  "functions": [
+    "eng1.dispatch_local_32bd0"
+  ],
+  "regions": [
+    {
+      "name": "status_globals",
+      "rva": "0x6eee8",
+      "size": "0x45a0",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "panel_coordinate_table",
+      "rva": "0x5dd80",
+      "size": "0x100",
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x5dd80"
+      },
+      "writes": []
+    },
+    {
+      "name": "panel_context",
+      "va": "0x61010000",
+      "size": "0x28",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "frame_current",
+      "va": "0x61011000",
+      "size": "0x1378",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "frame_packet",
+      "va": "0x61013000",
+      "size": "0x18",
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_context_sequence_index": "0x1006eee8",
+    "_g_dispatch_frame_current_71ec4": "0x10071ec4",
+    "_g_engine_interface": "0x10070f20",
+    "_g_frame_color_state_prefix_6ffc8": "0x1006ffc8",
+    "_g_frame_coordinate_prefix_5dd80": "0x1005dd80",
+    "_g_frame_global_6ffd0": "0x1006ffd0",
+    "_g_frame_global_73484": "0x10073484",
+    "_g_panel_70820": "0x10070820"
+  },
+  "stubs": {
+    "draw_rect": {
+      "rva": "0x2c60",
+      "symbols": [
+        "_dispatch_local_2c60"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "finish_panel": {
+      "rva": "0x1f40",
+      "symbols": [
+        "_dispatch_local_1f40"
+      ],
+      "args": [],
+      "default": {}
+    },
+    "upload_panel": {
+      "rva": "0x2c980",
+      "symbols": [
+        "_dispatch_engine_2c980"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "draw_blended": {
+      "rva": "0x33420",
+      "symbols": [
+        "_dispatch_local_33420"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "draw_panel": {
+      "rva": "0x33620",
+      "symbols": [
+        "_dispatch_local_33620"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "unpaused_rate_steps",
+      "entry": "eng1.dispatch_local_32bd0",
+      "args": [],
+      "writes": {
+        "status_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0x203c",
+            "u32",
+            "$panel_context"
+          ],
+          [
+            "0x2fdc",
+            "u32",
+            "$frame_current"
+          ],
+          [
+            "0x459c",
+            "u32",
+            "$frame_packet"
+          ],
+          [
+            "0x1938",
+            "u16",
+            4
+          ],
+          [
+            "0x193a",
+            "u16",
+            7
+          ],
+          [
+            "0x193c",
+            "u16",
+            4
+          ],
+          [
+            "0x193e",
+            "u16",
+            7
+          ],
+          [
+            "0x1940",
+            "u8",
+            2
+          ],
+          [
+            "0x1941",
+            "u8",
+            2
+          ],
+          [
+            "0x1942",
+            "u8",
+            2
+          ],
+          [
+            "0x1944",
+            "u16",
+            0
+          ],
+          [
+            "0x1946",
+            "u16",
+            0
+          ],
+          [
+            "0x1948",
+            "u16",
+            10
+          ],
+          [
+            "0x194a",
+            "u16",
+            12
+          ],
+          [
+            "0x194c",
+            "u8",
+            0
+          ],
+          [
+            "0x194e",
+            "u16",
+            64
+          ],
+          [
+            "0x1950",
+            "u16",
+            144
+          ],
+          [
+            "0x1952",
+            "u16",
+            256
+          ]
+        ],
+        "panel_context": [
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            3,
+            "u8",
+            2
+          ],
+          [
+            4,
+            "u8",
+            0
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            20
+          ],
+          [
+            36,
+            "u16",
+            16
+          ]
+        ],
+        "frame_current": [
+          [
+            4980,
+            "u32",
+            "$frame_packet"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paused_rate_negative_control",
+      "entry": "eng1.dispatch_local_32bd0",
+      "args": [],
+      "writes": {
+        "status_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0x203c",
+            "u32",
+            "$panel_context"
+          ],
+          [
+            "0x2fdc",
+            "u32",
+            "$frame_current"
+          ],
+          [
+            "0x459c",
+            "u32",
+            "$frame_packet"
+          ],
+          [
+            "0x1938",
+            "u16",
+            4
+          ],
+          [
+            "0x193a",
+            "u16",
+            7
+          ],
+          [
+            "0x193c",
+            "u16",
+            4
+          ],
+          [
+            "0x193e",
+            "u16",
+            7
+          ],
+          [
+            "0x1940",
+            "u8",
+            2
+          ],
+          [
+            "0x1941",
+            "u8",
+            2
+          ],
+          [
+            "0x1942",
+            "u8",
+            2
+          ],
+          [
+            "0x1944",
+            "u16",
+            0
+          ],
+          [
+            "0x1946",
+            "u16",
+            0
+          ],
+          [
+            "0x1948",
+            "u16",
+            10
+          ],
+          [
+            "0x194a",
+            "u16",
+            12
+          ],
+          [
+            "0x194c",
+            "u8",
+            0
+          ],
+          [
+            "0x194e",
+            "u16",
+            64
+          ],
+          [
+            "0x1950",
+            "u16",
+            144
+          ],
+          [
+            "0x1952",
+            "u16",
+            256
+          ]
+        ],
+        "panel_context": [
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            3,
+            "u8",
+            2
+          ],
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            20
+          ],
+          [
+            36,
+            "u16",
+            16
+          ]
+        ],
+        "frame_current": [
+          [
+            4980,
+            "u32",
+            "$frame_packet"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "countdown_zero_crossing",
+      "entry": "eng1.dispatch_local_32bd0",
+      "args": [],
+      "writes": {
+        "status_globals": [
+          [
+            "0x0",
+            "u32",
+            0
+          ],
+          [
+            "0x203c",
+            "u32",
+            "$panel_context"
+          ],
+          [
+            "0x2fdc",
+            "u32",
+            "$frame_current"
+          ],
+          [
+            "0x459c",
+            "u32",
+            "$frame_packet"
+          ],
+          [
+            "0x1938",
+            "u16",
+            4
+          ],
+          [
+            "0x193a",
+            "u16",
+            7
+          ],
+          [
+            "0x193c",
+            "u16",
+            4
+          ],
+          [
+            "0x193e",
+            "u16",
+            7
+          ],
+          [
+            "0x1940",
+            "u8",
+            2
+          ],
+          [
+            "0x1941",
+            "u8",
+            2
+          ],
+          [
+            "0x1942",
+            "u8",
+            2
+          ],
+          [
+            "0x1944",
+            "u16",
+            0
+          ],
+          [
+            "0x1946",
+            "u16",
+            0
+          ],
+          [
+            "0x1948",
+            "u16",
+            10
+          ],
+          [
+            "0x194a",
+            "u16",
+            12
+          ],
+          [
+            "0x194c",
+            "u8",
+            0
+          ],
+          [
+            "0x194e",
+            "u16",
+            64
+          ],
+          [
+            "0x1950",
+            "u16",
+            144
+          ],
+          [
+            "0x1952",
+            "u16",
+            256
+          ]
+        ],
+        "panel_context": [
+          [
+            6,
+            "u8",
+            3
+          ],
+          [
+            3,
+            "u8",
+            2
+          ],
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            20
+          ],
+          [
+            36,
+            "u16",
+            16
+          ]
+        ],
+        "frame_current": [
+          [
+            4980,
+            "u32",
+            "$frame_packet"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mode2_fade_and_coordinate_table",
+      "entry": "eng1.dispatch_local_32bd0",
+      "args": [],
+      "writes": {
+        "status_globals": [
+          [
+            "0x0",
+            "u32",
+            61
+          ],
+          [
+            "0x203c",
+            "u32",
+            "$panel_context"
+          ],
+          [
+            "0x2fdc",
+            "u32",
+            "$frame_current"
+          ],
+          [
+            "0x459c",
+            "u32",
+            "$frame_packet"
+          ],
+          [
+            "0x1938",
+            "u16",
+            0
+          ],
+          [
+            "0x193a",
+            "u16",
+            1
+          ],
+          [
+            "0x193c",
+            "u16",
+            65535
+          ],
+          [
+            "0x193e",
+            "u16",
+            65535
+          ],
+          [
+            "0x1940",
+            "u8",
+            2
+          ],
+          [
+            "0x1941",
+            "u8",
+            2
+          ],
+          [
+            "0x1942",
+            "u8",
+            2
+          ],
+          [
+            "0x1944",
+            "u16",
+            0
+          ],
+          [
+            "0x1946",
+            "u16",
+            0
+          ],
+          [
+            "0x1948",
+            "u16",
+            10
+          ],
+          [
+            "0x194a",
+            "u16",
+            12
+          ],
+          [
+            "0x194c",
+            "u8",
+            2
+          ],
+          [
+            "0x194e",
+            "u16",
+            64
+          ],
+          [
+            "0x1950",
+            "u16",
+            144
+          ],
+          [
+            "0x1952",
+            "u16",
+            256
+          ]
+        ],
+        "panel_context": [
+          [
+            6,
+            "u8",
+            0
+          ],
+          [
+            3,
+            "u8",
+            2
+          ],
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            30,
+            "u16",
+            10
+          ],
+          [
+            32,
+            "u16",
+            8
+          ],
+          [
+            34,
+            "u16",
+            20
+          ],
+          [
+            36,
+            "u16",
+            16
+          ]
+        ],
+        "frame_current": [
+          [
+            4980,
+            "u32",
+            "$frame_packet"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "family": "eng3_handler_fallthrough",
+  "scope": "ENG3.DLL 0x15680's finite noninteraction/fallthrough paths for one Actor argument with profile 0. The original zero-filled global area is mapped at native RVAs. The engine-managed kind-info entry is explicitly initialized for this fixture with sidecar offset 0, and a synthetic owner-context record supplies its y value. Cases cover the idle state, state-bit 2 progression above the sidecar threshold, and bit-3 progression with an out-of-switch interaction code. Calls to 0x1dbc0 and 0x1b920 are recorded as stubs; interaction, sound, removal and frame helpers are bound but not reached. No ENG1 module call is executed, no game startup is simulated, and no positive interaction branch is claimed.",
+  "functions": [
+    "eng3.eng3_15680"
+  ],
+  "regions": [
+    {
+      "name": "eng3_globals",
+      "rva": "0x3fae4",
+      "size": "0x2274",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "actor",
+      "va": "0x61010000",
+      "size": "0x130",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "focus",
+      "va": "0x61011000",
+      "size": "0x130",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "level_context",
+      "va": "0x61012000",
+      "size": "0x28",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "owner_context",
+      "va": "0x61013000",
+      "size": "0x10",
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "trace_writes": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_3fae4": "0x1003fae4",
+    "_g_eng3_3fae8": "0x1003fae8",
+    "_g_eng3_3faec": "0x1003faec",
+    "_g_eng3_3fb20": "0x1003fb20",
+    "_g_eng3_41c72": "0x10041c72",
+    "_g_eng3_41cb0": "0x10041cb0",
+    "_g_eng3_41d50": "0x10041d50",
+    "_g_engine_interface": "0x100407a0",
+    "_g_focus": "0x10041d54",
+    "_g_kind_info": "0x1003fbd0"
+  },
+  "stubs": {
+    "interaction_test": {
+      "va": "0x61040000",
+      "symbols": [
+        "_eng1_2a660"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "play_sound": {
+      "va": "0x61040010",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "eng3_1cd80": {
+      "rva": "0x1cd80",
+      "symbols": [
+        "_eng3_1cd80"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "eng3_1dbc0": {
+      "rva": "0x1dbc0",
+      "symbols": [
+        "_eng3_1dbc0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "eng3_1b920": {
+      "rva": "0x1b920",
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "remove_actor": {
+      "va": "0x61040020",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    },
+    "select_frame": {
+      "va": "0x61040030",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {}
+    },
+    "eng3_1eff0": {
+      "rva": "0x1eff0",
+      "symbols": [
+        "_eng3_1eff0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "idle_state_no_interaction",
+      "entry": "eng3.eng3_15680",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0xcc0",
+            "u32",
+            "$level_context"
+          ],
+          [
+            "0x2270",
+            "u32",
+            "$focus"
+          ],
+          [
+            "0xec",
+            "u32",
+            0
+          ],
+          [
+            "0xf0",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            4,
+            "u32",
+            1048576
+          ],
+          [
+            42,
+            "u16",
+            0
+          ],
+          [
+            58,
+            "u16",
+            0
+          ],
+          [
+            88,
+            "u32",
+            "$owner_context"
+          ],
+          [
+            220,
+            "u32",
+            0
+          ]
+        ],
+        "focus": [
+          [
+            236,
+            "u8",
+            0
+          ]
+        ],
+        "level_context": [
+          [
+            0,
+            "u8",
+            8
+          ]
+        ],
+        "owner_context": [
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state2_sidecar_y_above_threshold",
+      "entry": "eng3.eng3_15680",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0xcc0",
+            "u32",
+            "$level_context"
+          ],
+          [
+            "0x2270",
+            "u32",
+            "$focus"
+          ],
+          [
+            "0xec",
+            "u32",
+            0
+          ],
+          [
+            "0xf0",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            4,
+            "u32",
+            1048576
+          ],
+          [
+            42,
+            "u16",
+            2
+          ],
+          [
+            58,
+            "u16",
+            0
+          ],
+          [
+            88,
+            "u32",
+            "$owner_context"
+          ],
+          [
+            220,
+            "u32",
+            16
+          ]
+        ],
+        "focus": [
+          [
+            236,
+            "u8",
+            0
+          ]
+        ],
+        "level_context": [
+          [
+            0,
+            "u8",
+            8
+          ]
+        ],
+        "owner_context": [
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state8_out_of_switch_negative_control",
+      "entry": "eng3.eng3_15680",
+      "args": [
+        "$actor"
+      ],
+      "writes": {
+        "eng3_globals": [
+          [
+            "0xcc0",
+            "u32",
+            "$level_context"
+          ],
+          [
+            "0x2270",
+            "u32",
+            "$focus"
+          ],
+          [
+            "0xec",
+            "u32",
+            0
+          ],
+          [
+            "0xf0",
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            4,
+            "u32",
+            1048576
+          ],
+          [
+            42,
+            "u16",
+            8
+          ],
+          [
+            58,
+            "u16",
+            0
+          ],
+          [
+            88,
+            "u32",
+            "$owner_context"
+          ],
+          [
+            220,
+            "u32",
+            16
+          ]
+        ],
+        "focus": [
+          [
+            236,
+            "u8",
+            0
+          ]
+        ],
+        "level_context": [
+          [
+            0,
+            "u8",
+            8
+          ]
+        ],
+        "owner_context": [
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

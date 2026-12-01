@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "host_tpage_callback",
+  "selector": "exe.host_0a3f0",
+  "scope": "HERCULES.EXE 0x0a3f0 for the declared finite argument domain tp={2}, abr={1}, x={704}, y={256}. The original host_zero_callback target at RVA 0x0a340 is stubbed with per-case return sequences and call-order recording. Cases cover callback value 0 selecting TPAGE_LO as the negative control, value 1 selecting TPAGE_HI on the first call, and 0 then 2 selecting TPAGE_HI on the second predicate with the short-circuit call counts preserved. No other GPU state or game process is executed.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "55f7a9dc3804c0a08d09d6603fd16b9eae34649d",
+    "recovery_sha256": "ee08155025e722687ac1a07bfe08e086f6c29a8ea254c5869ed4a4f51fafc429",
+    "fixture_sha256": "40420a7de5eb2cf79754d18067f1b2bb6e1647f1dcad77981be26560ab85841c",
+    "harness_sha256": "99541d37a8b2f2d8f8ffddb25b1913a07065261ad1adb86d2c8f8d51bfd4589d",
+    "target": "work/discs/pc_install/HERCULES.EXE",
+    "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/pc/host_gpu_0a3a0.c": "98efa5905eaed0773a221203a00fa6bed74e423002cb4b4547fb69860d078d64",
+      "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/pc/host_gpu_0a3a0.c",
+      "flags": [
+        "/Gy",
+        "/O2"
+      ],
+      "object_sha256": "81f72be31b4368e3bad1a1f617586d4f0c4a07d37687cfe57767563c5ebd1a1b"
+    }
+  ],
+  "compiler_calls": 1,
+  "functions": [
+    {
+      "id": "exe.host_0a3f0",
+      "status": "RECONSTRUCTED",
+      "rva": "0xa3f0",
+      "size": 144,
+      "source": "src/pc/host_gpu_0a3a0.c",
+      "symbol": "_host_0a3f0",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "ea8b2c5cf0f7044bfd4906a13114ee553d304c4757056a3bf758784c2afdaf53",
+      "candidate_va": 1879048192,
+      "candidate_size": 144,
+      "candidate_sha256": "d2ee50924651f458d697bb5e7bef96cdf9b9c471bef517bc4a5f1bf071ca4146"
+    }
+  ],
+  "regions": {},
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_host_zero_callback": 4236096
+  },
+  "stubs": {
+    "host_zero_callback": {
+      "rva": "0xa340",
+      "symbols": [
+        "_host_zero_callback"
+      ],
+      "args": [],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 4236096
+    }
+  },
+  "trace_helpers": {},
+  "constants": {},
+  "random_cases": [],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 3,
+  "passed": 3,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "callback_zero_negative_control_selects_low_page",
+      "entry": "exe.host_0a3f0",
+      "inputs": {
+        "name": "callback_zero_negative_control_selects_low_page",
+        "entry": "exe.host_0a3f0",
+        "args": [
+          2,
+          1,
+          704,
+          256
+        ],
+        "responses": {
+          "host_zero_callback": [
+            {
+              "eax": 0
+            },
+            {
+              "eax": 0
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {},
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 0
+          },
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 1
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 0
+          },
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 1
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {}
+    },
+    {
+      "case": "callback_one_selects_high_page_first_call",
+      "entry": "exe.host_0a3f0",
+      "inputs": {
+        "name": "callback_one_selects_high_page_first_call",
+        "entry": "exe.host_0a3f0",
+        "args": [
+          2,
+          1,
+          704,
+          256
+        ],
+        "responses": {
+          "host_zero_callback": [
+            {
+              "eax": 1
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {},
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {},
+            "response_index": 0
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 1
+            },
+            "after": {},
+            "response_index": 0
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {}
+    },
+    {
+      "case": "callback_two_selects_high_page_second_call",
+      "entry": "exe.host_0a3f0",
+      "inputs": {
+        "name": "callback_two_selects_high_page_second_call",
+        "entry": "exe.host_0a3f0",
+        "args": [
+          2,
+          1,
+          704,
+          256
+        ],
+        "responses": {
+          "host_zero_callback": [
+            {
+              "eax": 0
+            },
+            {
+              "eax": 2
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        2,
+        1,
+        704,
+        256
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {},
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 0
+          },
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 2
+            },
+            "after": {},
+            "response_index": 1
+          }
+        ],
+        "state_transitions": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": 0
+          },
+          {
+            "callee": "host_zero_callback",
+            "stubbed": true,
+            "arguments": [],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 2
+            },
+            "after": {},
+            "response_index": 1
+          }
+        ],
+        "state_transitions": []
+      },
+      "first_divergence": null,
+      "memory": {}
+    }
+  ]
+}
