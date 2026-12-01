@@ -57,6 +57,7 @@ RELOCATED = 'FUNCTION_MATCH_RELOCATED'
 RENAMEABLE_KINDS = ('function', 'import', 'data')
 LABEL = re.compile(r'\$L\d+')  # VC5 compiler-local label; 'local' records are renamed between these only
 STORAGE_KINDS = ('bss', 'data')
+OWNER_INCLUDE_SUFFIXES = ('.h', '.inc')
 
 
 def digest(data):
@@ -336,7 +337,8 @@ def _canonical_owner_source(name):
         path = confined_path(ROOT, name.split('/')) if repository_key(name) == name else None
     except ValueError:
         path = None
-    if (path is None or not path.is_relative_to((ROOT / 'src').resolve()) or path.suffix not in ('.c', '.cpp', '.h') or
+    if (path is None or not path.is_relative_to((ROOT / 'src').resolve()) or
+            path.suffix not in ('.c', '.cpp', *OWNER_INCLUDE_SUFFIXES) or
             not path.is_file() or path.relative_to(ROOT.resolve()).as_posix() != name):
         raise ValueError('Only canonical src/ C/C++ owner sources and headers may be revised: ' + name)
     return path
@@ -361,7 +363,7 @@ def owner_records(binding, path, closure=include_closure):
     found = {}
     for name, record in binding.get('symbols', {}).items():
         owner = record.get('owner') if isinstance(record, dict) else None
-        if path.suffix != '.h':
+        if path.suffix not in OWNER_INCLUDE_SUFFIXES:
             if isinstance(owner, dict) and isinstance(owner.get('source'), str) and (ROOT / owner['source']).resolve() == path:
                 found[name] = record
             continue
@@ -382,7 +384,7 @@ def _check_caller_rows(source, path, declared, callers):
     Those rows keep repin's ordinary source path (source_sha256, context_sha256, snapshots of every other pin);
     the declaration makes the second role explicit and must agree with the ledger in both directions.
     """
-    if path.suffix == '.h':
+    if path.suffix in OWNER_INCLUDE_SUFFIXES:
         raise ValueError('A header has no caller rows: ' + source)
     if (not isinstance(declared, list) or not declared or any(not isinstance(i, str) for i in declared) or
             len(set(declared)) != len(declared)):
@@ -442,7 +444,7 @@ def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_so
         elif callers:
             raise ValueError('A revised owner source may not also be an accepted caller unit '
                              'unless the review declares its caller_rows: ' + source)
-        if path.suffix == '.h' and digest(path.read_bytes()) != item['before']:
+        if path.suffix in OWNER_INCLUDE_SUFFIXES and digest(path.read_bytes()) != item['before']:
             raise ValueError('The revised header on disk is not its before hash: ' + source)
         for row_id, spec in sorted(item['rows'].items()):
             row = rows.get(row_id)

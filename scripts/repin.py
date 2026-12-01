@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from env import ROOT
-from evidence_keys import canonical_keys, confined_path, key_identity, load_json, repository_key
+from evidence_keys import canonical_keys, confined_path, equivalent_keys, key_identity, load_json, repository_key
 from match import accepted_rows
 
 
@@ -183,7 +183,7 @@ def binding_renames(state, plan, changed):
                                  plan['binding_review']['path'], sha(raw), changed, hashes)
 
 
-CHANGEABLE_SUFFIXES = ('.c', '.cpp', '.h')
+CHANGEABLE_SUFFIXES = ('.c', '.cpp', '.h', '.inc')
 
 
 def canonical_change(name):
@@ -268,8 +268,8 @@ def check_owner_pins(rows, renames, document_of):
 
     For every accepted row and every revised owner source: a manifest pin of the new bytes is never redirected
     (the live file satisfies it), a pin of the old bytes reads its preserved snapshot, a listed owner user pins
-    only the new bytes, and a reviewed caller row of the unit carries the new source hash. Pins are matched by
-    their pinned hash, never by key spelling. The after gate still verifies every pin against its file.
+    only the new bytes, and a reviewed caller row of the unit carries the new source hash. The current pin
+    must name the canonical live owner. The after gate still verifies every pin against its file.
     """
     revisions = renames.owner_revisions()
     for row in rows:
@@ -277,7 +277,7 @@ def check_owner_pins(rows, renames, document_of):
         pins = document_of(proof.get('bindings_path')).get('evidence_files', {})
         redirects = proof.get('reference_snapshots', {})
         for source, item in revisions.items():
-            moved = {k for k, v in pins.items() if v == item['after']}
+            moved = {key for key in equivalent_keys(pins, source) if pins[key] == item['after']}
             snapshot_of_before = 'evidence/repin_snapshots/' + item['before'] + '.txt'
             # This exact content-addressed pin already preserves the old bytes.
             # Only live pins need a redirect to that immutable snapshot.

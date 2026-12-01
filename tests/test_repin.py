@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import match
 import repin
+import binding_rename
 from original_evidence import original_evidence_path, inventory_with_original_paths
 from reviewed_evidence import snapshot_path
 
@@ -44,6 +45,28 @@ class EvidenceTests(unittest.TestCase):
 
     def tearDown(self):
         self.scope.stop();self.tmp.cleanup()
+
+    def test_inc_is_a_canonical_change_and_live_owner_include(self):
+        source = 'src/owner.inc'
+        include = self.root / source
+        include.write_bytes(b'int g;\n')
+        (self.root / self.name).write_bytes(b'#include "owner.inc"\n')
+        record = {'owner': {'source': self.name, 'flags': ['/O2']}}
+        binding = {'symbols': {'_g': record}}
+        with patch.object(repin, 'ROOT', self.root), patch.object(binding_rename, 'ROOT', self.root):
+            self.assertEqual(repin.canonical_change(source), include)
+            self.assertEqual(binding_rename._canonical_owner_source(source), include)
+            self.assertEqual(binding_rename.owner_records(binding, include), {'_g': record})
+
+    def test_new_hash_must_name_the_live_owner_in_any_recorded_spelling(self):
+        revisions = {self.name: {'before': self.hash, 'after': match.digest(self.new), 'rows': ['x']}}
+        row = {'id': 'x', 'proof': {'bindings_path': 'evidence/b.json'}}
+        pins = {self.snap: self.hash, 'src/unrelated.c': match.digest(self.new)}
+        document = {'evidence_files': pins}
+        with self.assertRaisesRegex(ValueError, 'not updated exactly once'):
+            repin.check_owner_pins([row], unittest.mock.Mock(owner_revisions=lambda: revisions), lambda _: document)
+        pins['D:/Prog/hercules_recon/' + self.name] = match.digest(self.new)
+        repin.check_owner_pins([row], unittest.mock.Mock(owner_revisions=lambda: revisions), lambda _: document)
 
     def test_old_default_still_rejects_changed_provenance(self):
         with self.assertRaisesRegex(ValueError,'evidence changed'):

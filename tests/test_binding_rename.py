@@ -1269,12 +1269,12 @@ class HeaderRevisionDeriveTests(unittest.TestCase):
         self.refuses('does not pin its own rename review', self.use_digest('evidence/pipe_a.json', digest))
 
     def test_refusals_of_the_header_itself(self):
-        self.fx.write('src/pipe.inc', b'x\n')
+        self.fx.write('src/pipe.txt', b'x\n')
         revision = lambda r: r['owner_revisions'][self.KEY]
         move = lambda r, name: r['owner_revisions'].update({name: r['owner_revisions'].pop(self.KEY)})
-        changed = (self.KEY, 'src/pipe.inc', 'src/../src/pipe.h', 'src/gone.h', 'toolchains/manifest.json')
+        changed = (self.KEY, 'src/pipe.txt', 'src/../src/pipe.h', 'src/gone.h', 'toolchains/manifest.json')
         cases = [
-            ('a file that is not C, C++ or a header', 'canonical src', lambda r: move(r, 'src/pipe.inc')),
+            ('a file that is not C, C++ or a header', 'canonical src', lambda r: move(r, 'src/pipe.txt')),
             ('a header outside src', 'canonical src', lambda r: move(r, 'toolchains/manifest.json')),
             ('an uncanonical spelling', 'canonical src', lambda r: move(r, 'src/../src/pipe.h')),
             ('a missing header', 'canonical src', lambda r: move(r, 'src/gone.h')),
