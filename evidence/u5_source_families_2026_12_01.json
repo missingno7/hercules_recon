@@ -1,0 +1,427 @@
+{
+  "scope": "PC-original-backed ordinary-C source recovery; source coverage, finite behavior, masked diagnostics and strict acceptance are separate.",
+  "oracle": {
+    "path": "assets/pc/HERCULES/ENG1.DLL",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "input_sha256": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/psx_ov10_sym_types_2026_11_25.h": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908",
+    "evidence/refinery_blind.json": "4f4250496388cf61c1309cddf6f9360057fa86c4e9f5fcaf47b7f483c2de7c95",
+    "prototypes/reconstruction/refinery_blind.c": "7994b7394cadee941659a437ddb3a892e10066eeab2833b5fdee3fb3d0c02db1",
+    "src/eng1/actor_bounds_2a880.h": "b136bd16d35b8e18f686dd5cf69b0971968f2c58b79018505b9e2fb23daefce1",
+    "src/eng1/query_2a170.h": "30eb882e358f93159d9729d9e48e2bac0ce746cd1406332891eac060ab45cc8b",
+    "src/eng1/cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+    "src/eng1/cluster_storage.c": "57a9359dc5e71226044acc0787ec0f99cda379b8f3b383e9b98ce30909cd1c22",
+    "src/eng1/cluster_aux_storage.c": "d21ffebcd15cc4523f6c2e2905aeb3ac36b61f6a41bfcc5fc95c8762ebe5f69a",
+    "src/eng1/actor_storage.c": "7c20021aee04622f627c1052d683962672c8aa9ed1e9d52df3166f2abe7b4c84",
+    "src/eng1/runtime_storage.c": "496e70c4fe23f02c1e2a7b1a4cf4a02e26ff9f2d7ecd8a139e7b9e43d21fc8ae",
+    "src/eng1/simulation_storage.c": "e648368eda765ab181ed1aef96919e6a6ff3c9e52322e63405fee23314df2d7c",
+    "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+  },
+  "source_preimages": {
+    "src/shared/effect_state.c": "22907f0444cd7fc8e3eb1467eb9a136ef5e605e59fc613d4d1b333ff629307c0",
+    "src/eng1/setup_dispatch.c": "cd25e8803bf57ff19294c0148aeb6b367d4b2f4829a41a14ced29d10f2036011"
+  },
+  "candidate_sources": {
+    "src/shared/effect_state.c": "9eb34c712a5ab207989faa71496d8879919ccf9ed9da5b290aac554d8842baf6",
+    "src/eng1/setup_dispatch.c": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8"
+  },
+  "functions": [
+    {
+      "id": "eng1.1fe40",
+      "rva": "0x1fe40",
+      "size": 96,
+      "symbol": "_eng1_1fe40",
+      "source": "src/eng1/setup_dispatch.c",
+      "native": {
+        "rva": "0x1fe40",
+        "size": 96,
+        "body_size": 94,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 1,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x20b50",
+            "name": "_grid_scan_20b50"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x1ffa0",
+            "kind": "linear_call",
+            "owner": "0x1ff50"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.1fea0",
+      "rva": "0x1fea0",
+      "size": 176,
+      "symbol": "_eng1_1fea0",
+      "source": "src/eng1/setup_dispatch.c",
+      "native": {
+        "rva": "0x1fea0",
+        "size": 176,
+        "body_size": 172,
+        "decoded": true,
+        "last": "ret",
+        "references": 8,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x2c460",
+            "name": "_random_limit"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x58708",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.1ff50",
+      "rva": "0x1ff50",
+      "size": 176,
+      "symbol": "_eng1_1ff50",
+      "source": "src/eng1/setup_dispatch.c",
+      "native": {
+        "rva": "0x1ff50",
+        "size": 176,
+        "body_size": 173,
+        "decoded": true,
+        "last": "ret",
+        "references": 4,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x1fe40",
+            "name": null
+          },
+          {
+            "rva": "0x27e20",
+            "name": "_release_actor"
+          },
+          {
+            "rva": "0x2aa30",
+            "name": "_eng1_native_code_target_002aa30"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x5870c",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.20030",
+      "rva": "0x20030",
+      "size": 176,
+      "symbol": "_eng1_20030",
+      "source": "src/eng1/setup_dispatch.c",
+      "native": {
+        "rva": "0x20030",
+        "size": 176,
+        "body_size": 166,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 1,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x2a880",
+            "name": "_actor_bounds_2a880"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x2348d",
+            "kind": "linear_call",
+            "owner": "0x23460"
+          }
+        ]
+      },
+      "full_extent_masked_equal": false
+    },
+    {
+      "id": "eng1.tick_particle",
+      "rva": "0x21710",
+      "size": 48,
+      "symbol": "_tick_particle",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21710",
+        "size": 48,
+        "body_size": 38,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x27e20",
+            "name": "_release_actor"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59f2c",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.initialize_flicker",
+      "rva": "0x21740",
+      "size": 64,
+      "symbol": "_initialize_flicker",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21740",
+        "size": 64,
+        "body_size": 50,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x2c460",
+            "name": "_random_limit"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59f30",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.tick_flicker",
+      "rva": "0x21780",
+      "size": 96,
+      "symbol": "_tick_flicker",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21780",
+        "size": 96,
+        "body_size": 92,
+        "decoded": true,
+        "last": "ret",
+        "references": 5,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x217e0",
+            "name": "_wrapped_delta"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59f34",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_021810",
+      "rva": "0x21810",
+      "size": 112,
+      "symbol": "_eng1_native_code_target_021810",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21810",
+        "size": 112,
+        "body_size": 103,
+        "decoded": true,
+        "last": "ret",
+        "references": 14,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x6da0",
+            "name": "_LinkedSoundFx_6da0"
+          },
+          {
+            "rva": "0x292f0",
+            "name": "_select_frame"
+          },
+          {
+            "rva": "0x2c460",
+            "name": "_random_limit"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59fa4",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_021880",
+      "rva": "0x21880",
+      "size": 112,
+      "symbol": "_eng1_native_code_target_021880",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21880",
+        "size": 112,
+        "body_size": 107,
+        "decoded": true,
+        "last": "ret",
+        "references": 13,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x292f0",
+            "name": "_select_frame"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59fa8",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.tick_burst",
+      "rva": "0x21940",
+      "size": 64,
+      "symbol": "_tick_burst",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21940",
+        "size": 64,
+        "body_size": 63,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x27260",
+            "name": "_remove_actor"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x599a4",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    },
+    {
+      "id": "eng1.initialize_sound_effect",
+      "rva": "0x21980",
+      "size": 96,
+      "symbol": "_initialize_sound_effect",
+      "source": "src/shared/effect_state.c",
+      "native": {
+        "rva": "0x21980",
+        "size": 96,
+        "body_size": 83,
+        "decoded": true,
+        "last": "ret",
+        "references": 1,
+        "callers": 0,
+        "start_from_proven_extent": false,
+        "symbol": null,
+        "calls": [
+          {
+            "rva": "0x6da0",
+            "name": "_LinkedSoundFx_6da0"
+          }
+        ],
+        "inbound": [
+          {
+            "site": "0x59f80",
+            "kind": "pe_highlow_pointer",
+            "owner": "0x46320"
+          }
+        ]
+      },
+      "full_extent_masked_equal": true
+    }
+  ],
+  "observations": {
+    "1fe40_1fea0_1ff50": "Grid result sentinel is full DWORD 0x7fff7fff. Low WORD zero reports contact. Otherwise signed high WORD <=28 subtracts only high 16 bits from y. Eight ordered bounded RNG draws initialize the particle. Update uses signed WORD velocities at +30/+32 and DWORD +64, 15-bit fixed shifts, wraps all angle WORDs, halves scale logically, permits two release calls after live y reload.",
+    "20030": "Original entry 20030 and incoming call2348d: actor_bounds_2a880(actor,&12-byte-local,0), early failure, signed x normalization by4096 mutates both area WORDs, four signed separating tests in x/y only. Does not test z. Local x may also wrap. Positive helper branch shape matches extent; 30 scheduling bytes differ.",
+    "21710_21740_21780": "Particle moves y by-65536 and toggles WORD+30 before possible release. Flicker initialization ORs flags, frame93 and RNG(2). Tick calls wrapped_delta with actor/player x, clears render bit31 for [-1024,1024), sets otherwise, then reloads DWORD clock at6fe30 and advances unsigned frame on parity equality. Accepted ledger name g_cluster_tick_6fe30 is reused.",
+    "21810_21880": "Existing config_aux_callbacks prefix59fa0 has independent relocated cells59fa4/59fa8 for these entries. Delay is DWORD6fe28. Busy6fe08 short-circuits RNG(4)<3 before state72110. Set busy before select_frame, then consume second RNG and optional sound450. Script cursor6fcf0 postincrements, negative values reset to start6fe0c; negative start repeats forever. Select frame2/6/5 for opcodes0/1/2.",
+    "21940_21980": "Burst decrements signed WORD timer, resets2, starts unsigned frame134, removes at>=148. Sound initializer sets mode5, OR5 render flags, wraps scale*3, clears phase/ticks, positions x/y/z to04000000/02e00000/02900000, angle+70 to128, then calls sound467."
+  },
+  "historical_tu": false,
+  "ownership_reason": "1fe40/1fea0/1ff50/20030 remain in setup_dispatch.c between its native1fdf0/20000 entries and actor_handlers_mid201b0. Seven effect callbacks fill the exact216b0..219df family already bracketed by shared/effect_state.c initializers and wrapped_delta; use the existing field view and accepted symbols, not a second implementation.",
+  "twins": "scripts/twins.py diagnostic groups have no cross-module twin for the eleven genuinely absent src entries. Existing unrecorded1f220 has an ENG3 1a460 twin; its existing ENG1 body is retained rather than duplicated or claimed as new source.",
+  "psx": "PsyQ NStype independently corroborates signed Aspeed/Aindex WORDs +30/+32, unsigned Frame +34, CurMap +38, Scale +3a, Class/pCtrl DWORDs +50/+54 and Angle +70. PC instructions decide behavior and addresses.",
+  "leads": [
+    {
+      "path": "work/external/hercules-native/docs/notes/NOTES_lv_medusa.md",
+      "scope": "21780 flame callback lead only; flag meaning/level naming not adopted"
+    },
+    {
+      "path": "work/external/hercules-native/docs/notes/objects_notes.md",
+      "scope": "21810 and58ce0/d10/d38 attack-pattern lead only; retains existing PC address symbols"
+    },
+    {
+      "path": "work/research_1201/gh1/eng1_dll.json",
+      "scope": "No labels for eleven missing bodies; existing accepted neighbour labels reused. HerculesRemaster .plan search found no new ENG1 identity for these entries."
+    }
+  ],
+  "peer_protection": "peer.json: six accepted peers, exact full bytes and named relocation identity; only compiler-local $L129->$L183 at function offset44 permitted by reviewed-binding-rename-v1.",
+  "differential": "differential.json: 96 cases per function,1056 total, seed120105; compares all0x134 actor bytes, area writes, shared cells, ordered modeled-call arguments/state snapshots, integer returns and callee-saved ABI. External call models include explicit mutations; does not execute the host or establish nested-callee behavior."
+}
