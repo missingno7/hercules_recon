@@ -1,0 +1,89 @@
+/* Probe wiring only. Production extraction uses scene_set_consumer and the
+ * same completed-tick reader; dumps are not a renderer input requirement. */
+#include "scene_internal.h"
+#include "capture.h"
+#include "../cpu_video.h"
+#include "../indexed_texture.h"
+#include "../../src/pc/host_graphics_table_storage.h"
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+/* Layout independently asserted by existing L1 recorder and host storage. */
+typedef struct SceneGte {
+    short v[3][3]; long mac[3][3]; short xy[2][3];
+    long cx,cy,focal,mac0;short rot[9];long trans[4];
+} SceneGte;
+extern SceneGte g_host_gte;
+typedef char scene_gte_size[sizeof(SceneGte)==120?1:-1];
+static SceneAssets *assets;
+static SceneGetAccess get_access;
+static const void *map_key;
+static unsigned long engine,level,previous_tick,epoch;
+static int started;
+static const char *directory;
+static int (__cdecl *real_shade)(int);
+static int shade_level=0x80;
+static int __cdecl observe_shade(int value)
+{
+    int result=real_shade(value);
+    /* host_070c0 stores lowBYTE except FF, which only remaps the surface.
+     * The only direct host call is FF; all scalar writes use this slot. */
+    if((unsigned char)value!=0xff)shade_level=(unsigned char)value;
+    return result;
+}
+static int save_tick(unsigned long tick)
+{
+    const char *p=getenv("HERCULES_L2_TICKS");
+    if(!p || !*p)return tick==1 || tick==100 || tick==600;
+    while(*p){char *end;unsigned long n=strtoul(p,&end,10);if(end==p)break;if(n==tick)return 1;p=end;if(*p==',')p++;else break;}return 0;
+}
+void scene_l2_install(void *table)
+{
+    uintptr_t *slots=table;directory=getenv("HERCULES_L2_DUMP");
+    if((directory && *directory) || scene_has_consumer()){
+        real_shade=(int (__cdecl *)(int))slots[143];slots[143]=(uintptr_t)observe_shade;
+    }
+}
+void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsigned long tick)
+{
+    (void)dispatch;(void)tick;engine=e;level=l;started=1;
+}
+void scene_l2_engine(unsigned long e,unsigned long l)
+{
+    engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
+    scene_free(assets);assets=NULL;scene_identity_reset();
+}
+void scene_l2_end(unsigned long tick)
+{
+    SceneEngineView view;SceneHostView host;SceneSnapshot *snapshot;const SceneEngineAccess *a;
+    if(!started)return;started=0;
+    if((!directory || !*directory) && !scene_has_consumer())return;
+    if(engine!=3)return; /* Explicit ENG1/TITLE coverage gap, no guessed data. */
+    if(!get_access){
+        /* Module is already loaded by eng1_probe_driver.c. Never load a game DLL. */
+        HMODULE m=GetModuleHandleA("hercules_eng3_diagnostic.dll");
+        if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");
+        if(!get_access){fprintf(stderr,"L2 scene: source-built ENG3 accessor missing\n");exit(2);}
+    }
+    a=get_access();if(a->version!=SCENE_VERSION || a->size!=sizeof(*a) || a->engine!=3 || !a->read(&view)){
+        fprintf(stderr,"L2 scene: ENG3 view unavailable\n");exit(2);
+    }
+    if(tick==previous_tick)return;
+    if(map_key!=view.map->shapes_5c || tick<previous_tick){
+        scene_free(assets);assets=NULL;map_key=view.map->shapes_5c;epoch++;scene_identity_reset();
+    }
+    if(!assets)assets=scene_extract_assets(&view,level,epoch);
+    memset(&host,0,sizeof(host));host.vram=g_host_vram;host.vram_bytes=sizeof(g_host_vram);
+    host.palette=cpu_video_palette();host.remap=g_host_graphics_tables_52c490.remap;
+    host.shade=g_host_graphics_shade_51c488;host.blends=g_host_graphics_tables_52c490.average;
+    host.center_x=g_host_gte.cx;host.center_y=g_host_gte.cy;host.focal=g_host_gte.focal;
+    host.shade_level=shade_level;host.shade_known=real_shade!=NULL;
+    snapshot=scene_extract_tick(&view,&host,assets,tick);
+    if(!scene_validate(assets,assets->bytes) || !scene_validate(snapshot,snapshot->bytes)){
+        fprintf(stderr,"L2 scene: invalid snapshot\n");exit(2);
+    }
+    scene_publish(assets,snapshot);
+    if(directory && *directory)scene_dump(directory,assets,snapshot,save_tick(tick));
+    scene_free(snapshot);previous_tick=tick;
+}

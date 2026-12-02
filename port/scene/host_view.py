@@ -1,0 +1,23 @@
+"""Wire L2 beside the existing port-owned completed-dispatch observation sites."""
+from pathlib import Path
+import sys
+
+source, output = map(Path, sys.argv[1:])
+t = source.read_text(encoding="utf-8")
+replacements = {
+    '    scene_capture_install(&host_table);': '    scene_l2_install(&host_table);',
+    '    scene_capture_begin(step, engine_active ? (eng3_active ? 3 : 1) : 0,\n                        context->unknown_000[0], context->tick_038);':
+    '    scene_l2_begin(step, engine_active ? (eng3_active ? 3 : 1) : 0,\n                        context->unknown_000[0], context->tick_038);',
+    '        scene_capture_engine(eng3 ? 3 : 1, context->unknown_000[0]);':
+    '        scene_l2_engine(eng3 ? 3 : 1, context->unknown_000[0]);',
+    '    scene_capture_end(context->tick_038);': '    scene_l2_end(context->tick_038);',
+}
+for old, new in replacements.items():
+    if t.count(old) != 1:
+        raise ValueError(f"review changed port tick observation: {old}")
+    t = t.replace(old, old + '\n#endif\n#ifdef HERCULES_SCENE_EXTRACTION\n' + new)
+# The old sites are conditional on HERCULES_SCENE_CAPTURE. Leave L1's source
+# and definitions untouched; L2 has independent guards and no projection hook.
+t = '#include "scene/capture.h"\n#line 1 "' + source.as_posix() + '"\n' + t
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_bytes(t.encode("utf-8"))

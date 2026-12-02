@@ -6,7 +6,10 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${eng3_materializer}" "${HERCULES_ROOT}/config/eng3/sources.json"
     "${HERCULES_ROOT}/src/title/u0c1f0.c" "${HERCULES_ROOT}/src/eng3/actor_handlers.c")
 set(eng3_materializer_args "${HERCULES_ROOT}" "${eng3_build}")
-if(HERCULES_ENG1_PROBE_OVERLAY)
+set(HERCULES_ENG3_PROBE_OVERLAY "" CACHE FILEPATH "Optional separate reviewed ENG3 diagnostic source manifest")
+if(HERCULES_ENG3_PROBE_OVERLAY)
+    list(APPEND eng3_materializer_args --probe-overlay "${HERCULES_ENG3_PROBE_OVERLAY}")
+elseif(HERCULES_ENG1_PROBE_OVERLAY)
     list(APPEND eng3_materializer_args --probe-overlay "${HERCULES_ENG1_PROBE_OVERLAY}")
 endif()
 execute_process(COMMAND "${Python3_EXECUTABLE}" -B "${eng3_materializer}" ${eng3_materializer_args}
