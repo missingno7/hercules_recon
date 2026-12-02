@@ -90,3 +90,6 @@ int g_eng3_3fb78;
 
 /* Native19200 stores DWORD signed focus Z integer minus Z remainder. Independent next3fb80 bounds int4; native loader zero. */
 int g_eng3_3fb7c;
+
+/* Native195d0 stores DWORD10 into reaction-state cell41cb8. It follows separate mode WORD41cb4 and precedes independent DWORD41cbc; canonical reader type int and sole native DWORD store establish4 accessed bytes, loader-zero start. No counter behavior or reader is invented. */
+int g_eng3_41cb8;
