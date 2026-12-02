@@ -1,8 +1,7 @@
-/* Measured typed initialized prefix. Complete fresh compiler storage is
- * compared with the unique native payload; no original allocation end,
- * capacity, source identity or runtime index-domain claim. */
-typedef struct Eng1CommandPair { short opcode, operand; } Eng1CommandPair;
-Eng1CommandPair g_eng1_image_541f8[21] = {
+/* Complete native signed-pair stream through its -1 restart.
+ * -2 flips direction and continues: preserve the following four frame pairs. */
+#include "frame_programs.h"
+Eng1CommandPair g_eng1_image_541f8[26] = {
     { -13, 1 },
     { -42, 16 },
     { 428, 2 },
@@ -23,5 +22,10 @@ Eng1CommandPair g_eng1_image_541f8[21] = {
     { 462, 2 },
     { 463, 2 },
     { 464, 1 },
-    { -2, 0 }
+    { -2, 0 },
+    { 465, 1 },
+    { 466, 1 },
+    { 467, 1 },
+    { 468, 1 },
+    { -1, 0 },
 };

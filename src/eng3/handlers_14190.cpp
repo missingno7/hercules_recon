@@ -135,7 +135,7 @@ Eng3CommandPair g_eng3_image_37658[8] = {
 extern unsigned char g_eng3_image_375f0[];
 extern unsigned char g_eng3_image_37618[];
 extern unsigned char g_eng3_image_37678[];
-extern short g_eng3_37b70[];
+#include "effect_descriptor.h"
 extern unsigned short g_eng3_water_level_410e0;
 extern short g_eng3_40dc4;
 extern long g_eng3_40ee4;
@@ -713,9 +713,9 @@ void eng3_153b0(Actor *o)
 {
     o->render_flags = 0x80000800;
     o->flags |= 0x10000000;
-    g_eng3_37b70[0] = o->unknown_12c[0] >> 16;
-    g_eng3_37b70[1] = o->unknown_12c[1] >> 16;
-    g_eng3_37b70[2] = o->unknown_12c[2] >> 16;
+    g_eng3_effect_37b68.x = o->unknown_12c[0] >> 16;
+    g_eng3_effect_37b68.y = o->unknown_12c[1] >> 16;
+    g_eng3_effect_37b68.z = o->unknown_12c[2] >> 16;
     eng3_078f0(o, o->image);
 }
 

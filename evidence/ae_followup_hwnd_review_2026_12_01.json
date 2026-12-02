@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "target": "work/discs/pc_install/HERCULES.EXE",
+ "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+ "native_functions": [
+  {
+   "rva": 65008,
+   "size": 336,
+   "sha256": "07814482e43f180b29a6c443aa70bd667e92387bfb052a13b978e9a4fa0990f7",
+   "anchor_offset": 242
+  }
+ ],
+ "scope": "Independent native HWND witness and complete file-backed literals for the EXE About callback.",
+ "basis": "The native sound-startup load is in a separate reviewed function. The earlier native window-role survey identifies the same four-byte HWND at the load and observes the main-frame writer.",
+ "witness": {
+  "rva": 65250,
+  "size": 6,
+  "operand": 1,
+  "sha256": "35c3ca9c82c2daa1af3931c59575941201d8dc409a1875c37ec5b1d7281afef7"
+ },
+ "limbs": {
+  "owner": "src/pc/fatal_storage.c",
+  "form": "COMMON",
+  "size": 4,
+  "source_sha256": "c69df3c20891c6229e061b74bebe2f8880948b34d356c7f4ce8124f13d9e562c"
+ },
+ "literals": {
+  "??_C@_0BB@CBLN@About?5Hercules?4?4?$AA@": {
+   "kind": "data",
+   "rva": 224292,
+   "size": 17,
+   "sha256": "96c819c80e5f67052fc6b585e5a639c58a907e39cab8dac621f897dbb72e01d8",
+   "evidence": [
+    "evidence/ae_followup_hwnd_review_2026_12_01.json#literals.??_C@_0BB@CBLN@About?5Hercules?4?4?$AA@"
+   ]
+  },
+  "??_C@_0DG@GHFI@?6HERCULES?6?6Copyright?5?$CIc?$CJ?5Disney?5@": {
+   "kind": "data",
+   "rva": 224236,
+   "size": 54,
+   "sha256": "a9b5977089b7a1753bff4e1115b8c3665829251bec1b9ac38608fa9f3faff9c3",
+   "evidence": [
+    "evidence/ae_followup_hwnd_review_2026_12_01.json#literals.??_C@_0DG@GHFI@?6HERCULES?6?6Copyright?5?$CIc?$CJ?5Disney?5@"
+   ]
+  }
+ },
+ "inputs": {
+  "evidence/fatal_storage_2026_10_11.json": "f4ce6e6a26c928d0a03c48e951706e1bef6f1aa3148141ec4f98a3638c48a54d",
+  "evidence/host_sound_startup_recovery.json": "f291d6047ce51dfd64cd46761828d3ce29f9ed510d7998aadb8ba7644adf9fe8",
+  "src/pc/fatal_storage.c": "c69df3c20891c6229e061b74bebe2f8880948b34d356c7f4ce8124f13d9e562c"
+ }
+}

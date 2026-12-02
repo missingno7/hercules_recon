@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "symbol": "_g_eng1_native_state_70244",
+  "source": "src/eng1/actor_handler_storage.c",
+  "rva": "0x70244",
+  "end_exclusive": "0x70248",
+  "bytes": 4,
+  "initialization": "Loader-zero .data virtual tail. High actor/path initializers and handlers subsequently write0,1,-1;44aff performs the signed state test.",
+  "type": "long, matching the existing consumer declaration. Only the observed native-width scalar is claimed.",
+  "owner_reason": "Existing actor_handler_storage.c owns the same path-family cursor701b8..7023c and independent high-handler scalar7028c. No original TU identity or gap ownership claim.",
+  "every_native_reference": [
+    "0x446b9",
+    "0x448db",
+    "0x44a6a",
+    "0x44b01",
+    "0x44e49"
+  ],
+  "native_instructions": [
+    {
+      "rva": "0x446b7",
+      "bytes": "891d44020710",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x10070244], ebx"
+    },
+    {
+      "rva": "0x448d9",
+      "bytes": "892d44020710",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x10070244], ebp"
+    },
+    {
+      "rva": "0x44a68",
+      "bytes": "c70544020710ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x10070244], 0xffffffff"
+    },
+    {
+      "rva": "0x44aff",
+      "bytes": "391d44020710",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x10070244], ebx"
+    },
+    {
+      "rva": "0x44e47",
+      "bytes": "891d44020710",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x10070244], ebx"
+    }
+  ],
+  "neighbor_references": [
+    {
+      "fixup": "0x441c8",
+      "target": "0x70240"
+    },
+    {
+      "fixup": "0x44259",
+      "target": "0x70240"
+    },
+    {
+      "fixup": "0x442c5",
+      "target": "0x70240"
+    },
+    {
+      "fixup": "0x44351",
+      "target": "0x70240"
+    },
+    {
+      "fixup": "0x446b9",
+      "target": "0x70244"
+    },
+    {
+      "fixup": "0x446d7",
+      "target": "0x70248"
+    },
+    {
+      "fixup": "0x4481f",
+      "target": "0x70248"
+    },
+    {
+      "fixup": "0x448db",
+      "target": "0x70244"
+    },
+    {
+      "fixup": "0x44a6a",
+      "target": "0x70244"
+    },
+    {
+      "fixup": "0x44b01",
+      "target": "0x70244"
+    },
+    {
+      "fixup": "0x44e49",
+      "target": "0x70244"
+    }
+  ],
+  "source_census": [
+    {
+      "source": "src/eng1/actor_handlers_high.c",
+      "operation": "Four native DWORD writes and one signed state read in the path-handler family."
+    }
+  ],
+  "extent_evidence": "All five native references access exactly one DWORD. Cursor701b8 ends7023c; independently addressed70248 is excluded. No adjacent gap or aggregate is claimed.",
+  "new_storage_bytes": 4,
+  "new_functions": 0,
+  "original_executed": false
+}

@@ -25,9 +25,10 @@ unsigned long g_eng1_setup_dword_6ef88, g_eng1_setup_dword_6efa0;
 unsigned long g_eng1_setup_dword_6efa8, g_eng1_setup_dword_6efac;
 unsigned char g_eng1_setup_byte_6efb4;
 
-unsigned char g_eng1_setup_categories_55278[9][4] = {
+unsigned char g_eng1_setup_categories_55278[12][4] = {
     {0,0,0,0}, {3,0,0,0}, {0,0,0,0}, {2,0,0,0}, {2,0,0,0},
-    {1,0,0,0}, {6,0,0,0}, {5,0,0,0}, {4,0,0,0}
+    {1,0,0,0}, {6,0,0,0}, {5,0,0,0}, {4,0,0,0},
+    {0,0,0,0}, {0,0,0,0}, {0,0,0,0}
 };
 
 /* Minimum native11fc0 spans.72158 begins immediately after the clear prefix. */

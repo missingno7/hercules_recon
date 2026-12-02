@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "oracle": {
+    "path": "assets/pc/HERCULES/ENG1.DLL",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "scope": "Native-source dependency closure only; no new function matching, complete engine initialisation or original host execution claim.",
+  "question": "Does the unresolved name denote the established32x4-byte token owner, with its zero startup state and all native accesses preserved?",
+  "missing": "_g_727e0",
+  "provider": "_g_actor_token_references",
+  "owning_unit": "src/shared/resource_data.c",
+  "declaration": "ActorTokenReference g_actor_token_references[32]; ActorTokenReference is short[2].",
+  "rva": "0x727e0",
+  "bytes": 128,
+  "end_exclusive": "0x72860",
+  "record_count": 32,
+  "record_stride": 4,
+  "fields": [
+    {
+      "offset": 0,
+      "width": 2,
+      "role": "reference count"
+    },
+    {
+      "offset": 2,
+      "width": 2,
+      "role": "key;ffff means free"
+    }
+  ],
+  "initialization": {
+    "kind": "loader-zeroed .data virtual tail",
+    "section": {
+      "name": ".data",
+      "virtual_address": 315392,
+      "virtual_size": 161368,
+      "raw_offset": 311296,
+      "raw_size": 137216,
+      "characteristics": 3221225536
+    },
+    "initial_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+    "reset": "Native5710 explicitly writes count0/keyffff for32 records, then invokes56c0 with seed4d818,key7641,count20,option5. Do not initialize keys toffff statically."
+  },
+  "extent_evidence": "5710 starts727e0 and writes32 records with4-byte stride; final key write7285e..7285f.5660 performs two32-entry scans.72860 is independently addressed normal-actor-pool pointer, not another token row.",
+  "native_accesses": [
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5660",
+      "instruction": {
+        "rva": "0x5673",
+        "bytes": "b9e0270710",
+        "mnemonic": "mov",
+        "operands": "ecx, 0x100727e0"
+      }
+    },
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5660",
+      "instruction": {
+        "rva": "0x568b",
+        "bytes": "b9e0270710",
+        "mnemonic": "mov",
+        "operands": "ecx, 0x100727e0"
+      }
+    },
+    {
+      "target_rva": "0x727e2",
+      "owner_function_rva": "0x5660",
+      "instruction": {
+        "rva": "0x56a5",
+        "bytes": "66893485e2270710",
+        "mnemonic": "mov",
+        "operands": "word ptr [eax*4 + 0x100727e2], si"
+      }
+    },
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5660",
+      "instruction": {
+        "rva": "0x56ad",
+        "bytes": "66891485e0270710",
+        "mnemonic": "mov",
+        "operands": "word ptr [eax*4 + 0x100727e0], dx"
+      }
+    },
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5710",
+      "instruction": {
+        "rva": "0x5710",
+        "bytes": "b8e0270710",
+        "mnemonic": "mov",
+        "operands": "eax, 0x100727e0"
+      }
+    },
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5750",
+      "instruction": {
+        "rva": "0x5762",
+        "bytes": "66ff0c85e0270710",
+        "mnemonic": "dec",
+        "operands": "word ptr [eax*4 + 0x100727e0]"
+      }
+    },
+    {
+      "target_rva": "0x727e0",
+      "owner_function_rva": "0x5750",
+      "instruction": {
+        "rva": "0x5770",
+        "bytes": "8d0485e0270710",
+        "mnemonic": "lea",
+        "operands": "eax, [eax*4 + 0x100727e0]"
+      }
+    }
+  ],
+  "native_function_owners": [
+    "0x5660",
+    "0x5710",
+    "0x5750"
+  ],
+  "source_readers_writers": [
+    {
+      "source": "src/eng1/cleanup_helpers_writers.c",
+      "sha256": "967edcf7cbf135e4fd3e47cc8bb95df1364893371e52818ac682d5689cf1c7e5",
+      "uses": [
+        {
+          "line": 67,
+          "text": "extern ActorTokenReference g_actor_token_references[];"
+        },
+        {
+          "line": 138,
+          "text": "        --g_actor_token_references[p->token_low][0];"
+        }
+      ]
+    },
+    {
+      "source": "src/eng1/frame_token_setup.c",
+      "sha256": "fc88bbf4c4d6bc2ece56c79c508eaf5d590d7008d29ffee28d6c025412bff9da",
+      "uses": [
+        {
+          "line": 12,
+          "text": "extern Eng1TokenReference g_actor_token_references[32]; /* 0x727e0, 32 x 4 */"
+        },
+        {
+          "line": 33,
+          "text": "    row = (unsigned short *)&g_actor_token_references[0];"
+        },
+        {
+          "line": 113,
+          "text": "        g_actor_token_references[index][0] = 0;"
+        },
+        {
+          "line": 114,
+          "text": "        g_actor_token_references[index][1] = -1;"
+        }
+      ]
+    },
+    {
+      "source": "src/eng1/sprite_unit_03cd0.c",
+      "sha256": "a5e219e85cbca7b819ad2c86bb2d73eebe12d7b2d2f0a5a0129d863a50fa9f1b",
+      "uses": [
+        {
+          "line": 201,
+          "text": "extern TitleTabEntry g_727e0[];"
+        },
+        {
+          "line": 1324,
+          "text": "    for (p = g_727e0, i = 0; i < 0x20; p++, i++) {"
+        },
+        {
+          "line": 1330,
+          "text": "    for (p = g_727e0, i = 0; i < 0x20; p++, i++) {"
+        },
+        {
+          "line": 1332,
+          "text": "            g_727e0[i].b_02 = key;"
+        },
+        {
+          "line": 1333,
+          "text": "            g_727e0[i].a_00 = (unsigned short)flag;"
+        },
+        {
+          "line": 1353,
+          "text": "    TitleTabEntry *p = g_727e0;"
+        },
+        {
+          "line": 1368,
+          "text": "        entry = &g_727e0[c->unknown_01e];"
+        }
+      ]
+    },
+    {
+      "source": "src/shared/cleanup_helpers.c",
+      "sha256": "d5c674bfed8bc00a41309edc849f739b408ff8945dda20fbb11d95220886caf2",
+      "uses": [
+        {
+          "line": 65,
+          "text": "extern ActorTokenReference g_actor_token_references[];"
+        },
+        {
+          "line": 139,
+          "text": "        --g_actor_token_references[token].count;"
+        }
+      ]
+    },
+    {
+      "source": "src/shared/resource_data.c",
+      "sha256": "f9c92023152194164535fa33ca7a7e2e82726897ed56b9c5dba7475f25ed1d47",
+      "uses": [
+        {
+          "line": 127,
+          "text": "ActorTokenReference g_actor_token_references[32];"
+        },
+        {
+          "line": 131,
+          "text": "typedef char actor_token_reference_extent_is_0x80[(sizeof(g_actor_token_references) == 0x80) ? 1 : -1];"
+        }
+      ]
+    }
+  ],
+  "active_readers_writers": "sprite05660 allocates/finds keys and updates counts; sprite5710 resets all32; selected cleanup_helpers_writers release_actor_token decrements the same count at native5750. The sprite5750 copy and frame_token_setup alternatives are omitted. Shared cleanup_helpers.c is a historical alternate reader/writer.",
+  "types": "PC WORD fields and DWORD record stride establish the layout. The existing ActorTokenReference type is the real owner; TitleTabEntry is only the consumer record view. Secondary PSX SDBASE reference pointers do not establish table capacity.",
+  "capacity_limit": "32 is justified by both measured fill and search. Corrupt actor token indices retain native unchecked behaviour; no invented guard, extension or pointee storage.",
+  "new_storage_bytes": 0,
+  "source_change": "Use an actual short[32][2] owner declaration and an explicit TitleTabEntry pointer view. Existing owner stays in shared/resource_data.c; no g_727e0 definition."
+}

@@ -18,7 +18,6 @@ extern int __cdecl host_sfx_load_1330(unsigned char, unsigned char);
 /* Empty PSX sound-library stubs; LINK folded the identical bodies into the
  * single RET at 0xbe30.  Per-call prototypes are observed argument shapes. */
 extern void __cdecl empty_host_callback(void);
-extern void __cdecl host_sound_stub_1(short);
 extern void __cdecl host_sound_stub_2(short, short);
 extern void __cdecl host_sound_stub_3(short, short, short);
 extern void __cdecl host_sound_stub_attr(void *, short, short);
@@ -49,7 +48,7 @@ void __cdecl host_015d0(void)
     if (SONIX_DWORD(0x1afc) != 0xffffffffUL) {
         host_0c2b0(SONIX_SHORT(0x1afc));
         empty_host_callback();
-        host_sound_stub_1(SONIX_SHORT(0x1afc));
+        ((void (__cdecl *)(short))empty_host_callback)(SONIX_SHORT(0x1afc));
         empty_host_callback();
     }
 }

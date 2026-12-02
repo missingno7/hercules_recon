@@ -1,3 +1,6 @@
+/* Canonical owner expressions replace legacy references below. Existing
+ * unused extern declarations retain the measured unit context; they emit no
+ * alias symbols or independent storage. */
 /* ENG1.DLL 0x12620..0x14790: bonus-row driver, resource masks, alternate-row setup, pickup spawner and
  * handlers, checkpoint markers and the two lift objects (lane x19). Plain C preserves the
  * lift updates' edi/ebp constant caching. Types/idioms follow
@@ -200,7 +203,7 @@ extern Actor *g_eng1_spatial_match_actor_6fedc;
 extern unsigned long eng1_sim_state_72170;
 extern unsigned char eng1_frame_target_053548[];
 extern unsigned char eng1_frame_target_053600[];
-extern unsigned char eng1_frame_target_053370[];
+extern unsigned short g_eng1_config_word_prefix_53370[44];
 extern unsigned char eng1_frame_target_0533c8[];
 extern long g_context_default_dword_721a8;
 typedef struct PickupType { long kind; void *image; } PickupType;
@@ -313,15 +316,15 @@ void dispatch_local_12790(AltActor *a, int i)
         }
     }
     if (i == eng1_sim_state_72104) {
-        if (g_actor_resources[g_resource_ids_53800[i]].residency_state != 3) {
-            resource_reset(g_resource_ids_53800[i]);
+        if (g_actor_resources[((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]].residency_state != 3) {
+            resource_reset(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]);
             reset_frame_state((Actor *)a);
         }
         eng1_interpret_word_stream((Actor *)a);
         if (a->counter_021 == 0) {
             if (a->category == 2) {
                 reset_frame_state((Actor *)a);
-                resource_cancel(g_resource_ids_53800[i]);
+                resource_cancel(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]);
             }
         } else {
             a->counter_021--;
@@ -344,8 +347,8 @@ void eng1_resource_reset_mask_128a0(unsigned char mask)
     g_eng1_setup_byte_72010 |= mask;
     for (i = 0; i < 8; i++) {
         if ((g_eng1_setup_byte_72010 & (1 << i)) && !(g_engine_interface.context_004->mask_01c & (1 << i))
-            && g_actor_resources[g_resource_ids_53800[i]].residency_state != 3)
-            resource_reset(g_resource_ids_53800[i]);
+            && g_actor_resources[((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]].residency_state != 3)
+            resource_reset(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]);
     }
 }
 
@@ -356,7 +359,7 @@ void eng1_resource_cancel_mask_12910(unsigned char mask)
     g_eng1_setup_byte_72010 &= ~mask;
     for (i = 0; i < 8; i++) {
         if (mask & (1 << i))
-            resource_cancel(g_resource_ids_53800[i]);
+            resource_cancel(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[i]);
     }
 }
 
@@ -398,32 +401,32 @@ void eng1_native_code_target_012a10(Actor *o)
     o->state = (unsigned short)g_spawn_argument_72198;
     switch ((unsigned short)g_spawn_argument_72198) {
     case 0:
-        o->image_064 = eng1_frame_target_0535a8;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 240);
         return;
     case 1:
-        o->image_064 = eng1_frame_target_0535b0;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 244);
         o->parameter = 0x10000;
         return;
     case 2:
-        o->image_064 = eng1_frame_target_0535b0;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 244);
         o->parameter = 0x20000;
         return;
     case 3:
-        o->image_064 = eng1_frame_target_0535b0;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 244);
         o->parameter = 0x30000;
         return;
     case 4:
-        o->image_064 = eng1_frame_target_0535b0;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 244);
         o->parameter = 0x40000;
         return;
     case 5:
-        o->image_064 = eng1_frame_target_0535b8;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 248);
         o->parameter = 0x10000;
         if (random_limit(2))
             o->parameter = ~o->parameter + 1;
         return;
     default:
-        o->image_064 = eng1_frame_target_0535a8;
+        o->image_064 = (g_eng1_config_word_pool_533c8 + 240);
         o->state = 0;
         o->parameter = 0;
         return;
@@ -544,12 +547,12 @@ void eng1_native_code_target_012d80(Actor *o)
         eng1_native_code_target_012d10(o);
         return;
     }
-    if (o->kind == 0x200b && g_actor_resources[g_resource_ids_53800[o->state]].residency_state != 3) {
-        resource_reset(g_resource_ids_53800[o->state]);
+    if (o->kind == 0x200b && g_actor_resources[((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[o->state]].residency_state != 3) {
+        resource_reset(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[o->state]);
         reset_frame_state(o);
     }
     if (o->child)
-        o->child->sprite = g_flash_sprites_534d0[o->unknown_032];
+        o->child->sprite = ((short *)g_eng1_config_word_pool_533c8 + 132)[o->unknown_032];
     if (g_engine_interface.context_004->level_000 == 7)
         hit = eng1_200e0(&g_native_pointer_7217c->bounds, o);
     else
@@ -565,7 +568,7 @@ void eng1_native_code_target_012d80(Actor *o)
         }
     } else if (eng1_2a9e0(o, 0x100)) {
         if (o->kind == 0x200b && !(g_eng1_setup_byte_72010 & (1 << o->state)))
-            resource_cancel(g_resource_ids_53800[o->state]);
+            resource_cancel(((long *)g_eng1_simulation_lookup_owner_537e0.value_view_53800)[o->state]);
         if (o->child)
             detach_child(o);
         release_actor(o);
@@ -727,7 +730,7 @@ Actor *eng1_131c0(long x, long y, long z, unsigned long spec)
             c = action_spawn_27d40(p, 0xa007);
             if (c) {
                 c->unknown_04a = 0x80;
-                c->sprite = g_flash_sprites_534d0[2];
+                c->sprite = ((short *)g_eng1_config_word_pool_533c8 + 132)[2];
             }
             p->unknown_04a = 0xa0;
             p->render_flags |= 0x4000605;
@@ -947,7 +950,7 @@ void eng1_native_code_target_013990(Actor *o)
 {
     o->flags = 0x802;
     if (((o->kind + 6) & 0xf) == g_engine_interface.context_004->next_002)
-        o->image_064 = eng1_frame_target_053370;
+        o->image_064 = g_eng1_config_word_prefix_53370;
     else
         o->image_064 = eng1_frame_target_0533c8;
     o->parameter = 1;
@@ -971,7 +974,7 @@ void eng1_native_code_target_0139f0(Actor *o)
         if (g_engine_interface.context_004->next_002 == ((o->kind + 6) & 0xf)
             || planar_bounds_overlap(&g_native_pointer_7217c->bounds, &o->bounds)) {
             play_sound(0x28, 0);
-            o->image_064 = eng1_frame_target_053370;
+            o->image_064 = g_eng1_config_word_prefix_53370;
             g_engine_interface.context_004->next_002 = (o->kind + 6) & 0xf;
             reset_frame_state(o);
         } else if (g_engine_interface.context_004->level_000 != 9) {

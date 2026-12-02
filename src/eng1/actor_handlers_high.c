@@ -72,6 +72,9 @@ struct Actor {
     short anim_id;
     unsigned char unknown_116[0x120 - 0x116];
     struct ActorList *list;
+    unsigned char unknown_124[0x12c - 0x124];
+    Actor *parent_12c;
+    Actor *child_130;
 };
 
 void set_mode_flags_36120(Actor *p)
@@ -1753,4 +1756,428 @@ int eng1_46110(long x1,long y1,long x2,long y2)
     else angle=256-g_eng1_atan_68d78[(ax<<9)/ay];
     if(x1<0)angle=512-angle;if(y1<0)angle=1024-angle;
     return angle;
+}
+
+/* ENG1 0x445a0..0x44720: initializer and palette companion for 0x447c0.
+ * Shared objects retain the names already used by that update handler. */
+extern void action_spawn_27d40(Actor *, int);
+
+void eng1_native_code_target_0445a0(Actor *p)
+{
+    Actor *q;
+    p->flags = 0x202;
+    p->render_flags |= 0x80000000UL;
+    p->unknown_94 = (unsigned char)random_limit(2);
+    p->x = g_normal_actor_pool->x + 0x400000;
+    p->y = g_normal_actor_pool->y;
+    p->z = g_normal_actor_pool->z;
+    p->program = g_eng1_program_69be8;
+    p->program_start = g_eng1_program_69be8;
+    p->frame_tick = 0;
+    p->return_state = 0;
+    p->state = 1;
+    if (p->unknown_94) {
+        p->program = g_eng1_program_69ca0;
+        p->program_start = g_eng1_program_69ca0;
+        p->frame_tick = 0;
+        p->return_state = 0;
+        p->state = 1;
+    }
+    p->hits = 200;
+    p->sprite = 0x86;
+    action_spawn_27d40(p, 0xa028);
+    if (p->child) {
+        p->child->render_flags |= 0x4000605;
+        p->child->flags = 0;
+        p->child->unknown_4a = 0x80;
+        p->child->sprite = 0x91;
+        p->render_flags &= ~0x800000UL;
+    }
+    q = spawn_kind(0, 0, 0, 0x29);
+    if (q)
+        g_configuration_dword_7139c[0x29].initialize(q);
+    g_eng1_native_actor_701a0 = p;
+    eng1_44720();
+    g_eng1_native_state_70244 = 0;
+    eng1_446d0(g_eng1_sequences_693e8);
+}
+
+void eng1_446d0(void *data)
+{
+    unsigned char *source = (unsigned char *)data;
+    unsigned short *destination = (unsigned short *)g_eng1_palette_70248;
+    int count;
+    for (count = 0; count < 32; ++count) {
+        unsigned long red = *source++ >> 3;
+        unsigned long green = *source++ >> 3;
+        unsigned long blue = *source++ >> 3;
+        *destination++ = (unsigned short)(((blue * 32) + green) * 32 + red);
+    }
+}
+
+/* Native four-DWORD records at 0x69388, stride 16. The full allocation is not
+ * inferred here; the original update indexes the current SubFrame. */
+typedef struct AmbientFrameRow {
+    long first, end, repeat;
+    unsigned long successors;
+} AmbientFrameRow;
+extern AmbientFrameRow g_eng1_animation_rows_69388[];
+
+void eng1_native_code_target_0461f0(Actor *p)
+{
+    unsigned long remove = g_eng1_setup_dword_72014;
+    if (--p->frame_tick <= 0) {
+        if (++p->sprite >= 0x1d0)
+            remove = 1;
+        p->frame_tick = 2;
+    }
+    if (remove)
+        release_actor(p);
+}
+
+void eng1_native_code_target_046230(Actor *p)
+{
+    p->unknown_4a = 0;
+    if (!p->sprite)
+        p->unknown_4a = (short)(random_limit(96) & 0xfe);
+    p->render_flags |= 0x4000605;
+    p->sprite = 0x1c7;
+    p->frame_tick = 0;
+    p->unknown_36 = 0;
+    p->unknown_3c = 1;
+    p->x = (random_limit(0x4c0) + 64) << 16;
+    p->y = (random_limit(0x2b0) + 208) << 16;
+    if (!random_limit(2)) {
+        long offset = (random_limit(256) + 24) << 16;
+        p->z = offset + g_normal_actor_pool->z;
+    } else {
+        long offset = random_limit(128) << 16;
+        p->z = g_normal_actor_pool->z - offset - 0x180000;
+    }
+    p->timer = random_limit(2);
+    p->category = (unsigned char)(random_limit(8) + 2);
+    p->state = 0;
+}
+
+void eng1_native_code_target_046320(Actor *p)
+{
+    unsigned int previous, choice;
+    unsigned long allowed;
+    switch ((unsigned short)p->state) {
+    case 0:
+        if (++p->unknown_4a == 96)
+            p->state = 1;
+        break;
+    case 1:
+        if (--p->unknown_4a == 0) {
+            if (g_eng1_setup_dword_72014) {
+                release_actor(p);
+                return;
+            }
+            eng1_native_code_target_046230(p);
+        }
+        break;
+    }
+    previous = p->unknown_36;
+    if (--p->frame_tick <= 0) {
+        ++p->sprite;
+        p->frame_tick = 3;
+        if ((long)p->sprite >= g_eng1_animation_rows_69388[previous].end) {
+            if (--p->unknown_3c == 0) {
+                choice = random_limit(6);
+                allowed = g_eng1_animation_rows_69388[previous].successors;
+                while (!(allowed & (1UL << choice))) {
+                    if ((int)--choice < 0)
+                        choice += 6;
+                }
+                p->unknown_36 = (unsigned short)choice;
+                p->unknown_3c = (short)g_eng1_animation_rows_69388[p->unknown_36].repeat;
+                if (!p->unknown_3c)
+                    p->unknown_3c = (short)(random_limit(16) + 2);
+                if (!previous)
+                    p->timer ^= 1;
+                if (previous == 5)
+                    eng1_native_code_target_046230(p);
+            }
+            previous = p->unknown_36;
+            p->sprite = (unsigned short)g_eng1_animation_rows_69388[previous].first;
+        }
+    }
+    if (previous == 1) {
+        if (p->timer & 1) p->x -= (long)p->category << 16;
+        else p->x += (long)p->category << 16;
+    } else if (previous > 3 && previous <= 5) {
+        if (p->timer & 2) p->y += (long)p->category << 16;
+        else p->y -= (long)p->category << 16;
+    }
+    if (p->timer & 2) {
+        p->unknown_74 = 0x200;
+        if (!(p->timer & 1)) p->render_flags |= 0x10;
+        else p->render_flags &= ~0x10UL;
+    } else {
+        p->unknown_74 = 0;
+        if (p->timer & 1) p->render_flags |= 0x10;
+        else p->render_flags &= ~0x10UL;
+    }
+}
+
+/* ENG1 0x407b0..0x40e50. Original callback-table neighbours of 0x40ab0
+ * and 0x410b0 share the same actor fields, RNG, animation and motion helpers. */
+extern int create_command(Actor *);
+extern int eng1_interpret_animation_triples(Actor *);
+typedef struct ActorAttachmentEntry {
+    unsigned char unknown_000[12];
+    unsigned short frame, angle;
+} ActorAttachmentEntry;
+extern ActorAttachmentEntry g_eng1_attachments_66a20[];
+extern void attach_entries(Actor *, ActorAttachmentEntry *);
+extern short g_eng1_program_670a8[], g_eng1_program_670c0[];
+extern unsigned char g_eng1_spawn_kinds_66e88[];
+
+void eng1_native_code_target_0407b0(Actor *p)
+{
+    unsigned long value;
+    p->unknown_94 = p->state == 0;
+    p->unknown_96 = (unsigned char)(0U - (unsigned char)random_limit(2));
+    p->unknown_95 = 0xff;
+    value = dispatch_engine_2c470() & 0x1ffUL;
+    p->unknown_c0 = 0;
+    value = (value + 0x800UL) << 8;
+    p->unknown_bc = value;
+    p->unknown_b8 = value;
+    p->unknown_c4 = random_limit(0x2000) + 0x8000UL;
+    value = (dispatch_engine_2c470() & 0x7fUL) + 0x80UL;
+    value <<= 8;
+    p->unknown_cc = value;
+    p->unknown_c8 = (long)value >> 1;
+    p->unknown_d0 = random_limit(0x1000) + 0x1000UL;
+    p->unknown_d4 = 0;
+    value = (dispatch_engine_2c470() & 0x3ffUL) + 0x300UL;
+    value <<= 8;
+    p->unknown_ac = value;
+    p->unknown_a8 = (long)value >> 1;
+    p->unknown_b0 = random_limit(0x4000) + 0x1000UL;
+    p->unknown_b4 = 0;
+}
+
+void eng1_native_code_target_0408b0(Actor *p)
+{
+    int step;
+    damped_contact_motion(p);
+    step = 8;
+    if (p->unknown_94)
+        step = -8;
+    if (dispatch_local_30010(p->x + (step << 16), p->y, p->z, 1))
+        p->unknown_94 = (unsigned char)~p->unknown_94;
+    if (p->unknown_b8 < 0x10000) {
+        if (random_limit(0x800) < 0x100U)
+            p->scale -= 16;
+        if (p->scale < 32)
+            remove_actor_variant(p);
+    } else {
+        p->unknown_74 += (signed char)p->unknown_94 * 8;
+    }
+}
+
+void eng1_native_code_target_040950(Actor *p)
+{
+    p->flags = 0x10000;
+    p->render_flags |= 4;
+    p->unknown_4a = 0x80;
+    reset_frame_state(p);
+}
+
+void eng1_native_code_target_040980(Actor *p)
+{
+    Actor *parent = p->attachment;
+    p->x = parent->x;
+    p->y = parent->y;
+    p->z = parent->z;
+    eng1_interpret_word_stream(p);
+}
+
+void eng1_native_code_target_0409b0(Actor *p)
+{
+    p->sprite = 6;
+    p->render_flags |= 0x10000000;
+    p->mode = 3;
+    eng1_native_code_target_002a290(p);
+    if (create_command(p)) {
+        advance_frame(p);
+        eng1_interpret_animation_triples(p);
+    }
+}
+
+void eng1_native_code_target_040a00(Actor *p)
+{
+    if (p->status & 1)
+        eng1_native_code_target_002a290(p);
+    else
+        eng1_interpret_animation_triples(p);
+    if (!p->parent_12c)
+        remove_actor(p);
+}
+
+void eng1_native_code_target_040a30(Actor *p)
+{
+    if (p->status & 1)
+        eng1_native_code_target_002a290(p);
+    else
+        eng1_interpret_animation_triples(p);
+}
+
+void eng1_native_code_target_040b00(Actor *p)
+{
+    unsigned long render = p->render_flags;
+    unsigned long flags = p->flags;
+    render |= 0x20000600;
+    flags |= 0x800;
+    p->render_flags = render;
+    p->flags = flags;
+    p->sprite = 1;
+    p->mode = 4;
+    p->unknown_22 = 1;
+    attach_entries(p, g_eng1_attachments_66a20);
+}
+
+void eng1_native_code_target_040b40(Actor *p)
+{
+    unsigned long frame = (*(long *)(g_engine_interface.context_004 + 0x38) >> 2) & 3;
+    ActorAttachmentEntry *entry = (ActorAttachmentEntry *)p->attachment;
+    int index;
+    for (index = 0; index < p->unknown_36; ++index) {
+        entry[index].frame = (unsigned short)(frame + 0x1d);
+        entry[index].angle = 0x600;
+        frame = (frame + 1) & 3;
+    }
+    p->speed += 8;
+    p->step += 12;
+    p->unknown_74 += 16;
+}
+
+void eng1_native_code_target_040ba0(Actor *p)
+{
+    unsigned long value;
+    p->unknown_95 = 0;
+    p->render_flags |= 0x10000000;
+    p->unknown_94 = (unsigned char)p->state;
+    value = (dispatch_engine_2c470() & 0x3ffUL) + 0xb00UL;
+    p->unknown_c4 = 0;
+    value <<= 8;
+    p->unknown_bc = value;
+    p->unknown_b8 = (long)value >> 2;
+    p->unknown_c0 = random_limit(0x2000) + 0x8000UL;
+    p->state = 1;
+}
+
+void eng1_native_code_target_040c10(Actor *p)
+{
+    int count;
+    long x, y, z;
+    unsigned long value;
+    if (p->state && (damped_contact_motion(p) & 1)) {
+        count = random_limit(6) + 4;
+        while (count > 0) {
+            z = p->z;
+            value = dispatch_engine_2c470() & 0x1f00UL;
+            y = p->y - (value << 8);
+            value = (dispatch_engine_2c470() & 0x1f00UL) + 0x1000UL;
+            x = p->x + (value << 8);
+            spawn_at_group_300c0(x, y, z, 0x4026, 0);
+            --count;
+        }
+        p->sprite = 0;
+        p->state = 0;
+    }
+}
+
+void eng1_native_code_target_040c90(Actor *p)
+{
+    unsigned long value;
+    p->unknown_94 = (unsigned char)(0U - (unsigned char)random_limit(2));
+    p->unknown_96 = (unsigned char)(0U - (unsigned char)random_limit(2));
+    p->unknown_95 = 0xff;
+    value = dispatch_engine_2c470() & 0x1ffUL;
+    p->unknown_c0 = 0;
+    value = (value + 0x800UL) << 8;
+    p->unknown_bc = value;
+    p->unknown_b8 = value;
+    p->scale = 0x80;
+    p->unknown_c4 = random_limit(0x2000) + 0x8000UL;
+    value = (dispatch_engine_2c470() & 0x1ffUL) + 0x300UL;
+    value <<= 8;
+    p->unknown_cc = value;
+    p->unknown_c8 = (long)value >> 1;
+    p->unknown_d0 = random_limit(0x1000) + 0x6000UL;
+    p->unknown_d4 = 0;
+    value = (dispatch_engine_2c470() & 0x1ffUL) + 0x300UL;
+    value <<= 8;
+    p->unknown_ac = value;
+    p->unknown_a8 = (long)value >> 1;
+    p->unknown_b0 = random_limit(0x1000) + 0x6000UL;
+    p->unknown_b4 = 0;
+    p->unknown_74 = (short)random_limit(0x3ff);
+    if (random_limit(2)) p->program = g_eng1_program_670a8;
+    else p->program = g_eng1_program_670c0;
+    p->frame = (short)random_limit(7);
+    eng1_interpret_word_stream(p);
+}
+
+void eng1_native_code_target_040de0(Actor *p)
+{
+    eng1_interpret_word_stream(p);
+    if ((damped_contact_motion(p) & 1) || eng1_native_code_target_002aa30(p, 32, 32))
+        remove_actor_variant(p);
+}
+
+void eng1_native_code_target_040e50(Actor *p)
+{
+    int hit, damage;
+    unsigned char kind;
+    long x, y, z;
+    if ((unsigned short)p->state < 8) {
+        if ((p->state & 4) && eng1_native_code_target_002a710((char *)g_collision_context + 0x88, p)) {
+            select_frame(p, 13);
+            if (!*(long *)(g_engine_interface.context_004 + 0x1b00))
+                LinkedSoundFx_6da0(0x406f, p);
+            else
+                LinkedSoundFx_6da0(0x403e, p);
+            kind = g_eng1_spawn_kinds_66e88[eng1_native_code_target_0041fd0(p->x)];
+            z = p->z; y = p->y; x = p->x;
+            eng1_131c0(x, y, z, kind);
+            x = p->x; y = p->y + 0x200000; z = p->z;
+            spawn_at_group_300c0(x, y, z, 0x2027, 0);
+            g_eng1_actor_control_state_70ed8.words[0x32 / 2] = 1;
+        }
+        if ((unsigned short)p->state <= 7) {
+            hit = eng1_26de0(p);
+            if (hit) {
+                damage = 1;
+                if (hit == 128) {
+                    damage = eng1_19b40(~g_native_word_72168 & 0x5f);
+                    if (damage) eng1_1ab50();
+                } else {
+                    eng1_30290(hit, 0);
+                }
+                if (damage) {
+                    p->state &= (short)~3;
+                    switch (p->anim_id) {
+                    case 0:
+                        select_frame(p, 4);
+                        *(unsigned char *)&p->state |= 2;
+                        break;
+                    case 1:
+                    case 2:
+                        select_frame(p, 7);
+                    default:
+                        *(unsigned char *)&p->state |= 3;
+                        break;
+                    }
+                }
+                p->invuln = 40;
+            }
+        }
+    }
+    eng1_interpret_signed_pairs(p);
+    p->render_flags = (p->render_flags & ~0x10UL) | (p->unknown_94 & 0x10);
 }

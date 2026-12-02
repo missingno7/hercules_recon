@@ -764,3 +764,8 @@ void eng1_native_code_target_023b30(ClusterActor *p)
         --g_cluster_bosses_6fde8;
     }
 }
+
+/* 0x24090 reads/writes each complete DWORD, in unsigned RNG-bound comparisons.
+ * The only indexed storage is the separately owned script stream. */
+unsigned long g_script_low_6fe34;
+unsigned long g_script_high_6fe38;

@@ -526,10 +526,10 @@ void eng1_304f0(TitleObj *obj)
     }
 }
 
-typedef struct TitleCell {
-    unsigned short mask_00;
-    unsigned short w_02;
-    unsigned short next_04[4];
+typedef struct ActorResourceLinkRow {
+    unsigned short live_mask;
+    unsigned short unknown_002;
+    unsigned short next[4];
 } TitleCell;
 
 typedef struct TitleVtx {
@@ -577,7 +577,7 @@ typedef struct TitleVertex {
 } TitleVertex;
 typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 
-extern TitleCell g_72880[];
+extern TitleCell g_actor_link_rows[256];
 extern signed char g_5e128[];
 extern int g_frame_setup_gate_72868;
 extern unsigned int *g_header_pointer_70d28;
@@ -678,7 +678,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_72880 + off))->w_02;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
         v0.x = v1.x;
@@ -691,7 +691,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         more = code & 0x80;
         stream++;
         if (!more) {
-            w = ((TitleCell *)((char *)g_72880 + off))->next_04[g_5e128[w & 15]];
+            w = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;
@@ -798,7 +798,7 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_72880 + off))->w_02 | blend;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | blend;
         p->tex_004 = colour;
         title_0c820(p);
         v0.x = v1.x;
@@ -812,7 +812,7 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         more &= 0x80;
         stream++;
         if (!more) {
-            w = ((TitleCell *)((char *)g_72880 + off))->next_04[g_5e128[w & 15]];
+            w = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;

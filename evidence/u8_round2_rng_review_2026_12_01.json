@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "scope": "Reviewed retail semantic correction to one unaccepted function; every accepted complete contribution and all noncode remain unchanged. No new function or matching acceptance.",
+  "source": "src/eng3/handlers_0e020.cpp",
+  "before_sha256": "40c3b3628dc35db4dcf8d561ac012c19563a7dfe2b13d9297061b05511586671",
+  "after_sha256": "c3454c464ef7299dff23c8703b369c32a0e2e2b5555e23530d520f5595464d74",
+  "changed_symbols": [
+    "_eng3_0eeb0"
+  ],
+  "retail": {
+    "target": "assets/pc/HERCULES/ENG3.DLL",
+    "sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "rva": "0xeeb0",
+    "size": 1264,
+    "rng_call_sites": [
+      "0xf16e",
+      "0xf17d",
+      "0xf195"
+    ],
+    "burst_window_sha256": "049f7a760dc491de4af732b9ea3ebc9602cd3e1cc67de9f3c89c499ccf40451e",
+    "instructions": [
+      {
+        "rva": "0xf16c",
+        "instruction": "push 0x20"
+      },
+      {
+        "rva": "0xf16e",
+        "instruction": "call 0x1fab0"
+      },
+      {
+        "rva": "0xf173",
+        "instruction": "add esp, 4"
+      },
+      {
+        "rva": "0xf176",
+        "instruction": "shl eax, 0x10"
+      },
+      {
+        "rva": "0xf179",
+        "instruction": "push 0x20"
+      },
+      {
+        "rva": "0xf17b",
+        "instruction": "mov esi, eax"
+      },
+      {
+        "rva": "0xf17d",
+        "instruction": "call 0x1fab0"
+      },
+      {
+        "rva": "0xf182",
+        "instruction": "mov edx, dword ptr [edi + 8]"
+      },
+      {
+        "rva": "0xf185",
+        "instruction": "add esp, 4"
+      },
+      {
+        "rva": "0xf188",
+        "instruction": "shl eax, 0x10"
+      },
+      {
+        "rva": "0xf18b",
+        "instruction": "sub esi, eax"
+      },
+      {
+        "rva": "0xf18d",
+        "instruction": "add esi, edx"
+      },
+      {
+        "rva": "0xf18f",
+        "instruction": "push esi"
+      },
+      {
+        "rva": "0xf190",
+        "instruction": "push 0x80"
+      },
+      {
+        "rva": "0xf195",
+        "instruction": "call 0x1fab0"
+      },
+      {
+        "rva": "0xf19a",
+        "instruction": "mov edx, dword ptr [edi + 4]"
+      },
+      {
+        "rva": "0xf19d",
+        "instruction": "add esp, 4"
+      },
+      {
+        "rva": "0xf1a0",
+        "instruction": "shl eax, 0x10"
+      },
+      {
+        "rva": "0xf1a3",
+        "instruction": "sub edx, eax"
+      },
+      {
+        "rva": "0xf1a5",
+        "instruction": "mov eax, dword ptr [edi]"
+      },
+      {
+        "rva": "0xf1a7",
+        "instruction": "push edx"
+      },
+      {
+        "rva": "0xf1a8",
+        "instruction": "push eax"
+      },
+      {
+        "rva": "0xf1a9",
+        "instruction": "call 0x1d110"
+      },
+      {
+        "rva": "0xf1ae",
+        "instruction": "mov ecx, dword ptr [0x10040b98]"
+      },
+      {
+        "rva": "0xf1b4",
+        "instruction": "add esp, 0x10"
+      },
+      {
+        "rva": "0xf1b7",
+        "instruction": "mov esi, eax"
+      },
+      {
+        "rva": "0xf1b9",
+        "instruction": "push esi"
+      },
+      {
+        "rva": "0xf1ba",
+        "instruction": "call dword ptr [ecx + 8]"
+      }
+    ]
+  },
+  "reason": "The old unsequenced C++ subtraction emits second RNG result minus first. Retail E8/read/shift/subtract sequence instead consumes the first 0x20 draw minus the second, snapshots live z, then consumes the 0x80 draw before reading y and x. Explicit live locals preserve that sequence across compilers. May differs in WORD result handling and subtraction order and is used only to expose the construct.",
+  "may_witness": {
+    "role": "witness only; never retail address identity",
+    "sha256": "9d998e2f212a5ef65c6fbbf1b177952db892aa84400e0db41f0cbda55b92b549",
+    "path_hint": "work/variants/demo/extract/hercpc/SRC3.DLL",
+    "rva": "0xd630",
+    "size": 1280,
+    "comparison": "Same call/field neighbourhood and a narrow RNG construct change; May masks all three values to low16 and subtracts the opposite z order. The retail source retains full-width results and first-minus-second."
+  },
+  "behavior": {
+    "cases": 24,
+    "corrected_passed": 24,
+    "old_source_failed": 24,
+    "receipt_sha256": "2662e3d0bc7dec7b7f279cc9637f34d37b941d6a76c68e9f4440cb12cb307571",
+    "counterexample": {
+      "case": {
+        "seed": 0,
+        "mutate": false,
+        "mode": 0
+      },
+      "retail_spawns": [
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            1769472,
+            8978432,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            393216,
+            11075584,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4293984256,
+            8978432,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4292608000,
+            8978432,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4291231744,
+            11075584,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4289855488,
+            8978432,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            1900544,
+            8978432,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            524288,
+            11075584,
+            16385
+          ]
+        ]
+      ],
+      "old_spawns": [
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            1769472,
+            9895936,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            393216,
+            7798784,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4293984256,
+            9895936,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4292608000,
+            9895936,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4291231744,
+            7798784,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            4289855488,
+            9895936,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            1900544,
+            9895936,
+            16385
+          ]
+        ],
+        [
+          "_create_eng3_middle_actor",
+          [
+            83886080,
+            524288,
+            7798784,
+            16385
+          ]
+        ]
+      ]
+    }
+  },
+  "limitations": "Only finite modeled burst-path cases. Exact RNG implementation, native allocation capacities, arbitrary malformed actors and full gameplay are not proved. Existing RECONSTRUCTED status remains; instruction similarity worsens from 10 to 51 positional nonreference differences while semantic RNG order is corrected.",
+  "units": {
+    "src/eng3/handlers_0e020.cpp": {
+      "declaration": {
+        "profile": "reviewed-unit-delta-v3",
+        "removed": [],
+        "added": [],
+        "rebases": [],
+        "renames": [],
+        "symbol_renames": [],
+        "added_functions": [],
+        "changed_functions": [
+          "_eng3_0eeb0"
+        ],
+        "contributions": {
+          "_eng3_0eeb0": {
+            "before_sha256": "e9930585e630ec9a09fd1e3656e63bc82234ed019d46603742bcb011c432b1f5",
+            "after_sha256": "a083919c83af9c33a06918b4335215354144110d5e759c688d8ec924406ffac5"
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,10 @@ extern "C" {
  * module by calibration/eng3/handlers_10370.c. Actor offsets are provisional shared names, not
  * recovered original types; declarations are those of handlers_10370.c plus the callees used here.
  * Measured as C++ (this text inside extern "C"): 0xf650 and 0xfab0 (call evaluation order) match
- * only as C++. 0xeeb0 differs by the evaluation order of one random_limit pair, the same
- * declaration-count phase residue as 0x10df0; 0xe700 differs by one store source register.
+ * only as C++. 0xeeb0's burst offsets are explicitly sequenced to retain retail's
+ * first-minus-second RNG result and live coordinate reads. The May build instead
+ * narrows those results to WORDs; its code is a witness, not retail address evidence.
+ * 0xe700 differs by one store source register.
  * No count-only declarations are included (owner ruling 2026-10-20). */
 typedef struct Actor Actor;
 typedef union PendingActionGroup PendingActionGroup;
@@ -564,6 +566,8 @@ void eng3_0eeb0(Actor *o)
     short d[6];
     Actor *c;
     int i;
+    unsigned int spread, y_offset;
+    long spawn_z;
 
     o->unknown_98 = 1;
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
@@ -613,8 +617,11 @@ void eng3_0eeb0(Actor *o)
             o->unknown_118 = 0;
             g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
             for (i = 0; i < 8; i++) {
-                c = create_eng3_middle_actor(o->x, o->y - (random_limit(0x80) << 16),
-                                             o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)), 0x4001);
+                spread = random_limit(0x20) << 16;
+                spread -= random_limit(0x20) << 16;
+                spawn_z = o->z + spread;
+                y_offset = random_limit(0x80) << 16;
+                c = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
                 g_eng3_middle_actions_40b98[1].init(c);
                 c->category = 3;
                 c->unknown_b8 = c->unknown_bc = (eng3_01010(4) + 0x10) << 16;

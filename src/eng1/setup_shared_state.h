@@ -74,10 +74,9 @@ extern unsigned long g_eng1_setup_dword_6ef88, g_eng1_setup_dword_6efa0;
 extern unsigned long g_eng1_setup_dword_6efa8, g_eng1_setup_dword_6efac;
 extern unsigned char g_eng1_setup_byte_6efb4;
 
-/* Writable native .data. Only the nine measured four-byte rows0..8 are supplied.
- * Consumers read the low byte with stride4. Other indices need an explicit
- * incomplete-prefix guard; signed indexing supplies no capacity proof. */
-extern unsigned char g_eng1_setup_categories_55278[9][4];
+/* Native category stride4. Twelve level records and the descriptor for level11
+ * witness this 12-row prefix; no higher index or original capacity is claimed. */
+extern unsigned char g_eng1_setup_categories_55278[12][4];
 
 /* Adjacent setup leaf11fc0: exact six-DWORD clear prefix, independent cells. */
 extern unsigned long g_eng1_setup_clear_72140[6];

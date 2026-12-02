@@ -1,0 +1,678 @@
+{
+ "schema": 1,
+ "scope": "Existing relocated-data-v1 EXE MFC descriptor and message-map bindings.",
+ "evidence_files": {
+  "work/discs/pc_install/HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+  "evidence/exe_mfc_runtime_review_2026_10_26.json": "613bfbf8eb432d6f09f467ef0abfdb29f6e138da51f753d0e6e250f21f817b6b",
+  "evidence/host_frame_class_recovery.json": "eeafc8c98ab75c39cea82c798b73b8b09175b6309b34da61e41d1d80954e72e7",
+  "evidence/host_frame_restart_recovery.json": "2fb18796e8861b2f5316ffc841bb87490a2154dfec233c7bbf5375c2b690a62b",
+  "evidence/ae_exe_reference_review_2026_12_01.json": "fd2cd0c443d1e392c12e5edad75920dc314eab9349367893fb6ecdb5ea9dfead"
+ },
+ "functions": {
+  "exe.host_frame_get_runtime_class_9480": {
+   "symbols": {
+    "?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B": {
+     "kind": "data",
+     "rva": 189800,
+     "size": 24,
+     "sha256": "df3b79ae0bb34280bd012c7d380a6b6ae00201f1344a9a5cf75544d676b45225",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "??_C@_0L@IAGP@CMainFrame?$AA@": {
+        "kind": "data",
+        "rva": 226084,
+        "size": 11,
+        "sha256": "e3aa42c7a71dbb13de4f94e7fc7b61a09cf25142895073643649239b0795389b",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B.fields.m_lpszClassName"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?CreateObject@CMainFrame@@SGPAVCObject@@XZ": {
+        "kind": "function",
+        "rva": 37920,
+        "size": 96,
+        "evidence": [
+         "evidence/host_frame_class_recovery.json#runtime_descriptor",
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B.fields.m_pfnCreateObject_rva"
+        ],
+        "references": [
+         {
+          "offset": 12,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?classCFrameWnd@CFrameWnd@@2UCRuntimeClass@@B": {
+        "kind": "data",
+        "rva": 200576,
+        "size": 24,
+        "sha256": "861e6d2a77e4e05426966ca9767015704c458279cdde2e22292de679c5a1b1f9",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B.base_class_chain[0]"
+        ],
+        "references": [
+         {
+          "offset": 16,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  },
+  "exe.restart_getmap_efb0": {
+   "symbols": {
+    "?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B": {
+     "kind": "data",
+     "rva": 190832,
+     "size": 8,
+     "sha256": "feab0739617b6992ac212c2727f629fa308479697da983b594a1e58f9601e058",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B",
+      "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "?messageMap@CDialog@@1UAFX_MSGMAP@@B": {
+        "kind": "data",
+        "rva": 195864,
+        "size": 8,
+        "sha256": "42be9120f88b19b81a55c9d181e5f0fa8efa24bea76a7f99a7134b4c138f6787",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.base_map_chain[1]",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?_messageEntries@CHostRestartDialog@@0PBUAFX_MSGMAP_ENTRY@@B": {
+        "kind": "data",
+        "rva": 190840,
+        "size": 264,
+        "sha256": "52f034987370ff36cf90392eb37fed311766d279fbb51ffdc60a8326b443e35a",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B"
+        ],
+        "data_profile": "relocated-data-v1",
+        "payload_bindings": {
+         "symbols": {
+          "?OnRva_0000F080@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61568,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[0]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[0]"
+           ],
+           "references": [
+            {
+             "offset": 20,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F000@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61440,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[1]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[1]"
+           ],
+           "references": [
+            {
+             "offset": 44,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000EFE0@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61408,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[2]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[2]"
+           ],
+           "references": [
+            {
+             "offset": 68,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F040@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61504,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[3]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[3]"
+           ],
+           "references": [
+            {
+             "offset": 92,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F060@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61536,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[4]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[4]"
+           ],
+           "references": [
+            {
+             "offset": 116,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F020@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61472,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[5]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[5]"
+           ],
+           "references": [
+            {
+             "offset": 140,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F0A0@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61600,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[6]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[6]"
+           ],
+           "references": [
+            {
+             "offset": 164,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F0C0@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61632,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[7]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[7]"
+           ],
+           "references": [
+            {
+             "offset": 188,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000EFC0@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61376,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[8]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[8]"
+           ],
+           "references": [
+            {
+             "offset": 212,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_0000F0E0@CHostRestartDialog@@QAEXXZ": {
+           "kind": "function",
+           "rva": 61664,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.entry_table_rows[9]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CHostRestartDialog@@1UAFX_MSGMAP@@B.handlers[9]"
+           ],
+           "references": [
+            {
+             "offset": 236,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          }
+         }
+        },
+        "references": [
+         {
+          "offset": 4,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  },
+  "exe.options_CJoystickPage_getmap_8360": {
+   "symbols": {
+    "?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B": {
+     "kind": "data",
+     "rva": 189096,
+     "size": 8,
+     "sha256": "11d54812474013ddc1fe921ae304abd1e80e9eca7c3dd1bd10fb6f03c83503f6",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B",
+      "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "?messageMap@CPropertyPage@@1UAFX_MSGMAP@@B": {
+        "kind": "data",
+        "rva": 195024,
+        "size": 8,
+        "sha256": "e32533ca2060af30ef687cd33bc308151171cc4f768412e52a3462062f340c65",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.base_map_chain[1]",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?_messageEntries@CJoystickPage@@0PBUAFX_MSGMAP_ENTRY@@B": {
+        "kind": "data",
+        "rva": 189104,
+        "size": 96,
+        "sha256": "4da07741cddc849842d3206f615f6299975bdcaf0192b2e66f5107c2ae78e905",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.entry_table_rows",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B"
+        ],
+        "data_profile": "relocated-data-v1",
+        "payload_bindings": {
+         "symbols": {
+          "?OnDestroy@CJoystickPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 34864,
+           "size": 32,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.entry_table_rows[0]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.handlers[0]"
+           ],
+           "references": [
+            {
+             "offset": 20,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnTimer@CJoystickPage@@QAEXI@Z": {
+           "kind": "function",
+           "rva": 33648,
+           "size": 128,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.entry_table_rows[1]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.handlers[1]"
+           ],
+           "references": [
+            {
+             "offset": 44,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_00008850@CJoystickPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 34896,
+           "size": 416,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.entry_table_rows[2]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CJoystickPage@@1UAFX_MSGMAP@@B.handlers[2]"
+           ],
+           "references": [
+            {
+             "offset": 68,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          }
+         }
+        },
+        "references": [
+         {
+          "offset": 4,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  },
+  "exe.options_CSoundPage_getmap_102c0": {
+   "symbols": {
+    "?messageMap@CSoundPage@@1UAFX_MSGMAP@@B": {
+     "kind": "data",
+     "rva": 191392,
+     "size": 8,
+     "sha256": "6805b4fd1891dda890f462da9b80cd87804948553a51e1c5f1c339b512cea291",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B",
+      "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "?messageMap@CPropertyPage@@1UAFX_MSGMAP@@B": {
+        "kind": "data",
+        "rva": 195024,
+        "size": 8,
+        "sha256": "e32533ca2060af30ef687cd33bc308151171cc4f768412e52a3462062f340c65",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.base_map_chain[1]",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?_messageEntries@CSoundPage@@0PBUAFX_MSGMAP_ENTRY@@B": {
+        "kind": "data",
+        "rva": 191400,
+        "size": 72,
+        "sha256": "e60e5a273256e90400e510934bfb87a8bd73a54f4fe737d1ad7bd24a169beaef",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.entry_table_rows",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B"
+        ],
+        "data_profile": "relocated-data-v1",
+        "payload_bindings": {
+         "symbols": {
+          "?OnRva_00010390@CSoundPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 66448,
+           "size": 48,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.entry_table_rows[0]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.handlers[0]"
+           ],
+           "references": [
+            {
+             "offset": 20,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_000103C0@CSoundPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 66496,
+           "size": 48,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.entry_table_rows[1]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CSoundPage@@1UAFX_MSGMAP@@B.handlers[1]"
+           ],
+           "references": [
+            {
+             "offset": 44,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          }
+         }
+        },
+        "references": [
+         {
+          "offset": 4,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  },
+  "exe.options_CGamePlayPage_getmap_6200": {
+   "symbols": {
+    "?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B": {
+     "kind": "data",
+     "rva": 188448,
+     "size": 8,
+     "sha256": "48f5fee9dbc921e902aaf9291b8eaf04e81cf3eed4bd9f46efd24dbd52b54bed",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B",
+      "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "?messageMap@CPropertyPage@@1UAFX_MSGMAP@@B": {
+        "kind": "data",
+        "rva": 195024,
+        "size": 8,
+        "sha256": "e32533ca2060af30ef687cd33bc308151171cc4f768412e52a3462062f340c65",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.base_map_chain[1]",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?_messageEntries@CGamePlayPage@@0PBUAFX_MSGMAP_ENTRY@@B": {
+        "kind": "data",
+        "rva": 188456,
+        "size": 72,
+        "sha256": "4b2588da0994db3933bb136fba264deb0831c7d82f71ca2f0d384fb0ec5224bb",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.entry_table_rows",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B"
+        ],
+        "data_profile": "relocated-data-v1",
+        "payload_bindings": {
+         "symbols": {
+          "?OnRva_000062D0@CGamePlayPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 25296,
+           "size": 96,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.entry_table_rows[0]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.handlers[0]"
+           ],
+           "references": [
+            {
+             "offset": 20,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          },
+          "?OnRva_00006330@CGamePlayPage@@QAEXXZ": {
+           "kind": "function",
+           "rva": 25392,
+           "size": 96,
+           "evidence": [
+            "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.entry_table_rows[1]",
+            "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@CGamePlayPage@@1UAFX_MSGMAP@@B.handlers[1]"
+           ],
+           "references": [
+            {
+             "offset": 44,
+             "type": 6,
+             "addend": 0
+            }
+           ]
+          }
+         }
+        },
+        "references": [
+         {
+          "offset": 4,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  },
+  "exe.options_COptionsSheet_getmap_10950": {
+   "symbols": {
+    "?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B": {
+     "kind": "data",
+     "rva": 191744,
+     "size": 8,
+     "sha256": "fb2ee8accecb28f026f197570173c7d87923255cc700402751046dfb09816069",
+     "evidence": [
+      "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B",
+      "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B"
+     ],
+     "data_profile": "relocated-data-v1",
+     "payload_bindings": {
+      "symbols": {
+       "?messageMap@CPropertySheet@@1UAFX_MSGMAP@@B": {
+        "kind": "data",
+        "rva": 195104,
+        "size": 8,
+        "sha256": "be31557de48de3364339a74083f46b071ffd63571690c2034d44b08fd13ba54b",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B.base_map_chain[1]",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 0,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       },
+       "?_messageEntries@COptionsSheet@@0PBUAFX_MSGMAP_ENTRY@@B": {
+        "kind": "data",
+        "rva": 191752,
+        "size": 24,
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+        "evidence": [
+         "evidence/exe_mfc_runtime_review_2026_10_26.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B.entry_table_rows",
+         "evidence/ae_exe_reference_review_2026_12_01.json#objects.?messageMap@COptionsSheet@@1UAFX_MSGMAP@@B"
+        ],
+        "references": [
+         {
+          "offset": 4,
+          "type": 6,
+          "addend": 0
+         }
+        ]
+       }
+      }
+     },
+     "references": [
+      {
+       "offset": 1,
+       "type": 6,
+       "addend": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

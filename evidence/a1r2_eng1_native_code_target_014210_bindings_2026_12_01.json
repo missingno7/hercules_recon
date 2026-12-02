@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "src/eng1/lift_rows_530d8_data.c": "83cd02c23265f91cacbc9264f9f4d8a466e559750325c8cdd6440e448a339368",
+    "evidence/eng1_lift_owners_2026_12_01.json": "c15c8d283b6e1bfed4f8736a4aeacd9c00f4ec0821361d417fa3d41f265f258f",
+    "evidence/source_layout_2026_10_25/owner_alias_bindings_2026_10_25.json": "9776bbe6a5859f1effe4ffd6a89cadf8843751cd0b6406209b5d37f181745600",
+    "evidence/owner_alias_references_2026_10_25.json": "d728c9fcb23170ad3ffa21c8e9606e85d261a0bfaf701f64f358763bd1f8b2b0",
+    "evidence/anchor_2468280991f4_c20753c53b9b.json": "4a97aadee5635ee01fc4b73b3f3f562e4dfa5c49336b66405667b812cd4acad3",
+    "evidence/a1r2_eng1_data_reference_review_2026_12_01.json": "336be5776d767c1834efa36edcbb9c0dda115caa8e1272ea1b75349d6c8fe487"
+  },
+  "function_identities": {},
+  "functions": {
+    "eng1.native_code_target_014210": {
+      "symbols": {
+        "_eng1_2a950": {
+          "kind": "function",
+          "rva": 174416,
+          "size": 144,
+          "evidence": [
+            "evidence/owner_alias_references_2026_10_25.json#helpers._eng1_2a950"
+          ],
+          "references": [
+            {
+              "offset": 125,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 172,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng1_native_code_target_002a290": {
+          "evidence": [
+            "evidence/spatial_predicates_references_2026_10_25.json#function_entries._eng1_native_code_target_002a290"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "offset": 134,
+              "type": 20,
+              "addend": 0
+            }
+          ],
+          "rva": 172688,
+          "size": 160
+        },
+        "_g_lift_rows_530d8": {
+          "kind": "data",
+          "data_profile": "file-data-owner-v1",
+          "rva": 340184,
+          "size": 600,
+          "sha256": "60ec754b38fa2843150754f6c6d7517a6c7eeb09e5217ab9d2b45fbfb034c3f3",
+          "owner": {
+            "source": "src/eng1/lift_rows_530d8_data.c",
+            "symbol": "_g_lift_rows_530d8",
+            "flags": [
+              "/O2"
+            ]
+          },
+          "file_data": {
+            "extent_claim": "minimum",
+            "anchor": {
+              "rva": 83570,
+              "size": 7,
+              "operand": 1,
+              "sha256": "0d12f01b3a303ab0a40210ab4f3f7ecb569905dcb627b3ec4ff870faef82a0ad"
+            }
+          },
+          "evidence": [
+            "evidence/a1r2_eng1_data_reference_review_2026_12_01.json#owners._g_lift_rows_530d8",
+            "evidence/eng1_lift_owners_2026_12_01.json"
+          ],
+          "references": [
+            {
+              "offset": 141,
+              "type": 6,
+              "addend": 6
+            }
+          ]
+        }
+      }
+    }
+  }
+}

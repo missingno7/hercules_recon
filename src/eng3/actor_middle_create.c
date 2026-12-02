@@ -42,7 +42,7 @@ typedef char eng3_middle_copy_x_offset[(offsetof(Eng3MiddleActor, position_copy_
 
 extern Eng3MiddleActor *title_08d80(unsigned long kind);
 extern void reset_eng3_middle_actor(Eng3MiddleActor *actor);
-extern const Eng3KindEntry *g_eng3_middle_kind_entries;
+extern const Eng3KindEntry *g_2bf48;
 
 Eng3MiddleActor *create_eng3_middle_actor(long x, long y, long z, unsigned long kind)
 {
@@ -58,8 +58,8 @@ Eng3MiddleActor *create_eng3_middle_actor(long x, long y, long z, unsigned long 
         actor->position_copy_y = y;
         actor->base.z = z;
         actor->position_copy_z = z;
-        actor->base.category = g_eng3_middle_kind_entries[kind & 0x0fff].category;
-        actor->base.table_value = g_eng3_middle_kind_entries[kind & 0x0fff].value;
+        actor->base.category = g_2bf48[kind & 0x0fff].category;
+        actor->base.table_value = g_2bf48[kind & 0x0fff].value;
     }
     return actor;
 }

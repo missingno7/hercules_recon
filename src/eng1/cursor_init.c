@@ -76,3 +76,12 @@ int eng1_45010(Cursor *c)
     c->z+=c->vz;c->vz+=c->ddz;c->ddz+=c->dddz;
     return 1;
 }
+
+extern Entry16 g_eng1_path_696e8[];
+extern Cursor g_eng1_cursor_701b8;
+
+/* Fixed 20-point path; native entry 0x44720 immediately precedes 0x44740. */
+void eng1_44720(void)
+{
+    init_cursor_44740(g_eng1_path_696e8, 20, &g_eng1_cursor_701b8, 0);
+}

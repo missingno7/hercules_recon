@@ -294,7 +294,7 @@ extern short g_eng3_41d00;
 extern long g_eng3_41d20[];
 extern short g_eng3_41d48;
 extern int g_eng3_41d50;
-extern long g_2df4c;
+extern long g_eng3_middle_actor_pool;
 
 extern void vec_diff_fixed_1420(const int *, const int *, short *);
 extern void eng3_072a0(int, int, int, int, int, int, int);
@@ -1141,7 +1141,7 @@ void eng3_178a0(void)
     g_eng3_actor_42540->category = 1;
     g_focus->unknown_ee = 0x384;
     g_eng3_mode_handlers_41c80[g_eng3_mode_41cb4 & 0x7fff]();
-    g_eng3_41c74 = g_2df4c;
+    g_eng3_41c74 = g_eng3_middle_actor_pool;
     attach_actor(g_focus, 0x2018);
     g_focus->unknown_dc = 0;
     g_engine_interface.context_004->bar_value_target = 0x80;
@@ -2606,14 +2606,14 @@ extern signed char g_eng3_selection_431e4;
 extern int g_eng3_vsync_gate_41444;
 extern Eng3Hooks8 *g_eng3_host_40bb4;
 extern Eng3Hooks8 *g_eng3_middle_actions_40b98;
-extern Eng3Host *g_2dfa0;
+extern Eng3Host *g_alternate_actor_pool;
 extern unsigned char *g_eng3_prims_405c4;
 extern unsigned char *g_2df44;
 extern long *g_eng3_42550;
 extern long *g_eng3_431c8;
 extern unsigned char *g_eng3_map_40790;
 extern unsigned short g_2bf32, g_2bf44, g_2bf62;
-extern unsigned short g_2bf6c, g_2bf72, g_2bff2;
+extern unsigned short g_normal_limit_primary, g_alternate_limit_primary, g_eng3_middle_limit_primary;
 extern unsigned short g_eng3_40bc6;
 extern int g_eng3_41048;
 extern int g_eng3_41044;
@@ -2864,9 +2864,9 @@ void eng3_1a320(void)
 void eng3_1a330(void)
 {
     title_095d0();
-    title_0c450((void **)&g_eng3_actor_42540, 0x134 * g_2bf6c, 16);
-    title_0c450((void **)&g_2df4c, 0xec * g_2bff2 + 0x134, 16);
-    title_0c450((void **)&g_2dfa0, 0x94 * g_2bf72 + 0x134, 16);
+    title_0c450((void **)&g_eng3_actor_42540, 0x134 * g_normal_limit_primary, 16);
+    title_0c450((void **)&g_eng3_middle_actor_pool, 0xec * g_eng3_middle_limit_primary + 0x134, 16);
+    title_0c450((void **)&g_alternate_actor_pool, 0x94 * g_alternate_limit_primary + 0x134, 16);
     title_0c880();
     title_0c450((void **)&g_eng3_frame_4144c, 0x4110, 16);
     title_0c450((void **)&g_eng3_prims_405c4,
@@ -2897,10 +2897,10 @@ void eng3_1a460(void)
     dispatch_engine_2cc30(0);
     if (g_eng3_actor_42540)
         title_0c330(g_eng3_actor_42540);
-    if (g_2df4c)
-        title_0c330((void *)g_2df4c);
-    if (g_2dfa0)
-        title_0c330(g_2dfa0);
+    if (g_eng3_middle_actor_pool)
+        title_0c330((void *)g_eng3_middle_actor_pool);
+    if (g_alternate_actor_pool)
+        title_0c330(g_alternate_actor_pool);
     if (g_eng3_prims_405c4)
         title_0c330(g_eng3_prims_405c4);
     if (g_eng3_frame_4144c)
@@ -3535,8 +3535,8 @@ void eng3_1b9f0(void)
     g_eng3_411c0[0] = 0;
     g_eng3_41200[0] = 0;
     g_eng3_40e40[0] = 0;
-    for (i = g_2bf44; i < g_2bf72; i++) {
-        h = &g_2dfa0[i];
+    for (i = g_2bf44; i < g_alternate_limit_primary; i++) {
+        h = &g_alternate_actor_pool[i];
         kind = h->kind;
         if (kind) {
             if (h->flags & 0x40)
@@ -3545,8 +3545,8 @@ void eng3_1b9f0(void)
                 g_eng3_host_40bb4[kind & 0xfff].update(h);
         }
     }
-    for (i = g_2bf62; i < g_2bff2; i++) {
-        m = &((Eng3Middle *)g_2df4c)[i];
+    for (i = g_2bf62; i < g_eng3_middle_limit_primary; i++) {
+        m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
         kind = m->kind;
         if (kind) {
             flags = m->flags;
@@ -3564,7 +3564,7 @@ void eng3_1b9f0(void)
                 g_eng3_40e40[++g_eng3_40e40[0]] = (long)m;
         }
     }
-    for (i = g_2bf32; i < g_2bf6c; i++) {
+    for (i = g_2bf32; i < g_normal_limit_primary; i++) {
         Actor *base = g_eng3_actor_42540;
         a = base + i;
         if (a->kind) {
@@ -3612,8 +3612,8 @@ void eng3_1bd40(void)
     g_eng3_3fba4 = 0;
     if (g_eng3_40b92)
         g_eng3_40b92--;
-    for (i = g_2bf44; i < g_2bf72; i++) {
-        h = &g_2dfa0[i];
+    for (i = g_2bf44; i < g_alternate_limit_primary; i++) {
+        h = &g_alternate_actor_pool[i];
         kind = h->kind;
         if (kind) {
             if (h->flags & 0x10000)
@@ -3622,13 +3622,13 @@ void eng3_1bd40(void)
                 g_eng3_host_40bb4[kind & 0xfff].update(h);
         }
     }
-    for (i = g_2bf62; i < g_2bff2; i++) {
-        m = &((Eng3Middle *)g_2df4c)[i];
+    for (i = g_2bf62; i < g_eng3_middle_limit_primary; i++) {
+        m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
         kind = m->kind;
         if (kind && (m->flags & 2))
             g_eng3_middle_actions_40b98[kind & 0xfff].update(m);
     }
-    for (i = g_2bf32; i < g_2bf6c; i++) {
+    for (i = g_2bf32; i < g_normal_limit_primary; i++) {
         a = &g_eng3_actor_42540[i];
         kind = a->kind;
         if (kind && (a->flags & 2))
@@ -3645,13 +3645,13 @@ void eng3_1bd40(void)
     eng3_1c5c0();
     if (g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_03) {
         a = g_eng3_actor_42540;
-        for (i = 0; i < g_2bf6c; i++, a++)
+        for (i = 0; i < g_normal_limit_primary; i++, a++)
             a->x = ((a->x - 0x800000) & 0x1fffffff) + 0x800000;
-        m = ((Eng3Middle *)g_2df4c);
-        for (i = 0; i < g_2bff2; i++, m++)
+        m = ((Eng3Middle *)g_eng3_middle_actor_pool);
+        for (i = 0; i < g_eng3_middle_limit_primary; i++, m++)
             m->x = ((m->x - 0x800000) & 0x1fffffff) + 0x800000;
-        h = g_2dfa0;
-        for (i = 0; i < g_2bf72; i++, h++)
+        h = g_alternate_actor_pool;
+        for (i = 0; i < g_alternate_limit_primary; i++, h++)
             h->x = ((h->x - 0x800000) & 0x1fffffff) + 0x800000;
     }
 }

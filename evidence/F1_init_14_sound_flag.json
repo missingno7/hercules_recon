@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "symbol": "_g_eng1_dword_6ef3c",
+  "source": "src/eng1/loader_zero_cells_0.c",
+  "rva": "0x6ef3c",
+  "end_exclusive": "0x6ef40",
+  "bytes": 4,
+  "initialization": "Loader-zero .data virtual tail; no explicit initializer.0c730 sets1 after the SFX bank reaches state5;0e670 consumes/clears the retrigger flag.",
+  "type": "long, matching the existing consumer declaration. Only the observed native-width scalar is claimed.",
+  "owner_reason": "Existing loader_zero_cells_0.c owns the immediately preceding music/SFX state DWORD6ef38 and two other music loader cells. No original TU identity claim.",
+  "every_native_reference": [
+    "0xc84f",
+    "0xe683",
+    "0xe697",
+    "0xe6d2"
+  ],
+  "native_instructions": [
+    {
+      "rva": "0xc84d",
+      "bytes": "c7053cef061001000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x1006ef3c], 1"
+    },
+    {
+      "rva": "0xe681",
+      "bytes": "c7053cef061000000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x1006ef3c], 0"
+    },
+    {
+      "rva": "0xe696",
+      "bytes": "a13cef0610",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x1006ef3c]"
+    },
+    {
+      "rva": "0xe6d0",
+      "bytes": "c7053cef061000000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x1006ef3c], 0"
+    }
+  ],
+  "neighbor_references": [
+    {
+      "fixup": "0xc83e",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xc84f",
+      "target": "0x6ef3c"
+    },
+    {
+      "fixup": "0xc865",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xc89f",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xc8a9",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xe671",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xe683",
+      "target": "0x6ef3c"
+    },
+    {
+      "fixup": "0xe697",
+      "target": "0x6ef3c"
+    },
+    {
+      "fixup": "0xe6d2",
+      "target": "0x6ef3c"
+    },
+    {
+      "fixup": "0xe6dc",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xe6f1",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xe8b8",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xeb93",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xebaa",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xed30",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xee17",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0xee4a",
+      "target": "0x6ef38"
+    },
+    {
+      "fixup": "0x12664",
+      "target": "0x6ef40"
+    },
+    {
+      "fixup": "0x126de",
+      "target": "0x6ef40"
+    },
+    {
+      "fixup": "0x126ea",
+      "target": "0x6ef40"
+    },
+    {
+      "fixup": "0x126fc",
+      "target": "0x6ef40"
+    },
+    {
+      "fixup": "0x12735",
+      "target": "0x6ef40"
+    },
+    {
+      "fixup": "0x12740",
+      "target": "0x6ef40"
+    }
+  ],
+  "source_census": [
+    {
+      "source": "src/eng1/level_actors_0c730.c",
+      "function": "dispatch_local_0c730",
+      "operation": "set1"
+    },
+    {
+      "source": "src/eng1/level_actors_0c730.c",
+      "function": "dispatch_local_0e670",
+      "operation": "clear/read/clear"
+    }
+  ],
+  "extent_evidence": "Four native absolute references are DWORD accesses.6ef38 ends at6ef3c; independent simulation WORD6ef40 starts at the exclusive end. No larger allocation claim.",
+  "new_storage_bytes": 4,
+  "new_functions": 0,
+  "original_executed": false
+}

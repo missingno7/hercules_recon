@@ -2,6 +2,9 @@
 /* Each owner ends at the next configuration pointee root; observed limits are explicit. */
 /* Record ABI and any runtime index above the consumer-observed minimum remain unproved. */
 typedef void (__cdecl *Eng1FrameObservedCallback)(/* ABI unresolved */);
+struct Actor;
+struct HighActor;
+struct NStype;
 typedef char eng1_frame_callback_ptr_is_32bit[(sizeof(Eng1FrameObservedCallback)==4)?1:-1];
 typedef struct Eng1FrameCallbackTriple12 { Eng1FrameObservedCallback callback_000; Eng1FrameObservedCallback callback_004; Eng1FrameObservedCallback callback_008; } Eng1FrameCallbackTriple12;
 typedef char eng1_frame_callback_triple_size[(sizeof(Eng1FrameCallbackTriple12)==12)?1:-1];
@@ -142,22 +145,22 @@ extern void __cdecl eng1_native_code_target_01a390();
 extern void __cdecl eng1_native_code_target_01a440();
 extern void __cdecl eng1_native_code_target_01a5a0();
 extern void __cdecl eng1_native_code_target_01a950();
-extern void __cdecl eng1_native_code_target_01b230();
-extern void __cdecl eng1_native_code_target_01b2a0();
+extern void __cdecl eng1_native_code_target_001b230(struct NStype *);
+extern void __cdecl eng1_native_code_target_001b2a0(struct NStype *);
 extern void __cdecl eng1_native_code_target_01b7f0();
-extern void __cdecl eng1_native_code_target_01bc20();
-extern void __cdecl eng1_native_code_target_01bca0();
-extern void __cdecl eng1_native_code_target_01c200();
-extern void __cdecl eng1_native_code_target_01c220();
-extern void __cdecl eng1_native_code_target_01c2a0();
-extern void __cdecl eng1_native_code_target_01cf50();
-extern void __cdecl eng1_native_code_target_01d0b0();
+extern void __cdecl eng1_native_code_target_001bc20(struct NStype *);
+extern void __cdecl eng1_native_code_target_001bca0(struct NStype *);
+extern void __cdecl eng1_native_code_target_001c200(struct NStype *);
+extern void __cdecl eng1_native_code_target_001c220(struct NStype *);
+extern void __cdecl eng1_native_code_target_001c2a0(struct NStype *);
+extern void __cdecl eng1_native_code_target_001cf50(struct NStype *);
+extern void __cdecl eng1_native_code_target_001d0b0(struct NStype *);
 extern void __cdecl initialize_wide_effect();
-extern void __cdecl eng1_native_code_target_01daf0();
+extern void __cdecl eng1_native_code_target_001daf0(struct NStype *);
 extern void __cdecl initialize_wider_effect();
-extern void __cdecl eng1_native_code_target_01db70();
-extern void __cdecl eng1_native_code_target_01dbc0();
-extern void __cdecl eng1_native_code_target_01dc00();
+extern void __cdecl eng1_native_code_target_001db70(struct NStype *);
+extern void __cdecl eng1_native_code_target_001dbc0(struct NStype *);
+extern void __cdecl eng1_native_code_target_001dc00(struct NStype *);
 extern void __cdecl initialize_low_backdrop();
 extern void __cdecl select_side_sprite();
 extern void __cdecl eng1_native_code_target_01dd00();
@@ -224,14 +227,14 @@ extern void __cdecl eng1_native_code_target_0237d0();
 extern void __cdecl eng1_native_code_target_023840();
 extern void __cdecl eng1_native_code_target_023a50();
 extern void __cdecl eng1_native_code_target_023b30();
-extern void __cdecl eng1_native_code_target_024270();
-extern void __cdecl eng1_native_code_target_024320();
+extern void __cdecl eng1_24270(struct Actor *);
+extern void __cdecl eng1_24320(struct Actor *);
 extern void __cdecl eng1_native_code_target_0246c0();
-extern void __cdecl eng1_native_code_target_024780();
-extern void __cdecl eng1_native_code_target_024b60();
-extern void __cdecl eng1_native_code_target_024f50();
+extern void __cdecl eng1_24780(struct Actor *);
+extern void __cdecl eng1_24b60(struct Actor *);
+extern void __cdecl eng1_24f50(struct Actor *);
 extern void __cdecl reset_render_parameter();
-extern void __cdecl eng1_native_code_target_0253d0();
+extern void __cdecl eng1_253d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_025580();
 extern void __cdecl eng1_native_code_target_0255c0();
 extern void __cdecl eng1_native_code_target_02cc50();
@@ -241,107 +244,107 @@ extern void __cdecl eng1_native_code_target_02d9e0();
 extern void __cdecl eng1_native_code_target_02da10();
 extern void __cdecl eng1_native_code_target_02da40();
 extern void __cdecl eng1_native_code_target_0337f0();
-extern void __cdecl eng1_native_code_target_033830();
+extern void __cdecl eng1_33830(struct Actor *);
 extern void __cdecl eng1_native_code_target_033910();
-extern void __cdecl eng1_native_code_target_033990();
+extern void __cdecl eng1_33990(struct Actor *);
 extern void __cdecl eng1_native_code_target_033cc0();
 extern void __cdecl eng1_native_code_target_033cf0();
-extern void __cdecl eng1_native_code_target_033d70();
-extern void __cdecl eng1_native_code_target_033db0();
+extern void __cdecl eng1_33d70(struct Actor *);
+extern void __cdecl eng1_33db0(struct Actor *);
 extern void __cdecl eng1_native_code_target_033e10();
 extern void __cdecl eng1_native_code_target_033e80();
-extern void __cdecl eng1_native_code_target_033ee0();
-extern void __cdecl eng1_native_code_target_033f30();
+extern void __cdecl eng1_33ee0(struct Actor *);
+extern void __cdecl eng1_33f30(struct Actor *);
 extern void __cdecl eng1_native_code_target_033fc0();
-extern void __cdecl eng1_native_code_target_034000();
-extern void __cdecl eng1_native_code_target_0341a0();
-extern void __cdecl eng1_native_code_target_034210();
-extern void __cdecl eng1_native_code_target_0342f0();
+extern void __cdecl eng1_34000(struct Actor *);
+extern void __cdecl eng1_341a0(struct Actor *);
+extern void __cdecl eng1_34210(struct Actor *);
+extern void __cdecl eng1_342f0(struct Actor *);
 extern void __cdecl eng1_native_code_target_034350();
-extern void __cdecl eng1_native_code_target_0343a0();
-extern void __cdecl eng1_native_code_target_0343e0();
-extern void __cdecl eng1_native_code_target_034650();
-extern void __cdecl eng1_native_code_target_034750();
-extern void __cdecl eng1_native_code_target_0348a0();
-extern void __cdecl eng1_native_code_target_034910();
-extern void __cdecl eng1_native_code_target_0349f0();
-extern void __cdecl eng1_native_code_target_034a30();
-extern void __cdecl eng1_native_code_target_034c00();
+extern void __cdecl eng1_343a0(struct Actor *);
+extern void __cdecl eng1_343e0(struct Actor *);
+extern void __cdecl eng1_34650(struct Actor *);
+extern void __cdecl eng1_34750(struct Actor *);
+extern void __cdecl eng1_348a0(struct Actor *);
+extern void __cdecl eng1_34910(struct Actor *);
+extern void __cdecl eng1_349f0(struct Actor *);
+extern void __cdecl eng1_34a30(struct Actor *);
+extern void __cdecl eng1_34c00(struct Actor *);
 extern void __cdecl eng1_native_code_target_034c30();
-extern void __cdecl eng1_native_code_target_034c80();
-extern void __cdecl eng1_native_code_target_034d00();
+extern void __cdecl eng1_34c80(struct Actor *);
+extern void __cdecl eng1_34d00(struct Actor *);
 extern void __cdecl eng1_native_code_target_034de0();
-extern void __cdecl eng1_native_code_target_034e20();
-extern void __cdecl eng1_native_code_target_035200();
-extern void __cdecl eng1_native_code_target_0352f0();
+extern void __cdecl eng1_34e20(struct Actor *);
+extern void __cdecl eng1_35200(struct Actor *);
+extern void __cdecl eng1_352f0(struct Actor *);
 extern void __cdecl eng1_native_code_target_035a30();
-extern void __cdecl eng1_native_code_target_035b20();
-extern void __cdecl eng1_native_code_target_035c60();
-extern void __cdecl eng1_native_code_target_035cf0();
-extern void __cdecl eng1_native_code_target_035d70();
+extern void __cdecl eng1_35b20(struct Actor *);
+extern void __cdecl eng1_35c60(struct Actor *);
+extern void __cdecl eng1_35cf0(struct Actor *);
+extern void __cdecl eng1_35d70(struct Actor *);
 extern void __cdecl eng1_native_code_target_035fb0();
 extern void __cdecl eng1_native_code_target_035fe0();
 extern void __cdecl eng1_native_code_target_036030();
 extern void __cdecl eng1_native_code_target_0360a0();
 extern void __cdecl eng1_native_code_target_0360f0();
 extern void __cdecl set_mode_flags_36120();
-extern void __cdecl eng1_native_code_target_036150();
-extern void __cdecl eng1_native_code_target_0361a0();
+extern void __cdecl eng1_36150(struct Actor *);
+extern void __cdecl eng1_361a0(struct Actor *);
 extern void __cdecl eng1_native_code_target_0363e0();
-extern void __cdecl eng1_native_code_target_0365f0();
+extern void __cdecl eng1_365f0(struct Actor *);
 extern void __cdecl reset_extent_36b60();
-extern void __cdecl eng1_native_code_target_036b90();
+extern void __cdecl eng1_36b90(struct Actor *);
 extern void __cdecl eng1_native_code_target_036cb0();
 extern void __cdecl eng1_native_code_target_036ce0();
 extern void __cdecl eng1_native_code_target_036d10();
 extern void __cdecl eng1_native_code_target_036d70();
 extern void __cdecl eng1_native_code_target_036df0();
 extern void __cdecl eng1_native_code_target_036e10();
-extern void __cdecl eng1_native_code_target_038090();
-extern void __cdecl eng1_native_code_target_038100();
+extern void __cdecl eng1_38090(struct Actor *);
+extern void __cdecl eng1_38100(struct Actor *);
 extern void __cdecl eng1_native_code_target_038310();
 extern void __cdecl eng1_native_code_target_0383b0();
-extern void __cdecl eng1_native_code_target_0383d0();
-extern void __cdecl eng1_native_code_target_038590();
-extern void __cdecl eng1_native_code_target_038610();
+extern void __cdecl eng1_383d0(struct Actor *);
+extern void __cdecl eng1_38590(struct Actor *);
+extern void __cdecl eng1_38610(struct Actor *);
 extern void __cdecl eng1_native_code_target_038740();
 extern void __cdecl eng1_native_code_target_0387f0();
 extern void __cdecl eng1_native_code_target_038950();
-extern void __cdecl eng1_native_code_target_0389c0();
+extern void __cdecl eng1_389c0(struct Actor *);
 extern void __cdecl eng1_native_code_target_038b00();
-extern void __cdecl eng1_native_code_target_038b30();
+extern void __cdecl eng1_38b30(struct Actor *);
 extern void __cdecl eng1_native_code_target_038d10();
 extern void __cdecl eng1_native_code_target_038d70();
 extern void __cdecl eng1_native_code_target_038de0();
 extern void __cdecl eng1_native_code_target_038e30();
-extern void __cdecl eng1_native_code_target_038f50();
-extern void __cdecl eng1_native_code_target_039090();
+extern void __cdecl eng1_38f50(struct Actor *);
+extern void __cdecl eng1_39090(struct Actor *);
 extern void __cdecl eng1_native_code_target_039360();
-extern void __cdecl eng1_native_code_target_0393b0();
+extern void __cdecl eng1_393b0(struct Actor *);
 extern void __cdecl eng1_native_code_target_039460();
-extern void __cdecl eng1_native_code_target_039530();
+extern void __cdecl eng1_39530(struct Actor *);
 extern void __cdecl eng1_native_code_target_0396e0();
-extern void __cdecl eng1_native_code_target_039750();
+extern void __cdecl eng1_39750(struct Actor *);
 extern void __cdecl eng1_native_code_target_039870();
 extern void __cdecl eng1_native_code_target_0398b0();
 extern void __cdecl eng1_native_code_target_0399c0();
-extern void __cdecl eng1_native_code_target_0399f0();
-extern void __cdecl eng1_native_code_target_039a70();
+extern void __cdecl eng1_399f0(struct Actor *);
+extern void __cdecl eng1_39a70(struct Actor *);
 extern void __cdecl eng1_native_code_target_039ae0();
-extern void __cdecl eng1_native_code_target_039b00();
+extern void __cdecl eng1_39b00(struct Actor *);
 extern void __cdecl eng1_native_code_target_039bf0();
 extern void __cdecl eng1_native_code_target_039c00();
 extern void __cdecl eng1_native_code_target_039c20();
 extern void __cdecl eng1_native_code_target_039c50();
 extern void __cdecl eng1_native_code_target_039ca0();
 extern void __cdecl eng1_native_code_target_039cf0();
-extern void __cdecl eng1_native_code_target_039f20();
-extern void __cdecl eng1_native_code_target_03a040();
-extern void __cdecl eng1_native_code_target_03a420();
-extern void __cdecl eng1_native_code_target_03a4a0();
+extern void __cdecl eng1_39f20(struct Actor *);
+extern void __cdecl eng1_3a040(struct Actor *);
+extern void __cdecl eng1_3a420(struct Actor *);
+extern void __cdecl eng1_3a4a0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03a530();
 extern void __cdecl eng1_native_code_target_03a550();
-extern void __cdecl eng1_native_code_target_03a610();
+extern void __cdecl eng1_3a610(struct Actor *);
 extern void __cdecl eng1_native_code_target_03a700();
 extern void __cdecl eng1_native_code_target_03a730();
 extern void __cdecl eng1_native_code_target_03a770();
@@ -351,14 +354,14 @@ extern void __cdecl eng1_native_code_target_03a8a0();
 extern void __cdecl eng1_native_code_target_03a8e0();
 extern void __cdecl eng1_native_code_target_03a910();
 extern void __cdecl eng1_native_code_target_03a950();
-extern void __cdecl eng1_native_code_target_03a980();
+extern void __cdecl eng1_3a980(struct Actor *);
 extern void __cdecl eng1_native_code_target_03aa10();
 extern void __cdecl eng1_native_code_target_03aa70();
 extern void __cdecl eng1_native_code_target_03aaf0();
 extern void __cdecl eng1_native_code_target_03ab50();
 extern void __cdecl eng1_native_code_target_03abd0();
-extern void __cdecl eng1_native_code_target_03ac80();
-extern void __cdecl eng1_native_code_target_03adc0();
+extern void __cdecl eng1_3ac80(struct Actor *);
+extern void __cdecl eng1_3adc0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03aef0();
 extern void __cdecl eng1_native_code_target_03af20();
 extern void __cdecl eng1_native_code_target_03b050();
@@ -369,71 +372,71 @@ extern void __cdecl eng1_native_code_target_03b110();
 extern void __cdecl eng1_native_code_target_03b140();
 extern void __cdecl eng1_native_code_target_03b170();
 extern void __cdecl eng1_native_code_target_03b190();
-extern void __cdecl eng1_native_code_target_03b310();
-extern void __cdecl eng1_native_code_target_03b530();
-extern void __cdecl eng1_native_code_target_03b640();
-extern void __cdecl eng1_native_code_target_03b730();
-extern void __cdecl eng1_native_code_target_03b7f0();
-extern void __cdecl eng1_native_code_target_03b8b0();
+extern void __cdecl eng1_3b310(struct Actor *);
+extern void __cdecl eng1_3b530(struct Actor *);
+extern void __cdecl eng1_3b640(struct Actor *);
+extern void __cdecl eng1_3b730(struct Actor *);
+extern void __cdecl eng1_3b7f0(struct Actor *);
+extern void __cdecl eng1_3b8b0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03b970();
-extern void __cdecl eng1_native_code_target_03b980();
-extern void __cdecl eng1_native_code_target_03b9d0();
-extern void __cdecl eng1_native_code_target_03ba00();
+extern void __cdecl eng1_3b980(struct Actor *);
+extern void __cdecl eng1_3b9d0(struct Actor *);
+extern void __cdecl eng1_3ba00(struct Actor *);
 extern void __cdecl eng1_native_code_target_03bbe0();
 extern void __cdecl eng1_native_code_target_03bc00();
 extern void __cdecl eng1_native_code_target_03bc20();
-extern void __cdecl eng1_native_code_target_03bde0();
+extern void __cdecl eng1_3bde0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03c050();
-extern void __cdecl eng1_native_code_target_03c070();
+extern void __cdecl eng1_3c070(struct Actor *);
 extern void __cdecl eng1_native_code_target_03ca80();
-extern void __cdecl eng1_native_code_target_03cb90();
-extern void __cdecl eng1_native_code_target_03ce10();
-extern void __cdecl eng1_native_code_target_03cf90();
-extern void __cdecl eng1_native_code_target_03d310();
-extern void __cdecl eng1_native_code_target_03d440();
-extern void __cdecl eng1_native_code_target_03d780();
+extern void __cdecl eng1_3cb90(struct Actor *);
+extern void __cdecl eng1_3ce10(struct Actor *);
+extern void __cdecl eng1_3cf90(struct Actor *);
+extern void __cdecl eng1_3d310(struct Actor *);
+extern void __cdecl eng1_3d440(struct Actor *);
+extern void __cdecl eng1_3d780(struct Actor *);
 extern void __cdecl eng1_native_code_target_03d7c0();
-extern void __cdecl eng1_native_code_target_03d800();
-extern void __cdecl eng1_native_code_target_03d930();
-extern void __cdecl eng1_native_code_target_03db90();
-extern void __cdecl eng1_native_code_target_03dcd0();
-extern void __cdecl eng1_native_code_target_03e160();
+extern void __cdecl eng1_3d800(struct Actor *);
+extern void __cdecl eng1_3d930(struct Actor *);
+extern void __cdecl eng1_3db90(struct Actor *);
+extern void __cdecl eng1_3dcd0(struct Actor *);
+extern void __cdecl eng1_3e160(struct Actor *);
 extern void __cdecl eng1_native_code_target_03e220();
-extern void __cdecl eng1_native_code_target_03e280();
+extern void __cdecl eng1_3e280(struct Actor *);
 extern void __cdecl eng1_native_code_target_03e370();
-extern void __cdecl eng1_native_code_target_03e3d0();
+extern void __cdecl eng1_3e3d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03e580();
-extern void __cdecl eng1_native_code_target_03e5d0();
+extern void __cdecl eng1_3e5d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03e6d0();
-extern void __cdecl eng1_native_code_target_03e770();
+extern void __cdecl eng1_3e770(struct Actor *);
 extern void __cdecl set_render_flags_3e9b0();
 extern void __cdecl eng1_native_code_target_03e9d0();
-extern void __cdecl eng1_native_code_target_03ea00();
-extern void __cdecl eng1_native_code_target_03ea40();
-extern void __cdecl eng1_native_code_target_03ea70();
+extern void __cdecl eng1_3ea00(struct Actor *);
+extern void __cdecl eng1_3ea40(struct Actor *);
+extern void __cdecl eng1_3ea70(struct Actor *);
 extern void __cdecl set_collide_flags_3eaa0();
 extern void __cdecl set_collide_flags_3eac0();
 extern void __cdecl eng1_native_code_target_03eaf0();
-extern void __cdecl eng1_native_code_target_03ebc0();
-extern void __cdecl eng1_native_code_target_03ecb0();
-extern void __cdecl eng1_native_code_target_03edf0();
-extern void __cdecl eng1_native_code_target_03eec0();
+extern void __cdecl eng1_3ebc0(struct Actor *);
+extern void __cdecl eng1_3ecb0(struct Actor *);
+extern void __cdecl eng1_3edf0(struct Actor *);
+extern void __cdecl eng1_3eec0(struct Actor *);
 extern void __cdecl set_flags_3f040();
 extern void __cdecl adjust_bounds_3f070();
 extern void __cdecl eng1_native_code_target_03f0b0();
 extern void __cdecl eng1_native_code_target_03f140();
-extern void __cdecl eng1_native_code_target_03f1c0();
+extern void __cdecl eng1_3f1c0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03f460();
-extern void __cdecl eng1_native_code_target_03f4b0();
-extern void __cdecl eng1_native_code_target_03f620();
-extern void __cdecl eng1_native_code_target_03f720();
-extern void __cdecl eng1_native_code_target_03f8d0();
+extern void __cdecl eng1_3f4b0(struct Actor *);
+extern void __cdecl eng1_3f620(struct Actor *);
+extern void __cdecl eng1_3f720(struct Actor *);
+extern void __cdecl eng1_3f8d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_03fa50();
-extern void __cdecl eng1_native_code_target_03fb00();
+extern void __cdecl eng1_3fb00(struct Actor *);
 extern void __cdecl eng1_native_code_target_03fcf0();
-extern void __cdecl eng1_native_code_target_03fe00();
-extern void __cdecl eng1_native_code_target_03fe40();
-extern void __cdecl eng1_native_code_target_03ff30();
+extern void __cdecl eng1_3fe00(struct Actor *);
+extern void __cdecl eng1_3fe40(struct Actor *);
+extern void __cdecl eng1_3ff30(struct Actor *);
 extern void __cdecl eng1_native_code_target_0407b0();
 extern void __cdecl eng1_native_code_target_0408b0();
 extern void __cdecl eng1_native_code_target_040950();
@@ -451,52 +454,52 @@ extern void __cdecl eng1_native_code_target_040c90();
 extern void __cdecl eng1_native_code_target_040de0();
 extern void __cdecl eng1_native_code_target_040e20();
 extern void __cdecl eng1_native_code_target_040e50();
-extern void __cdecl eng1_native_code_target_0410b0();
-extern void __cdecl eng1_native_code_target_0410e0();
+extern void __cdecl eng1_410b0(struct HighActor *);
+extern void __cdecl eng1_410e0(struct HighActor *);
 extern void __cdecl set_state_flags_41300();
-extern void __cdecl eng1_native_code_target_041320();
-extern void __cdecl eng1_native_code_target_041460();
-extern void __cdecl eng1_native_code_target_041490();
-extern void __cdecl eng1_native_code_target_0417e0();
-extern void __cdecl eng1_native_code_target_041810();
-extern void __cdecl eng1_native_code_target_041820();
+extern void __cdecl eng1_41320(struct HighActor *);
+extern void __cdecl eng1_41460(struct HighActor *);
+extern void __cdecl eng1_41490(struct HighActor *);
+extern void __cdecl eng1_417e0(struct HighActor *);
+extern void __cdecl eng1_41810(struct HighActor *);
+extern void __cdecl eng1_41820(struct HighActor *);
 extern void __cdecl eng1_native_code_target_0418a0();
 extern void __cdecl eng1_native_code_target_041a50();
-extern void __cdecl eng1_native_code_target_041ad0();
-extern void __cdecl eng1_native_code_target_041b70();
-extern void __cdecl eng1_native_code_target_041c30();
-extern void __cdecl eng1_native_code_target_041f00();
-extern void __cdecl eng1_native_code_target_041f50();
-extern void __cdecl eng1_native_code_target_041f80();
+extern void __cdecl eng1_41ad0(struct HighActor *);
+extern void __cdecl eng1_41b70(struct HighActor *);
+extern void __cdecl eng1_41c30(struct HighActor *);
+extern void __cdecl eng1_41f00(struct Actor *);
+extern void __cdecl eng1_41f50(struct Actor *);
+extern void __cdecl eng1_41f80(struct Actor *);
 extern void __cdecl copy_link_state_41fa0();
-extern void __cdecl eng1_native_code_target_042020();
-extern void __cdecl eng1_native_code_target_042090();
-extern void __cdecl eng1_native_code_target_042220();
-extern void __cdecl eng1_native_code_target_042280();
+extern void __cdecl eng1_42020(struct Actor *);
+extern void __cdecl eng1_42090(struct Actor *);
+extern void __cdecl eng1_42220(struct Actor *);
+extern void __cdecl eng1_42280(struct Actor *);
 extern void __cdecl set_kind_422d0();
-extern void __cdecl eng1_native_code_target_0422f0();
-extern void __cdecl eng1_native_code_target_042390();
-extern void __cdecl eng1_native_code_target_042540();
-extern void __cdecl eng1_native_code_target_042710();
-extern void __cdecl eng1_native_code_target_042770();
-extern void __cdecl eng1_native_code_target_0429c0();
-extern void __cdecl eng1_native_code_target_042bd0();
-extern void __cdecl eng1_native_code_target_043330();
-extern void __cdecl eng1_native_code_target_0433d0();
+extern void __cdecl eng1_422f0(struct Actor *);
+extern void __cdecl eng1_42390(struct Actor *);
+extern void __cdecl eng1_42540(struct Actor *);
+extern void __cdecl eng1_42710(struct Actor *);
+extern void __cdecl eng1_42770(struct Actor *);
+extern void __cdecl eng1_429c0(struct Actor *);
+extern void __cdecl eng1_42bd0(struct Actor *);
+extern void __cdecl eng1_43330(struct Actor *);
+extern void __cdecl eng1_433d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_043440();
-extern void __cdecl eng1_native_code_target_043ea0();
+extern void __cdecl eng1_43ea0(struct Actor *);
 extern void __cdecl eng1_native_code_target_0445a0();
 extern void __cdecl eng1_native_code_target_0447c0();
-extern void __cdecl eng1_native_code_target_045930();
-extern void __cdecl eng1_native_code_target_045960();
+extern void __cdecl eng1_45930(struct Actor *);
+extern void __cdecl eng1_45960(struct Actor *);
 extern void __cdecl set_flags_459e0();
-extern void __cdecl eng1_native_code_target_045a00();
+extern void __cdecl eng1_45a00(struct Actor *);
 extern void __cdecl reset_links_45a50();
-extern void __cdecl eng1_native_code_target_045a80();
-extern void __cdecl eng1_native_code_target_045cc0();
-extern void __cdecl eng1_native_code_target_045d50();
-extern void __cdecl eng1_native_code_target_045e20();
-extern void __cdecl eng1_native_code_target_045ef0();
+extern void __cdecl eng1_45a80(struct Actor *);
+extern void __cdecl eng1_45cc0(struct Actor *);
+extern void __cdecl eng1_45d50(struct Actor *);
+extern void __cdecl eng1_45e20(struct Actor *);
+extern void __cdecl eng1_45ef0(struct Actor *);
 extern void __cdecl set_flags_461d0();
 extern void __cdecl eng1_native_code_target_0461f0();
 extern void __cdecl eng1_native_code_target_046230();
@@ -551,43 +554,43 @@ Eng1FrameCallbackBlock_067608 g_eng1_callback_record_block_067608 = {
     { eng1_native_code_target_001310, eng1_empty_c720, eng1_native_code_target_0013c0 }, /* record 39; RVA 0x677dc */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 40; RVA 0x677e8 */
     { eng1_native_code_target_040b00, eng1_empty_c720, eng1_native_code_target_040b40 }, /* record 41; RVA 0x677f4 */
-    { eng1_native_code_target_03e370, eng1_empty_c720, eng1_native_code_target_03e3d0 }, /* record 42; RVA 0x67800 */
-    { eng1_native_code_target_03fe40, eng1_empty_c720, eng1_native_code_target_03ff30 }, /* record 43; RVA 0x6780c */
-    { eng1_native_code_target_03fe40, eng1_empty_c720, eng1_native_code_target_03ff30 }, /* record 44; RVA 0x67818 */
-    { eng1_native_code_target_03fe40, eng1_empty_c720, eng1_native_code_target_03ff30 }, /* record 45; RVA 0x67824 */
+    { eng1_native_code_target_03e370, eng1_empty_c720, eng1_3e3d0 }, /* record 42; RVA 0x67800 */
+    { eng1_3fe40, eng1_empty_c720, eng1_3ff30 }, /* record 43; RVA 0x6780c */
+    { eng1_3fe40, eng1_empty_c720, eng1_3ff30 }, /* record 44; RVA 0x67818 */
+    { eng1_3fe40, eng1_empty_c720, eng1_3ff30 }, /* record 45; RVA 0x67824 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 46; RVA 0x67830 */
     { eng1_native_code_target_040e20, eng1_empty_c720, eng1_native_code_target_040e50 }, /* record 47; RVA 0x6783c */
-    { eng1_native_code_target_03e220, eng1_empty_c720, eng1_native_code_target_03e160 }, /* record 48; RVA 0x67848 */
+    { eng1_native_code_target_03e220, eng1_empty_c720, eng1_3e160 }, /* record 48; RVA 0x67848 */
     { eng1_native_code_target_02cc50, eng1_empty_c720, eng1_native_code_target_02cd30 }, /* record 49; RVA 0x67854 */
-    { eng1_native_code_target_03ce10, eng1_native_code_target_03cf90, eng1_native_code_target_03cf90 }, /* record 50; RVA 0x67860 */
-    { eng1_native_code_target_03ca80, eng1_empty_c720, eng1_native_code_target_03cb90 }, /* record 51; RVA 0x6786c */
+    { eng1_3ce10, eng1_3cf90, eng1_3cf90 }, /* record 50; RVA 0x67860 */
+    { eng1_native_code_target_03ca80, eng1_empty_c720, eng1_3cb90 }, /* record 51; RVA 0x6786c */
     { set_render_flags_3e9b0, eng1_empty_c720, eng1_native_code_target_03e9d0 }, /* record 52; RVA 0x67878 */
-    { eng1_native_code_target_03d800, eng1_empty_c720, eng1_native_code_target_03d930 }, /* record 53; RVA 0x67884 */
-    { eng1_native_code_target_03e6d0, eng1_empty_c720, eng1_native_code_target_03e770 }, /* record 54; RVA 0x67890 */
-    { eng1_native_code_target_03f140, eng1_empty_c720, eng1_native_code_target_03f1c0 }, /* record 55; RVA 0x6789c */
-    { eng1_native_code_target_0433d0, eng1_empty_c720, eng1_native_code_target_043440 }, /* record 56; RVA 0x678a8 */
-    { eng1_native_code_target_03d310, eng1_empty_c720, eng1_native_code_target_03d440 }, /* record 57; RVA 0x678b4 */
-    { eng1_native_code_target_03e580, eng1_empty_c720, eng1_native_code_target_03e5d0 }, /* record 58; RVA 0x678c0 */
+    { eng1_3d800, eng1_empty_c720, eng1_3d930 }, /* record 53; RVA 0x67884 */
+    { eng1_native_code_target_03e6d0, eng1_empty_c720, eng1_3e770 }, /* record 54; RVA 0x67890 */
+    { eng1_native_code_target_03f140, eng1_empty_c720, eng1_3f1c0 }, /* record 55; RVA 0x6789c */
+    { eng1_433d0, eng1_empty_c720, eng1_native_code_target_043440 }, /* record 56; RVA 0x678a8 */
+    { eng1_3d310, eng1_empty_c720, eng1_3d440 }, /* record 57; RVA 0x678b4 */
+    { eng1_native_code_target_03e580, eng1_empty_c720, eng1_3e5d0 }, /* record 58; RVA 0x678c0 */
     { eng1_native_code_target_0409b0, eng1_empty_c720, eng1_native_code_target_040a00 }, /* record 59; RVA 0x678cc */
-    { eng1_native_code_target_0410b0, eng1_empty_c720, eng1_native_code_target_0410e0 }, /* record 60; RVA 0x678d8 */
-    { eng1_native_code_target_041460, eng1_empty_c720, eng1_native_code_target_041490 }, /* record 61; RVA 0x678e4 */
-    { eng1_native_code_target_03db90, eng1_native_code_target_03dcd0, eng1_native_code_target_03dcd0 }, /* record 62; RVA 0x678f0 */
-    { eng1_native_code_target_03ebc0, eng1_empty_c720, eng1_native_code_target_03ecb0 }, /* record 63; RVA 0x678fc */
+    { eng1_410b0, eng1_empty_c720, eng1_410e0 }, /* record 60; RVA 0x678d8 */
+    { eng1_41460, eng1_empty_c720, eng1_41490 }, /* record 61; RVA 0x678e4 */
+    { eng1_3db90, eng1_3dcd0, eng1_3dcd0 }, /* record 62; RVA 0x678f0 */
+    { eng1_3ebc0, eng1_empty_c720, eng1_3ecb0 }, /* record 63; RVA 0x678fc */
     { eng1_native_code_target_00f910, eng1_empty_c720, eng1_native_code_target_00fa00 }, /* record 64; RVA 0x67908 */
-    { eng1_native_code_target_041820, eng1_empty_c720, eng1_native_code_target_0418a0 }, /* record 65; RVA 0x67914 */
-    { eng1_native_code_target_041f50, eng1_empty_c720, eng1_native_code_target_041f80 }, /* record 66; RVA 0x67920 */
-    { eng1_native_code_target_03d780, eng1_empty_c720, eng1_native_code_target_03d7c0 }, /* record 67; RVA 0x6792c */
-    { eng1_native_code_target_03edf0, eng1_empty_c720, eng1_native_code_target_03eec0 }, /* record 68; RVA 0x67938 */
-    { eng1_native_code_target_03edf0, eng1_empty_c720, eng1_native_code_target_03eec0 }, /* record 69; RVA 0x67944 */
-    { eng1_native_code_target_042020, eng1_empty_c720, eng1_native_code_target_042090 }, /* record 70; RVA 0x67950 */
-    { eng1_native_code_target_041820, eng1_empty_c720, eng1_native_code_target_0418a0 }, /* record 71; RVA 0x6795c */
-    { eng1_native_code_target_03f460, eng1_empty_c720, eng1_native_code_target_03f4b0 }, /* record 72; RVA 0x67968 */
-    { eng1_native_code_target_03f620, eng1_empty_c720, eng1_native_code_target_03f720 }, /* record 73; RVA 0x67974 */
-    { eng1_native_code_target_03f460, eng1_empty_c720, eng1_native_code_target_03f8d0 }, /* record 74; RVA 0x67980 */
+    { eng1_41820, eng1_empty_c720, eng1_native_code_target_0418a0 }, /* record 65; RVA 0x67914 */
+    { eng1_41f50, eng1_empty_c720, eng1_41f80 }, /* record 66; RVA 0x67920 */
+    { eng1_3d780, eng1_empty_c720, eng1_native_code_target_03d7c0 }, /* record 67; RVA 0x6792c */
+    { eng1_3edf0, eng1_empty_c720, eng1_3eec0 }, /* record 68; RVA 0x67938 */
+    { eng1_3edf0, eng1_empty_c720, eng1_3eec0 }, /* record 69; RVA 0x67944 */
+    { eng1_42020, eng1_empty_c720, eng1_42090 }, /* record 70; RVA 0x67950 */
+    { eng1_41820, eng1_empty_c720, eng1_native_code_target_0418a0 }, /* record 71; RVA 0x6795c */
+    { eng1_native_code_target_03f460, eng1_empty_c720, eng1_3f4b0 }, /* record 72; RVA 0x67968 */
+    { eng1_3f620, eng1_empty_c720, eng1_3f720 }, /* record 73; RVA 0x67974 */
+    { eng1_native_code_target_03f460, eng1_empty_c720, eng1_3f8d0 }, /* record 74; RVA 0x67980 */
     { eng1_native_code_target_0409b0, eng1_empty_c720, eng1_native_code_target_040a30 }, /* record 75; RVA 0x6798c */
     { load_coords_10380, eng1_empty_c720, eng1_native_code_target_0103c0 }, /* record 76; RVA 0x67998 */
-    { eng1_native_code_target_03e220, eng1_empty_c720, eng1_native_code_target_03e280 }, /* record 77; RVA 0x679a4 */
-    { eng1_native_code_target_042710, eng1_empty_c720, eng1_native_code_target_042770 }, /* record 78; RVA 0x679b0 */
+    { eng1_native_code_target_03e220, eng1_empty_c720, eng1_3e280 }, /* record 77; RVA 0x679a4 */
+    { eng1_42710, eng1_empty_c720, eng1_42770 }, /* record 78; RVA 0x679b0 */
   }, { 0U, 0U, 0U, 0U }
 };
 /* callback12_field_01c: 79 complete records; native span 0x67608..0x679c0; 0 null pointer cells. */
@@ -739,40 +742,40 @@ Eng1FrameCallbackBlock_060778 g_eng1_callback_record_block_060778 = {
     { eng1_native_code_target_00f430, eng1_empty_c720, eng1_native_code_target_00f4f0 }, /* record 37; RVA 0x60934 */
     { eng1_native_code_target_001040, eng1_empty_c720, eng1_native_code_target_0010f0 }, /* record 38; RVA 0x60940 */
     { eng1_native_code_target_001310, eng1_empty_c720, eng1_native_code_target_0013c0 }, /* record 39; RVA 0x6094c */
-    { eng1_native_code_target_033fc0, eng1_empty_c720, eng1_native_code_target_034000 }, /* record 40; RVA 0x60958 */
-    { eng1_native_code_target_0337f0, eng1_empty_c720, eng1_native_code_target_033830 }, /* record 41; RVA 0x60964 */
-    { eng1_native_code_target_033910, eng1_empty_c720, eng1_native_code_target_033990 }, /* record 42; RVA 0x60970 */
-    { eng1_native_code_target_0343a0, eng1_empty_c720, eng1_native_code_target_0343e0 }, /* record 43; RVA 0x6097c */
-    { eng1_native_code_target_0348a0, eng1_empty_c720, eng1_native_code_target_034910 }, /* record 44; RVA 0x60988 */
-    { eng1_native_code_target_033ee0, eng1_empty_c720, eng1_native_code_target_033f30 }, /* record 45; RVA 0x60994 */
+    { eng1_native_code_target_033fc0, eng1_empty_c720, eng1_34000 }, /* record 40; RVA 0x60958 */
+    { eng1_native_code_target_0337f0, eng1_empty_c720, eng1_33830 }, /* record 41; RVA 0x60964 */
+    { eng1_native_code_target_033910, eng1_empty_c720, eng1_33990 }, /* record 42; RVA 0x60970 */
+    { eng1_343a0, eng1_empty_c720, eng1_343e0 }, /* record 43; RVA 0x6097c */
+    { eng1_348a0, eng1_empty_c720, eng1_34910 }, /* record 44; RVA 0x60988 */
+    { eng1_33ee0, eng1_empty_c720, eng1_33f30 }, /* record 45; RVA 0x60994 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 46; RVA 0x609a0 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 47; RVA 0x609ac */
-    { eng1_native_code_target_0342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 48; RVA 0x609b8 */
-    { eng1_native_code_target_0342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 49; RVA 0x609c4 */
-    { eng1_native_code_target_0342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 50; RVA 0x609d0 */
-    { eng1_native_code_target_034c80, eng1_empty_c720, eng1_native_code_target_034d00 }, /* record 51; RVA 0x609dc */
-    { eng1_native_code_target_034de0, eng1_empty_c720, eng1_native_code_target_034e20 }, /* record 52; RVA 0x609e8 */
-    { eng1_native_code_target_034c00, eng1_empty_c720, eng1_native_code_target_034c30 }, /* record 53; RVA 0x609f4 */
+    { eng1_342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 48; RVA 0x609b8 */
+    { eng1_342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 49; RVA 0x609c4 */
+    { eng1_342f0, eng1_empty_c720, eng1_native_code_target_034350 }, /* record 50; RVA 0x609d0 */
+    { eng1_34c80, eng1_empty_c720, eng1_34d00 }, /* record 51; RVA 0x609dc */
+    { eng1_native_code_target_034de0, eng1_empty_c720, eng1_34e20 }, /* record 52; RVA 0x609e8 */
+    { eng1_34c00, eng1_empty_c720, eng1_native_code_target_034c30 }, /* record 53; RVA 0x609f4 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 54; RVA 0x60a00 */
-    { eng1_native_code_target_024270, eng1_native_code_target_024320, eng1_native_code_target_024320 }, /* record 55; RVA 0x60a0c */
+    { eng1_24270, eng1_24320, eng1_24320 }, /* record 55; RVA 0x60a0c */
     { eng1_native_code_target_010540, eng1_empty_c720, eng1_native_code_target_0105a0 }, /* record 56; RVA 0x60a18 */
     { eng1_native_code_target_011c10, eng1_empty_c720, eng1_native_code_target_011df0 }, /* record 57; RVA 0x60a24 */
     { eng1_native_code_target_011c70, eng1_empty_c720, eng1_native_code_target_011df0 }, /* record 58; RVA 0x60a30 */
     { eng1_native_code_target_011cd0, eng1_empty_c720, eng1_native_code_target_011df0 }, /* record 59; RVA 0x60a3c */
     { eng1_native_code_target_011950, eng1_native_code_target_0119a0, eng1_empty_c720 }, /* record 60; RVA 0x60a48 */
     { eng1_native_code_target_011a80, eng1_native_code_target_011ac0, eng1_empty_c720 }, /* record 61; RVA 0x60a54 */
-    { eng1_native_code_target_035200, eng1_empty_c720, eng1_native_code_target_0352f0 }, /* record 62; RVA 0x60a60 */
-    { eng1_native_code_target_035c60, eng1_empty_c720, eng1_native_code_target_035d70 }, /* record 63; RVA 0x60a6c */
-    { eng1_native_code_target_035cf0, eng1_empty_c720, eng1_native_code_target_035d70 }, /* record 64; RVA 0x60a78 */
-    { eng1_native_code_target_0246c0, eng1_empty_c720, eng1_native_code_target_024780 }, /* record 65; RVA 0x60a84 */
-    { eng1_native_code_target_0349f0, eng1_empty_c720, eng1_native_code_target_034a30 }, /* record 66; RVA 0x60a90 */
+    { eng1_35200, eng1_empty_c720, eng1_352f0 }, /* record 62; RVA 0x60a60 */
+    { eng1_35c60, eng1_empty_c720, eng1_35d70 }, /* record 63; RVA 0x60a6c */
+    { eng1_35cf0, eng1_empty_c720, eng1_35d70 }, /* record 64; RVA 0x60a78 */
+    { eng1_native_code_target_0246c0, eng1_empty_c720, eng1_24780 }, /* record 65; RVA 0x60a84 */
+    { eng1_349f0, eng1_empty_c720, eng1_34a30 }, /* record 66; RVA 0x60a90 */
     { eng1_native_code_target_025580, eng1_empty_c720, eng1_native_code_target_0255c0 }, /* record 67; RVA 0x60a9c */
-    { eng1_native_code_target_0341a0, eng1_empty_c720, eng1_native_code_target_034210 }, /* record 68; RVA 0x60aa8 */
+    { eng1_341a0, eng1_empty_c720, eng1_34210 }, /* record 68; RVA 0x60aa8 */
     { eng1_native_code_target_033cc0, eng1_empty_c720, eng1_native_code_target_033cf0 }, /* record 69; RVA 0x60ab4 */
     { eng1_native_code_target_00f910, eng1_empty_c720, eng1_native_code_target_00fa00 }, /* record 70; RVA 0x60ac0 */
     { eng1_native_code_target_0115f0, eng1_empty_c720, eng1_native_code_target_011690 }, /* record 71; RVA 0x60acc */
     { load_coords_10380, eng1_empty_c720, eng1_native_code_target_0103c0 }, /* record 72; RVA 0x60ad8 */
-    { eng1_native_code_target_036150, eng1_empty_c720, eng1_native_code_target_0361a0 }, /* record 73; RVA 0x60ae4 */
+    { eng1_36150, eng1_empty_c720, eng1_361a0 }, /* record 73; RVA 0x60ae4 */
     { eng1_native_code_target_033e10, eng1_empty_c720, eng1_native_code_target_033e80 }, /* record 74; RVA 0x60af0 */
   }, { 0U, 0U, 0U, 0U }
 };
@@ -820,20 +823,20 @@ Eng1FrameCallbackTriple12 g_eng1_callback_record_prefix_057f10[54] = {
     { eng1_native_code_target_00f430, eng1_empty_c720, eng1_native_code_target_00f4f0 }, /* record 37; RVA 0x580cc */
     { eng1_native_code_target_001040, eng1_empty_c720, eng1_native_code_target_0010f0 }, /* record 38; RVA 0x580d8 */
     { eng1_native_code_target_001310, eng1_empty_c720, eng1_native_code_target_0013c0 }, /* record 39; RVA 0x580e4 */
-    { eng1_native_code_target_01dbc0, eng1_empty_c720, eng1_native_code_target_01dc00 }, /* record 40; RVA 0x580f0 */
-    { eng1_native_code_target_01cf50, eng1_empty_c720, eng1_native_code_target_01d0b0 }, /* record 41; RVA 0x580fc */
+    { eng1_native_code_target_001dbc0, eng1_empty_c720, eng1_native_code_target_001dc00 }, /* record 40; RVA 0x580f0 */
+    { eng1_native_code_target_001cf50, eng1_empty_c720, eng1_native_code_target_001d0b0 }, /* record 41; RVA 0x580fc */
     { select_side_sprite, eng1_empty_c720, eng1_empty_22180 }, /* record 42; RVA 0x58108 */
-    { eng1_native_code_target_01bc20, eng1_empty_c720, eng1_native_code_target_01c200 }, /* record 43; RVA 0x58114 */
+    { eng1_native_code_target_001bc20, eng1_empty_c720, eng1_native_code_target_001c200 }, /* record 43; RVA 0x58114 */
     { eng1_native_code_target_01ed00, eng1_empty_c720, eng1_native_code_target_01ed30 }, /* record 44; RVA 0x58120 */
-    { eng1_native_code_target_01b2a0, eng1_empty_c720, eng1_native_code_target_01b7f0 }, /* record 45; RVA 0x5812c */
-    { eng1_native_code_target_01c220, eng1_empty_c720, eng1_native_code_target_01c2a0 }, /* record 46; RVA 0x58138 */
+    { eng1_native_code_target_001b2a0, eng1_empty_c720, eng1_native_code_target_01b7f0 }, /* record 45; RVA 0x5812c */
+    { eng1_native_code_target_001c220, eng1_empty_c720, eng1_native_code_target_001c2a0 }, /* record 46; RVA 0x58138 */
     { eng1_native_code_target_01e320, eng1_empty_c720, eng1_native_code_target_01e3f0 }, /* record 47; RVA 0x58144 */
     { start_cycle_effect, eng1_empty_c720, advance_cycle_effect }, /* record 48; RVA 0x58150 */
     { eng1_native_code_target_01dd00, eng1_empty_c720, eng1_empty_22180 }, /* record 49; RVA 0x5815c */
     { start_sequence_effect, eng1_empty_c720, advance_sequence_effect }, /* record 50; RVA 0x58168 */
     { eng1_native_code_target_01e500, eng1_empty_c720, eng1_native_code_target_01e600 }, /* record 51; RVA 0x58174 */
-    { initialize_wide_effect, eng1_empty_c720, eng1_native_code_target_01daf0 }, /* record 52; RVA 0x58180 */
-    { initialize_wider_effect, eng1_empty_c720, eng1_native_code_target_01db70 }, /* record 53; RVA 0x5818c */
+    { initialize_wide_effect, eng1_empty_c720, eng1_native_code_target_001daf0 }, /* record 52; RVA 0x58180 */
+    { initialize_wider_effect, eng1_empty_c720, eng1_native_code_target_001db70 }, /* record 53; RVA 0x5818c */
 };
 /* callback12_field_01c: 54 complete records; native span 0x57f10..0x58198; 0 null pointer cells. */
 
@@ -942,36 +945,36 @@ Eng1FrameCallbackBlock_061f80 g_eng1_callback_record_block_061f80 = {
     { eng1_native_code_target_00f430, eng1_empty_c720, eng1_native_code_target_00f4f0 }, /* record 37; RVA 0x6213c */
     { eng1_native_code_target_001040, eng1_empty_c720, eng1_native_code_target_0010f0 }, /* record 38; RVA 0x62148 */
     { eng1_native_code_target_001310, eng1_empty_c720, eng1_native_code_target_0013c0 }, /* record 39; RVA 0x62154 */
-    { eng1_native_code_target_038090, eng1_empty_c720, eng1_native_code_target_038100 }, /* record 40; RVA 0x62160 */
-    { eng1_native_code_target_038590, eng1_empty_c720, eng1_native_code_target_038610 }, /* record 41; RVA 0x6216c */
-    { eng1_native_code_target_038f50, eng1_empty_c720, eng1_native_code_target_039090 }, /* record 42; RVA 0x62178 */
-    { eng1_native_code_target_039f20, eng1_empty_c720, eng1_native_code_target_03a040 }, /* record 43; RVA 0x62184 */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03ac80 }, /* record 44; RVA 0x62190 */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03ac80 }, /* record 45; RVA 0x6219c */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03ac80 }, /* record 46; RVA 0x621a8 */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03ac80 }, /* record 47; RVA 0x621b4 */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03ac80 }, /* record 48; RVA 0x621c0 */
-    { eng1_native_code_target_039360, eng1_empty_c720, eng1_native_code_target_0393b0 }, /* record 49; RVA 0x621cc */
-    { eng1_native_code_target_039460, eng1_empty_c720, eng1_native_code_target_039530 }, /* record 50; RVA 0x621d8 */
-    { eng1_native_code_target_0396e0, eng1_empty_c720, eng1_native_code_target_039750 }, /* record 51; RVA 0x621e4 */
+    { eng1_38090, eng1_empty_c720, eng1_38100 }, /* record 40; RVA 0x62160 */
+    { eng1_38590, eng1_empty_c720, eng1_38610 }, /* record 41; RVA 0x6216c */
+    { eng1_38f50, eng1_empty_c720, eng1_39090 }, /* record 42; RVA 0x62178 */
+    { eng1_39f20, eng1_empty_c720, eng1_3a040 }, /* record 43; RVA 0x62184 */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3ac80 }, /* record 44; RVA 0x62190 */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3ac80 }, /* record 45; RVA 0x6219c */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3ac80 }, /* record 46; RVA 0x621a8 */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3ac80 }, /* record 47; RVA 0x621b4 */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3ac80 }, /* record 48; RVA 0x621c0 */
+    { eng1_native_code_target_039360, eng1_empty_c720, eng1_393b0 }, /* record 49; RVA 0x621cc */
+    { eng1_native_code_target_039460, eng1_empty_c720, eng1_39530 }, /* record 50; RVA 0x621d8 */
+    { eng1_native_code_target_0396e0, eng1_empty_c720, eng1_39750 }, /* record 51; RVA 0x621e4 */
     { eng1_native_code_target_039870, eng1_empty_c720, eng1_native_code_target_0398b0 }, /* record 52; RVA 0x621f0 */
-    { eng1_native_code_target_0399c0, eng1_empty_c720, eng1_native_code_target_0399f0 }, /* record 53; RVA 0x621fc */
+    { eng1_native_code_target_0399c0, eng1_empty_c720, eng1_399f0 }, /* record 53; RVA 0x621fc */
     { eng1_native_code_target_03aef0, eng1_empty_c720, eng1_native_code_target_03af20 }, /* record 54; RVA 0x62208 */
-    { eng1_empty_c720, eng1_empty_c720, eng1_native_code_target_039a70 }, /* record 55; RVA 0x62214 */
-    { eng1_native_code_target_03a420, eng1_empty_c720, eng1_native_code_target_03a4a0 }, /* record 56; RVA 0x62220 */
+    { eng1_empty_c720, eng1_empty_c720, eng1_39a70 }, /* record 55; RVA 0x62214 */
+    { eng1_3a420, eng1_empty_c720, eng1_3a4a0 }, /* record 56; RVA 0x62220 */
     { eng1_native_code_target_036d10, eng1_empty_c720, eng1_native_code_target_036d70 }, /* record 57; RVA 0x6222c */
     { eng1_native_code_target_036df0, eng1_empty_c720, eng1_native_code_target_036e10 }, /* record 58; RVA 0x62238 */
     { eng1_native_code_target_039bf0, eng1_empty_c720, eng1_empty_c720 }, /* record 59; RVA 0x62244 */
     { eng1_native_code_target_039c00, eng1_empty_c720, eng1_empty_c720 }, /* record 60; RVA 0x62250 */
-    { eng1_native_code_target_039ae0, eng1_empty_c720, eng1_native_code_target_039b00 }, /* record 61; RVA 0x6225c */
-    { eng1_native_code_target_03a610, eng1_empty_c720, eng1_native_code_target_03a700 }, /* record 62; RVA 0x62268 */
+    { eng1_native_code_target_039ae0, eng1_empty_c720, eng1_39b00 }, /* record 61; RVA 0x6225c */
+    { eng1_3a610, eng1_empty_c720, eng1_native_code_target_03a700 }, /* record 62; RVA 0x62268 */
     { eng1_native_code_target_03a530, eng1_empty_c720, eng1_native_code_target_03a550 }, /* record 63; RVA 0x62274 */
     { eng1_native_code_target_03a730, eng1_empty_c720, eng1_native_code_target_03a770 }, /* record 64; RVA 0x62280 */
     { eng1_native_code_target_03a7a0, eng1_empty_c720, eng1_native_code_target_03a810 }, /* record 65; RVA 0x6228c */
     { eng1_native_code_target_03a8a0, eng1_empty_c720, eng1_native_code_target_03a8e0 }, /* record 66; RVA 0x62298 */
     { eng1_native_code_target_03a910, eng1_empty_c720, eng1_native_code_target_03a950 }, /* record 67; RVA 0x622a4 */
-    { eng1_empty_c720, eng1_empty_c720, eng1_native_code_target_03a980 }, /* record 68; RVA 0x622b0 */
-    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_native_code_target_03adc0 }, /* record 69; RVA 0x622bc */
+    { eng1_empty_c720, eng1_empty_c720, eng1_3a980 }, /* record 68; RVA 0x622b0 */
+    { eng1_native_code_target_03abd0, eng1_empty_c720, eng1_3adc0 }, /* record 69; RVA 0x622bc */
     { eng1_native_code_target_03b050, eng1_empty_c720, eng1_native_code_target_03b170 }, /* record 70; RVA 0x622c8 */
     { eng1_native_code_target_03b080, eng1_empty_c720, eng1_native_code_target_03b170 }, /* record 71; RVA 0x622d4 */
     { eng1_native_code_target_03b0b0, eng1_empty_c720, eng1_native_code_target_03b170 }, /* record 72; RVA 0x622e0 */
@@ -983,29 +986,29 @@ Eng1FrameCallbackBlock_061f80 g_eng1_callback_record_block_061f80 = {
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 78; RVA 0x62328 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 79; RVA 0x62334 */
     { eng1_native_code_target_036cb0, eng1_empty_c720, eng1_native_code_target_036ce0 }, /* record 80; RVA 0x62340 */
-    { eng1_native_code_target_038b00, eng1_empty_c720, eng1_native_code_target_038b30 }, /* record 81; RVA 0x6234c */
-    { eng1_native_code_target_038950, eng1_empty_c720, eng1_native_code_target_0389c0 }, /* record 82; RVA 0x62358 */
-    { eng1_native_code_target_038950, eng1_empty_c720, eng1_native_code_target_0389c0 }, /* record 83; RVA 0x62364 */
+    { eng1_native_code_target_038b00, eng1_empty_c720, eng1_38b30 }, /* record 81; RVA 0x6234c */
+    { eng1_native_code_target_038950, eng1_empty_c720, eng1_389c0 }, /* record 82; RVA 0x62358 */
+    { eng1_native_code_target_038950, eng1_empty_c720, eng1_389c0 }, /* record 83; RVA 0x62364 */
     { eng1_native_code_target_0383b0, eng1_empty_c720, eng1_native_code_target_038310 }, /* record 84; RVA 0x62370 */
     { eng1_native_code_target_038d10, eng1_empty_c720, eng1_native_code_target_038d70 }, /* record 85; RVA 0x6237c */
     { eng1_native_code_target_039c20, eng1_empty_c720, eng1_native_code_target_039c50 }, /* record 86; RVA 0x62388 */
     { eng1_native_code_target_03aa10, eng1_empty_c720, eng1_native_code_target_03aa70 }, /* record 87; RVA 0x62394 */
-    { eng1_native_code_target_0383b0, eng1_empty_c720, eng1_native_code_target_0383d0 }, /* record 88; RVA 0x623a0 */
+    { eng1_native_code_target_0383b0, eng1_empty_c720, eng1_383d0 }, /* record 88; RVA 0x623a0 */
     { eng1_native_code_target_038de0, eng1_empty_c720, eng1_native_code_target_038e30 }, /* record 89; RVA 0x623ac */
     { eng1_native_code_target_039ca0, eng1_empty_c720, eng1_native_code_target_039cf0 }, /* record 90; RVA 0x623b8 */
     { eng1_native_code_target_03aaf0, eng1_empty_c720, eng1_native_code_target_03ab50 }, /* record 91; RVA 0x623c4 */
-    { eng1_native_code_target_03b190, eng1_empty_c720, eng1_native_code_target_03b310 }, /* record 92; RVA 0x623d0 */
-    { eng1_native_code_target_03bc20, eng1_empty_c720, eng1_native_code_target_03bde0 }, /* record 93; RVA 0x623dc */
-    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_native_code_target_03c070 }, /* record 94; RVA 0x623e8 */
-    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_native_code_target_03c070 }, /* record 95; RVA 0x623f4 */
-    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_native_code_target_03c070 }, /* record 96; RVA 0x62400 */
-    { eng1_native_code_target_03b9d0, eng1_empty_c720, eng1_native_code_target_03ba00 }, /* record 97; RVA 0x6240c */
-    { eng1_native_code_target_03b7f0, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 98; RVA 0x62418 */
-    { eng1_native_code_target_03b530, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 99; RVA 0x62424 */
-    { eng1_native_code_target_03b640, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 100; RVA 0x62430 */
-    { eng1_native_code_target_03b730, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 101; RVA 0x6243c */
-    { eng1_native_code_target_03b8b0, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 102; RVA 0x62448 */
-    { eng1_native_code_target_03b970, eng1_empty_c720, eng1_native_code_target_03b980 }, /* record 103; RVA 0x62454 */
+    { eng1_native_code_target_03b190, eng1_empty_c720, eng1_3b310 }, /* record 92; RVA 0x623d0 */
+    { eng1_native_code_target_03bc20, eng1_empty_c720, eng1_3bde0 }, /* record 93; RVA 0x623dc */
+    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_3c070 }, /* record 94; RVA 0x623e8 */
+    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_3c070 }, /* record 95; RVA 0x623f4 */
+    { eng1_native_code_target_03c050, eng1_empty_c720, eng1_3c070 }, /* record 96; RVA 0x62400 */
+    { eng1_3b9d0, eng1_empty_c720, eng1_3ba00 }, /* record 97; RVA 0x6240c */
+    { eng1_3b7f0, eng1_empty_c720, eng1_3b980 }, /* record 98; RVA 0x62418 */
+    { eng1_3b530, eng1_empty_c720, eng1_3b980 }, /* record 99; RVA 0x62424 */
+    { eng1_3b640, eng1_empty_c720, eng1_3b980 }, /* record 100; RVA 0x62430 */
+    { eng1_3b730, eng1_empty_c720, eng1_3b980 }, /* record 101; RVA 0x6243c */
+    { eng1_3b8b0, eng1_empty_c720, eng1_3b980 }, /* record 102; RVA 0x62448 */
+    { eng1_native_code_target_03b970, eng1_empty_c720, eng1_3b980 }, /* record 103; RVA 0x62454 */
     { eng1_native_code_target_038740, eng1_empty_c720, eng1_native_code_target_0387f0 }, /* record 104; RVA 0x62460 */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 105; RVA 0x6246c */
     { eng1_empty_c720, eng1_empty_c720, eng1_empty_c720 }, /* record 106; RVA 0x62478 */
@@ -1098,8 +1101,8 @@ Eng1FrameCallbackBlock_06a968 g_eng1_callback_record_block_06a968 = {
     { eng1_native_code_target_001040, eng1_empty_c720, eng1_native_code_target_0010f0 }, /* record 38; RVA 0x6ab30 */
     { eng1_native_code_target_001310, eng1_empty_c720, eng1_native_code_target_0013c0 }, /* record 39; RVA 0x6ab3c */
     { eng1_native_code_target_0445a0, eng1_empty_c720, eng1_native_code_target_0447c0 }, /* record 40; RVA 0x6ab48 */
-    { reset_links_45a50, eng1_empty_c720, eng1_native_code_target_045a80 }, /* record 41; RVA 0x6ab54 */
-    { eng1_native_code_target_045e20, eng1_empty_c720, eng1_native_code_target_045ef0 }, /* record 42; RVA 0x6ab60 */
+    { reset_links_45a50, eng1_empty_c720, eng1_45a80 }, /* record 41; RVA 0x6ab54 */
+    { eng1_45e20, eng1_empty_c720, eng1_45ef0 }, /* record 42; RVA 0x6ab60 */
   }, { 0U, 0U, 0U, 0U }
 };
 /* callback12_field_01c: 43 complete records; native span 0x6a968..0x6ab70; 0 null pointer cells. */
@@ -1146,32 +1149,32 @@ Eng1FrameCallbackPair8 g_eng1_callback_record_prefix_067bd0[66] = {
     { eng1_native_code_target_00d380, eng1_native_code_target_00ee70 }, /* record 37; RVA 0x67cf8 */
     { eng1_native_code_target_040c90, eng1_native_code_target_040de0 }, /* record 38; RVA 0x67d00 */
     { init_fields_1d50, eng1_native_code_target_001d80 }, /* record 39; RVA 0x67d08 */
-    { eng1_native_code_target_03fa50, eng1_native_code_target_03fb00 }, /* record 40; RVA 0x67d10 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 41; RVA 0x67d18 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 42; RVA 0x67d20 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 43; RVA 0x67d28 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 44; RVA 0x67d30 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 45; RVA 0x67d38 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 46; RVA 0x67d40 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 47; RVA 0x67d48 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_043ea0 }, /* record 48; RVA 0x67d50 */
+    { eng1_native_code_target_03fa50, eng1_3fb00 }, /* record 40; RVA 0x67d10 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 41; RVA 0x67d18 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 42; RVA 0x67d20 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 43; RVA 0x67d28 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 44; RVA 0x67d30 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 45; RVA 0x67d38 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 46; RVA 0x67d40 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 47; RVA 0x67d48 */
+    { eng1_native_code_target_00d380, eng1_43ea0 }, /* record 48; RVA 0x67d50 */
     { eng1_native_code_target_040a50, apply_scaled_offsets_40ab0 }, /* record 49; RVA 0x67d58 */
     { set_collide_flags_3eaa0, eng1_empty_c720 }, /* record 50; RVA 0x67d60 */
     { set_collide_flags_3eac0, eng1_native_code_target_03eaf0 }, /* record 51; RVA 0x67d68 */
     { eng1_native_code_target_040a50, apply_scaled_offsets_40ab0 }, /* record 52; RVA 0x67d70 */
-    { eng1_native_code_target_041a50, eng1_native_code_target_041ad0 }, /* record 53; RVA 0x67d78 */
-    { eng1_native_code_target_041c30, eng1_empty_c720 }, /* record 54; RVA 0x67d80 */
-    { eng1_empty_c720, eng1_native_code_target_041f00 }, /* record 55; RVA 0x67d88 */
+    { eng1_native_code_target_041a50, eng1_41ad0 }, /* record 53; RVA 0x67d78 */
+    { eng1_41c30, eng1_empty_c720 }, /* record 54; RVA 0x67d80 */
+    { eng1_empty_c720, eng1_41f00 }, /* record 55; RVA 0x67d88 */
     { eng1_native_code_target_040ba0, eng1_native_code_target_040c10 }, /* record 56; RVA 0x67d90 */
     { set_flags_3f040, eng1_empty_c720 }, /* record 57; RVA 0x67d98 */
-    { eng1_native_code_target_03ea00, eng1_native_code_target_03ea40 }, /* record 58; RVA 0x67da0 */
-    { eng1_native_code_target_03ea70, eng1_empty_c720 }, /* record 59; RVA 0x67da8 */
+    { eng1_3ea00, eng1_3ea40 }, /* record 58; RVA 0x67da0 */
+    { eng1_3ea70, eng1_empty_c720 }, /* record 59; RVA 0x67da8 */
     { eng1_native_code_target_0407b0, eng1_native_code_target_0408b0 }, /* record 60; RVA 0x67db0 */
-    { eng1_native_code_target_03fcf0, eng1_native_code_target_03fe00 }, /* record 61; RVA 0x67db8 */
-    { eng1_native_code_target_041a50, eng1_native_code_target_041b70 }, /* record 62; RVA 0x67dc0 */
-    { eng1_native_code_target_042390, eng1_native_code_target_042540 }, /* record 63; RVA 0x67dc8 */
-    { eng1_native_code_target_0429c0, eng1_native_code_target_042bd0 }, /* record 64; RVA 0x67dd0 */
-    { eng1_empty_c720, eng1_native_code_target_043330 }, /* record 65; RVA 0x67dd8 */
+    { eng1_native_code_target_03fcf0, eng1_3fe00 }, /* record 61; RVA 0x67db8 */
+    { eng1_native_code_target_041a50, eng1_41b70 }, /* record 62; RVA 0x67dc0 */
+    { eng1_42390, eng1_42540 }, /* record 63; RVA 0x67dc8 */
+    { eng1_429c0, eng1_42bd0 }, /* record 64; RVA 0x67dd0 */
+    { eng1_empty_c720, eng1_43330 }, /* record 65; RVA 0x67dd8 */
 };
 /* callback8_field_024: 66 complete records; native span 0x67bd0..0x67de0; 0 null pointer cells. */
 
@@ -1293,12 +1296,12 @@ Eng1FrameCallbackPair8 g_eng1_callback_record_prefix_060c70[46] = {
     { eng1_native_code_target_00d380, eng1_native_code_target_00ee70 }, /* record 37; RVA 0x60d98 */
     { eng1_native_code_target_040c90, eng1_native_code_target_040de0 }, /* record 38; RVA 0x60da0 */
     { init_fields_1d50, eng1_native_code_target_001d80 }, /* record 39; RVA 0x60da8 */
-    { eng1_empty_c720, eng1_native_code_target_024b60 }, /* record 40; RVA 0x60db0 */
-    { eng1_empty_c720, eng1_native_code_target_024f50 }, /* record 41; RVA 0x60db8 */
-    { eng1_native_code_target_034650, eng1_native_code_target_034750 }, /* record 42; RVA 0x60dc0 */
-    { eng1_native_code_target_035a30, eng1_native_code_target_035b20 }, /* record 43; RVA 0x60dc8 */
+    { eng1_empty_c720, eng1_24b60 }, /* record 40; RVA 0x60db0 */
+    { eng1_empty_c720, eng1_24f50 }, /* record 41; RVA 0x60db8 */
+    { eng1_34650, eng1_34750 }, /* record 42; RVA 0x60dc0 */
+    { eng1_native_code_target_035a30, eng1_35b20 }, /* record 43; RVA 0x60dc8 */
     { eng1_native_code_target_036030, eng1_empty_c720 }, /* record 44; RVA 0x60dd0 */
-    { eng1_native_code_target_0363e0, eng1_native_code_target_0365f0 }, /* record 45; RVA 0x60dd8 */
+    { eng1_native_code_target_0363e0, eng1_365f0 }, /* record 45; RVA 0x60dd8 */
 };
 /* callback8_field_024: 46 complete records; native span 0x60c70..0x60de0; 0 null pointer cells. */
 
@@ -1343,7 +1346,7 @@ Eng1FrameCallbackPair8 g_eng1_callback_record_prefix_0582e0[41] = {
     { eng1_native_code_target_00d380, eng1_native_code_target_00ee70 }, /* record 37; RVA 0x58408 */
     { eng1_native_code_target_040c90, eng1_native_code_target_040de0 }, /* record 38; RVA 0x58410 */
     { init_fields_1d50, eng1_native_code_target_001d80 }, /* record 39; RVA 0x58418 */
-    { eng1_native_code_target_01b230, eng1_empty_c720 }, /* record 40; RVA 0x58420 */
+    { eng1_native_code_target_001b230, eng1_empty_c720 }, /* record 40; RVA 0x58420 */
 };
 /* callback8_field_024: 41 complete records; native span 0x582e0..0x58428; 0 null pointer cells. */
 
@@ -1495,7 +1498,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_067f80[52] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x67f80 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x67f88 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x67f90 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x67f98 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x67f98 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x67fa0 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x67fa8 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x67fb0 */
@@ -1509,7 +1512,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_067f80[52] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x67ff0 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x67ff8 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x68000 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x68008 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x68008 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x68010 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x68018 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x68020 */
@@ -1534,14 +1537,14 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_067f80[52] = {
     { eng1_native_code_target_001e00, eng1_native_code_target_001e30 }, /* record 39; RVA 0x680b8 */
     { eng1_empty_c720, copy_link_state_41fa0 }, /* record 40; RVA 0x680c0 */
     { eng1_native_code_target_02d9b0, eng1_native_code_target_02d9e0 }, /* record 41; RVA 0x680c8 */
-    { set_state_flags_41300, eng1_native_code_target_041320 }, /* record 42; RVA 0x680d0 */
+    { set_state_flags_41300, eng1_41320 }, /* record 42; RVA 0x680d0 */
     { eng1_native_code_target_02da10, eng1_native_code_target_02da40 }, /* record 43; RVA 0x680d8 */
-    { eng1_native_code_target_042220, eng1_native_code_target_042280 }, /* record 44; RVA 0x680e0 */
-    { eng1_native_code_target_0417e0, eng1_native_code_target_041810 }, /* record 45; RVA 0x680e8 */
-    { eng1_native_code_target_0417e0, eng1_native_code_target_041810 }, /* record 46; RVA 0x680f0 */
+    { eng1_42220, eng1_42280 }, /* record 44; RVA 0x680e0 */
+    { eng1_417e0, eng1_41810 }, /* record 45; RVA 0x680e8 */
+    { eng1_417e0, eng1_41810 }, /* record 46; RVA 0x680f0 */
     { adjust_bounds_3f070, eng1_native_code_target_03f0b0 }, /* record 47; RVA 0x680f8 */
-    { set_kind_422d0, eng1_native_code_target_0422f0 }, /* record 48; RVA 0x68100 */
-    { eng1_native_code_target_00d380, eng1_native_code_target_041810 }, /* record 49; RVA 0x68108 */
+    { set_kind_422d0, eng1_422f0 }, /* record 48; RVA 0x68100 */
+    { eng1_native_code_target_00d380, eng1_41810 }, /* record 49; RVA 0x68108 */
     { eng1_native_code_target_040950, eng1_native_code_target_040980 }, /* record 50; RVA 0x68110 */
     { eng1_native_code_target_00eec0, eng1_native_code_target_00eee0 }, /* record 51; RVA 0x68118 */
 };
@@ -1551,7 +1554,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_04ec50[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x4ec50 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x4ec58 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x4ec60 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x4ec68 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x4ec68 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x4ec70 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x4ec78 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x4ec80 */
@@ -1565,7 +1568,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_04ec50[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x4ecc0 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x4ecc8 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x4ecd0 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x4ecd8 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x4ecd8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x4ece0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x4ece8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x4ecf0 */
@@ -1595,7 +1598,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_060f58[47] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x60f58 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x60f60 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x60f68 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x60f70 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x60f70 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x60f78 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x60f80 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x60f88 */
@@ -1609,7 +1612,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_060f58[47] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x60fc8 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x60fd0 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x60fd8 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x60fe0 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x60fe0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x60fe8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x60ff0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x60ff8 */
@@ -1634,10 +1637,10 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_060f58[47] = {
     { eng1_native_code_target_001e00, eng1_native_code_target_001e30 }, /* record 39; RVA 0x61090 */
     { set_mode_flags_36120, eng1_empty_c720 }, /* record 40; RVA 0x61098 */
     { init_defaults_117d0, eng1_native_code_target_011810 }, /* record 41; RVA 0x610a0 */
-    { eng1_native_code_target_033d70, eng1_native_code_target_033db0 }, /* record 42; RVA 0x610a8 */
+    { eng1_33d70, eng1_33db0 }, /* record 42; RVA 0x610a8 */
     { eng1_native_code_target_0360a0, eng1_native_code_target_0360f0 }, /* record 43; RVA 0x610b0 */
-    { reset_render_parameter, eng1_native_code_target_0253d0 }, /* record 44; RVA 0x610b8 */
-    { reset_extent_36b60, eng1_native_code_target_036b90 }, /* record 45; RVA 0x610c0 */
+    { reset_render_parameter, eng1_253d0 }, /* record 44; RVA 0x610b8 */
+    { reset_extent_36b60, eng1_36b90 }, /* record 45; RVA 0x610c0 */
     { eng1_native_code_target_035fb0, eng1_native_code_target_035fe0 }, /* record 46; RVA 0x610c8 */
 };
 /* callback8_field_02c: 47 complete records; native span 0x60f58..0x610d0; 0 null pointer cells. */
@@ -1646,7 +1649,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_0585c0[51] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x585c0 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x585c8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x585d0 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x585d8 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x585d8 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x585e0 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x585e8 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x585f0 */
@@ -1660,7 +1663,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_0585c0[51] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x58630 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x58638 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x58640 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x58648 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x58648 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x58650 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x58658 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x58660 */
@@ -1683,7 +1686,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_0585c0[51] = {
     { eng1_native_code_target_00f380, eng1_native_code_target_00f3b0 }, /* record 37; RVA 0x586e8 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 38; RVA 0x586f0 */
     { eng1_native_code_target_001e00, eng1_native_code_target_001e30 }, /* record 39; RVA 0x586f8 */
-    { eng1_native_code_target_01bca0, eng1_empty_c720 }, /* record 40; RVA 0x58700 */
+    { eng1_native_code_target_001bca0, eng1_empty_c720 }, /* record 40; RVA 0x58700 */
     { eng1_native_code_target_01fea0, eng1_native_code_target_01ff50 }, /* record 41; RVA 0x58708 */
     { initialize_low_backdrop, eng1_empty_22180 }, /* record 42; RVA 0x58710 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 43; RVA 0x58718 */
@@ -1701,7 +1704,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_059de8[52] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x59de8 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x59df0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x59df8 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x59e00 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x59e00 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x59e08 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x59e10 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x59e18 */
@@ -1715,7 +1718,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_059de8[52] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x59e58 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x59e60 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x59e68 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x59e70 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x59e70 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x59e78 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x59e80 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x59e88 */
@@ -1757,7 +1760,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_062a60[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x62a60 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x62a68 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x62a70 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x62a78 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x62a78 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x62a80 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x62a88 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x62a90 */
@@ -1771,7 +1774,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_062a60[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x62ad0 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x62ad8 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x62ae0 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x62ae8 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x62ae8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x62af0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x62af8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x62b00 */
@@ -1801,7 +1804,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_06af60[46] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 0; RVA 0x6af60 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* record 1; RVA 0x6af68 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 2; RVA 0x6af70 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* record 3; RVA 0x6af78 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* record 3; RVA 0x6af78 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* record 4; RVA 0x6af80 */
     { set_mode_13c90, eng1_empty_c720 }, /* record 5; RVA 0x6af88 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 6; RVA 0x6af90 */
@@ -1815,7 +1818,7 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_06af60[46] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 14; RVA 0x6afd0 */
     { eng1_empty_c720, eng1_empty_c720 }, /* record 15; RVA 0x6afd8 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* record 16; RVA 0x6afe0 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* record 17; RVA 0x6afe8 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* record 17; RVA 0x6afe8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 18; RVA 0x6aff0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 19; RVA 0x6aff8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* record 20; RVA 0x6b000 */
@@ -1839,11 +1842,11 @@ Eng1FrameFactoryPair8 g_eng1_callback_record_prefix_06af60[46] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* record 38; RVA 0x6b090 */
     { eng1_native_code_target_001e00, eng1_native_code_target_001e30 }, /* record 39; RVA 0x6b098 */
     { 0, 0 }, /* record 40; RVA 0x6b0a0 */
-    { eng1_native_code_target_045930, eng1_native_code_target_045960 }, /* record 41; RVA 0x6b0a8 */
-    { eng1_native_code_target_045cc0, eng1_native_code_target_045d50 }, /* record 42; RVA 0x6b0b0 */
+    { eng1_45930, eng1_45960 }, /* record 41; RVA 0x6b0a8 */
+    { eng1_45cc0, eng1_45d50 }, /* record 42; RVA 0x6b0b0 */
     { eng1_native_code_target_046230, eng1_native_code_target_046320 }, /* record 43; RVA 0x6b0b8 */
     { set_flags_461d0, eng1_native_code_target_0461f0 }, /* record 44; RVA 0x6b0c0 */
-    { set_flags_459e0, eng1_native_code_target_045a00 }, /* record 45; RVA 0x6b0c8 */
+    { set_flags_459e0, eng1_45a00 }, /* record 45; RVA 0x6b0c8 */
 };
 /* callback8_field_02c: 46 complete records; native span 0x6af60..0x6b0d0; 2 null pointer cells. */
 

@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "scope": "Typed first-party initialized minimum prefixes; no function/strict acceptance, original C declarations/TU identity, total capacity or runtime completeness claim.",
+  "oracle": {
+    "path": "assets/pc/HERCULES/ENG1.DLL",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "prerequisite": "Successful stock replay of the unchanged queued u2 round1 package in a private virtual checkout; round2 owner review pins its deterministic12ef0 descendant. Canonical and queued package not modified.",
+  "owners": [
+    {
+      "source": "src/eng1/lift_pose_52e70_data.c",
+      "symbol": "_g_lift_rows_52e70",
+      "rva": 339568,
+      "size": 600,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "e1ada90507bf30f3dbfc09e16583d16b94b6cb050d4495dc5005aa1556284af1",
+      "extent_evidence": "Native 14b30..14b95 scales unsigned WORD pose by10 and reads all five WORDs. Existing script_54558_owner.c stream545e0 supplies -49,59 at native54634, and15d00 stores its operand to6ef98. Thus row59 ends530c8:60 complete records. Leave530c8..530d8 unowned; dA owns530d8 and52c08. No index60/capacity claim."
+    },
+    {
+      "source": "src/eng1/player_alpha_cycle_data.c",
+      "symbol": "_g_eng1_alpha_552a8",
+      "rva": 348840,
+      "size": 32,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "111a9c75c47fdb0353c72b4482e0a393da8b010cc9772b5452a6509fc98c0733",
+      "extent_evidence": "Native15950..15966 masks the counter by15 then reads one WORD at552a8+2*index. Exact16-entry/32-byte read footprint;552c8..552d0 excluded."
+    },
+    {
+      "source": "src/eng1/player_alpha_stream_data.c",
+      "symbol": "_g_eng1_alpha_552d0",
+      "rva": 348880,
+      "size": 58,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "9e847a0c210e7d100e066a6f5531e2d04b44e90c3dd2ebf0bf1da646d0fa1d96",
+      "extent_evidence": "Native15c74..15cf1 reads a WORD with u16 cursor and increments it; zero calls15670(reset cursor/lifetime),254 consumes the next WORD and changes flags. Starting at reset0, native contents reach24 descending opacity values, two254/224 pairs, then zero at index28. Prefix29 WORDs ends5530a; gap to55310 excluded."
+    },
+    {
+      "source": "src/eng1/player_sequence_data.c",
+      "symbol": "_g_eng1_sequence_551e8",
+      "rva": 348648,
+      "size": 84,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "899a8fd4318f13b5e80fa4db0aae9dca357601efb2df02cdc4751e1ef51340ea",
+      "extent_evidence": "Native15d00 opcode-38 initializes6ef90=1. Native159a6..159d9 increments its WORD, reads DWORD sequence[index], and clears the counter on zero. From index2, zero first occurs at index20. Prefix21 DWORDs ends5523c;5523c..55240 excluded. Values are signed16.16 displacements, no array capacity claim."
+    },
+    {
+      "source": "src/eng1/weapon_timers_data.c",
+      "symbol": "_g_weapon_timers_55320",
+      "rva": 348960,
+      "size": 10,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "17bdc9851e96fd4cd5bcf32297226ea15392690f6f5c231a182cc527be5edc1b",
+      "extent_evidence": "Native15900 and37d9c load signed WORD timer indexed by signed weapon byte. Native12040 cycles the selected weapon within0..4; context energy has separately evidenced six slots, which does not establish six timer slots. Five accessed WORDs establish10 bytes through5532a. Exclude native value5 at5532a and later gap; do not extend merely to satisfy a fingerprint threshold."
+    },
+    {
+      "source": "src/eng1/setup_shared_state.c",
+      "symbol": "_g_eng1_setup_categories_55278",
+      "rva": 348792,
+      "size": 48,
+      "flags": [
+        "/O2"
+      ],
+      "source_sha256": "dfe3d7cba4d338a55f429e9afcead08f14dc61f9d44ffd6c644980e0e2317a20",
+      "extent_evidence": "Native15535..1554b reads signed level*4+55278. Original12-entry level metadata and12-record descriptor root5a690 include level11 (non-null +12 pointer); its byte is552a4. The established four-byte record stride and next independently identified alpha root552a8 bound twelve complete records. Extend the existing sole nine-row owner by three native-zero records; no higher level/capacity claim."
+    }
+  ],
+  "native_windows": [
+    {
+      "rva": "0x14b0c",
+      "size": 57,
+      "sha256": "7f6b3bd4e73028fb922dac77f191998f6dd684a5ea887fc44c988ed103ef48d7"
+    },
+    {
+      "rva": "0x14b52",
+      "size": 67,
+      "sha256": "ba73ef859bc4b94a63d3150a99eda23c42927588fbbc089f2a220df4bd8da171"
+    },
+    {
+      "rva": "0x15535",
+      "size": 25,
+      "sha256": "aabaced96f3fd943ac406853ad7639ebc6f0473c0f7bd7714a1086219bab5cd5"
+    },
+    {
+      "rva": "0x15950",
+      "size": 26,
+      "sha256": "5e3967e60fc27be2f39dfdc3570dfddd5a8cd851a13b3989df4f2107cce552c8"
+    },
+    {
+      "rva": "0x159a6",
+      "size": 51,
+      "sha256": "d3f3e670da98e0d821f7252049d82fd350ca86af4893954982083c83215a975c"
+    },
+    {
+      "rva": "0x15c74",
+      "size": 125,
+      "sha256": "9299bcaa08616c3afa0cf901ff8973dac7732fa83cca9f8a2d7b501ffd09d6da"
+    },
+    {
+      "rva": "0x158e6",
+      "size": 41,
+      "sha256": "20694f4f92ee904a78f3ef90d1f6bd5be210c6d553d05b5113cdddc4a009b6c3"
+    },
+    {
+      "rva": "0x12157",
+      "size": 136,
+      "sha256": "dd0941a80a5d5e021c059a9b167a5085db0689d7d95a7f886fc397a8f64999e1"
+    },
+    {
+      "rva": "0x54624",
+      "size": 36,
+      "sha256": "286f8df716099be4cd8f1c19b0ea870d866d150fa827482c8d9875dfff506a7e"
+    },
+    {
+      "rva": "0x545e0",
+      "size": 104,
+      "sha256": "8a5672223b3858c4eeded3c3f6a443d01399f0e169dc64bdc78740cfb5d085ce"
+    }
+  ],
+  "references": [
+    {
+      "rva": "0x120f2",
+      "instruction": "mov bp, word ptr [eax*2 + 0x10055330]",
+      "bytes": "668b2c4530530510"
+    },
+    {
+      "rva": "0x121ed",
+      "instruction": "mov si, word ptr [eax*2 + 0x10055310]",
+      "bytes": "668b344510530510"
+    },
+    {
+      "rva": "0x14822",
+      "instruction": "movsx eax, word ptr [0x10052e76]",
+      "bytes": "0fbf05762e0510"
+    },
+    {
+      "rva": "0x1488d",
+      "instruction": "movsx edx, word ptr [0x10052e76]",
+      "bytes": "0fbf15762e0510"
+    },
+    {
+      "rva": "0x1498b",
+      "instruction": "movsx edx, word ptr [0x10052e76]",
+      "bytes": "0fbf15762e0510"
+    },
+    {
+      "rva": "0x149e9",
+      "instruction": "movsx ecx, word ptr [0x10052e76]",
+      "bytes": "0fbf0d762e0510"
+    },
+    {
+      "rva": "0x149fa",
+      "instruction": "movsx edx, word ptr [0x10052e76]",
+      "bytes": "0fbf15762e0510"
+    },
+    {
+      "rva": "0x14af2",
+      "instruction": "movsx eax, word ptr [0x10052e76]",
+      "bytes": "0fbf05762e0510"
+    },
+    {
+      "rva": "0x14b12",
+      "instruction": "movsx edi, word ptr [0x10052e70]",
+      "bytes": "0fbf3d702e0510"
+    },
+    {
+      "rva": "0x14b21",
+      "instruction": "movsx edi, word ptr [0x10052e72]",
+      "bytes": "0fbf3d722e0510"
+    },
+    {
+      "rva": "0x14b33",
+      "instruction": "movsx eax, word ptr [ecx*2 + 0x10052e72]",
+      "bytes": "0fbf044d722e0510"
+    },
+    {
+      "rva": "0x14b3b",
+      "instruction": "movsx ecx, word ptr [0x10052e76]",
+      "bytes": "0fbf0d762e0510"
+    },
+    {
+      "rva": "0x14b5d",
+      "instruction": "mov ax, word ptr [edx*2 + 0x10052e74]",
+      "bytes": "668b0455742e0510"
+    },
+    {
+      "rva": "0x14b76",
+      "instruction": "mov dx, word ptr [ecx*2 + 0x10052e76]",
+      "bytes": "668b144d762e0510"
+    },
+    {
+      "rva": "0x14b8d",
+      "instruction": "mov cx, word ptr [eax*2 + 0x10052e78]",
+      "bytes": "668b0c45782e0510"
+    },
+    {
+      "rva": "0x14bb8",
+      "instruction": "movsx edx, word ptr [eax*2 + 0x10052e70]",
+      "bytes": "0fbf1445702e0510"
+    },
+    {
+      "rva": "0x14bf2",
+      "instruction": "movsx eax, word ptr [edx*2 + 0x10052e70]",
+      "bytes": "0fbf0455702e0510"
+    },
+    {
+      "rva": "0x15544",
+      "instruction": "mov al, byte ptr [edx*4 + 0x10055278]",
+      "bytes": "8a049578520510"
+    },
+    {
+      "rva": "0x15900",
+      "instruction": "movsx esi, word ptr [eax*2 + 0x10055320]",
+      "bytes": "0fbf344520530510"
+    },
+    {
+      "rva": "0x1595e",
+      "instruction": "mov cx, word ptr [eax*2 + 0x100552a8]",
+      "bytes": "668b0c45a8520510"
+    },
+    {
+      "rva": "0x159c2",
+      "instruction": "mov eax, dword ptr [edx*4 + 0x100551e8]",
+      "bytes": "8b0495e8510510"
+    },
+    {
+      "rva": "0x15c85",
+      "instruction": "mov dx, word ptr [ecx*2 + 0x100552d0]",
+      "bytes": "668b144dd0520510"
+    },
+    {
+      "rva": "0x15cc8",
+      "instruction": "mov cx, word ptr [edx*2 + 0x100552d0]",
+      "bytes": "668b0c55d0520510"
+    },
+    {
+      "rva": "0x17e45",
+      "instruction": "movsx eax, word ptr [edx*4 + 0x10055240]",
+      "bytes": "0fbf049540520510"
+    },
+    {
+      "rva": "0x17e99",
+      "instruction": "movsx eax, word ptr [edx*4 + 0x10055242]",
+      "bytes": "0fbf049542520510"
+    },
+    {
+      "rva": "0x37d9c",
+      "instruction": "movsx ecx, word ptr [eax*2 + 0x10055320]",
+      "bytes": "0fbf0c4520530510"
+    }
+  ],
+  "secondary_type_evidence": {
+    "path": "evidence/psx_ov10_sym_types_2026_11_25.h",
+    "sha256": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908",
+    "scope": "NStype FadeLevel at0x4a is unsigned short, agreeing with PC alpha stores. Pose widths/signs come from PC loads; no PSX LiftRow name or array bound inferred."
+  },
+  "existing_script_owner": {
+    "path": "src/eng1/script_54558_owner.c",
+    "sha256": "15bd5ca04d1b451f1b9547aa369c46637ae05979de5e1e38822ea034212ae6f2"
+  },
+  "ownership": "Pose is a data-only companion to the native pickup/lift unit12620, whose14790/14850 clients bracket this family. Category extends setup_shared_state, its existing sole owner. Alpha, sequence and weapon timers are data-only companions of setup/simulation15780 and player379e0. Native .data order is supporting context, not proof of an original TU.",
+  "placement": {
+    "scope": "Complete fresh compiled data contributions and minimum witnessed extents; no function acceptance or original object-end claim.",
+    "toolchain": "msvc5_rtm",
+    "compiler_calls": 6,
+    "owners": [
+      {
+        "source": "src/eng1/lift_pose_52e70_data.c",
+        "symbol": "_g_lift_rows_52e70",
+        "rva": 339568,
+        "size": 600,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "e1ada90507bf30f3dbfc09e16583d16b94b6cb050d4495dc5005aa1556284af1",
+        "object_sha256": "143c7e824b89c9a898270126a54011de4add07dfaee8d49e5d60d070449d610e",
+        "payload_sha256": "0b5dd74955eef63a36a45740823d63fb6bd0fc2f2e9d720822795c767b3733fe",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "comdat": false,
+          "size": 600,
+          "alignment": 8,
+          "base_rva": 339568,
+          "native_section": ".data",
+          "compared_bytes": 600,
+          "nonzero_bytes": 232,
+          "relocations": [],
+          "contribution_sha256": "0b5dd74955eef63a36a45740823d63fb6bd0fc2f2e9d720822795c767b3733fe",
+          "symbols": {
+            "_g_lift_rows_52e70": {
+              "offset": 0,
+              "rva": 339568,
+              "size": 600,
+              "extent_kind": "allocation-interval",
+              "sha256": "0b5dd74955eef63a36a45740823d63fb6bd0fc2f2e9d720822795c767b3733fe",
+              "relocated_fields": []
+            }
+          },
+          "aliases": []
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 598 refused",
+          "owner extent 602 refused",
+          "shifted native payload differs"
+        ],
+        "independent_start_anchor": {
+          "identity_rva": 84754,
+          "field": 84757,
+          "form": "direct",
+          "mnemonic": "movsx",
+          "width": 2
+        }
+      },
+      {
+        "source": "src/eng1/player_alpha_cycle_data.c",
+        "symbol": "_g_eng1_alpha_552a8",
+        "rva": 348840,
+        "size": 32,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "111a9c75c47fdb0353c72b4482e0a393da8b010cc9772b5452a6509fc98c0733",
+        "object_sha256": "72c60aa85fdfc2a7bf3bfacf191a163cae3002d15a4304f360715d62e08aaeb1",
+        "payload_sha256": "8450b167527f425f53eb9ed0be8710a5ea1a16f4d1fdb21fb840fa9a741f03e2",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "comdat": false,
+          "size": 32,
+          "alignment": 8,
+          "base_rva": 348840,
+          "native_section": ".data",
+          "compared_bytes": 32,
+          "nonzero_bytes": 16,
+          "relocations": [],
+          "contribution_sha256": "8450b167527f425f53eb9ed0be8710a5ea1a16f4d1fdb21fb840fa9a741f03e2",
+          "symbols": {
+            "_g_eng1_alpha_552a8": {
+              "offset": 0,
+              "rva": 348840,
+              "size": 32,
+              "extent_kind": "allocation-interval",
+              "sha256": "8450b167527f425f53eb9ed0be8710a5ea1a16f4d1fdb21fb840fa9a741f03e2",
+              "relocated_fields": []
+            }
+          },
+          "aliases": []
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 30 refused",
+          "owner extent 34 refused",
+          "shifted native payload differs"
+        ],
+        "file_data_owner_anchor_limit": "Native roots are indexed displacements: full file-data-owner-v1 start-anchor gate is unsupported. No acceptance requested."
+      },
+      {
+        "source": "src/eng1/player_alpha_stream_data.c",
+        "symbol": "_g_eng1_alpha_552d0",
+        "rva": 348880,
+        "size": 58,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "9e847a0c210e7d100e066a6f5531e2d04b44e90c3dd2ebf0bf1da646d0fa1d96",
+        "object_sha256": "0c91b19b1912f01891366056483b48c80fe1ae7d1566f1e1bd2773a08440219f",
+        "payload_sha256": "d0803ec3dbc2ff92953d44d6179bce54704704c4de59194fe7e0c6fef503fc7c",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "comdat": false,
+          "size": 58,
+          "alignment": 8,
+          "base_rva": 348880,
+          "native_section": ".data",
+          "compared_bytes": 58,
+          "nonzero_bytes": 28,
+          "relocations": [],
+          "contribution_sha256": "d0803ec3dbc2ff92953d44d6179bce54704704c4de59194fe7e0c6fef503fc7c",
+          "symbols": {
+            "_g_eng1_alpha_552d0": {
+              "offset": 0,
+              "rva": 348880,
+              "size": 58,
+              "extent_kind": "allocation-interval",
+              "sha256": "d0803ec3dbc2ff92953d44d6179bce54704704c4de59194fe7e0c6fef503fc7c",
+              "relocated_fields": []
+            }
+          },
+          "aliases": []
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 56 refused",
+          "owner extent 60 refused",
+          "shifted native payload differs"
+        ],
+        "file_data_owner_anchor_limit": "Native roots are indexed displacements: full file-data-owner-v1 start-anchor gate is unsupported. No acceptance requested."
+      },
+      {
+        "source": "src/eng1/player_sequence_data.c",
+        "symbol": "_g_eng1_sequence_551e8",
+        "rva": 348648,
+        "size": 84,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "899a8fd4318f13b5e80fa4db0aae9dca357601efb2df02cdc4751e1ef51340ea",
+        "object_sha256": "6e61d716ba8bfc21c9584af6bb6cda28cbe22d376ca187be6081f44113b40369",
+        "payload_sha256": "0dd4fcb93acc530d5d7aeaf933b1e5642ec7307ce1cb9db1786941537a8a3de1",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "comdat": false,
+          "size": 84,
+          "alignment": 8,
+          "base_rva": 348648,
+          "native_section": ".data",
+          "compared_bytes": 84,
+          "nonzero_bytes": 30,
+          "relocations": [],
+          "contribution_sha256": "0dd4fcb93acc530d5d7aeaf933b1e5642ec7307ce1cb9db1786941537a8a3de1",
+          "symbols": {
+            "_g_eng1_sequence_551e8": {
+              "offset": 0,
+              "rva": 348648,
+              "size": 84,
+              "extent_kind": "allocation-interval",
+              "sha256": "0dd4fcb93acc530d5d7aeaf933b1e5642ec7307ce1cb9db1786941537a8a3de1",
+              "relocated_fields": []
+            }
+          },
+          "aliases": []
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 82 refused",
+          "owner extent 86 refused",
+          "shifted native payload differs"
+        ],
+        "file_data_owner_anchor_limit": "Native roots are indexed displacements: full file-data-owner-v1 start-anchor gate is unsupported. No acceptance requested."
+      },
+      {
+        "source": "src/eng1/weapon_timers_data.c",
+        "symbol": "_g_weapon_timers_55320",
+        "rva": 348960,
+        "size": 10,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "17bdc9851e96fd4cd5bcf32297226ea15392690f6f5c231a182cc527be5edc1b",
+        "object_sha256": "da98488f893467a6764b52d797dc5db0584e41d74ecd182d3cc847c780948c3a",
+        "payload_sha256": "28c5d5a6fa660952ab514548fe80f405e50c111f67269fa4bdfac501db3d7a7e",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "size": 10,
+          "rejected": "Too little compared content to identify a placement",
+          "symbols": [
+            "_g_weapon_timers_55320"
+          ],
+          "diagnostic_exact_payload_hits": [
+            348960
+          ]
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 8 refused",
+          "owner extent 12 refused",
+          "shifted native payload differs"
+        ],
+        "file_data_owner_anchor_limit": "Native roots are indexed displacements: full file-data-owner-v1 start-anchor gate is unsupported. No acceptance requested."
+      },
+      {
+        "source": "src/eng1/setup_shared_state.c",
+        "symbol": "_g_eng1_setup_categories_55278",
+        "rva": 348792,
+        "size": 48,
+        "flags": [
+          "/O2"
+        ],
+        "source_sha256": "dfe3d7cba4d338a55f429e9afcead08f14dc61f9d44ffd6c644980e0e2317a20",
+        "object_sha256": "f65a5b9d160a0a4fa26de80767c66370f3a8e616f7ca82982a8c70c0f45a057c",
+        "payload_sha256": "53b13e3c6c21d5edf0e41ed97e9b9211e3a9ef14b61f5b976c438c87f83dfb2e",
+        "placement": {
+          "profile": "data-contribution-v1",
+          "section": 2,
+          "name": ".data",
+          "comdat": false,
+          "size": 48,
+          "alignment": 8,
+          "base_rva": 348792,
+          "native_section": ".data",
+          "compared_bytes": 48,
+          "nonzero_bytes": 7,
+          "relocations": [],
+          "contribution_sha256": "53b13e3c6c21d5edf0e41ed97e9b9211e3a9ef14b61f5b976c438c87f83dfb2e",
+          "symbols": {
+            "_g_eng1_setup_categories_55278": {
+              "offset": 0,
+              "rva": 348792,
+              "size": 48,
+              "extent_kind": "allocation-interval",
+              "sha256": "53b13e3c6c21d5edf0e41ed97e9b9211e3a9ef14b61f5b976c438c87f83dfb2e",
+              "relocated_fields": []
+            }
+          },
+          "aliases": []
+        },
+        "file_data_owner_storage": "complete strong initialized object; last in section; no code",
+        "controls": [
+          "owner extent 46 refused",
+          "owner extent 50 refused",
+          "shifted native payload differs"
+        ],
+        "file_data_owner_anchor_limit": "Native roots are indexed displacements: full file-data-owner-v1 start-anchor gate is unsupported. No acceptance requested."
+      }
+    ]
+  },
+  "boundaries": [
+    "Five contributions pass stock complete-contribution unique placement. Timer10-byte footprint is below its four-nonzero-byte fingerprint threshold; complete compiled storage and native bytes match, exact payload occurs once, original indexed HIGHLOW operands independently identify its root.",
+    "All owners pass file_data_owner complete storage/native-section checks; only pose has a supported independent direct start anchor. Full file-data-owner-v1 reference binding is not claimed for indexed-only roots.",
+    "CATEGORY/source header12 preserves all204 fresh function contributions and relocation inventories across13 units; no function status changes. Source presence and selected build activation are separate; selection.json accompanies the package as in dA/d4."
+  ]
+}

@@ -506,7 +506,7 @@ int eng3_1eaf0(Actor *p)
 
 int eng3_1ec20(Actor *p)
 {
-    short dx, dz, dy;
+    short dz, dy, dx;
     long r;
 
     dy = (short)((p->y - p->prev_y) >> 16);

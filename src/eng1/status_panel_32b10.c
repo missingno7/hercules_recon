@@ -92,12 +92,11 @@ typedef struct PanelState {          /* 0x70820, 0x1c bytes */
     short x_18;
     short y_1a;
 } PanelState;
-extern PanelState g_panel_70820;
+extern unsigned char g_cold_start_state_bytes_70820[0x1c];
 extern int g_context_sequence_index;
 extern unsigned char g_frame_coordinate_prefix_5dd80[][2];
 extern unsigned long g_frame_color_state_prefix_6ffc8[2];   /* two semi-transparent pass colours */
 extern unsigned short g_frame_global_6ffd0;     /* fade level */
-extern char g_panel_prefix_6ffc0[];
 extern char *g_panel_file_4da18;
 extern Rect16 g_stpanel1_upload_rectangle_words;
 
@@ -119,21 +118,21 @@ void dispatch_local_32b10(void)
 {
     void *buffer;
 
-    g_panel_70820.shown_04 = 0xffff;
-    g_panel_70820.shown_06 = 0xffff;
-    g_panel_70820.x_18 = 0xd0;
-    g_panel_70820.y_1a = 0xd0;
-    g_panel_70820.rate_08 = 2;
-    g_panel_70820.rate_0a = 2;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = 0xffff;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = 0xffff;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 = 0xd0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a = 0xd0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08 = 2;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a = 2;
     buffer = 0;
-    g_panel_70820.value_00 = 0;
-    g_panel_70820.value_02 = 0;
-    g_panel_70820.level_10 = 0;
-    g_panel_70820.target_12 = 0;
-    g_panel_70820.mode_14 = 0;
-    g_panel_70820.rate_09 = 3;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 = 0;
+    (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09 = 3;
     title_0c450(&buffer, 0x21000, 0);
-    title_0c3f0(g_panel_prefix_6ffc0, g_panel_file_4da18, buffer, 0x21000);
+    title_0c3f0("", g_panel_file_4da18, buffer, 0x21000);
     title_0c890(&g_stpanel1_upload_rectangle_words, buffer);
     title_0c6d0(0);
     title_0c330(buffer);
@@ -161,40 +160,40 @@ void dispatch_local_32bd0(void)
         }
     }
     if (g_engine_interface.context_004->paused_004 == 0) {
-        for (i = 0; i < g_panel_70820.rate_08; i++) {
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_08; i++) {
             if (g_engine_interface.context_004->value_022 < g_engine_interface.context_004->target_024) {
                 g_engine_interface.context_004->value_022++;
             } else if (g_engine_interface.context_004->value_022 > g_engine_interface.context_004->target_024) {
                 g_engine_interface.context_004->value_022--;
             }
         }
-        for (i = 0; i < g_panel_70820.rate_09; i++) {
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_09; i++) {
             if (g_engine_interface.context_004->value_020 < g_engine_interface.context_004->target_01e) {
                 g_engine_interface.context_004->value_020++;
             } else if (g_engine_interface.context_004->value_020 > g_engine_interface.context_004->target_01e) {
                 g_engine_interface.context_004->value_020--;
             }
         }
-        for (i = 0; i < g_panel_70820.rate_0a; i++) {
-            if (g_panel_70820.level_10 < g_panel_70820.target_12) {
-                g_panel_70820.level_10++;
-            } else if (g_panel_70820.level_10 > g_panel_70820.target_12) {
-                g_panel_70820.level_10--;
+        for (i = 0; i < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).rate_0a; i++) {
+            if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 < (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10++;
+            } else if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 > (*(PanelState *)(void *)g_cold_start_state_bytes_70820).target_12) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10--;
             }
         }
     }
     rect.w = 0xc;
     rect.h = 0x18;
-    if (g_panel_70820.value_00 != g_panel_70820.shown_04) {
-        g_panel_70820.shown_04 = g_panel_70820.value_00;
-        rect.x = g_frame_coordinate_prefix_5dd80[g_panel_70820.value_00][0] * 12;
-        rect.y = g_frame_coordinate_prefix_5dd80[g_panel_70820.value_00][1] * 24 + 0x238;
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04) {
+        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00;
+        rect.x = g_frame_coordinate_prefix_5dd80[(*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[(*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0, 0x238);
     }
-    if (g_panel_70820.value_02 != g_panel_70820.shown_06) {
-        g_panel_70820.shown_06 = g_panel_70820.value_02;
-        rect.x = g_frame_coordinate_prefix_5dd80[g_panel_70820.value_02][0] * 12;
-        rect.y = g_frame_coordinate_prefix_5dd80[g_panel_70820.value_02][1] * 24 + 0x238;
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06) {
+        (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02;
+        rect.x = g_frame_coordinate_prefix_5dd80[(*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[(*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0xc, 0x238);
     }
     height = g_engine_interface.context_004->value_020 * 146 / 256;
@@ -209,12 +208,12 @@ void dispatch_local_32bd0(void)
     } else if (level > height - 1) {
         level = height - 1;
     }
-    if (g_panel_70820.flash_0c != 0) {
-        t = 18 - ((g_panel_70820.flash_0c * 18) >> 8);
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c != 0) {
+        t = 18 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0c * 18) >> 8);
         dispatch_local_33620(0x116, t + 0x15, 0xc8, t, 0x18, 18 - t, 1);
     }
-    if (g_panel_70820.flash_0e != 0) {
-        t = 20 - ((g_panel_70820.flash_0e * 20) >> 8);
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e != 0) {
+        t = 20 - (((*(PanelState *)(void *)g_cold_start_state_bytes_70820).flash_0e * 20) >> 8);
         dispatch_local_33620(0x3f, t + 0x25, 0xd0, t + 0x12, 0x18, 20 - t, 1);
     }
     dispatch_local_33620(0xec, 0x14, 0x88, 0, 0x40, 0x1f, 0);
@@ -249,45 +248,45 @@ void dispatch_local_32bd0(void)
     if (w > 0) {
         dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, w, 6, 1);
     }
-    if (g_panel_70820.mode_14 != 0) {
-        if (g_panel_70820.mode_14 == 2) {
-            if (g_panel_70820.fade_16 < 0) {
-                g_panel_70820.fade_16 = 0;
-            } else if (g_panel_70820.fade_16 > 0x80) {
-                g_panel_70820.fade_16 = 0x80;
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 != 0) {
+        if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
+            if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 < 0) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 = 0;
+            } else if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 > 0x80) {
+                (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16 = 0x80;
             }
-            g_frame_global_6ffd0 = g_panel_70820.fade_16;
+            g_frame_global_6ffd0 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).fade_16;
             c = 0x80 - (0x80 - g_frame_global_6ffd0) * (0x80 - g_frame_global_6ffd0) / 0x80;
             g_frame_color_state_prefix_6ffc8[0] = ((c << 8 | c) << 8) | c;
             c = g_frame_global_6ffd0 * g_frame_global_6ffd0 / 0x80;
             g_frame_color_state_prefix_6ffc8[1] = ((c << 8 | c) << 8) | c;
         }
-        t = g_panel_70820.level_10 * 64 / 256;
+        t = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).level_10 * 64 / 256;
         if (t < 0) {
             t = 0;
         } else if (t > 0x3f) {
             t = 0x3f;
         }
-        dispatch_local_33420(g_panel_70820.x_18 - 0x14, g_panel_70820.y_1a, 0xa0, 0x50, 0x24, 0x10, 0);
-        dispatch_local_33420(g_panel_70820.x_18 + 0x30, g_panel_70820.y_1a, 0xc8, 0x50, 0x24, 0x10, 0);
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 - 0x14, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xa0, 0x50, 0x24, 0x10, 0);
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + 0x30, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a, 0xc8, 0x50, 0x24, 0x10, 0);
         for (i = 0; i < 0x40; i += 0x40) {
-            dispatch_local_33420(g_panel_70820.x_18 + i, g_panel_70820.y_1a + 3, 0x18, 0x28, 0x40, 0xd, 0);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 3, 0x18, 0x28, 0x40, 0xd, 0);
         }
         r = t % 24;
         q = t / 24;
         for (i = 0; i < q; i++) {
-            dispatch_local_33420(g_panel_70820.x_18 + i * 24, g_panel_70820.y_1a + 6, 0, 0x28, 0x18, 6, 1);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, 0x18, 6, 1);
         }
-        dispatch_local_33420(g_panel_70820.x_18 + i * 24, g_panel_70820.y_1a + 6, 0, 0x28, r, 6, 1);
-        dispatch_local_33420(g_panel_70820.x_18 + t, g_panel_70820.y_1a + 6, r, 0x30, 0x18 - r, 6, 1);
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, r, 6, 1);
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, r, 0x30, 0x18 - r, 6, 1);
         start = (q + 1) * 24;
         k = (0x40 - t - (0x18 - r)) / 24;
         for (i = 0; i < k; i++) {
-            dispatch_local_33420(g_panel_70820.x_18 + start + i * 24, g_panel_70820.y_1a + 6, 0, 0x30, 0x18, 6, 1);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + start + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, 0x18, 6, 1);
         }
         w = 0x40 - start - i * 24;
         if (w > 0) {
-            dispatch_local_33420(g_panel_70820.x_18 + start + i * 24, g_panel_70820.y_1a + 6, 0, 0x30, w, 6, 1);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + start + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, w, 6, 1);
         }
     }
     dispatch_local_1f40();
@@ -310,7 +309,7 @@ void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w,
 
     p = (PanelQuad *)g_frame_global_73484;
     blend = 0;
-    if (g_panel_70820.mode_14 == 2) {
+    if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
         if (g_frame_global_6ffd0 == 0) {
             return;
         }

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "work/discs/pc_install/HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "evidence/exe_host_iface_bindings_2026_10_26.json": "8ddcb416efcabb7416b65f34f55d985060bfd9dc3d438d5bfd752a8953110fa5",
+    "evidence/engine_interface_binding.json": "14d9953831bf8788a7f44eb170806de745d1275dc0a7bdd1f7e6d4d5714fdc3f",
+    "evidence/host_interface_provider_audit_2026_10_11.json": "d8446ddc44263f3d4d4d916dbff20cdcd03767d4dab5b15411c62580c7860d3d",
+    "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "evidence/exe_host_interface_review_2026_10_26.json": "110ad4a6019cf2f8292d6de7d0bb606eb4a283bdac81dc7fe4c8c4b3e7c127a5",
+    "evidence/s1r4_entry_interface_callbacks_766399e0014e92.txt": "766399e0014e9209c675437648ec514c1b806d4c953f517fe58b53f27e53a281",
+    "evidence/s1r4_entry_host_libsnd_0bf20_554112268f3477.txt": "554112268f34771b0818291c24115006290d90fe617e559dabe19b6c95fc9438",
+    "evidence/source_layout_2026_10_25/context_9d3222369d7d_cbf2b6df6980.json": "6fddd0b4428105eed29dd1e89ac082a2ab876eac71071700d5c38fffeb643489",
+    "evidence/s1r4_reference_review_2026_12_01.json": "a4cf0061ae84ee0d99bb15ed0b9572362b3db9d348578f84f6271ae45f6d95c6"
+  },
+  "function_identities": {
+    "exe.empty_host_callback": {
+      "source": "src/pc/interface_callbacks.c",
+      "source_sha256": "766399e0014e9209c675437648ec514c1b806d4c953f517fe58b53f27e53a281",
+      "source_snapshot": "evidence/s1r4_entry_interface_callbacks_766399e0014e92.txt",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+      "ledger_status": "FUNCTION_MATCH",
+      "rva": 48688,
+      "size": 16,
+      "symbol": "_empty_host_callback",
+      "native_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca"
+    },
+    "exe.host_0c2b0": {
+      "source": "src/pc/host_libsnd_0bf20.c",
+      "source_sha256": "554112268f34771b0818291c24115006290d90fe617e559dabe19b6c95fc9438",
+      "source_snapshot": "evidence/s1r4_entry_host_libsnd_0bf20_554112268f3477.txt",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+      "ledger_status": "FUNCTION_MATCH_RELOCATED",
+      "rva": 49840,
+      "size": 16,
+      "symbol": "_host_0c2b0",
+      "native_sha256": "eed0d0f0641194015db0b0ba1c0002042d420e789311cc43e1fb4a643f8f6cda",
+      "accepted_proof": {
+        "bindings_path": "evidence/source_layout_2026_10_25/context_9d3222369d7d_cbf2b6df6980.json",
+        "bindings_sha256": "90a7bb55c45d733cb771d3c7cf02df23670d935c302cc5da51ac3591bf300254",
+        "compiled_sha256": "ba7d1522ead1d288cfb795c9d1f2bddb3fbcf76832ab6d74b38ba952d1c6a454"
+      }
+    }
+  },
+  "functions": {
+    "exe.host_015d0": {
+      "symbols": {
+        "_g_host_engine_interface": {
+          "kind": "data",
+          "rva": 221624,
+          "size": 1000,
+          "sha256": "52654fb050caa552b03c692bd3a1da0e700675bb50605394c8afb92595a039f8",
+          "evidence": [
+            "evidence/engine_interface_binding.json:source_table (complete 1000-byte native payload and static pointer cell at RVA 0x365a0)",
+            "evidence/host_interface_provider_audit_2026_10_11.json:table (file-backed initialized payload; base relocations absent)",
+            "src/shared/engine_interface.h:1000-byte physical EngineInterface view",
+            "evidence/exe_host_interface_review_2026_10_26.json:interface_storage; independent_native_review"
+          ],
+          "references": [
+            {
+              "offset": 1,
+              "type": 6,
+              "addend": 4
+            },
+            {
+              "offset": 37,
+              "type": 6,
+              "addend": 4
+            }
+          ]
+        },
+        "_empty_host_callback": {
+          "kind": "function",
+          "rva": 48688,
+          "size": 16,
+          "evidence": [
+            "function_identities:exe.empty_host_callback"
+          ],
+          "references": [
+            {
+              "offset": 31,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 50,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 58,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_host_0c2b0": {
+          "kind": "function",
+          "rva": 49840,
+          "size": 16,
+          "evidence": [
+            "function_identities:exe.host_0c2b0"
+          ],
+          "references": [
+            {
+              "offset": 23,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

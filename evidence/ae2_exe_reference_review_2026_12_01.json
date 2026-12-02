@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "EXE native CPropertyPage OnOK, keyboard message-map, and static host interface entry identities.",
+ "target": "work/discs/pc_install/HERCULES.EXE",
+ "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+ "evidence_files": {
+  "evidence/exe_mfc_runtime_review_2026_10_26.json": "613bfbf8eb432d6f09f467ef0abfdb29f6e138da51f753d0e6e250f21f817b6b",
+  "evidence/host_options_keyboard_recovery.json": "29b23c0ffcee178e41fb8bc6208ba9a898c616002e64a9a31029f54601186bc5",
+  "evidence/host_data_owners_2026_12_01.json": "9e14a992c235a874ef61c33f0f0f05de4af280e22f2ba2baac274b300bb680ca",
+  "evidence/host_interface_provider_audit_2026_10_11.json": "d8446ddc44263f3d4d4d916dbff20cdcd03767d4dab5b15411c62580c7860d3d",
+  "evidence/exe_host_iface_bindings_2026_10_26.json": "8ddcb416efcabb7416b65f34f55d985060bfd9dc3d438d5bfd752a8953110fa5",
+  "evidence/host_pool_layout.json": "4acb70f9eafe868779ec2b263d2855c33cfa155216399e70050e18e985640ec1",
+  "evidence/host_options_class_recovery.json": "336b2ae5657c0d5f2927a61f6f243db7d686341f8c72e705b19cc6094ebc0c45",
+  "evidence/dispapply_review_2026_10_27.json": "dacb10e752e527266b4d173b8dbdb5a671381eb91185a8ab1c328055aec72e34",
+  "evidence/opA_bindings_2026_10_30.json": "5473a273302da5305eaf8067c7d05f8a7670af055bdcdff2dfbe27268a9f8342",
+  "src/shared/registry_storage.c": "e9f7c60fd443f486260a622e2beb5cde2be2d7a500b2cd486afab6ccbe35eda7",
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\mfc\\lib\\nafxcw.lib": "5d9c3585552412a9b94a9a0b7c3a4208061a76d48a6c3283518bfe9f674c9e22"
+ },
+ "objects": {
+  "?OnOK@CPropertyPage@@UAEXXZ": {
+   "basis": "Two complete relocation-bound getters uniquely select the native CPropertyPage vftable at the pinned member's slot offsets. The OnOK slot gives the entry and the complete unrelocated member body agrees.",
+   "library_sha256": "5d9c3585552412a9b94a9a0b7c3a4208061a76d48a6c3283518bfe9f674c9e22",
+   "member": 121,
+   "member_sha256": "af9dcab86a429f70eceff3ed911ed474c2132924fd140d7b8e20197ffccb2510",
+   "native_vftable_rva": 195404,
+   "slots_checked": [
+    {
+     "symbol": "?GetRuntimeClass@CPropertyPage@@UBEPAUCRuntimeClass@@XZ",
+     "object_rva": 195320,
+     "function_rva": 178521,
+     "archive_slot": 4,
+     "native_sha256": "da7913b674b4f0b7c089da497ca804c6a9d46c2dbe3611502cbd9bd331ea4eb2"
+    },
+    {
+     "symbol": "?GetMessageMap@CPropertyPage@@MBEPBUAFX_MSGMAP@@XZ",
+     "object_rva": 195024,
+     "function_rva": 165751,
+     "archive_slot": 52,
+     "native_sha256": "49b0feedbe53aab791f35353036d49e93000d0e5e7fc0b2f11837f27502803b3"
+    }
+   ],
+   "on_ok_slot": 204,
+   "on_ok_rva": 166592,
+   "on_ok_size": 1,
+   "on_ok_native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+   "swapped_anchors_rejected": true,
+   "callers": {
+    "exe.options_game_ok_6390": {
+     "references": {
+      "_g_registry_config": [
+       {
+        "offset": 7,
+        "type": 6,
+        "addend": 12
+       },
+       {
+        "offset": 19,
+        "type": 6,
+        "addend": 24
+       }
+      ],
+      "?OnOK@CPropertyPage@@UAEXXZ": [
+       {
+        "offset": 24,
+        "type": 20,
+        "addend": 0
+       }
+      ]
+     },
+     "caller": "exe.options_game_ok_6390",
+     "complete_payload_sha256": null,
+     "source": "src/pc/host_options_sound_gameplay.cpp",
+     "source_sha256": "819c53405c0da3e8210eb4dc1b179386d942396ceec6e76ff7b7f2c2e8af4eb1"
+    },
+    "exe.options_sound_ok_103f0": {
+     "references": {
+      "_g_registry_config": [
+       {
+        "offset": 19,
+        "type": 6,
+        "addend": 14
+       },
+       {
+        "offset": 31,
+        "type": 6,
+        "addend": 13
+       },
+       {
+        "offset": 57,
+        "type": 6,
+        "addend": 16
+       }
+      ],
+      "__imp__SendMessageA@16": [
+       {
+        "offset": 44,
+        "type": 6,
+        "addend": 0
+       }
+      ],
+      "?OnOK@CPropertyPage@@UAEXXZ": [
+       {
+        "offset": 64,
+        "type": 20,
+        "addend": 0
+       }
+      ]
+     },
+     "caller": "exe.options_sound_ok_103f0",
+     "complete_payload_sha256": null,
+     "source": "src/pc/host_options_sound_gameplay.cpp",
+     "source_sha256": "819c53405c0da3e8210eb4dc1b179386d942396ceec6e76ff7b7f2c2e8af4eb1"
+    }
+   }
+  },
+  "?messageMap@CKeyboardPage@@1UAFX_MSGMAP@@B": {
+   "basis": "Unique native map selected by message keys, base-map chain and complete terminated entry table. Each encoded handler has a corresponding class and source message selector.",
+   "base": "?messageMap@CPropertyPage@@1UAFX_MSGMAP@@B",
+   "entries": "?_messageEntries@CKeyboardPage@@0PBUAFX_MSGMAP_ENTRY@@B",
+   "handlers": [
+    {
+     "symbol": "?OnRva_000092C0@CKeyboardPage@@QAEXXZ",
+     "id": "exe.options_keyboard_toggle_92c0",
+     "rva": 37568,
+     "size": 48,
+     "message": [
+      273,
+      0,
+      1060,
+      1060,
+      12
+     ],
+     "native_sha256": "93167b556ec7e3b6eb24bb2441203e07a1983f3ba1d1fc53252eb6bd1628d519"
+    },
+    {
+     "symbol": "??_9@$BNM@AE",
+     "id": null,
+     "rva": 37904,
+     "size": 8,
+     "message": [
+      273,
+      0,
+      1099,
+      1099,
+      12
+     ],
+     "native_sha256": "c7ebaf52efb0abbd742516e4a25ffcb0dd3fc67d8775fe49ece11c927f05ed11"
+    }
+   ],
+   "caller": "exe.options_CKeyboardPage_getmap_8dc0",
+   "complete_payload_sha256": "2d09e9325fe3d2fd6bee3b4d84698514a386f2f5fb65c52afc5e7158658954f1",
+   "source": "src/pc/host_options_classes.cpp",
+   "source_sha256": "daf4f0949f4f40415c310d1d24c426dd575ea23617754a8ed34a55d0f81df3aa"
+  },
+  "_compact_pool": {
+   "basis": "The independently reviewed initialized host interface table provides the named function entry at a fixed slot.",
+   "table_rva": 221624,
+   "table_sha256": "52654fb050caa552b03c692bd3a1da0e700675bb50605394c8afb92595a039f8",
+   "slot": 56,
+   "target_id": "exe.host_pool_compact_48a0",
+   "target_rva": 18592,
+   "target_size": 336,
+   "caller": "exe.host_pool_compact_wrapper_4890",
+   "complete_payload_sha256": null,
+   "source": "src/pc/host_pool_lifecycle_repaired.c",
+   "source_sha256": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2"
+  },
+  "_host_041a0": {
+   "basis": "The independently reviewed initialized host interface table provides the named function entry at a fixed slot.",
+   "table_rva": 221624,
+   "table_sha256": "52654fb050caa552b03c692bd3a1da0e700675bb50605394c8afb92595a039f8",
+   "slot": 132,
+   "target_id": "exe.host_041a0",
+   "target_rva": 16800,
+   "target_size": 160,
+   "caller": "exe.host_01f60",
+   "complete_payload_sha256": null,
+   "source": "src/pc/host_psx_shim_01bd0.c",
+   "source_sha256": "6cba0b43356f23c3b05492167776251a0ccf04555c4612521785552c0392d711"
+  }
+ }
+}

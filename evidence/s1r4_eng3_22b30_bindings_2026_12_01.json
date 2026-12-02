@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "evidence/c10_eng3_review_2026_10_26.json": "9517228312ff9ccfdb4687d8a062cb2a44b8db916bdc27a6884e6dead007b726",
+    "evidence/scalar_eng3_4_review_2026_10_26.json": "d5a5df14ce74410275535f14a40ea249295aef961a037815a1d9bef8a5dab5f2",
+    "evidence/scalar_eng3_4_bindings_2026_10_26.json": "87bb5661b072cfe93f08034a56e0eb9fed651fe4f35259f185659d1795749c6b",
+    "src/eng3/loader_zero_cells_4.c": "f06769005b46b7fd0779ebdbe453258dd487ebc011e067133c1d4db053e84e3d",
+    "evidence/s1r4_entry_track_unit_20010_35c6be2e77794b.txt": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+    "evidence/anchor_9924c6897610_a4be0204f705.json": "4871a6fff0a0483ac9db6978e0d994688b58304fd0ee7b9b3f509f239880bc01",
+    "evidence/s1r4_reference_review_2026_12_01.json": "a4cf0061ae84ee0d99bb15ed0b9572362b3db9d348578f84f6271ae45f6d95c6"
+  },
+  "function_identities": {
+    "eng3.22620": {
+      "source": "src/eng3/track_unit_20010.cpp",
+      "source_sha256": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+      "source_snapshot": "evidence/s1r4_entry_track_unit_20010_35c6be2e77794b.txt",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "ledger_status": "FUNCTION_MATCH_RELOCATED",
+      "rva": 140832,
+      "size": 112,
+      "symbol": "_eng3_22620",
+      "native_sha256": "fcb4dcf0335bae2811dacafc92ab8ef9962809f1d9a6b7091b8c73385befe510",
+      "accepted_proof": {
+        "bindings_path": "evidence/anchor_9924c6897610_a4be0204f705.json",
+        "bindings_sha256": "d508f1fb51f1749353d9f2e6603e94893ae8adf1664c5f661997ad84fbe5854c",
+        "compiled_sha256": "07c31b72181381bb66dd566268b37b16895e83ac1545023545a353290d7b5b14"
+      }
+    }
+  },
+  "functions": {
+    "eng3.22b30": {
+      "symbols": {
+        "_g_eng3_tiles_40c38": {
+          "kind": "bss",
+          "rva": 265272,
+          "size": 4,
+          "owner": {
+            "source": "src/eng3/loader_zero_cells_4.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_eng3_tiles_40c38"
+          },
+          "identity": {
+            "rva": 121659,
+            "size": 5,
+            "operand": 0,
+            "sha256": "2d28010f69fbf9e003a80e987e5dabd562464facf35d9a7b889a7532762772b9"
+          },
+          "evidence": [
+            "evidence/scalar_eng3_4_review_2026_10_26.json#native_storage.bss_anchor_verification._g_eng3_tiles_40c38"
+          ],
+          "references": [
+            {
+              "offset": 6,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        },
+        "_g_eng3_tile_actions_40bd4": {
+          "kind": "bss",
+          "rva": 265172,
+          "size": 4,
+          "owner": {
+            "source": "src/eng3/loader_zero_cells_4.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_eng3_tile_actions_40bd4"
+          },
+          "identity": {
+            "rva": 121647,
+            "size": 6,
+            "operand": 0,
+            "sha256": "2d15f56c0c2b1efa9e8acd6d9cbff0647476ac5ea2eeacab0407172085974b7a"
+          },
+          "evidence": [
+            "evidence/c10_eng3_review_2026_10_26.json#_g_2bf78"
+          ],
+          "references": [
+            {
+              "offset": 23,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng3_22620": {
+          "kind": "function",
+          "rva": 140832,
+          "size": 112,
+          "evidence": [
+            "function_identities:eng3.22620"
+          ],
+          "references": [
+            {
+              "offset": 75,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      },
+      "indirect_calls": [
+        {
+          "profile": "opaque-indirect-call-v1",
+          "offset": 41,
+          "operand": {
+            "form": "memory",
+            "base": "edx",
+            "index": "ecx",
+            "scale": 4,
+            "disp": 0
+          },
+          "target": "unidentified",
+          "abi": "unclaimed",
+          "evidence": [
+            "evidence/s1r4_reference_review_2026_12_01.json#tile_indirect_call"
+          ]
+        }
+      ]
+    }
+  }
+}

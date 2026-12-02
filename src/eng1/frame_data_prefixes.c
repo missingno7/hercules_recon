@@ -1,40 +1,51 @@
 /*
  * Bounded initialized-data prefixes for ENG1's frame callback dispatch and
- * scripted actor sequence. These objects reproduce only the measured prefix;
- * they do not claim either source array's original declaration or capacity.
+ * scripted actor sequence. The callback prefix stores nine code addresses
+ * and a null. Native 0x3b98 passes a node and 0x3f1d passes a sprite stream,
+ * object and count through this same indexed table.
  */
-typedef void (__cdecl *Eng1FrameNodeCallback)(void *node);
+struct TitleObject;
+struct TitleObj;
 typedef signed long Eng1ScriptDword;
 
-typedef char eng1_frame_prefix_pointer_is_32bit[
-    (sizeof(Eng1FrameNodeCallback) == 4) ? 1 : -1];
+extern void __cdecl eng1_native_code_target_003f60(unsigned char *, struct TitleObject *, unsigned char);
+extern void __cdecl eng1_04010(unsigned char *, struct TitleObject *, unsigned char);
+extern void __cdecl eng1_native_code_target_0303d0(void *);
+extern void __cdecl eng1_30430(struct TitleObject *);
+extern void __cdecl eng1_304f0(struct TitleObj *);
+extern void __cdecl eng1_30a20(unsigned char *, struct TitleObj *, unsigned char);
+extern void __cdecl eng1_native_code_target_004c10(unsigned char *, struct TitleObject *, unsigned char);
+extern void __cdecl eng1_empty_c720(void);
+extern void __cdecl eng1_310e0(unsigned char *, struct TitleObj *, unsigned char);
+
+typedef struct Eng1FrameDispatchPrefix {
+    void (__cdecl *default_sprite)(unsigned char *, struct TitleObject *, unsigned char);
+    void (__cdecl *unscaled_sprite)(unsigned char *, struct TitleObject *, unsigned char);
+    void (__cdecl *node_group)(void *);
+    void (__cdecl *object_node)(struct TitleObject *);
+    void (__cdecl *render_node)(struct TitleObj *);
+    void (__cdecl *sprite_parts)(unsigned char *, struct TitleObj *, unsigned char);
+    void (__cdecl *sprite_variant)(unsigned char *, struct TitleObject *, unsigned char);
+    void (__cdecl *empty)(void);
+    void (__cdecl *sprite_dispatch)(unsigned char *, struct TitleObj *, unsigned char);
+    void (__cdecl *end)(void);
+} Eng1FrameDispatchPrefix;
+
+typedef char eng1_frame_dispatch_prefix_is_40_bytes[
+    (sizeof(Eng1FrameDispatchPrefix) == 40) ? 1 : -1];
 typedef char eng1_script_prefix_dword_is_32bit[
     (sizeof(Eng1ScriptDword) == 4) ? 1 : -1];
 
-/* The native 0x3a50 consumer passes one node and caller-cleans four bytes.
- * The observed first 40 bytes at 0x4d6f8 are nine relocated targets and NULL.
- * Initializer 0x21980 writes index 5 at node +0x23, proving one normal
- * in-prefix value. No complete bound is claimed for the consumer's byte index. */
-extern void __cdecl eng1_native_code_target_003f60(void *node);
-extern void __cdecl eng1_native_code_target_004010(void *node);
-extern void __cdecl eng1_native_code_target_0303d0(void *node);
-extern void __cdecl eng1_native_code_target_030430(void *node);
-extern void __cdecl eng1_native_code_target_0304f0(void *node);
-extern void __cdecl eng1_native_code_target_030a20(void *node);
-extern void __cdecl eng1_native_code_target_004c10(void *node);
-extern void __cdecl eng1_empty_c720(void *node);
-extern void __cdecl eng1_native_code_target_0310e0(void *node);
-
-Eng1FrameNodeCallback g_frame_callbacks_4d6f8_prefix[10] = {
+Eng1FrameDispatchPrefix g_frame_callbacks_4d6f8_prefix = {
     eng1_native_code_target_003f60,
-    eng1_native_code_target_004010,
+    eng1_04010,
     eng1_native_code_target_0303d0,
-    eng1_native_code_target_030430,
-    eng1_native_code_target_0304f0,
-    eng1_native_code_target_030a20,
+    eng1_30430,
+    eng1_304f0,
+    eng1_30a20,
     eng1_native_code_target_004c10,
     eng1_empty_c720,
-    eng1_native_code_target_0310e0,
+    eng1_310e0,
     0
 };
 

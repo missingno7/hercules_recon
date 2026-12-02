@@ -1,0 +1,574 @@
+{
+ "scope": "Typed initialized minimum owners and reviewed existing owner migrations. No new function/ledger acceptance, original object capacity, natural link placement or runtime completeness is claimed.",
+ "module": "ENG1.DLL",
+ "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+ "family": "existing_selection",
+ "owners": [
+  {
+   "file": "bob_steps_4fc18.c",
+   "rva": 326680,
+   "size": 24,
+   "symbol": "g_bob_steps_4fc18",
+   "existing": true,
+   "extent_evidence": "Native a010/a490 use the decremented counter; native stores at a101 and a5c8 set it to 5. The complete six-DWORD minimum prefix preserves indices 0..5."
+  },
+  {
+   "file": "eng1_image_53b00_data.c",
+   "rva": 342784,
+   "size": 140,
+   "symbol": "g_eng1_image_53b00",
+   "existing": true,
+   "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (35 pairs)."
+  },
+  {
+   "file": "eng1_image_53ea0_data.c",
+   "rva": 343712,
+   "size": 124,
+   "symbol": "g_eng1_image_53ea0",
+   "existing": true,
+   "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (31 pairs)."
+  },
+  {
+   "file": "eng1_image_53f80_data.c",
+   "rva": 343936,
+   "size": 152,
+   "symbol": "g_eng1_image_53f80",
+   "existing": true,
+   "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (38 pairs)."
+  },
+  {
+   "file": "eng1_image_540c0_data.c",
+   "rva": 344256,
+   "size": 92,
+   "symbol": "g_eng1_image_540c0",
+   "existing": true,
+   "changed": true,
+   "extent_evidence": "Native 17290 installs this stream; signed-pair interpreter uses four-byte records, -2 flips direction without ending the stream, and -1 restarts. Include all 23 records through the first restart."
+  },
+  {
+   "file": "eng1_image_541f8_data.c",
+   "rva": 344568,
+   "size": 104,
+   "symbol": "g_eng1_image_541f8",
+   "existing": true,
+   "changed": true,
+   "extent_evidence": "Native 17290 installs this stream; signed-pair interpreter uses four-byte records, -2 flips direction without ending the stream, and -1 restarts. Include all 26 records through the first restart."
+  }
+ ],
+ "storage": {
+  "profile": "focused-typed-owner-diagnostics",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "compiler_calls": 6,
+  "owners": [
+   {
+    "symbol": "_g_bob_steps_4fc18",
+    "rva": "0x4fc18",
+    "size": 24,
+    "source_sha256": "1fc96fb3c3f36b571b7a981425b1119f7bc22c3339e663a475de4363fe8e952e",
+    "object_sha256": "0ae7bda29bca17b8fdda5c1d6e925da8bf9037310aa7e243e48fa5386ba76911",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-4u90g9em\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\bob_steps_4fc18.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 24,
+      "alignment": 8,
+      "base_rva": 326680,
+      "native_section": ".data",
+      "compared_bytes": 24,
+      "nonzero_bytes": 7,
+      "relocations": [],
+      "contribution_sha256": "7c8e3e1f1c5a2eb55fc443b5cd8891ab2b039ece8b7e4ccda5c7f366f810e582",
+      "symbols": {
+       "_g_bob_steps_4fc18": {
+        "offset": 0,
+        "rva": 326680,
+        "size": 24,
+        "extent_kind": "allocation-interval",
+        "sha256": "7c8e3e1f1c5a2eb55fc443b5cd8891ab2b039ece8b7e4ccda5c7f366f810e582",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [],
+    "extent_evidence": "Native a010/a490 use the decremented counter; native stores at a101 and a5c8 set it to 5. The complete six-DWORD minimum prefix preserves indices 0..5."
+   },
+   {
+    "symbol": "_g_eng1_image_53b00",
+    "rva": "0x53b00",
+    "size": 140,
+    "source_sha256": "180b4832405a5b2b8c8bb3bec7695ac45ffd668907cca4990b2ad004a0be50c8",
+    "object_sha256": "5a9672ac3e240181dc56b403f284869522861e4f8b4c7cff06c22903b6e776ec",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-4jo6m81h\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\eng1_image_53b00_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 140,
+      "alignment": 8,
+      "base_rva": 342784,
+      "native_section": ".data",
+      "compared_bytes": 140,
+      "nonzero_bytes": 85,
+      "relocations": [],
+      "contribution_sha256": "cda47081c715ac7e6ff135576b68d5a88abc7f5942cb94785ca56ca162374ed7",
+      "symbols": {
+       "_g_eng1_image_53b00": {
+        "offset": 0,
+        "rva": 342784,
+        "size": 140,
+        "extent_kind": "allocation-interval",
+        "sha256": "cda47081c715ac7e6ff135576b68d5a88abc7f5942cb94785ca56ca162374ed7",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 92875,
+       "size": 7,
+       "operand": 1,
+       "sha256": "ed5083858b4fd7a18c1d2646c5e02cd7fbe901c10d5650c8038d9605dd4bacec"
+      },
+      "result": {
+       "identity_rva": 92875,
+       "field": 92878,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (35 pairs)."
+   },
+   {
+    "symbol": "_g_eng1_image_53ea0",
+    "rva": "0x53ea0",
+    "size": 124,
+    "source_sha256": "c9cbb1a9819832fa1eb741a9e320e69f457302e1fc72e452d9cf6b5eb7a59cf5",
+    "object_sha256": "86ad3a2fbe4ad9e91de3bb755b2c44ed0afa96f9c211ff84013e25363dad52d8",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-hj4y5c3l\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\eng1_image_53ea0_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 124,
+      "alignment": 8,
+      "base_rva": 343712,
+      "native_section": ".data",
+      "compared_bytes": 124,
+      "nonzero_bytes": 51,
+      "relocations": [],
+      "contribution_sha256": "77863426c5af92df66fdcaff303786f07f01286c5e29e4f8cd16306572f0fb17",
+      "symbols": {
+       "_g_eng1_image_53ea0": {
+        "offset": 0,
+        "rva": 343712,
+        "size": 124,
+        "extent_kind": "allocation-interval",
+        "sha256": "77863426c5af92df66fdcaff303786f07f01286c5e29e4f8cd16306572f0fb17",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 97218,
+       "size": 7,
+       "operand": 1,
+       "sha256": "8276e2538b11e6227fa20edee12792d3e1491b0f36d6f9c6225719ed9bf52507"
+      },
+      "result": {
+       "identity_rva": 97218,
+       "field": 97221,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (31 pairs)."
+   },
+   {
+    "symbol": "_g_eng1_image_53f80",
+    "rva": "0x53f80",
+    "size": 152,
+    "source_sha256": "28d0940dedadc1d8161a64709f6e157a6f95a05c02650aeeb010762af2dc273d",
+    "object_sha256": "2b05c048dcfee15903e69071b377dc7e33acfad3522aabb2b232f0534c8a6115",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-1p6i6c_n\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\eng1_image_53f80_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 152,
+      "alignment": 8,
+      "base_rva": 343936,
+      "native_section": ".data",
+      "compared_bytes": 152,
+      "nonzero_bytes": 113,
+      "relocations": [],
+      "contribution_sha256": "97128e4c007e4c9cec8cc9c602978b2f843290458a865af48cf21ab50d56cd11",
+      "symbols": {
+       "_g_eng1_image_53f80": {
+        "offset": 0,
+        "rva": 343936,
+        "size": 152,
+        "extent_kind": "allocation-interval",
+        "sha256": "97128e4c007e4c9cec8cc9c602978b2f843290458a865af48cf21ab50d56cd11",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 97256,
+       "size": 7,
+       "operand": 1,
+       "sha256": "06fbc121fa65199e74631a3036c9c50d4db384775b4ed4526ceef1350191d5ee"
+      },
+      "result": {
+       "identity_rva": 97256,
+       "field": 97259,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Mode initializer installs this pair stream; fixed four-byte signed command records through its first -1 restart record (38 pairs)."
+   },
+   {
+    "symbol": "_g_eng1_image_540c0",
+    "rva": "0x540c0",
+    "size": 92,
+    "source_sha256": "7bdcff813ca0a0802e2c8281f5d6ede42e12abfc68431915450f194fb146135f",
+    "object_sha256": "6273e3d1b058b6dd040442f604defee8b44e3f13d1b03e09f6061b297960ff7e",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-tbu1r1zz\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\eng1_image_540c0_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 92,
+      "alignment": 8,
+      "base_rva": 344256,
+      "native_section": ".data",
+      "compared_bytes": 92,
+      "nonzero_bytes": 70,
+      "relocations": [],
+      "contribution_sha256": "535f6b4be816115a99132b26a9c868a1e90e78aa0d0a25078f3189023e468ccc",
+      "symbols": {
+       "_g_eng1_image_540c0": {
+        "offset": 0,
+        "rva": 344256,
+        "size": 92,
+        "extent_kind": "allocation-interval",
+        "sha256": "535f6b4be816115a99132b26a9c868a1e90e78aa0d0a25078f3189023e468ccc",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 94980,
+       "size": 7,
+       "operand": 1,
+       "sha256": "9dc32beb353418c00b280d02e3b07aaede70248eea946d45916a528f5644f1ec"
+      },
+      "result": {
+       "identity_rva": 94980,
+       "field": 94983,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native 17290 installs this stream; signed-pair interpreter uses four-byte records, -2 flips direction without ending the stream, and -1 restarts. Include all 23 records through the first restart."
+   },
+   {
+    "symbol": "_g_eng1_image_541f8",
+    "rva": "0x541f8",
+    "size": 104,
+    "source_sha256": "e0bb4575b5af85197f36732589d573cdeeb944da5381ee5ed991b58812616f7a",
+    "object_sha256": "14ba62f73028d3b28f2154de09dd22a7c56a1d5b58c4ccf612c70261d317a089",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-rgy6of72\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\existing_selection\\inputs\\eng1_image_541f8_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 104,
+      "alignment": 8,
+      "base_rva": 344568,
+      "native_section": ".data",
+      "compared_bytes": 104,
+      "nonzero_bytes": 77,
+      "relocations": [],
+      "contribution_sha256": "4ee06c34ddf5037e75c25366bb8d24c867cab683662db255b24b998ce641d203",
+      "symbols": {
+       "_g_eng1_image_541f8": {
+        "offset": 0,
+        "rva": 344568,
+        "size": 104,
+        "extent_kind": "allocation-interval",
+        "sha256": "4ee06c34ddf5037e75c25366bb8d24c867cab683662db255b24b998ce641d203",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 94907,
+       "size": 7,
+       "operand": 1,
+       "sha256": "0613b694ebb59823a67e3a1f4d6d25c5570435bb85e2c5f32e191f40b83aa33a"
+      },
+      "result": {
+       "identity_rva": 94907,
+       "field": 94910,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native 17290 installs this stream; signed-pair interpreter uses four-byte records, -2 flips direction without ending the stream, and -1 restarts. Include all 26 records through the first restart."
+   }
+  ]
+ },
+ "native_text_references": [
+  {
+   "field_rva": 41004,
+   "target_rva": 326680,
+   "instruction_rva": 41001,
+   "function_rva": 40976,
+   "operand": 1,
+   "kind": "indexed",
+   "mnemonic": "mov",
+   "width": 4,
+   "access": 1,
+   "scale": 4,
+   "base_register": null,
+   "index_register": "eax",
+   "row": "eng1.native_code_target_00a010",
+   "source": "src/eng1/level_actors_083e0.cpp",
+   "bytes": "8b148518fc0410",
+   "decoded_operands": "edx, dword ptr [eax*4 + 0x1004fc18]",
+   "instruction_sha256": "6390f9da2f9858c9fbd24e4c27b209856ec07d6499088ec66ffe234f3eb35d77"
+  },
+  {
+   "field_rva": 42187,
+   "target_rva": 326680,
+   "instruction_rva": 42184,
+   "function_rva": 42128,
+   "operand": 1,
+   "kind": "indexed",
+   "mnemonic": "mov",
+   "width": 4,
+   "access": 1,
+   "scale": 4,
+   "base_register": null,
+   "index_register": "eax",
+   "row": "eng1.native_code_target_00a490",
+   "source": "src/eng1/level_actors_083e0.cpp",
+   "bytes": "8b048518fc0410",
+   "decoded_operands": "eax, dword ptr [eax*4 + 0x1004fc18]",
+   "instruction_sha256": "5c128db6a98a07374ea9ef7580635bae94e585c7066553caf33ce8dfd92403e4"
+  },
+  {
+   "field_rva": 92878,
+   "target_rva": 342784,
+   "instruction_rva": 92875,
+   "function_rva": 92768,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.16a60",
+   "source": "src/eng1/mode_handlers_16840.cpp",
+   "bytes": "c74064003b0510",
+   "decoded_operands": "dword ptr [eax + 0x64], 0x10053b00",
+   "instruction_sha256": "ed5083858b4fd7a18c1d2646c5e02cd7fbe901c10d5650c8038d9605dd4bacec"
+  },
+  {
+   "field_rva": 94910,
+   "target_rva": 344568,
+   "instruction_rva": 94907,
+   "function_rva": 94864,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.eng1_17290",
+   "source": "src/eng1/mode_handlers_16840.cpp",
+   "bytes": "c74064f8410510",
+   "decoded_operands": "dword ptr [eax + 0x64], 0x100541f8",
+   "instruction_sha256": "0613b694ebb59823a67e3a1f4d6d25c5570435bb85e2c5f32e191f40b83aa33a"
+  },
+  {
+   "field_rva": 94983,
+   "target_rva": 344256,
+   "instruction_rva": 94980,
+   "function_rva": 94864,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.eng1_17290",
+   "source": "src/eng1/mode_handlers_16840.cpp",
+   "bytes": "c74164c0400510",
+   "decoded_operands": "dword ptr [ecx + 0x64], 0x100540c0",
+   "instruction_sha256": "9dc32beb353418c00b280d02e3b07aaede70248eea946d45916a528f5644f1ec"
+  },
+  {
+   "field_rva": 97221,
+   "target_rva": 343712,
+   "instruction_rva": 97218,
+   "function_rva": 97184,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.17ba0",
+   "source": "src/eng1/mode_handlers_16840.cpp",
+   "bytes": "c74064a03e0510",
+   "decoded_operands": "dword ptr [eax + 0x64], 0x10053ea0",
+   "instruction_sha256": "8276e2538b11e6227fa20edee12792d3e1491b0f36d6f9c6225719ed9bf52507"
+  },
+  {
+   "field_rva": 97259,
+   "target_rva": 343936,
+   "instruction_rva": 97256,
+   "function_rva": 97184,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.17ba0",
+   "source": "src/eng1/mode_handlers_16840.cpp",
+   "bytes": "c74064803f0510",
+   "decoded_operands": "dword ptr [eax + 0x64], 0x10053f80",
+   "instruction_sha256": "06fbc121fa65199e74631a3036c9c50d4db384775b4ed4526ceef1350191d5ee"
+  }
+ ],
+ "native_data_references": []
+}

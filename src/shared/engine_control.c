@@ -20,7 +20,7 @@ extern void __cdecl resource_reclaim(int wait_mode);
 extern void __cdecl host_two_argument(void *first, unsigned long second);
 extern void __cdecl host_free_allocation(void *allocation);
 extern void __cdecl resource_cleanup(void);
-extern void __cdecl resource_helper_646c(void);
+extern int __cdecl demo_title_646c(void);
 extern void __cdecl host_worker(void);
 extern void __cdecl host_two_argument_update(void *first, unsigned long second);
 extern EngineNoArgCallback __cdecl host_register_callback_a(EngineNoArgCallback callback);
@@ -93,7 +93,7 @@ int __cdecl runtime_control(void)
             host_free_allocation(g_engine_interface.context_004->unknown_0e4);
 
         resource_cleanup();
-        resource_helper_646c();
+        (void)demo_title_646c();
         host_worker();
         g_engine_interface.context_004->unknown_000[0] = 0xff;
         host_two_argument_update(g_control_argument_6eefc,

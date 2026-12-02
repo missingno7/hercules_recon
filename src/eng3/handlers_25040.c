@@ -146,7 +146,6 @@ typedef struct HudCells {
 extern HudCells g_eng3_hud_40110;
 extern unsigned char g_eng3_hud_cells_396e8[][2];
 extern Rect16 g_eng3_rect_39868;
-extern char g_eng3_data_path_3fc80[];
 extern char *g_eng3_panel_file_3529c;
 
 extern int eng3_24280(int, int, int);
@@ -197,7 +196,7 @@ void eng3_25060(void)
     g_eng3_hud_40110.cell[0] = 0;
     g_eng3_hud_40110.cell[1] = 0;
     title_0c450(&pixels, 0x21000, 0);
-    title_0c3f0(g_eng3_data_path_3fc80, g_eng3_panel_file_3529c, pixels, 0x21000);
+    title_0c3f0("", g_eng3_panel_file_3529c, pixels, 0x21000);
     title_0c890(&g_eng3_rect_39868, pixels);
     title_0c6d0(0);
     title_0c330(pixels);

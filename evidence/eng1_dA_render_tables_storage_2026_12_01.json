@@ -1,0 +1,866 @@
+{
+ "scope": "Typed initialized minimum owners and reviewed existing owner migrations. No new function/ledger acceptance, original object capacity, natural link placement or runtime completeness is claimed.",
+ "module": "ENG1.DLL",
+ "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+ "family": "render_tables",
+ "owners": [
+  {
+   "file": "render_pairs_561f0_data.c",
+   "rva": 352752,
+   "size": 17,
+   "symbol": "g_561f0",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56208_data.c",
+   "rva": 352776,
+   "size": 17,
+   "symbol": "g_56208",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56220_data.c",
+   "rva": 352800,
+   "size": 27,
+   "symbol": "g_56220",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56240_data.c",
+   "rva": 352832,
+   "size": 19,
+   "symbol": "g_56240",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56258_data.c",
+   "rva": 352856,
+   "size": 19,
+   "symbol": "g_56258",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56270_data.c",
+   "rva": 352880,
+   "size": 19,
+   "symbol": "g_56270",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_56288_data.c",
+   "rva": 352904,
+   "size": 19,
+   "symbol": "g_56288",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "render_pairs_562a0_data.c",
+   "rva": 352928,
+   "size": 19,
+   "symbol": "g_562a0",
+   "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+  },
+  {
+   "file": "effect_motion_56618_data.c",
+   "rva": 353816,
+   "size": 108,
+   "symbol": "g_eng1_effect_motion_56618",
+   "single": false,
+   "extent_evidence": "Native 1ba10 installs the one-cell Aux1Ptr root 56680; interpreter dereferences it to the 56618 stream. Seventeen fixed-stride triples through frame 41 and the -1 restart record are independently decoded. Compiler alignment, including two zero fill bytes, is verified as part of the complete contribution."
+  }
+ ],
+ "storage": {
+  "profile": "focused-typed-owner-diagnostics",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "compiler_calls": 9,
+  "owners": [
+   {
+    "symbol": "_g_561f0",
+    "rva": "0x561f0",
+    "size": 17,
+    "source_sha256": "1cf2eef2de42d8a28f138ef95df3c8cab64a1925e5880ccb3a1516809c81df3e",
+    "object_sha256": "5eed7d53f0b84de30f6d2213f175b0dc038a0fea966aad163c59084ef38ac760",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-3vbfpwgf\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_561f0_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 17,
+      "alignment": 8,
+      "base_rva": 352752,
+      "native_section": ".data",
+      "compared_bytes": 17,
+      "nonzero_bytes": 16,
+      "relocations": [],
+      "contribution_sha256": "65bdfe4a5e166bee48395eed545af8ce49f8c1af28837c2a1333d90a5ecb9638",
+      "symbols": {
+       "_g_561f0": {
+        "offset": 0,
+        "rva": 352752,
+        "size": 17,
+        "extent_kind": "allocation-interval",
+        "sha256": "65bdfe4a5e166bee48395eed545af8ce49f8c1af28837c2a1333d90a5ecb9638",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 113831,
+       "size": 7,
+       "operand": 1,
+       "sha256": "112ee3e455e125d6764dd60bd7134e47b6667299f7b51bf4b453f12e704d3ecf"
+      },
+      "result": {
+       "identity_rva": 113831,
+       "field": 113834,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56208",
+    "rva": "0x56208",
+    "size": 17,
+    "source_sha256": "968cf0ffea0bbac26a1f264fd0b83f2dfc47648d6e10e5c537821901874a318c",
+    "object_sha256": "feac91db161408484281cdbb6b1d6d3180e6ace83c9b8fbff3f8b7b1106f2fe4",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-fhdjhctf\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56208_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 17,
+      "alignment": 8,
+      "base_rva": 352776,
+      "native_section": ".data",
+      "compared_bytes": 17,
+      "nonzero_bytes": 17,
+      "relocations": [],
+      "contribution_sha256": "655a86fa62e29c8c229b92e8e413b1778a47fcf558048d8ecab0a576632d67d8",
+      "symbols": {
+       "_g_56208": {
+        "offset": 0,
+        "rva": 352776,
+        "size": 17,
+        "extent_kind": "allocation-interval",
+        "sha256": "655a86fa62e29c8c229b92e8e413b1778a47fcf558048d8ecab0a576632d67d8",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 113785,
+       "size": 7,
+       "operand": 1,
+       "sha256": "80d84105a1d73560fa6241e6fc3a431940e8b2e4b03269beda8a772b368d1f28"
+      },
+      "result": {
+       "identity_rva": 113785,
+       "field": 113788,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56220",
+    "rva": "0x56220",
+    "size": 27,
+    "source_sha256": "c2116c9baab6d055b8a8f8207c51b4750ee5fa618279ca45888e0417fec1d935",
+    "object_sha256": "32c3eb89b696b6c12483d8fdf5351a7e5b8034474c487531df8c62bbaae00604",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-yx26wyxu\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56220_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 27,
+      "alignment": 8,
+      "base_rva": 352800,
+      "native_section": ".data",
+      "compared_bytes": 27,
+      "nonzero_bytes": 27,
+      "relocations": [],
+      "contribution_sha256": "a4fb70f8d3cd8bfb17b7d1bfc7f5715baacd1b5d3f9c180c2fa5df166b2c4460",
+      "symbols": {
+       "_g_56220": {
+        "offset": 0,
+        "rva": 352800,
+        "size": 27,
+        "extent_kind": "allocation-interval",
+        "sha256": "a4fb70f8d3cd8bfb17b7d1bfc7f5715baacd1b5d3f9c180c2fa5df166b2c4460",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 115335,
+       "size": 7,
+       "operand": 1,
+       "sha256": "19f0bfc6055b4b739f8a323f62d53c77f34c2fbad6b6a0b82ae925725ff3188c"
+      },
+      "result": {
+       "identity_rva": 115335,
+       "field": 115338,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56240",
+    "rva": "0x56240",
+    "size": 19,
+    "source_sha256": "a1001c23d3db6f4cbd3bdf65bf5bfb924fba5dc5bc26285a2fb31e58c3d5d923",
+    "object_sha256": "91a93032af2cf2142385134b7a3a1b79e41876b2689ab413ddabc5a023b416f3",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-k3bofm9n\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56240_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 19,
+      "alignment": 8,
+      "base_rva": 352832,
+      "native_section": ".data",
+      "compared_bytes": 19,
+      "nonzero_bytes": 18,
+      "relocations": [],
+      "contribution_sha256": "99d0405c80e01e83ccf0f4121b91a2a75bc8f9d869784c4f9936ea5216bf81f8",
+      "symbols": {
+       "_g_56240": {
+        "offset": 0,
+        "rva": 352832,
+        "size": 19,
+        "extent_kind": "allocation-interval",
+        "sha256": "99d0405c80e01e83ccf0f4121b91a2a75bc8f9d869784c4f9936ea5216bf81f8",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 111159,
+       "size": 7,
+       "operand": 1,
+       "sha256": "1acd449d5f9bf6fee45ba170e1b1e4bc4f1a42958dfc03b96e785172d7f2be28"
+      },
+      "result": {
+       "identity_rva": 111159,
+       "field": 111162,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     },
+     {
+      "instruction": {
+       "rva": 111297,
+       "size": 7,
+       "operand": 1,
+       "sha256": "c64d011ad15d278f12b236833768094eda8bf217f7995d09b37f7763101ff979"
+      },
+      "result": {
+       "identity_rva": 111297,
+       "field": 111300,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56258",
+    "rva": "0x56258",
+    "size": 19,
+    "source_sha256": "6e5607bf932f02438811709d40575fb14d4e6ffc51a3df9a7bba965d8739750c",
+    "object_sha256": "ec89aff61c97a166b6d701e6071085d97c42f06872449cee1838524f210c8604",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-vfzgjnd6\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56258_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 19,
+      "alignment": 8,
+      "base_rva": 352856,
+      "native_section": ".data",
+      "compared_bytes": 19,
+      "nonzero_bytes": 18,
+      "relocations": [],
+      "contribution_sha256": "56d51dd509335165aa971855fde61d6609c4125ed44bc32277b773af475b6b52",
+      "symbols": {
+       "_g_56258": {
+        "offset": 0,
+        "rva": 352856,
+        "size": 19,
+        "extent_kind": "allocation-interval",
+        "sha256": "56d51dd509335165aa971855fde61d6609c4125ed44bc32277b773af475b6b52",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 118754,
+       "size": 7,
+       "operand": 1,
+       "sha256": "e3f41dc33b6f3d4ada3e077735a31bf0f1bc76fa7e0da0e06ece1f8f3ed58e5d"
+      },
+      "result": {
+       "identity_rva": 118754,
+       "field": 118757,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56270",
+    "rva": "0x56270",
+    "size": 19,
+    "source_sha256": "7ea116fc7da69f1b8c1feb2753ba20a0a0a021ac075637c7d6502141ed98e1ae",
+    "object_sha256": "63c2115993d5dd769c1fb55c1f7e0cddd41ad8768b3a308e9488ca2162291d59",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-jw1u0qx6\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56270_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 19,
+      "alignment": 8,
+      "base_rva": 352880,
+      "native_section": ".data",
+      "compared_bytes": 19,
+      "nonzero_bytes": 18,
+      "relocations": [],
+      "contribution_sha256": "ac8e93e8071f59eaebb0d888fb9d65c54ceceeb17179984ef5b024a88f6d3437",
+      "symbols": {
+       "_g_56270": {
+        "offset": 0,
+        "rva": 352880,
+        "size": 19,
+        "extent_kind": "allocation-interval",
+        "sha256": "ac8e93e8071f59eaebb0d888fb9d65c54ceceeb17179984ef5b024a88f6d3437",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 118736,
+       "size": 7,
+       "operand": 1,
+       "sha256": "a525e5a8aaa781ab2507beaee14aead981a4b973ecd03c650665ab2314be2445"
+      },
+      "result": {
+       "identity_rva": 118736,
+       "field": 118739,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_56288",
+    "rva": "0x56288",
+    "size": 19,
+    "source_sha256": "d7627229fbdb694a3dc551655d02020d0baaedfc38bd58ebe918c5b1fd4f749e",
+    "object_sha256": "401a7cd658f031cf8d9c0840de1769ea31c288f6d127bc15791ff311c6e76164",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-ohu41zmc\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_56288_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 19,
+      "alignment": 8,
+      "base_rva": 352904,
+      "native_section": ".data",
+      "compared_bytes": 19,
+      "nonzero_bytes": 18,
+      "relocations": [],
+      "contribution_sha256": "f5512105e24f42f8b8c72aaa791ad5bf322264dd99b4b15c6ff8b4fee037ef1b",
+      "symbols": {
+       "_g_56288": {
+        "offset": 0,
+        "rva": 352904,
+        "size": 19,
+        "extent_kind": "allocation-interval",
+        "sha256": "f5512105e24f42f8b8c72aaa791ad5bf322264dd99b4b15c6ff8b4fee037ef1b",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 118745,
+       "size": 7,
+       "operand": 1,
+       "sha256": "64500df258c0950207e486066bc175b0da184c97ecd4e30bba3b16494a24e03d"
+      },
+      "result": {
+       "identity_rva": 118745,
+       "field": 118748,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_562a0",
+    "rva": "0x562a0",
+    "size": 19,
+    "source_sha256": "d4afc452597274a56c539a4fa7357a3dd057a8ffb88bf57cd8a81e7b6d6a60b3",
+    "object_sha256": "52078f79c9fc55acf1dd1acbf63c3b6cc2ef0cbcb69081beaf79a3ea6891116a",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-1viug974\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\render_pairs_562a0_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 19,
+      "alignment": 8,
+      "base_rva": 352928,
+      "native_section": ".data",
+      "compared_bytes": 19,
+      "nonzero_bytes": 18,
+      "relocations": [],
+      "contribution_sha256": "bd04eb5c7695baaf8aa2960ed9bade5d3705948de8e05a01e3da7f92721d8024",
+      "symbols": {
+       "_g_562a0": {
+        "offset": 0,
+        "rva": 352928,
+        "size": 19,
+        "extent_kind": "allocation-interval",
+        "sha256": "bd04eb5c7695baaf8aa2960ed9bade5d3705948de8e05a01e3da7f92721d8024",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [
+     {
+      "instruction": {
+       "rva": 118727,
+       "size": 7,
+       "operand": 1,
+       "sha256": "f19784ded340f7f909730cd78f9f9e78bc85b1bbcb8b6d5a837010f628119bae"
+      },
+      "result": {
+       "identity_rva": 118727,
+       "field": 118730,
+       "form": "immediate",
+       "mnemonic": "mov",
+       "width": null
+      }
+     }
+    ],
+    "extent_evidence": "Native render consumers 31990 and 31a20 read a BYTE count then exactly count pairs of BYTE indices; effect initializers install this Shadow/stream pointer."
+   },
+   {
+    "symbol": "_g_eng1_effect_motion_56618",
+    "rva": "0x56618",
+    "size": 108,
+    "source_sha256": "f9be7acf6eb31b3aec723cb4a8b53390ce2ce1a3a47be0c5c1c85c3e8d52713b",
+    "object_sha256": "8c6df762416922c3bb71ef9c9ee6c74960a12c7a7053b2d3f18ac3185a145dc4",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-uerv8c6c\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\render_tables\\inputs\\effect_motion_56618_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 108,
+      "alignment": 8,
+      "base_rva": 353816,
+      "native_section": ".data",
+      "compared_bytes": 104,
+      "nonzero_bytes": 58,
+      "relocations": [
+       {
+        "offset": 104,
+        "symbol": "_g_eng1_effect_motion_56618",
+        "addend": 0,
+        "destination_rva": 353816,
+        "basis": "same-contribution"
+       }
+      ],
+      "contribution_sha256": "815e9809f19d408d5102c8ab79b7daa54e1aab34e86e0b39e7c8a9c4723a5197",
+      "symbols": {
+       "_g_eng1_effect_motion_56618": {
+        "offset": 0,
+        "rva": 353816,
+        "size": 104,
+        "extent_kind": "allocation-interval",
+        "sha256": "8c1861850906b53a3cc0cd8730c87ec355492645d651894cdf6c4054f0750224",
+        "relocated_fields": []
+       },
+       "_g_56680": {
+        "offset": 104,
+        "rva": 353920,
+        "size": 4,
+        "extent_kind": "allocation-interval",
+        "sha256": "54df01fe3d90cf4c79577469adfcfe0a164c75635bc9762b6b4b1f1c241f74b1",
+        "relocated_fields": [
+         0
+        ]
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": null,
+    "anchors": [],
+    "extent_evidence": "Native 1ba10 installs the one-cell Aux1Ptr root 56680; interpreter dereferences it to the 56618 stream. Seventeen fixed-stride triples through frame 41 and the -1 restart record are independently decoded. Compiler alignment, including two zero fill bytes, is verified as part of the complete contribution."
+   }
+  ]
+ },
+ "native_text_references": [
+  {
+   "field_rva": 111162,
+   "target_rva": 352832,
+   "instruction_rva": 111159,
+   "function_rva": 111152,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001b230",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7405c40620510",
+   "decoded_operands": "dword ptr [eax + 0x5c], 0x10056240",
+   "instruction_sha256": "1acd449d5f9bf6fee45ba170e1b1e4bc4f1a42958dfc03b96e785172d7f2be28"
+  },
+  {
+   "field_rva": 111300,
+   "target_rva": 352832,
+   "instruction_rva": 111297,
+   "function_rva": 111264,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001b2a0",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465c40620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x10056240",
+   "instruction_sha256": "c64d011ad15d278f12b236833768094eda8bf217f7995d09b37f7763101ff979"
+  },
+  {
+   "field_rva": 113263,
+   "target_rva": 353920,
+   "instruction_rva": 113257,
+   "function_rva": 113056,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001b9a0",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7821001000080660510",
+   "decoded_operands": "dword ptr [edx + 0x110], 0x10056680",
+   "instruction_sha256": "a84db09d1ef42c63011a6f7d64844eb5a2995449222f2e6a3c01ae32e79d4d71"
+  },
+  {
+   "field_rva": 113788,
+   "target_rva": 352776,
+   "instruction_rva": 113785,
+   "function_rva": 113696,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001bc20",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465c08620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x10056208",
+   "instruction_sha256": "80d84105a1d73560fa6241e6fc3a431940e8b2e4b03269beda8a772b368d1f28"
+  },
+  {
+   "field_rva": 113834,
+   "target_rva": 352752,
+   "instruction_rva": 113831,
+   "function_rva": 113824,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001bca0",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7405cf0610510",
+   "decoded_operands": "dword ptr [eax + 0x5c], 0x100561f0",
+   "instruction_sha256": "112ee3e455e125d6764dd60bd7134e47b6667299f7b51bf4b453f12e704d3ecf"
+  },
+  {
+   "field_rva": 115338,
+   "target_rva": 352800,
+   "instruction_rva": 115335,
+   "function_rva": 115232,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001c220",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7405c20620510",
+   "decoded_operands": "dword ptr [eax + 0x5c], 0x10056220",
+   "instruction_sha256": "19f0bfc6055b4b739f8a323f62d53c77f34c2fbad6b6a0b82ae925725ff3188c"
+  },
+  {
+   "field_rva": 118730,
+   "target_rva": 352928,
+   "instruction_rva": 118727,
+   "function_rva": 118608,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001cf50",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465ca0620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x100562a0",
+   "instruction_sha256": "f19784ded340f7f909730cd78f9f9e78bc85b1bbcb8b6d5a837010f628119bae"
+  },
+  {
+   "field_rva": 118739,
+   "target_rva": 352880,
+   "instruction_rva": 118736,
+   "function_rva": 118608,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001cf50",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465c70620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x10056270",
+   "instruction_sha256": "a525e5a8aaa781ab2507beaee14aead981a4b973ecd03c650665ab2314be2445"
+  },
+  {
+   "field_rva": 118748,
+   "target_rva": 352904,
+   "instruction_rva": 118745,
+   "function_rva": 118608,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001cf50",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465c88620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x10056288",
+   "instruction_sha256": "64500df258c0950207e486066bc175b0da184c97ecd4e30bba3b16494a24e03d"
+  },
+  {
+   "field_rva": 118757,
+   "target_rva": 352856,
+   "instruction_rva": 118754,
+   "function_rva": 118608,
+   "operand": 1,
+   "kind": "immediate",
+   "mnemonic": "mov",
+   "row": "eng1.native_code_target_001cf50",
+   "source": "src/eng1/effect_handlers.c",
+   "bytes": "c7465c58620510",
+   "decoded_operands": "dword ptr [esi + 0x5c], 0x10056258",
+   "instruction_sha256": "e3f41dc33b6f3d4ada3e077735a31bf0f1bc76fa7e0da0e06ece1f8f3ed58e5d"
+  }
+ ],
+ "native_data_references": [
+  {
+   "field_rva": 353920,
+   "target_rva": 353816,
+   "target_region": ".data"
+  }
+ ]
+}

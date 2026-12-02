@@ -33,7 +33,7 @@ typedef char eng3_kind_entry_stride_is_8[(sizeof(Eng3KindEntry) == 8) ? 1 : -1];
 
 extern Eng3Actor *title_091a0(unsigned long kind);
 extern void initialize_alternate_actor(Eng3Actor *actor);
-extern const Eng3KindEntry *g_eng3_kind_entries;
+extern const Eng3KindEntry *g_2bf5c;
 
 Eng3Actor *create_eng3_kind_actor(long x, long y, long z, unsigned long kind)
 {
@@ -46,8 +46,8 @@ Eng3Actor *create_eng3_kind_actor(long x, long y, long z, unsigned long kind)
         actor->x = x;
         actor->y = y;
         actor->z = z;
-        actor->table_category = g_eng3_kind_entries[kind & 0x0fff].category;
-        actor->table_value = g_eng3_kind_entries[kind & 0x0fff].value;
+        actor->table_category = g_2bf5c[kind & 0x0fff].category;
+        actor->table_value = g_2bf5c[kind & 0x0fff].value;
     }
     return actor;
 }

@@ -63,7 +63,8 @@ extern void __cdecl eng1_native_code_target_01a5a0();
 extern void __cdecl eng1_native_code_target_01a950();
 extern void __cdecl eng1_native_code_target_040c90();
 extern void __cdecl eng1_native_code_target_040de0();
-extern void __cdecl eng1_native_code_target_041810();
+struct HighActor;
+extern void __cdecl eng1_41810(struct HighActor *);
 extern void __cdecl eng1_native_code_target_04ad20();
 extern unsigned char eng1_frame_target_04d5e0[];
 extern unsigned char eng1_frame_target_04d668[];
@@ -340,7 +341,7 @@ Eng1FactoryPair8 g_eng1_row0_factory_pairs_5cc28[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* row 0; RVA 0x5cc28 */
     { eng1_native_code_target_015030, eng1_native_code_target_015060 }, /* row 1; RVA 0x5cc30 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* row 2; RVA 0x5cc38 */
-    { eng1_native_code_target_01a1d0, eng1_native_code_target_041810 }, /* row 3; RVA 0x5cc40 */
+    { eng1_native_code_target_01a1d0, eng1_41810 }, /* row 3; RVA 0x5cc40 */
     { eng1_empty_c720, eng1_native_code_target_01a950 }, /* row 4; RVA 0x5cc48 */
     { set_mode_13c90, eng1_empty_c720 }, /* row 5; RVA 0x5cc50 */
     { eng1_empty_c720, eng1_empty_c720 }, /* row 6; RVA 0x5cc58 */
@@ -354,7 +355,7 @@ Eng1FactoryPair8 g_eng1_row0_factory_pairs_5cc28[40] = {
     { eng1_empty_c720, eng1_empty_c720 }, /* row 14; RVA 0x5cc98 */
     { eng1_empty_c720, eng1_empty_c720 }, /* row 15; RVA 0x5cca0 */
     { eng1_native_code_target_012a10, eng1_native_code_target_012b00 }, /* row 16; RVA 0x5cca8 */
-    { eng1_native_code_target_012ed0, eng1_native_code_target_041810 }, /* row 17; RVA 0x5ccb0 */
+    { eng1_native_code_target_012ed0, eng1_41810 }, /* row 17; RVA 0x5ccb0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* row 18; RVA 0x5ccb8 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* row 19; RVA 0x5ccc0 */
     { eng1_native_code_target_012c00, eng1_native_code_target_012d80 }, /* row 20; RVA 0x5ccc8 */

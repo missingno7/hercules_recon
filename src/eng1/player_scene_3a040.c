@@ -226,7 +226,7 @@ extern long g_eng1_setup_clear_72140[6];
 extern unsigned char g_dispatch_key_7286c;
 extern unsigned short g_dispatch_setting_4d858;
 extern unsigned short g_dispatch_word_6ee80;
-extern void *g_72874;
+extern int g_72874; /* palette row, not an address */
 extern short g_weapon_timers_55320[];
 extern long g_damage_table_55348[4][8];
 extern BurstRecord g_burst_records_632b8[];
@@ -239,9 +239,9 @@ extern unsigned char g_player_program_634b0[];
 extern unsigned char g_player_program_634d8[];
 extern unsigned char g_player_program_634e0[];
 extern unsigned char g_player_table_63530[];
-extern unsigned char g_player_palette_636f0[];
-extern unsigned char g_player_palette_63a78[];
-extern unsigned char g_player_palette_63ef8[];
+extern unsigned short g_player_palette_636f0[256];
+extern unsigned short g_player_palette_63a78[256];
+extern unsigned short g_player_palette_63ef8[256];
 extern short g_burst_done_6ffec;
 extern long g_player_grace_6fff0;
 extern Actor *g_player_glow_707dc;
@@ -282,12 +282,12 @@ void eng1_1aba0(void);
 void eng1_native_code_target_001a3e0(void);
 void eng1_native_code_target_001a410(void);
 void eng1_27410(Actor *p);
-void eng1_27450(Actor *p);
+void mark_actor_resource_for_release(Actor *p);
 void eng1_empty_c720(Actor *p);
 void measure_absolute_vector(FixedPosition *a, FixedPosition *b, RelativeMeasure *m);
 void eng1_color_rgb_forward_5a30(int r, int g, int b);
 void eng1_tile_draw_2ff0(FixedPosition *xy);
-void eng1_05c70(void *a, void *b, void *c, int d, unsigned char e);
+void eng1_05c70(void *a, void *b, int row, int d, unsigned char e);
 void dispatch_local_15d00(void);
 int dispatch_local_20ea0(short *bounds, int id, int mode, long x);
 void title_0c4f0(unsigned long value);
@@ -316,7 +316,7 @@ typedef struct Callback8 {          /* 8-byte kind callbacks at g_configuration_
 } Callback8;
 
 extern short g_sine_table_5a848[];
-extern unsigned char g_player_palette_64270[];
+extern unsigned short g_player_palette_64270[256];
 /* Timer initial value and all eight choices are file-backed in ENG1. */
 long g_effect_timer_64474 = 40;
 long g_effect_widths_64478[8] = {0, 100, 200, 350, -300, -200, -100, -400};
@@ -2779,8 +2779,8 @@ void eng1_30380(Actor *p, int kind);
 int eng1_29e20(Actor *p);
 int eng1_2a660(Actor *a, Actor *b);
 void detach_attachment(Actor *p);
-Actor *eng1_27db0(long x, long y, long z, int kind);
-void eng1_2b5e0(Actor *p, Actor *target, unsigned char flags);
+Actor *spawn_kind(unsigned long x, unsigned long y, unsigned long z, unsigned long kind);
+unsigned char eng1_native_code_target_002b5e0(Actor *p, Actor *target, unsigned char flags);
 unsigned char advance_target_motion(Actor *p, unsigned char flags);
 void eng1_native_code_target_000ef10(Actor *p);
 
@@ -3722,7 +3722,7 @@ void eng1_3ff30(Actor *p)
                 x = p->x;
                 y = p->y;
                 z = p->z;
-                eng1_27450(p);
+                mark_actor_resource_for_release(p);
                 RemoveFxLinks_7ef6(p);
                 LinkedSoundFx_6da0(0x4055, p);
                 detach_attachment(p);
@@ -3740,7 +3740,7 @@ void eng1_3ff30(Actor *p)
                         }
                     }
                     if (kind & 0x2000) {
-                        a = eng1_27db0((p->records_118[i].x << 16) + x, (p->records_118[i].y << 16) + y,
+                        a = spawn_kind((p->records_118[i].x << 16) + x, (p->records_118[i].y << 16) + y,
                                        (p->records_118[i].z << 16) + z, kind);
                         if (a)
                             g_configuration_dword_7139c[kind & 0x1ff].initialize(a);
@@ -3770,10 +3770,13 @@ void eng1_3ff30(Actor *p)
                 flags = 0;
             }
         }
-        if (!eng1_sim_state_72110 && m.x < 0x140)
-            eng1_2b5e0(p, g_native_pointer_7217c, flags);
-        else
+        if (eng1_sim_state_72110) {
             advance_target_motion(p, flags);
+        } else if (m.x < 0x140) {
+            eng1_native_code_target_002b5e0(p, g_native_pointer_7217c, flags);
+        } else {
+            advance_target_motion(p, flags);
+        }
         break;
     }
 }
@@ -3834,3 +3837,40 @@ void eng1_405e0(Actor *p)
         break;
     }
 }
+
+/* 0x64270: complete 256-WORD palette read by 0x5c70 (n = 0x100).
+ * Entry zero is transparent; the native helper reads entries 1..255. */
+unsigned short g_player_palette_64270[256] = {
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0862,
+    0x0862, 0x0862, 0x0c63, 0x0883, 0x0c83, 0x0883, 0x0883, 0x0c83,
+    0x0883, 0x0c84, 0x0ca4, 0x0ca4, 0x0ca4, 0x0ca4, 0x0ca4, 0x0ca4,
+    0x0ca4, 0x0cc4, 0x0ca5, 0x0cc4, 0x0cc5, 0x08a5, 0x0ca5, 0x0ca5,
+    0x0cc5, 0x0ca6, 0x10c5, 0x0cc5, 0x0cc6, 0x0cc6, 0x0cc6, 0x0cc6,
+    0x0ce7, 0x0ce7, 0x0ce7, 0x1107, 0x10e8, 0x1108, 0x1508, 0x1108,
+    0x1108, 0x1109, 0x1109, 0x1129, 0x1529, 0x1129, 0x110a, 0x152a,
+    0x112a, 0x152a, 0x152a, 0x152a, 0x152b, 0x152b, 0x154b, 0x154b,
+    0x154c, 0x154c, 0x154c, 0x154c, 0x154c, 0x154c, 0x154c, 0x156c,
+    0x156d, 0x156d, 0x196d, 0x196d, 0x198d, 0x198e, 0x198e, 0x198e,
+    0x14b5, 0x0041, 0x0462, 0x0463, 0x0863, 0x0883, 0x0883, 0x0883,
+    0x0883, 0x0883, 0x0883, 0x0884, 0x0884, 0x0ca4, 0x0ca4, 0x0ca4,
+    0x08a4, 0x0c84, 0x0ca4, 0x0ca4, 0x08a4, 0x0ca5, 0x0ca5, 0x0cc4,
+    0x08a5, 0x0cc5, 0x0ca5, 0x0ca5, 0x10c5, 0x10c5, 0x0cc5, 0x0cc6,
+    0x0cc5, 0x10c5, 0x10c6, 0x0cc6, 0x0cc6, 0x10e6, 0x10e6, 0x0ce6,
+    0x10e7, 0x10e7, 0x1507, 0x1107, 0x1107, 0x10e7, 0x1507, 0x1508,
+    0x1127, 0x1508, 0x1508, 0x1528, 0x1908, 0x1528, 0x1928, 0x1928,
+    0x1529, 0x1928, 0x1929, 0x1548, 0x1949, 0x1929, 0x1949, 0x154a,
+    0x154a, 0x194a, 0x1d69, 0x196a, 0x194a, 0x154b, 0x1d6a, 0x1d4b,
+    0x1d6a, 0x196b, 0x1d8b, 0x198b, 0x1d8b, 0x1d8b, 0x218c, 0x21ac,
+    0x14b5, 0x0000, 0x0000, 0x0000, 0x0020, 0x0421, 0x0021, 0x0021,
+    0x0421, 0x0441, 0x0021, 0x0041, 0x0041, 0x0422, 0x0442, 0x0442,
+    0x0442, 0x0442, 0x0443, 0x0462, 0x0442, 0x0443, 0x0462, 0x0443,
+    0x0862, 0x0443, 0x0462, 0x0463, 0x0462, 0x0443, 0x0463, 0x0863,
+    0x0463, 0x0463, 0x0863, 0x0463, 0x0883, 0x0463, 0x0883, 0x0863,
+    0x0464, 0x0464, 0x0883, 0x0483, 0x0883, 0x0484, 0x0884, 0x0484,
+    0x0ca4, 0x0ca4, 0x04a4, 0x0ca4, 0x04a4, 0x0ca4, 0x0885, 0x0485,
+    0x0ca5, 0x08a4, 0x08a4, 0x0ca5, 0x08a5, 0x0cc4, 0x08a5, 0x0ca5,
+    0x0cc5, 0x08a5, 0x0ca6, 0x08c5, 0x0cc5, 0x0cc6, 0x0ce6, 0x0cc6,
+    0x0cc6, 0x0ce6, 0x10e7, 0x0ce7, 0x10e7, 0x1508, 0x1529, 0x194a,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x6b5a,
+};

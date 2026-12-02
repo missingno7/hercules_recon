@@ -1,0 +1,127 @@
+{
+  "schema": "eng1-source-plan-review-v1",
+  "base": "b92488b2cfebf856cabd9e8e4a086621da5e60b6",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Declaration ownership and production source selection only; no new gameplay body or accepted matching row.",
+  "evidence_files": {
+    "src/eng1/actor_handlers_high.c": "5a4046f921dffdd44a093b9e76d80c69db0fdc6d861289b219fc9e08db9a9317",
+    "src/eng1/boss_unit_24090.c": "bc0f592d6a3cd561b97e74d4f046ae9f84ff019dae856912a7a69ba967d4428c",
+    "src/eng1/player_modes_remaining.c": "0886791a910246126433d219ac839fbc2238082b60c00b2fb15c82f6ff48b333",
+    "src/eng1/actor_pair_animation.c": "d176cf2d0fbf8cadfac54715948bd5f72bcce21f1fc6485e2ae5a4774a09769f",
+    "src/eng1/actor_continuation.c": "450d9e60bc387bd46ac33e2e2018bc3881e0041b5c71ba77a0ce3a68beedeb1b",
+    "src/eng1/actor_handlers_mid.c": "0a7aabdb34e03dda78588834f96d148dc604fa9f791c6df34d050a8380659862",
+    "src/eng1/spatial_query_family_1a9b0.c": "4e8555018694420b0acd4223588d9a59235e4c001e9fa543ca97f04538187cd6",
+    "src/eng1/actor_pool_allocators.c": "0965afa917668a79ac317dde85182c4e33151973a059e16d380b6a69df459b92",
+    "src/eng1/worklist_factories.c": "7e85d8ac5101fd8d5aa69e87ee7d5162e9971c23f9d6c5813dd59c00476a4255",
+    "src/eng1/cluster_aux_storage.c": "d21ffebcd15cc4523f6c2e2905aeb3ac36b61f6a41bfcc5fc95c8762ebe5f69a",
+    "src/eng1/cluster_storage.c": "57a9359dc5e71226044acc0787ec0f99cda379b8f3b383e9b98ce30909cd1c22",
+    "src/eng1/grid_query_20d30.c": "d705e1651297fe070e2f427df3c1a4692b38fee9e49df3b1a4b1280c279b3a1e"
+  },
+  "native_observations": {
+    "0x20d30": {
+      "size": 368,
+      "calls": [],
+      "older_source": "src/eng1/grid_query_20d30.c",
+      "older_size": 592
+    },
+    "0x26de0": {
+      "size": 176,
+      "calls": [
+        {
+          "rva": "0x26df2",
+          "mnemonic": "call",
+          "operand": "0x2a880"
+        },
+        {
+          "rva": "0x26e03",
+          "mnemonic": "call",
+          "operand": "0x1a9b0"
+        },
+        {
+          "rva": "0x26e36",
+          "mnemonic": "call",
+          "operand": "0x2a810"
+        },
+        {
+          "rva": "0x26e5e",
+          "mnemonic": "call",
+          "operand": "0x2a7a0"
+        }
+      ]
+    },
+    "0x270c0": {
+      "size": 272,
+      "calls": [
+        {
+          "rva": "0x270cc",
+          "mnemonic": "call",
+          "operand": "0x26f70"
+        },
+        {
+          "rva": "0x270df",
+          "mnemonic": "call",
+          "operand": "0x27520"
+        },
+        {
+          "rva": "0x271bc",
+          "mnemonic": "call",
+          "operand": "dword ptr [eax + edx*4]"
+        }
+      ],
+      "older_source": "src/eng1/worklist_factories.c",
+      "older_size": 672
+    },
+    "0x27c40": {
+      "size": 176,
+      "calls": [
+        {
+          "rva": "0x27c4c",
+          "mnemonic": "call",
+          "operand": "0x27b00"
+        },
+        {
+          "rva": "0x27c5b",
+          "mnemonic": "call",
+          "operand": "0x27fe0"
+        },
+        {
+          "rva": "0x27cb7",
+          "mnemonic": "call",
+          "operand": "dword ptr [ecx + ebx]"
+        }
+      ]
+    }
+  },
+  "selections": {
+    "0x20d30": {
+      "source": "src/eng1/actor_handlers_mid.c",
+      "symbol": "_grid_query_20d30",
+      "reason": "Native no-call grid routine (368-byte complete extent). The older 592-byte guarded source adds failure calls absent from this PC entry. The selected C body follows native gates, signed sample and interpolation accesses; coefficient storage remains unresolved. It has 44 nonreference byte differences and is not promoted."
+    },
+    "0x26de0": {
+      "source": "src/eng1/actor_handlers_mid.c",
+      "symbol": "_eng1_26de0",
+      "row": "eng1.26de0",
+      "reason": "Retain the accepted relocated provider; independent bindings are recorded by recovery.json."
+    },
+    "0x270c0": {
+      "source": "src/eng1/actor_pool_allocators.c",
+      "symbol": "_eng1_call_270c0",
+      "reason": "Native 272-byte entry calls 0x26f70 then 0x27520 and one indirect action. The existing typed unit preserves native per-field record-kind/asset-root reloads and native store order; the older 672-byte contribution inserts source-prefix guard calls. The selected contribution has 60 nonreference byte differences and is not promoted."
+    },
+    "0x27c40": {
+      "source": "src/eng1/actor_pool_allocators.c",
+      "symbol": "_eng1_call_27c40",
+      "row": "eng1.call_27c40",
+      "reason": "Retain the accepted relocated provider; independent bindings are recorded by recovery.json."
+    }
+  },
+  "declarations": {
+    "high": "Established /D alias for 0x27410 coalesces with the earlier void(Actor*) declaration. Remove only the incompatible later declaration; field-view casts preserve all calls.",
+    "modes": "Unused duplicate 0x7217c and 0x72860 field-view declarations are removed; existing owner declarations and casts remain.",
+    "pair": "Use one early int(void*) declaration for 0x27860; all results discarded. Reuse the existing 0x7217c pointer declaration.",
+    "boss": "boss_cluster_data_view.h repeats the existing cluster_view.h declarations with only the incompatible pool-pointer declaration removed. Historical source and cluster_view.h stay byte-identical. This repeats declaration types, not code or storage; it preserves the measured r1 projection. The production boss uses actor_region.h as the sole pool-pointer declaration and explicit ClusterActor field casts.",
+    "continuation": "The plan now names the actual g_frame_script_58d50_prefix expression. The configured incomplete-prefix boundary is preserved."
+  },
+  "limits": "Instruction differences on 0x20d30/0x270c0 remain nonmatching. Missing data, older unresolved spellings, runtime completeness, and guarded paths outside this selection remain separate debt. No original host was executed."
+}

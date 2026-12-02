@@ -1,0 +1,172 @@
+{
+ "scope": "Typed initialized minimum owners and reviewed existing owner migrations. No new function/ledger acceptance, original object capacity, natural link placement or runtime completeness is claimed.",
+ "module": "ENG1.DLL",
+ "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+ "family": "bounded",
+ "owners": [
+  {
+   "file": "g_eng1_weapon_targets_55310_data.c",
+   "rva": 348944,
+   "size": 10,
+   "symbol": "g_eng1_weapon_targets_55310",
+   "extent_evidence": "Native 12040 cycles the selected weapon index through 0..4 and reads one signed WORD target."
+  },
+  {
+   "file": "g_eng1_life_targets_55330_data.c",
+   "rva": 348976,
+   "size": 20,
+   "symbol": "g_eng1_life_targets_55330",
+   "extent_evidence": "Native 12040 clamps lives to 9 before the signed WORD lookup; initialize the observed 0..9 prefix only."
+  }
+ ],
+ "storage": {
+  "profile": "focused-typed-owner-diagnostics",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "compiler_calls": 2,
+  "owners": [
+   {
+    "symbol": "_g_eng1_weapon_targets_55310",
+    "rva": "0x55310",
+    "size": 10,
+    "source_sha256": "9a82939d79ca9d47ce95b9ec30787a970659c9494de152c8283a6c139741539b",
+    "object_sha256": "2441978c79eb96339720ddd00c3304eca556f8ee91cd43b99d0df8d91688c672",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-bxdxf3ev\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\bounded\\inputs\\g_eng1_weapon_targets_55310_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 10,
+      "alignment": 8,
+      "base_rva": 348944,
+      "native_section": ".data",
+      "compared_bytes": 10,
+      "nonzero_bytes": 5,
+      "relocations": [],
+      "contribution_sha256": "086ef5ae1b44f8b277fc24b66282e1c6334194edee573903a25ac3d011e0835f",
+      "symbols": {
+       "_g_eng1_weapon_targets_55310": {
+        "offset": 0,
+        "rva": 348944,
+        "size": 10,
+        "extent_kind": "allocation-interval",
+        "sha256": "086ef5ae1b44f8b277fc24b66282e1c6334194edee573903a25ac3d011e0835f",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [],
+    "extent_evidence": "Native 12040 cycles the selected weapon index through 0..4 and reads one signed WORD target."
+   },
+   {
+    "symbol": "_g_eng1_life_targets_55330",
+    "rva": "0x55330",
+    "size": 20,
+    "source_sha256": "3be4df8f817e26316a329e10a63be3564e4888ec5c50d744fa1c866035b15d5a",
+    "object_sha256": "c878108ce1cc308f9fd55d417e0ba481cc373d578f4e86c11d7e22a9896ec411",
+    "flags": [
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1"
+    ],
+    "command": [
+     "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+     "/nologo",
+     "/c",
+     "/Gy",
+     "/O2",
+     "/WX",
+     "/ID:\\Prog\\hercules_recon\\src\\eng1",
+     "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\build\\match\\compile-hppl6cm6\\candidate.obj",
+     "D:\\Prog\\hercules_recon\\work\\campaign_s\\dA\\round2\\bounded\\inputs\\g_eng1_life_targets_55330_data.c"
+    ],
+    "placements": [
+     {
+      "profile": "data-contribution-v1",
+      "section": 2,
+      "name": ".data",
+      "comdat": false,
+      "size": 20,
+      "alignment": 8,
+      "base_rva": 348976,
+      "native_section": ".data",
+      "compared_bytes": 20,
+      "nonzero_bytes": 10,
+      "relocations": [],
+      "contribution_sha256": "254b722bd1212abe1f5bcd871cc44957ec19baa0720fb4e44603a3f2b2f5e4d9",
+      "symbols": {
+       "_g_eng1_life_targets_55330": {
+        "offset": 0,
+        "rva": 348976,
+        "size": 20,
+        "extent_kind": "allocation-interval",
+        "sha256": "254b722bd1212abe1f5bcd871cc44957ec19baa0720fb4e44603a3f2b2f5e4d9",
+        "relocated_fields": []
+       }
+      },
+      "aliases": []
+     }
+    ],
+    "storage": "complete typed file-backed owner storage verified",
+    "anchors": [],
+    "extent_evidence": "Native 12040 clamps lives to 9 before the signed WORD lookup; initialize the observed 0..9 prefix only."
+   }
+  ]
+ },
+ "native_text_references": [
+  {
+   "field_rva": 73974,
+   "target_rva": 348976,
+   "instruction_rva": 73970,
+   "function_rva": 73792,
+   "operand": 1,
+   "kind": "indexed",
+   "mnemonic": "mov",
+   "width": 2,
+   "access": 1,
+   "scale": 2,
+   "base_register": null,
+   "index_register": "eax",
+   "bytes": "668b2c4530530510",
+   "decoded_operands": "bp, word ptr [eax*2 + 0x10055330]",
+   "instruction_sha256": "3c9b09a7c3c43d17d618740d37ca310491148e1ff0c278363bdfc40cbbdb67f4"
+  },
+  {
+   "field_rva": 74225,
+   "target_rva": 348944,
+   "instruction_rva": 74221,
+   "function_rva": 73792,
+   "operand": 1,
+   "kind": "indexed",
+   "mnemonic": "mov",
+   "width": 2,
+   "access": 1,
+   "scale": 2,
+   "base_register": null,
+   "index_register": "eax",
+   "bytes": "668b344510530510",
+   "decoded_operands": "si, word ptr [eax*2 + 0x10055310]",
+   "instruction_sha256": "219cfa802d66d98aae2b3c191db8ad4021733ce902a1c7bb13d3bbcf06c6721c"
+  }
+ ],
+ "native_data_references": []
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "src/eng1/lift_rows_52c08_data.c": "f9e0c729a2db350c897b1aaa01c779be8a71a27e044f9de34672a6ec04cb570c",
+    "evidence/eng1_lift_owners_2026_12_01.json": "c15c8d283b6e1bfed4f8736a4aeacd9c00f4ec0821361d417fa3d41f265f258f",
+    "evidence/interface_fixed_slot_eng1_bindings_2026_10_26.json": "ea43ead11df50d571d500e4720bd34d3cc45d96e09b91d7452d2e0588eb0b2b8",
+    "evidence/engine_interface_storage_adoption_2026_10_11.json": "316fc2107510ad7d9ea47f687ea33714986e1fe81611b349f82aaf5cfb170085",
+    "evidence/engine_interface_binding.json": "14d9953831bf8788a7f44eb170806de745d1275dc0a7bdd1f7e6d4d5714fdc3f",
+    "evidence/source_layout_2026_10_25/review.json": "a168fdfd9be70c236db7ec9e54ad8760f1fb47f7eb45d4bba6f2184455d093d7",
+    "evidence/interface_transfer_review_2026_10_25.json": "427833ba30f811174b9631bae52250e9f768ee69d5186d54c8047dd911256664",
+    "src/shared/engine_interface_storage.c": "608a2ef0fa60071f45fb7efccc8bdb2ee7451b0998841a68ad8c7c6fb2e882b5",
+    "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+    "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+    "evidence/source_layout_2026_10_25/owner_alias_bindings_2026_10_25.json": "9776bbe6a5859f1effe4ffd6a89cadf8843751cd0b6406209b5d37f181745600",
+    "evidence/owner_alias_references_2026_10_25.json": "d728c9fcb23170ad3ffa21c8e9606e85d261a0bfaf701f64f358763bd1f8b2b0",
+    "evidence/anchor_2468280991f4_c20753c53b9b.json": "4a97aadee5635ee01fc4b73b3f3f562e4dfa5c49336b66405667b812cd4acad3",
+    "evidence/a1r2_eng1_data_reference_review_2026_12_01.json": "336be5776d767c1834efa36edcbb9c0dda115caa8e1272ea1b75349d6c8fe487"
+  },
+  "function_identities": {},
+  "functions": {
+    "eng1.native_code_target_013ca0": {
+      "symbols": {
+        "_g_engine_interface": {
+          "kind": "bss",
+          "rva": 462624,
+          "size": 1000,
+          "evidence": [
+            "evidence/engine_interface_storage_adoption_2026_10_11.json#oracles.ENG1.DLL",
+            "evidence/engine_interface_binding.json#destination_table",
+            "evidence/source_layout_2026_10_25/review.json#moves.calibration/engine_interface_storage.c",
+            "evidence/interface_transfer_review_2026_10_25.json#owners"
+          ],
+          "references": [
+            {
+              "offset": 1,
+              "type": 6,
+              "addend": 4
+            }
+          ],
+          "owner": {
+            "source": "src/shared/engine_interface_storage.c",
+            "flags": [
+              "/O2"
+            ],
+            "symbol": "_g_engine_interface"
+          },
+          "identity": {
+            "rva": 180634,
+            "size": 5,
+            "operand": 1,
+            "sha256": "5d052be9cb3a2701ebf0d708801ceaf31160766215fffcd979d243a148234932"
+          },
+          "owner_storage": "zero-section-v1"
+        },
+        "_eng1_2a950": {
+          "kind": "function",
+          "rva": 174416,
+          "size": 144,
+          "evidence": [
+            "evidence/owner_alias_references_2026_10_25.json#helpers._eng1_2a950"
+          ],
+          "references": [
+            {
+              "offset": 150,
+              "type": 20,
+              "addend": 0
+            },
+            {
+              "offset": 197,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        },
+        "_eng1_native_code_target_002a290": {
+          "evidence": [
+            "evidence/spatial_predicates_references_2026_10_25.json#function_entries._eng1_native_code_target_002a290"
+          ],
+          "kind": "function",
+          "references": [
+            {
+              "offset": 159,
+              "type": 20,
+              "addend": 0
+            }
+          ],
+          "rva": 172688,
+          "size": 160
+        },
+        "_g_lift_rows_52c08": {
+          "kind": "data",
+          "data_profile": "file-data-owner-v1",
+          "rva": 338952,
+          "size": 600,
+          "sha256": "60ec754b38fa2843150754f6c6d7517a6c7eeb09e5217ab9d2b45fbfb034c3f3",
+          "owner": {
+            "source": "src/eng1/lift_rows_52c08_data.c",
+            "symbol": "_g_lift_rows_52c08",
+            "flags": [
+              "/O2"
+            ]
+          },
+          "file_data": {
+            "extent_claim": "minimum",
+            "anchor": {
+              "rva": 82154,
+              "size": 7,
+              "operand": 1,
+              "sha256": "c9f75737ee58cb3132cd45399266246ee4acec454341c6cd1cf33a41eda60003"
+            }
+          },
+          "evidence": [
+            "evidence/a1r2_eng1_data_reference_review_2026_12_01.json#owners._g_lift_rows_52c08",
+            "evidence/eng1_lift_owners_2026_12_01.json"
+          ],
+          "references": [
+            {
+              "offset": 166,
+              "type": 6,
+              "addend": 6
+            }
+          ]
+        }
+      }
+    }
+  }
+}

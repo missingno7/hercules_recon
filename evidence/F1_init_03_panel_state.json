@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "scope": "Existing physical panel state; no added storage or matching acceptance.",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "missing": "_g_panel_70820",
+  "provider": "_g_cold_start_state_bytes_70820",
+  "source": "src/eng1/status_panel_32b10.c",
+  "owner": "src/eng1/viewport_state_data.c",
+  "rva": "0x70820",
+  "bytes": 28,
+  "end_exclusive": "0x7083c",
+  "initialization": "Zeroed PE .data virtual tail. The existing provider is unsigned char[0x1c].",
+  "layout": "PanelState WORDs00,02,04,06;BYTE08,09,0a,0b;WORD0c,0e;signedWORD10,12;BYTE14,15;signedWORD16,18,1a. Retain aligned DWORD/mask and unaligned WORD/byte access expressions unchanged.",
+  "extent_evidence": "Native32b10 writes shown04/06, rates08/09/0a, values00/02, levels10/12, mode14 and coordinates18/1a.32bd0 and actor/setup callbacks share the28-byte prefix. The following7083c..7083f bytes are excluded; geometry data70840 is independent.",
+  "native_startup": [
+    {
+      "rva": "0x32b10",
+      "bytes": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "rva": "0x32b11",
+      "bytes": "b8ffff0000",
+      "mnemonic": "mov",
+      "operands": "eax, 0xffff"
+    },
+    {
+      "rva": "0x32b16",
+      "bytes": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "rva": "0x32b17",
+      "bytes": "66a324080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070824], ax"
+    },
+    {
+      "rva": "0x32b1d",
+      "bytes": "66a326080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070826], ax"
+    },
+    {
+      "rva": "0x32b23",
+      "bytes": "b8d0000000",
+      "mnemonic": "mov",
+      "operands": "eax, 0xd0"
+    },
+    {
+      "rva": "0x32b28",
+      "bytes": "33db",
+      "mnemonic": "xor",
+      "operands": "ebx, ebx"
+    },
+    {
+      "rva": "0x32b2a",
+      "bytes": "66a338080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070838], ax"
+    },
+    {
+      "rva": "0x32b30",
+      "bytes": "66a33a080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007083a], ax"
+    },
+    {
+      "rva": "0x32b36",
+      "bytes": "b002",
+      "mnemonic": "mov",
+      "operands": "al, 2"
+    },
+    {
+      "rva": "0x32b38",
+      "bytes": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "rva": "0x32b39",
+      "bytes": "a228080710",
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x10070828], al"
+    },
+    {
+      "rva": "0x32b3e",
+      "bytes": "a22a080710",
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x1007082a], al"
+    },
+    {
+      "rva": "0x32b43",
+      "bytes": "8d442408",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 8]"
+    },
+    {
+      "rva": "0x32b47",
+      "bytes": "6800100200",
+      "mnemonic": "push",
+      "operands": "0x21000"
+    },
+    {
+      "rva": "0x32b4c",
+      "bytes": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "rva": "0x32b4d",
+      "bytes": "895c2410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], ebx"
+    },
+    {
+      "rva": "0x32b51",
+      "bytes": "66891d20080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070820], bx"
+    },
+    {
+      "rva": "0x32b58",
+      "bytes": "66891d22080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070822], bx"
+    },
+    {
+      "rva": "0x32b5f",
+      "bytes": "66891d30080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070830], bx"
+    },
+    {
+      "rva": "0x32b66",
+      "bytes": "66891d32080710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070832], bx"
+    },
+    {
+      "rva": "0x32b6d",
+      "bytes": "881d34080710",
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x10070834], bl"
+    },
+    {
+      "rva": "0x32b73",
+      "bytes": "c6052908071003",
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x10070829], 3"
+    },
+    {
+      "rva": "0x32b7a",
+      "bytes": "e84198ffff",
+      "mnemonic": "call",
+      "operands": "0x2c3c0"
+    },
+    {
+      "rva": "0x32b7f",
+      "bytes": "8b4c2410",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x10]"
+    },
+    {
+      "rva": "0x32b83",
+      "bytes": "8b1518da0410",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [0x1004da18]"
+    },
+    {
+      "rva": "0x32b89",
+      "bytes": "83c40c",
+      "mnemonic": "add",
+      "operands": "esp, 0xc"
+    },
+    {
+      "rva": "0x32b8c",
+      "bytes": "6800100200",
+      "mnemonic": "push",
+      "operands": "0x21000"
+    },
+    {
+      "rva": "0x32b91",
+      "bytes": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "rva": "0x32b92",
+      "bytes": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "rva": "0x32b93",
+      "bytes": "68c0ff0610",
+      "mnemonic": "push",
+      "operands": "0x1006ffc0"
+    },
+    {
+      "rva": "0x32b98",
+      "bytes": "e8f397ffff",
+      "mnemonic": "call",
+      "operands": "0x2c390"
+    }
+  ],
+  "peer_receipt": "../peer.json",
+  "new_storage_bytes": 0,
+  "limits": "This is the established observed prefix, not an original struct/TU identity or complete allocation claim."
+}

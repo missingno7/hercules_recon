@@ -17,3 +17,6 @@ Eng3CommandPair g_eng3_script_33710[13] = {
     { 124, 1 },
     { -1, 0 }
 };
+
+/* Separately addressed restart command, rooted by native HIGHLOW cell 0x3387c. */
+Eng3CommandPair g_eng3_script_33744 = { -1, 0 };

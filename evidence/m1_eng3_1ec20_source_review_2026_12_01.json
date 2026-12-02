@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "scope": "One natural declaration-order change; complete instruction equality, not strict reference identity.",
+ "base": "359daef74f5e4414916e6fcde3be36e4616a8f67",
+ "source": "src/eng3/actor_services_1e000.c",
+ "before_sha256": "866d6d520a945c250b45d519e4e2f48c5c0bb4879a49e14ec38b950659657bd1",
+ "candidate_sha256": "adc1e48e063ceb2cc6a6be0d4cd4d4ddc7635a01ba75a83b36deb3421386b259",
+ "target": "assets/pc/HERCULES/ENG3.DLL",
+ "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+ "id": "eng3.eng3_1ec20",
+ "rva": "0x1ec20",
+ "size": 208,
+ "change": "short dx, dz, dy -> short dz, dy, dx; all definitions, expressions, accesses and calls are otherwise byte-identical source text.",
+ "native": [
+  "At +0x86 sign-extend dz/DI, then load step tolerance to EDI; at +0x8f sign-extend dx/BX; at +0x94 sign-extend dy/BP.",
+  "The query call displacement independently decodes to RVA 0x1b2e0; the tolerance operand is RVA 0x431e0. These coordinates alone do not prove source identity."
+ ],
+ "measured": {
+  "original_nonreference_differences": 5,
+  "candidate_nonreference_differences": 0,
+  "compiled_size": 208,
+  "conflicts": [],
+  "declaration_controls": {
+   "dx,dz,dy": 5,
+   "dz,dx,dy": 2,
+   "dz,dy,dx": 0,
+   "dy,dx,dz": 57,
+   "dy,dz,dx": 57,
+   "dx,dy,dz": 57
+  }
+ },
+ "limits": "No original C2 state or unique historical source is known. Stage CODEGEN_SIMILAR; reference bindings are not promoted."
+}

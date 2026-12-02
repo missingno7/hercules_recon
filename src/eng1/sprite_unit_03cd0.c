@@ -198,7 +198,7 @@ void eng1_30790(unsigned char *stream, TitleObject *p, unsigned char count);
 int title_184c0(TitleObject *p, unsigned char *box, int pass);
 
 typedef struct TitleTabEntry { unsigned short a_00; unsigned short b_02; } TitleTabEntry;
-extern TitleTabEntry g_727e0[];
+extern short g_actor_token_references[32][2];
 extern unsigned char g_frame_global_73498;
 extern int g_frame_owner_7348c;
 extern TitleRect g_4d810;
@@ -404,12 +404,12 @@ void eng1_03f60(int a1, TitleObject *p, int a3)
         eng1_04650(a1, p, a3, v1, v2);
 }
 
-typedef struct TitleCell {
-    unsigned short mask_00;
-    unsigned short w_02;
-    unsigned short next_04[4];
+typedef struct ActorResourceLinkRow {
+    unsigned short live_mask;
+    unsigned short unknown_002;
+    unsigned short next[4];
 } TitleCell;
-extern TitleCell g_72880[];
+extern TitleCell g_actor_link_rows[256];
 extern signed char g_5e128[];
 extern short g_actor_stage_table_5a848[];
 
@@ -510,7 +510,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
             prim->w_024 = (unsigned char)(u + w) + ((v + h) << 8);
         }
         off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_72880 + off))->w_02 | mode;
+        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | mode;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*ot;
@@ -521,7 +521,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
         flag &= 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_72880 + off))->next_04[*quad];
+            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*quad];
     } while (--count != 0);
     g_frame_global_73484 = prim;
 }
@@ -605,7 +605,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
         prim->xy_018 = (unsigned short)(x0 + ((cos2 * A - sin2 * W) >> 16)) + ((y0 + ((sin2 * A + cos2 * W) >> 16)) << 16);
         prim->xy_020 = (unsigned short)(x0 + ((cos2 * Vn - sin2 * W) >> 16)) + ((y0 + ((sin2 * Vn + cos2 * W) >> 16)) << 16);
         off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_72880 + off))->w_02 | attr;
+        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | attr;
         prim->tex_004 = tex;
         prim->next_000 = (TitlePrim *)*bucket;
         *bucket = (unsigned long)prim;
@@ -615,7 +615,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
         flag = hb & 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_72880 + off))->next_04[*q];
+            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*q];
     } while (--count);
     g_frame_global_73484 = prim;
 }
@@ -708,7 +708,7 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
         prim->xy_018 = (y3 << 16) + x1;
         prim->xy_020 = (y3 << 16) + x2;
         off = k * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_72880 + off))->w_02 | mode;
+        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | mode;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*ot;
@@ -719,7 +719,7 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
         flag &= 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_72880 + off))->next_04[*quad];
+            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*quad];
     } while (--count != 0);
     g_frame_global_73484 = prim;
 }
@@ -829,7 +829,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
         prim->xy_018 = (unsigned short)(((sw + ca) >> 16) + x0) + ((((sa + cw) >> 16) + y0) << 16);
         prim->xy_020 = (unsigned short)(((sw + cv) >> 16) + x0) + ((((sv + cw) >> 16) + y0) << 16);
         off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_72880 + off))->w_02 | attr;
+        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | attr;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*bucket;
@@ -839,7 +839,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
         flag = hb & 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_72880 + off))->next_04[*q];
+            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*q];
     } while (--count);
     g_frame_global_73484 = prim;
 }
@@ -918,7 +918,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
                 next:
                     pos = i;
                     k = g_frame_upload_coordinates_734a0[i];
-                    mask = g_72880[k].mask_00;
+                    mask = g_actor_link_rows[k].live_mask;
                     if (mask != 15) {
                         if (quad == 0)
                             goto hit0;
@@ -954,27 +954,27 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
                         }
                     }
                 }
-                g_72880[k].mask_00 |= bits;
+                g_actor_link_rows[k].live_mask |= bits;
                 goto found;
             hit3:
                 bits = 3;
                 slot = 0;
-                g_72880[k].mask_00 |= bits;
+                g_actor_link_rows[k].live_mask |= bits;
                 goto found;
             hit12:
                 bits = 12;
                 slot = 2;
-                g_72880[k].mask_00 |= bits;
+                g_actor_link_rows[k].live_mask |= bits;
                 goto found;
             hit5:
                 bits = 5;
                 slot = 0;
-                g_72880[k].mask_00 |= bits;
+                g_actor_link_rows[k].live_mask |= bits;
                 goto found;
             hit9:
                 bits = 9;
                 slot = 1;
-                g_72880[k].mask_00 |= bits;
+                g_actor_link_rows[k].live_mask |= bits;
                 goto found;
             miss:
                 slot = 0;
@@ -982,7 +982,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
             bits = g_5e120[quad];
             if (m & 0x40) {
                 for (i = 0x6f; i > 0x54; i--) {
-                    if (g_72880[g_actor_group_sequence_5e138[i]].mask_00 == 0) {
+                    if (g_actor_link_rows[g_actor_group_sequence_5e138[i]].live_mask == 0) {
                         cur = i;
                         goto got;
                     }
@@ -991,7 +991,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
             for (t = 0; t < 0x54; t++) {
                 if (++cur > 0x53)
                     cur = 0;
-                if (g_72880[g_actor_group_sequence_5e138[cur]].mask_00 == 0)
+                if (g_actor_link_rows[g_actor_group_sequence_5e138[cur]].live_mask == 0)
                     goto got;
             }
             g_6ee78 = cur;
@@ -999,8 +999,8 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
             k = first;
             while ((unsigned short)k != 0xffff) {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_72880 + off))->mask_00 &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_72880 + off))->next_04[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
             }
             return 0xffff;
         got:
@@ -1014,13 +1014,13 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
             k = g_actor_group_sequence_5e138[cur];
             g_frame_upload_coordinates_734a0[cnt] = g_actor_group_sequence_5e138[cur];
             pos = cnt++;
-            g_72880[k].mask_00 = bits;
+            g_actor_link_rows[k].live_mask = bits;
         found:
             if (link)
                 *link = (k << 4) + bits;
             else
                 first = (k << 4) + bits;
-            link = &g_72880[k].next_04[slot];
+            link = &g_actor_link_rows[k].next[slot];
             *link = 0xffff;
             c = (char)*q;
             w = (c & 3) * 2 + 2;
@@ -1106,7 +1106,7 @@ void dispatch_local_050d0(void)
    bit mask, word, four next links). A link k names cell k >> 4 and one quadrant bit k & 15;
    g_5e128 maps the bit to its link slot. The cell is addressed through a byte offset: only
    that spelling gives the explicit row*12 base register + table displacement the original
-   uses here (and at the 0x33a7/0x36c9/0x392f/0x3c92/0x18145 loads); indexing g_72880[k >> 4] directly
+   uses here (and at the 0x33a7/0x36c9/0x392f/0x3c92/0x18145 loads); indexing g_actor_link_rows[k >> 4] directly
    makes VC5 refactor the address as ((row*6 + j)*2) or fold the table into an lea. */
 
 void release_actor_resource_state(TitleObject *p)
@@ -1134,8 +1134,8 @@ void release_actor_resource_state(TitleObject *p)
         if (last) {
             do {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_72880 + off))->mask_00 &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_72880 + off))->next_04[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
             } while (k != 0xffff);
         }
         p->unknown_046 = 0xffff;
@@ -1154,8 +1154,8 @@ void release_actor_resource_state(TitleObject *p)
         if (last) {
             do {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_72880 + off))->mask_00 &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_72880 + off))->next_04[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
             } while (k != 0xffff);
         }
         p->unknown_048 = 0xffff;
@@ -1321,16 +1321,16 @@ unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
     unsigned int flag = ((f & 0x80) | 2) >> 1;
     TitleTabEntry *p;
     int i;
-    for (p = g_727e0, i = 0; i < 0x20; p++, i++) {
+    for (p = ((TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
         if (p->b_02 == key) {
             p->a_00++;
             return (unsigned char)i;
         }
     }
-    for (p = g_727e0, i = 0; i < 0x20; p++, i++) {
+    for (p = ((TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
         if (p->a_00 == 0) {
-            g_727e0[i].b_02 = key;
-            g_727e0[i].a_00 = (unsigned short)flag;
+            ((TitleTabEntry *)(void *)g_actor_token_references)[i].b_02 = key;
+            ((TitleTabEntry *)(void *)g_actor_token_references)[i].a_00 = (unsigned short)flag;
             return (unsigned char)(i | 0x80);
         }
     }
@@ -1348,9 +1348,9 @@ unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 }
 
 /* 0x5710 (TITLE 0x4760) */
-void dispatch_local_05710(void)
+void title_04760(void)
 {
-    TitleTabEntry *p = g_727e0;
+    TitleTabEntry *p = ((TitleTabEntry *)(void *)g_actor_token_references);
     int i = 0x20;
     do {
         p->b_02 = 0xffff;
@@ -1365,7 +1365,7 @@ TitleTabEntry *release_actor_token(TitleObject *c)
 {
     TitleTabEntry *entry;
     if (c->unknown_01e != 0xff) {
-        entry = &g_727e0[c->unknown_01e];
+        entry = &((TitleTabEntry *)(void *)g_actor_token_references)[c->unknown_01e];
         entry->a_00--;
         c->unknown_01e = 0xff;
         c->unknown_01d = 0xff;

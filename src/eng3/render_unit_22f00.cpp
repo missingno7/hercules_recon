@@ -153,8 +153,8 @@ extern int g_eng3_matrix_394b8[8];
 extern void *g_eng3_handlers_39528[8];         /* handler table */
 extern TitleRecord g_eng3_records_39548[];
 int title_04d80(int index, int key);
-extern TitlePair8 g_eng3_40120[];
-extern TitlePair8 *g_eng3_40520;
+extern TitlePair8 g_2b720[];
+extern TitlePair8 *g_2bb20;
 extern signed char g_eng3_shape_count_40788;
 extern char *g_eng3_shape_table_40654;
 int eng3_23d90(TitleObj *o);
@@ -774,7 +774,7 @@ extern unsigned short *g_eng3_cell_flags_4067c;
 extern int *g_eng3_shades_40678;
 extern int g_eng3_ambient_40634;
 extern long g_eng3_colour_40630;
-extern unsigned long g_eng3_colors_41460[8][64];
+extern unsigned long g_eng3_colors_41460[512];
 
 unsigned long eng3_23b00(TitleObj *p)
 {
@@ -835,7 +835,7 @@ unsigned long eng3_23b00(TitleObj *p)
         } else if (v > 0x3f) {
             v = 0x3f;
         }
-        c = g_eng3_colors_41460[w & 7][v];
+        c = g_eng3_colors_41460[(w & 7) * 64 + v];
     } else {
         c = g_eng3_colour_40630;
     }
@@ -878,7 +878,7 @@ void title_189e0(TitleObj *arg)
         } while (arg != (TitleObj *)-1);
     }
     o = first;
-    g_eng3_40520 = g_eng3_40120;
+    g_2bb20 = g_2b720;
     if (first != (TitleObj *)-1) {
         do {
             if (o->flags_054 & 0x20000000) {
@@ -886,7 +886,7 @@ void title_189e0(TitleObj *arg)
             } else {
                 o->flags_01f |= 8;
                 if (o->flags_01f) {
-                    o->byte_020 = (unsigned char)(g_eng3_40520 - g_eng3_40120);
+                    o->byte_020 = (unsigned char)(g_2bb20 - g_2b720);
                     eng3_23d90(o);
                 }
             }
@@ -1110,9 +1110,9 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
                 d = (TitleVertex *)(vtx + (*b & 0x3f) * 8);
-                g_eng3_40520->a_00 = d->xy;
-                g_eng3_40520->b_04 = d->z;
-                g_eng3_40520++;
+                g_2bb20->a_00 = d->xy;
+                g_2bb20->b_04 = d->z;
+                g_2bb20++;
                 b++;
         }
         rec = (TitlePair8 *)(((int)b + 3) & ~3);
@@ -1193,7 +1193,7 @@ void eng3_243d0(TitleStream *s)
         unsigned int di = p[0];
         unsigned int src = p[1];
         TitlePair8 *d = dst + di;
-        TitlePair8 *e = (TitlePair8 *)g_eng3_40120 + src;
+        TitlePair8 *e = (TitlePair8 *)g_2b720 + src;
         p += 2;
         d->a_00 = e->a_00;
         d->b_04 = e->b_04;
@@ -1275,8 +1275,8 @@ void eng3_24570(TitleObj *o, int *vals, int count)
             vals++;
             c = s[1];
             s += 2;
-            *dst = g_eng3_40120[c].a_00;
-            *dst4 = g_eng3_40120[c].b_04;
+            *dst = g_2b720[c].a_00;
+            *dst4 = g_2b720[c].b_04;
             n = *s;
             src++;
         } else {

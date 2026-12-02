@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "missing": "_g_eng1_setup_word_7183c",
+  "provider": "_g_actor_pipeline_storage_71440",
+  "rva": "0x7183c",
+  "bytes": 2,
+  "offset": "0x3fc",
+  "owner": "src/eng1/actor_pipeline_storage.c",
+  "owner_extent": 2240,
+  "initialization": "Loader-zero existing physical union span71440..71d00.",
+  "type": "Signed short per the consumer; setup_shared_state.h already expresses the identical WORD location through word_cells[0x3fc/2]. Existing byte/word union views are reused.",
+  "extent_evidence": "All native references are WORD accesses at7183c. The independent DWORD71840 begins four bytes later. No new scalar or allocation is emitted.",
+  "every_native_absolute_reference": [
+    "0x15596",
+    "0x15fd0",
+    "0x26992",
+    "0x37588",
+    "0x3ca41",
+    "0x3ca6a",
+    "0x3ca74"
+  ],
+  "native_instructions": [
+    {
+      "rva": "0x15593",
+      "bytes": "66891d3c180710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], bx"
+    },
+    {
+      "rva": "0x15fcd",
+      "bytes": "6689153c180710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], dx"
+    },
+    {
+      "rva": "0x2698f",
+      "bytes": "668b0d3c180710",
+      "mnemonic": "mov",
+      "operands": "cx, word ptr [0x1007183c]"
+    },
+    {
+      "rva": "0x37585",
+      "bytes": "66891d3c180710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], bx"
+    },
+    {
+      "rva": "0x3ca3f",
+      "bytes": "66a33c180710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], ax"
+    },
+    {
+      "rva": "0x3ca67",
+      "bytes": "66c7053c180710feff",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], 0xfffe"
+    },
+    {
+      "rva": "0x3ca71",
+      "bytes": "66c7053c180710c0ff",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1007183c], 0xffc0"
+    }
+  ],
+  "every_source_consumer": [
+    "src/eng1/player_scene_3a040.c:eng1_native_code_target_003ca10,eng1_3ca50",
+    "src/eng1/setup_shared_state.h:existing owner view"
+  ],
+  "publication": "Config-only addition to the already packaged behavioral source_adaptations. Canonical source and recovery rows remain unchanged; probe overlay supplies the equivalent projected source.",
+  "new_functions": 0,
+  "new_storage_bytes": 0,
+  "original_executed": false
+}
