@@ -7,3 +7,8 @@
 int g_eng1_native_state_70240;
 int g_eng1_native_state_7023c;
 int g_eng1_native_state_70298;
+
+/* Native447c0 decrements this signed countdown and reloads random_limit(240)+240.
+ *44120 initializes its independent four-byte loader-zero cell to zero.
+ * Evidence: F1_round10_08_vortex_countdown.json;70194/7018c are separate. */
+long g_eng1_native_dword_70190;

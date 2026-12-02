@@ -333,7 +333,11 @@ extern HighKindInfo g_kind_info[];
 extern unsigned long eng1_sim_state_72110;
 extern unsigned short g_eng1_word_70ef0;
 #include "actor_control_state.h"
+/* Incomplete WORD view of the existing actor-pipeline backing storage. */
+extern unsigned short g_actor_pipeline_storage_71440[];
+#define ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 #include "actor_pipeline_storage.h"
+#undef ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 extern FragmentEntry g_eng1_fragments_68970[];
 
 void eng1_42db0(Actor *);
@@ -936,7 +940,7 @@ void eng1_43e20(Actor *p)
     if(p->unknown_a8>0x30000)p->unknown_a8=0x30000;
     if(p->unknown_a8 < -0x30000)p->unknown_a8=-0x30000;
     spawn_at_group_300c0(p->x,p->y,p->z,0x2027,0);
-    eng1_43ff0(p);++g_eng1_actor_control_state_70ed8.words[0x36 / 2];g_actor_pipeline_storage_71440.word_cells[0xc / 2]=0;
+    eng1_43ff0(p);++g_eng1_actor_control_state_70ed8.words[0x36 / 2];g_actor_pipeline_storage_71440[0xc / 2]=0;
 }
 void eng1_43ea0(Actor *p)
 {
@@ -1034,7 +1038,6 @@ struct HighActor {
 };
 extern HighKindInfo g_kind_info[];
 extern unsigned long eng1_sim_state_72110;
-extern unsigned short g_eng1_setup_word_718e0;
 
 extern unsigned short g_native_word_72168;
 extern void advance_object_motion(void *);
@@ -1085,7 +1088,7 @@ void eng1_410e0(HighActor *p)
             p->extra_z = p->rate_z;
             p->rate_z = 0;
         }
-        if (p->state == 1 && p->y < (g_eng1_setup_word_718e0 << 16)) {
+        if (p->state == 1 && p->y < (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
             spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
             LinkedSoundFx_6da0(0x405b, p);
             p->state = 2;
@@ -1126,16 +1129,16 @@ void eng1_41320(HighActor *p)
     p->speed = q->speed - 255;
     p->step = 64;
     p->speed = q->speed + 255;
-    p->step = ((short *)g_actor_pipeline_storage_71440.word_cells)[0x268 / 2];
-    p->scale_z += ((long *)g_actor_pipeline_storage_71440.dword_cells)[0x2d8 / 4] + 32;
+    p->step = ((short *)g_actor_pipeline_storage_71440)[0x268 / 2];
+    p->scale_z += ((long *)(void *)g_actor_pipeline_storage_71440)[0x2d8 / 4] + 32;
     p->render_flags |= 1;
     p->z = q->z - 0x40000;
-    height = (q->y >> 16) - g_eng1_setup_word_718e0;
+    height = (q->y >> 16) - g_actor_pipeline_storage_71440[0x4a0 / 2];
     q->elevation = height;
     p->render_flags |= 0x50000;
     q->render_flags |= 0x30000;
     p->elevation = q->elevation - 1;
-    p->y = (g_eng1_setup_word_718e0 + p->elevation) << 16;
+    p->y = (g_actor_pipeline_storage_71440[0x4a0 / 2] + p->elevation) << 16;
 }
 
 void eng1_41460(HighActor *p)
@@ -1183,7 +1186,7 @@ void eng1_41490(HighActor *p)
             p->extra_x = p->rate_x;
             p->rate_x = 0;
         }
-        if (p->state == 1 && p->y < (g_eng1_setup_word_718e0 << 16)) {
+        if (p->state == 1 && p->y < (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
             spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
             LinkedSoundFx_6da0(0x405b, p);
             p->state = 2;
@@ -1244,7 +1247,7 @@ remove:
 
 void eng1_417e0(HighActor *p)
 {
-    p->y = g_eng1_setup_word_718e0 << 16;
+    p->y = g_actor_pipeline_storage_71440[0x4a0 / 2] << 16;
     p->z -= 0x100000;
     reset_frame_state(p);
 }
@@ -1402,7 +1405,7 @@ void eng1_41b70(HighActor *p)
             p->sprite = 0;
             p->state = 4;
         }
-        if (p->y > (g_eng1_setup_word_718e0 << 16)) {
+        if (p->y > (g_actor_pipeline_storage_71440[0x4a0 / 2] << 16)) {
             spawn_at_group_300c0(p->x, p->y, p->z, 0x202e, p->profile);
             p->sprite = 0;
             p->state = 4;

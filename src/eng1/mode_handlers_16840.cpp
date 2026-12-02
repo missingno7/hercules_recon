@@ -114,7 +114,11 @@ extern short g_eng1_setup_word_72012;
 extern Actor *g_eng1_setup_dword_72118;
 extern long g_eng1_setup_dword_7211c;
 extern long g_eng1_setup_dword_72120;
+/* Incomplete WORD view of the existing actor-pipeline backing storage. */
+extern unsigned short g_actor_pipeline_storage_71440[];
+#define ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 #include "actor_pipeline_storage.h"
+#undef ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 extern unsigned short g_eng1_6ef70;
 extern short g_eng1_setup_word_6ef7c;
 extern long g_eng1_setup_dword_6efa8;
@@ -346,7 +350,6 @@ Eng1CommandPair g_eng1_image_53da0[10] = {
 extern unsigned char g_eng1_image_54810[];
 extern unsigned char g_eng1_setup_program_54558[];
 extern long g_actor_worklist_71a20[];   /* [0] count, then actor pointers */
-extern unsigned short g_eng1_setup_word_718e0;
 
 extern short g_eng1_word_7144c;
 extern short g_eng1_setup_word_6ef80;
@@ -758,7 +761,7 @@ void eng1_16840(void)
         if (eng1_18bb0())
             return;
     }
-    if ((g_actor_pipeline_storage_71440.dword_cells[0x400 / 4])) {
+    if (((unsigned long *)(void *)g_actor_pipeline_storage_71440)[0x400 / 4]) {
         if (!(g_frame_owner_72860->z & 0x7f0000)) {
             if (eng1_16fa0())
                 return;
@@ -936,7 +939,7 @@ void eng1_16da0(void)
     if (!g_eng1_setup_dword_7201c && !eng1_sim_state_72170 && !eng1_sim_state_72110) {
         if (eng1_17ff0() || eng1_17ba0())
             return;
-        if ((g_frame_owner_72860->z >> 16 == (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x81c / 2]) || g_frame_owner_72860->z >> 16 == (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x784 / 2]))
+        if ((g_frame_owner_72860->z >> 16 == (*(short *)&g_actor_pipeline_storage_71440[0x81c / 2]) || g_frame_owner_72860->z >> 16 == (*(short *)&g_actor_pipeline_storage_71440[0x784 / 2]))
             && (eng1_16fa0() || eng1_16990()))
             return;
         if (eng1_17d00() || eng1_17a20())
@@ -1229,7 +1232,7 @@ void eng1_174e0(long speed)   /* argument unused (0x40000 / 0x20000 at the call 
             g_frame_owner_72860->x -= 0x20000;
         hit = eng1_19970(0);
         if (hit) {
-            if (((Actor *)((long *)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x178])[hit])->x > g_frame_owner_72860->x)
+            if (((Actor *)((long *)(void *)&g_actor_pipeline_storage_71440[0x5e0 / 2])[hit])->x > g_frame_owner_72860->x)
                 g_frame_owner_72860->x -= 0x20000;
             else
                 g_frame_owner_72860->x += 0x20000;
@@ -1249,7 +1252,7 @@ void eng1_176e0(void)
     g_frame_owner_72860->unknown_108 = 0;
     g_frame_owner_72860->unknown_b0 = 0;
     g_frame_owner_72860->y &= 0xffff0000;
-    if (g_eng1_setup_word_718e0 && g_frame_owner_72860->y >> 16 > g_eng1_setup_word_718e0
+    if (g_actor_pipeline_storage_71440[0x4a0 / 2] && g_frame_owner_72860->y >> 16 > g_actor_pipeline_storage_71440[0x4a0 / 2]
         && (g_engine_interface.context_004->level == 3 || g_engine_interface.context_004->level == 1))
         LinkedSoundFx_6da0(0x4276, g_native_pointer_7217c);
     g_native_pointer_7217c->render_flags &= ~0x800000;
@@ -1273,8 +1276,8 @@ int eng1_17810(void)
     Actor *p;
 
     if (actor_bounds_2a880(g_native_pointer_7217c, &bounds, 3)) {
-        for (i = 0; i < ((long *)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x178])[0]; i++) {
-            p = (Actor *)((long *)(void *)&g_actor_pipeline_storage_71440.dword_cells[0x178])[i + 1];
+        for (i = 0; i < ((long *)(void *)&g_actor_pipeline_storage_71440[0x5e0 / 2])[0]; i++) {
+            p = (Actor *)((long *)(void *)&g_actor_pipeline_storage_71440[0x5e0 / 2])[i + 1];
             if (point_in_box_2a810(p->x, p->y, p->z, &bounds)) {
                 /* identical arms: the original still tests +0x94 before the store */
                 g_frame_owner_72860->x = p->x;
@@ -1293,7 +1296,7 @@ int eng1_17810(void)
 
 void eng1_178f0(void)
 {
-    (*(short *)(void *)&g_actor_pipeline_storage_71440.word_cells[6]) = 0;
+    (*(short *)(void *)&g_actor_pipeline_storage_71440[6]) = 0;
     if (!dispatch_local_15d00())
         return;
     eng1_sim_state_72108 = 5;
@@ -1435,12 +1438,12 @@ void eng1_17cd0(void)
 
 int eng1_17d00(void)
 {
-    if ((g_actor_pipeline_storage_71440.dword_cells[0x400 / 4])) {
-        if ((g_engine_interface.context_004->held_5c & 0x10) && g_frame_owner_72860->z >> 16 < (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x784 / 2])) {
+    if (((unsigned long *)(void *)g_actor_pipeline_storage_71440)[0x400 / 4]) {
+        if ((g_engine_interface.context_004->held_5c & 0x10) && g_frame_owner_72860->z >> 16 < (*(short *)&g_actor_pipeline_storage_71440[0x784 / 2])) {
             eng1_17d60();
             return 1;
         }
-        if ((g_engine_interface.context_004->held_5c & 0x40) && g_frame_owner_72860->z >> 16 > (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x81c / 2])) {
+        if ((g_engine_interface.context_004->held_5c & 0x40) && g_frame_owner_72860->z >> 16 > (*(short *)&g_actor_pipeline_storage_71440[0x81c / 2])) {
             eng1_17d60();
             return 1;
         }

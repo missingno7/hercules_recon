@@ -17,7 +17,10 @@ typedef char eng1_actor_pipeline_pointer_is_32[(sizeof(void *) == 4) ? 1 : -1];
 typedef char eng1_actor_pipeline_ulong_is_32[(sizeof(unsigned long) == 4) ? 1 : -1];
 typedef char eng1_actor_pipeline_ushort_is_16[(sizeof(unsigned short) == 2) ? 1 : -1];
 
+/* Some actor units declare a narrower view of this same backing storage. */
+#ifndef ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 extern ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
+#endif
 
 /* Existing camera-storage owners; actor-pipeline names are aliases only. */
 extern long g_camera_x_70ca0;

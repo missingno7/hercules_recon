@@ -211,7 +211,8 @@ extern Actor *g_collision_context;
 extern unsigned short *g_configuration_dword_713bc;
 extern Callback12 *g_configuration_dword_71370;
 extern Callback8 *g_configuration_dword_7137c;
-extern unsigned short g_eng1_setup_word_718e0;
+/* Incomplete WORD view of the existing actor-pipeline backing storage. */
+extern unsigned short g_actor_pipeline_storage_71440[];
 
 
 
@@ -267,7 +268,9 @@ extern Callback8 *g_configuration_dword_7139c;
 extern unsigned short g_eng1_collision_map_04f1e0[];
 extern unsigned short g_eng1_setup_word_72012;
 extern unsigned short g_native_word_72168;
+#define ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 #include "actor_pipeline_storage.h"
+#undef ENG1_ACTOR_PIPELINE_LOCAL_VIEW
 /* Native sound pointer cell 0x71714 is pipeline +0x2d4. */
 extern unsigned short eng1_native_words_04dce8[];
 extern long g_camera_x_70ca0, g_camera_y_70ca4;
@@ -711,14 +714,14 @@ void eng1_native_code_target_00c940(Actor *p)
     p->y += p->motion_y.velocity;
     walk_x_blocked(p, &b);
     eng1_interpret_word_stream(p);
-    if (eng1_29e20(p) || p->y > g_eng1_setup_word_718e0 << 16) {
+    if (eng1_29e20(p) || p->y > g_actor_pipeline_storage_71440[0x4a0 / 2] << 16) {
         if (g_normal_actor_pool->y - p->y > 0x400000) {
             remove_actor_variant(p);
             return;
         }
-        if (p->state == 0x3e && p->y > g_eng1_setup_word_718e0 << 16) {
+        if (p->state == 0x3e && p->y > g_actor_pipeline_storage_71440[0x4a0 / 2] << 16) {
             kind = ((signed char)~g_engine_interface.context->tick_038 & 1) | 0x48;
-            q = spawn_normal(p->x, g_eng1_setup_word_718e0 << 16, p->z, kind);
+            q = spawn_normal(p->x, g_actor_pipeline_storage_71440[0x4a0 / 2] << 16, p->z, kind);
             if (q) {
                 g_configuration_dword_71370[kind & 0x1ff].initialize(q);
                 q->scale = 0x80;
@@ -976,7 +979,7 @@ void eng1_native_code_target_00d3d0(Actor *p)
 void eng1_native_code_target_00d410(Actor *p)
 {
     p->render_flags |= 5;
-    p->y = g_eng1_setup_word_718e0 << 16;
+    p->y = g_actor_pipeline_storage_71440[0x4a0 / 2] << 16;
     reset_frame_state(p);
 }
 
@@ -1993,7 +1996,7 @@ void eng1_native_code_target_00fe60(Actor *p)
     p->saved_y += 0x200000;
     if (eng1_2bd20(p) & 1) {
         eng1_native_dep_00ff70(p, 0x10);
-        play_sound((*(unsigned short **)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d4])[0] | 0xc000, p);
+        play_sound((*(unsigned short **)(void *)&g_actor_pipeline_storage_71440[0x2d4 / 2])[0] | 0xc000, p);
         spawn_at_group_300c0(p->x, p->y - 0x200000, p->z - 0x200000, 0x2027, 0);
         q = spawn_at_group_300c0(p->x + ((random_limit(0x20) - 0x10) << 16), p->y - (random_limit(0x20) << 16) - 0x100000,
                                  p->z - 0x200000, 0x2027, 0);
@@ -2018,7 +2021,7 @@ void eng1_native_dep_00ff70(Actor *p, int spread)
         q = spawn_at_group_300c0(p->x + offset, p->y, p->z, 0x4024, 0);
         if (q) {
             q->render_flags |= 0x10000000;
-            q->frame_command = (*(unsigned short **)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2d4])[random_limit(2) + 3];
+            q->frame_command = (*(unsigned short **)(void *)&g_actor_pipeline_storage_71440[0x2d4 / 2])[random_limit(2) + 3];
             q->scale = random_limit(0x80 - n * 3) + (0x40 - n * 3);
             q->direction_x = -random_limit(2);
             q->direction_z = 0xff;

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "scope": "Unchanged ENG3 detach caller and independently located original callee.",
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/detach_native_review_2026_10_26.json": "91833c9f6d282cd1289f7f282f6c0ca9f22a8ca41911c8ad1a4cb55c6b217866",
+    "evidence/detach_bindings_2026_10_26.json": "82f13af25b904e272f93bcede868f9a98b5ed95e075c41654bb3e29d21b7bafa",
+    "evidence/a3r2_eng3_detach_identity.json": "9ddd97ad9873743478ec0ce96b2e5a5615afd2135de5494e058f06277455f421",
+    "src/shared/actor_detach_helpers.c": "dea6029c9173a2e2c73cdd181d742c1d62eb9ec301c688310105be8ab936c8c5"
+  },
+  "functions": {
+    "eng3.detach_buffer": {
+      "symbols": {
+        "_remove_fx_links": {
+          "kind": "function",
+          "rva": 52101,
+          "size": 137,
+          "evidence": [
+            "evidence/a3r2_eng3_detach_identity.json",
+            "evidence/detach_bindings_2026_10_26.json#functions.eng1.detach_buffer"
+          ],
+          "references": [
+            {
+              "offset": 29,
+              "type": 20,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

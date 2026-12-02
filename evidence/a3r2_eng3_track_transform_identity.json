@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "scope": "Independent native entry identity of the ENG3 track-relative matrix transform.",
+  "target": "assets/pc/HERCULES/ENG3.DLL",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "symbol": "_eng3_24bb0",
+  "rva": 150448,
+  "size": 928,
+  "native_sha256": "a9344612d7f0ffee7ca2843f7ec4e0f40ce20f18feecd8dfd007674a23fe4ee9",
+  "source": "src/eng3/render_unit_22f00.cpp",
+  "source_sha256": "f3d4cc1c630b4b2487c5e73079732f9d4065826d50c0c2185609405f012ef35d",
+  "native_pc_windows": [
+    {
+      "rva": "0x24bb0",
+      "size": 91,
+      "sha256": "676fbd275ac365ca340e8eaa6b3b013bfcd7ae582a27be7f863aca81f12809fe",
+      "semantics": "Signed high X >> 7, clamp to zero, layer WORD +0x38, 16-byte cell, clear WORD +0x2c, curve and pivot BYTE fields +0xe/+0xf."
+    },
+    {
+      "rva": "0x24c11",
+      "size": 251,
+      "sha256": "c4d086477e02cf33eb52017e8d13af743b8cff297b9fa476cb500f148b29d8e8",
+      "semantics": "Straight branch: signed camera deltas >> 6 and yaw mask 0xfff, XZ products, zero middle translation and scaled matrix. Scratch Z followed by X relative to pivot << 7."
+    },
+    {
+      "rva": "0x24d0c",
+      "size": 347,
+      "sha256": "c64884af58702307aab05f4bbd18ed7962faae6e35245f16bb969b178aed612e",
+      "semantics": "Curve branch: select pivot cell, use angle +0xa, apply +/-0x400 or -0x800, scale trig terms by 0x518 via 9*9*2+1 then *8. The second matrix gets angle and scale helpers in the same order."
+    },
+    {
+      "rva": "0x24e67",
+      "size": 185,
+      "sha256": "6203d294f3845bc79a64ad07e75037fb3ae27316dfa2745a0f141088f15fb9df",
+      "semantics": "Radius +/- signed high Z, signed divide by two of X minus pivot << 7, map through two masked trig samples."
+    },
+    {
+      "rva": "0x24f20",
+      "size": 43,
+      "sha256": "6eccaf2c98043907d125ed0e9687daf6eab75d3041fe9a040d42a1131a54d4ee",
+      "semantics": "Write relative Y to scratch +2, dispatch the vertex transform and return the negated cell angle plus yaw, doubled."
+    }
+  ],
+  "psx_correspondence": [
+    {
+      "revision": "psx_usa_original",
+      "module": "EX/ENGINE3",
+      "module_sha256": "89d538df1926a2d7d74a36e4d7850e9456734e754a00e2a9038b21513cda0396",
+      "va": "0x8003a2f4",
+      "size": 1272,
+      "sha256": "e63bd64f604291a525cf0a5f2ee95d3546f434fd6f2d837417c381643ada6688",
+      "spans": [
+        {
+          "va": "0x8003a320",
+          "size": 92,
+          "sha256": "6975754a512c4e835720485b69eb2c49b249a5d7f74f1121f0723ad76e1f6295"
+        },
+        {
+          "va": "0x8003a37c",
+          "size": 356,
+          "sha256": "848625abc21a21ce78a1f30dbd6518650fd901c426524b44c6aa5497bf55d9b8"
+        },
+        {
+          "va": "0x8003a4e0",
+          "size": 492,
+          "sha256": "6387375f6229758d04d83733d009ac7126535ad0c93c889d7ed8343d205e2aa2"
+        },
+        {
+          "va": "0x8003a6cc",
+          "size": 192,
+          "sha256": "91adec4bf65ba0097542ac2384ef6b1c056c469b673d1a5acce7e682da6c0842"
+        },
+        {
+          "va": "0x8003a78c",
+          "size": 96,
+          "sha256": "d7f4d42b8a17e392f0ffc145ff10d97588c1ed442b8fd92ddec948eccc977342"
+        }
+      ]
+    },
+    {
+      "revision": "psx_usa_rerelease",
+      "module": "EX/ENGINE3",
+      "module_sha256": "7ec880999d000abc5919ce2504c069dd65552f9c2007230652c7613399bb120f",
+      "va": "0x8003a484",
+      "size": 1272,
+      "sha256": "02f5e2767c2c6f0255dc1c78d9773b3468f73111f74eb7b38090569d75ee00d2",
+      "spans": [
+        {
+          "va": "0x8003a4b0",
+          "size": 92,
+          "sha256": "141644638cadd84125925fd38c86bdccbba33488d965abc690ab5b07715ee62b"
+        },
+        {
+          "va": "0x8003a50c",
+          "size": 356,
+          "sha256": "55c96ba2a65bfc300f3d94337a3de729064cc5c776bcb72c303adaaa5ef0f11e"
+        },
+        {
+          "va": "0x8003a670",
+          "size": 492,
+          "sha256": "1a655f3b030cfd8e0a3b345ea64020118025906632b69d7d963e6ed93805767c"
+        },
+        {
+          "va": "0x8003a85c",
+          "size": 192,
+          "sha256": "e8f0a8ac758ba2e03414211c1838be8b91417ccab6f8ff18a9c82e411dc1e6e1"
+        },
+        {
+          "va": "0x8003a91c",
+          "size": 96,
+          "sha256": "ff67b6107a30981d7d7b44afa2dae1eb149f9bf5ed0387cfd1753beb15b4f4a1"
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    "Both console bodies take one object pointer and branch on the unsigned curve byte from a 16-byte track cell.",
+    "Both console bodies have the signed column clamp, layer WORD and object WORD clear at the same offsets as PC.",
+    "Both console bodies apply the matching fixed-point formulas and radius to straight and curved paths. The MIPS multiplication expands 0x518 as ((4+1)*8+1)*4-1 then times eight.",
+    "Console GTE coprocessor writes implement the matrix and scratch effects exposed by the PC engine wrappers. The original executable defines those PC reference identities.",
+    "The same distinctive ABI and operation sequence identifies the native entry without using the selected callers as witnesses. The callee itself retains its current ledger status."
+  ],
+  "psx_images": {
+    "assets/psx/usa_original/Disney's Hercules Action Game (USA) (v1.0).bin": "2ce144ba0e1fed6952ad80976814e3033fec6cddfb5e17cdf0294517ea311365",
+    "assets/psx/usa_rerelease/Disney's Hercules Action Game (USA) (v1.1).bin": "8ac297002f8584a45cbb0f325d6dd8044b180464733e8afea80a2a3920b66239"
+  },
+  "accepted_entries": {
+    "_title_0c7f0": {
+      "id": "eng3.1fd50",
+      "rva": "0x1fd50",
+      "size": 16,
+      "symbol": "_title_0c7f0",
+      "source": "src/eng3/actor_services_1e000.c",
+      "native_sha256": "c0e9073adabb18f7889eddda63619f72d7a8b3bb30ddcb71390e39ca4f71cc1f"
+    }
+  }
+}
