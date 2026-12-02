@@ -49,14 +49,21 @@ or whole-image bytes as independent milestones.
 Keep original gameplay logic separate from platform implementations. Add small
 platform boundaries when recovered call paths require them. Preserve the
 original update order, integer behavior, RNG, actor and collision state, resource
-semantics, and renderer command ordering. Modern rendering may use a different
-backend while respecting the recovered interface.
+semantics, and renderer command ordering in the classic renderer.
+
+Rendering has two backends over one game ([native renderer](native_renderer.md)):
+a **classic** backend that reproduces the original PC pipeline pixel-exactly and
+serves as the regression oracle, and a **modern** native GPU renderer that draws
+the scene from read-only state extracted before projection (as Polymost does for
+Build), at any resolution and its own frame rate. Modern rendering is judged on
+semantic and visual fidelity, not pixel identity; gameplay stays state-identical
+unless an explicitly approved modern-mode adaptation applies.
 
 renderer_contract preserves evidence-backed original interfaces and reference
-utilities. dropin_renderer remains a diagnostic/integration experiment rather
-than a permanent architecture commitment. Retain useful host and renderer
-findings; judge experimental code by whether it still reduces reconstruction
-risk.
+utilities and feeds both backends. dropin_renderer's DLL-hooking architecture no
+longer drives the design because the port owns the host; reuse its GPU and
+capture pieces where they help. Judge experimental code by whether it still
+reduces reconstruction risk.
 
 ## Integrity
 

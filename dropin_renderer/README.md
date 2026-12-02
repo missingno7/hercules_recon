@@ -1,5 +1,10 @@
 # Hercules drop-in renderer
 
+> **Direction (2026-12-02):** the final renderer is the modern backend described in
+> [docs/native_renderer.md](../docs/native_renderer.md), built into the port from extracted scene state. This
+> subproject's ddraw proxy/host-shim deployment is historical; its SDL3 GPU, indexed-texture and capture pieces are
+> candidates for reuse.
+
 This modern C++17 subproject applies the original PC reconstruction through the
 shared `hercules_renderer_contract` CMake target. Historical source and strict
 acceptance remain separate. The current implementation is a verified foundation

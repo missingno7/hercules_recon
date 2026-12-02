@@ -1,5 +1,9 @@
 # Hercules PC renderer contract
 
+> **Direction (2026-12-02):** the port now owns the host, so this package is the evidence base for both the
+> classic (pixel-exact) and modern (native scene) backends in [docs/native_renderer.md](../docs/native_renderer.md).
+> The DLL-interception sections below describe the earlier original-process boundary and no longer drive the design.
+
 This package establishes the original renderer boundary shared with
 [`dropin_renderer`](../dropin_renderer/README.md) in this repository. It contains raw x86 interface views, checked packet
 decoding, bounded frame traversal, texture addressing and synthetic fixtures.
