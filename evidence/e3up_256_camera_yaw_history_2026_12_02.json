@@ -1,0 +1,198 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x18a86",
+      "field_rva": "0x18a88",
+      "target_rva": "0x40614",
+      "bytes": "813d14060410e8040000",
+      "text": "cmp dword ptr [0x10040614], 0x4e8",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c687",
+      "field_rva": "0x1c689",
+      "target_rva": "0x40610",
+      "bytes": "8b0d10060410",
+      "text": "mov ecx, dword ptr [0x10040610]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c6dc",
+      "field_rva": "0x1c6de",
+      "target_rva": "0x40610",
+      "bytes": "8b0d10060410",
+      "text": "mov ecx, dword ptr [0x10040610]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c6e4",
+      "field_rva": "0x1c6e6",
+      "target_rva": "0x40610",
+      "bytes": "890d10060410",
+      "text": "mov dword ptr [0x10040610], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c6f6",
+      "field_rva": "0x1c6f7",
+      "target_rva": "0x40610",
+      "bytes": "a110060410",
+      "text": "mov eax, dword ptr [0x10040610]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c6fd",
+      "field_rva": "0x1c6fe",
+      "target_rva": "0x40610",
+      "bytes": "a310060410",
+      "text": "mov dword ptr [0x10040610], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c708",
+      "field_rva": "0x1c70a",
+      "target_rva": "0x40610",
+      "bytes": "8b0d10060410",
+      "text": "mov ecx, dword ptr [0x10040610]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c713",
+      "field_rva": "0x1c715",
+      "target_rva": "0x40610",
+      "bytes": "890d10060410",
+      "text": "mov dword ptr [0x10040610], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c7ee",
+      "field_rva": "0x1c7f0",
+      "target_rva": "0x40614",
+      "bytes": "c7051406041000000000",
+      "text": "mov dword ptr [0x10040614], 0",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x2021b",
+      "field_rva": "0x2021c",
+      "target_rva": "0x40614",
+      "bytes": "a114060410",
+      "text": "mov eax, dword ptr [0x10040614]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x2223d",
+      "field_rva": "0x2223f",
+      "target_rva": "0x40614",
+      "bytes": "8b1514060410",
+      "text": "mov edx, dword ptr [0x10040614]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_40610",
+  "rva": "0x40610",
+  "bytes": 4,
+  "ctype": "long",
+  "semantics": "Native1c5c0 reads and updates signed DWORD yaw accumulator40610 from WORD Y-axis samples; the signed difference wraps at0x800/0x1000 then follows half/sixteenth-sized updates as original. Independent neighbors4060c and view-angle40614 bound long4; loader-zero initial state.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010051",
+      "stop": [
+        {
+          "name": "_g_eng3_40610",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939217,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1c5c0",
+            "probe_image_rva": "0x00016fb5",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3873
+          },
+          "access": "read",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\242\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-zw0x2_5v\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\256_camera_yaw_history\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_40cc0": 96,
+      "_g_eng3_40610": 4,
+      "_g_eng3_40648": 4,
+      "_g_eng3_3fb00": 2,
+      "_g_eng3_41100": 192,
+      "_g_eng3_3fb04": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_actor_3fb48": 4,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_413a0": 164,
+      "_g_eng3_3fba4": 2,
+      "_g_eng3_411c0": 64,
+      "_g_eng3_3faf4": 4,
+      "_g_eng3_3fba8": 2,
+      "_g_actor_vector_secondary": 164,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "a0555a1f05166dd1846c8eeac71764d10c6ee5094b32267c68190fa997f88685"
+  },
+  "comment_erratum": {
+    "scope": "Correct description of existing native1c5c0 yaw update: outer branch SAR4 is division by16; no source logic or storage change.",
+    "prior_publication_candidate_sha256": "1e606c9b03091e7e58bdf5171e6d4ae18533f1f13841cc06b8add9991578fc29",
+    "prior_bytes": "historical_publication/actor_frame_storage.c"
+  }
+}

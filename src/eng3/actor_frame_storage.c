@@ -66,3 +66,9 @@ short g_eng3_3fba8;
 
 /* Native1bd40 resets one independently addressed WORD at3fba4. Existing signed-short source declaration and exactly two loader-zero bytes. Neighbouring independently addressed cells do not establish a larger object; no table/capacity inference. */
 short g_eng3_3fba4;
+
+/* Native1c5c0 compares, adds/subtracts and stores a DWORD camera axis accumulator at40648. Adjacent WORD Z adjustment40644 and independent DWORD scratch-buffer pointer4064c bound this long4; loader-zero initial state, no extra array or clamp. */
+long g_eng3_40648;
+
+/* Native1c5c0 reads and updates signed DWORD yaw accumulator40610 from WORD Y-axis samples; the signed difference wraps at0x800/0x1000 then follows half/sixteenth-sized updates as original. Independent neighbors4060c and view-angle40614 bound long4; loader-zero initial state. */
+long g_eng3_40610;
