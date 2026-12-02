@@ -1,4 +1,6 @@
 #include "cpu_video.h"
+#include "render/renderer.h"
+#include "render/scene_capture.h"
 #include "indexed_texture.h"
 #include "hercules_sprite_geometry.h"
 #include "hercules_staging.h"
@@ -105,12 +107,12 @@ static bool present_surface(void)
         return false;
     g_exe_43a590 = 0;
     video_event("present");
-    if (present_frame && !present_frame(pixels, palette))
+    if (!port_renderer_present(present_frame, pixels, palette))
         archive_fatal(SDL_GetError());
     return true;
 }
 
-static void clear_color(unsigned char red, unsigned char green, unsigned char blue)
+static void classic_clear_color(unsigned char red, unsigned char green, unsigned char blue)
 {
     HostColorCache *cache = &g_host_color_cache_56e418;
     unsigned int best_distance = 3 * 256 * 256;
@@ -143,9 +145,14 @@ static void clear_color(unsigned char red, unsigned char green, unsigned char bl
     video_event("clear");
 }
 
+static void clear_color(unsigned char red, unsigned char green, unsigned char blue)
+{
+    port_renderer_clear(classic_clear_color, red, green, blue);
+}
+
 /* EXE 0x6780, renderer_contract/hercules_cif.h. The pending palette is
  * applied after the clear/present prefix (screen_ownership.md). */
-void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue)
+void __cdecl cpu_video_palette_entry(short index, BYTE red, BYTE green, BYTE blue)
 {
     unsigned char *rgb = &next_palette[index * 3];
     if (index == 0 || index == 255)
@@ -153,6 +160,11 @@ void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue)
     rgb[0] = red;
     rgb[1] = green;
     rgb[2] = blue;
+}
+
+void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue)
+{
+    port_renderer_palette_entry(index, red, green, blue);
 }
 
 /* Windowed 69A0 unlocks, clears and presents before realizing the palette
@@ -212,7 +224,12 @@ static int resolve_packet(void *ignored, renderer_raw32 address, renderer_u32 by
     (void)ignored;
     for (i = 0; i < region_count; ++i) {
         if (frame_raw32_region_resolve(&regions[i], address, bytes, result))
+        {
+#ifdef HERCULES_SCENE_CAPTURE
+            scene_capture_resolved(address, bytes);
+#endif
             return 1;
+        }
     }
     return 0;
 }
@@ -385,6 +402,9 @@ static int consume_packet(void *ignored, renderer_raw32 address)
         return 0;
     renderer_decode_packet(wire, length, &packet);
     status = renderer_ac60_apply_packet(wire, length, &staging, &event);
+#ifdef HERCULES_SCENE_CAPTURE
+    scene_capture_packet(address, wire, length, &packet, &staging);
+#endif
 #ifdef HERCULES_TRACE_ENG1
     if (trace_packets)
         trace_packet(&packet, status);
@@ -443,6 +463,9 @@ int cpu_video_submit_slots(renderer_raw32 table, bool suppress, renderer_u32 slo
      * The shared walker resolves the next link after command side effects. */
     error[0] = '\0';
     staging.raster_suppression_flag = suppress;
+#ifdef HERCULES_SCENE_CAPTURE
+    scene_capture_submit(table, slot_count, suppress);
+#endif
     if (!suppress) {
         if (draw[0x18])
             clear_color(draw[0x19], draw[0x1a], draw[0x1b]);
@@ -464,7 +487,7 @@ int cpu_video_submit_slots(renderer_raw32 table, bool suppress, renderer_u32 slo
         return 0;
     }
     if (!suppress) {
-        cpu_video_set_shade(0xff);
+        port_renderer_shade(0xff);
 #ifdef HERCULES_TRACE_ENG1
         if (trace_deltas) {
             trace_packet_number = UINT32_MAX;

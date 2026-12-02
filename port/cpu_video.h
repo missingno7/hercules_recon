@@ -24,5 +24,6 @@ const unsigned char *cpu_video_palette(void);
 unsigned long cpu_video_frames(void);
 const char *cpu_video_error(void);
 int __cdecl cpu_video_set_shade(int shade);
+void __cdecl cpu_video_palette_entry(short, unsigned char, unsigned char, unsigned char);
 
 #endif

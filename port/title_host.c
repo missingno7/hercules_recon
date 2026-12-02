@@ -26,6 +26,8 @@
 #include "hercules_host_abi.h"
 #include "indexed_texture.h"
 #include "cpu_video.h"
+#include "render/renderer.h"
+#include "render/scene_capture.h"
 #include "window_video.h"
 #include "hercules_state.h"
 
@@ -482,7 +484,7 @@ static int __cdecl upload_title_rect(int rect_address, int pixels)
         stop_host("texture upload slot 129 (+0x204)", "source outside the TITLE arena", unsupported_service_exit);
     /* EXE 0xa710 (host_gpu_0a3a0.c) including its BD80 call. */
     memcpy(&native_rect, &rect, sizeof(native_rect));
-    host_0a710(&native_rect, (unsigned long *)(uintptr_t)pixels);
+    port_renderer_upload_rect(&native_rect, (unsigned long *)(uintptr_t)pixels);
 #ifdef HERCULES_TRACE_BOOT
     {
         uint32_t hash = UINT32_C(2166136261);
@@ -514,7 +516,7 @@ static int __cdecl upload_title_page(unsigned char *pixels, int tp, int abr,
     if (!upload_rect_supported(&rect))
         stop_host("texture page slot 130 (+0x208)", "unsupported texture rectangle", unsupported_service_exit);
     check_arena_span((uintptr_t)pixels, (size_t)rect.width * rect.height * 2);
-    return host_0a640(pixels, tp, abr, x, y, width, height);
+    return port_renderer_upload_page(pixels, tp, abr, x, y, width, height);
 }
 
 int title_vram_move(const HerculesCommand01Move *move)
@@ -527,7 +529,7 @@ int title_vram_move(const HerculesCommand01Move *move)
     /* A8F0 skips all copy setup when signed height <= 0, but still
      * invokes BD80. live_capture.md proves the zero-height branch. */
     if (source.h <= 0) {
-        host_0a8f0(&source, move->destination_x, move->destination_y);
+        port_renderer_move_rect(&source, move->destination_x, move->destination_y);
         return 1;
     }
     if (move->destination_x != destination.x || move->destination_y != destination.y)
@@ -548,7 +550,7 @@ int title_vram_move(const HerculesCommand01Move *move)
     if (source.x < destination.x + source.w && destination.x < source.x + source.w &&
         source.y < destination.y + source.h && destination.y < source.y + source.h)
         return 0;
-    host_0a8f0(&source, move->destination_x, move->destination_y);
+    port_renderer_move_rect(&source, move->destination_x, move->destination_y);
     return 1;
 }
 
@@ -577,10 +579,11 @@ static int __cdecl submit_title_frame(unsigned long *table)
 #ifdef HERCULES_TRACE_ENG1
     /* e3up/259: ENG3 has 0x800 OT entries; TITLE/ENG1 use 0x500. */
     renderer_u32 slot_count = eng3_active ? ENG3_FRAME_ORDER_TABLE_COUNT : TITLE_ORDER_TABLE_COUNT;
-    bool submitted = cpu_video_submit_slots((renderer_raw32)(uintptr_t)table,
+    bool submitted = port_renderer_submit((renderer_raw32)(uintptr_t)table,
                                           g_host_engine_call_flag_7a01fc != 0, slot_count);
 #else
-    bool submitted = cpu_video_submit((renderer_raw32)(uintptr_t)table, g_host_engine_call_flag_7a01fc != 0);
+    bool submitted = port_renderer_submit((renderer_raw32)(uintptr_t)table, g_host_engine_call_flag_7a01fc != 0,
+                                         TITLE_ORDER_TABLE_COUNT);
 #endif
 #ifdef HERCULES_TRACE_ENG1
     oracle_slot89 = prior_slot89;
@@ -597,7 +600,7 @@ static int __cdecl submit_title_frame(unsigned long *table)
 static int __cdecl apply_title_palette(int level, const char *path)
 {
     extern void __cdecl host_05760(int, const char *);
-    host_05760(level, path); /* EXE 0x5760, host_movie_05350.cpp. */
+    port_renderer_palette(level, path); /* EXE 0x5760, host_movie_05350.cpp. */
     return 0; /* The original writer's caller ignores EAX. */
 }
 
@@ -694,6 +697,9 @@ void __cdecl host_engine_resolve(void)
         eng1_frame_watermark = cpu_video_frames();
         engine_active = true;
         eng3_active = eng3;
+#ifdef HERCULES_SCENE_CAPTURE
+        scene_capture_engine(eng3 ? 3 : 1, context->unknown_000[0]);
+#endif
         if (eng1_sweep_seed)
             probe_eng1_seeded_controls(1, eng1_sweep_seed);
         if (eng1_capture_pcm)
@@ -812,7 +818,7 @@ static void initialize_title_host(void)
     host_table.slot_140 = (TitleSlot)host_frame_notify_zero; /* EXE 0xac00, host_setup.c */
     host_table.slot_144 = (TitleSlot)frame_chain_write; /* EXE 0xac20, frame_chain_write.c */
     host_table.slot_164 = submit_title_frame; /* EXE 0xac60, renderer_contract/screen_ownership.md */
-    host_table.slot_168 = (TitleSlot)host_0ac40; /* EXE 0xac40, host_gpu_0a3a0.c */
+    host_table.slot_168 = (TitleSlot)port_renderer_flush; /* EXE 0xac40, host_gpu_0a3a0.c */
     host_table.slot_16c = host_zero_callback;
     host_table.slot_170 = (TitleSlot)host_set_callback_zero; /* EXE 0xbda0, host_callback_protocol.c */
     host_table.slot_178 = original_empty_callback;
@@ -851,7 +857,7 @@ static void initialize_title_host(void)
     host_table.slot_230 = (TitleSlot)cleanup_native_f710; /* EXE 0xf710, audio_bank_release.cpp */
     host_table.slot_234 = (TitleSlot)host_set_config_apply_guard_5750; /* EXE 0x5750, host_startup_guard.c */
     host_table.slot_238 = normal_title_exit;
-    host_table.slot_23c = cpu_video_set_shade;
+    host_table.slot_23c = port_renderer_shade;
     host_table.slot_240 = (TitleSlot)host_04b10; /* EXE 0x4b10, host_registry_04b10.c */
     host_table.slot_244 = apply_title_palette;
     host_table.slot_248 = (TitleSlot)host_packed_code_04bc0; /* EXE 0x4bc0, host_packed_code.c */
@@ -968,6 +974,10 @@ void __cdecl native_scheduled_dispatch(void)
     if (dispatch_complete || dispatch_count == dispatch_limit || window_video_quit_requested())
         return;
     step = ++dispatch_count;
+#ifdef HERCULES_SCENE_CAPTURE
+    scene_capture_begin(step, engine_active ? (eng3_active ? 3 : 1) : 0,
+                        context->unknown_000[0], context->tick_038);
+#endif
 #ifdef HERCULES_TRACE_BOOT
     unsigned long previous_frame = cpu_video_frames();
     if (timing_trace)
@@ -1000,6 +1010,9 @@ void __cdecl native_scheduled_dispatch(void)
     BOOT_TRACE("TITLE host calling PC_DLLEngineMain (step %lu, flags=%u)\n", step, flags);
 #endif
     host_engine_dispatch_5ec0();
+#ifdef HERCULES_SCENE_CAPTURE
+    scene_capture_end(context->tick_038);
+#endif
 #ifdef HERCULES_TRACE_ENG1
     if (engine_active) {
         if (script_walk)
@@ -1239,6 +1252,9 @@ int main(int argc, char **argv)
         native_audio_without_device();
 #endif
     initialize_title_host();
+#ifdef HERCULES_SCENE_CAPTURE
+    scene_capture_install(&host_table);
+#endif
     if (timeBeginPeriod(1) != TIMERR_NOERROR)
         stop_host("host timer", "cannot request the original 1 ms timer resolution", 1);
     startup_complete = true;
