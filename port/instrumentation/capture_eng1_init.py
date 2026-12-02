@@ -15,7 +15,7 @@ from replay import state_hash
 
 
 def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
-            seed=None, password_level=None, advance_from_forest=False, pcm=False):
+            seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None):
     args = [str(probe.resolve()), "--windowed" if windowed else "--headless",
             "--assets", str(assets.resolve()), "--script-walk", "--steps", str(steps)]
     if level is not None:
@@ -30,6 +30,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         args.append("--eng1-title-advance-from-forest")
     if pcm:
         args.append("--eng1-pcm")
+    if eng3_idle is not None:
+        args.extend(["--eng3-password-idle", str(eng3_idle)])
     timeout = steps if windowed else 120 if training_ticks is not None else 30
     run = subprocess.run(args, capture_output=True, timeout=timeout, check=False)
     records = [json.loads(line) for line in run.stdout.splitlines()]
@@ -65,8 +67,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         raise ValueError("TITLE handoff state is inconsistent with the n4 encoder")
     if level is not None and (seed is None or armed) and (level_record is None or level_record["forced"] != level):
         raise ValueError("ENG1 probe did not publish the requested level fixture")
-    expected_level = 5 if advance_from_forest else password_level or 1
-    if seed is not None and armed and not level_record and (
+    expected_level = 5 if advance_from_forest else eng3_idle or password_level or 1
+    if (seed is not None or eng3_idle is not None) and armed and not level_record and (
             selection is None or selection["level"] != expected_level):
         raise ValueError("TITLE reached an unexpected level")
     if advance_from_forest and armed and progression != {"phase": 0x29, "previous_level": 3}:
@@ -110,6 +112,13 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
               "process_exit_status": f"0x{status:08x}", "blocked_boundary": boundary,
               "frame": frames[0] if frames else None, "frame_state": frame_states[0] if frame_states else None,
               "level_fixture": level_record}
+    if eng3_idle is not None:
+        settings = next((r["eng3_password_idle"] for r in records if "eng3_password_idle" in r), None)
+        if settings is None or settings["level"] != eng3_idle or selection["module"] != "eng3":
+            raise ValueError("missing real TITLE ENG3 password selection")
+        if eng3_idle == 2 and (settings["difficulty"], settings["initial_lives"], settings["lives"]) != (0, 3, 3):
+            raise ValueError("Gauntlet idle reference requires easy difficulty and default three lives")
+        result.update(title_selection=selection, password_idle=settings)
     if training_ticks is not None:
         states = [record for record in records if record.get("boundary") == "eng1_training_tick"]
         module = selection["module"] if selection else "eng1"
@@ -118,6 +127,9 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
             if (state["engine.module"] != module or (seed is None and state["engine.tick"] != tick) or
                     state_hash(sorted(state), state) != record["state_sha256"]):
                 raise ValueError(f"invalid ENG1 Training state at tick {tick}")
+            if eng3_idle is not None and (state["input.packet_buttons_active_low"] != 0xffff or
+                                         state["input.packet_status"] != 0 or state["input.packet_type"] != 0x40):
+                raise ValueError(f"non-neutral or unavailable ENG3 input at tick {tick}")
         if status == 0 and len(states) != training_ticks:
             raise ValueError("ENG1 exited without the complete Training tick sequence")
         # Retain exact call order for the init diagnostic and a compact count
@@ -140,6 +152,10 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
                                          if record.get("event", {}).get("site") == "input.script_key"]
         checkpoints = [] if seed is not None else sorted(
             {30, 60, 120, 300, training_ticks} & set(range(1, len(states) + 1)))
+        if eng3_idle is not None:
+            checkpoints = list(range(1, len(states) + 1))
+            if result["training_key_events"]:
+                raise ValueError("gameplay key events in the ENG3 idle reference")
         suppressed = [record["eng1_checkpoint_suppressed"] for record in records
                       if "eng1_checkpoint_suppressed" in record]
         if suppressed and (not windowed or len(suppressed) != len(set(suppressed)) or
@@ -203,17 +219,22 @@ def compare_window_frames(frames, windows, directory):
 
 
 def capture_pair(probe, assets, steps, windowed, output, level=None, training_ticks=None, *,
-                 seed=None, password_level=None, advance_from_forest=False, pcm=False):
+                 seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None):
     output = output.resolve()
     if not output.is_relative_to(OUTPUT_ROOT):
         raise ValueError(f"output must be under {OUTPUT_ROOT}")
     runs = [capture(probe, assets, steps, windowed, level, training_ticks,
                     seed=seed, password_level=password_level, advance_from_forest=advance_from_forest,
-                    pcm=pcm) for _ in range(2)]
+                    pcm=pcm, eng3_idle=eng3_idle) for _ in range(2)]
     identical = runs[0] == runs[1]
     if not identical and not windowed:
         raise ValueError("ordered ENG1 prefix differs between runs")
     result = {"mode": "windowed" if windowed else "headless", "identical_runs": 2 if identical else 1, **runs[0]}
+    if eng3_idle is not None:
+        result["run_sha256"] = dict(zip(("A", "B"), (
+            hashlib.sha256(json.dumps(run, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
+            for run in runs), strict=True))
+        result["run_hash_scope"] = "Ordered capture records including every completed state and indexed frame with RGB palette; canonical sorted-key JSON before export."
     if not identical:
         # A real-time repeat can catch up on different steps. Verify and
         # retain its own checkpoints and input tape as an independent receipt.
@@ -295,10 +316,11 @@ def main():
     parser.add_argument("--windowed", action="store_true")
     parser.add_argument("--eng1-level", type=int)
     parser.add_argument("--eng1-training-ticks", type=int)
+    parser.add_argument("--eng3-password-idle", type=int, choices=(2, 8, 10))
     args = parser.parse_args()
     steps = max(args.steps, args.eng1_training_ticks + 400) if args.eng1_training_ticks is not None else args.steps
     result = capture_pair(args.probe, args.assets, steps, args.windowed, args.output,
-                          args.eng1_level, args.eng1_training_ticks)
+                          args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle)
     stop = result["missing_reaches"] or result["blocked_boundary"] or result.get("first_frame", {
         "training_ticks": result.get("training_ticks"), "tick_hashes": result.get("tick_hashes")})
     print(result["process_exit_status"], stop)

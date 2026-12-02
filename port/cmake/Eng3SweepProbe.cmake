@@ -1,4 +1,4 @@
-# Only the seeded sweep uses this companion diagnostic. Audit real sources
+# Seeded sweeps and neutral password runs use this companion diagnostic. Audit real sources
 # first, then arm the same fail-on-entry and guarded data observers as ENG1.
 set(eng3_build "${CMAKE_CURRENT_BINARY_DIR}/eng3-sweep")
 set(eng3_materializer "${CMAKE_CURRENT_LIST_DIR}/eng3_sources.py")

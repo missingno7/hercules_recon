@@ -410,10 +410,18 @@ void probe_report_eng3_tick_state(const ResourceCallbackContext *context)
 static void print_hex(const unsigned char *data, size_t count)
 {
     static const char digits[] = "0123456789abcdef";
-    size_t i;
-    for (i = 0; i < count; ++i) {
-        putchar(digits[data[i] >> 4]);
-        putchar(digits[data[i] & 15]);
+    char encoded[4096];
+    while (count) {
+        size_t i, chunk = count < sizeof(encoded) / 2 ? count : sizeof(encoded) / 2;
+        for (i = 0; i < chunk; ++i) {
+            encoded[2 * i] = digits[data[i] >> 4];
+            encoded[2 * i + 1] = digits[data[i] & 15];
+        }
+        /* stdout remains unbuffered for loud stops. Batch the large frame
+         * payload without changing its bytes or buffering other records. */
+        fwrite(encoded, 2, chunk, stdout);
+        data += chunk;
+        count -= chunk;
     }
 }
 

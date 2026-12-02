@@ -52,8 +52,8 @@ static size_t region_count;
 static char error[128];
 
 /* Bound the walk by the minimum packet header over the measured 0x11800-byte
- * active packet half plus the TITLE order-table entry count. */
-static renderer_raw32 visited[0x11800 / 8 + TITLE_ORDER_TABLE_COUNT];
+ * active packet half plus the largest supported ENG3 order-table entry count. */
+static renderer_raw32 visited[0x11800 / 8 + ENG3_FRAME_ORDER_TABLE_COUNT];
 
 #ifdef HERCULES_TRACE_BOOT
 static bool trace_events;
@@ -434,7 +434,7 @@ static int consume_packet(void *ignored, renderer_raw32 address)
     return 0;
 }
 
-int cpu_video_submit(renderer_raw32 table, bool suppress)
+int cpu_video_submit_slots(renderer_raw32 table, bool suppress, renderer_u32 slot_count)
 {
     FrameVisitGuard guard;
     FrameWalkStatus status;
@@ -456,7 +456,7 @@ int cpu_video_submit(renderer_raw32 table, bool suppress)
     }
 #endif
     frame_visit_guard_init(&guard, visited, sizeof(visited) / sizeof(visited[0]));
-    status = frame_walk_ac60_order_table_visit(resolve_packet, NULL, table, TITLE_ORDER_TABLE_COUNT,
+    status = frame_walk_ac60_order_table_visit(resolve_packet, NULL, table, slot_count,
                                                 &guard, consume_packet, NULL);
     if (status != FRAME_WALK_OK) {
         if (!error[0])
@@ -477,6 +477,11 @@ int cpu_video_submit(renderer_raw32 table, bool suppress)
     }
     host_invoke_callback_zero();
     return 1;
+}
+
+int cpu_video_submit(renderer_raw32 table, bool suppress)
+{
+    return cpu_video_submit_slots(table, suppress, TITLE_ORDER_TABLE_COUNT);
 }
 
 const unsigned char *cpu_video_pixels(void) { return pixels; }

@@ -103,6 +103,7 @@ extern void __cdecl host_callback_42e0(unsigned long);
 extern void __cdecl host_packet_command_0a570(void *);
 extern void __cdecl host_packet_command_0a580(void *);
 extern void __cdecl host_packet_command_0a5d0(void *);
+extern void __cdecl host_packet_command_0a5e0(void *);
 extern void __cdecl host_packet_fields_0a5f0(void *, const unsigned long *);
 extern void __cdecl host_packet_fields_0a610(void *, const unsigned long *, unsigned short, unsigned short);
 extern void __cdecl host_01a00(int);
@@ -227,6 +228,7 @@ static bool title_forest_completion_staged;
 static bool eng1_capture_pcm;
 static bool eng1_live_audio;
 static bool eng1_training_idle;
+static bool eng3_password_idle;
 static const char *oracle_tape, *oracle_capture;
 static bool oracle_slot89;
 static unsigned long oracle_detail_tick = ULONG_MAX;
@@ -235,7 +237,7 @@ static unsigned long eng1_audio_start;
 
 static bool training_checkpoint(unsigned long tick)
 {
-    return tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
+    return eng3_password_idle || tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
            eng1_extra_checkpoints[tick];
 }
 
@@ -572,7 +574,14 @@ static int __cdecl submit_title_frame(unsigned long *table)
         cpu_video_trace_packets(true);
     }
 #endif
+#ifdef HERCULES_TRACE_ENG1
+    /* e3up/259: ENG3 has 0x800 OT entries; TITLE/ENG1 use 0x500. */
+    renderer_u32 slot_count = eng3_active ? ENG3_FRAME_ORDER_TABLE_COUNT : TITLE_ORDER_TABLE_COUNT;
+    bool submitted = cpu_video_submit_slots((renderer_raw32)(uintptr_t)table,
+                                          g_host_engine_call_flag_7a01fc != 0, slot_count);
+#else
     bool submitted = cpu_video_submit((renderer_raw32)(uintptr_t)table, g_host_engine_call_flag_7a01fc != 0);
+#endif
 #ifdef HERCULES_TRACE_ENG1
     oracle_slot89 = prior_slot89;
     if (detail)
@@ -636,14 +645,23 @@ void __cdecl host_engine_resolve(void)
     bool eng1 = SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng1\\release\\eng1.dll") == 0;
     probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
 #ifdef HERCULES_TRACE_ENG1
-    bool eng3 = eng1_sweep_seed &&
+    bool eng3 = (eng1_sweep_seed || eng3_password_idle) &&
         SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng3\\release\\eng3.dll") == 0;
-    if (eng1_sweep_seed && script_walk && (eng1 || eng3)) {
+    if ((eng1_sweep_seed || eng3_password_idle) && script_walk && (eng1 || eng3)) {
         printf("{\"title_level_selection\":{\"level\":%u,\"difficulty\":%u,\"module\":\"%s\"}}\n",
                (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
                eng3 ? "eng3" : "eng1");
         if (title_password_level && context->unknown_000[0] != title_password_level)
             stop_host("TITLE password selection", "selected level disagrees with the requested password", 1);
+        if (eng3_password_idle) {
+            if (!eng3)
+                stop_host("ENG3 password idle", "TITLE selected a different engine", 1);
+            /* Observe only: u0cc90.c:252 selects password difficulty;
+             * u06bb0.cpp:1004-1011 and r16110.c:331 select/copy lives. */
+            printf("{\"eng3_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"neutral\"}}\n",
+                   (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
+                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc]);
+        }
         if (title_advance_from_forest &&
             (!title_forest_completion_staged || !eng1 || context->unknown_000[0] != 5))
             stop_host("TITLE Forest progression", "expected phase 0x29 to select Thebes", 1);
@@ -856,6 +874,7 @@ static void initialize_title_host(void)
     host_table.slot_2c8 = (TitleSlot)host_packet_command_0a570; /* EXE 0xa570, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2cc, (TitleSlot)host_packet_command_0a580); /* EXE 0xa580, packet_command_setters.c */
     host_table.slot_2e0 = (TitleSlot)host_packet_command_0a5d0; /* EXE 0xa5d0, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2f0, (TitleSlot)host_packet_command_0a5e0); /* e3up/153, EXE 0xa5e0 */
     host_table.slot_2ec = host_zero_callback;
     host_table.slot_300 = host_0c0f0; /* EXE 0xc0f0, host_libsnd_0bf20.c */
     host_table.slot_310 = (TitleSlot)host_0c0e0; /* EXE 0xc0e0, host_libsnd_0bf20.c */
@@ -1089,6 +1108,15 @@ int main(int argc, char **argv)
             eng1_live_audio = true;
         } else if (strcmp(argv[arg], "--eng1-training-idle") == 0) {
             eng1_training_idle = true;
+        } else if (strcmp(argv[arg], "--eng3-password-idle") == 0 && arg + 1 < argc) {
+            char *end;
+            const char *number = argv[++arg];
+            long level = strtol(number, &end, 10);
+            if (end == number || *end || (level != 2 && level != 8 && level != 10))
+                stop_host("ENG3 password idle", "expected an ENG3 password level: 2, 8 or 10", 1);
+            eng3_password_idle = true;
+            eng1_training_idle = true;
+            title_password_level = (int)level;
         } else if (strcmp(argv[arg], "--oracle-tape") == 0 && arg + 2 < argc && !oracle_tape) {
             oracle_tape = argv[++arg];
             oracle_capture = argv[++arg];
@@ -1150,8 +1178,12 @@ int main(int argc, char **argv)
     if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
         stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
-        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed))
+        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
+    if (eng3_password_idle && (windowed || !eng1_training_ticks || eng1_sweep_seed ||
+                              eng1_probe_level >= 0 || title_advance_from_forest ||
+                              (title_password_level != 2 && title_password_level != 8 && title_password_level != 10)))
+        stop_host("ENG3 password idle", "requires a headless finite tick target and the unmodified TITLE password route", 1);
     if (title_advance_from_forest && (title_password_level || eng1_probe_level >= 0))
         stop_host("TITLE Forest progression", "select one level fixture", 1);
     if (eng1_training_idle && (!eng1_training_ticks || eng1_sweep_seed))

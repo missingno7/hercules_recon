@@ -188,6 +188,16 @@ For a direct diagnostic run, `--eng1-training-idle` keeps the controls
 neutral after Start Game, and repeated `--eng1-checkpoint <tick>` flags add
 frame capture points.
 
+The probe-only `--eng3-password-idle <level>` accepts ENG3 password levels
+2, 8 and 10. Use `--headless --script-walk --eng1-training-ticks 600`
+with it. It drives TITLE's real password wheels and level-start route,
+keeps gameplay controls neutral, and captures every completed tick. It
+requires a finite tick target and excludes sweep seeds and level overrides.
+The game retains its original RNG initialization. For the easy Gauntlet
+reference, use level 2 with the default profile (difficulty 0, three lives).
+`capture_eng1_init.py --eng3-password-idle 2 --eng1-training-ticks 600`
+exports paired `capture.json` evidence with indexed PNGs and RGB palettes.
+
 `--training-ticks 600 --training-pcm` writes `training.wav` in the paired
 capture directory. It records the same stereo mixer on the logical 33 ms
 clock, from the first Training dispatch through the interval following tick
