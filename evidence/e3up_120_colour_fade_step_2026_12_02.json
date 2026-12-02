@@ -1,0 +1,193 @@
+{
+  "scope": "Correct existing dC hud_35168.c owner from2-byte signed-short prefix to4-byte int extent, retaining its sole name/unit. Native acd4 reads DWORD, native WORD readers/writers preserve low-half views; native initialized four bytes are128, followed immediately by independent DEMO MODE string3516c. No duplicate data or function/ledger changes; dC ownership retained. Diagnostic consumer views use the original access widths. Focused fallback, final integration gates/caller view review required.",
+  "symbol": "_g_eng3_35168",
+  "rva": "0x35168",
+  "bytes": 4,
+  "previous_bytes": 2,
+  "new_data_bytes": 2,
+  "native": {
+    "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "references": [
+      {
+        "rva": "0xacd4",
+        "field_rva": "0xacd6",
+        "target_rva": "0x35168",
+        "bytes": "8b0d68510310",
+        "text": "mov ecx, dword ptr [0x10035168]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1848e",
+        "field_rva": "0x18491",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x19b98",
+        "field_rva": "0x19b9b",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x19ce5",
+        "field_rva": "0x19ce8",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x1a656",
+        "field_rva": "0x1a659",
+        "target_rva": "0x35168",
+        "bytes": "0fbf0568510310",
+        "text": "movsx eax, word ptr [0x10035168]",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x1acf5",
+        "field_rva": "0x1acf8",
+        "target_rva": "0x35168",
+        "bytes": "66892d68510310",
+        "text": "mov word ptr [0x10035168], bp",
+        "memory_widths": [
+          2
+        ]
+      }
+    ],
+    "undecoded_fields": {
+      "0x35068": "0x3516c"
+    }
+  },
+  "owner": "Existing dC owner src/eng3/hud_35168.c; this is a correction, not a second definition.",
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010014",
+      "stop": [
+        {
+          "name": "_eng1_color_fade_step_5d50",
+          "kind": "function",
+          "first_reach_order": 1,
+          "status": 3774939156,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1a560",
+            "probe_image_rva": "0x00013a0b",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 2966
+          },
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\107\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "references": {
+    "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "references": [
+      {
+        "rva": "0xacd4",
+        "field_rva": "0xacd6",
+        "target_rva": "0x35168",
+        "bytes": "8b0d68510310",
+        "text": "mov ecx, dword ptr [0x10035168]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1848e",
+        "field_rva": "0x18491",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x19b98",
+        "field_rva": "0x19b9b",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x19ce5",
+        "field_rva": "0x19ce8",
+        "target_rva": "0x35168",
+        "bytes": "66c705685103108000",
+        "text": "mov word ptr [0x10035168], 0x80",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x1a656",
+        "field_rva": "0x1a659",
+        "target_rva": "0x35168",
+        "bytes": "0fbf0568510310",
+        "text": "movsx eax, word ptr [0x10035168]",
+        "memory_widths": [
+          2
+        ]
+      },
+      {
+        "rva": "0x1acf5",
+        "field_rva": "0x1acf8",
+        "target_rva": "0x35168",
+        "bytes": "66892d68510310",
+        "text": "mov word ptr [0x10035168], bp",
+        "memory_widths": [
+          2
+        ]
+      }
+    ],
+    "undecoded_fields": {}
+  },
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-x5m_90_f\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\120_colour_fade_step\\inputs\\hud_35168.c"
+    ],
+    "COMMON": {},
+    "initialized": {
+      "initialized_bytes": 4,
+      "full_native_equal": true,
+      "sha256": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9"
+    },
+    "object_sha256": "3085dfa455b93a55679d1120d3c7c3eeec8ac019cad80e7c119ae63076e72153"
+  },
+  "initialization": {
+    "file_backed": true,
+    "value": 128,
+    "bytes": 4,
+    "end_exclusive": "0x3516c"
+  }
+}
