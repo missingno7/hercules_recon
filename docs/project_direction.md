@@ -65,6 +65,16 @@ longer drives the design because the port owns the host; reuse its GPU and
 capture pieces where they help. Judge experimental code by whether it still
 reduces reconstruction risk.
 
+## Current priorities (owner, 2026-12-02)
+
+1. Integration throughput: land ready packages quickly; batches must not take hours.
+2. A complete classic game: missing source and data recovered, all ten levels running without diagnostic stops,
+   probe overlays moved into canonical source, the normal build playing every level from the title menu.
+3. Function-level equivalence at scale for non-strict code, prioritised by what the running levels execute.
+4. Original-game captures as automated per-level checkpoints, not hands-on interaction.
+5. Strict matching continues in the background.
+6. Modern renderer: feature work paused after its texture-validity contract; resume when most levels run.
+
 ## Integrity
 
 Never modify original assets or binaries. Do not use copied machine code,

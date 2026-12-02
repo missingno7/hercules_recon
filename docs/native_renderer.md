@@ -1,5 +1,8 @@
 # Native renderer architecture and roadmap
 
+> **Status (2026-12-02):** feature work paused by owner priority after the texture-validity contract; port/render,
+> port/scene and port/modern stay as built. Resume when most levels run in the classic game.
+
 Owner direction, 2026-12-02. This replaces the earlier "high-resolution
 emulation of the original rasterizer" plan. The goal is a faithful modern source
 port of Hercules: one reconstructed game, two rendering backends.
