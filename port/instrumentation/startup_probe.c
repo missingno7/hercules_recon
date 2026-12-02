@@ -68,7 +68,8 @@ bool probe_passwords_visible(void)
 
 static void push_key(SDL_Scancode key, bool down)
 {
-    SDL_Event event = {0};
+    SDL_Event event;
+    SDL_zero(event);
     event.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
     event.key.scancode = key;
     event.key.down = down;
