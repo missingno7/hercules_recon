@@ -13,3 +13,7 @@ long g_cluster_hit_6fe10;
 long g_cluster_effect_6fde0;
 Actor *g_eng1_native_actor_701a0;
 long g_eng1_native_vector_701a8[3];
+
+/* ENG1 0x6fe4c: One directly addressed DWORD cleared at cluster initialization. It is not ownership of the adjacent three DWORDs or a guessed array.
+ * Exact 4-byte loader-zero cell; no adjacent capacity claimed. */
+long g_cluster_unknown_6fe4c;

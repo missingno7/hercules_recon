@@ -28,3 +28,7 @@ unsigned short g_hit_direction_6feb8;
 short g_hit_value_6febc;
 /* ENG1.DLL RVA 0x72008: exact by declared scalar/pointer type, 4 bytes; src/eng1/actor_region.h:261. */
 long g_hit_result_72008;
+
+/* ENG1 0x6ffda: Boss callback copies Actor.state into this WORD; level/status readers compare the unsigned WORD. No DWORD or surrounding state aggregate is introduced.
+ * Exact 2-byte loader-zero cell; no adjacent capacity claimed. */
+unsigned short g_boss_state_6ffda;

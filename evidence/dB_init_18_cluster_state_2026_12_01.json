@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "module": "ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "symbol": "_g_cluster_unknown_6fe4c",
+  "source": "src/eng1/cluster_storage.c",
+  "rva": "0x6fe4c",
+  "bytes": 4,
+  "ctype": "long",
+  "semantics": "One directly addressed DWORD cleared at cluster initialization. It is not ownership of the adjacent three DWORDs or a guessed array.",
+  "owning_unit": "Existing cluster owner contains6fe3c actor pointer and6fe30 tick; this scalar is directly cleared by the same cluster initializer. Neighboring6fe40/44/48 are separate globals.",
+  "extent": "Exact observed scalar/pointer width, corroborated by all decoded HIGHLOW references. Not a surrounding allocation/capacity claim.",
+  "loader_zero": {
+    "section": ".data",
+    "zero_start": 452608,
+    "zero_end": 476760,
+    "identity_rva": 135258,
+    "raw_end_exclusive": "0x6e800",
+    "virtual_end_exclusive": "0x74658",
+    "path": "PE writable non-executable .data virtual tail after raw bytes; no overlapping relocation, directory, TLS or load-config effects."
+  },
+  "identity": {
+    "size": 6,
+    "operand": 0,
+    "sha256": "d1273eda855248a1d99931830793cdd3b5605a811e44f88c50a0b0f478e3e26a",
+    "rva": 135258
+  },
+  "native_references": [
+    {
+      "field_rva": 135260,
+      "target_rva": 458316,
+      "function_rva": 135248,
+      "instruction_rva": 135258,
+      "size": 6,
+      "operand": 0,
+      "width": 4,
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x1006fe4c], esi",
+      "bytes": "89354cfe0610",
+      "sha256": "d1273eda855248a1d99931830793cdd3b5605a811e44f88c50a0b0f478e3e26a"
+    }
+  ],
+  "neighbor_references": [
+    {
+      "field_rva": "0x2105c",
+      "target_rva": "0x6fe4c"
+    },
+    {
+      "field_rva": "0x21062",
+      "target_rva": "0x6fe48"
+    },
+    {
+      "field_rva": "0x21068",
+      "target_rva": "0x6fe44"
+    },
+    {
+      "field_rva": "0x2106e",
+      "target_rva": "0x6fe40"
+    },
+    {
+      "field_rva": "0x21f92",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x221ae",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x221c8",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x221ea",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x22281",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x22401",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x22442",
+      "target_rva": "0x6fe3c"
+    },
+    {
+      "field_rva": "0x22c76",
+      "target_rva": "0x6fe50"
+    },
+    {
+      "field_rva": "0x22c83",
+      "target_rva": "0x6fe50"
+    },
+    {
+      "field_rva": "0x235d6",
+      "target_rva": "0x6fe54"
+    },
+    {
+      "field_rva": "0x235f9",
+      "target_rva": "0x6fe54"
+    },
+    {
+      "field_rva": "0x23f9e",
+      "target_rva": "0x6fe58"
+    },
+    {
+      "field_rva": "0x23fb2",
+      "target_rva": "0x6fe58"
+    }
+  ],
+  "compiler_storage": {
+    "profile": "exact-size COMMON",
+    "new_symbol": "_g_cluster_unknown_6fe4c",
+    "bytes": 4,
+    "all_existing_common_sizes_preserved": true,
+    "before": {
+      "_g_cluster_hit_6fe10": 4,
+      "_g_cluster_actor_6fe3c": 4,
+      "_g_cluster_origin_6fe24": 4,
+      "_g_cluster_effect_6fde0": 4,
+      "_g_eng1_native_vector_701a8": 12,
+      "_g_cluster_tick_6fe30": 4,
+      "_g_cluster_bosses_6fde8": 4,
+      "_g_eng1_native_actor_701a0": 4,
+      "_g_cluster_count_6fe20": 4
+    },
+    "after": {
+      "_g_cluster_hit_6fe10": 4,
+      "_g_cluster_actor_6fe3c": 4,
+      "_g_cluster_origin_6fe24": 4,
+      "_g_cluster_effect_6fde0": 4,
+      "_g_eng1_native_vector_701a8": 12,
+      "_g_cluster_tick_6fe30": 4,
+      "_g_cluster_bosses_6fde8": 4,
+      "_g_eng1_native_actor_701a0": 4,
+      "_g_cluster_unknown_6fe4c": 4,
+      "_g_cluster_count_6fe20": 4
+    },
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\build\\match\\compile-dk1p3lh8\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\18_cluster_state\\inputs\\base_cluster_storage.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\build\\match\\compile-objua989\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\18_cluster_state\\inputs\\cluster_storage.c"
+      ]
+    ],
+    "object_sha256": "cdfa92bad97c705fbb20d621d037a3a931c6be3457175c806f47ff23ee555208"
+  }
+}

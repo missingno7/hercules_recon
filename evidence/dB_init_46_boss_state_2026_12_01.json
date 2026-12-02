@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "module": "ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "symbol": "_g_boss_state_6ffda",
+  "source": "src/eng1/eng1_actor_zero_cells.c",
+  "rva": "0x6ffda",
+  "bytes": 2,
+  "ctype": "unsigned short",
+  "semantics": "Boss callback copies Actor.state into this WORD; level/status readers compare the unsigned WORD. No DWORD or surrounding state aggregate is introduced.",
+  "owning_unit": "Existing boss/actor scalar owner already supplies the boss threshold and hit/script state declared in actor_region.h. WORD6ffdc is separately addressed.",
+  "extent": "Exact observed scalar/pointer width, corroborated by all decoded HIGHLOW references. Not a surrounding allocation/capacity claim.",
+  "loader_zero": {
+    "section": ".data",
+    "zero_start": 452608,
+    "zero_end": 476760,
+    "identity_rva": 148275,
+    "raw_end_exclusive": "0x6e800",
+    "virtual_end_exclusive": "0x74658",
+    "path": "PE writable non-executable .data virtual tail after raw bytes; no overlapping relocation, directory, TLS or load-config effects."
+  },
+  "identity": {
+    "size": 6,
+    "operand": 0,
+    "sha256": "e220581020524ab56829ec3367c3ab109718f77345b9173ad2802b560efdbdc4",
+    "rva": 148275
+  },
+  "native_references": [
+    {
+      "field_rva": 66530,
+      "target_rva": 458714,
+      "function_rva": 66496,
+      "instruction_rva": 66527,
+      "size": 8,
+      "operand": 0,
+      "width": 2,
+      "mnemonic": "cmp",
+      "operands": "word ptr [0x1006ffda], 9",
+      "bytes": "66833ddaff061009",
+      "sha256": "0fdd67a71569d627276ccb50022c4fc764eeddc2df30a241814f47554289ea04"
+    },
+    {
+      "field_rva": 148277,
+      "target_rva": 458714,
+      "function_rva": 148256,
+      "instruction_rva": 148275,
+      "size": 6,
+      "operand": 0,
+      "width": 2,
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1006ffda], ax",
+      "bytes": "66a3daff0610",
+      "sha256": "e220581020524ab56829ec3367c3ab109718f77345b9173ad2802b560efdbdc4"
+    },
+    {
+      "field_rva": 210805,
+      "target_rva": 458714,
+      "function_rva": 210720,
+      "instruction_rva": 210802,
+      "size": 8,
+      "operand": 0,
+      "width": 2,
+      "mnemonic": "cmp",
+      "operands": "word ptr [0x1006ffda], 8",
+      "bytes": "66833ddaff061008",
+      "sha256": "f1380d5f37b59b8754390f3feca9baaee15349caf23383d14226fdd4e5da77d2"
+    }
+  ],
+  "neighbor_references": [
+    {
+      "field_rva": "0x103e2",
+      "target_rva": "0x6ffda"
+    },
+    {
+      "field_rva": "0x1174d",
+      "target_rva": "0x6ffdc"
+    },
+    {
+      "field_rva": "0x11ac8",
+      "target_rva": "0x6ffdc"
+    },
+    {
+      "field_rva": "0x11b27",
+      "target_rva": "0x6ffdc"
+    },
+    {
+      "field_rva": "0x24335",
+      "target_rva": "0x6ffda"
+    },
+    {
+      "field_rva": "0x248c5",
+      "target_rva": "0x6ffe4"
+    },
+    {
+      "field_rva": "0x248f8",
+      "target_rva": "0x6ffe4"
+    },
+    {
+      "field_rva": "0x33142",
+      "target_rva": "0x6ffd0"
+    },
+    {
+      "field_rva": "0x33148",
+      "target_rva": "0x6ffd0"
+    },
+    {
+      "field_rva": "0x331b7",
+      "target_rva": "0x6ffcc"
+    },
+    {
+      "field_rva": "0x3343b",
+      "target_rva": "0x6ffd0"
+    },
+    {
+      "field_rva": "0x33604",
+      "target_rva": "0x6ffd0"
+    },
+    {
+      "field_rva": "0x33775",
+      "target_rva": "0x6ffda"
+    },
+    {
+      "field_rva": "0x34078",
+      "target_rva": "0x6ffd8"
+    },
+    {
+      "field_rva": "0x340ab",
+      "target_rva": "0x6ffd8"
+    },
+    {
+      "field_rva": "0x39ff1",
+      "target_rva": "0x6ffe8"
+    },
+    {
+      "field_rva": "0x39ffb",
+      "target_rva": "0x6ffe8"
+    },
+    {
+      "field_rva": "0x3a01f",
+      "target_rva": "0x6ffe8"
+    }
+  ],
+  "compiler_storage": {
+    "profile": "exact-size COMMON",
+    "new_symbol": "_g_boss_state_6ffda",
+    "bytes": 2,
+    "all_existing_common_sizes_preserved": true,
+    "before": {
+      "_g_hit_value_6febc": 2,
+      "_g_eng1_dword_6ef14": 4,
+      "_g_boss_threshold_72184": 4,
+      "_g_eng1_dword_72178": 4,
+      "_g_native_word_70832": 2,
+      "_g_eng1_setup_word_72024": 2,
+      "_g_hit_result_72008": 4,
+      "_g_eng1_setup_word_7215a": 2,
+      "_g_script_start_6fcf8": 4,
+      "_g_hit_direction_6feb8": 2,
+      "_g_script_cursor_6fcf4": 4,
+      "_g_eng1_6ef70": 2,
+      "_g_eng1_7210c": 4
+    },
+    "after": {
+      "_g_hit_value_6febc": 2,
+      "_g_eng1_dword_6ef14": 4,
+      "_g_boss_threshold_72184": 4,
+      "_g_eng1_dword_72178": 4,
+      "_g_native_word_70832": 2,
+      "_g_eng1_setup_word_72024": 2,
+      "_g_hit_result_72008": 4,
+      "_g_eng1_setup_word_7215a": 2,
+      "_g_script_start_6fcf8": 4,
+      "_g_hit_direction_6feb8": 2,
+      "_g_boss_state_6ffda": 2,
+      "_g_script_cursor_6fcf4": 4,
+      "_g_eng1_6ef70": 2,
+      "_g_eng1_7210c": 4
+    },
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\build\\match\\compile-z8sts5zn\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\46_boss_state\\inputs\\base_eng1_actor_zero_cells.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\build\\match\\compile-9jsrug07\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\dB\\init\\46_boss_state\\inputs\\eng1_actor_zero_cells.c"
+      ]
+    ],
+    "object_sha256": "52c7e50019faa6935e4aa8c1896bc0e0ce3623fb8756e3a69bd5931e13cb60f4"
+  }
+}

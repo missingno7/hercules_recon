@@ -704,14 +704,14 @@ void eng1_native_code_target_023b30(ClusterActor *p)
             break;
         case 2:
             p->direction^=1; p->render_flags^=0x10;
-            p->program=p->cursor=g_cluster_program_58d88;
+            p->program=p->cursor=(g_cluster_program_58d78 + 4);
             p->counter=0; p->phase=0; p->state=1;
             p->range=90;
             if(g_frame_owner_72860->vx&0xffff0000) p->range=100;
             break;
         case 3:
             movement=-0x240000;
-            p->program=p->cursor=g_cluster_program_58d88;
+            p->program=p->cursor=(g_cluster_program_58d78 + 4);
             p->counter=0; p->phase=0; p->state=1;
             break;
         }

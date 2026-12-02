@@ -1,6 +1,7 @@
-/* ENG1 58d88: animation stream read by native 0x23b30.
- * Minimum reached extent through the zero opcode; no original capacity claim.
- */
-long g_cluster_program_58d88[3] = {
-    1, 1, 0,
+#include "cluster_render_program.h"
+/* Renderer31990 reads the eighth destination from the following program's
+ * first byte. One aggregate preserves this adjacency on modern compilers too. */
+Eng1ClusterRenderProgram g_cluster_program_58d78 = {
+    { 8, { {0,4}, {1,5}, {2,6}, {3,7}, {0,0}, {0,0}, {0,0} }, 0 },
+    { 1, 1, 0 }
 };
