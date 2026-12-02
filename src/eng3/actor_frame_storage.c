@@ -78,3 +78,15 @@ int g_eng3_3faf8;
 
 /* Native1a290 reads and writes signed BYTE selection cursor431e4, decrement with negative test and reset2, increment compare3 and reset0. All six native accesses are byte-wide; preceding long431e0 and following DWORD431e8 are separate. Loader-zero initial byte; original asymmetric wrap behavior retained. */
 signed char g_eng3_selection_431e4;
+
+/* Native19200 stores DWORD (focus.z>>16)&0x7f; reused in snapped Z arithmetic. Independent next DWORD3fb74 bounds int4; native loader zero. */
+int g_eng3_3fb70;
+
+/* Native19200 stores DWORD (focus.x>>16)&0x7f. Independent neighboring DWORDs3fb70/3fb78 bound int4; native loader zero. */
+int g_eng3_3fb74;
+
+/* Native19200 stores DWORD signed focus Z integer minus Z remainder plus0x40. Independent next DWORD3fb7c bounds int4; native loader zero. */
+int g_eng3_3fb78;
+
+/* Native19200 stores DWORD signed focus Z integer minus Z remainder. Independent next3fb80 bounds int4; native loader zero. */
+int g_eng3_3fb7c;
