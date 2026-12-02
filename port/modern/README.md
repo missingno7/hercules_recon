@@ -110,7 +110,7 @@ panel's intra-group order and alternate texture bank are retained.
 Finite regression/captures and remaining limitations are recorded in
 `work/campaign_r/rL2/live/handoff.md`. `--modern-capture DIR` saves actually
 rendered ticks 100/300/600 as PNGs; headless finite probes render every snapshot.
-`--modern-input-smoke` is diagnostic only: RIGHT at ticks120Ă˘â‚¬â€ś180, and in a window
+`--modern-input-smoke` is diagnostic only: RIGHT at ticks120-180, and in a window
 resize/fullscreen/restore at ticks200/240/280. Scripted fixtures consume synthetic
 keys; use the normal launch above for live keyboard play.
 
