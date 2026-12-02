@@ -55,21 +55,42 @@ advances RNG or mutates game state.
 | L1 | Host GTE/matrix/colour slots + primitive emission, associated by provenance | Model-space vertices, matrices, light inputs per emitted face, UV/material | Only faces the engine emitted this frame; per-frame association |
 | L2 | Engine state and assets: mesh/level formats, actor pool, camera, animation tables | Full topology (incl. culled faces), persistent meshes, stable identities, camera intent | Needs format and state recovery per engine |
 
-Start with **L1** for the first end-to-end proof (fastest route to real geometry
-rendered with GPU transforms), self-checked by re-projecting through the original
-GTE arithmetic and reproducing classic L0 packets bit for bit. Move content to
-**L2** progressively: static level geometry first, then actors and animation.
+**Decision (2026-12-02, after measurement):** the modern renderer is built on
+**L2**. L1 capture through the projection slots (committed opt-in, `port/render/`)
+reproduces classic packets exactly but attributes only about 1% (Training) and
+8.5% (Gauntlet) of primitives to their source faces, because the callbacks carry
+no face identity. L0 and L1 stay as **diagnostic evidence** for validating the
+recovered scene semantics; the modern renderer does not consume them.
+
+The renderer seam (`port/render/renderer.h`) is the **classic** rendering and
+verification boundary. The modern renderer consumes a separate, reusable,
+read-only **scene extraction boundary** (`port/scene/`, in progress) that reads
+the engines' own decoded level geometry, meshes, shapes, actor state,
+transforms, camera, animation and material/texture state. It must not duplicate
+asset loaders, scene interpretation or gameplay logic, and must not become a set
+of level-specific hacks: offline file parsers (such as the first Gauntlet proof)
+are cross-checks, not the production path.
 
 ### Matching constraint
 
 Engine and host sources are matched against VC5 (`recovery.json`). Do not add
 observer calls to matched functions. Observe through:
 
-1. **Host-interface wrappers in `port/`.** Engines reach the host only through the
+1. **Read-only state readers** in `port/scene/` using the reconstructed structure
+   definitions and data owners (the engines' decoded, in-memory data).
+2. **Host-interface wrappers in `port/`.** Engines reach the host only through the
    250-DWORD interface table, which the port assembles (`port/title_host.c`).
-   A wrapper calls the real host slot, then records inputs and outputs.
-2. **Read-only state readers** using the reconstructed structure definitions.
-3. **Asset parsers** for the original data files (read-only; never modify `assets/`).
+   A wrapper calls the real host slot, then records inputs and outputs (texture
+   uploads and palette state, for example).
+3. **Asset parsers** only as independent cross-checks (read-only; never modify `assets/`).
+
+### Visibility and ordering
+
+Classify each original visibility and ordering mechanism (ordering-table slots,
+depth gates, section/row selection, back-face culling, draw order of sky,
+shadows, decals, transparency and HUD) as either **required for scene
+correctness** (intentional composition the modern renderer must reproduce) or
+**an approximation** that GPU depth testing, clipping and frustum culling replace.
 
 Any unavoidable source change follows the normal matching gates (and, if
 compiler-dependent, `docs/compiler_exceptions.md`). Strict guarantees are never
@@ -132,9 +153,9 @@ reuses dropin_renderer pieces (port code is not matched source).
 
 | Phase | Deliverable | Gate |
 |---|---|---|
-| R0 Seam | Renderer interface in `port/`; classic = existing host path | Frames byte-identical; original comparisons still pass |
-| R1 L1 extraction | Slot wrappers produce `SceneFrame` v1 (vertices, matrices, faces, UV/material, OT slot) | Re-projection reproduces classic packets on every frame of reference runs |
-| R2 GPU proof of concept | SDL3 GPU draws Training/Gauntlet from `SceneFrame` v1 at native resolution with GPU transforms and depth | Recognisable, stable level and actors; state hashes unchanged |
+| R0 Seam | Done (23c2ed2): renderer interface in `port/render/`; classic = existing host path | Frames byte-identical; original comparisons still pass |
+| R1 L1 diagnostics | Done: opt-in slot wrappers produce `SceneFrame` v1 for validation | Re-projection reproduces classic packets (verified); coverage 1-8.5%, so not the modern input |
+| R2 Playable level | Scene extraction boundary (`port/scene/`) plus a live modern backend: one level (Gauntlet) playable with geometry, textures, animated actors, sky, effects, sprites and HUD | State hashes unchanged; side-by-side review; then further levels to expose gaps |
 | R3 L2 scene | Level and actor mesh formats, camera parameters, animation identity, persistent GPU resources | Coverage per level; L1/L2 agreement on emitted faces |
 | R4 Composition | HUD/2D, transparency modes, fades/palette, sky, movies, text in recovered order | Side-by-side review; no invented layers |
 | R5 Timing | Independent render loop, state interpolation, discontinuity handling | Identical state hashes at any render rate |
