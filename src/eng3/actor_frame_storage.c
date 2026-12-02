@@ -72,3 +72,6 @@ long g_eng3_40648;
 
 /* Native1c5c0 reads and updates signed DWORD yaw accumulator40610 from WORD Y-axis samples; the signed difference wraps at0x800/0x1000 then follows half/sixteenth-sized updates as original. Independent neighbors4060c and view-angle40614 bound long4; loader-zero initial state. */
 long g_eng3_40610;
+
+/* Native16af0 DWORD water-transition sound countdown, set0 or3, signed positive tests, ordered three sound calls and decrement. Independent DWORD3faf4 and WORD3fafc bound int4; zero from native loader BSS. Distinct from existing surface-sound countdown3faf4. */
+int g_eng3_3faf8;
