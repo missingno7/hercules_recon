@@ -54,6 +54,16 @@ are the evidence oracle; PSX builds are secondary.
 - Document any measured compiler steering and preserve the source logic. Original
   function addresses, ordering, padding, PE placement, and whole-image equality
   are not matching milestones.
+- Compiler compatibility exception (owner ruling 2026-12-02): when no single
+  portable form keeps an accepted VC5 match and the original runtime behaviour,
+  and the compiler-dependent behaviour (e.g. unspecified evaluation order) is
+  proven from the original binary, use a minimal `#if HERC_VC5` region from
+  src/shared/vc5_compat.h. It is one implementation, not separate gameplay:
+  both arms keep identical arithmetic, types, side effects, RNG call order and
+  resulting state. Cite original addresses and the reason at the site, verify
+  strict matching freshly, add an original-backed behavioural regression test,
+  and list it in docs/compiler_exceptions.md. Prefer a single form whenever one
+  works; separate matching/behavioural build modes stay forbidden.
 - Protect all accepted raw and relocated matches after canonical source changes. Identify
   compiler and runtime library code instead of casually rewriting it.
 - Keep claims narrower than their evidence. Function equality does not prove
