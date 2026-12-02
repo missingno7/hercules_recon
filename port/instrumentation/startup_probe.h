@@ -12,6 +12,12 @@ void probe_report_state(const ResourceCallbackContext *context,
 #include <SDL3/SDL_scancode.h>
 void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool training);
 void probe_report_eng3_tick_state(const ResourceCallbackContext *context);
+/* Separate publication/epoch tape. Existing post-dispatch state hashes stay
+ * unchanged; publication states use the actual pre-tail counter. */
+bool probe_eng3_epoch_begin_dispatch(const ResourceCallbackContext *context, unsigned long dispatch);
+bool probe_eng3_epoch_note_publication(const ResourceCallbackContext *context);
+bool probe_eng3_epoch_complete_dispatch(const ResourceCallbackContext *context);
+const char *probe_eng3_epoch_failure(void);
 void probe_eng1_training_controls(unsigned long tick);
 void probe_eng1_seeded_controls(unsigned long tick, unsigned long seed);
 bool probe_stage_forest_completion(ResourceCallbackContext *context);

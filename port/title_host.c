@@ -233,7 +233,9 @@ static bool title_forest_completion_staged;
 static bool eng1_capture_pcm;
 static bool eng1_live_audio;
 static bool eng1_training_idle;
+static bool eng1_password_idle;
 static bool eng3_password_idle;
+static bool eng3_epoch_dispatch;
 static const char *oracle_tape, *oracle_capture;
 static bool oracle_slot89;
 static unsigned long oracle_detail_tick = ULONG_MAX;
@@ -277,6 +279,20 @@ static _Noreturn void stop_host(const char *operation, const char *detail, int c
     fprintf(stderr, "TITLE host: %s: %s\n", operation, detail);
     exit(code);
 }
+
+#ifdef HERCULES_TRACE_ENG1
+static void begin_eng3_epoch_dispatch(void)
+{
+    /* Its first engine call can start inside TITLE's dispatch, so slot89
+     * also arms this observer lazily. Only the headless password probe. */
+    if (!eng3_epoch_dispatch && engine_active && eng3_active &&
+        eng3_password_idle && !windowed && eng1_training_ticks) {
+        if (!probe_eng3_epoch_begin_dispatch(context, eng1_training_tick + 1))
+            stop_host("ENG3 epoch capture", probe_eng3_epoch_failure(), 1);
+        eng3_epoch_dispatch = true;
+    }
+}
+#endif
 
 static _Noreturn void missing_slot(unsigned int slot)
 {
@@ -578,6 +594,8 @@ static int __cdecl submit_title_frame(unsigned long *table)
     /* AC60 reads BA01FC even if an engine restart clears context +0x40. */
 #ifdef HERCULES_TRACE_ENG1
     bool prior_slot89 = oracle_slot89;
+    unsigned long epoch_frame = cpu_video_frames();
+    begin_eng3_epoch_dispatch();
     oracle_slot89 = true;
     bool detail = oracle_tape && engine_active && context->tick_038 == oracle_detail_tick;
     if (detail) {
@@ -598,6 +616,11 @@ static int __cdecl submit_title_frame(unsigned long *table)
     oracle_slot89 = prior_slot89;
     if (detail)
         cpu_video_trace_packets(false);
+    if (submitted && eng3_epoch_dispatch && cpu_video_frames() != epoch_frame) {
+        if (cpu_video_frames() != epoch_frame + 1 ||
+            !probe_eng3_epoch_note_publication(context))
+            stop_host("ENG3 epoch capture", probe_eng3_epoch_failure(), 1);
+    }
 #endif
     if (!submitted) {
         REPORT_STATE("unsupported_renderer_route");
@@ -659,12 +682,19 @@ void __cdecl host_engine_resolve(void)
 #ifdef HERCULES_TRACE_ENG1
     bool eng3 = (eng1_sweep_seed || eng3_password_idle) &&
         SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng3\\release\\eng3.dll") == 0;
-    if ((eng1_sweep_seed || eng3_password_idle) && script_walk && (eng1 || eng3)) {
+    if ((eng1_sweep_seed || eng3_password_idle || eng1_password_idle) && script_walk && (eng1 || eng3)) {
         printf("{\"title_level_selection\":{\"level\":%u,\"difficulty\":%u,\"module\":\"%s\"}}\n",
                (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
                eng3 ? "eng3" : "eng1");
         if (title_password_level && context->unknown_000[0] != title_password_level)
             stop_host("TITLE password selection", "selected level disagrees with the requested password", 1);
+        if (eng1_password_idle) {
+            if (!eng1)
+                stop_host("ENG1 password idle", "TITLE selected a different engine", 1);
+            printf("{\"eng1_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"neutral\"}}\n",
+                   (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
+                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc]);
+        }
         if (eng3_password_idle) {
             if (!eng3)
                 stop_host("ENG3 password idle", "TITLE selected a different engine", 1);
@@ -989,6 +1019,10 @@ void __cdecl native_scheduled_dispatch(void)
 #endif
 #ifdef HERCULES_TRACE_BOOT
     unsigned long previous_frame = cpu_video_frames();
+#ifdef HERCULES_TRACE_ENG1
+    eng3_epoch_dispatch = false;
+    begin_eng3_epoch_dispatch();
+#endif
     if (timing_trace)
         fprintf(stderr, "clock dispatch=%lu ms=%lu accumulator=%ld reset=%d flags=%u\n",
                 step, (unsigned long)g_exe_cell_91c474, (long)g_exe_cell_91c470, g_exe_91c46c, flags);
@@ -1028,15 +1062,18 @@ void __cdecl native_scheduled_dispatch(void)
             printf("{\"eng1_dispatch_return\":%lu}\n", step);
         if (eng1_training_ticks) {
             unsigned long tick = ++eng1_training_tick;
-            if (!eng1_sweep_seed && context->tick_038 != tick)
+            if (eng3_epoch_dispatch) {
+                if (!probe_eng3_epoch_complete_dispatch(context))
+                    stop_host("ENG3 epoch capture", probe_eng3_epoch_failure(), 1);
+            } else if (!eng1_sweep_seed && !eng1_password_idle && context->tick_038 != tick)
                 stop_host("ENG1 Training tick", "engine tick disagrees with completed dispatch count", 1);
             if (eng3_active)
                 probe_report_eng3_tick_state(context);
             else
                 probe_report_eng1_frame_state(context, true);
-            if (eng1_sweep_seed && cpu_video_frames() > eng1_frame_watermark) {
+            if ((eng1_sweep_seed || eng1_password_idle) && cpu_video_frames() > eng1_frame_watermark) {
                 probe_remember_eng1_frame(tick);
-            } else if (!eng1_sweep_seed && !oracle_tape && training_checkpoint(tick)) {
+            } else if (!eng1_sweep_seed && !eng1_password_idle && !oracle_tape && training_checkpoint(tick)) {
                 if (flags) {
                     printf("{\"eng1_checkpoint_suppressed\":%lu}\n", tick);
                 } else {
@@ -1135,6 +1172,15 @@ int main(int argc, char **argv)
             eng1_live_audio = true;
         } else if (strcmp(argv[arg], "--eng1-training-idle") == 0) {
             eng1_training_idle = true;
+        } else if (strcmp(argv[arg], "--eng1-password-idle") == 0 && arg + 1 < argc) {
+            char *end;
+            const char *number = argv[++arg];
+            long level = strtol(number, &end, 10);
+            if (end == number || *end || (level != 3 && level != 5 && level != 6 && level != 7 && level != 9 && level != 11))
+                stop_host("ENG1 password idle", "expected an ENG1 password level: 3, 5, 6, 7, 9 or 11", 1);
+            eng1_password_idle = true;
+            eng1_training_idle = true;
+            title_password_level = (int)level;
         } else if (strcmp(argv[arg], "--eng3-password-idle") == 0 && arg + 1 < argc) {
             char *end;
             const char *number = argv[++arg];
@@ -1205,8 +1251,13 @@ int main(int argc, char **argv)
     if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
         stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
-        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle))
+        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle && !eng1_password_idle))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
+    if (eng1_password_idle && (windowed || !eng1_training_ticks || eng1_sweep_seed || eng3_password_idle ||
+                               eng1_probe_level >= 0 || title_advance_from_forest || oracle_tape ||
+                               (title_password_level != 3 && title_password_level != 5 && title_password_level != 6 &&
+                                title_password_level != 7 && title_password_level != 9 && title_password_level != 11)))
+        stop_host("ENG1 password idle", "requires a headless finite tick target and the unmodified TITLE password route", 1);
     if (eng3_password_idle && ((windowed
 #ifdef HERCULES_MODERN_RENDERER
                               && !modern_enabled()

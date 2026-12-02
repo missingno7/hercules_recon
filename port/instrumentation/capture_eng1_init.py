@@ -14,8 +14,57 @@ from capture_title import HEIGHT, OUTPUT_ROOT, WIDTH, export_indexed_frame
 from replay import state_hash
 
 
+def eng3_epoch_records(records, states):
+    """Keep publication ordinal, pre-tail counter and post-dispatch state distinct."""
+    dispatches = [r["eng3_dispatch_epoch"] for r in records if "eng3_dispatch_epoch" in r]
+    publications = [r["eng3_publication"] for r in records if "eng3_publication" in r]
+    snapshots = [r for r in records if r.get("boundary") == "eng3_publication_state"]
+    frames = [r for r in records if r.get("frame_boundary") == "eng3_publication"]
+    if not dispatches and not publications and not snapshots and not frames:
+        return None
+    if len(dispatches) != len(states) or not len(publications) == len(snapshots) == len(frames):
+        raise ValueError("incomplete ENG3 epoch/publication tape")
+    epoch, previous = 0, None
+    for ordinal, (item, snapshot, frame) in enumerate(zip(publications, snapshots, frames, strict=True), 1):
+        raw = item["counter_pre_tail"]
+        if previous is not None:
+            if raw < previous:
+                epoch += 1
+                if raw != 0:
+                    raise ValueError("ENG3 epoch did not restart at counter zero")
+            elif raw != previous + 1:
+                raise ValueError("unexpected ENG3 publication counter sequence")
+        elif raw != 0:
+            raise ValueError("first ENG3 publication counter is not zero")
+        state = snapshot["state"]
+        if (item["ordinal"] != ordinal or item["epoch"] != epoch or item["completed_counter"] != raw + 1 or
+                frame["publication"] != ordinal or frame["ordinal"] != item["cpu_ordinal"] or
+                state["engine.module"] != "eng3" or state["engine.tick"] != raw or
+                state_hash(sorted(state), state) != snapshot["state_sha256"]):
+            raise ValueError("ENG3 publication metadata/state/frame disagree")
+        previous = raw
+    end = 0
+    for number, (item, snapshot) in enumerate(zip(dispatches, states, strict=True), 1):
+        first, last = item["publication_first"], item["publication_last"]
+        if (item["dispatch"] != number or first != end + 1 or not first <= last <= len(publications) or
+                item["publication_count"] != last - first + 1 or
+                snapshot["state"]["engine.tick"] != item["counter_after"] or
+                publications[last - 1]["completed_counter"] != item["counter_after"] or
+                publications[first - 1]["epoch"] != item["epoch_before"] or
+                publications[last - 1]["epoch"] != item["epoch_after"] or
+                any(p["dispatch"] != number for p in publications[first - 1:last])):
+            raise ValueError("ENG3 dispatch/publication map disagrees")
+        expected = (1, 0) if item["kind"] == "advance" else (2, 1) if item["kind"] == "life_loss_restart" else None
+        if expected != (item["publication_count"], item["epoch_after"] - item["epoch_before"]):
+            raise ValueError("unexpected ENG3 epoch boundary shape")
+        end = last
+    if end != len(publications):
+        raise ValueError("orphaned ENG3 publication")
+    return dispatches, publications, snapshots, frames
+
+
 def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
-            seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None):
+            seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None, eng1_idle=None):
     args = [str(probe.resolve()), "--windowed" if windowed else "--headless",
             "--assets", str(assets.resolve()), "--script-walk", "--steps", str(steps)]
     if level is not None:
@@ -30,6 +79,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         args.append("--eng1-title-advance-from-forest")
     if pcm:
         args.append("--eng1-pcm")
+    if eng1_idle is not None:
+        args.extend(["--eng1-password-idle", str(eng1_idle)])
     if eng3_idle is not None:
         args.extend(["--eng3-password-idle", str(eng3_idle)])
     timeout = steps if windowed else 120 if training_ticks is not None else 30
@@ -67,8 +118,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         raise ValueError("TITLE handoff state is inconsistent with the n4 encoder")
     if level is not None and (seed is None or armed) and (level_record is None or level_record["forced"] != level):
         raise ValueError("ENG1 probe did not publish the requested level fixture")
-    expected_level = 5 if advance_from_forest else eng3_idle or password_level or 1
-    if (seed is not None or eng3_idle is not None) and armed and not level_record and (
+    expected_level = 5 if advance_from_forest else eng1_idle or eng3_idle or password_level or 1
+    if (seed is not None or eng3_idle is not None or eng1_idle is not None) and armed and not level_record and (
             selection is None or selection["level"] != expected_level):
         raise ValueError("TITLE reached an unexpected level")
     if advance_from_forest and armed and progression != {"phase": 0x29, "previous_level": 3}:
@@ -112,6 +163,12 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
               "process_exit_status": f"0x{status:08x}", "blocked_boundary": boundary,
               "frame": frames[0] if frames else None, "frame_state": frame_states[0] if frame_states else None,
               "level_fixture": level_record}
+    if eng1_idle is not None:
+        settings = next((r["eng1_password_idle"] for r in records if "eng1_password_idle" in r), None)
+        if settings is None or settings["level"] != eng1_idle or selection["module"] != "eng1":
+            raise ValueError("missing real TITLE ENG1 password selection")
+        result.update(title_selection=selection, password_idle=settings,
+                      counter_semantics="training_ticks counts completed host dispatches; engine.tick is the observed counter and can reset.")
     if eng3_idle is not None:
         settings = next((r["eng3_password_idle"] for r in records if "eng3_password_idle" in r), None)
         if settings is None or settings["level"] != eng3_idle or selection["module"] != "eng3":
@@ -121,15 +178,16 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         result.update(title_selection=selection, password_idle=settings)
     if training_ticks is not None:
         states = [record for record in records if record.get("boundary") == "eng1_training_tick"]
+        epoch_tape = eng3_epoch_records(records, states) if eng3_idle is not None else None
         module = selection["module"] if selection else "eng1"
         for tick, record in enumerate(states, 1):
             state = record["state"]
-            if (state["engine.module"] != module or (seed is None and state["engine.tick"] != tick) or
+            if (state["engine.module"] != module or (seed is None and eng1_idle is None and epoch_tape is None and state["engine.tick"] != tick) or
                     state_hash(sorted(state), state) != record["state_sha256"]):
                 raise ValueError(f"invalid ENG1 Training state at tick {tick}")
-            if eng3_idle is not None and (state["input.packet_buttons_active_low"] != 0xffff or
+            if (eng3_idle is not None or eng1_idle is not None) and (state["input.packet_buttons_active_low"] != 0xffff or
                                          state["input.packet_status"] != 0 or state["input.packet_type"] != 0x40):
-                raise ValueError(f"non-neutral or unavailable ENG3 input at tick {tick}")
+                raise ValueError(f"non-neutral or unavailable password-idle input at tick {tick}")
         if status == 0 and len(states) != training_ticks:
             raise ValueError("ENG1 exited without the complete Training tick sequence")
         # Retain exact call order for the init diagnostic and a compact count
@@ -144,14 +202,22 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
             result["engine_host_call_counts"] = dict(sorted(Counter(call["slot"] for call in calls).items()))
             result["engine_host_call_sha256"] = hashlib.sha256(encoded_calls).hexdigest()
         result["training_states"] = states
+        if epoch_tape is not None:
+            dispatches, publications, snapshots, publication_frames = epoch_tape
+            result.update(eng3_dispatch_epochs=dispatches, eng3_publication_map=publications,
+                          eng3_publication_states=snapshots, eng3_publication_frames=publication_frames,
+                          completed_engine_ticks=len(publications), epoch_count=publications[-1]["epoch"] + 1 if publications else 0,
+                          counter_semantics="training_ticks/tick_hashes count completed host dispatches; engine.tick is the observed post-dispatch counter and can reset. eng3_tick_map counts every publication, records its actual pre-tail counter and epoch, including both frames of one restart dispatch. Publication state is captured at submission, not synthesized post-tick state.")
         result["training_frames"] = [record for record in records
                                      if record.get("frame_boundary", "").startswith("eng1_tick_")]
         result["training_windows"] = [record for record in records
                                       if record.get("window_boundary", "").startswith("eng1_tick_")]
         result["training_key_events"] = [record["event"]["args"] for record in records[engine_start:]
                                          if record.get("event", {}).get("site") == "input.script_key"]
-        checkpoints = [] if seed is not None else sorted(
+        checkpoints = [] if seed is not None or eng1_idle is not None else sorted(
             {30, 60, 120, 300, training_ticks} & set(range(1, len(states) + 1)))
+        if eng1_idle is not None and result["training_key_events"]:
+            raise ValueError("gameplay key events in the ENG1 idle reference")
         if eng3_idle is not None:
             checkpoints = list(range(1, len(states) + 1))
             if result["training_key_events"]:
@@ -167,14 +233,16 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         if ([record["frame_boundary"] for record in result["training_frames"]] != labels or
                 [record["window_boundary"] for record in result["training_windows"]] != (labels if windowed else [])):
             raise ValueError("ENG1 Training capture checkpoints disagree with the completed tick prefix")
-        if seed is not None:
+        if seed is not None or eng1_idle is not None:
             sampled = 0
             for record in states:
                 pad = record["state"].get("input.packet_buttons_active_low", 0xffff)
                 sampled |= 0xffff ^ pad
-            if status == 0 and training_ticks >= 3000 and sampled & 0xf8f0 != 0xf8f0:
+            if seed is not None and status == 0 and training_ticks >= 3000 and sampled & 0xf8f0 != 0xf8f0:
                 raise ValueError(f"seeded input did not reach all nine controls: sampled 0x{sampled:04x}")
-            result.update(seed=f"0x{seed:08x}", title_selection=selection,
+            if seed is not None:
+                result["seed"] = f"0x{seed:08x}"
+            result.update(title_selection=selection,
                           title_progression_fixture=progression,
                           sampled_button_mask=f"0x{sampled:04x}",
                           slot_observation="first call per slot with a terminal caller")
@@ -219,18 +287,18 @@ def compare_window_frames(frames, windows, directory):
 
 
 def capture_pair(probe, assets, steps, windowed, output, level=None, training_ticks=None, *,
-                 seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None):
+                 seed=None, password_level=None, advance_from_forest=False, pcm=False, eng3_idle=None, eng1_idle=None):
     output = output.resolve()
     if not output.is_relative_to(OUTPUT_ROOT):
         raise ValueError(f"output must be under {OUTPUT_ROOT}")
     runs = [capture(probe, assets, steps, windowed, level, training_ticks,
                     seed=seed, password_level=password_level, advance_from_forest=advance_from_forest,
-                    pcm=pcm, eng3_idle=eng3_idle) for _ in range(2)]
+                    pcm=pcm, eng3_idle=eng3_idle, eng1_idle=eng1_idle) for _ in range(2)]
     identical = runs[0] == runs[1]
     if not identical and not windowed:
         raise ValueError("ordered ENG1 prefix differs between runs")
     result = {"mode": "windowed" if windowed else "headless", "identical_runs": 2 if identical else 1, **runs[0]}
-    if eng3_idle is not None:
+    if eng3_idle is not None or eng1_idle is not None:
         result["run_sha256"] = dict(zip(("A", "B"), (
             hashlib.sha256(json.dumps(run, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
             for run in runs), strict=True))
@@ -270,6 +338,25 @@ def write_capture(result, output, training_ticks, seed, pcm):
         hashes.write_bytes(tape_bytes)
         result["tick_hashes"] = {"file": hashes.name, "sha256": hashlib.sha256(tape_bytes).hexdigest(),
                                  "columns": ["tick", "state_sha256", "input.packet_buttons_active_low"]}
+        if "eng3_publication_map" in result:
+            publications = result.pop("eng3_publication_map")
+            snapshots = result.pop("eng3_publication_states")
+            publication_frames = result.pop("eng3_publication_frames")
+            mapped = []
+            for item, snapshot, record in zip(publications, snapshots, publication_frames, strict=True):
+                stem = output.parent / f"eng3_publication_{item['ordinal']:04d}"
+                digest = export_indexed_frame(record, stem)
+                mapped.append({**item, "counter_phase": "pre_tail", "state_phase": "publication_submission",
+                               "state_sha256": snapshot["state_sha256"], "state": snapshot["state"],
+                               "indexed_and_palette_sha256": digest, "png": stem.with_suffix(".png").name,
+                               "palette": stem.with_suffix(".rgb").name})
+            tick_map = output.with_name("eng3_tick_map.json")
+            encoded = (json.dumps(mapped, indent=2) + "\n").encode("utf-8")
+            tick_map.write_bytes(encoded)
+            result["eng3_tick_map"] = {"file": tick_map.name, "sha256": hashlib.sha256(encoded).hexdigest(),
+                                       "publications": len(mapped), "counter_phase": "pre_tail",
+                                       "epoch_rule": "increment on counter decrease; ordinal counts both restart publications"}
+            result["tick_hashes"]["scope"] = "completed host dispatch ordinal and actual post-dispatch state; engine.tick is not a monotone global tick"
         for record in frames:
             stem = output.parent / record["frame_boundary"]
             index = int(record["frame_boundary"].rsplit("_", 1)[1])
@@ -316,11 +403,12 @@ def main():
     parser.add_argument("--windowed", action="store_true")
     parser.add_argument("--eng1-level", type=int)
     parser.add_argument("--eng1-training-ticks", type=int)
+    parser.add_argument("--eng1-password-idle", type=int, choices=(3, 5, 6, 7, 9, 11))
     parser.add_argument("--eng3-password-idle", type=int, choices=(2, 8, 10))
     args = parser.parse_args()
     steps = max(args.steps, args.eng1_training_ticks + 400) if args.eng1_training_ticks is not None else args.steps
     result = capture_pair(args.probe, args.assets, steps, args.windowed, args.output,
-                          args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle)
+                          args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle, eng1_idle=args.eng1_password_idle)
     stop = result["missing_reaches"] or result["blocked_boundary"] or result.get("first_frame", {
         "training_ticks": result.get("training_ticks"), "tick_hashes": result.get("tick_hashes")})
     print(result["process_exit_status"], stop)

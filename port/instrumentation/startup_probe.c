@@ -406,6 +406,90 @@ void probe_report_eng3_tick_state(const ResourceCallbackContext *context)
         ? (const unsigned char *)packet : NULL;
     report_module_state(context, pad, "eng1_training_tick", "eng3", false);
 }
+
+#include "eng3_epoch.h"
+static void print_hex(const unsigned char *data, size_t count);
+
+typedef struct Eng3PublicationSnapshot {
+    ResourceCallbackContext context;
+    unsigned char pad[4];
+    unsigned char pixels[cpu_video_width * cpu_video_height];
+    unsigned char palette[256 * 3];
+    unsigned long ordinal, epoch;
+} Eng3PublicationSnapshot;
+
+static ProbeEng3Epoch eng3_epochs;
+static Eng3PublicationSnapshot eng3_publications[2];
+
+const char *probe_eng3_epoch_failure(void)
+{
+    return eng3_epochs.error ? eng3_epochs.error : "unexpected ENG3 CPU publication delta";
+}
+
+bool probe_eng3_epoch_begin_dispatch(const ResourceCallbackContext *context, unsigned long dispatch)
+{
+    return probe_eng3_epoch_begin(&eng3_epochs, dispatch, context->tick_038);
+}
+
+bool probe_eng3_epoch_note_publication(const ResourceCallbackContext *context)
+{
+    const HostInputPacketPrefix *packet = g_host_input_packet_68e78c;
+    unsigned long index = eng3_epochs.count;
+    Eng3PublicationSnapshot *snapshot;
+    if (!probe_eng3_epoch_publication(&eng3_epochs, context->tick_038,
+                                      context->unknown_000[0], context->unknown_000[0xc], context->unknown_000[3])) {
+        fprintf(stderr, "ENG3 epoch observation: count=%lu prior_counter=%lu prior_mode=%lu prior_lives=%lu counter=%lu mode=%u lives=%u\n",
+                (unsigned long)eng3_epochs.count, (unsigned long)eng3_epochs.prior_raw,
+                (unsigned long)eng3_epochs.prior_mode, (unsigned long)eng3_epochs.prior_lives,
+                (unsigned long)context->tick_038, (unsigned int)context->unknown_000[3],
+                (unsigned int)context->unknown_000[0xc]);
+        return false;
+    }
+    if (!packet || packet->byte_000 != 0 || packet->byte_001 != 0x40)
+        return probe_eng3_epoch_error(&eng3_epochs, "unavailable ENG3 publication input packet");
+    snapshot = &eng3_publications[index];
+    memcpy(&snapshot->context, context, sizeof(*context));
+    memcpy(snapshot->pad, packet, sizeof(snapshot->pad));
+    memcpy(snapshot->pixels, cpu_video_pixels(), sizeof(snapshot->pixels));
+    memcpy(snapshot->palette, cpu_video_palette(), sizeof(snapshot->palette));
+    snapshot->ordinal = cpu_video_frames();
+    snapshot->epoch = eng3_epochs.epoch;
+    return true;
+}
+
+bool probe_eng3_epoch_complete_dispatch(const ResourceCallbackContext *context)
+{
+    unsigned long index;
+    if (!probe_eng3_epoch_end(&eng3_epochs, context->tick_038, context->unknown_000[3]))
+        return false;
+    for (index = 0; index < eng3_epochs.count; ++index) {
+        const Eng3PublicationSnapshot *snapshot = &eng3_publications[index];
+        unsigned long publication = eng3_epochs.first_publication + index;
+        printf("{\"eng3_publication\":{\"ordinal\":%lu,\"dispatch\":%lu,\"epoch\":%lu,"
+               "\"counter_pre_tail\":%lu,\"completed_counter\":%lu,\"cpu_ordinal\":%lu,"
+               "\"level\":%u,\"lives\":%u,\"mode\":%u}}\n",
+               publication, (unsigned long)eng3_epochs.dispatch, snapshot->epoch,
+               (unsigned long)snapshot->context.tick_038, (unsigned long)snapshot->context.tick_038 + 1,
+               snapshot->ordinal, (unsigned int)snapshot->context.unknown_000[0],
+               (unsigned int)snapshot->context.unknown_000[0xc], (unsigned int)snapshot->context.unknown_000[3]);
+        report_module_state(&snapshot->context, snapshot->pad, "eng3_publication_state", "eng3", false);
+        printf("{\"frame_boundary\":\"eng3_publication\",\"publication\":%lu,\"ordinal\":%lu,\"indexed\":\"",
+               publication, snapshot->ordinal);
+        print_hex(snapshot->pixels, sizeof(snapshot->pixels));
+        fputs("\",\"palette_rgb\":\"", stdout);
+        print_hex(snapshot->palette, sizeof(snapshot->palette));
+        puts("\"}");
+    }
+    printf("{\"eng3_dispatch_epoch\":{\"dispatch\":%lu,\"epoch_before\":%lu,\"epoch_after\":%lu,"
+           "\"counter_before\":%lu,\"counter_after\":%lu,\"publication_first\":%lu,"
+           "\"publication_last\":%lu,\"publication_count\":%lu,\"kind\":\"%s\"}}\n",
+           (unsigned long)eng3_epochs.dispatch, (unsigned long)eng3_epochs.before_epoch,
+           (unsigned long)eng3_epochs.epoch, (unsigned long)eng3_epochs.before_counter,
+           (unsigned long)context->tick_038, (unsigned long)eng3_epochs.first_publication,
+           (unsigned long)eng3_epochs.publications, (unsigned long)eng3_epochs.count,
+           eng3_epochs.resets ? "life_loss_restart" : "advance");
+    return true;
+}
 #endif
 
 static void print_hex(const unsigned char *data, size_t count)

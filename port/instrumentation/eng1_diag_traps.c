@@ -260,6 +260,9 @@ static LONG WINAPI report_unhandled(EXCEPTION_POINTERS *exception)
 
 __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
 {
+    /* MinGW host and MSVC/PDB DLL have separate CRT streams. Prevent buffered
+     * fragments from interleaving their JSON; no gameplay state is changed. */
+    setvbuf(stdout, NULL, _IONBF, 0);
     uintptr_t begin = (uintptr_t)eng1_gap_data_begin;
     uintptr_t end = (uintptr_t)eng1_gap_data_end;
     SYSTEM_INFO system;
