@@ -29,6 +29,9 @@
 #include "render/renderer.h"
 #include "render/scene_capture.h"
 #include "window_video.h"
+#ifdef HERCULES_MODERN_RENDERER
+#include "modern/modern.h"
+#endif
 #include "hercules_state.h"
 
 typedef int (__cdecl *TitleSlot)();
@@ -1096,6 +1099,11 @@ int main(int argc, char **argv)
     if (windowed)
         dispatch_limit = ULONG_MAX;
     for (arg = 4; arg < argc; ++arg) {
+#ifdef HERCULES_MODERN_RENDERER
+        int modern_argument = modern_option(argc, argv, &arg);
+        if (modern_argument < 0) stop_host("modern arguments", "invalid option value", 1);
+        if (modern_argument) continue;
+#endif
 #ifdef HERCULES_TRACE_BOOT
         if (strcmp(argv[arg], "--steps") == 0 && arg + 1 < argc) {
             char *end;
@@ -1193,7 +1201,11 @@ int main(int argc, char **argv)
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
         ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
-    if (eng3_password_idle && (windowed || !eng1_training_ticks || eng1_sweep_seed ||
+    if (eng3_password_idle && ((windowed
+#ifdef HERCULES_MODERN_RENDERER
+                              && !modern_enabled()
+#endif
+                              ) || !eng1_training_ticks || eng1_sweep_seed ||
                               eng1_probe_level >= 0 || title_advance_from_forest ||
                               (title_password_level != 2 && title_password_level != 8 && title_password_level != 10)))
         stop_host("ENG3 password idle", "requires a headless finite tick target and the unmodified TITLE password route", 1);
@@ -1217,7 +1229,11 @@ int main(int argc, char **argv)
     if (cd_cue && !windowed)
         stop_host("CD audio", "--cd-cue requires --windowed", 1);
     SDL_SetMainReady();
-    if (!SDL_Init(SDL_INIT_EVENTS | (windowed ? SDL_INIT_VIDEO : 0)))
+    if (!SDL_Init(SDL_INIT_EVENTS | ((windowed
+#ifdef HERCULES_MODERN_RENDERER
+        || modern_enabled()
+#endif
+        ) ? SDL_INIT_VIDEO : 0)))
         stop_host("SDL init", SDL_GetError(), 1);
     if (atexit(close_host) != 0) {
         SDL_Quit();
@@ -1252,6 +1268,13 @@ int main(int argc, char **argv)
         native_audio_without_device();
 #endif
     initialize_title_host();
+#ifdef HERCULES_MODERN_RENDERER
+    modern_install(); /* Install before the L2 forwarding shade observer. */
+    if (modern_enabled() && !windowed && !modern_open(NULL))
+        stop_host("modern GPU", SDL_GetError(), 1);
+    if (modern_enabled() && !windowed)
+        cpu_video_set_presenter(modern_indexed);
+#endif
 #ifdef HERCULES_SCENE_CAPTURE
     scene_capture_install(&host_table);
 #endif
@@ -1285,6 +1308,9 @@ int main(int argc, char **argv)
     cpu_video_initialize();
     unsigned long last_audio_time = native_clock_milliseconds();
     while (!dispatch_complete && dispatch_count < dispatch_limit) {
+#ifdef HERCULES_MODERN_RENDERER
+        modern_engine(engine_active ? (eng3_active ? 3 : 1) : 0);
+#endif
         window_video_events();
         if (window_video_quit_requested())
             break;
@@ -1295,6 +1321,10 @@ int main(int argc, char **argv)
             if (window_video_should_tick()) {
                 host_timing_dispatch_5f20();
                 window_video_finish_idle();
+#ifdef HERCULES_MODERN_RENDERER
+                if (modern_enabled() && !modern_draw())
+                    stop_host("modern presentation", SDL_GetError(), 1);
+#endif
                 SDL_Delay(1); /* Yield between active message polls. */
             } else if (!SDL_WaitEvent(NULL)) {
                 stop_host("SDL wait for window input", SDL_GetError(), 1);

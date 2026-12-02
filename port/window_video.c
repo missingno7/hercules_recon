@@ -1,5 +1,8 @@
 #include "window_video.h"
 #include "cpu_video.h"
+#ifdef HERCULES_MODERN_RENDERER
+#include "modern/modern.h"
+#endif
 #include <windows.h>
 
 static SDL_Window *window;
@@ -43,6 +46,15 @@ static SDL_Surface *presented;
 
 bool window_video_open(void)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    if (modern_enabled()) {
+        window = SDL_CreateWindow("Hercules modern", 960, 720, SDL_WINDOW_RESIZABLE);
+        if (!window) return false;
+        SDL_SetWindowMinimumSize(window, cpu_video_width, cpu_video_height);
+        activation = SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS ? 2 : 1;
+        return modern_open(window);
+    }
+#endif
     if (!SDL_CreateWindowAndRenderer("Hercules", 2 * cpu_video_width, 2 * cpu_video_height,
                                     SDL_WINDOW_RESIZABLE, &window, &renderer))
         return false;
@@ -64,6 +76,9 @@ void *window_video_native_handle(void)
 
 void window_video_close(void)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    if (modern_enabled()) modern_close();
+#endif
 #ifdef HERCULES_TRACE_ENG1
     SDL_DestroySurface(presented);
     presented = NULL;
@@ -84,6 +99,9 @@ static bool draw_window(void)
 
 bool window_video_present(const unsigned char *indexed, const unsigned char *palette)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    if (modern_enabled()) return modern_indexed(indexed, palette);
+#endif
     void *pixels;
     int pitch, x, y;
     if (!SDL_LockTexture(texture, NULL, &pixels, &pitch))
@@ -118,6 +136,9 @@ void window_video_observe_present(void)
 
 SDL_Surface *window_video_take_presented(void)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    if (modern_enabled()) { observe_present = false; return modern_readback(); }
+#endif
     SDL_Surface *surface = presented;
     presented = NULL;
     observe_present = false;
@@ -127,6 +148,9 @@ SDL_Surface *window_video_take_presented(void)
 
 SDL_Surface *window_video_readback(void)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    if (modern_enabled()) return modern_readback();
+#endif
     if (!draw_window())
         return NULL;
     return SDL_RenderReadPixels(renderer, NULL);
@@ -195,8 +219,16 @@ void window_video_events(void)
             if (event.key.scancode == SDL_SCANCODE_F3 && g_startup_apply_guard_rva_51c450)
                 archive_fatal("Language command: canonical restart dialog has no native port adapter");
             if ((event.key.scancode == SDL_SCANCODE_RETURN || event.key.scancode == SDL_SCANCODE_KP_ENTER) &&
-                (event.key.mod & SDL_KMOD_ALT))
+                (event.key.mod & SDL_KMOD_ALT)) {
+#ifdef HERCULES_MODERN_RENDERER
+                if (modern_enabled()) {
+                    if (!SDL_SetWindowFullscreen(window, !(SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN)))
+                        archive_fatal(SDL_GetError());
+                    break;
+                }
+#endif
                 archive_fatal("Alt+Enter: canonical fullscreen mode transition has no native port adapter");
+            }
             break;
         default:
             break;
