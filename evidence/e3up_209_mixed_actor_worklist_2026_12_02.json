@@ -1,0 +1,336 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1ba07",
+      "field_rva": "0x1ba0a",
+      "target_rva": "0x412a4",
+      "bytes": "66890da4120410",
+      "text": "mov word ptr [0x100412a4], cx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1bab4",
+      "field_rva": "0x1bab6",
+      "target_rva": "0x41200",
+      "bytes": "893500120410",
+      "text": "mov dword ptr [0x10041200], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bbb5",
+      "field_rva": "0x1bbb7",
+      "target_rva": "0x41200",
+      "bytes": "8b0d00120410",
+      "text": "mov ecx, dword ptr [0x10041200]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bbbc",
+      "field_rva": "0x1bbbe",
+      "target_rva": "0x41200",
+      "bytes": "890d00120410",
+      "text": "mov dword ptr [0x10041200], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bbc2",
+      "field_rva": "0x1bbc5",
+      "target_rva": "0x41200",
+      "bytes": "89348d00120410",
+      "text": "mov dword ptr [ecx*4 + 0x10041200], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bc76",
+      "field_rva": "0x1bc77",
+      "target_rva": "0x41200",
+      "bytes": "a100120410",
+      "text": "mov eax, dword ptr [0x10041200]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bc7c",
+      "field_rva": "0x1bc7d",
+      "target_rva": "0x41200",
+      "bytes": "a300120410",
+      "text": "mov dword ptr [0x10041200], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bc81",
+      "field_rva": "0x1bc84",
+      "target_rva": "0x41200",
+      "bytes": "89348500120410",
+      "text": "mov dword ptr [eax*4 + 0x10041200], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ecf0",
+      "field_rva": "0x1ecf1",
+      "target_rva": "0x41200",
+      "bytes": "a100120410",
+      "text": "mov eax, dword ptr [0x10041200]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ed0c",
+      "field_rva": "0x1ed0d",
+      "target_rva": "0x41200",
+      "bytes": "bf00120410",
+      "text": "mov edi, 0x10041200",
+      "memory_widths": []
+    },
+    {
+      "rva": "0x1ed48",
+      "field_rva": "0x1ed4a",
+      "target_rva": "0x41200",
+      "bytes": "3b1d00120410",
+      "text": "cmp ebx, dword ptr [0x10041200]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_actor_worklist_71b20",
+  "rva": "0x41200",
+  "bytes": 164,
+  "ctype": "long",
+  "semantics": "Reuse established shared query name g_actor_worklist_71b20 for ENG3 native41200 signed-DWORD count and pointer-bit slots. Fresh176-byte native reader and independent reset/preincrement/index*4 writer establish same object as legacy g_eng3_41200. Available interval41200..412a4 is164bytes, bounded by independent signed-WORD coordinate cell412a4;41-DWORD interval view only, no checked capacity/clamp or larger allocation claim. ENG1 aggregate macro is a different original module interval and is not copied.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010065",
+      "stop": [
+        {
+          "name": "_g_eng3_41200",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939237,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015d54",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3539
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\194\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-rt8rrlwy\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\209_mixed_actor_worklist\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_411c0": 64,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "0308a3fa78f40d1c77ab6f062bb911d0ca5f934a1eadea87c3cb145dc79aeeb5"
+  },
+  "measured_interval": {
+    "start": "0x41200",
+    "end_exclusive": "0x412a4",
+    "bytes": 164,
+    "scope": "Available native interval bounded by independently addressed next object, not a checked append capacity or original source allocation claim."
+  },
+  "same_object_identity": {
+    "rva": "0x41200",
+    "owner_symbol": "_g_actor_worklist_71b20",
+    "aliases": [
+      "_g_actor_worklist_71b20",
+      "_g_eng3_41200"
+    ],
+    "accepted_source": "src/eng1/actor_unit_282e0.cpp",
+    "accepted_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+    "compiler_native_check": {
+      "masked_equal": true,
+      "compiled_size": 176,
+      "target_size": 176,
+      "differing_bytes": 0,
+      "mismatch_regions": [],
+      "symbols": {
+        "_actor_bounds_2a880": "0x1f1a0",
+        "_g_actor_worklist_71b20": "0x41200",
+        "_g_eng1_spatial_match_actor_6fedc": "0x3fbc4",
+        "_grid_query_20d30": "0x1b4a0",
+        "_point_in_box_2a810": "0x1f130"
+      },
+      "conflicts": [],
+      "unsupported": [],
+      "relocations": 8
+    },
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-20ppsp20\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\src\\eng1\\actor_unit_282e0.cpp"
+    ],
+    "native": {
+      "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "references": [
+        {
+          "rva": "0x1ba07",
+          "field_rva": "0x1ba0a",
+          "target_rva": "0x412a4",
+          "bytes": "66890da4120410",
+          "text": "mov word ptr [0x100412a4], cx",
+          "memory_widths": [
+            2
+          ]
+        },
+        {
+          "rva": "0x1bab4",
+          "field_rva": "0x1bab6",
+          "target_rva": "0x41200",
+          "bytes": "893500120410",
+          "text": "mov dword ptr [0x10041200], esi",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bbb5",
+          "field_rva": "0x1bbb7",
+          "target_rva": "0x41200",
+          "bytes": "8b0d00120410",
+          "text": "mov ecx, dword ptr [0x10041200]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bbbc",
+          "field_rva": "0x1bbbe",
+          "target_rva": "0x41200",
+          "bytes": "890d00120410",
+          "text": "mov dword ptr [0x10041200], ecx",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bbc2",
+          "field_rva": "0x1bbc5",
+          "target_rva": "0x41200",
+          "bytes": "89348d00120410",
+          "text": "mov dword ptr [ecx*4 + 0x10041200], esi",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bc76",
+          "field_rva": "0x1bc77",
+          "target_rva": "0x41200",
+          "bytes": "a100120410",
+          "text": "mov eax, dword ptr [0x10041200]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bc7c",
+          "field_rva": "0x1bc7d",
+          "target_rva": "0x41200",
+          "bytes": "a300120410",
+          "text": "mov dword ptr [0x10041200], eax",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bc81",
+          "field_rva": "0x1bc84",
+          "target_rva": "0x41200",
+          "bytes": "89348500120410",
+          "text": "mov dword ptr [eax*4 + 0x10041200], esi",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1ecf0",
+          "field_rva": "0x1ecf1",
+          "target_rva": "0x41200",
+          "bytes": "a100120410",
+          "text": "mov eax, dword ptr [0x10041200]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1ed0c",
+          "field_rva": "0x1ed0d",
+          "target_rva": "0x41200",
+          "bytes": "bf00120410",
+          "text": "mov edi, 0x10041200",
+          "memory_widths": []
+        },
+        {
+          "rva": "0x1ed48",
+          "field_rva": "0x1ed4a",
+          "target_rva": "0x41200",
+          "bytes": "3b1d00120410",
+          "text": "cmp ebx, dword ptr [0x10041200]",
+          "memory_widths": [
+            4
+          ]
+        }
+      ],
+      "undecoded_fields": {}
+    },
+    "scope": "Existing shared native query binding names ENG3 head41200 g_actor_worklist71b20, fresh176-byte native provider proof. ENG1 aggregate macro is a different original module/data interval and is not copied into ENG3. No standalone canonical definition exists for this accepted ENG3 symbol. Native41200..412a4 interval164, not a checked capacity."
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x13a0",
+      "field_rva": "0x13a1",
+      "target_rva": "0x40fa0",
+      "bytes": "a1a00f0410",
+      "text": "mov eax, dword ptr [0x10040fa0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x13b2",
+      "field_rva": "0x13b3",
+      "target_rva": "0x40fa0",
+      "bytes": "bfa00f0410",
+      "text": "mov edi, 0x10040fa0",
+      "memory_widths": []
+    },
+    {
+      "rva": "0x13cf",
+      "field_rva": "0x13d0",
+      "target_rva": "0x40fa0",
+      "bytes": "a1a00f0410",
+      "text": "mov eax, dword ptr [0x10040fa0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1b9fb",
+      "field_rva": "0x1b9fd",
+      "target_rva": "0x41044",
+      "bytes": "893544100410",
+      "text": "mov dword ptr [0x10041044], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ba9c",
+      "field_rva": "0x1ba9e",
+      "target_rva": "0x40fa0",
+      "bytes": "8935a00f0410",
+      "text": "mov dword ptr [0x10040fa0], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bd11",
+      "field_rva": "0x1bd12",
+      "target_rva": "0x40fa0",
+      "bytes": "a1a00f0410",
+      "text": "mov eax, dword ptr [0x10040fa0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bd17",
+      "field_rva": "0x1bd18",
+      "target_rva": "0x40fa0",
+      "bytes": "a3a00f0410",
+      "text": "mov dword ptr [0x10040fa0], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bd1c",
+      "field_rva": "0x1bd1f",
+      "target_rva": "0x40fa0",
+      "bytes": "893485a00f0410",
+      "text": "mov dword ptr [eax*4 + 0x10040fa0], esi",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_actor_vector_primary",
+  "rva": "0x40fa0",
+  "bytes": 164,
+  "ctype": "long",
+  "semantics": "Reuse existing accepted dispatch binding name g_actor_vector_primary for native40fa0 signed-DWORD count and actor-pointer-bit slots. Fresh64-byte native dispatcher proof and independent1b9f0 reset/append references establish same object as legacy g_eng3_40fa0. Available interval40fa0..41044 is164bytes, bounded by independent scalar41044;41-DWORD interval view only, no checked capacity/clamp or larger allocation claim.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010066",
+      "stop": [
+        {
+          "name": "_g_eng3_40fa0",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939238,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015d30",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3539
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\190\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-wdzanj90\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\205_late_actor_worklist\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "0339640ff8faa48414787777b4325e47984192af2605fd7de04b58a4847fff02"
+  },
+  "measured_interval": {
+    "start": "0x40fa0",
+    "end_exclusive": "0x41044",
+    "bytes": 164,
+    "scope": "Available native interval bounded by independently addressed next object, not a checked append capacity or original source allocation claim."
+  },
+  "same_object_identity": {
+    "rva": "0x40fa0",
+    "owner_symbol": "_g_actor_vector_primary",
+    "aliases": [
+      "_g_actor_vector_primary",
+      "_g_eng3_40fa0"
+    ],
+    "accepted_source": "src/eng3/counted_dispatch.c",
+    "accepted_source_sha256": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74",
+    "compiler_native_check": {
+      "masked_equal": true,
+      "compiled_size": 64,
+      "target_size": 64,
+      "differing_bytes": 0,
+      "mismatch_regions": [],
+      "symbols": {
+        "_g_actor_callbacks": "0x33078",
+        "_g_actor_vector_primary": "0x40fa0"
+      },
+      "conflicts": [],
+      "unsupported": [],
+      "relocations": 4
+    },
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-l2dwaki1\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\src\\eng3\\counted_dispatch.c"
+    ],
+    "sibling": {
+      "symbol": "_dispatch_secondary",
+      "result": {
+        "masked_equal": true,
+        "compiled_size": 64,
+        "target_size": 64,
+        "differing_bytes": 0,
+        "mismatch_regions": [],
+        "symbols": {
+          "_g_actor_callbacks": "0x33078",
+          "_g_actor_vector_secondary": "0x40e40"
+        },
+        "conflicts": [],
+        "unsupported": [],
+        "relocations": 4
+      }
+    },
+    "native": {
+      "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "references": [
+        {
+          "rva": "0x13a0",
+          "field_rva": "0x13a1",
+          "target_rva": "0x40fa0",
+          "bytes": "a1a00f0410",
+          "text": "mov eax, dword ptr [0x10040fa0]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x13b2",
+          "field_rva": "0x13b3",
+          "target_rva": "0x40fa0",
+          "bytes": "bfa00f0410",
+          "text": "mov edi, 0x10040fa0",
+          "memory_widths": []
+        },
+        {
+          "rva": "0x13cf",
+          "field_rva": "0x13d0",
+          "target_rva": "0x40fa0",
+          "bytes": "a1a00f0410",
+          "text": "mov eax, dword ptr [0x10040fa0]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1b9fb",
+          "field_rva": "0x1b9fd",
+          "target_rva": "0x41044",
+          "bytes": "893544100410",
+          "text": "mov dword ptr [0x10041044], esi",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1ba9c",
+          "field_rva": "0x1ba9e",
+          "target_rva": "0x40fa0",
+          "bytes": "8935a00f0410",
+          "text": "mov dword ptr [0x10040fa0], esi",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bd11",
+          "field_rva": "0x1bd12",
+          "target_rva": "0x40fa0",
+          "bytes": "a1a00f0410",
+          "text": "mov eax, dword ptr [0x10040fa0]",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bd17",
+          "field_rva": "0x1bd18",
+          "target_rva": "0x40fa0",
+          "bytes": "a3a00f0410",
+          "text": "mov dword ptr [0x10040fa0], eax",
+          "memory_widths": [
+            4
+          ]
+        },
+        {
+          "rva": "0x1bd1c",
+          "field_rva": "0x1bd1f",
+          "target_rva": "0x40fa0",
+          "bytes": "893485a00f0410",
+          "text": "mov dword ptr [eax*4 + 0x10040fa0], esi",
+          "memory_widths": [
+            4
+          ]
+        }
+      ],
+      "undecoded_fields": {}
+    },
+    "scope": "Choose existing counted_dispatch accepted-binding name as sole canonical data owner. Legacy native loop spelling is same original DWORD head/slots, not a second object. Diagnostic alias unifies it. Available native interval40fa0..41044 is164 bytes, not a checked capacity."
+  }
+}

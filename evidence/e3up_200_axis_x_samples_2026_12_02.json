@@ -1,0 +1,195 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1ab2b",
+      "field_rva": "0x1ab2d",
+      "target_rva": "0x41380",
+      "bytes": "66a180130410",
+      "text": "mov ax, word ptr [0x10041380]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ab36",
+      "field_rva": "0x1ab38",
+      "target_rva": "0x41380",
+      "bytes": "66a380130410",
+      "text": "mov word ptr [0x10041380], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ab46",
+      "field_rva": "0x1ab4a",
+      "target_rva": "0x41380",
+      "bytes": "66890c4580130410",
+      "text": "mov word ptr [eax*2 + 0x10041380], cx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ba42",
+      "field_rva": "0x1ba45",
+      "target_rva": "0x41380",
+      "bytes": "66893580130410",
+      "text": "mov word ptr [0x10041380], si",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1bd60",
+      "field_rva": "0x1bd62",
+      "target_rva": "0x413a0",
+      "bytes": "892da0130410",
+      "text": "mov dword ptr [0x100413a0], ebp",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdc8",
+      "field_rva": "0x1bdca",
+      "target_rva": "0x413a0",
+      "bytes": "8b15a0130410",
+      "text": "mov edx, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdcf",
+      "field_rva": "0x1bdd1",
+      "target_rva": "0x413a0",
+      "bytes": "8915a0130410",
+      "text": "mov dword ptr [0x100413a0], edx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdd5",
+      "field_rva": "0x1bdd8",
+      "target_rva": "0x413a0",
+      "bytes": "890c95a0130410",
+      "text": "mov dword ptr [edx*4 + 0x100413a0], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1becc",
+      "field_rva": "0x1becd",
+      "target_rva": "0x413a0",
+      "bytes": "a1a0130410",
+      "text": "mov eax, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bed7",
+      "field_rva": "0x1bed8",
+      "target_rva": "0x413a0",
+      "bytes": "bfa0130410",
+      "text": "mov edi, 0x100413a0",
+      "memory_widths": []
+    },
+    {
+      "rva": "0x1bef7",
+      "field_rva": "0x1bef8",
+      "target_rva": "0x413a0",
+      "bytes": "a1a0130410",
+      "text": "mov eax, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c5c0",
+      "field_rva": "0x1c5c3",
+      "target_rva": "0x41380",
+      "bytes": "668b0d80130410",
+      "text": "mov cx, word ptr [0x10041380]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1c5d9",
+      "field_rva": "0x1c5da",
+      "target_rva": "0x41380",
+      "bytes": "b980130410",
+      "text": "mov ecx, 0x10041380",
+      "memory_widths": []
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_41380",
+  "rva": "0x41380",
+  "bytes": 32,
+  "ctype": "short",
+  "semantics": "Native signed-WORD coordinate sample list: WORD count at index0, preincremented count and index*2 WORD tail writes in1ab20; signed-WORD reader loop1c5c0. Original available interval41380..413a0 is32bytes, terminated by independent DWORD pointer-list head413a0 reset/read/append. Sixteen-short interval view only, no checked append capacity, clamp or larger allocation claim.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010071",
+      "stop": [
+        {
+          "name": "_g_eng3_41380",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939249,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015ce2",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3525
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\185\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-t_9543f2\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\200_axis_x_samples\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2
+    },
+    "object_sha256": "1bd3b0a206f6a424cf8581dc793d04b9a217d53872697e413bcb4b93788df279"
+  },
+  "measured_interval": {
+    "start": "0x41380",
+    "end_exclusive": "0x413a0",
+    "bytes": 32,
+    "scope": "Available native interval bounded by independently addressed next object, not a checked append capacity or original source allocation claim."
+  }
+}

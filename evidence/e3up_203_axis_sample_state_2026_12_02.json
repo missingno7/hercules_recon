@@ -1,0 +1,76 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1ba5f",
+      "field_rva": "0x1ba62",
+      "target_rva": "0x412c0",
+      "bytes": "668935c0120410",
+      "text": "mov word ptr [0x100412c0], si",
+      "memory_widths": [
+        2
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_412c0",
+  "rva": "0x412c0",
+  "bytes": 2,
+  "ctype": "short",
+  "semantics": "Native1b9f0 resets one independently addressed WORD at412c0. Existing signed-short source declaration retained; exactly two loader-zero bytes. No larger interval or capacity inferred.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe101006e",
+      "stop": [
+        {
+          "name": "_g_eng3_412c0",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939246,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015cf4",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3528
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\188\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-6uzwcrrm\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\203_axis_sample_state\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2
+    },
+    "object_sha256": "98f29d855565da2d3e72e5365fa904353802586578393194a5a340cacd1967cf"
+  }
+}

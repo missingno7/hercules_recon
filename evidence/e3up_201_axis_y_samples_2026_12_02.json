@@ -1,0 +1,168 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1ab6e",
+      "field_rva": "0x1ab70",
+      "target_rva": "0x40f20",
+      "bytes": "66a1200f0410",
+      "text": "mov ax, word ptr [0x10040f20]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ab79",
+      "field_rva": "0x1ab7b",
+      "target_rva": "0x40f20",
+      "bytes": "66a3200f0410",
+      "text": "mov word ptr [0x10040f20], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ab8b",
+      "field_rva": "0x1ab8f",
+      "target_rva": "0x40f20",
+      "bytes": "6689144d200f0410",
+      "text": "mov word ptr [ecx*2 + 0x10040f20], dx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ba51",
+      "field_rva": "0x1ba54",
+      "target_rva": "0x40f20",
+      "bytes": "668935200f0410",
+      "text": "mov word ptr [0x10040f20], si",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1baa2",
+      "field_rva": "0x1baa4",
+      "target_rva": "0x40f40",
+      "bytes": "8935400f0410",
+      "text": "mov dword ptr [0x10040f40], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bcc1",
+      "field_rva": "0x1bcc2",
+      "target_rva": "0x40f40",
+      "bytes": "a1400f0410",
+      "text": "mov eax, dword ptr [0x10040f40]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bcc7",
+      "field_rva": "0x1bcc8",
+      "target_rva": "0x40f40",
+      "bytes": "a3400f0410",
+      "text": "mov dword ptr [0x10040f40], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bccc",
+      "field_rva": "0x1bccf",
+      "target_rva": "0x40f40",
+      "bytes": "893485400f0410",
+      "text": "mov dword ptr [eax*4 + 0x10040f40], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c65b",
+      "field_rva": "0x1c65e",
+      "target_rva": "0x40f20",
+      "bytes": "0fbf15200f0410",
+      "text": "movsx edx, word ptr [0x10040f20]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1c66a",
+      "field_rva": "0x1c66b",
+      "target_rva": "0x40f20",
+      "bytes": "b9200f0410",
+      "text": "mov ecx, 0x10040f20",
+      "memory_widths": []
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_40f20",
+  "rva": "0x40f20",
+  "bytes": 32,
+  "ctype": "short",
+  "semantics": "Native signed-WORD Y coordinate sample list: WORD count at index0, preincrement and index*2 WORD tail writes in1ab20; signed-WORD reader1c650. Original available interval40f20..40f40 is32bytes, ended by independently reset/appended DWORD pointer-list head40f40. Sixteen-short interval view only; no checked capacity, clamp or larger allocation claim.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe101006a",
+      "stop": [
+        {
+          "name": "_g_eng3_40f20",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939242,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015ce8",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3526
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\186\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-_oge4k89\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\201_axis_y_samples\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2
+    },
+    "object_sha256": "412450b3c618bc636997b5f1ef44f653ba7f59ca07d0f020c22a3c9f1007baa9"
+  },
+  "measured_interval": {
+    "start": "0x40f20",
+    "end_exclusive": "0x40f40",
+    "bytes": 32,
+    "scope": "Available native interval bounded by independently addressed next object, not a checked append capacity or original source allocation claim."
+  }
+}

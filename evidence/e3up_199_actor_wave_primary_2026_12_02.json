@@ -1,0 +1,82 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x149cc",
+      "field_rva": "0x149cf",
+      "target_rva": "0x40dc4",
+      "bytes": "668b15c40d0410",
+      "text": "mov dx, word ptr [0x10040dc4]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1ba36",
+      "field_rva": "0x1ba38",
+      "target_rva": "0x40dc4",
+      "bytes": "8915c40d0410",
+      "text": "mov dword ptr [0x10040dc4], edx",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_40dc4",
+  "rva": "0x40dc4",
+  "bytes": 4,
+  "ctype": "long",
+  "semantics": "Native1b9f0 writes signed DWORD derived from signed sine entry times64 arithmetic-shifted16. Native149cc independently reads its low WORD. Existing long carrier, exactly four loader-zero bytes; neighboring solid list40d20 interval ends here.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010067",
+      "stop": [
+        {
+          "name": "_g_eng3_40dc4",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939239,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1b9f0",
+            "probe_image_rva": "0x00015cb7",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3523
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\184\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-8oua3rmk\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\199_actor_wave_primary\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2
+    },
+    "object_sha256": "91db18a8678633c66d95c5e7e462e332e29a94864a868fe1739b46b4e0761b1f"
+  }
+}
