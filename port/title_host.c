@@ -242,6 +242,12 @@ static unsigned long eng1_audio_start;
 
 static bool training_checkpoint(unsigned long tick)
 {
+#ifdef HERCULES_MODERN_RENDERER
+    /* A live motion clip uses only the endpoint visual checkpoint: synchronous
+     * native-window hex reports stall display. State hashing stays per tick. */
+    if (modern_motion_capture())
+        return tick == eng1_training_ticks;
+#endif
     return eng3_password_idle || tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
            eng1_extra_checkpoints[tick];
 }

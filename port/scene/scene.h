@@ -162,13 +162,15 @@ typedef struct SceneSpriteProjection {int32_t center_x,center_y,focal;} SceneSpr
 
 enum SceneValidityState { SCENE_UNKNOWN=0, SCENE_WRITE_COVERED=1, SCENE_INITIALISED=2 };
 typedef struct SceneTextureValidity {
-    uint32_t kind,id,generation; /* 1 texture page, 2 engine palette-cache row */
+    uint32_t kind,id,generation; /* 1 page summary, 2 CLUT row, 3 exact byte span */
     uint32_t offset[2],bytes[2]; /* Canonical SCENE_VRAM spans; CLUT rows split across pages. */
     uint32_t state,covered,total,first_unknown;
     uint32_t upload_event,upload_tick,flags; /* UINT32_MAX means event/tick unavailable. */
     /* generation is the snapshot epoch. UNKNOWN is never material permission.
      * first_unknown is a concatenated-span byte index, UINT32_MAX if none.
-     * flags bit0 raw storage, bit1 producer-assigned CLUT (not validity proof). */
+     * flags bit0 raw storage, bit1 producer-assigned CLUT;
+     * bits8..12: archive=1, whole CLUT=2, checked RLE=4, move=8, native clear=16;
+     * bits16..23: last writer's engine (0 TITLE, 1 ENG1, 3 ENG3). */
 } SceneTextureValidity;
 typedef struct SceneObjectBlock {
     uint32_t shape, index, first_point, point_count, first_face, face_count;
@@ -201,6 +203,7 @@ const void *scene_section(const SceneSnapshot *, uint32_t kind, uint32_t stride,
 SceneSnapshot *scene_copy(const SceneSnapshot *);
 void scene_free(SceneSnapshot *);
 int scene_validate(const void *, size_t);
+int scene_texture_ready(const SceneSnapshot *,uint32_t offset,uint32_t bytes);
 typedef void (*SceneConsumer)(const SceneAssets *, const SceneSnapshot *, void *);
 void scene_set_consumer(SceneConsumer, void *); /* Same simulation thread only. */
 #ifdef __cplusplus

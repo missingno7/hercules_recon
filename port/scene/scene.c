@@ -38,6 +38,21 @@ SceneSnapshot *scene_copy(const SceneSnapshot *s)
     p=malloc(s->bytes);if(p)memcpy(p,s,s->bytes);return p;
 }
 void scene_free(SceneSnapshot *s){free(s);}
+int scene_texture_ready(const SceneSnapshot *s,uint32_t offset,uint32_t bytes)
+{
+    uint32_t n,i,at=offset,end;const SceneTextureValidity *r;
+    if(offset>18*65536u || bytes>18*65536u-offset)return 0;
+    end=offset+bytes;r=scene_section(s,SCENE_TEXTURE_VALIDITY,sizeof(*r),&n);
+    if(!r)return 0;
+    /* Kind3 records form an ordered, exhaustive partition of raw VRAM.
+     * A page-summary state never grants permission to an unknown subrange. */
+    for(i=0;i<n && at<end;i++)if(r[i].kind==3 && r[i].offset[0]<=at && r[i].bytes[0]>at-r[i].offset[0]){
+        if(r[i].generation!=s->epoch || r[i].state!=SCENE_INITIALISED ||
+           r[i].covered!=r[i].total || r[i].first_unknown!=UINT32_MAX)return 0;
+        at=r[i].offset[0]+r[i].bytes[0];
+    }
+    return at>=end;
+}
 static SceneConsumer consumer;
 static void *consumer_context;
 void scene_set_consumer(SceneConsumer c,void *v){consumer=c;consumer_context=v;}

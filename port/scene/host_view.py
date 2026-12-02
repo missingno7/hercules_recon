@@ -4,6 +4,12 @@ import sys
 
 source, output = map(Path, sys.argv[1:])
 t = source.read_text(encoding="utf-8")
+if source.name == 'asset_archive.c':
+    for old in ['    *transferred = bytes;', '    g_archive_logical_positions[handle - 1] += (int)bytes;']:
+        if t.count(old)!=1:raise ValueError('review changed complete archive read')
+        t=t.replace(old,'    scene_producer_read(destination, bytes);\n'+old)
+    t='#include "scene/producer.h"\n#line 1 "'+source.as_posix()+'"\n'+t
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_bytes(t.encode('utf-8'));sys.exit(0)
 if source.name == 'cpu_video.c':
     old='    scene_capture_packet(address, wire, length, &packet, &staging);'
     if t.count(old)!=1:raise ValueError('review changed host material observation site')
@@ -24,6 +30,16 @@ for old, new in replacements.items():
     t = t.replace(old, old + '\n#endif\n#ifdef HERCULES_SCENE_EXTRACTION\n' + new)
 # The old sites are conditional on HERCULES_SCENE_CAPTURE. Leave L1's source
 # and definitions untouched; L2 has independent guards and no projection hook.
-t = '#include "scene/capture.h"\n#line 1 "' + source.as_posix() + '"\n' + t
+old='    initialize_pool(arena, arena_bytes, 0);'
+if t.count(old)!=1:raise ValueError('review changed pool lifetime reset')
+t=t.replace(old,old+'\n    scene_producer_forget();')
+lines=t.splitlines(keepends=True)
+for indent in ['        ','    ']:
+    old=indent+'port_renderer_move_rect(&source, move->destination_x, move->destination_y);'
+    matches=[i for i,line in enumerate(lines) if line.rstrip('\r\n')==old]
+    if len(matches)!=1:raise ValueError('review changed move seam')
+    lines.insert(matches[0],indent+'scene_producer_move(&source, move->destination_x, move->destination_y);\n')
+t=''.join(lines)
+t = '#include "scene/capture.h"\n#include "scene/producer.h"\n#line 1 "' + source.as_posix() + '"\n' + t
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_bytes(t.encode("utf-8"))

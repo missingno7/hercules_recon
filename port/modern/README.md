@@ -1,10 +1,10 @@
 # Optional live modern backend
 
-Current limitation: section54 marks every texture region UNKNOWN. Modern
-therefore refuses the live ENG3 scene and presents its completed classic image.
-Native scene rendering is implemented and has pre-validity diagnostic captures;
-those captures do not establish initialized-material acceptance. Producer-side
-INITIALISED records are required to enable that path in the current build.
+ENG3 uses producer-proven texture ranges from SceneSnapshot section54. The
+renderer checks each draw's conservative wrapped UV rectangle and omits only
+draws that could sample UNKNOWN bytes. Valid draws continue; ENG3 no longer
+falls back to a complete classic frame because one material is unavailable.
+TITLE/ENG1 retain their explicit indexed-image presenter until they have L2.
 
 This probe-only SDL3 GPU backend consumes `port/scene/SceneSnapshot`, separately
 from the classic renderer seam. Classic stays the default. The ordinary release
@@ -60,24 +60,45 @@ them back to world coordinates once, then projects them on the GPU. It preserves
 the source planar texture mask, clip and indexed blend, with depth read and no
 depth write. Shadow receiver bias is a small presentation correction, not a
 simulation pose write. Sources: `src/title/u02b70.c`, `src/eng3/render_unit_22f00.cpp`,
-`src/eng3/matrix_initializers_394b8.c`; ordering rules O13–O20/O22.
+`src/eng3/matrix_initializers_394b8.c`; ordering rules O13-O20/O22.
 
 The colour target remains an integer palette index at native resolution. Source
 index zero discards before depth writes; CLUT/shade lookup then precedes the
 selected destination-indexed blend. Each blended draw samples a completed copy
 of its destination. The final host shade remaps the composed indices before
 palette expansion. This preserves shade-to-zero and all four blend modes;
-`live/indexed_fixture.py` verifies six nonlinear table/zero-gate cases on the GPU.
+`followup5/indexed_fixture.py` also checks opaque/shaded route separation,
+partial-range permission, direct colour and per-draw refusal on the GPU.
 There is no RGB alpha approximation for the game's semitransparency or fade.
 
-Before uploading scene textures, modern validates each referenced page/engine
-CLUT record: INITIALISED state, matching epoch, complete nonempty spans/coverage
-and no unknown byte. WRITE_COVERED and assignment flags do not grant sampling.
-Only referenced valid pages are uploaded. Missing, stale or unknown records
-refuse the whole scene; a bounded material/CLUT diagnostic explains the first
-failure, and the complete classic image is presented at 4:3 instead. There is
-no override that renders rejected raw VRAM. Fallback captures use the explicit
-`fallback_tick...png` prefix. See `port/scene/scene.md` section54.
+Before uploading scene textures, modern validates the current epoch's exact
+kind3 partition of raw VRAM. INITIALISED spans must have complete coverage and
+no unknown byte. Missing/malformed/stale/WRITE_COVERED spans grant no sampling.
+The six vertices of each draw bound a conservative UV rectangle, including
+nearest-sample rounding and modulo-256 wrapping. Unknown texels in that bound
+omit that draw, with at most eight diagnostics. Accepted draws retain source
+order and clip state; batching happens only after refusal. The GPU atlas starts
+with deterministic unused bytes, then receives **only certified raw bytes** on
+referenced pages. Unknown raw storage is never uploaded. This is conservative:
+unknown padding inside the rectangle can hide a draw even if no covered pixel
+would sample it. A page-summary or palette assignment is never permission.
+
+Direct-colour mesh materials use the authored constant palette index, without
+a texture read. For PC opaque D420, engine CLUT words224..255 normalize to raw
+row zero: no PSX palette-cache bytes are sampled or required. Host remap rows
+480..510 come from SCENE_CLUT_REMAP. E680/DD70 semitransparency ignores CLUT,
+optionally shades a nonzero raw source, then performs destination-indexed blend.
+Opaque D420/CC50 does not apply the red shade row. The LUT/palette sections retain
+the actual completed host writers (071A0/068C0), independently of VRAM validity;
+see renderer_contract/palette.md, pixels.md and shaded_edges.md.
+
+The source plane for the tick100 left shadow is 3..9 world units below sloping
+terrain. A bounded O16 receiver policy projects its silhouette along camera rays
+onto a nearby static opaque ground triangle (within64 units, slope <=37 degrees).
+It preserves source screen coverage, UV mask, blend and depth-read/write-off,
+with the existing small depth bias. Walls and actor meshes are not receivers;
+wall occlusion still uses the depth buffer. This is a modern presentation policy,
+not an original dynamic-light or universal receiver-ownership claim.
 
 Backdrop/HUD records are explicit 2D composition. The backdrop precedes the
 world without depth; the Gauntlet's evidenced repeating strip can extend into
@@ -89,6 +110,25 @@ panel's intra-group order and alternate texture bank are retained.
 Finite regression/captures and remaining limitations are recorded in
 `work/campaign_r/rL2/live/handoff.md`. `--modern-capture DIR` saves actually
 rendered ticks 100/300/600 as PNGs; headless finite probes render every snapshot.
-`--modern-input-smoke` is diagnostic only: RIGHT at ticks120–180, and in a window
+`--modern-input-smoke` is diagnostic only: RIGHT at ticks120Ă˘â‚¬â€ś180, and in a window
 resize/fullscreen/restore at ticks200/240/280. Scripted fixtures consume synthetic
 keys; use the normal launch above for live keyboard play.
+
+`--modern-motion DIR` records up to90 640x360 PNG display samples during ticks
+90..179, at no more than25 samples/s, plus actual monotonic timestamps, camera
+pose, interpolation alpha and sampled-identity flags in motion.jsonl. These are
+live GPU readbacks, not replayed snapshot files. Actor transforms still snap
+while scene.md requires SCENE_IDENTITY_SAMPLED; camera is interpolated, so some
+actor-to-camera relative stepping remains visible at the original 33-ms cadence.
+The archive-only fixture may define HERCULES_MODERN_PREVALIDITY_FIXTURE for the
+integrator-authorized composition cross-check. Canonical CMake and live probes
+never define it, and there is no runtime validity bypass option.
+
+The motion option reduces only the probe's *visual* checkpoint to the endpoint.
+Per-tick state hashes remain enabled; normal full600 frame verification uses
+no motion option and still captures every neutral Gauntlet classic frame.
+This prevents synchronous native-window readback/hex-reporting each tick from
+limiting the diagnostic display loop to roughly12 fps. The live motion GIF is
+subsampled from display frames; motion.jsonl records its actual sample times.
+Source-built producer DLLs for this round come from rX/producer/bin-msvc; both
+MSVC and MinGW host runs use that MSVC x86 engine, never an original game DLL.

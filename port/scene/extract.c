@@ -1,6 +1,7 @@
 /* Data readers only. No engine function is invoked. Geometry stays in the
  * engine's decoded track/model coordinate system; do not rebuild tracks here. */
 #include "scene_internal.h"
+#include "producer.h"
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
@@ -380,24 +381,9 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
     }
     section(&b,SCENE_RESOURCES,resources,10,sizeof(SceneResource));section(&b,SCENE_COLORS,v->colors,512,4);
     section(&b,SCENE_VRAM,host->vram,host->vram_bytes,1);
-    { /* Preserve raw host storage. Assignment excludes unbound CLUTs from
-       * parts above, but is not a general byte-validity or dataflow proof.
-       * Diagnostic page protection must never enter this release contract. */
-        SceneTextureValidity validity[18+32];uint32_t row;
-        memset(validity,0,sizeof(validity));
-        for(row=0;row<18+32;row++){
-            SceneTextureValidity *r=&validity[row];r->kind=row<18?1:2;r->id=row<18?row:row-18;
-            r->generation=host->scene_epoch;r->state=SCENE_UNKNOWN;r->flags=1;
-            r->upload_event=r->upload_tick=UINT32_MAX;
-            if(row<18){r->offset[0]=row*65536;r->bytes[0]=65536;}
-            else{
-                uint32_t index=row-18;r->offset[0]=0x60000+(224+index)*256;r->offset[1]=0x70000+(224+index)*256;
-                r->bytes[0]=r->bytes[1]=256;
-                if(v->palette_cache.assigned_mask&(1u<<index))r->flags|=2;
-            }
-            r->total=r->bytes[0]+r->bytes[1];
-        }
-        section(&b,SCENE_TEXTURE_VALIDITY,validity,18+32,sizeof(SceneTextureValidity));
+    {
+        uint32_t count;const SceneTextureValidity *validity=scene_producer_regions(host->scene_epoch,&count);
+        section(&b,SCENE_TEXTURE_VALIDITY,validity,count,sizeof(*validity));
     }
     section(&b,SCENE_PALETTE_CACHE,&v->palette_cache,1,sizeof(ScenePaletteCache));section(&b,SCENE_PALETTE_RGB,host->palette,768,1);
     section(&b,SCENE_CLUT_REMAP,host->remap,31*256,1);section(&b,SCENE_SHADE_LUT,host->shade,65536,1);

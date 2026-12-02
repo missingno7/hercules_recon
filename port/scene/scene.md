@@ -245,7 +245,7 @@ Current follow-up evidence is in `work/campaign_r/rX/followup2/`.
 | 50 `SCENE_BACKDROP_STATE` | Actual configured callback kind, native scroll, conditional band episode/endpoints and colour. Callback identity comes from the decoded after_draw owner, not a hard-coded level number. |
 | 51 `SCENE_PALETTE_CACHE` | Assigned-row mask and keys from engine palette slots. Unassigned rows cannot produce sprite parts; this is assignment, not byte validity. |
 | 53 `SCENE_SPRITE_PROJECTION` | All three actual `g_2cbe0` fields, latched before collection. Its focal is the 9030 sprite-router focal, distinct from host GTE H. No fixed-320 assumption is used. |
-| 54 `SCENE_TEXTURE_VALIDITY` | 18 texture-page ranges and 32 split 512-byte engine CLUT rows. Raw span offsets, epoch generation, state/coverage, first unknown byte and upload event/tick. Currently all UNKNOWN, coverage zero, first unknown zero; unavailable event/tick are UINT32_MAX. Assignment is separately flagged. |
+| 54 `SCENE_TEXTURE_VALIDITY` | Kind1:18 page summaries; kind2:32 split512-byte engine CLUT rows; kind3:ordered exhaustive exact-byte spans within pages. INITIALISED requires full producer proof for the declared span; partially known summaries remain UNKNOWN. Records retain epoch, proven/total bytes, first unknown, latest upload/move event and incoming simulation tick. Producer flags identify archive, whole-row CLUT, checked RLE, move and native clear. |
 
 `SCENE_SUBMISSIONS` covers observed projected sprites. Ordinary 9030 sprites
 are screen-scaled by their own focal/depth and do not have a meaningful native
@@ -291,15 +291,73 @@ repaired. Engine/host memory and original initialization behavior
 are unchanged. The source of earlier cross-host differences is documented in
 `work/campaign_r/rM/vram/handoff.md`; assigned rows are never normalized.
 
-Section 54 is deliberately conservative: no release-safe per-byte producer
-proof or upload/move provenance is installed, so state is UNKNOWN for all 50
-regions, covered=0 and first_unknown=0. Upload event/tick use UINT32_MAX.
-The immutable record carries the snapshot epoch; a stale record cannot become
-valid when its storage slot is reused. Assignment flags do not authorize any
-sample. Consumers must refuse unknown sampled bytes. `port/diag/vram_validity.h`
-is diagnostic-only write coverage, not an initialization/taint proof, and is
-not included or called here. This leaves real producer validity/event tracing
-as an explicit follow-up rather than silently promoting uploads to validity.
+Section54 now uses release-safe producer certificates from `producer.c`, not
+diagnostic store coverage. `host_view.py` adds observations only to generated
+port views: the asset reader marks exactly the transferred prefix after a
+successful SDL read, never the native requested-size return. Allocation slot30,
+free16, owner-only shrink40 and pool-reset41 establish/end source lifetimes.
+The host's own `HostPoolState` owner cells preserve range offsets across actual
+compaction/copying shrink. Certificates require an observed allocation; an
+unobserved internal host allocation is UNKNOWN. Old IDs are never recycled.
+
+Slots129/130 copy source certificates through the contract's entry-latched
+address mapping. Both slot131 and command01 reach the observed port move seam;
+it propagates certificates in original forward DWORD/byte order. An unknown
+upload overwrites previous permission with UNKNOWN. Each upload/move has a
+monotonic event ID and incoming tick. ID0 means no observed writer; tick
+UINT32_MAX means unavailable. Bits16..23 name the last writer's engine, so a
+retained TITLE upload tick is not mistaken for a future ENG3 tick. Producer
+bits8..12 are archive1, whole CLUT2, checked RLE4, move8 and native clear16. `covered` counts producer-proven bytes,
+not diagnostic WRITE_COVERED bytes. WRITE_COVERED is never emitted as permission.
+Last-writer tick/engine/version storage is bounded by the fixed VRAM extent;
+there is no growing upload-history allocation. Source and upload version
+exhaustion fail closed instead of recycling an identity.
+
+ENG3's extra const producer accessor exposes actual palette/staging owners,
+resource records, keys and initialized seed data before map readiness. It is
+independent of the completed-tick accessor ABI. Palette sources are recognized
+by their data owner, not rectangle size/row number/address patterns. The original
+whole-row writer TITLE+47D0 / ENG3+A9D0 writes exactly256 WORDs for1<=n<=256:
+n=256 copies256; otherwise 1zero+(n-1)source+(256-n)repeats. Both are accepted
+relocated rows in the unchanged ledger; input counts outside that domain are
+not certified. A key must be assigned, its resource file must have an exact
+archive-read certificate, and its palette span/count must be bounded. The
+permanent seed uses the actual initialized32-WORD owner and04760's key. Row
+proof persists only for the same cache-allocation lifetime/key. Unassigned
+FFFF rows remain UNKNOWN even when raw old bytes persist. A source proof grants
+VRAM permission only through an observed upload. See the pinned original span
+receipt `work/campaign_r/rX/producer/original_producers.json`.
+
+ENG3+1A330 clears its entire0x8000 staging owner before cache upload consumers.
+Later 03DA0/04CA0 writes are certified only with fully read resource input and
+a bounded token-count check: the existing RLE producer must produce at least
+the scratch prefix its row-copy loop consumes, and no more than0x400 bytes.
+This check emits no pixels, chooses no frames/cache cells, rebuilds no geometry,
+and calls no engine routine. It validates the full-output precondition of the
+engine's own producer; it is not an alternate decompressor or loader. Failed or
+unrecognized producers remain UNKNOWN. No engine/cache byte is cleared here.
+
+`scene_texture_ready(snapshot,offset,bytes)` checks exact contiguous spans,
+including epoch and complete proof. Kind3 records partition all raw VRAM in
+address order and never cross a page. Consumers validate the conservative set
+of bytes a material can sample and upload only INITIALISED spans. A partially
+initialized page6/7 can supply valid sprite texels while its unassigned palette
+tail remains UNKNOWN; a page-summary UNKNOWN does not invalidate proven kind3
+spans. Direct-colour materials have no texture dependency. Unknown sampled
+bytes refuse that material/batch, not permission to repair or upload raw data.
+Renderer-owned unused GPU bytes may be deterministically initialized separately.
+
+Snapshots own raw bytes and immutable certificates. Record generation is the
+snapshot epoch; `(generation,upload_event)` versions uploaded contents across
+resource reuse, while source allocation generations remain port-side. Freeing
+a source does not erase already produced VRAM; overwriting VRAM replaces its
+proof. Old snapshots retain their own old bytes, never live slot permissions.
+PC palette lookup is distinct: D420 normalizes `(clut>>6)-480`, unsigned >30 to
+row0. Engine CLUT rows224..255 therefore use raw-index D60C, not PSX cache data.
+Only actually sampled palette data creates a material dependency. Host remap
+rows are `SCENE_CLUT_REMAP`, loaded by host068C0's complete0x1F00 archive read;
+they must not be confused with kind2 engine cache rows. `port/diag` remains
+test-only and is never included/called by production extraction.
 
 Effects flags reserve the native object-face visibility gate (bit1, known bit2)
 and ambient byte (bits8..15, known bit3) used by 23EF0/23B00. Both known bits

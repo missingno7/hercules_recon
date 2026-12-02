@@ -2,6 +2,7 @@
  * same completed-tick reader; dumps are not a renderer input requirement. */
 #include "scene_internal.h"
 #include "capture.h"
+#include "producer.h"
 #include "../cpu_video.h"
 #include "../indexed_texture.h"
 #include "../../src/pc/host_graphics_table_storage.h"
@@ -48,11 +49,12 @@ void scene_l2_install(void *table)
 }
 void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsigned long tick)
 {
-    (void)dispatch;(void)tick;engine=e;level=l;started=1;scene_observe_begin();
+    (void)dispatch;scene_producer_tick(e,tick);engine=e;level=l;started=1;scene_observe_begin();
 }
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
     engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
+    scene_producer_tick(e,0);
     scene_free(assets);assets=NULL;scene_identity_reset();
     scene_observe_engine();
 }

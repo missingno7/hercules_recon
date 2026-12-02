@@ -11,14 +11,19 @@ template<class T> struct Span {const T *p;uint32_t n;const T& operator[](size_t 
 template<class T> Span<T> section(const SceneSnapshot *s,int k){uint32_t n=0;auto p=(const T*)scene_section(s,k,sizeof(T),&n);return{p,n};}
 static float s8(uint32_t x){return (int8_t)x;}static float s16(uint32_t x){return (int16_t)x;}
 static Vec add(Vec a,Vec b){return{a.x+b.x,a.y+b.y,a.z+b.z};}
+static Vec sub(Vec a,Vec b){return{a.x-b.x,a.y-b.y,a.z-b.z};}
+static Vec mul(Vec a,float t){return{a.x*t,a.y*t,a.z*t};}
+static float dot(Vec a,Vec b){return a.x*b.x+a.y*b.y+a.z*b.z;}
+static Vec cross(Vec a,Vec b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
 static int page(uint16_t t){return (t&0x180)==0x180?16:(t&31)>>1;}
 static int clut(uint16_t t){int r=(t>>6)-480;return r>=0&&r<=30?r:0;}
 static float depth(const SceneCamera &c,Vec p){double a=c.view[4]*tau/4096;return float(2*(sin(a)*(p.x-c.view[0]/4096.f)+cos(a)*(p.z-c.view[2]/4096.f)+c.height));}
 static void quad(Frame &f,const Vec p[4],const SceneMaterial &m,int row,int mode,int shade,int pass,float bias=0){
     f.materials.push_back(m);
     Batch b{(uint32_t)f.vertices.size(),6,pass,(m.flags&1)!=0,0};
+    b.material=(uint32_t)f.materials.size()-1;
     for(auto &v:{p[0],p[1],p[2],p[3]})b.depth+=depth(f.camera,v)*.25f;
-    for(int k:{0,1,2,2,1,3}){uint16_t uv=m.uv[k];f.vertices.push_back({p[k],float(uv&255),float(uv>>8),float(page(m.tpage)),float(row),float(mode),float(shade),float((m.tpage>>5)&3),float(b.blended),bias,0});}
+    for(int k:{0,1,2,2,1,3}){uint16_t uv=m.uv[k];f.vertices.push_back({p[k],float(uv&255),float(uv>>8),(m.flags&2)?-1.f:float(page(m.tpage)),float(row),float(mode),float(shade),float((m.tpage>>5)&3),float(b.blended),bias,0});}
     f.batches.push_back(b);
 }
 struct Matrix {float a[3][3];Vec operator()(Vec v)const{return{a[0][0]*v.x+a[0][1]*v.y+a[0][2]*v.z,a[1][0]*v.x+a[1][1]*v.y+a[1][2]*v.z,a[2][0]*v.x+a[2][1]*v.y+a[2][2]*v.z};}};
@@ -36,6 +41,25 @@ static Vec anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCel
     if(c.curve==1){double rad=1304-z,ang=aa+(x-c.pivot*128)*tau/8192-tau/4;return{float(pc.x/4096.f+cos(aa)*1304+sin(ang)*rad),y,float(pc.z/4096.f-sin(aa)*1304+cos(ang)*rad)};}
     double rad=1304+z,ang=aa-(x-c.pivot*128)*tau/8192+tau/4;
     return{float(pc.x/4096.f-cos(aa)*1304+sin(ang)*rad),y,float(pc.z/4096.f+sin(aa)*1304+cos(ang)*rad)};
+}
+struct Receiver {Vec p,e0,e1;};
+static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Receiver>&ground){
+    // O16 presentation policy: camera-project the authored planar silhouette
+    // onto a nearby static ground receiver. Keep its source screen coverage,
+    // depth-read/write-off and bias; never draw unconditionally over walls.
+    // World Y grows down. Camera height is a forward offset in this factoring.
+    double yaw=camera.view[4]*tau/4096;
+    Vec eye{float(camera.view[0]/4096.f-sin(yaw)*camera.height),float(camera.view[1]),float(camera.view[2]/4096.f-cos(yaw)*camera.height)};
+    Vec d=sub(p,eye);float length=std::sqrt(dot(d,d));if(length<1)return p;
+    float best=1e30f,tbest=1;
+    for(auto g:ground){
+        auto h=cross(d,g.e1);float det=dot(g.e0,h);if(std::abs(det)<.001f)continue;
+        auto delta=sub(eye,g.p);float u=dot(delta,h)/det;if(u<-.0001f||u>1.0001f)continue;
+        auto q=cross(delta,g.e0);float v=dot(d,q)/det;if(v<-.0001f||u+v>1.0001f)continue;
+        float t=dot(g.e1,q)/det,dist=std::abs(t-1)*length;
+        if(t>0&&dist<=64&&dist<best){best=dist;tbest=t;}
+    }
+    return add(eye,mul(d,tbest));
 }
 Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     Frame f;auto cameras=section<SceneCamera>(tick,SCENE_CAMERA);if(!cameras.n)return f;f.camera=cameras[0];
@@ -84,6 +108,12 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                 }
             }
         }
+    }
+    // Receivers are static opaque terrain, never actor meshes or wall sides.
+    std::vector<Receiver> ground;
+    for(auto b:f.batches)if(b.pass==1)for(uint32_t i=0;i<b.count;i+=3){
+        auto p=f.vertices[b.first+i].p,e0=sub(f.vertices[b.first+i+1].p,p),e1=sub(f.vertices[b.first+i+2].p,p),n=cross(e0,e1);
+        if(n.y*n.y>.64f*dot(n,n))ground.push_back({p,e0,e1});
     }
     auto actors=section<SceneActor>(tick,SCENE_ACTORS);auto parts=section<SceneSpritePart>(tick,SCENE_SPRITE_PARTS);
     auto premove=section<SceneActor>(tick,SCENE_PREMOVE_ACTORS);auto preparts=section<SceneSpritePart>(tick,SCENE_PREMOVE_PARTS);
@@ -158,6 +188,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                 }else if(screen)q[k]={a.position[0]/65536.f+x*sx,a.position[1]/65536.f+y*sy,0};
                 else q[k]=add(pos,{float(cos(yaw)*x*sx),y*sy,float(-sin(yaw)*x*sx)});
             }
+            if(shadow&&!screen)for(auto &p:q)p=receiver_point(p,f.camera,ground);
             quad(f,q,mat,clut(mat.clut),screen?(pos.x>=160?2:1):0,s.color&255,screen?3:2,shadow?2.f:0);
             f.batches.back().depth=(a.render_flags&0x2000)?float(s.native_depth*4):depth(f.camera,pos);
             std::copy(s.clip,s.clip+4,f.batches.back().clip);
@@ -233,8 +264,8 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     }
     // Opaque Z replaces painter buckets. Ordered content keeps stable ties.
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2)return a.depth>b.depth;return false;});
-    std::vector<Batch> merged;
-    for(auto b:f.batches){if(!b.blended&&!merged.empty()){auto &p=merged.back();if(!p.blended&&p.pass==b.pass&&p.first+p.count==b.first&&std::equal(p.clip,p.clip+4,b.clip)){p.count+=b.count;continue;}}merged.push_back(b);}
-    f.batches=std::move(merged);return f;
+    // Keep material ownership through validity filtering. The GPU consumer
+    // merges adjacent accepted opaque batches afterwards, never across holes.
+    return f;
 }
 }

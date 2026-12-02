@@ -21,7 +21,8 @@
 #include <vector>
 namespace {
 bool enabled=false,wide=false,smoke=false,size_set=false;unsigned width=1920,height=1080,engine=0;
-std::string capture_directory;
+std::string capture_directory,motion_directory;
+uint64_t motion_start=0,motion_next=0;unsigned motion_frames=0;float display_alpha=1;std::array<float,4> display_camera{};std::array<float,2> display_yaw{};
 SceneAssets *assets=nullptr;SceneSnapshot *current=nullptr,*previous=nullptr;
 Uint64 snapshot_time=0;uint64_t received=0,presented=0,scene_presented=0,fallback_presented=0,material_refusals=0;
 uint64_t camera_interpolations=0,camera_snaps=0;
@@ -55,10 +56,13 @@ uint PSMain(O i,bool front:SV_IsFrontFace):SV_Target0{
  if(i.color.w>.5&&i.color.w<1.5&&!front)discard;
  if(i.color.w>1.5&&front)discard;
  int pg=(int)i.mat.x;int2 uv=(int2)floor(i.uv+.5)&255;
- uint t=indices.Load(int3(int2((pg%8)*256,(pg/8)*256)+uv,0));if(t==0)discard;
- t=lookup.Load(int3(t,(int)i.mat.y,0));
- if((int)i.mat.w!=128)t=lookup.Load(int3(t,32+clamp((int)i.mat.w,0,255),0));
- if(i.color.y>.5){uint d=dst.Load(int3((int2)i.p.xy,0));t=lookup.Load(int3(d,288+(int)i.color.x*256+t,0));}return t;}
+ uint t=pg<0?(uint)uv.x:indices.Load(int3(int2((pg%8)*256,(pg/8)*256)+uv,0));if(t==0)discard;
+ // D420/CC50 opaque: CLUT only, no colour-row shading. E680/DD70
+ // blended: raw source (no CLUT), optional shade then indexed blend.
+ // renderer_contract/pixels.md and shaded_edges.md; source zero gates both.
+ if(i.color.y>.5){if((int)i.mat.w!=128)t=lookup.Load(int3(t,32+clamp((int)i.mat.w,0,255),0));
+ uint d=dst.Load(int3((int2)i.p.xy,0));t=lookup.Load(int3(d,288+(int)i.color.x*256+t,0));}
+ else t=lookup.Load(int3(t,(int)i.mat.y,0));return t;}
 )";
 const char *resolve_hlsl=R"(
 cbuffer Output:register(b0,space3){float4 bounds;float4 size;};
@@ -72,26 +76,48 @@ float4 PSMain(O i):SV_Target0{float2 p=i.p.xy-bounds.xy;
 )";
 void check(bool v,const char *s){if(!v)throw std::runtime_error(std::string(s)+": "+SDL_GetError());}
 template<class T>const T *section(const SceneSnapshot *s,int kind,unsigned *count=nullptr){uint32_t n=0;auto p=(const T*)scene_section(s,kind,sizeof(T),&n);if(count)*count=n;return p;}
-bool material_ready(const modern::Frame &f,const SceneSnapshot *s){
+void filter_materials(modern::Frame &f,const SceneSnapshot *s){
  unsigned count=0;auto records=section<SceneTextureValidity>(s,SCENE_TEXTURE_VALIDITY,&count);
- bool ready=true;static uint64_t reported=0;static unsigned reports=0;
- auto require=[&](unsigned kind,unsigned id,const SceneMaterial &m){
-  const SceneTextureValidity *r=nullptr;for(unsigned i=0;i<count;i++)if(records[i].kind==kind&&records[i].id==id){r=records+i;break;}
-  bool span=r&&r->total&&r->total==r->bytes[0]+r->bytes[1]&&
-   uint64_t(r->offset[0])+r->bytes[0]<=18*65536&&uint64_t(r->offset[1])+r->bytes[1]<=18*65536;
-  if(kind==1)span=span&&r->offset[0]==id*65536&&r->bytes[0]==65536;
-  else span=span&&r->total==512;
-  if(span&&r->generation==s->epoch&&r->state==SCENE_INITIALISED&&r->covered==r->total&&r->first_unknown==UINT32_MAX)return;
-  ready=false;unsigned bit=kind==1?id:18+id;
-  if(bit<64&&!(reported&(UINT64_C(1)<<bit))&&reports<8){reported|=UINT64_C(1)<<bit;reports++;
-   fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x kind=%u id=%u state=%u first_unknown=%u; presenting completed classic image\n",s->tick,s->epoch,m.tpage,m.clut,kind,id,r?r->state:SCENE_UNKNOWN,r?r->first_unknown:0);
-  }
- };
- for(auto m:f.materials){unsigned pg=(m.tpage&0x180)==0x180?16:(m.tpage&31)>>1;require(1,pg,m);
-  int row=(m.clut>>6)-224;if((m.clut&63)==0x30&&row>=0&&row<32)require(2,(unsigned)row,m);
-  if(!ready)return false;
+ static unsigned reports=0;static uint64_t reported=0;
+ f.known_bytes.assign(18*65536,0);
+ // Exact kind3 records are an ordered exhaustive partition; summaries and
+ // assignment never grant permission. UNKNOWN spans remain untouched.
+ uint32_t end=0;bool partition=true,exact=false;
+ for(unsigned i=0;i<count;i++){auto r=records[i];if(r.kind!=3)continue;exact=true;
+  if(r.offset[0]!=end||!r.bytes[0]||r.bytes[1]||r.total!=r.bytes[0]||r.bytes[0]>18*65536-end){partition=false;break;}
+  if(r.generation==s->epoch&&r.state==SCENE_INITIALISED&&r.covered==r.total&&r.first_unknown==UINT32_MAX)
+   std::fill(f.known_bytes.begin()+end,f.known_bytes.begin()+end+r.bytes[0],1);
+  end+=r.bytes[0];
  }
- return ready;
+ if(!exact||!partition||end!=18*65536)std::fill(f.known_bytes.begin(),f.known_bytes.end(),0);
+#ifdef HERCULES_MODERN_PREVALIDITY_FIXTURE
+ // Only the lane's offline archived-snapshot target defines this macro.
+ // It is absent from canonical CMake and all live probes/release targets.
+ static bool once=false;if(!once){fprintf(stderr,"PRE-VALIDITY OFFLINE DIAGNOSTIC: raw archived materials, not live validity acceptance\n");once=true;}
+ std::fill(f.known_bytes.begin(),f.known_bytes.end(),1);
+#endif
+ std::vector<modern::Batch> accepted;
+ for(auto b:f.batches){auto m=f.materials.at(b.material);unsigned pg=(m.tpage&0x180)==0x180?16:(m.tpage&31)>>1;
+  float u0=1e9f,u1=-1e9f,v0=u0,v1=u1;
+  for(uint32_t i=0;i<b.count;i++){auto v=f.vertices.at(b.first+i);u0=std::min(u0,v.u);u1=std::max(u1,v.u);v0=std::min(v0,v.v);v1=std::max(v1,v.v);}
+  int x0=int(std::floor(u0+.5f)),x1=int(std::floor(u1+.5f)),y0=int(std::floor(v0+.5f)),y1=int(std::floor(v1+.5f));
+  x1=std::min(x1,x0+255);y1=std::min(y1,y0+255);bool ready=true;unsigned bad=0;
+  for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
+   unsigned at=pg*65536+(y&255)*256+(x&255);if(!f.known_bytes[at]){ready=false;bad=at;break;}
+  }
+  // PC D420 normalizes engine rows224..255 to raw row zero; neither it
+  // nor E680 samples the PSX palette cache. Do not invent that dependency.
+  // Actual host remap rows480..510 are the separate initialized LUT section.
+  if(!ready){material_refusals++;f.refused_draws++;unsigned bit=bad/65536;
+   if(!(reported&(UINT64_C(1)<<bit))&&reports<8){reported|=UINT64_C(1)<<bit;reports++;
+    fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x first_unknown=%u; omitting dependent batch only\n",s->tick,s->epoch,m.tpage,m.clut,bad);
+   }continue;
+  }
+  f.accepted_draws++;if(!(m.flags&2))f.used_pages[pg]=true;
+  if(!b.blended&&!accepted.empty()){auto &p=accepted.back();if(!p.blended&&p.pass==b.pass&&p.first+p.count==b.first&&std::equal(p.clip,p.clip+4,b.clip)){p.count+=b.count;continue;}}
+  accepted.push_back(b);
+ }
+ f.batches=std::move(accepted);
 }
 SDL_GPUTexture *texture(SDL_GPUTextureFormat format,unsigned w,unsigned h,SDL_GPUTextureUsageFlags usage){
  SDL_GPUTextureCreateInfo i{};i.type=SDL_GPU_TEXTURETYPE_2D;i.format=format;i.width=w;i.height=h;i.layer_count_or_depth=1;i.num_levels=1;i.sample_count=SDL_GPU_SAMPLECOUNT_1;i.usage=usage;
@@ -152,9 +178,11 @@ extern "C" int modern_option(int argc,char **argv,int *index){
  if(!strcmp(arg,"--modern-aspect")&&*index+1<argc){const char *name=argv[++*index];if(!strcmp(name,"16:9"))wide=true;else if(!strcmp(name,"4:3"))wide=false;else return -1;return 1;}
  if(!strcmp(arg,"--modern-size")&&*index+1<argc){char rest;size_set=true;return sscanf(argv[++*index],"%ux%u%c",&width,&height,&rest)==2&&width>=320&&height>=240&&width<=8192&&height<=8192?1:-1;}
  if(!strcmp(arg,"--modern-capture")&&*index+1<argc){capture_directory=argv[++*index];return 1;}
+ if(!strcmp(arg,"--modern-motion")&&*index+1<argc){motion_directory=argv[++*index];return 1;}
  if(!strcmp(arg,"--modern-input-smoke")){smoke=true;return 1;}return 0;
 }
 extern "C" bool modern_enabled(void){return enabled;}
+extern "C" bool modern_motion_capture(void){return enabled&&!motion_directory.empty();}
 extern "C" void modern_engine(unsigned e){engine=e;}
 extern "C" void modern_install(void){if(enabled)scene_set_consumer(receive,nullptr);}
 extern "C" bool modern_open(SDL_Window *w){try{
@@ -172,25 +200,29 @@ extern "C" bool modern_open(SDL_Window *w){try{
  atlas=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,2048,1024,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);tables=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,256,table_rows,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);palette=texture(SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,256,1,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);
  SDL_GPUBufferCreateInfo b{SDL_GPU_BUFFERUSAGE_VERTEX,vertex_capacity,0};vertices=SDL_CreateGPUBuffer(device,&b);check(vertices,"vertex buffer");
  SDL_GPUTransferBufferCreateInfo t{SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD,palette_offset+1024,0};upload=SDL_CreateGPUTransferBuffer(device,&t);check(upload,"upload buffer");resize(width,height);
+ const SDL_DisplayMode *display=window?SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window)):nullptr;
+ fprintf(stderr,"modern: device=%s display_hz=%.3f vsync=1\n",SDL_GetStringProperty(SDL_GetGPUDeviceProperties(device),SDL_PROP_GPU_DEVICE_NAME_STRING,"unknown"),display?display->refresh_rate:0.f);
  fprintf(stderr,"modern: SDL GPU %s, %ux%u, %s; Alt+Enter fullscreen\n",SDL_GetGPUDeviceDriver(device),width,height,wide?"16:9 private widening":"4:3 pillarbox");return true;
  }catch(const std::exception&e){SDL_SetError("modern: %s",e.what());return false;}}
 extern "C" bool modern_indexed(const unsigned char *i,const unsigned char *p){memcpy(fallback.data(),i,fallback.size());memcpy(fallback_palette.data(),p,768);have_fallback=true;return true;}
 extern "C" bool modern_draw(void){try{
+ Uint64 profile_start=SDL_GetTicksNS(),profile_composed=0,profile_acquired=0,profile_uploaded=0;
  if(!device)return true;bool have_scene=current&&assets&&engine==3;bool scene=have_scene;
  if(scene&&(!cached_frame||cached_tick!=current->tick||cached_epoch!=current->epoch)){
   cached_frame=std::make_unique<modern::Frame>(modern::compose(assets,current,wide));cached_tick=current->tick;cached_epoch=current->epoch;
+  filter_materials(*cached_frame,current);
  }
- if(scene&&!material_ready(*cached_frame,current)){scene=false;material_refusals++;}
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
+ profile_composed=SDL_GetTicksNS();
  SDL_GPUCommandBuffer *cmd=SDL_AcquireGPUCommandBuffer(device);check(cmd,"command buffer");SDL_GPUTexture *swap=nullptr;Uint32 ww=width,wh=height;
  if(window){check(SDL_WaitAndAcquireGPUSwapchainTexture(cmd,window,&swap,&ww,&wh),"swapchain acquire");if(!swap){SDL_SubmitGPUCommandBuffer(cmd);return true;}}
+ profile_acquired=SDL_GetTicksNS();
  resize(ww,wh); // Resources are recreated only on actual window size changes.
  unsigned vb=(unsigned)f.vertices.size()*sizeof(modern::Vertex);check(vb<=vertex_capacity,"vertex capacity");
  auto bytes=(unsigned char*)SDL_MapGPUTransferBuffer(device,upload,true);check(bytes,"upload map");if(vb)memcpy(bytes,f.vertices.data(),vb);memset(bytes+atlas_offset,0,atlas_bytes);
  const unsigned char *rgb=fallback_palette.data();
- if(scene){unsigned n;auto vram=section<unsigned char>(current,SCENE_VRAM,&n);check(n>=18*65536,"VRAM snapshot");bool used[18]{};
-  for(auto m:f.materials)used[(m.tpage&0x180)==0x180?16:(m.tpage&31)>>1]=true;
-  for(int pg=0;pg<18;pg++)if(used[pg])for(int y=0;y<256;y++)memcpy(bytes+atlas_offset+((pg/8)*256+y)*2048+(pg%8)*256,vram+pg*65536+y*256,256);
+ if(scene){unsigned n;auto vram=section<unsigned char>(current,SCENE_VRAM,&n);check(n>=18*65536,"VRAM snapshot");
+  for(int pg=0;pg<18;pg++)if(f.used_pages[pg])for(int y=0;y<256;y++)for(int x=0;x<256;x++){unsigned at=pg*65536+y*256+x;if(f.known_bytes[at])bytes[atlas_offset+((pg/8)*256+y)*2048+(pg%8)*256+x]=vram[at];}
   auto remap=section<unsigned char>(current,SCENE_CLUT_REMAP,&n);check(n==31*256,"CLUT snapshot");memcpy(bytes+table_offset+256,remap,n);
   auto shade=section<unsigned char>(current,SCENE_SHADE_LUT,&n);check(n==65536,"shade snapshot");memcpy(bytes+table_offset+32*256,shade,n);
   auto blend=section<unsigned char>(current,SCENE_BLEND_LUTS,&n);check(n==4*65536,"blend snapshot");memcpy(bytes+table_offset+288*256,blend,n);
@@ -201,6 +233,7 @@ extern "C" bool modern_draw(void){try{
  if(vb){SDL_GPUTransferBufferLocation l{upload,0};SDL_GPUBufferRegion r{vertices,0,vb};SDL_UploadToGPUBuffer(copy,&l,&r,true);}
  SDL_GPUTextureTransferInfo ti{upload,atlas_offset,2048,1024};SDL_GPUTextureRegion tr{atlas,0,0,0,0,0,2048,1024,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);
  ti={upload,table_offset,256,table_rows};tr={tables,0,0,0,0,0,256,table_rows,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);ti={upload,palette_offset,256,1};tr={palette,0,0,0,0,0,256,1,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);SDL_EndGPUCopyPass(copy);
+ profile_uploaded=SDL_GetTicksNS();
  if(!scene){
   // TITLE/ENG1 coverage fallback is explicitly the completed classic image.
   // It is never overlaid on an ENG3 modern scene and consumes no packets.
@@ -215,16 +248,16 @@ extern "C" bool modern_draw(void){try{
   Uniform u{{f.camera.view[0]/4096.f,float(f.camera.view[1]),f.camera.view[2]/4096.f,float(f.camera.height)},
    {float(sin(f.camera.view[4]*6.283185307179586/4096)),float(cos(f.camera.view[4]*6.283185307179586/4096)),4,32768},
    {float(f.camera.center_x),float(f.camera.center_y),float(f.camera.focal),1},{float(target_width),float(target_height),0,0}};
-  bool interpolated=false;
+  bool interpolated=false;display_alpha=1;
   // TEMPORARY conservative camera continuity policy. Epoch observations cover
   // known cuts; bounded deltas additionally reject teleports. This is not a
   // universal cut proof. Sampled actor identities always snap (scene.md).
   if(window&&previous&&previous->epoch==current->epoch&&previous->tick+1==current->tick){
    unsigned n=0;auto continuity=section<SceneEpoch>(current,SCENE_EPOCH,&n);auto old=section<SceneEffectiveCamera>(previous,SCENE_EFFECTIVE_CAMERA);
-   if(n&&continuity->continuity&&old&&(old->flags&3)==3&&old->active_layer==f.camera.active_layer&&old->focal==f.camera.focal){
+   if(n&&continuity->continuity&&old&&(old->flags&3)==3&&old->active_layer==f.camera.active_layer&&old->focal==f.camera.focal&&old->center_x==f.camera.center_x&&old->center_y==f.camera.center_y){
     float da=float((f.camera.view[4]-old->view[4]+2048)&4095)-2048;
     if(std::abs(f.camera.view[0]/4096.f-old->view[0]/4096.f)<128&&std::abs(f.camera.view[2]/4096.f-old->view[2]/4096.f)<128&&std::abs(f.camera.view[1]-old->view[1])<128&&std::abs(da)<256){
-     float t=std::clamp(float(SDL_GetTicksNS()-snapshot_time)/33000000.f,0.f,1.f);
+     float t=std::clamp(float(SDL_GetTicksNS()-snapshot_time)/33000000.f,0.f,1.f);display_alpha=t;
      u.camera[0]=(old->view[0]+(double(f.camera.view[0])-old->view[0])*t)/4096.f;u.camera[1]=old->view[1]+(f.camera.view[1]-old->view[1])*t;
      u.camera[2]=(old->view[2]+(double(f.camera.view[2])-old->view[2])*t)/4096.f;u.camera[3]=old->height+(f.camera.height-old->height)*t;
      double yaw=(old->view[4]+da*t)*6.283185307179586/4096;u.rotation[0]=float(sin(yaw));u.rotation[1]=float(cos(yaw));interpolated=true;
@@ -232,6 +265,7 @@ extern "C" bool modern_draw(void){try{
    }
   }
   if(interpolated)camera_interpolations++;else camera_snaps++;
+  std::copy(u.camera,u.camera+4,display_camera.begin());std::copy(u.rotation,u.rotation+2,display_yaw.begin());
   SDL_GPUViewport viewport{0,0,float(target_width),float(target_height),0,1};
   if(!wide){viewport.w=std::min(viewport.w,viewport.h*4/3);viewport.h=std::min(viewport.h,viewport.w*3/4);viewport.x=(target_width-viewport.w)/2;viewport.y=(target_height-viewport.h)/2;}
   u.viewport[0]=viewport.w;u.viewport[1]=viewport.h;
@@ -255,13 +289,29 @@ extern "C" bool modern_draw(void){try{
  }
  int shade=scene?f.final_shade:128;palette_pass(cmd,rgba,resolve,target_width,target_height,shade,!wide||!scene);if(swap)palette_pass(cmd,swap,window_resolve,ww,wh,shade,!wide||!scene);
  bool capture=have_scene&&!capture_directory.empty()&&(current->tick==100||current->tick==300||current->tick==600);
- if(capture)fprintf(stderr,"modern capture tick=%u vertices=%u batches=%u focal=%d shade=%d\n",current->tick,(unsigned)f.vertices.size(),(unsigned)f.batches.size(),f.camera.focal,shade);
+ if(capture)fprintf(stderr,"modern capture tick=%u vertices=%u batches=%u accepted_draws=%u refused_draws=%u focal=%d shade=%d\n",current->tick,(unsigned)f.vertices.size(),(unsigned)f.batches.size(),f.accepted_draws,f.refused_draws,f.camera.focal,shade);
  static unsigned captured_epoch=0,captured_tick=0;if(capture&&captured_epoch==current->epoch&&captured_tick==current->tick)capture=false;
- if(capture){copy=SDL_BeginGPUCopyPass(cmd);tr={rgba,0,0,0,0,0,target_width,target_height,1};ti={download,0,target_width,target_height};SDL_DownloadFromGPUTexture(copy,&tr,&ti);SDL_EndGPUCopyPass(copy);}
+ bool motion=scene&&window&&!motion_directory.empty()&&current->tick>=90&&current->tick<180&&motion_frames<90&&SDL_GetTicksNS()>=motion_next;
+ if(capture||motion){copy=SDL_BeginGPUCopyPass(cmd);tr={rgba,0,0,0,0,0,target_width,target_height,1};ti={download,0,target_width,target_height};SDL_DownloadFromGPUTexture(copy,&tr,&ti);SDL_EndGPUCopyPass(copy);}
  auto fence=SDL_SubmitGPUCommandBufferAndAcquireFence(cmd);check(fence,"GPU submit");
  // Bound resource history and keep completed tick screenshots deterministic.
  check(SDL_WaitForGPUFences(device,true,&fence,1),"GPU fence");SDL_ReleaseGPUFence(device,fence);presented++;if(scene)scene_presented++;else fallback_presented++;
  if(capture){auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"capture map");auto surface=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);check(surface,"capture surface");char name[96];snprintf(name,sizeof(name),"/%stick%u_%ux%u.png",scene?"":"fallback_",current->tick,target_width,target_height);bool ok=SDL_SavePNG(surface,(capture_directory+name).c_str());SDL_DestroySurface(surface);SDL_UnmapGPUTransferBuffer(device,download);check(ok,"capture PNG");captured_epoch=current->epoch;captured_tick=current->tick;}
+ if(motion){
+  uint64_t now=SDL_GetTicksNS();if(!motion_start)motion_start=now;motion_next=now+40000000;
+  auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"motion map");
+  auto view=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);
+  auto motion_surface=SDL_CreateSurface(640,360,SDL_PIXELFORMAT_RGBA32);check(view&&motion_surface,"motion surfaces");
+  check(SDL_BlitSurfaceScaled(view,nullptr,motion_surface,nullptr,SDL_SCALEMODE_NEAREST),"motion scale");char name[80];snprintf(name,sizeof(name),"/motion%03u.png",motion_frames);
+  bool ok=SDL_SavePNG(motion_surface,(motion_directory+name).c_str());SDL_DestroySurface(motion_surface);SDL_DestroySurface(view);SDL_UnmapGPUTransferBuffer(device,download);check(ok,"motion PNG");
+  FILE *log=fopen((motion_directory+"/motion.jsonl").c_str(),motion_frames?"ab":"wb");check(log!=nullptr,"motion log");
+  float focus_x=0,focus_y=0;unsigned na=0,np=0,ne=0;auto actors=section<SceneActor>(current,SCENE_PREMOVE_ACTORS,&na);auto poses=section<SceneActorPose>(current,SCENE_PREMOVE_POSES,&np);auto epoch=section<SceneEpoch>(current,SCENE_EPOCH,&ne);
+  if(ne)for(unsigned i=0;i<na&&i<np;i++)if(actors[i].pool==epoch->focus_pool&&actors[i].slot==epoch->focus_slot&&(poses[i].flags&1)){
+   auto p=poses[i].world;float x=p[0]-display_camera[0],z=p[2]-display_camera[2],d=display_yaw[0]*x+display_yaw[1]*z+display_camera[3];
+   if(d>0){focus_x=f.camera.center_x+f.camera.focal*(display_yaw[1]*x-display_yaw[0]*z)/d;focus_y=f.camera.center_y+f.camera.focal*(p[1]-display_camera[1])/d;}break;
+  }
+  fprintf(log,"{\"frame\":%u,\"ns\":%llu,\"tick\":%u,\"epoch\":%u,\"alpha\":%.6f,\"camera\":[%.6f,%.6f,%.6f,%.6f],\"focus_xy\":[%.6f,%.6f],\"work_ms\":[%.3f,%.3f,%.3f,%.3f],\"actors_sampled\":%s}\n",motion_frames,(unsigned long long)(now-motion_start),current->tick,current->epoch,display_alpha,display_camera[0],display_camera[1],display_camera[2],display_camera[3],focus_x,focus_y,(profile_composed-profile_start)/1e6,(profile_acquired-profile_composed)/1e6,(profile_uploaded-profile_acquired)/1e6,(now-profile_uploaded)/1e6,current->coverage&SCENE_IDENTITY_SAMPLED?"true":"false");fclose(log);motion_frames++;
+ }
  return true;
  }catch(const std::exception&e){SDL_SetError("modern: %s",e.what());return false;}}
 extern "C" SDL_Surface *modern_readback(void){if(!device)return nullptr;auto cmd=SDL_AcquireGPUCommandBuffer(device);if(!cmd)return nullptr;auto copy=SDL_BeginGPUCopyPass(cmd);SDL_GPUTextureRegion r{rgba,0,0,0,0,0,target_width,target_height,1};SDL_GPUTextureTransferInfo i{download,0,target_width,target_height};SDL_DownloadFromGPUTexture(copy,&r,&i);SDL_EndGPUCopyPass(copy);auto fence=SDL_SubmitGPUCommandBufferAndAcquireFence(cmd);if(!fence)return nullptr;SDL_WaitForGPUFences(device,true,&fence,1);SDL_ReleaseGPUFence(device,fence);auto p=SDL_MapGPUTransferBuffer(device,download,false);if(!p)return nullptr;auto view=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);auto result=SDL_DuplicateSurface(view);SDL_DestroySurface(view);SDL_UnmapGPUTransferBuffer(device,download);return result;}

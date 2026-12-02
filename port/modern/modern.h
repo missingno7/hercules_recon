@@ -7,6 +7,7 @@ extern "C" {
 /* Optional diagnostic backend. No engine callbacks, packets or asset readers. */
 int modern_option(int argc, char **argv, int *index);
 bool modern_enabled(void);
+bool modern_motion_capture(void); /* Sparse visual probe checkpoints only; state hashes stay per tick. */
 void modern_install(void);
 bool modern_open(SDL_Window *window); /* NULL = finite offscreen diagnostic */
 void modern_close(void);

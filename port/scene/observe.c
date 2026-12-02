@@ -3,6 +3,7 @@
  * the material callback receives host state only, never packet geometry. */
 #include "scene_internal.h"
 #include "capture.h"
+#include "producer.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -196,6 +197,7 @@ static void __cdecl packet3(unsigned char *p)
 static int __cdecl allocate(void **owner,uint32_t bytes,uint32_t align)
 {
     SceneEngineView v;int result=F(30,int(__cdecl *)(void **,uint32_t,uint32_t))(owner,bytes,align);
+    scene_producer_allocate(owner,(void *)(uintptr_t)(uint32_t)result,bytes);
     if(started && scene_live_view(&v)){
         scene_identity_poll(&v);signals.lifecycle_samples++;
         if(owner==v.header_owner)signals.reasons|=SCENE_EPOCH_HEADER;
@@ -204,10 +206,25 @@ static int __cdecl allocate(void **owner,uint32_t bytes,uint32_t align)
 static int __cdecl release(void *p)
 {
     SceneEngineView v;
+    scene_producer_free(p);
     /* A pool may be released here. Observe before forwarding; its owning
      * pointer cell is cleared by engine code only after this call returns. */
     if(started && scene_live_view(&v)){scene_identity_poll(&v);signals.lifecycle_samples++;}
     return F(16,int(__cdecl *)(void *))(p);
+}
+static void *__cdecl shrink(void *p,uint32_t a,uint32_t b,uint32_t discard)
+{
+    scene_producer_shrink(p,discard!=0);
+    return F(40,void *(__cdecl *)(void *,uint32_t,uint32_t,uint32_t))(p,a,b,discard);
+}
+static int __cdecl pool_reset(int address)
+{scene_producer_forget();return F(41,int(__cdecl *)(int))(address);}
+static int __cdecl upload(const void *r,const void *p)
+{scene_producer_upload(r,p);return F(129,int(__cdecl *)(const void *,const void *))(r,p);}
+static int __cdecl upload_page(unsigned char *p,int tp,int abr,int x,int y,int w,int h)
+{
+    int16_t r[4]={(int16_t)x,(int16_t)y,(int16_t)w,(int16_t)h};scene_producer_upload(r,p);
+    return F(130,int(__cdecl *)(unsigned char *,int,int,int,int,int,int))(p,tp,abr,x,y,w,h);
 }
 static int __cdecl reset(int value)
 {
@@ -221,9 +238,11 @@ static int __cdecl reset(int value)
 void scene_observe_install(void *table)
 {
     uintptr_t *slots=table;
+    scene_producer_start((void *)slots[2],slots[3]);
 #define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
     WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
     WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
+    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);
 #undef WRAP
     installed=1;
 }

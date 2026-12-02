@@ -1,6 +1,7 @@
 /* Additional port-only TU: no game function definitions, calls or constructors.
  * Data names match owners, not original runtime addresses. */
 #include "engine_view.h"
+#include "producer_engine.h"
 #include "../../src/title/title_engine.h"
 #include <string.h>
 extern Eng3Map g_eng3_map_40650;
@@ -31,6 +32,8 @@ extern void eng3_16c40(void),eng3_071a0(void);
 extern int32_t g_eng3_unknown_3fb8c;
 extern uint16_t g_2d2a0[32][2];
 extern int32_t g_2cbe0[3];
+extern unsigned char *g_2df44,*g_eng3_42550;
+extern uint16_t g_22108[32];
 typedef char scene_native_x86[sizeof(void *)==4 && sizeof(long)==4 ? 1 : -1];
 typedef char scene_track_size[sizeof(SceneTrackCell)==16 ? 1 : -1];
 static int __cdecl read_eng3(SceneEngineView *v)
@@ -73,3 +76,15 @@ static int __cdecl read_eng3(SceneEngineView *v)
 }
 static const SceneEngineAccess access_eng3={SCENE_ENGINE_ACCESS_VERSION,sizeof(SceneEngineAccess),3,read_eng3,sizeof(SceneEngineView)};
 __declspec(dllexport) const SceneEngineAccess *__cdecl hercules_scene_access_v1(void) { return &access_eng3; }
+/* Independent from map readiness: uploads happen during setup, before L2's
+ * completed-tick view is available. These are existing real data owners. */
+__declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,SceneProducerView *v)
+{
+    unsigned i;if(bytes!=sizeof(*v) || !v)return 0;memset(v,0,sizeof(*v));
+    v->version=1;v->size=sizeof(*v);v->palette=g_2df44;v->staging=g_eng3_42550;
+    v->palette_owner=&g_2df44;v->staging_owner=&g_eng3_42550;
+    v->resources=g_eng3_records_39548;v->resource_count=10;
+    for(i=0;i<32;i++)v->keys[i]=g_2d2a0[i][1];
+    v->seed=g_22108;v->seed_count=32;v->seed_key=0x7641; /* 04760's permanent seed */
+    return 1;
+}
