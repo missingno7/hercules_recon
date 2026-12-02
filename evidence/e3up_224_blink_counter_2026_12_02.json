@@ -1,0 +1,182 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x16f71",
+      "field_rva": "0x16f74",
+      "target_rva": "0x3fafc",
+      "bytes": "66c705fcfa03108c00",
+      "text": "mov word ptr [0x1003fafc], 0x8c",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x16fdb",
+      "field_rva": "0x16fde",
+      "target_rva": "0x3fafc",
+      "bytes": "668b0dfcfa0310",
+      "text": "mov cx, word ptr [0x1003fafc]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x16fe7",
+      "field_rva": "0x16fea",
+      "target_rva": "0x3fafc",
+      "bytes": "66890dfcfa0310",
+      "text": "mov word ptr [0x1003fafc], cx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x16ff9",
+      "field_rva": "0x16ffc",
+      "target_rva": "0x3fafc",
+      "bytes": "66c705fcfa03106400",
+      "text": "mov word ptr [0x1003fafc], 0x64",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x17033",
+      "field_rva": "0x17035",
+      "target_rva": "0x3fafc",
+      "bytes": "66a1fcfa0310",
+      "text": "mov ax, word ptr [0x1003fafc]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1703e",
+      "field_rva": "0x17040",
+      "target_rva": "0x3fafc",
+      "bytes": "66a3fcfa0310",
+      "text": "mov word ptr [0x1003fafc], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1734f",
+      "field_rva": "0x17351",
+      "target_rva": "0x3fb00",
+      "bytes": "66a100fb0310",
+      "text": "mov ax, word ptr [0x1003fb00]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x17359",
+      "field_rva": "0x1735b",
+      "target_rva": "0x3fb00",
+      "bytes": "66a300fb0310",
+      "text": "mov word ptr [0x1003fb00], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x174f4",
+      "field_rva": "0x174f5",
+      "target_rva": "0x3fb04",
+      "bytes": "a104fb0310",
+      "text": "mov eax, dword ptr [0x1003fb04]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17520",
+      "field_rva": "0x17521",
+      "target_rva": "0x3fb04",
+      "bytes": "a304fb0310",
+      "text": "mov dword ptr [0x1003fb04], eax",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_3fb00",
+  "rva": "0x3fb00",
+  "bytes": 2,
+  "ctype": "short",
+  "semantics": "Native17210 decrements one WORD at3fb00 and tests its low bit for alternating HUD updates. Existing signed-short source declaration and exactly two loader-zero bytes. Corrects earlier pointer3fb00 neighbor comment only; prior3fb04 signed DWORD extent has independent read/write evidence.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe101004b",
+      "stop": [
+        {
+          "name": "_g_eng3_3fb00",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939211,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_17210",
+            "probe_image_rva": "0x00011897",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 941
+          },
+          "access": "read",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\209\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-0vuxqbo4\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\224_blink_counter\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_3fb00": 2,
+      "_g_eng3_3fb04": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_actor_3fb48": 4,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_411c0": 64,
+      "_g_eng3_3faf4": 4,
+      "_g_actor_vector_secondary": 164,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "abefc1ebe07e70a4ea763eb5eae54f60c120c6d742fdfcc01b94d086cfb650bd"
+  },
+  "comment_erratum": {
+    "corrections": {
+      "pointer3fb00": "WORD state3fb00"
+    },
+    "supersedes": "The neighbor label pointer3fb00 in211/219/222 source/evidence was incorrect. Native17210 decrements a WORD at3fb00. The3fb04 DWORD extent remains independently established by native reads/writes. Older frozen inputs are retained as historical receipts; this candidate corrects the comment."
+  }
+}

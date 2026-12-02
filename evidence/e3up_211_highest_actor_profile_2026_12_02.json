@@ -1,0 +1,153 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1734f",
+      "field_rva": "0x17351",
+      "target_rva": "0x3fb00",
+      "bytes": "66a100fb0310",
+      "text": "mov ax, word ptr [0x1003fb00]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x17359",
+      "field_rva": "0x1735b",
+      "target_rva": "0x3fb00",
+      "bytes": "66a300fb0310",
+      "text": "mov word ptr [0x1003fb00], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x174f4",
+      "field_rva": "0x174f5",
+      "target_rva": "0x3fb04",
+      "bytes": "a104fb0310",
+      "text": "mov eax, dword ptr [0x1003fb04]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17502",
+      "field_rva": "0x17503",
+      "target_rva": "0x3fb08",
+      "bytes": "a108fb0310",
+      "text": "mov eax, dword ptr [0x1003fb08]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1750a",
+      "field_rva": "0x1750b",
+      "target_rva": "0x3fb08",
+      "bytes": "a308fb0310",
+      "text": "mov dword ptr [0x1003fb08], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17520",
+      "field_rva": "0x17521",
+      "target_rva": "0x3fb04",
+      "bytes": "a304fb0310",
+      "text": "mov dword ptr [0x1003fb04], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x19c81",
+      "field_rva": "0x19c82",
+      "target_rva": "0x3fb08",
+      "bytes": "a108fb0310",
+      "text": "mov eax, dword ptr [0x1003fb08]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x19cbd",
+      "field_rva": "0x19cbf",
+      "target_rva": "0x3fb08",
+      "bytes": "8b1508fb0310",
+      "text": "mov edx, dword ptr [0x1003fb08]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_3fb04",
+  "rva": "0x3fb04",
+  "bytes": 4,
+  "ctype": "int",
+  "semantics": "Native174e0 compares and stores the highest encountered actor profile through one signed DWORD at3fb04. Existing int declaration, independent adjacent DWORD count3fb08 and pointer3fb00 bracket this four-byte loader-zero scalar; no larger queue/capacity inferred.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010051",
+      "stop": [
+        {
+          "name": "_g_eng3_3fb04",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939217,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_174e0",
+            "probe_image_rva": "0x00011939",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 981
+          },
+          "access": "read",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\196\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-i9cqswwe\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\211_highest_actor_profile\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_3fb04": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_411c0": 64,
+      "_g_actor_vector_secondary": 164,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "a1277624459f37b6262eee535d6e630b7efc084066d1c9cf9e7d71fdc7d11749"
+  }
+}

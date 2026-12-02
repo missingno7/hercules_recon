@@ -1,0 +1,184 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x17ec7",
+      "field_rva": "0x17ec9",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17edb",
+      "field_rva": "0x17edd",
+      "target_rva": "0x3fb44",
+      "bytes": "892d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], ebp",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17eec",
+      "field_rva": "0x17eee",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17ef4",
+      "field_rva": "0x17ef6",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17f09",
+      "field_rva": "0x17f0b",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17fc9",
+      "field_rva": "0x17fcb",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x17fdf",
+      "field_rva": "0x17fe1",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x18015",
+      "field_rva": "0x18017",
+      "target_rva": "0x3fb44",
+      "bytes": "893d44fb0310",
+      "text": "mov dword ptr [0x1003fb44], edi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x18178",
+      "field_rva": "0x18179",
+      "target_rva": "0x3fb48",
+      "bytes": "a148fb0310",
+      "text": "mov eax, dword ptr [0x1003fb48]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x18d93",
+      "field_rva": "0x18d95",
+      "target_rva": "0x3fb44",
+      "bytes": "8b0d44fb0310",
+      "text": "mov ecx, dword ptr [0x1003fb44]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x18db5",
+      "field_rva": "0x18db6",
+      "target_rva": "0x3fb44",
+      "bytes": "a344fb0310",
+      "text": "mov dword ptr [0x1003fb44], eax",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_actor_3fb48",
+  "rva": "0x3fb48",
+  "bytes": 4,
+  "ctype": "struct Actor *",
+  "semantics": "Native180e0 loads/tests one DWORD pointer at3fb48 and, only if non-null, writes its WORD profile field atActor+38. Existing Actor-pointer declaration, x86 pointer width4 and loader-zero NULL path evidenced; independent3fb44 scalar precedes. Opaque Actor tag only, no pointee-size/capacity inference.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010069",
+      "stop": [
+        {
+          "name": "_g_eng3_actor_3fb48",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939241,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_180e0",
+            "probe_image_rva": "0x00012639",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 1384
+          },
+          "access": "read",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\204\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-vk6olvwi\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\219_optional_actor_pointer\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_3fb04": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_actor_3fb48": 4,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_411c0": 64,
+      "_g_actor_vector_secondary": 164,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "196801720944102143a55875eacd206953f61d8e1a05cc0f45ff1a9f3c528c4d"
+  }
+}

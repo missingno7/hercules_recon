@@ -1,0 +1,213 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0xb1c5",
+      "field_rva": "0xb1c7",
+      "target_rva": "0x41444",
+      "bytes": "c7054414041000000000",
+      "text": "mov dword ptr [0x10041444], 0",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1a320",
+      "field_rva": "0x1a321",
+      "target_rva": "0x41444",
+      "bytes": "a144140410",
+      "text": "mov eax, dword ptr [0x10041444]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1a462",
+      "field_rva": "0x1a464",
+      "target_rva": "0x41444",
+      "bytes": "c7054414041000000000",
+      "text": "mov dword ptr [0x10041444], 0",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ace0",
+      "field_rva": "0x1ace2",
+      "target_rva": "0x41444",
+      "bytes": "891d44140410",
+      "text": "mov dword ptr [0x10041444], ebx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ae46",
+      "field_rva": "0x1ae48",
+      "target_rva": "0x41444",
+      "bytes": "891d44140410",
+      "text": "mov dword ptr [0x10041444], ebx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1ae5f",
+      "field_rva": "0x1ae61",
+      "target_rva": "0x41444",
+      "bytes": "893544140410",
+      "text": "mov dword ptr [0x10041444], esi",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bd60",
+      "field_rva": "0x1bd62",
+      "target_rva": "0x413a0",
+      "bytes": "892da0130410",
+      "text": "mov dword ptr [0x100413a0], ebp",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdc8",
+      "field_rva": "0x1bdca",
+      "target_rva": "0x413a0",
+      "bytes": "8b15a0130410",
+      "text": "mov edx, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdcf",
+      "field_rva": "0x1bdd1",
+      "target_rva": "0x413a0",
+      "bytes": "8915a0130410",
+      "text": "mov dword ptr [0x100413a0], edx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bdd5",
+      "field_rva": "0x1bdd8",
+      "target_rva": "0x413a0",
+      "bytes": "890c95a0130410",
+      "text": "mov dword ptr [edx*4 + 0x100413a0], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1becc",
+      "field_rva": "0x1becd",
+      "target_rva": "0x413a0",
+      "bytes": "a1a0130410",
+      "text": "mov eax, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1bed7",
+      "field_rva": "0x1bed8",
+      "target_rva": "0x413a0",
+      "bytes": "bfa0130410",
+      "text": "mov edi, 0x100413a0",
+      "memory_widths": []
+    },
+    {
+      "rva": "0x1bef7",
+      "field_rva": "0x1bef8",
+      "target_rva": "0x413a0",
+      "bytes": "a1a0130410",
+      "text": "mov eax, dword ptr [0x100413a0]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/actor_frame_storage.c",
+  "symbol": "_g_eng3_413a0",
+  "rva": "0x413a0",
+  "bytes": 164,
+  "ctype": "long",
+  "semantics": "Native signed-DWORD counted post-update actor-pointer-bit worklist: reset/read/preincremented count and index*4 DWORD accesses in1bd40 and its native consumers. Available original interval413a0..41444 is164bytes, bounded by independently addressed next object41444. Full HIGHLOW target inventory has no separate interior direct targets. Existing long carrier and unchecked append/reload order retained; 41-DWORD interval view only, no checked capacity/clamp or larger allocation claim.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe101005c",
+      "stop": [
+        {
+          "name": "_g_eng3_413a0",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939228,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1bd40",
+            "probe_image_rva": "0x00016102",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3611
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\212\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-uzytg_kt\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\227_post_alternate_worklist\\inputs\\actor_frame_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40f00": 32,
+      "_g_eng3_40f20": 32,
+      "_g_eng3_40f40": 96,
+      "_g_eng3_40dc4": 4,
+      "_g_eng3_40de0": 96,
+      "_g_eng3_40cc0": 96,
+      "_g_eng3_3fb00": 2,
+      "_g_eng3_41100": 192,
+      "_g_eng3_3fb04": 4,
+      "_g_eng3_41044": 4,
+      "_g_eng3_41380": 32,
+      "_g_actor_worklist_71b20": 164,
+      "_g_eng3_actor_3fb48": 4,
+      "_g_eng3_412a4": 2,
+      "_g_eng3_412a6": 2,
+      "_g_eng3_412c0": 2,
+      "_g_eng3_413a0": 164,
+      "_g_eng3_411c0": 64,
+      "_g_eng3_3faf4": 4,
+      "_g_actor_vector_secondary": 164,
+      "_g_actor_vector_primary": 164
+    },
+    "object_sha256": "1fefa5b44bede5749ed617c0223e5e6bda1ec9199d9bc89171bf5c557c1401b1"
+  },
+  "measured_interval": {
+    "start": "0x413a0",
+    "end_exclusive": "0x41444",
+    "bytes": 164,
+    "scope": "Available native interval bounded by independently addressed next object, not a checked append capacity or original source allocation claim."
+  }
+}

@@ -36,3 +36,33 @@ long g_eng3_411c0[16];
 
 /* Reuse established shared query name g_actor_worklist_71b20 for ENG3 native41200 signed-DWORD count and pointer-bit slots. Fresh176-byte native reader and independent reset/preincrement/index*4 writer establish same object as legacy g_eng3_41200. Available interval41200..412a4 is164bytes, bounded by independent signed-WORD coordinate cell412a4;41-DWORD interval view only, no checked capacity/clamp or larger allocation claim. ENG1 aggregate macro is a different original module interval and is not copied. */
 long g_actor_worklist_71b20[41];
+
+/* Reuse existing accepted dispatch_secondary binding name for native40e40 signed-DWORD count and pointer-bit slots. Fresh64-byte native provider proof and independent reset/preincrement/index*4 writer establish same object as legacy g_eng3_40e40. Available interval40e40..40ee4 is164bytes, bounded by existing independent scalar40ee4;41-DWORD interval view only, no checked capacity, clamp or larger allocation claim. */
+long g_actor_vector_secondary[41];
+
+/* Native174e0 compares and stores the highest encountered actor profile through one signed DWORD at3fb04. Existing int declaration, independent adjacent DWORD count3fb08 and WORD state3fb00 bracket this four-byte loader-zero scalar; no larger queue/capacity inferred. */
+int g_eng3_3fb04;
+
+/* Native180e0 loads/tests one DWORD pointer at3fb48 and, only if non-null, writes its WORD profile field atActor+38. Existing Actor-pointer declaration, x86 pointer width4 and loader-zero NULL path evidenced; independent3fb44 scalar precedes. Opaque Actor tag only, no pointee-size/capacity inference. */
+struct Actor * g_eng3_actor_3fb48;
+
+/* Native169c0 uses signed DWORD comparisons/decrement for the3,2,1 surfacing-sound countdown and writes0 or3. Existing int declaration, independent adjacent3faf0/3faf8 references bracket one four-byte loader-zero scalar. No larger state object or capacity inferred. */
+int g_eng3_3faf4;
+
+/* Native17210 decrements one WORD at3fb00 and tests its low bit for alternating HUD updates. Existing signed-short source declaration and exactly two loader-zero bytes. Corrects earlier pointer3fb00 neighbor comment only; prior3fb04 signed DWORD extent has independent read/write evidence. */
+short g_eng3_3fb00;
+
+/* Native signed-DWORD counted post-update actor-pointer-bit worklist: reset/read/preincremented count and index*4 DWORD accesses in1bd40 and its native consumers. Available original interval40cc0..40d20 is96bytes, bounded by independently addressed next object40d20. Full HIGHLOW target inventory has no separate interior direct targets. Existing long carrier and unchecked append/reload order retained; 24-DWORD interval view only, no checked capacity/clamp or larger allocation claim. */
+long g_eng3_40cc0[24];
+
+/* Native signed-DWORD counted post-update actor-pointer-bit worklist: reset/read/preincremented count and index*4 DWORD accesses in1bd40 and its native consumers. Available original interval41100..411c0 is192bytes, bounded by independently addressed next object411c0. Full HIGHLOW target inventory has no separate interior direct targets. Existing long carrier and unchecked append/reload order retained; 48-DWORD interval view only, no checked capacity/clamp or larger allocation claim. */
+long g_eng3_41100[48];
+
+/* Native signed-DWORD counted post-update actor-pointer-bit worklist: reset/read/preincremented count and index*4 DWORD accesses in1bd40 and its native consumers. Available original interval413a0..41444 is164bytes, bounded by independently addressed next object41444. Full HIGHLOW target inventory has no separate interior direct targets. Existing long carrier and unchecked append/reload order retained; 41-DWORD interval view only, no checked capacity/clamp or larger allocation claim. */
+long g_eng3_413a0[41];
+
+/* Native1bd40 resets one independently addressed WORD at3fba8. Existing signed-short source declaration and exactly two loader-zero bytes. Neighbouring independently addressed cells do not establish a larger object; no table/capacity inference. */
+short g_eng3_3fba8;
+
+/* Native1bd40 resets one independently addressed WORD at3fba4. Existing signed-short source declaration and exactly two loader-zero bytes. Neighbouring independently addressed cells do not establish a larger object; no table/capacity inference. */
+short g_eng3_3fba4;
