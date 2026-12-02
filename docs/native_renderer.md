@@ -124,8 +124,9 @@ writer inventories. The DLL-hooking boundary (`ddraw.dll` proxy, pre-entry table
 publication, original-process interception) no longer drives the architecture,
 because the port owns the host. `dropin_renderer/` contributes its SDL3 GPU probe,
 indexed-texture backend and capture structures where they fit; it is not the
-final structure. A detailed per-file review is tracked in
-`docs/native_renderer_reuse.md` (pending).
+final structure. The per-file review is [native_renderer_reuse.md](native_renderer_reuse.md).
+Port renderer code is C by default; the modern backend may use C++17 where it
+reuses dropin_renderer pieces (port code is not matched source).
 
 ## Roadmap
 
