@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--mingw", action="store_true")
     args = parser.parse_args()
     source = args.source.read_bytes().replace(b"\r\n", b"\n")
-    for before, after in DECLARATIONS[args.source.name] if args.mingw else ():
+    for before, after in DECLARATIONS.get(args.source.name, ()) if args.mingw else ():
         marker = before.encode("ascii")
         if source.count(marker) != 1:
             parser.error(f"{args.source.name}: review stale declaration {before.strip()}")
@@ -51,6 +51,12 @@ def main():
                 parser.error(f"review changed TITLE display call: {marker!r}")
             source = source.replace(marker, prefix + after + suffix, 1)
         native_declarations = b"void hercules_title_display_environment(int, int, int, int, int);\n"
+    if args.source.name in {"r16110.c", "u0cc90.c"}:
+        call = b"rand(0xff)" if args.source.name == "r16110.c" else b"rand(0x400)"
+        if source.count(b"int rand();") != 1 or source.count(call) != 1:
+            parser.error(f"review changed TITLE CRT RNG call in {args.source.name}")
+        source = source.replace(b"int rand();", b"int __cdecl title_crt_rand(void);")
+        source = source.replace(call, b"title_crt_rand()")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     line = f'#line 1 "{args.source.resolve().as_posix()}"\n'
     args.output.write_bytes(native_declarations + line.encode("utf-8") + source)

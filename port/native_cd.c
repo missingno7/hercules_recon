@@ -1,5 +1,7 @@
 #include "native_cd.h"
 
+#include <windows.h>
+#include <mmsystem.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -8,6 +10,40 @@ enum { sectors_per_second = 75, sector_bytes = 2352, batch_sectors = 15 };
 static SDL_IOStream *disc;
 static SDL_AudioStream *stream;
 static Sint64 audio_first_sector, disc_sectors, next_sector, end_sector;
+
+/* Adapter only for the commands used by the canonical 9D60/9DB0/9E10/
+ * 9E60/9F60 bodies. Their request cells, retry and timing stay canonical. */
+int __cdecl cleanup_native_9c30(void) { return native_cd_ready(); }
+
+static DWORD cd_endpoint(DWORD tmsf)
+{
+    return (DWORD)MCI_TMSF_TRACK(tmsf) << 16 | (DWORD)MCI_TMSF_MINUTE(tmsf) << 8 |
+           (DWORD)MCI_TMSF_SECOND(tmsf);
+}
+
+MCIERROR __cdecl native_mci_cd_command(LPCSTR command, LPSTR reply, UINT bytes, HWND notify)
+{
+    int from, to, end = 0;
+    if (reply || bytes || notify)
+        return MCIERR_UNSUPPORTED_FUNCTION;
+    if (!native_cd_ready())
+        return MCIERR_DEVICE_NOT_READY;
+    if (strcmp(command, "set cdaudio time format tmsf") == 0)
+        return 0;
+    if (strcmp(command, "stop cdaudio wait") == 0) {
+        native_cd_stop();
+        return 0;
+    }
+    if (sscanf(command, "play cdaudio from %d to %d%n", &from, &to, &end) == 2 &&
+        !command[end] && !MCI_TMSF_FRAME(from) && !MCI_TMSF_FRAME(to)) {
+        if (native_cd_play(cd_endpoint((DWORD)from), cd_endpoint((DWORD)to)))
+            return 0;
+        SDL_Log("CD audio request failed: %s", SDL_GetError());
+        return MCIERR_OUTOFRANGE;
+    }
+    SDL_Log("Unsupported canonical CD command: %s", command);
+    return MCIERR_UNRECOGNIZED_COMMAND;
+}
 
 bool native_cd_mount(const char *cue_path, SDL_AudioDeviceID device)
 {

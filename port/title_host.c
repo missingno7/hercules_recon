@@ -2,7 +2,7 @@
 #include <SDL3/SDL.h>
 #ifdef HERCULES_TRACE_ENG1
 #include "instrumentation/eng1_probe_driver.h"
-#include "../src/pc/host_engine_cells.h"
+#include "instrumentation/oracle_probe.h"
 #endif
 #include <SDL3/SDL_main.h>
 
@@ -12,9 +12,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
+#include <mmsystem.h>
 
 #include "audio_bank.h"
+#include "host_clock.h"
+#include "native_profile.h"
+#include "native_rng.h"
 #include "../src/title/title_engine.h"
+#include "../src/pc/host_engine_cells.h"
 #include "../src/pc/host_file_callbacks.h"
 #include "asset_archive.h"
 #include "hercules_host_abi.h"
@@ -81,6 +87,8 @@ extern void __cdecl host_0b5c0(unsigned char *);
 extern void __cdecl host_0b6b0(long, long, long);
 extern void __cdecl host_0b6f0(HostSVector *);
 extern void __cdecl host_0b720(short *);
+extern void __cdecl host_0b810(short *);
+extern void __cdecl host_0b660(unsigned char *);
 extern void __cdecl host_0b840(void);
 extern void __cdecl host_0b870(short *);
 extern void __cdecl host_0b880(HostMatrix *);
@@ -89,6 +97,7 @@ extern void __cdecl host_0b8f0(HostMatrix *);
 extern void __cdecl host_0b920(void);
 extern void __cdecl host_0b970(long, long);
 extern void __cdecl host_0b990(long);
+extern HostMatrix *__cdecl host_0b9e0(HostSVector *, HostMatrix *);
 extern void __cdecl host_callback_ac50(void *, void *);
 extern void __cdecl host_callback_42e0(unsigned long);
 extern void __cdecl host_packet_command_0a570(void *);
@@ -102,15 +111,32 @@ extern void __cdecl host_01610(void);
 extern int __cdecl host_016b0(unsigned char *);
 extern void __cdecl host_017d0(unsigned char, unsigned char);
 extern void __cdecl host_018f0(unsigned char, unsigned char);
+extern void __cdecl host_01b40(void);
 extern void __cdecl host_01b90(int);
+struct HostCdLoc;
+extern int __cdecl host_0a150(unsigned char, struct HostCdLoc *, unsigned char *);
+extern int __cdecl host_0a190(void);
 extern void __cdecl host_music_apply_1000(void);
+extern void __cdecl host_music_signal_1090(void);
 extern void __cdecl host_music_set_bases_10b0(unsigned long, unsigned long);
 extern int __cdecl host_music_load_1110(unsigned int, unsigned int);
+extern short __cdecl host_music_bank_register_c040(void *, short);
+extern short __cdecl host_music_bank_preload_c090(void *, short);
 extern int __cdecl host_sfx_load_1330(unsigned int, unsigned int);
+struct HostSfxProgramAttributes;
+struct HostSfxToneAttributes;
+extern short __cdecl host_sfx_program_attributes_be60(short, short, struct HostSfxProgramAttributes *);
+extern short __cdecl host_sfx_tone_attributes_bec0(short, short, short, struct HostSfxToneAttributes *);
+extern void __cdecl host_0bfe0(short);
 extern int __cdecl host_0c0f0(int);
 extern void __cdecl host_0c0e0(short, long *);
+extern void __cdecl host_0c100(void);
 extern void __cdecl host_0c200(short, short);
 extern void __cdecl host_0c220(int);
+extern int __cdecl host_0c250(unsigned long *);
+extern void __cdecl host_0c280(short);
+extern void __cdecl host_0c2b0(void);
+extern void (__cdecl * __cdecl host_0c2d0(void (__cdecl *)(void)))(void);
 extern short __cdecl host_0bf20(short, short, short, short, short, short, short);
 extern short __cdecl host_0c160(short, short, short);
 extern short __cdecl host_0c1c0(short, short *, short *);
@@ -162,12 +188,31 @@ static unsigned char *const arena = g_host_source_arena;
 static const char *asset_root;
 static TitleEngineInterface host_table;
 static bool windowed;
+static unsigned long dispatch_count, dispatch_limit = 1;
+static bool dispatch_complete;
+static bool startup_complete;
+void *g_host_engine_source_table_cell_365a0;
+extern BYTE g_host_engine_call_flag_7a01fc;
+extern int g_exe_91c46c;
+extern LONG g_exe_cell_91c470;
+extern DWORD g_exe_cell_91c474;
+extern void __cdecl host_engine_dispatch_5ec0(void);
+extern void __cdecl host_timing_dispatch_5f20(void);
+extern void __cdecl host_timing_service_409cd0(void);
+extern void __cdecl host_registry_read_config(void);
+extern void __cdecl cleanup_native_4ac0(void);
+extern void __cdecl host_set_config_apply_guard_5750(DWORD value);
+extern void __cdecl host_normal_exit_104d0(void);
+extern void __cdecl fatal_shutdown_chain(void);
 
 #ifdef HERCULES_TRACE_BOOT
 #include "instrumentation/startup_probe.h"
 #include "instrumentation/traced_slots.h"
 static unsigned long scripted_mask;
 static bool script_walk;
+static bool menu_reported, passwords_reported;
+static bool timing_trace;
+static bool resource_trace;
 #ifdef HERCULES_TRACE_ENG1
 static bool engine_active;
 static bool eng3_active;
@@ -177,17 +222,34 @@ static unsigned long eng1_training_ticks;
 static unsigned long eng1_training_tick;
 static unsigned long eng1_sweep_seed;
 static int title_password_level;
+static bool title_advance_from_forest;
+static bool title_forest_completion_staged;
 static bool eng1_capture_pcm;
 static bool eng1_live_audio;
+static bool eng1_training_idle;
+static const char *oracle_tape, *oracle_capture;
+static bool oracle_slot89;
+static unsigned long oracle_detail_tick = ULONG_MAX;
+static bool eng1_extra_checkpoints[9601];
 static unsigned long eng1_audio_start;
 
 static bool training_checkpoint(unsigned long tick)
 {
-    return tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks;
+    return tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
+           eng1_extra_checkpoints[tick];
 }
-void *g_host_engine_source_table_cell_365a0;
-BYTE g_host_engine_call_flag_7a01fc;
-extern void __cdecl host_engine_dispatch_5ec0(void);
+
+static void __cdecl report_eng1_boundary(void)
+{
+    probe_report_last_eng1_frame();
+    eng1_probe_report_terminal_slot();
+}
+
+static bool present_oracle_frame(const unsigned char *pixels, const unsigned char *palette)
+{
+    enum OraclePhase phase = !engine_active ? oracle_title : oracle_slot89 ? oracle_eng1_live : oracle_eng1_setup;
+    return probe_oracle_present(pixels, palette, phase, context->tick_038, dispatch_count);
+}
 #endif
 static bool script_exit;
 #define BOOT_TRACE(...) fprintf(stderr, __VA_ARGS__)
@@ -343,6 +405,22 @@ static int __cdecl title_resource_length(const char *prefix, const char *suffix)
     return (int)resource_file_length(prefix, suffix);
 }
 
+#ifdef HERCULES_TRACE_BOOT
+static long __cdecl trace_sector_seek(unsigned long sector)
+{
+    long result = host_sector_seek(sector);
+    fprintf(stderr, "resource sector_seek=%lu result=%ld\n", sector, result);
+    return result;
+}
+
+static size_t __cdecl trace_sector_read(void *destination, unsigned long sectors)
+{
+    size_t result = host_sector_read(destination, sectors);
+    fprintf(stderr, "resource sector_read=%lu bytes=%u\n", sectors, (unsigned)result);
+    return result;
+}
+#endif
+
 unsigned long __cdecl host_input_sample_7c50(int device)
 {
     (void)device;
@@ -353,7 +431,7 @@ unsigned long __cdecl host_input_collect_8040(void)
 {
     unsigned long mask;
     /* EXE 0x8040 is called by BCF0 before its packet write, audio poll
-     * and two callbacks. Its Win32 key provider now queries SDL events. */
+     * and two callbacks. Process events before sampling configured keys. */
     window_video_events();
     mask = native_input_collect();
 #ifdef HERCULES_TRACE_BOOT
@@ -444,6 +522,12 @@ int title_vram_move(const HerculesCommand01Move *move)
     HERC_TEX_RECT16 destination = {(short)move->destination_x, (short)move->destination_y,
                                   source.w, source.h};
     memcpy(&source_bounds, &source, sizeof(source_bounds));
+    /* A8F0 skips all copy setup when signed height <= 0, but still
+     * invokes BD80. live_capture.md proves the zero-height branch. */
+    if (source.h <= 0) {
+        host_0a8f0(&source, move->destination_x, move->destination_y);
+        return 1;
+    }
     if (move->destination_x != destination.x || move->destination_y != destination.y)
         return 0;
     if (source.y >= 512) {
@@ -478,7 +562,23 @@ static int __cdecl move_title_rect(const HERC_TEX_RECT16 *rectangle, int x, int 
 
 static int __cdecl submit_title_frame(unsigned long *table)
 {
-    if (!cpu_video_submit((renderer_raw32)(uintptr_t)table, context->unknown_040 != 0)) {
+    /* AC60 reads BA01FC even if an engine restart clears context +0x40. */
+#ifdef HERCULES_TRACE_ENG1
+    bool prior_slot89 = oracle_slot89;
+    oracle_slot89 = true;
+    bool detail = oracle_tape && engine_active && context->tick_038 == oracle_detail_tick;
+    if (detail) {
+        eng1_probe_trace_actors(oracle_detail_tick);
+        cpu_video_trace_packets(true);
+    }
+#endif
+    bool submitted = cpu_video_submit((renderer_raw32)(uintptr_t)table, g_host_engine_call_flag_7a01fc != 0);
+#ifdef HERCULES_TRACE_ENG1
+    oracle_slot89 = prior_slot89;
+    if (detail)
+        cpu_video_trace_packets(false);
+#endif
+    if (!submitted) {
         REPORT_STATE("unsupported_renderer_route");
         stop_host("frame submission slot 89 (+0x164)", cpu_video_error(), unsupported_service_exit);
     }
@@ -515,14 +615,10 @@ static int __cdecl play_title_movie(int movie, unsigned long trigger)
 
 static int __cdecl normal_title_exit(void)
 {
-    /* EXE 0x104d0, host_normal_exit.c. The native headless shutdown
-     * chain is registered with atexit and has no window to notify. */
-    if (g_fatal_entered)
-        exit(-321);
-    g_fatal_entered = 1;
     BOOT_TRACE("TITLE requested normal exit (+0x238)\n");
     REPORT_STATE("normal_exit");
-    exit(0);
+    host_normal_exit_104d0();
+    abort();
 }
 
 static int __cdecl request_title_engine(const char *prefix, const char *suffix)
@@ -548,18 +644,26 @@ void __cdecl host_engine_resolve(void)
                eng3 ? "eng3" : "eng1");
         if (title_password_level && context->unknown_000[0] != title_password_level)
             stop_host("TITLE password selection", "selected level disagrees with the requested password", 1);
+        if (title_advance_from_forest &&
+            (!title_forest_completion_staged || !eng1 || context->unknown_000[0] != 5))
+            stop_host("TITLE Forest progression", "expected phase 0x29 to select Thebes", 1);
     }
-    if (script_walk && (eng1 || eng3)) {
+    if ((script_walk || windowed) && (eng1 || eng3)) {
 #else
     if (script_walk && eng1) {
 #endif
-        probe_report_slot_trace();
+        if (script_walk)
+            probe_report_slot_trace();
 #ifdef HERCULES_TRACE_ENG1
         REPORT_STATE(eng3 ? "eng3_handoff" : "eng1_handoff");
         /* EXE 0x5c10, host_engine_loader.c. Resume the active dispatcher
          * with the resolved entry of the separate source-built image. */
         g_host_engine_gate_91c460 = 0;
-        g_host_engine_entry_91c45c = eng1_probe_load(eng3, eng1_sweep_seed ? probe_report_last_eng1_frame : NULL);
+        /* Resolving and formatting a PDB line for every geometry call can
+         * stall the window for seconds. Keep the first caller and final
+         * boundary, plus the full slot counts and order fingerprint. */
+        Eng1StopObserver observe = windowed || eng1_training_ticks ? report_eng1_boundary : NULL;
+        g_host_engine_entry_91c45c = eng1_probe_load(eng3, observe);
         if (!g_host_engine_entry_91c45c)
             stop_host(eng3 ? "ENG3 diagnostic load" : "ENG1 diagnostic load", SDL_GetError(), 1);
         if (eng1_probe_level >= 0) {
@@ -644,16 +748,26 @@ static void initialize_title_host(void)
     host_table.slot_084 = (TitleSlot)host_041a0;
     host_table.slot_088 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_08c = (TitleSlot)host_01d80; /* EXE 0x01d80, host_psx_shim_01bd0.c */
+    bind_opaque_slot(&host_table.unused_090, (TitleSlot)host_music_signal_1090); /* EXE 0x1090, host_music.c */
     host_table.slot_094 = (TitleSlot)host_04260;
     bind_opaque_slot(&host_table.unused_098, (TitleSlot)host_04280); /* EXE 0x4280, host_psx_shim_041a0.c */
     bind_opaque_slot(&host_table.unused_09c, (TitleSlot)host_sector_read); /* EXE 0x3d00, host_sector_io.c */
+#ifdef HERCULES_TRACE_BOOT
+    if (resource_trace)
+        bind_opaque_slot(&host_table.unused_09c, (TitleSlot)trace_sector_read);
+#endif
     bind_opaque_slot(&host_table.unused_0a0, (TitleSlot)shrink_relocate); /* EXE 0x4690, host_pool_shrink.c */
     host_table.slot_0a4 = reinitialize_title_pool;
     host_table.slot_0ac = host_01ee0; /* EXE 0x01ee0, host_psx_shim_01bd0.c */
     host_table.slot_0b0 = (TitleSlot)host_01dd0; /* EXE 0x01dd0, host_psx_shim_01bd0.c */
     host_table.slot_0b4 = (TitleSlot)host_01e90; /* EXE 0x01e90, host_psx_shim_01bd0.c */
     host_table.slot_0b8 = (TitleSlot)host_01b90; /* EXE 0x1b90, host_sound_015d0.cpp */
+    bind_opaque_slot(&host_table.unused_0bc, (TitleSlot)host_01b40); /* EXE 0x1b40, host_sound_015d0.cpp */
     bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)host_sector_seek); /* EXE 0x3ce0, host_sector_io.c */
+#ifdef HERCULES_TRACE_BOOT
+    if (resource_trace)
+        bind_opaque_slot(&host_table.unused_0c0, (TitleSlot)trace_sector_seek);
+#endif
     host_table.slot_0c4 = (TitleSlot)host_music_set_bases_10b0; /* EXE 0x10b0, host_music.c */
     /* EXE 0x4300, 0xa4a0: host_frame_adapters.c. */
     host_table.slot_0c8 = (TitleSlot)host_pair_frame_initialize;
@@ -666,6 +780,7 @@ static void initialize_title_host(void)
     host_table.slot_0dc = (TitleSlot)host_015d0; /* EXE 0x15d0, host_sound_015d0.cpp */
     host_table.slot_0e0 = (TitleSlot)host_04240;
     host_table.slot_0e4 = (TitleSlot)host_01610; /* EXE 0x1610, host_sound_015d0.cpp */
+    bind_opaque_slot(&host_table.unused_0e8, (TitleSlot)host_music_signal_1090); /* EXE 0x1090, host_music.c */
     host_table.slot_0ec = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_0f0 = (TitleSlot)host_01f50; /* EXE 0x01f50, host_psx_shim_01bd0.c */
     host_table.slot_0f4 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
@@ -674,6 +789,8 @@ static void initialize_title_host(void)
     host_table.slot_100 = host_return_one;
     host_table.slot_104 = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_108 = (TitleSlot)host_callback_ac50; /* EXE 0xac50, host_callback_leaves.c */
+    bind_opaque_slot(&host_table.unused_10c, (TitleSlot)host_0a150); /* EXE 0xa150, host_cd_shim_0a150.c */
+    bind_opaque_slot(&host_table.unused_13c, (TitleSlot)host_0a190); /* EXE 0xa190, host_cd_shim_0a150.c */
     host_table.slot_140 = (TitleSlot)host_frame_notify_zero; /* EXE 0xac00, host_setup.c */
     host_table.slot_144 = (TitleSlot)frame_chain_write; /* EXE 0xac20, frame_chain_write.c */
     host_table.slot_164 = submit_title_frame; /* EXE 0xac60, renderer_contract/screen_ownership.md */
@@ -697,9 +814,11 @@ static void initialize_title_host(void)
     host_table.slot_1b8 = (TitleSlot)host_0b8c0;
     host_table.slot_1bc = (TitleSlot)host_0b2f0;
     host_table.slot_1c0 = (TitleSlot)host_0b4a0;
+    bind_opaque_slot(&host_table.unused_1c4, (TitleSlot)host_0b810); /* EXE B810, geometry.md */
     host_table.slot_1c8 = (TitleSlot)host_0b720;
     host_table.slot_1d4 = (TitleSlot)host_0b5c0;
     host_table.slot_1d8 = (TitleSlot)host_0b570;
+    bind_opaque_slot(&host_table.unused_1dc, (TitleSlot)host_0b660); /* EXE B660, module_packets.md */
     host_table.slot_1e0 = (TitleSlot)host_0b310;
     host_table.slot_1e4 = (TitleSlot)host_0b870;
     bind_opaque_slot(&host_table.unused_1e8, (TitleSlot)host_0a3a0); /* EXE 0xa3a0, host_gpu_0a3a0.c */
@@ -723,6 +842,7 @@ static void initialize_title_host(void)
     host_table.slot_258 = (TitleSlot)host_warm_delivery_bcf0; /* EXE 0xbcf0, host_warm_delivery.cpp */
     host_table.slot_27c = host_zero_callback;
     host_table.slot_284 = (TitleSlot)host_enable_clear_callbacks; /* EXE 0xbdf0, host_callback_protocol.c */
+    bind_opaque_slot(&host_table.unused_28c, (TitleSlot)host_0b9e0); /* EXE B9E0, host_gte_0b2f0.c */
     host_table.slot_290 = (TitleSlot)host_0bb00; /* EXE 0xbb00, host_gte_0b2f0.c */
     host_table.slot_294 = (TitleSlot)host_0bc30; /* EXE 0xbc30, host_gte_0b2f0.c */
     host_table.slot_298 = host_zero_callback;
@@ -740,15 +860,25 @@ static void initialize_title_host(void)
     host_table.slot_300 = host_0c0f0; /* EXE 0xc0f0, host_libsnd_0bf20.c */
     host_table.slot_310 = (TitleSlot)host_0c0e0; /* EXE 0xc0e0, host_libsnd_0bf20.c */
     bind_opaque_slot(&host_table.unused_324, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
+    bind_opaque_slot(&host_table.unused_328, (TitleSlot)host_0c100); /* EXE 0xc100, host_libsnd_0bf20.c */
     host_table.slot_330 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
+    bind_opaque_slot(&host_table.unused_338, (TitleSlot)host_0c250); /* EXE 0xc250, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_340, (TitleSlot)host_0c280); /* EXE 0xc280, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_354, (TitleSlot)host_0c2b0); /* EXE 0xc2b0, host_libsnd_0bf20.c */
     host_table.slot_35c = (TitleSlot)host_0c200; /* EXE 0xc200, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_364, (TitleSlot)host_0c2d0); /* EXE 0xc2d0, host_libsnd_0bf20.c */
     bind_opaque_slot(&host_table.unused_368, (TitleSlot)host_0c220); /* EXE 0xc220, host_libsnd_0bf20.c */
     bind_opaque_slot(&host_table.unused_36c, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_370 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_374 = (TitleSlot)host_0c1c0; /* EXE 0xc1c0, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_378, (TitleSlot)host_sfx_program_attributes_be60); /* EXE 0xbe60, host_sfx.c */
+    bind_opaque_slot(&host_table.unused_37c, (TitleSlot)host_sfx_tone_attributes_bec0); /* EXE 0xbec0, host_sfx.c */
     host_table.slot_384 = (TitleSlot)host_0c140; /* EXE 0xc140, host_libsnd_0bf20.c */
     host_table.slot_388 = (TitleSlot)host_0bf20; /* EXE 0xbf20, host_libsnd_0bf20.c */
     host_table.slot_390 = (TitleSlot)host_0c160; /* EXE 0xc160, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_39c, (TitleSlot)host_0bfe0); /* EXE 0xbfe0, host_libsnd_0bf20.c */
+    bind_opaque_slot(&host_table.unused_3a0, (TitleSlot)host_music_bank_register_c040); /* EXE 0xc040, host_music.c */
+    bind_opaque_slot(&host_table.unused_3a4, (TitleSlot)host_music_bank_preload_c090); /* EXE 0xc090, host_music.c */
     host_table.slot_3d8 = host_zero_callback; /* EXE 0xa340, host_zero_callback.c */
     host_table.slot_3e0 = (TitleSlot)host_sequence_next;
     host_table.slot_3e4 = (TitleSlot)host_set_callback_one; /* EXE 0xbdd0, host_callback_protocol.c */
@@ -756,7 +886,8 @@ static void initialize_title_host(void)
     /* Selected context writes before first dispatch from EXE 1ff0/10690.
      * Pool initialization and bulk-release are real recovered providers. */
     bind_host_context(context, arena, arena_bytes);
-    cleanup_native_4be0(); /* EXE 0x4be0, host_config_helpers.c. In-memory defaults. */
+    host_set_config_apply_guard_5750(0);
+    host_registry_read_config(); /* EXE 5E10 reads and validates Config before use. */
     save_arena(arena, arena_bytes);
     initialize_pool(arena, arena_bytes, 0);
     host_enable_clear_callbacks();
@@ -768,55 +899,185 @@ static void initialize_title_host(void)
     context->unknown_000[3] = 0x11;
     context->unknown_048 = 0x13546547UL;
     context->unknown_04c = 0xecab9ab8UL;
+    host_crt_seed(0x13546547U); /* EXE 1FF0 host-owned seed. */
     bulk_free(0);
+    host_set_config_apply_guard_5750(1);
+    cleanup_native_4ac0();
+    host_set_config_apply_guard_5750(0);
 }
+
+/* Platform leaves used by the unmodified EXE shutdown chain at 5E90. */
+void __cdecl cleanup_native_74c0(void)
+{
+    extern HWND g_fatal_owner_window;
+    cpu_video_set_presenter(NULL);
+    window_video_close();
+    g_fatal_owner_window = NULL;
+}
+
+void __cdecl archive_shutdown(void) { asset_archive_close(); }
 
 static void close_host(void)
 {
 #ifdef HERCULES_TRACE_ENG1
-    if (eng1_sweep_seed) {
-        probe_report_last_eng1_frame();
-        eng1_probe_report_terminal_slot();
-    }
+    if (engine_active && (windowed || eng1_training_ticks))
+        report_eng1_boundary();
     if (eng1_live_audio && engine_active)
         printf("{\"eng1_audio_stream_frames\":%lu}\n", native_audio_submitted_frames() - eng1_audio_start);
 #endif
-    cleanup_native_9e10();
-    cleanup_native_ff40(1);
-    close_native_audio_device();
-    asset_archive_close();
-    window_video_close();
+    if (startup_complete) {
+        if (!g_fatal_entered) {
+            g_fatal_entered = 1;
+            fatal_shutdown_chain();
+        }
+    } else {
+        close_native_audio_device();
+        cleanup_native_74c0();
+        archive_shutdown();
+    }
     SDL_Quit();
+}
+
+/* The canonical timer calls this at each 5EC0 edge. Input is delivered by
+ * BCF0 in that dispatch after the SDL message pump. */
+void __cdecl native_scheduled_dispatch(void)
+{
+    unsigned long step;
+    unsigned int flags = g_host_engine_call_flag_7a01fc;
+
+    window_video_events();
+    if (dispatch_complete || dispatch_count == dispatch_limit || window_video_quit_requested())
+        return;
+    step = ++dispatch_count;
+#ifdef HERCULES_TRACE_BOOT
+    unsigned long previous_frame = cpu_video_frames();
+    if (timing_trace)
+        fprintf(stderr, "clock dispatch=%lu ms=%lu accumulator=%ld reset=%d flags=%u\n",
+                step, (unsigned long)g_exe_cell_91c474, (long)g_exe_cell_91c470, g_exe_91c46c, flags);
+    if (script_walk) {
+        probe_begin_slot_trace();
+#ifdef HERCULES_TRACE_ENG1
+        if (!engine_active && title_advance_from_forest && !title_forest_completion_staged)
+            title_forest_completion_staged = probe_stage_forest_completion(context);
+        if (engine_active && eng1_training_ticks) {
+            if (eng1_sweep_seed)
+                probe_eng1_seeded_controls(eng1_training_tick + 1, eng1_sweep_seed);
+            else if (!eng1_training_idle && !oracle_tape)
+                probe_eng1_training_controls(eng1_training_tick + 1);
+            if (windowed && !flags && training_checkpoint(eng1_training_tick + 1))
+                window_video_observe_present();
+        } else if (!engine_active && !oracle_tape)
+#endif
+        probe_walk_controls(
+#ifdef HERCULES_TRACE_ENG1
+            title_password_level
+#else
+            0
+#endif
+        );
+    }
+    if (script_exit)
+        scripted_mask = probe_script_input();
+    BOOT_TRACE("TITLE host calling PC_DLLEngineMain (step %lu, flags=%u)\n", step, flags);
+#endif
+    host_engine_dispatch_5ec0();
+#ifdef HERCULES_TRACE_ENG1
+    if (engine_active) {
+        if (script_walk)
+            printf("{\"eng1_dispatch_return\":%lu}\n", step);
+        if (eng1_training_ticks) {
+            unsigned long tick = ++eng1_training_tick;
+            if (!eng1_sweep_seed && context->tick_038 != tick)
+                stop_host("ENG1 Training tick", "engine tick disagrees with completed dispatch count", 1);
+            if (eng3_active)
+                probe_report_eng3_tick_state(context);
+            else
+                probe_report_eng1_frame_state(context, true);
+            if (eng1_sweep_seed && cpu_video_frames() > eng1_frame_watermark) {
+                probe_remember_eng1_frame(tick);
+            } else if (!eng1_sweep_seed && !oracle_tape && training_checkpoint(tick)) {
+                if (flags) {
+                    printf("{\"eng1_checkpoint_suppressed\":%lu}\n", tick);
+                } else {
+                    char boundary[32];
+                    if (cpu_video_frames() <= previous_frame)
+                        stop_host("ENG1 Training frame", "no ENG1 publication at the capture tick", 1);
+                    SDL_snprintf(boundary, sizeof(boundary), "eng1_tick_%lu", tick);
+                    probe_report_frame(boundary);
+                    if (windowed)
+                        probe_report_presented(boundary);
+                }
+            }
+            if (tick == eng1_training_ticks) {
+                if (eng1_capture_pcm) {
+                    native_clock_advance_fixture(33);
+                    advance_native_audio(33); /* The interval after the final fixture dispatch. */
+                    native_audio_capture(NULL);
+                }
+                dispatch_complete = true;
+            }
+        } else if (script_walk && cpu_video_frames() > eng1_frame_watermark) {
+            probe_report_eng1_frame_state(context, false);
+            probe_report_frame("eng1_complete_frame");
+            dispatch_complete = true;
+        }
+        return;
+    }
+#endif
+    REPORT_STATE(step == 1 ? "startup_handoff" : "direct_engine_return");
+#ifdef HERCULES_TRACE_BOOT
+    if (!menu_reported && cpu_video_frames() > previous_frame && probe_menu_interactive()) {
+        menu_reported = true;
+        probe_report_frame("interactive_menu");
+        if (windowed)
+            probe_report_window("interactive_menu");
+        REPORT_STATE("interactive_menu");
+    }
+    if (script_walk && !passwords_reported && cpu_video_frames() > previous_frame && probe_passwords_visible()) {
+        passwords_reported = true;
+        if (windowed)
+            probe_report_window("passwords");
+        REPORT_STATE("passwords");
+    }
+#else
+    (void)step;
+    (void)flags;
+#endif
 }
 
 int main(int argc, char **argv)
 {
-    unsigned long steps = 1;
-    unsigned long step;
     const char *cd_cue = NULL;
+    const char *profile_directory = NULL;
     int arg;
 #ifdef HERCULES_TRACE_BOOT
-    bool menu_reported = false;
-    bool passwords_reported = false;
     setvbuf(stdout, NULL, _IONBF, 0);
     if (argc == 2 && strcmp(argv[1], "--renderer-fixture") == 0)
         return probe_renderer_fixture();
 #endif
     if (argc < 4 || (strcmp(argv[1], "--headless") != 0 && strcmp(argv[1], "--windowed") != 0) ||
         strcmp(argv[2], "--assets") != 0) {
-        fputs("Usage: hercules_title_host (--headless | --windowed) --assets <HERCULES directory> [--cd-cue <disc.cue>]\n", stderr);
+        fputs("Usage: hercules_title_host (--headless | --windowed) --assets <HERCULES directory> [--profile <directory>] [--cd-cue <disc.cue>]\n", stderr);
         return 1;
     }
     windowed = strcmp(argv[1], "--windowed") == 0;
     if (windowed)
-        steps = ULONG_MAX;
+        dispatch_limit = ULONG_MAX;
     for (arg = 4; arg < argc; ++arg) {
 #ifdef HERCULES_TRACE_BOOT
         if (strcmp(argv[arg], "--steps") == 0 && arg + 1 < argc) {
             char *end;
-            steps = strtoul(argv[++arg], &end, 10);
-            if (*end || steps == 0 || steps > 10000)
+            dispatch_limit = strtoul(argv[++arg], &end, 10);
+            if (*end || dispatch_limit == 0 || dispatch_limit > 10000)
                 stop_host("probe steps", "expected 1 through 10000", 1);
+        } else if (strcmp(argv[arg], "--video-trace") == 0) {
+            cpu_video_enable_event_trace();
+        } else if (strcmp(argv[arg], "--timing-trace") == 0) {
+            timing_trace = true;
+        } else if (strcmp(argv[arg], "--rng-trace") == 0) {
+            native_rng_enable_trace();
+        } else if (strcmp(argv[arg], "--resource-trace") == 0) {
+            resource_trace = true;
         } else if (strcmp(argv[arg], "--script-exit") == 0) {
             script_exit = true;
         } else if (strcmp(argv[arg], "--script-walk") == 0) {
@@ -826,12 +1087,31 @@ int main(int argc, char **argv)
             eng1_capture_pcm = true;
         } else if (strcmp(argv[arg], "--eng1-live-audio") == 0) {
             eng1_live_audio = true;
+        } else if (strcmp(argv[arg], "--eng1-training-idle") == 0) {
+            eng1_training_idle = true;
+        } else if (strcmp(argv[arg], "--oracle-tape") == 0 && arg + 2 < argc && !oracle_tape) {
+            oracle_tape = argv[++arg];
+            oracle_capture = argv[++arg];
+        } else if (strcmp(argv[arg], "--oracle-detail") == 0 && arg + 1 < argc) {
+            char *end;
+            const char *number = argv[++arg];
+            oracle_detail_tick = strtoul(number, &end, 10);
+            if (end == number || *end || oracle_detail_tick >= 9600)
+                stop_host("oracle detail", "expected a zero-based Training tick through 9599", 1);
+        } else if (strcmp(argv[arg], "--eng1-checkpoint") == 0 && arg + 1 < argc) {
+            char *end;
+            unsigned long tick = strtoul(argv[++arg], &end, 10);
+            if (*end || tick == 0 || tick >= sizeof(eng1_extra_checkpoints) / sizeof(eng1_extra_checkpoints[0]))
+                stop_host("ENG1 checkpoint", "expected a positive tick through 9600", 1);
+            eng1_extra_checkpoints[tick] = true;
         } else if (strcmp(argv[arg], "--eng1-sweep-seed") == 0 && arg + 1 < argc) {
             char *end;
             errno = 0;
             eng1_sweep_seed = strtoul(argv[++arg], &end, 0);
             if (errno || *end || eng1_sweep_seed == 0)
                 stop_host("ENG1 sweep seed", "expected a nonzero 32-bit seed", 1);
+        } else if (strcmp(argv[arg], "--eng1-title-advance-from-forest") == 0) {
+            title_advance_from_forest = true;
         } else if (strcmp(argv[arg], "--eng1-password-level") == 0 && arg + 1 < argc) {
             char *end;
             long level = strtol(argv[++arg], &end, 10);
@@ -846,14 +1126,16 @@ int main(int argc, char **argv)
         } else if (strcmp(argv[arg], "--eng1-level") == 0 && arg + 1 < argc) {
             char *end;
             long level = strtol(argv[++arg], &end, 10);
-            /* Non-null ENG1 descriptor rows in src/eng1/frame_data.c. */
-            if (end == argv[arg] || *end || level < 0 || level > 11 || level == 2 || level == 8 || level == 10)
-                stop_host("ENG1 diagnostic level", "expected a populated ENG1 descriptor row", 1);
+            if (end == argv[arg] || *end || level < 1 || level > 11 ||
+                level == 2 || level == 4 || level == 8 || level == 10)
+                stop_host("ENG1 diagnostic level", "expected an ENG1 level with an installed map", 1);
             eng1_probe_level = (int)level;
 #endif
         } else
 #endif
-        if (strcmp(argv[arg], "--cd-cue") == 0 && arg + 1 < argc && !cd_cue) {
+        if (strcmp(argv[arg], "--profile") == 0 && arg + 1 < argc && !profile_directory) {
+            profile_directory = argv[++arg];
+        } else if (strcmp(argv[arg], "--cd-cue") == 0 && arg + 1 < argc && !cd_cue) {
             cd_cue = argv[++arg];
         } else {
             stop_host("arguments", argv[arg], 1);
@@ -862,17 +1144,27 @@ int main(int argc, char **argv)
 #ifdef HERCULES_TRACE_BOOT
     if (script_exit && script_walk)
         stop_host("probe arguments", "choose one script", 1);
+    if (script_exit || script_walk)
+        window_video_use_fixture_keys();
 #ifdef HERCULES_TRACE_ENG1
-    if (!script_walk)
-        stop_host("ENG1 diagnostic", "use --script-walk to reach the engine switch", 1);
+    if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
+        stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
-        (title_password_level && !eng1_sweep_seed))
+        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
+    if (title_advance_from_forest && (title_password_level || eng1_probe_level >= 0))
+        stop_host("TITLE Forest progression", "select one level fixture", 1);
+    if (eng1_training_idle && (!eng1_training_ticks || eng1_sweep_seed))
+        stop_host("ENG1 idle fixture", "requires scripted Training with a finite tick target", 1);
     if ((eng1_capture_pcm && (windowed || eng1_training_ticks != 600 || eng1_sweep_seed)) ||
         (eng1_live_audio && (!windowed || !eng1_training_ticks)))
         stop_host("ENG1 audio probe", "select headless 600-tick PCM or a windowed Training replay", 1);
     if (eng1_training_ticks && eng1_probe_level >= 0 && !eng1_sweep_seed)
         stop_host("ENG1 Training replay", "Training uses the unmodified TITLE selection", 1);
+    if (oracle_tape && (windowed || !eng1_training_ticks || eng1_training_idle || eng1_sweep_seed || eng1_capture_pcm))
+        stop_host("oracle capture", "requires scripted, headless Training with a finite tick target", 1);
+    if (oracle_detail_tick != ULONG_MAX && (!oracle_tape || oracle_detail_tick >= eng1_training_ticks))
+        stop_host("oracle detail", "select a tick within an oracle capture", 1);
 #endif
     if (cd_cue && (script_exit || script_walk))
         stop_host("probe arguments", "scripted state comparisons use the software audio clock", 1);
@@ -887,136 +1179,92 @@ int main(int argc, char **argv)
         stop_host("startup", "cannot register SDL cleanup", 1);
     }
     asset_root = argv[3];
+#ifdef HERCULES_TRACE_ENG1
+    if (oracle_tape) {
+        if (!probe_oracle_open(oracle_tape, oracle_capture))
+            stop_host("oracle capture", SDL_GetError(), 1);
+        cpu_video_set_presenter(present_oracle_frame);
+    }
+#endif
+    if (!profile_directory && windowed
+#ifdef HERCULES_TRACE_BOOT
+        && !script_exit && !script_walk
+#endif
+    ) {
+        char *preferences = SDL_GetPrefPath("Disney Interactive", "Hercules Native");
+        if (!preferences || !native_profile_configure(preferences, asset_root))
+            stop_host("user profile", SDL_GetError(), 1);
+        SDL_free(preferences);
+    } else if (profile_directory && !native_profile_configure(profile_directory, asset_root)) {
+        stop_host("user profile", SDL_GetError(), 1);
+    }
     if (!asset_archive_open(asset_root))
         stop_host("read-only HERCULES.FS mount", SDL_GetError(), 1);
 
+    native_clock_initialize(windowed);
+#ifndef HERCULES_TRACE_BOOT
+    if (!windowed)
+        native_audio_without_device();
+#endif
     initialize_title_host();
-#ifdef HERCULES_TRACE_ENG1
+    if (timeBeginPeriod(1) != TIMERR_NOERROR)
+        stop_host("host timer", "cannot request the original 1 ms timer resolution", 1);
+    startup_complete = true;
     g_host_engine_source_table_cell_365a0 = &host_table;
     g_host_engine_entry_91c45c = (FARPROC)title_0c1f0;
-#endif
 #ifdef HERCULES_TRACE_BOOT
     if (script_walk)
         probe_install_slot_trace(&host_table);
 #endif
-    cpu_video_initialize();
     if (!register_native_packet_regions())
         stop_host("renderer initialization", "cannot register TITLE packet storage", 1);
     if (windowed) {
         if (!window_video_open())
             stop_host("SDL window", SDL_GetError(), 1);
         cpu_video_set_presenter(window_video_present);
-#ifdef HERCULES_TRACE_BOOT
-        if (!script_exit && !script_walk)
-#endif
-            if (!open_native_audio_device())
-                SDL_Log("SDL audio device unavailable: %s", SDL_GetError());
 #ifdef HERCULES_TRACE_ENG1
-        if (eng1_live_audio && !open_native_audio_device())
-            stop_host("SDL audio device", SDL_GetError(), 1);
+        if (eng1_live_audio) {
+            SDL_Log("ENG1 SDL mixer fixture selected. This output is for PCM comparison.");
+            if (!open_native_audio_device())
+                stop_host("SDL audio fixture", SDL_GetError(), 1);
+        } else
 #endif
+        if (!open_original_sound_device(window_video_native_handle()))
+            stop_host("DirectSound", SDL_GetError(), 1);
         if (cd_cue && !mount_native_cd(cd_cue))
             stop_host("CD audio mount", SDL_GetError(), 1);
     }
-    for (step = 0; step < steps; ++step) {
-#ifdef HERCULES_TRACE_BOOT
-        unsigned long previous_frame = cpu_video_frames();
-        if (script_walk) {
-            probe_begin_slot_trace();
-#ifdef HERCULES_TRACE_ENG1
-            if (engine_active && eng1_training_ticks) {
-                if (eng1_sweep_seed)
-                    probe_eng1_seeded_controls(eng1_training_tick + 1, eng1_sweep_seed);
-                else
-                    probe_eng1_training_controls(eng1_training_tick + 1);
-                if (windowed && training_checkpoint(eng1_training_tick + 1))
-                    window_video_observe_present();
-            } else if (!engine_active)
-#endif
-            probe_walk_controls(
-#ifdef HERCULES_TRACE_ENG1
-                title_password_level
-#else
-                0
-#endif
-            );
-        }
-        if (script_exit)
-            scripted_mask = probe_script_input();
-#endif
-        Uint64 next_step = windowed ? SDL_GetTicks() + 33 : 0;
+    cpu_video_initialize();
+    unsigned long last_audio_time = native_clock_milliseconds();
+    while (!dispatch_complete && dispatch_count < dispatch_limit) {
         window_video_events();
         if (window_video_quit_requested())
             break;
-        /* This direct step drive uses the frame-pacing contract's 33 ms quantum. */
-        advance_native_audio(step ? 33 : 0);
-        BOOT_TRACE("TITLE host calling PC_DLLEngineMain (step %lu, flags=0)\n", step + 1);
-#ifdef HERCULES_TRACE_ENG1
-        host_engine_dispatch_5ec0();
-        if (engine_active) {
-            printf("{\"eng1_dispatch_return\":%lu}\n", step + 1);
-            if (eng1_training_ticks) {
-                unsigned long tick = ++eng1_training_tick;
-                if (!eng1_sweep_seed && context->tick_038 != tick)
-                    stop_host("ENG1 Training tick", "engine tick disagrees with completed dispatch count", 1);
-                if (eng3_active)
-                    probe_report_eng3_tick_state(context);
-                else
-                    probe_report_eng1_frame_state(context, true);
-                if (eng1_sweep_seed && cpu_video_frames() > eng1_frame_watermark) {
-                    probe_remember_eng1_frame(tick);
-                } else if (!eng1_sweep_seed && training_checkpoint(tick)) {
-                    char boundary[32];
-                    if (cpu_video_frames() <= previous_frame)
-                        stop_host("ENG1 Training frame", "no ENG1 publication at the capture tick", 1);
-                    SDL_snprintf(boundary, sizeof(boundary), "eng1_tick_%lu", tick);
-                    probe_report_frame(boundary);
-                    if (windowed)
-                        probe_report_presented(boundary);
-                }
-                if (tick == eng1_training_ticks) {
-                    if (eng1_capture_pcm || eng1_live_audio) {
-                        /* Export the interval following the final dispatch.
-                         * Earlier intervals were mixed before the next tick. */
-                        advance_native_audio(33);
-                        native_audio_capture(NULL);
-                    }
-                    return 0;
-                }
-            } else if (cpu_video_frames() > eng1_frame_watermark) {
-                probe_report_eng1_frame_state(context, false);
-                probe_report_frame("eng1_complete_frame");
-                return 0;
-            }
-            goto pace;
-        }
-#else
-        title_0c1f0(&host_table, 0);
-#endif
-        REPORT_STATE(step == 0 ? "startup_handoff" : "direct_engine_return");
-#ifdef HERCULES_TRACE_BOOT
-        if (!menu_reported && cpu_video_frames() > previous_frame && probe_menu_interactive()) {
-            menu_reported = true;
-            probe_report_frame("interactive_menu");
-            if (windowed)
-                probe_report_window("interactive_menu");
-            REPORT_STATE("interactive_menu");
-        }
-        if (script_walk && !passwords_reported && cpu_video_frames() > previous_frame && probe_passwords_visible()) {
-            passwords_reported = true;
-            if (windowed)
-                probe_report_window("passwords");
-            REPORT_STATE("passwords");
-        }
-#endif
-#ifdef HERCULES_TRACE_ENG1
-    pace:
-#endif
         if (windowed) {
-            Uint64 now = SDL_GetTicks();
-            if (next_step > now)
-                SDL_Delay((Uint32)(next_step - now));
+            unsigned long now = native_clock_milliseconds();
+            advance_native_audio(now - last_audio_time);
+            last_audio_time = now;
+            if (window_video_should_tick()) {
+                host_timing_dispatch_5f20();
+                window_video_finish_idle();
+                SDL_Delay(1); /* Yield between active message polls. */
+            } else if (!SDL_WaitEvent(NULL)) {
+                stop_host("SDL wait for window input", SDL_GetError(), 1);
+            }
+        } else {
+            unsigned int elapsed = dispatch_count ? 33 : 0;
+            native_clock_advance_fixture(elapsed);
+            advance_native_audio(elapsed);
+            host_timing_service_409cd0();
+            native_scheduled_dispatch();
         }
+    }
+    if (dispatch_complete) {
+#ifdef HERCULES_TRACE_ENG1
+        if (oracle_tape && !probe_oracle_finish())
+            stop_host("oracle capture", SDL_GetError(), 1);
+#endif
+        return 0;
     }
 #ifdef HERCULES_TRACE_BOOT
     probe_report_frame("completed_dispatch");

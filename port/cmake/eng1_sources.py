@@ -89,12 +89,18 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
     lines = ["set(eng1_sources)"]
     overlay = {}
     overlay_headers = set()
+    canonical_edits = config.get("source_adaptations", {})
+    overlay_edits = canonical_edits
     if probe_overlay:
         projection = json.loads(probe_overlay.read_bytes())
-        overlay = projection["files"]
+        overlay_edits = projection.get("eng1_source_adaptations", canonical_edits)
+        overlay = {source: file for source, file in projection["files"].items()
+                   if not Path(source).is_relative_to("src/eng3")}
         lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{probe_overlay.as_posix()}")')
         for source, file in projection.get("headers", {}).items():
             key = Path(source)
+            if key.is_relative_to("src/eng3"):
+                continue
             candidate = (probe_overlay.parent / file).resolve()
             if (not key.is_relative_to("src/eng1") or ".." in key.parts or key.suffix != ".h" or
                     candidate != probe_overlay.parent / key or not candidate.is_file()):
@@ -146,10 +152,14 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
     for source in sources:
         path = root / source
         candidate = overlay.get(source)
-        edits = config.get("source_adaptations", {}).get(source, ())
+        edits = (overlay_edits if candidate else canonical_edits).get(source, ())
         omissions = config.get("omit_functions", {}).get(source, ())
         extensions = config.get("unit_extensions", {}).get(source, ())
         declarations = OWNER_DECLARATIONS.get(source, ())
+        if source == "src/eng1/boss_unit_24090.c" and any(
+                edit["before"] == '#include "cluster_view.h"' and
+                edit["after"] == '#include "boss_cluster_data_view.h"' for edit in edits):
+            declarations = ()  # L1's source selection already opens the compatible owner view.
         if mingw:
             declarations += GNU_DECLARATIONS.get(source, ())
         if edits or omissions or extensions or declarations or candidate:
@@ -165,9 +175,21 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
                 # manifest edit was recorded. Preserve the same prefix guard.
                 if source == "src/eng1/actor_continuation.c" and before == "g_frame_script[p->phase++].value":
                     before = "g_frame_script_58d50_prefix[p->phase++].value"
-                if text.count(before) != entry.get("count", 1):
+                after = entry["after"]
+                count = entry.get("count", 1)
+                present = text.count(before)
+                if source == "src/eng1/actor_unit_282e0.cpp" and before == "g_actor_worklist_71b20":
+                    # The canonical spatial query now addresses the same
+                    # owner directly at dword offset 0x1b8 (byte 0x6e0).
+                    direct = "((long *)g_actor_pipeline_storage_71440.dword_cells + 0x1b8)"
+                    if present + text.count(direct) == count:
+                        text = text.replace(before, after)
+                        continue
+                if not present and after and text.count(after) == count:
+                    continue
+                if present != count:
                     raise ValueError(f"stale ENG1 adaptation in {source}")
-                text = text.replace(before, entry["after"])
+                text = text.replace(before, after)
             for before, after, count in declarations:
                 present = text.count(before)
                 if (after and text.count(after) == count) or (not after and not present):

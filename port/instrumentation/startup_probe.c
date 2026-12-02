@@ -5,6 +5,7 @@
 #include "../window_video.h"
 #include "../../src/title/title_proc.h"
 #include "hercules_packets.h"
+#include "hercules_state_wire.h"
 
 #include <windows.h>
 #include <bcrypt.h>
@@ -140,6 +141,24 @@ void probe_walk_controls(int password_level)
 }
 
 #ifdef HERCULES_TRACE_ENG1
+extern void title_164b0(TitleProc *);
+
+void probe_push_key(SDL_Scancode key, bool down)
+{
+    push_key(key, down);
+}
+
+bool probe_stage_forest_completion(ResourceCallbackContext *context)
+{
+    /* Supply the Forest level byte at the TITLE 0x164b0 phase 0x29
+     * progression boundary. TITLE still increments and selects the engine. */
+    if (process_phase(title_164b0) != 0x29)
+        return false;
+    context->unknown_000[0] = 3;
+    puts("{\"title_progression_fixture\":{\"phase\":41,\"previous_level\":3}}");
+    return true;
+}
+
 static Uint32 advance_sweep_rng(Uint32 value)
 {
     value ^= value << 13;
@@ -485,27 +504,60 @@ void probe_report_frame(const char *boundary)
     puts("\"}");
 }
 
+static HrcCommand01WireView move_fixture;
+static RendererSprite64Packet sprite_fixture;
+static unsigned int fixture_callbacks;
+static unsigned char fixture_locks[2];
+extern unsigned char g_exe_ba01f0;
+extern unsigned long __cdecl host_enable_clear_callbacks(void);
+typedef void (__cdecl *RendererFixtureCallback)(void);
+extern RendererFixtureCallback __cdecl host_set_callback_zero(RendererFixtureCallback);
+
+static void __cdecl renderer_fixture_callback(void)
+{
+    if (fixture_callbacks < 2)
+        fixture_locks[fixture_callbacks] = g_exe_ba01f0;
+    if (fixture_callbacks++ == 0)
+        move_fixture.ordering_link = (renderer_raw32)(uintptr_t)&sprite_fixture;
+}
+
 int probe_renderer_fixture(void)
 {
     static renderer_raw32 order_table[TITLE_ORDER_TABLE_COUNT];
-    static RendererSprite64Packet sprite;
     const unsigned char *frame;
 
     cpu_video_initialize();
     if (!cpu_video_add_region(order_table, sizeof(order_table)) ||
-        !cpu_video_add_region(&sprite, sizeof(sprite)))
+        !cpu_video_add_region(&move_fixture, sizeof(move_fixture)) ||
+        !cpu_video_add_region(&sprite_fixture, sizeof(sprite_fixture)))
         return 1;
-    order_table[0] = (renderer_raw32)(uintptr_t)&sprite;
-    sprite.command = 0x64;
-    sprite.x = 40;
-    sprite.y = 25;
-    sprite.width = 3;
-    sprite.height = 2;
+    order_table[0] = (renderer_raw32)(uintptr_t)&move_fixture;
+    move_fixture.tag = 1;
+    move_fixture.destination_x = 15;
+    move_fixture.destination_y = 240;
+    move_fixture.source_x = 5;
+    move_fixture.source_y = 224;
+    move_fixture.width = 8;
+    /* A8F0 calls BD80 for a zero-height copy. BD80 replaces the invalid
+     * next pointer. The walker must reload it after the callback. */
+    move_fixture.ordering_link = 0xdeadbeef;
+    host_enable_clear_callbacks();
+    host_set_callback_zero(renderer_fixture_callback);
+    sprite_fixture.command = 0x64;
+    sprite_fixture.x = 40;
+    sprite_fixture.y = 25;
+    sprite_fixture.width = 3;
+    sprite_fixture.height = 2;
     indexed_vram[0] = 64;
     indexed_vram[2] = 96;
     indexed_vram[256] = 128;
     indexed_vram[257] = 192;
     indexed_vram[258] = 255;
+    if (!cpu_video_submit((renderer_raw32)(uintptr_t)order_table, true) || fixture_callbacks != 2 ||
+        fixture_locks[0] || fixture_locks[1] || cpu_video_frames() != 0)
+        return 1;
+    fixture_callbacks = 0;
+    move_fixture.ordering_link = 0xdeadbeef;
     if (!cpu_video_submit((renderer_raw32)(uintptr_t)order_table, false)) {
         fprintf(stderr, "TITLE probe: %s\n", cpu_video_error());
         return 1;
@@ -513,7 +565,8 @@ int probe_renderer_fixture(void)
     frame = cpu_video_pixels() + 25 * cpu_video_width + 40;
     if (frame[0] != 64 || frame[1] != 0 || frame[2] != 96 ||
         frame[cpu_video_width] != 128 || frame[cpu_video_width + 1] != 192 ||
-        frame[cpu_video_width + 2] != 255 || cpu_video_frames() != 1)
+        frame[cpu_video_width + 2] != 255 || cpu_video_frames() != 1 ||
+        fixture_callbacks != 2 || !fixture_locks[0] || fixture_locks[1])
         return 1;
     probe_report_frame("renderer_fixture");
     return 0;

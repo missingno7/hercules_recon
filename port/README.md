@@ -50,16 +50,28 @@ coverage and the remaining slot inventory. [Lane report](../work/campaign_s/n1/h
 ## Window and keyboard
 
 `hercules_title_host.exe --windowed --assets <HERCULES directory>` opens an
-integer-scaled SDL window and routes its keyboard events through the canonical
-pad collector. Use Up and Down to select a menu entry, Enter to activate it,
-and Escape to leave the Passwords screen. The native engine resolver reports
-an unavailable engine at the TITLE handoff.
+integer-scaled SDL window. The canonical warm-delivery path samples the
+configured Windows virtual keys. Up and Down select a menu entry, Enter
+activates it, and Escape leaves Passwords. The host reports unavailable
+engine modules at the TITLE handoff and unavailable Options, Language and
+fullscreen commands at the point of use.
 
-The host mixes the reconstructed ESF playback lanes into 48 kHz stereo
-PCM and sends it through one SDL stream to the default playback device. Pass
-`--cd-cue <disc.cue>` to play the original CD audio from the single-image
-Hercules BIN/CUE layout. The disc image is opened read-only and streamed
-directly. The probe's deterministic scripts use the software audio clock.
+SDL pumps events around the elapsed-time scheduler at EXE `5F20`. The
+canonical scheduler owns reset, the accumulator and up to two flagged
+catch-up dispatches. AC60 uses the live flag when deciding whether to raster
+and present. The separate headless recorder drives unflagged fixture ticks.
+
+The Windows audio path uses the canonical DirectSound bank, voice and cursor
+providers. The deterministic software mixer is available in the diagnostic
+and its explicit SDL PCM fixture. `--cd-cue <disc.cue>` plays an original
+single-image Hercules BIN/CUE track through an SDL stream and opens the disc
+image read-only.
+
+The host validates the canonical 72-byte Config with the original checksum
+and range checks. Normal windowed sessions save it under SDL's user profile
+directory for `Disney Interactive/Hercules Native`. `--profile <directory>`
+selects an existing profile copy. The assets tree is read-only. Scripted
+captures use an in-memory profile unless a directory is supplied.
 
 Run the probe from the repository root to drive the same route through SDL
 keyboard events and capture the menu and Passwords window images. The script
@@ -113,6 +125,15 @@ the ordered calls and the terminal symbol.
 python -B port/instrumentation/capture_eng1_init.py work/campaign_s/n1/build-msvc-x86/RelWithDebInfo/hercules_eng1_probe.exe --assets assets/pc/HERCULES --output work/campaign_s/n1/eng1_init_capture.json
 ```
 
+For frame-exact comparison, the ENG1 probe accepts `--oracle-tape <input> <capture>`
+with `--headless --script-walk --eng1-training-ticks 600`. The capture records each
+indexed presentation and its palette, including TITLE and ENG1 setup. Regular
+Training frames carry the engine counter at slot 89 before its tail increment.
+The tape injects SDL key transitions at the recorded display boundary for the
+next canonical warm input sample. `--oracle-detail <zero-based tick>` adds the
+nearby actor, placement and raster-packet trace for one Training frame.
+[Oracle conversion and comparison](../work/campaign_s/n1/round12/report.md)
+
 A follow-on probe can use `HERCULES_ENG1_GAP_BINDINGS` to bind a missing
 spelling to an existing compiled provider. Each JSON entry names the missing
 symbol, its `provider`, and the original `evidence`. Data bindings also give
@@ -134,7 +155,8 @@ descriptor as a parallel diagnostic after the same recorded TITLE handoff.
 Each scenario keeps its own current stop in the reach report.
 `--reviewed-providers` can add hash-pinned units and their headers from a
 reviewed lane package. A replacement unit must match the reviewed canonical
-preimage.
+preimage. An explicitly identified common Git base permits nonconflicting
+changes from two pinned packages to be combined in the diagnostic view.
 
 The first completed ENG1 dispatch that publishes a frame produces
 `eng1_first_frame.png`, its 768-byte RGB palette, and the n4 hash of the
@@ -158,25 +180,37 @@ the n4 input, RNG, resource, player and camera fields. It captures the
 indexed PNG and 768-byte palette at ticks 30, 60, 120, 300 and the final tick.
 An earlier stop retains the verified prefix and updates `eng1_init_path.json`.
 Windowed runs use Pillow to compare the SDL backbuffer captured before
-presentation with the integer-scaled CPU pixels, and compare the indexed
-frames and tick hashes with the headless pair.
+presentation with the integer-scaled CPU pixels. The receipt records the
+shared checkpoints and their comparison with the headless pair. Catch-up
+can suppress a scheduled checkpoint or produce a different real-time tape.
+The recorder retains a separate receipt for a differing windowed repeat.
+For a direct diagnostic run, `--eng1-training-idle` keeps the controls
+neutral after Start Game, and repeated `--eng1-checkpoint <tick>` flags add
+frame capture points.
 
 `--training-ticks 600 --training-pcm` writes `training.wav` in the paired
 capture directory. It records the same stereo mixer on the logical 33 ms
 clock, from the first Training dispatch through the interval following tick
 600. The capture checks both complete PCM streams before writing the WAV.
 
-`--sweep-seed 0x48455243` runs each TITLE level twice with a 3,000-tick target.
-The diagnostic uses Start Game for Training and enters later level passwords
-through SDL keys. The observer reads the password wheel's canonical state
-while TITLE handles the key presses and the resulting engine choice.
-Playroom and Nessus have separate context fixtures for the retained table
-entries. Repeat `--eng1-level` to rerun selected table indices.
+`--sweep-seed 0x48455243` checks all 12 TITLE table indices twice with a
+3,000-tick target. The diagnostic uses Start Game for Training and enters
+later level passwords through SDL keys. The observer reads the password
+wheel's canonical state while TITLE handles the key presses and engine
+selection. Row 0 checks the fresh game path to Training. Row 4 supplies the
+Forest index at TITLE's level-advance phase, which redirects to Thebes.
+The installed archive has ten maps and both of these routes use an
+installed map. Repeat `--eng1-level` to rerun selected table indices.
 
 The sweep generates key changes with a private xorshift32 stream. It starts
 idle, then varies the cardinal direction and presses Jump, Sword, Punch,
 Power Punch and Weapon. A complete run checks that all nine controls reached
 the warm input packet. The ENG3 companion uses the reconstructed shared
-export and the selected canonical ENG3 code units in a separate diagnostic
-DLL. The sweep records the first boundary per level in `eng1_init_path.json`
+export and its canonical code selection with the optional
+`eng3/files.json` diagnostic overlay. The runner freezes that manifest
+together with the root ENG1 overlay. Source replacements use their
+published base's ENG1 source adaptations. The runner saves hashes for
+any composition with incoming canonical edits. The ENG3 link diagnostic
+checks the compiled owners of published aliases before binding them.
+The sweep records the first boundary per index in `eng1_init_path.json`
 and exports the last published frame after a completed simulation tick.

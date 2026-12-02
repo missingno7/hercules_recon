@@ -3,12 +3,16 @@
 #include "hercules_sprite_geometry.h"
 #include "hercules_staging.h"
 #include "../src/pc/host_graphics_table_storage.h"
+#include "../src/pc/host_color_cache.h"
 
 #include <SDL3/SDL.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 extern void __cdecl graphics_native_071a0(void);
+extern void __cdecl host_070c0(BYTE shade);
+extern _Noreturn void __cdecl archive_fatal(const char *);
 extern void __cdecl host_invoke_callback_zero(void);
 extern int title_vram_move(const HerculesCommand01Move *move);
 extern unsigned long g_host_frame_prefix[23];
@@ -40,9 +44,7 @@ enum { surface_bytes = cpu_video_width * cpu_video_height, region_limit = 16 };
 static unsigned char pixels[surface_bytes];
 static unsigned char palette[256 * 3];
 static unsigned char next_palette[sizeof(palette)];
-static unsigned char shade = 0x80;
 static unsigned long frames;
-static bool dirty;
 static bool (*present_frame)(const unsigned char *, const unsigned char *);
 static RendererAc60StateView staging;
 static FrameRaw32Region regions[region_limit];
@@ -52,6 +54,94 @@ static char error[128];
 /* Bound the walk by the minimum packet header over the measured 0x11800-byte
  * active packet half plus the TITLE order-table entry count. */
 static renderer_raw32 visited[0x11800 / 8 + TITLE_ORDER_TABLE_COUNT];
+
+#ifdef HERCULES_TRACE_BOOT
+static bool trace_events;
+
+void cpu_video_enable_event_trace(void) { trace_events = true; }
+
+static unsigned long digest(const unsigned char *bytes, size_t count)
+{
+    unsigned long hash = 2166136261UL;
+    while (count--)
+        hash = (hash ^ *bytes++) * 16777619UL;
+    return hash;
+}
+
+static void video_event(const char *event)
+{
+    if (trace_events)
+        fprintf(stderr, "video %s lock=%u dirty=%u surface=%08lx palette=%08lx\n", event,
+                (unsigned)g_exe_ba01f0, (unsigned)g_exe_43a590,
+                digest(pixels, sizeof(pixels)), digest(palette, sizeof(palette)));
+}
+#else
+#define video_event(event) ((void)0)
+#endif
+
+/* Windowed 6FF0/7140 expose the same DIB view even across reentry. */
+static void lock_frame(void)
+{
+    if (g_exe_ba01f0)
+        return;
+    g_exe_ba0210 = pixels;
+    g_exe_ba0214 = cpu_video_width;
+    g_exe_ba01f0 = 1;
+    video_event("lock");
+}
+
+static void unlock_frame(void)
+{
+    if (g_exe_ba01f0) {
+        g_exe_ba01f0 = 0;
+        video_event("unlock");
+    }
+}
+
+/* 6620 consumes the same dirty cell written by the canonical raster. */
+static bool present_surface(void)
+{
+    if (!g_exe_43a590)
+        return false;
+    g_exe_43a590 = 0;
+    video_event("present");
+    if (present_frame && !present_frame(pixels, palette))
+        archive_fatal(SDL_GetError());
+    return true;
+}
+
+static void clear_color(unsigned char red, unsigned char green, unsigned char blue)
+{
+    HostColorCache *cache = &g_host_color_cache_56e418;
+    unsigned int best_distance = 3 * 256 * 256;
+    unsigned int index;
+
+    /* 6EE0 skips an already locked view. 6850 searches LOGPALETTE, which
+     * 6780 updates before 69A0 realizes the window palette. */
+    if (g_exe_ba01f0)
+        return;
+    if (cache->red != red || cache->green != green || cache->blue != blue) {
+        cache->red = red;
+        cache->green = green;
+        cache->blue = blue;
+        for (index = 0; index < 256; ++index) {
+            const unsigned char *rgb = &next_palette[index * 3];
+            int r = red - rgb[0];
+            int g = green - rgb[1];
+            int b = blue - rgb[2];
+            unsigned int distance = (unsigned int)(r * r + g * g + b * b);
+            if (distance < best_distance) {
+                best_distance = distance;
+                cache->index = (unsigned char)index;
+            }
+        }
+    }
+    g_exe_ba0210 = pixels;
+    g_exe_ba0214 = cpu_video_width;
+    memset(pixels, cache->index, sizeof(pixels));
+    g_exe_43a590 = 1;
+    video_event("clear");
+}
 
 /* EXE 0x6780, renderer_contract/hercules_cif.h. The pending palette is
  * applied after the clear/present prefix (screen_ownership.md). */
@@ -65,15 +155,19 @@ void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue)
     rgb[2] = blue;
 }
 
-/* EXE 0x69a0, graphics_palette.cpp. The headless surface has no flip wait.
- * Logical time for this one-dispatch host is sampled by its caller. */
+/* Windowed 69A0 unlocks, clears and presents before realizing the palette
+ * and presenting through 6700. The wait argument is DirectDraw-only. */
 void __cdecl graphics_native_069a0(unsigned char wait)
 {
     (void)wait;
-    g_exe_91c46c = 1; /* EXE 0x69a0, graphics_palette.cpp. */
-    memset(pixels, 0, sizeof(pixels));
+    g_exe_91c46c = 1;
+    unlock_frame();
+    clear_color(0, 0, 0);
+    present_surface();
     memcpy(palette, next_palette, sizeof(palette));
-    dirty = false; /* Palette apply has its own presentation boundary. */
+    video_event("palette");
+    g_exe_43a590 = 1;
+    present_surface();
 }
 
 void cpu_video_initialize(void)
@@ -84,12 +178,20 @@ void cpu_video_initialize(void)
     /* EXE 0x72a0, host_graphics_startup.cpp, before the GDI startup. */
     for (i = 1; i < 2048; ++i)
         g_host_graphics_reciprocal_68e918[i] = 0x40000000 / i;
+    lock_frame(); /* EXE 72A0 locks before 71A0. */
     graphics_native_071a0(); /* Canonical startup palette and tables. */
 }
 
 void cpu_video_set_presenter(bool (*present)(const unsigned char *, const unsigned char *))
 {
     present_frame = present;
+}
+
+/* Windowed 9740 sets the same dirty cell before calling 6620. */
+void cpu_video_repaint(void)
+{
+    g_exe_43a590 = 1;
+    present_surface();
 }
 
 bool cpu_video_add_region(void *base, renderer_u32 length)
@@ -115,26 +217,19 @@ static int resolve_packet(void *ignored, renderer_raw32 address, renderer_u32 by
     return 0;
 }
 
-/* EXE 0x70c0, host_graphics_06440.cpp. The original applies the active
- * shade row while locked at the end of an unflagged submission. */
 int __cdecl cpu_video_set_shade(int value)
 {
-    if ((unsigned char)value == 0xff)
-        return 0; /* The public slot has no current lock at this call site. */
-    shade = (unsigned char)value;
+    /* Native 70CB..70D3 stores a non-FF value and returns. Only FF takes
+     * the remap branch, which uses the live pointer, lock and pitch. */
+    host_070c0((BYTE)value);
+    video_event((BYTE)value == 0xff ? "shade_request" : "shade_store");
     return 0;
 }
 
 static void paint_native(void (__cdecl *draw)(void))
 {
     g_tpage_abr = staging.page.page_mode;
-    g_exe_ba0210 = pixels;
-    g_exe_ba0214 = cpu_video_width;
-    g_exe_ba01f0 = 1;
-    g_exe_43a590 = 0;
     draw();
-    g_exe_ba01f0 = 0;
-    dirty = dirty || g_exe_43a590 != 0;
 }
 
 static void draw_polygon(const RendererDecodedPacket *packet, unsigned char *texture)
@@ -223,6 +318,56 @@ static int draw_packet(const RendererDecodedPacket *packet)
     return draw_sprite(packet, offset);
 }
 
+#ifdef HERCULES_TRACE_ENG1
+static bool trace_packets;
+static FILE *trace_deltas;
+static unsigned long trace_packet_number;
+static unsigned char trace_previous[surface_bytes];
+
+void cpu_video_trace_packets(bool enable)
+{
+    const char *path = SDL_getenv("HERCULES_PACKET_DELTAS");
+    trace_packets = enable;
+    trace_packet_number = 0;
+    if (enable && path) {
+        trace_deltas = fopen(path, "wb");
+        if (!trace_deltas)
+            archive_fatal("open packet pixel trace");
+    } else if (trace_deltas) {
+        if (fclose(trace_deltas))
+            archive_fatal("close packet pixel trace");
+        trace_deltas = NULL;
+    }
+}
+
+static void trace_pixel_changes(void)
+{
+    /* Each change records the packet ordinal, pixel offset and new index. */
+    uint32_t record[3] = {trace_packet_number, 0, 0};
+    for (record[1] = 0; record[1] < sizeof(pixels); ++record[1]) {
+        const uint32_t offset = record[1];
+        if (trace_previous[offset] == pixels[offset])
+            continue;
+        record[2] = pixels[offset];
+        trace_previous[offset] = pixels[offset];
+        if (fwrite(record, sizeof(record), 1, trace_deltas) != 1)
+            archive_fatal("write packet pixel trace");
+    }
+}
+
+static void trace_packet(const RendererDecodedPacket *packet, RendererAc60ApplyStatus status)
+{
+    ++trace_packet_number;
+    fprintf(stderr, "oracle packet command=%02x kind=%d status=%d page=%08x clut=%04x color=%02x"
+                    " xy=%d,%d;%d,%d;%d,%d;%d,%d uv=%u,%u;%u,%u;%u,%u;%u,%u size=%u,%u\n",
+            (unsigned)packet->command, packet->kind, status, (unsigned)staging.workspace.texture_page_address,
+            (unsigned)staging.workspace.clut_word, (unsigned)staging.workspace.color0_red,
+            packet->x[0], packet->y[0], packet->x[1], packet->y[1], packet->x[2], packet->y[2],
+            packet->x[3], packet->y[3], packet->u[0], packet->v[0], packet->u[1], packet->v[1],
+            packet->u[2], packet->v[2], packet->u[3], packet->v[3], packet->width, packet->height);
+}
+#endif
+
 static int consume_packet(void *ignored, renderer_raw32 address)
 {
     RendererDecodedPacket packet;
@@ -240,6 +385,10 @@ static int consume_packet(void *ignored, renderer_raw32 address)
         return 0;
     renderer_decode_packet(wire, length, &packet);
     status = renderer_ac60_apply_packet(wire, length, &staging, &event);
+#ifdef HERCULES_TRACE_ENG1
+    if (trace_packets)
+        trace_packet(&packet, status);
+#endif
     /* A570's 0x28 and its bit-one variant have no matching AC60 raster
      * dispatch (renderer_contract/consumer_coverage.md). */
     if (status == RENDERER_AC60_APPLY_UNRECOGNIZED && (packet.command & 0xfdU) == 0x28U)
@@ -267,8 +416,13 @@ static int consume_packet(void *ignored, renderer_raw32 address)
         case RENDERER_AC60_EVENT_VARIABLE_SPRITE:
         case RENDERER_AC60_EVENT_SPRITE_8:
         case RENDERER_AC60_EVENT_SPRITE_16:
-            if (draw_packet(&packet))
+            if (draw_packet(&packet)) {
+#ifdef HERCULES_TRACE_ENG1
+                if (trace_deltas)
+                    trace_pixel_changes();
+#endif
                 return 1;
+            }
             break;
         default:
             break;
@@ -280,42 +434,27 @@ static int consume_packet(void *ignored, renderer_raw32 address)
     return 0;
 }
 
-static void clear_frame(void)
-{
-    const unsigned char *draw = (const unsigned char *)g_host_frame_prefix;
-    unsigned int best = 0;
-    unsigned int best_distance = 3 * 256 * 256;
-    unsigned int index;
-    /* AC60 -> 0x6ee0, with RGB nearest-match search from 0x6850.
-     * The draw-environment header was copied by A4A0. */
-    if (!draw[0x18])
-        return;
-    for (index = 0; index < 256; ++index) {
-        const unsigned char *rgb = &palette[index * 3];
-        int r = draw[0x19] - rgb[0];
-        int g = draw[0x1a] - rgb[1];
-        int b = draw[0x1b] - rgb[2];
-        unsigned int distance = (unsigned int)(r * r + g * g + b * b);
-        if (distance < best_distance) {
-            best_distance = distance;
-            best = index;
-        }
-    }
-    memset(pixels, best, sizeof(pixels));
-    dirty = true;
-}
-
 int cpu_video_submit(renderer_raw32 table, bool suppress)
 {
     FrameVisitGuard guard;
     FrameWalkStatus status;
-    size_t i;
+    const unsigned char *draw = (const unsigned char *)g_host_frame_prefix;
     /* EXE AC60, renderer_contract/screen_ownership.md and live_capture.md.
      * The shared walker resolves the next link after command side effects. */
     error[0] = '\0';
     staging.raster_suppression_flag = suppress;
-    if (!suppress)
-        clear_frame();
+    if (!suppress) {
+        if (draw[0x18])
+            clear_color(draw[0x19], draw[0x1a], draw[0x1b]);
+        lock_frame();
+    }
+#ifdef HERCULES_TRACE_ENG1
+    if (trace_deltas) {
+        memcpy(trace_previous, pixels, sizeof(pixels));
+        if (fwrite(pixels, sizeof(pixels), 1, trace_deltas) != 1)
+            archive_fatal("write packet pixel trace background");
+    }
+#endif
     frame_visit_guard_init(&guard, visited, sizeof(visited) / sizeof(visited[0]));
     status = frame_walk_ac60_order_table_visit(resolve_packet, NULL, table, TITLE_ORDER_TABLE_COUNT,
                                                 &guard, consume_packet, NULL);
@@ -325,19 +464,16 @@ int cpu_video_submit(renderer_raw32 table, bool suppress)
         return 0;
     }
     if (!suppress) {
-        if (shade != 0x80) {
-            const unsigned char *row = g_host_graphics_shade_51c488[shade];
-            for (i = 0; i < sizeof(pixels); ++i)
-                pixels[i] = row[pixels[i]];
+        cpu_video_set_shade(0xff);
+#ifdef HERCULES_TRACE_ENG1
+        if (trace_deltas) {
+            trace_packet_number = UINT32_MAX;
+            trace_pixel_changes();
         }
-        if (dirty) {
-            if (present_frame && !present_frame(pixels, palette)) {
-                SDL_snprintf(error, sizeof(error), "window presentation: %s", SDL_GetError());
-                return 0;
-            }
+#endif
+        unlock_frame();
+        if (present_surface())
             ++frames;
-        }
-        dirty = false;
     }
     host_invoke_callback_zero();
     return 1;

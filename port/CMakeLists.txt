@@ -19,7 +19,7 @@ include(cmake/TitleSources.cmake)
 include(cmake/Eng1Sources.cmake)
 add_subdirectory("${HERCULES_ROOT}/renderer_contract" renderer_contract EXCLUDE_FROM_ALL)
 
-set(compat_title_units r16110)
+set(compat_title_units r16110 u0cc90)
 if(MINGW)
     list(APPEND compat_title_units u02b70 u0c1f0)
     set(compat_title_options --mingw)
@@ -70,7 +70,10 @@ set(host_compat_sources "")
 foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
         host_movie_05350.cpp host_graphics_06440.cpp
         host_sound_015d0.cpp host_music.c host_libsnd_0bf20.c audio_cleanup_dependencies.c
-        host_sound_voice_0f7c0.cpp host_warm_delivery.cpp host_input.c audio_small_helpers.c)
+        host_sound_voice_0f7c0.cpp host_warm_delivery.cpp host_input.c audio_small_helpers.c
+        host_timing_dispatch_5f20.c host_cd_timer.c host_config_readers.c cleanup_registry.c
+        host_sound_bank.cpp host_sound_channels.cpp audio_bank_release.cpp
+        host_cd_play.c mci_pause.c host_cd_resume.c)
     set(original "${HERCULES_ROOT}/src/pc/${unit}")
     set(compat "${CMAKE_CURRENT_BINARY_DIR}/compat/${unit}")
     add_custom_command(OUTPUT "${compat}"
@@ -79,7 +82,7 @@ foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
         DEPENDS "${original}" "${CMAKE_CURRENT_SOURCE_DIR}/compat/host_units.py"
         VERBATIM)
     set_source_files_properties("${compat}" PROPERTIES
-        INCLUDE_DIRECTORIES "${HERCULES_ROOT}/src/pc")
+        INCLUDE_DIRECTORIES "${HERCULES_ROOT}/src/pc;${CMAKE_CURRENT_SOURCE_DIR}")
     list(APPEND host_compat_sources "${compat}")
 endforeach()
 
@@ -134,14 +137,19 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_sfx.c"
     "${HERCULES_ROOT}/src/pc/host_sfx_storage.c"
     "${HERCULES_ROOT}/src/pc/host_sound_bank_storage.c"
+    "${HERCULES_ROOT}/src/pc/host_sound_scratch_storage.c"
     "${HERCULES_ROOT}/src/pc/host_sound_channel_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_sound_startup_storage.c"
+    "${HERCULES_ROOT}/src/pc/host_sound_startup.cpp"
+    "${HERCULES_ROOT}/src/pc/sound_bank_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_sound_decoder.c"
     "${HERCULES_ROOT}/src/pc/host_sound_decoder_tables.c"
     "${HERCULES_ROOT}/src/pc/exe_helpers.c"
     "${HERCULES_ROOT}/src/pc/host_callback_protocol.c"
     "${HERCULES_ROOT}/src/pc/host_callback_storage.c"
     "${HERCULES_ROOT}/src/pc/fatal_storage.c"
+    "${HERCULES_ROOT}/src/pc/fatal_cleanup_chain.c"
+    "${HERCULES_ROOT}/src/pc/host_normal_exit.c"
     "${HERCULES_ROOT}/src/pc/host_warm_delivery_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_input_packet_storage.c"
     "${HERCULES_ROOT}/src/pc/host_libsnd_storage.c"
@@ -152,6 +160,10 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_engine_switch.c"
     "${HERCULES_ROOT}/src/pc/host_engine_select.c"
     "${HERCULES_ROOT}/src/pc/host_engine_storage.c"
+    "${HERCULES_ROOT}/src/pc/host_engine_dispatch.c"
+    "${HERCULES_ROOT}/src/pc/host_dispatch_flag_cell_7a01fc.c"
+    "${HERCULES_ROOT}/src/pc/host_timing_cell_91c470.c"
+    "${HERCULES_ROOT}/src/pc/host_timing_cell_91c474.c"
     "${HERCULES_ROOT}/src/pc/host_engine_buffer_storage.c"
     "${HERCULES_ROOT}/src/pc/host_restart_selector.c"
     "${HERCULES_ROOT}/src/pc/host_restart_state.c"
@@ -159,6 +171,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_registry_04b10.c"
     "${HERCULES_ROOT}/src/pc/audio_gain_storage.c"
     "${HERCULES_ROOT}/src/shared/registry_storage.c"
+    "${HERCULES_ROOT}/src/shared/registry_literals.c"
     "${HERCULES_ROOT}/src/pc/host_zero_callback.c"
     "${HERCULES_ROOT}/src/pc/host_sequence.c"
     "${HERCULES_ROOT}/src/pc/host_sequence_storage.c"
@@ -180,6 +193,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_graphics_table_storage.c"
     "${HERCULES_ROOT}/src/pc/host_graphics_startup_storage.c"
     "${HERCULES_ROOT}/src/pc/graphics_lock_storage.c"
+    "${HERCULES_ROOT}/src/pc/host_color_cache.c"
     "${HERCULES_ROOT}/src/pc/graphics_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_graphics_tables.cpp"
     "${HERCULES_ROOT}/src/pc/packet_command_setters.c"
@@ -197,18 +211,21 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_arena_reset_format.c"
     "${HERCULES_ROOT}/src/pc/pool_reverse_copy.c"
     "${HERCULES_ROOT}/src/pc/interface_callbacks.c")
+target_compile_definitions(hercules_title_host_services PRIVATE DIRECTSOUND_VERSION=0x0300)
 if(MINGW)
     target_compile_options(hercules_title_host_services PRIVATE -fwrapv -fno-strict-aliasing -fsigned-char)
 endif()
 
 function(add_title_host target)
-    add_executable(${target} title_host.c asset_archive.c host_context.c audio_bank.c native_cd.c cpu_video.c window_video.c)
+    add_executable(${target} title_host.c asset_archive.c host_context.c host_clock.c native_profile.c native_rng.c
+        audio_bank.c native_cd.c cpu_video.c window_video.c)
+    target_compile_definitions(${target} PRIVATE HERCULES_CHECKOUT_ASSETS="${HERCULES_ROOT}/assets")
     if(MINGW)
         target_link_options(${target} PRIVATE -static-libgcc -static-libstdc++)
     endif()
     target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(${target} PRIVATE hercules_title hercules_title_host_services
-        hercules_renderer_contract SDL3::SDL3-shared)
+        hercules_renderer_contract SDL3::SDL3-shared winmm dsound)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "$<TARGET_FILE:SDL3::SDL3-shared>" "$<TARGET_FILE_DIR:${target}>"

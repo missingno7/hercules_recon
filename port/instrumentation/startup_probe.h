@@ -9,14 +9,17 @@
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary);
 #ifdef HERCULES_TRACE_ENG1
+#include <SDL3/SDL_scancode.h>
 void probe_report_eng1_frame_state(const ResourceCallbackContext *context, bool training);
 void probe_report_eng3_tick_state(const ResourceCallbackContext *context);
 void probe_eng1_training_controls(unsigned long tick);
 void probe_eng1_seeded_controls(unsigned long tick, unsigned long seed);
+bool probe_stage_forest_completion(ResourceCallbackContext *context);
 void probe_remember_eng1_frame(unsigned long tick);
 void probe_report_last_eng1_frame(void);
 void probe_report_audio(const void *pcm, size_t bytes);
 void probe_report_presented(const char *boundary);
+void probe_push_key(SDL_Scancode key, bool down);
 #endif
 void probe_report_frame(const char *boundary);
 void probe_report_input(unsigned long mask);

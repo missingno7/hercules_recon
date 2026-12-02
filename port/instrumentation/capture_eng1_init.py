@@ -15,7 +15,7 @@ from replay import state_hash
 
 
 def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
-            seed=None, password_level=None, pcm=False):
+            seed=None, password_level=None, advance_from_forest=False, pcm=False):
     args = [str(probe.resolve()), "--windowed" if windowed else "--headless",
             "--assets", str(assets.resolve()), "--script-walk", "--steps", str(steps)]
     if level is not None:
@@ -26,6 +26,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         args.extend(["--eng1-sweep-seed", f"0x{seed:08x}"])
     if password_level is not None:
         args.extend(["--eng1-password-level", str(password_level)])
+    if advance_from_forest:
+        args.append("--eng1-title-advance-from-forest")
     if pcm:
         args.append("--eng1-pcm")
     timeout = steps if windowed else 120 if training_ticks is not None else 30
@@ -37,6 +39,7 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
     armed = [record["eng1_traps_armed"] for record in records if "eng1_traps_armed" in record]
     missing = [record["eng1_missing"] for record in records if "eng1_missing" in record]
     calls = [record["eng1_host_call"] for record in records if "eng1_host_call" in record]
+    summary = next((record["eng1_host_call_summary"] for record in records if "eng1_host_call_summary" in record), None)
     terminal_call = next((record["eng1_terminal_host_call"] for record in records
                           if "eng1_terminal_host_call" in record), calls[-1] if calls else None)
     returns = [record["eng1_dispatch_return"] for record in records if "eng1_dispatch_return" in record]
@@ -44,6 +47,8 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
     frame_states = [record for record in records if record.get("boundary") == "eng1_frame_state"]
     level_record = next((record["eng1_probe_level"] for record in records if "eng1_probe_level" in record), None)
     selection = next((record["title_level_selection"] for record in records if "title_level_selection" in record), None)
+    progression = next((record["title_progression_fixture"] for record in records
+                        if "title_progression_fixture" in record), None)
     guard = next((record["eng1_source_guard"] for record in records if "eng1_source_guard" in record), None)
     exception = next((record["eng1_process_exception"] for record in records if "eng1_process_exception" in record), None)
     reads = []
@@ -60,9 +65,12 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         raise ValueError("TITLE handoff state is inconsistent with the n4 encoder")
     if level is not None and (seed is None or armed) and (level_record is None or level_record["forced"] != level):
         raise ValueError("ENG1 probe did not publish the requested level fixture")
+    expected_level = 5 if advance_from_forest else password_level or 1
     if seed is not None and armed and not level_record and (
-            selection is None or selection["level"] != (password_level or 1)):
+            selection is None or selection["level"] != expected_level):
         raise ValueError("TITLE reached an unexpected level")
+    if advance_from_forest and armed and progression != {"phase": 0x29, "previous_level": 3}:
+        raise ValueError("TITLE Forest progression fixture was not staged at phase 0x29")
     boundary = None
     if missing:
         if len(missing) != 1 or missing[0]["status"] != status or missing[0]["first_reach_order"] != 1 or frames:
@@ -115,9 +123,14 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
         # Retain exact call order for the init diagnostic and a compact count
         # plus digest for the much longer gameplay tape. Stops retain their caller.
         del result["engine_host_calls"]
-        result["engine_host_call_counts"] = dict(sorted(Counter(call["slot"] for call in calls).items()))
         encoded_calls = json.dumps(calls, sort_keys=True, separators=(",", ":")).encode("ascii")
-        result["engine_host_call_sha256"] = hashlib.sha256(encoded_calls).hexdigest()
+        if summary:
+            result["engine_host_call_counts"] = dict(summary["counts"])
+            result["engine_host_call_sequence_fnv1a64"] = summary["ordered_slot_fnv1a64"]
+            result["engine_host_call_sample_sha256"] = hashlib.sha256(encoded_calls).hexdigest()
+        else:
+            result["engine_host_call_counts"] = dict(sorted(Counter(call["slot"] for call in calls).items()))
+            result["engine_host_call_sha256"] = hashlib.sha256(encoded_calls).hexdigest()
         result["training_states"] = states
         result["training_frames"] = [record for record in records
                                      if record.get("frame_boundary", "").startswith("eng1_tick_")]
@@ -127,7 +140,14 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
                                          if record.get("event", {}).get("site") == "input.script_key"]
         checkpoints = [] if seed is not None else sorted(
             {30, 60, 120, 300, training_ticks} & set(range(1, len(states) + 1)))
-        labels = [f"eng1_tick_{tick}" for tick in checkpoints]
+        suppressed = [record["eng1_checkpoint_suppressed"] for record in records
+                      if "eng1_checkpoint_suppressed" in record]
+        if suppressed and (not windowed or len(suppressed) != len(set(suppressed)) or
+                           not set(suppressed).issubset(checkpoints)):
+            raise ValueError("unexpected flagged ENG1 checkpoint")
+        if windowed:
+            result["suppressed_checkpoints"] = suppressed
+        labels = [f"eng1_tick_{tick}" for tick in checkpoints if tick not in suppressed]
         if ([record["frame_boundary"] for record in result["training_frames"]] != labels or
                 [record["window_boundary"] for record in result["training_windows"]] != (labels if windowed else [])):
             raise ValueError("ENG1 Training capture checkpoints disagree with the completed tick prefix")
@@ -139,6 +159,7 @@ def capture(probe, assets, steps, windowed, level=None, training_ticks=None, *,
             if status == 0 and training_ticks >= 3000 and sampled & 0xf8f0 != 0xf8f0:
                 raise ValueError(f"seeded input did not reach all nine controls: sampled 0x{sampled:04x}")
             result.update(seed=f"0x{seed:08x}", title_selection=selection,
+                          title_progression_fixture=progression,
                           sampled_button_mask=f"0x{sampled:04x}",
                           slot_observation="first call per slot with a terminal caller")
             result["last_good_frame"] = next((record for record in records
@@ -182,15 +203,29 @@ def compare_window_frames(frames, windows, directory):
 
 
 def capture_pair(probe, assets, steps, windowed, output, level=None, training_ticks=None, *,
-                 seed=None, password_level=None, pcm=False):
+                 seed=None, password_level=None, advance_from_forest=False, pcm=False):
     output = output.resolve()
     if not output.is_relative_to(OUTPUT_ROOT):
         raise ValueError(f"output must be under {OUTPUT_ROOT}")
     runs = [capture(probe, assets, steps, windowed, level, training_ticks,
-                    seed=seed, password_level=password_level, pcm=pcm) for _ in range(2)]
-    if runs[0] != runs[1]:
+                    seed=seed, password_level=password_level, advance_from_forest=advance_from_forest,
+                    pcm=pcm) for _ in range(2)]
+    identical = runs[0] == runs[1]
+    if not identical and not windowed:
         raise ValueError("ordered ENG1 prefix differs between runs")
-    result = {"mode": "windowed" if windowed else "headless", "identical_runs": len(runs), **runs[0]}
+    result = {"mode": "windowed" if windowed else "headless", "identical_runs": 2 if identical else 1, **runs[0]}
+    if not identical:
+        # A real-time repeat can catch up on different steps. Verify and
+        # retain its own checkpoints and input tape as an independent receipt.
+        repeat = output.parent / "repeat" / output.name
+        write_capture({"mode": "windowed", "identical_runs": 1, **runs[1]}, repeat, training_ticks, seed, pcm)
+        result["repeat_capture"] = repeat.relative_to(output.parent).as_posix()
+    return write_capture(result, output, training_ticks, seed, pcm)
+
+
+def write_capture(result, output, training_ticks, seed, pcm):
+    output.parent.mkdir(exist_ok=True, parents=True)
+    windowed = result["mode"] == "windowed"
     frame = result.pop("frame")
     frame_state = result.pop("frame_state")
     if frame:

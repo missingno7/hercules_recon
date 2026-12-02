@@ -5,7 +5,9 @@
 #include <dbghelp.h>
 
 #include <stdbool.h>
+#include <inttypes.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -25,6 +27,8 @@ static HANDLE process;
 static bool symbols_ready;
 static Eng1StopObserver stop_observer;
 static bool reported_slots[250];
+static unsigned long slot_counts[250];
+static uint64_t slot_sequence = UINT64_C(14695981039346656037);
 static unsigned int last_slot;
 static uintptr_t last_return_address;
 
@@ -45,6 +49,54 @@ __declspec(dllexport) bool __cdecl eng1_diag_training_state(Eng1TrainingState *s
         actor->hits, g_player_cruise_707e8, g_camera_x_70ca0
     };
     return true;
+}
+
+static void trace_actor(const char *pool, unsigned int id, const void *object,
+                        unsigned int kind, long x, long y, long z, unsigned long flags)
+{
+    const unsigned char *prefix = (const unsigned char *)object;
+    unsigned short sprite, state, cell;
+    short screen[3];
+    unsigned long render_flags;
+    if (!kind || (x >> 16) < g_camera_x_70ca0 - 400 || (x >> 16) > g_camera_x_70ca0 + 500)
+        return;
+    /* Common sprite prefix read by ENG1 03CD0. It fits in all three pools. */
+    memcpy(screen, prefix + 0x0c, sizeof(screen));
+    memcpy(&sprite, prefix + offsetof(Actor, sprite), sizeof(sprite));
+    memcpy(&state, prefix + offsetof(Actor, state), sizeof(state));
+    memcpy(&render_flags, prefix + offsetof(Actor, render_flags), sizeof(render_flags));
+    memcpy(&cell, prefix + 0x46, sizeof(cell));
+    fprintf(stderr, "oracle actor %s %u kind=%04x xyz=%ld,%ld,%ld flags=%08lx sprite=%u"
+                    " screen=%hd,%hd,%hd state=%u resource=%u mode=%u cell=%04x render=%08lx\n",
+            pool, id, kind, x, y, z, flags, (unsigned)sprite, screen[0], screen[1], screen[2],
+            (unsigned)state, (unsigned)prefix[0x22], (unsigned)prefix[0x23], (unsigned)cell, render_flags);
+}
+
+__declspec(dllexport) void __cdecl eng1_diag_trace_actors(unsigned long tick)
+{
+    fprintf(stderr, "oracle actors tick=%lu camera_x=%ld\n", tick, g_camera_x_70ca0);
+    for (unsigned int i = g_configuration_word_71378; i < g_configuration_word_713a8; ++i) {
+        const Actor *actor = &g_normal_actor_pool[i];
+        trace_actor("normal", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
+    }
+    for (unsigned int i = g_configuration_word_713aa; i < g_configuration_word_713a0; ++i) {
+        const MiddleActor *actor = &g_middle_actor_pool[i];
+        trace_actor("middle", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
+    }
+    for (unsigned int i = g_configuration_word_7138c; i < g_configuration_word_713b6; ++i) {
+        const AltActor *actor = &g_alternate_actor_pool[i];
+        trace_actor("alternate", i, actor, actor->kind, actor->x, actor->y, actor->z, actor->flags);
+    }
+    if (g_kind_info[0].owner) {
+        const ForestRecord *rows = (const ForestRecord *)g_kind_info[0].owner + 1;
+        for (long i = 0; i < g_kind_info[0].count; ++i) {
+            const ForestRecord *r = &rows[i];
+            if ((r->kind & 0x7000) == 0x2000 && (r->x >> 16) >= g_camera_x_70ca0 - 400 &&
+                (r->x >> 16) <= g_camera_x_70ca0 + 500)
+                fprintf(stderr, "oracle placement %ld kind=%04x xyz=%ld,%ld,%ld flags=%04x state=%04x\n",
+                        i, (unsigned)r->kind, r->x, r->y, r->z, (unsigned)r->flags, (unsigned)r->state);
+        }
+    }
 }
 #endif
 
@@ -256,6 +308,8 @@ __declspec(dllexport) void __cdecl eng1_diag_log_slot(unsigned int slot, const v
 {
     last_slot = slot;
     last_return_address = (uintptr_t)return_address;
+    ++slot_counts[slot];
+    slot_sequence = (slot_sequence ^ slot) * UINT64_C(1099511628211);
     if (!stop_observer || !reported_slots[slot]) {
         reported_slots[slot] = true;
         report_slot("eng1_host_call", slot, last_return_address);
@@ -264,6 +318,18 @@ __declspec(dllexport) void __cdecl eng1_diag_log_slot(unsigned int slot, const v
 
 __declspec(dllexport) void __cdecl eng1_diag_report_terminal_slot(void)
 {
-    if (last_return_address)
+    if (last_return_address) {
         report_slot("eng1_terminal_host_call", last_slot, last_return_address);
+        if (stop_observer) {
+            bool comma = false;
+            printf("{\"eng1_host_call_summary\":{\"ordered_slot_fnv1a64\":\"%016" PRIx64 "\",\"counts\":[", slot_sequence);
+            for (unsigned int slot = 0; slot < 250; ++slot) {
+                if (!slot_counts[slot])
+                    continue;
+                printf("%s[%u,%lu]", comma ? "," : "", slot, slot_counts[slot]);
+                comma = true;
+            }
+            puts("]}}");
+        }
+    }
 }

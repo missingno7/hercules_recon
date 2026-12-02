@@ -8,6 +8,13 @@ enum { cpu_video_width = 320, cpu_video_height = 240 };
 
 void cpu_video_initialize(void);
 void cpu_video_set_presenter(bool (*present)(const unsigned char *, const unsigned char *));
+void cpu_video_repaint(void);
+#ifdef HERCULES_TRACE_BOOT
+void cpu_video_enable_event_trace(void);
+#endif
+#ifdef HERCULES_TRACE_ENG1
+void cpu_video_trace_packets(bool enable);
+#endif
 bool cpu_video_add_region(void *base, renderer_u32 length);
 int cpu_video_submit(renderer_raw32 table, bool suppress);
 const unsigned char *cpu_video_pixels(void);
