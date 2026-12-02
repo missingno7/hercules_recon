@@ -1,0 +1,239 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x171bb",
+      "field_rva": "0x171bc",
+      "target_rva": "0x41d20",
+      "bytes": "bf201d0410",
+      "text": "mov edi, 0x10041d20",
+      "memory_widths": []
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/startup_hud_storage.c",
+  "symbol": "_g_eng3_41d20",
+  "rva": "0x41d20",
+  "bytes": 24,
+  "ctype": "long",
+  "semantics": "Native171b6 sets ecx6,171bb edi41d20,171c5 rep stosd: exactly six DWORD writes24 bytes. Existing PC long-array declaration. Loader-zero accessed extent, no extra capacity/padding.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010094",
+      "stop": [
+        {
+          "name": "_g_eng3_41d20",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939284,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_171a0",
+            "probe_image_rva": "0x0001000a",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 890
+          },
+          "access": "write",
+          "symbol_offset": 16,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\067\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-tsdak7ls\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\81_hud_reset_words\\inputs\\startup_hud_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_41c70": 2,
+      "_g_eng3_41d20": 24
+    },
+    "object_sha256": "ae95429946620b822f623624cf3bdadcdb0dfb360914438e480c26c4b7407f0f"
+  },
+  "native_reset": {
+    "scope": "Independent original112-byte reset function including literal6 and REP STOSD, not compiler-generated candidate evidence.",
+    "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "instructions": [
+      {
+        "rva": "0x171a0",
+        "bytes": "b9b9000000",
+        "text": "mov ecx, 0xb9"
+      },
+      {
+        "rva": "0x171a5",
+        "bytes": "57",
+        "text": "push edi"
+      },
+      {
+        "rva": "0x171a6",
+        "bytes": "66890d12010410",
+        "text": "mov word ptr [0x10040112], cx"
+      },
+      {
+        "rva": "0x171ad",
+        "bytes": "66890d701c0410",
+        "text": "mov word ptr [0x10041c70], cx"
+      },
+      {
+        "rva": "0x171b4",
+        "bytes": "33c0",
+        "text": "xor eax, eax"
+      },
+      {
+        "rva": "0x171b6",
+        "bytes": "b906000000",
+        "text": "mov ecx, 6"
+      },
+      {
+        "rva": "0x171bb",
+        "bytes": "bf201d0410",
+        "text": "mov edi, 0x10041d20"
+      },
+      {
+        "rva": "0x171c0",
+        "bytes": "ba7d000000",
+        "text": "mov edx, 0x7d"
+      },
+      {
+        "rva": "0x171c5",
+        "bytes": "f3ab",
+        "text": "rep stosd dword ptr es:[edi], eax"
+      },
+      {
+        "rva": "0x171c7",
+        "bytes": "66a31a010410",
+        "text": "mov word ptr [0x1004011a], ax"
+      },
+      {
+        "rva": "0x171cd",
+        "bytes": "66891510010410",
+        "text": "mov word ptr [0x10040110], dx"
+      },
+      {
+        "rva": "0x171d4",
+        "bytes": "6689156e1c0410",
+        "text": "mov word ptr [0x10041c6e], dx"
+      },
+      {
+        "rva": "0x171db",
+        "bytes": "66a3fc1c0410",
+        "text": "mov word ptr [0x10041cfc], ax"
+      },
+      {
+        "rva": "0x171e1",
+        "bytes": "66a3fe1c0410",
+        "text": "mov word ptr [0x10041cfe], ax"
+      },
+      {
+        "rva": "0x171e7",
+        "bytes": "66a36c1c0410",
+        "text": "mov word ptr [0x10041c6c], ax"
+      },
+      {
+        "rva": "0x171ed",
+        "bytes": "66c705001d04106400",
+        "text": "mov word ptr [0x10041d00], 0x64"
+      },
+      {
+        "rva": "0x171f6",
+        "bytes": "a340810310",
+        "text": "mov dword ptr [0x10038140], eax"
+      },
+      {
+        "rva": "0x171fb",
+        "bytes": "66a3721c0410",
+        "text": "mov word ptr [0x10041c72], ax"
+      },
+      {
+        "rva": "0x17201",
+        "bytes": "5f",
+        "text": "pop edi"
+      },
+      {
+        "rva": "0x17202",
+        "bytes": "c3",
+        "text": "ret "
+      },
+      {
+        "rva": "0x17203",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17204",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17205",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17206",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17207",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17208",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x17209",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720a",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720b",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720c",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720d",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720e",
+        "bytes": "90",
+        "text": "nop "
+      },
+      {
+        "rva": "0x1720f",
+        "bytes": "90",
+        "text": "nop "
+      }
+    ]
+  }
+}

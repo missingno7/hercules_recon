@@ -1,0 +1,224 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1a5dd",
+      "field_rva": "0x1a5de",
+      "target_rva": "0x4064c",
+      "bytes": "a34c060410",
+      "text": "mov dword ptr [0x1004064c], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1afbe",
+      "field_rva": "0x1afc0",
+      "target_rva": "0x40650",
+      "bytes": "890d50060410",
+      "text": "mov dword ptr [0x10040650], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c5f2",
+      "field_rva": "0x1c5f4",
+      "target_rva": "0x40648",
+      "bytes": "8b0d48060410",
+      "text": "mov ecx, dword ptr [0x10040648]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c626",
+      "field_rva": "0x1c628",
+      "target_rva": "0x40648",
+      "bytes": "8b0d48060410",
+      "text": "mov ecx, dword ptr [0x10040648]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c639",
+      "field_rva": "0x1c63a",
+      "target_rva": "0x40648",
+      "bytes": "a148060410",
+      "text": "mov eax, dword ptr [0x10040648]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c640",
+      "field_rva": "0x1c641",
+      "target_rva": "0x40648",
+      "bytes": "a348060410",
+      "text": "mov dword ptr [0x10040648], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c64a",
+      "field_rva": "0x1c64c",
+      "target_rva": "0x40648",
+      "bytes": "8b0d48060410",
+      "text": "mov ecx, dword ptr [0x10040648]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1c655",
+      "field_rva": "0x1c657",
+      "target_rva": "0x40648",
+      "bytes": "890d48060410",
+      "text": "mov dword ptr [0x10040648], ecx",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x20460",
+      "field_rva": "0x20461",
+      "target_rva": "0x4064c",
+      "bytes": "a14c060410",
+      "text": "mov eax, dword ptr [0x1004064c]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x23f34",
+      "field_rva": "0x23f36",
+      "target_rva": "0x40650",
+      "bytes": "8b1550060410",
+      "text": "mov edx, dword ptr [0x10040650]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "native_indirect_call": [
+    {
+      "rva": "0x20460",
+      "bytes": "a14c060410",
+      "text": "mov eax, dword ptr [0x1004064c]"
+    },
+    {
+      "rva": "0x20465",
+      "bytes": "33f6",
+      "text": "xor esi, esi"
+    },
+    {
+      "rva": "0x20467",
+      "bytes": "3bc6",
+      "text": "cmp eax, esi"
+    },
+    {
+      "rva": "0x20469",
+      "bytes": "7402",
+      "text": "je 0x2046d"
+    },
+    {
+      "rva": "0x2046b",
+      "bytes": "ffd0",
+      "text": "call eax"
+    },
+    {
+      "rva": "0x2046d",
+      "bytes": "a1a4070410",
+      "text": "mov eax, dword ptr [0x100407a4]"
+    }
+  ],
+  "source": "src/eng3/startup_callback_storage.c",
+  "symbol": "_g_eng3_after_draw_4064c",
+  "rva": "0x4064c",
+  "bytes": 4,
+  "ctype": "void (*)(void)",
+  "semantics": "One callback pointer copied from the original per-level after_draw_10 field; loaded, tested for zero, then indirectly called with no arguments. No callback implementation, table, function address or capacity invented.",
+  "loader_zero": {
+    "section": ".data",
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0,
+    "path": "Wholly inside writable loader-zero virtual tail; no initial file payload, overlapping HIGHLOW write, TLS or load-config path."
+  },
+  "layout": "Independent four-byte current pool pointer at40648; independent map descriptor starts40650. Two exact original HIGHLOW references into the four-byte callback holder, no reference to an interior element.",
+  "psx_scope": "No PSX variable identity established. Existing PC declarations and independently decoded native indirect call establish the function-pointer ABI.",
+  "source_sha256": {
+    "src/eng3/handlers_16240.cpp": "aee16b6f920b637f0f1f9e2f359e4a74bd71a91fd43aed1c0f55804a94c07393",
+    "src/eng3/track_unit_20010.cpp": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6"
+  },
+  "native_first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe10100ab",
+      "stop": [
+        {
+          "name": "_g_eng3_after_draw_4064c",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939307,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1a560",
+            "probe_image_rva": "0x0001268d",
+            "source": "D:\\Prog\\hercules_recon\\src\\eng3\\handlers_16240.cpp",
+            "line": 2927
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\024\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-y7q4km3h\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\40_after_draw_callback\\inputs\\startup_callback_storage.c"
+    ],
+    "COMMON_bytes": 4,
+    "object_sha256": "2c2124cb4c81355bb95c930b718079b7352c1813d6874eb2228c2fdeb60714eb"
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe10100ab",
+      "stop": [
+        {
+          "name": "_g_eng3_after_draw_4064c",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939307,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1a560",
+            "probe_image_rva": "0x0001268d",
+            "source": "D:\\Prog\\hercules_recon\\src\\eng3\\handlers_16240.cpp",
+            "line": 2927
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\024\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ]
+}

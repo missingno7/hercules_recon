@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "module": "ENG3.DLL",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "symbol": "_g_eng3_3fb80",
+  "source": "src/eng3/startup_state_storage.c",
+  "rva": "0x3fb80",
+  "bytes": 1,
+  "ctype": "unsigned char",
+  "semantics": "First-start/restart flag: native initializer clears the byte; the restart path compares it to zero before the screen callback, then sets it to one. The state-selector DWORD remains independent.",
+  "extent": "Exact single-byte observed flag; no padding or surrounding allocation extent claimed.",
+  "native_references": [
+    {
+      "instruction_rva": "0x1ac7d",
+      "field_rva": "0x1ac7f",
+      "target_rva": "0x3fb80",
+      "operand": 0,
+      "width": 1,
+      "size": 6,
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x1003fb80], bl",
+      "bytes": "881d80fb0310",
+      "sha256": "1cf3cdbc22bd18f80f88867ff93d936edaf8b40bbd2edeaeae758c733292c27d",
+      "indexed": false
+    },
+    {
+      "instruction_rva": "0x1acc2",
+      "field_rva": "0x1acc4",
+      "target_rva": "0x3fb80",
+      "operand": 0,
+      "width": 1,
+      "size": 6,
+      "mnemonic": "cmp",
+      "operands": "byte ptr [0x1003fb80], bl",
+      "bytes": "381d80fb0310",
+      "sha256": "17ff8f11bf837ba753731332d6a8545483a18181706f3c311d8d8dce3715e2ad",
+      "indexed": false
+    },
+    {
+      "instruction_rva": "0x1acd9",
+      "field_rva": "0x1acdb",
+      "target_rva": "0x3fb80",
+      "operand": 0,
+      "width": 1,
+      "size": 7,
+      "mnemonic": "mov",
+      "operands": "byte ptr [0x1003fb80], 1",
+      "bytes": "c60580fb031001",
+      "sha256": "aa2b613de451d34dff76e09987320d9513efd2baa5877dfc9afabcc40096c083",
+      "indexed": false
+    }
+  ],
+  "all_highlow_fields": [
+    "0x1ac7f",
+    "0x1acc4",
+    "0x1acdb"
+  ],
+  "loader_zero": {
+    "section": ".data",
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "characteristics": "0xc0000040",
+    "data_directories": [
+      {
+        "name": "IMAGE_DIRECTORY_ENTRY_EXPORT",
+        "rva": "0x32b70",
+        "size": 76
+      },
+      {
+        "name": "IMAGE_DIRECTORY_ENTRY_IMPORT",
+        "rva": "0x45000",
+        "size": 40
+      },
+      {
+        "name": "IMAGE_DIRECTORY_ENTRY_BASERELOC",
+        "rva": "0x46000",
+        "size": 14380
+      },
+      {
+        "name": "IMAGE_DIRECTORY_ENTRY_IAT",
+        "rva": "0x450fc",
+        "size": 212
+      }
+    ],
+    "overlapping_fixups": [],
+    "path": "Writable non-executable PE .data virtual tail. Cell is wholly beyond file-backed bytes and is zero-filled by the loader. No TLS/load-config directory or overlapping relocation/directory initializes it."
+  },
+  "layout_neighbors": [
+    {
+      "rva": "0x3fb84",
+      "symbol": "_g_eng3_3fb84",
+      "bytes": 4,
+      "owner": "same startup unit, independent DWORD"
+    }
+  ],
+  "existing_consumer": {
+    "source": "src/eng3/handlers_16240.cpp",
+    "sha256": "aee16b6f920b637f0f1f9e2f359e4a74bd71a91fd43aed1c0f55804a94c07393",
+    "declaration": "extern unsigned char g_eng3_3fb80;"
+  },
+  "psx_scope": "No PSX identity established; native byte widths and the existing PC unsigned-char declaration determine the type.",
+  "native_first_reach": {
+    "name": "_g_eng3_3fb80",
+    "kind": "data",
+    "first_reach_order": 84,
+    "status": 3774939251,
+    "module": "eng3",
+    "caller": {
+      "name": "eng3_1abb0",
+      "probe_image_rva": "0x0001282f",
+      "source": "D:\\Prog\\hercules_recon\\src\\eng3\\handlers_16240.cpp",
+      "line": 3086
+    },
+    "access": "write",
+    "symbol_offset": 0,
+    "tick": 1,
+    "probe": "271-ece28235f9f2",
+    "scenario": "sweep_level_02",
+    "first_observed_utc": "2026-12-01T22:57:29+00:00",
+    "completed_training_ticks": 0
+  },
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-svmskykf\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\05_restart_flag\\inputs\\startup_state_storage.c"
+    ],
+    "object_sha256": "9ac49c4c0098f73eca1c9b4dfba85f0943968506fa868617cfd2a3ff58cc3514",
+    "new_common_bytes": 1,
+    "old_common_bytes_preserved": 4
+  },
+  "scope": "Typed storage recovery only; no new function, matching row, complete tick or original allocation-end claim."
+}
