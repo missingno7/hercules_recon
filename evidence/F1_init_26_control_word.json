@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source_sha256": "67466598f68752c5fbb8786fd7027e72e0b62d1908d6ba23685663b58d96d0ad",
+  "folder": "26_control_word",
+  "source": "src/eng1/loader_zero_cells_3.c",
+  "consumer": "src/eng1/control_unit_2c030.c",
+  "symbol": "_g_eng1_control_70f0c",
+  "rva": "0x70f0c",
+  "size": 2,
+  "layout": "Existing unsigned short control selector; loader_zero_cells_3.c owns this scalar and independent unsigned short70efe.",
+  "extent": "Native WORD reads and a WORD store at70f0c establish exactly two bytes. Neighbor selector70f0e and following70f10 storage are excluded.",
+  "ownership": "Select the unchanged two-scalar original-backed provider; no duplicate data definition.",
+  "end_exclusive": "0x70f0e",
+  "initialization": "Loader-zero .data virtual tail. Existing uninitialized C definitions preserve this state.",
+  "native_absolute_instructions": [
+    {
+      "rva": "0x2ce3f",
+      "bytes": "66a10c0f0710",
+      "mnemonic": "mov",
+      "operands": "ax, word ptr [0x10070f0c]"
+    },
+    {
+      "rva": "0x2d09f",
+      "bytes": "6689150c0f0710",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x10070f0c], dx"
+    },
+    {
+      "rva": "0x2d0d3",
+      "bytes": "66a10c0f0710",
+      "mnemonic": "mov",
+      "operands": "ax, word ptr [0x10070f0c]"
+    },
+    {
+      "rva": "0x3ca52",
+      "bytes": "66a10c0f0710",
+      "mnemonic": "mov",
+      "operands": "ax, word ptr [0x10070f0c]"
+    },
+    {
+      "rva": "0x3edd3",
+      "bytes": "663b0d0c0f0710",
+      "mnemonic": "cmp",
+      "operands": "cx, word ptr [0x10070f0c]"
+    }
+  ],
+  "every_native_relocation": [
+    {
+      "rva": "0x2ce41",
+      "target": "0x70f0c"
+    },
+    {
+      "rva": "0x2d0a2",
+      "target": "0x70f0c"
+    },
+    {
+      "rva": "0x2d0d5",
+      "target": "0x70f0c"
+    },
+    {
+      "rva": "0x3ca54",
+      "target": "0x70f0c"
+    },
+    {
+      "rva": "0x3edd6",
+      "target": "0x70f0c"
+    }
+  ],
+  "native_argument_accesses": [],
+  "every_source_reference": [
+    {
+      "source": "src/eng1/control_unit_2c030.c",
+      "accesses": [
+        {
+          "line": 158,
+          "text": "extern unsigned short g_eng1_control_70f0c;"
+        },
+        {
+          "line": 431,
+          "text": "switch (g_eng1_control_70f0c) {"
+        },
+        {
+          "line": 437,
+          "text": "if (g_eng1_control_70f0e > g_eng1_control_lookup_words_5c3b8[g_eng1_control_70f0c]) {"
+        },
+        {
+          "line": 438,
+          "text": "title_0c4d0(g_eng1_control_lookup_words_5c3b8[12 + g_eng1_control_70f0c]);"
+        },
+        {
+          "line": 493,
+          "text": "title_0c4d0(g_eng1_control_lookup_words_5c3b8[12 + g_eng1_control_70f0c]);"
+        },
+        {
+          "line": 519,
+          "text": "g_eng1_control_70f0c = eng1_native_code_target_0041fd0(*g_collision_context);"
+        },
+        {
+          "line": 524,
+          "text": "if (g_eng1_control_70f0c != g_eng1_control_70eea &&"
+        },
+        {
+          "line": 525,
+          "text": "g_eng1_control_70f0c != g_eng1_control_70ef2)"
+        },
+        {
+          "line": 526,
+          "text": "eng1_native_dep_002d3f0(actor, g_eng1_control_70f0c);"
+        }
+      ]
+    },
+    {
+      "source": "src/eng1/loader_zero_cells_3.c",
+      "accesses": [
+        {
+          "line": 2,
+          "text": "unsigned short g_eng1_control_70f0c;"
+        }
+      ]
+    },
+    {
+      "source": "src/eng1/player_scene_3a040.c",
+      "accesses": [
+        {
+          "line": 1676,
+          "text": "extern unsigned short g_eng1_control_70f0c;"
+        },
+        {
+          "line": 1878,
+          "text": "switch (g_eng1_control_70f0c) {"
+        }
+      ]
+    }
+  ],
+  "new_functions": 0,
+  "new_storage_bytes": 0,
+  "original_executed": false
+}

@@ -94,4 +94,79 @@ MiddleActorView *spawn_middle_277e0(unsigned long a1, unsigned long a2, unsigned
     }
     return p;
 }
+
+/* ENG1 0x27720 precedes the coordinate factory in the native middle-pool
+ * family. NStype/SPtype agree on Xdir/Ydir, Trigger and the saved positions;
+ * all offsets below are independently present in the PC instructions. */
+typedef struct MiddleWorklistRecord {
+    long x, y, z;
+    unsigned short flags, state, kind, unknown_12;
+} MiddleWorklistRecord;
+typedef struct MiddleKindOwner {
+    unsigned char *owner;
+    long count;
+} MiddleKindOwner;
+typedef struct MiddleWorklistActor {
+    long x, y, z;
+    unsigned char unknown_00c[0x16];
+    unsigned char category;
+    unsigned char unknown_023[0x0b];
+    unsigned short kind;
+    unsigned char unknown_030[8];
+    unsigned short profile;
+    unsigned char unknown_03a[0x1a];
+    unsigned long render_flags;
+    long record_offset;
+    unsigned char unknown_05c[8];
+    unsigned long asset;
+    unsigned char unknown_068[0x2c];
+    unsigned char direction_x, direction_y;
+    unsigned char unknown_096[6];
+    long saved_x, saved_y, saved_z;
+} MiddleWorklistActor;
+extern MiddleKindOwner g_kind_info[];
+typedef void (__cdecl *MiddleWorklistAction)(void *);
+extern MiddleWorklistAction *g_configuration_dword_7137c;
+
+MiddleWorklistActor *eng1_call_27720(MiddleWorklistRecord *record,
+                                    unsigned long group_index)
+{
+    unsigned short kind = record->kind;
+    MiddleWorklistActor *actor =
+        (MiddleWorklistActor *)allocate_middle_actor(kind);
+    long coordinate;
+    unsigned long inherited, render_flags;
+    unsigned char direction_y;
+    unsigned char *owner;
+    unsigned int asset_index;
+
+    if (actor) {
+        initialize_middle_actor(actor);
+        ((unsigned char *)record)[0x0d] |= 0x80;
+        actor->kind = kind;
+        coordinate = record->x;
+        direction_y = actor->direction_y;
+        actor->x = coordinate;
+        actor->saved_x = coordinate;
+        coordinate = record->y;
+        render_flags = actor->render_flags;
+        actor->y = coordinate;
+        actor->saved_y = coordinate;
+        coordinate = record->z;
+        inherited = direction_y & 0x20;
+        actor->z = coordinate;
+        actor->saved_z = coordinate;
+        actor->direction_x = (unsigned char)-(int)((record->flags >> 12) & 1);
+        asset_index = kind & 0xfff;
+        inherited |= actor->direction_x & 0x10;
+        actor->render_flags = render_flags | inherited;
+        owner = g_kind_info[group_index].owner;
+        actor->record_offset = (long)((unsigned long)record - (unsigned long)owner);
+        actor->profile = (unsigned short)group_index;
+        actor->category = middle_descriptors[asset_index].b6;
+        actor->asset = middle_descriptors[asset_index].d0;
+        g_configuration_dword_7137c[asset_index * 2](actor);
+    }
+    return actor;
+}
 }

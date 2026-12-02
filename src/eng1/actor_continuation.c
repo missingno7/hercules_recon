@@ -72,7 +72,7 @@ void start_spawn_phase(Actor *p)
     g_countdown=180;
     play_sound(461,0);
 }
-void tick_spawn_phase(Actor *p)
+void eng1_21aa0(Actor *p)
 {
     Actor *child;
     long offset;

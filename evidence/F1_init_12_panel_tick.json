@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "symbol": "_g_eng1_word_6ef50",
+  "source": "src/eng1/setup_shared_state.c",
+  "rva": "0x6ef50",
+  "end_exclusive": "0x6ef52",
+  "bytes": 2,
+  "initialization": "Loader-zero .data virtual tail; no explicit initializer. Native first access loads zero, decrements AX, tests low parity, stores WORD.",
+  "type": "short, matching the existing consumer declaration; only 16-bit decrement and low-bit parity are observed. No signed-order or larger allocation claim.",
+  "owner_reason": "Existing setup_shared_state.c owns the neighboring panel/setup state consumed by11fc0/12040, including6ef5c and7219c..721a6. No original TU identity claim.",
+  "every_native_reference": [
+    "0x12238",
+    "0x12242"
+  ],
+  "native_instructions": [
+    {
+      "rva": "0x12236",
+      "bytes": "66a150ef0610",
+      "mnemonic": "mov",
+      "operands": "ax, word ptr [0x1006ef50]"
+    },
+    {
+      "rva": "0x1223c",
+      "bytes": "6648",
+      "mnemonic": "dec",
+      "operands": "ax"
+    },
+    {
+      "rva": "0x1223e",
+      "bytes": "a801",
+      "mnemonic": "test",
+      "operands": "al, 1"
+    },
+    {
+      "rva": "0x12240",
+      "bytes": "66a350ef0610",
+      "mnemonic": "mov",
+      "operands": "word ptr [0x1006ef50], ax"
+    }
+  ],
+  "neighbor_references": [
+    {
+      "fixup": "0x12238",
+      "target": "0x6ef50"
+    },
+    {
+      "fixup": "0x12242",
+      "target": "0x6ef50"
+    },
+    {
+      "fixup": "0x14e5a",
+      "target": "0x6ef4c"
+    },
+    {
+      "fixup": "0x14e60",
+      "target": "0x6ef54"
+    },
+    {
+      "fixup": "0x14eeb",
+      "target": "0x6ef4c"
+    },
+    {
+      "fixup": "0x14f16",
+      "target": "0x6ef4c"
+    },
+    {
+      "fixup": "0x14f27",
+      "target": "0x6ef4c"
+    },
+    {
+      "fixup": "0x14f45",
+      "target": "0x6ef4c"
+    },
+    {
+      "fixup": "0x14f59",
+      "target": "0x6ef54"
+    }
+  ],
+  "source_census": [
+    {
+      "source": "src/eng1/level_unit_10120.c",
+      "function": "eng1_12040",
+      "operation": "--g_eng1_word_6ef50 & 1"
+    }
+  ],
+  "extent_evidence": "WORD read12236 and WORD write12240. Independent DWORDs6ef4c/6ef54 are addressed by14e30; neither gaps nor neighbors enlarge this two-byte scalar.",
+  "new_storage_bytes": 2,
+  "new_functions": 0,
+  "original_executed": false
+}

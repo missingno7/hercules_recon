@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "lane": "fa",
+  "authorization": "Integrator follow-up, 2026-12-02: canonical D01/D02 behavior correction packages",
+  "base": "fcadaad395425f23cc014bbf9ad60268366e2c68",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "rva": "0x32bd0",
+  "source": "src/eng1/cold_start_32bd0.c",
+  "base_sha256": "35ca3c3c6fddbbd6e122792d928b220703fe8639d3dfe8b53fd617f8c7477d95",
+  "candidate_sha256": "ba5e2abfe43699a00a7b59132ec773d420b8a3cbd64f79b9aa7c444118a138b4",
+  "original_instruction_receipt": "evidence/fa_d02_original_instructions_2026_12_02.json",
+  "claim": "Ordinary C behavior correction. No raw/relocated equality or whole-game fidelity claimed.",
+  "touched_unit_rows": [],
+  "affected_reconstructed_rows": [],
+  "native_experiment": "evidence/fa_d02_native_candidates_2026_12_02.json",
+  "corrections": [
+    "32ff0..33014: remainder modulo 24; IMUL 0x2AAAAAAB / SAR 2 with sign correction divides by 24, not 6.",
+    "33069..33083: capacity quotient is /24. Background 64-pixel pieces use floor; first empty segment starts at 0x52+position, width height-position in the zero-extra branch.",
+    "Final empty segment follows the loop index and rows+1; optional lower bar uses /24, subtracts its first partial piece, and 3325f..33262 terminates background loop at index 64."
+  ],
+  "native_result": "HUD-only correction reaches tick 600 and preserves TITLE menu hash; capacity 73 / position 72 now emits three 24-pixel full pieces instead of twelve. Geometry still missing in this isolated experiment.",
+  "ledger_selection_mismatch": {
+    "id": "eng1.dispatch_local_32bd0",
+    "ledger_source": "src/eng1/status_panel_32b10.c",
+    "selected_source": "src/eng1/cold_start_32bd0.c",
+    "reason": "Existing row describes a different retained implementation; immutable-source register.updates cannot refresh it using selected source. No duplicate/overlapping row or source migration is fabricated.",
+    "action": "Retain row identity and proof unchanged. Correct active source through repin, preserve all accepted peers globally, archive fresh selected-source VC5 compilation separately. Source-identity reconciliation needs the integration tool owner."
+  },
+  "remaining": "Mode-3 timer /30 versus native /60 is outside this focused HUD segment correction; no whole-function equivalence claimed."
+}

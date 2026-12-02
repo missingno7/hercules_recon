@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "scope": "Original-backed ordinary source recovery; finite modeled behavioral comparisons are separate from matching acceptance.",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source": "src/eng1/mesh_unit_2e3b0.c",
+  "candidate_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+  "source_reuse": "Completed u6 candidate reviewed afresh against original. Camera arithmetic/access helpers are explicitly inline under pinned /O2 (/Ob1), preserving low32 operations without new runtime service calls; no flags changed.",
+  "functions": [
+    {
+      "id": "eng1.dispatch_local_2ed10",
+      "rva": "0x2ed10",
+      "size": 592,
+      "span_sha256": "f06cbaa4f5797586135ae6c4395d072add938e96c3a166bedcb55f4241fa0d15",
+      "calls": [
+        {
+          "rva": "0x2edfc",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2ee04",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2ee4e",
+          "target": "0x2c760"
+        },
+        {
+          "rva": "0x2eec5",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2eecd",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2ef2b",
+          "target": "0x2c760"
+        }
+      ],
+      "semantic_observations": "Prepared offsets are captured before callbacks. Low three flag bits choose 256-byte shade bank. Winding interpolates with arithmetic shifts; nonwinding uses three signed divisions by 64 (truncate toward zero), then arithmetic shift by two. Signed byte x, signed WORD y and arithmetic high byte z; shared scratch starts at +0x40. Input lookahead is read after the projection call, including the final unused word.",
+      "ownership": "Existing src/eng1/mesh_unit_2e3b0.c: entries bracketed by 2ea50/2ef60/2f120/2ff50; existing ordinary source reused, never a new unit.",
+      "boundary": "Complete file-backed function-map span including alignment, ending at next mapped native entry."
+    },
+    {
+      "id": "eng1.dispatch_local_2f340",
+      "rva": "0x2f340",
+      "size": 1280,
+      "span_sha256": "f4be53197ceef8685c68f454719c050aba85ffb3caac2061c4f28b9d7f1ae687",
+      "calls": [
+        {
+          "rva": "0x2f463",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2f46b",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2f4b5",
+          "target": "0x2c760"
+        },
+        {
+          "rva": "0x2f574",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2f57c",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2f5c6",
+          "target": "0x2c760"
+        },
+        {
+          "rva": "0x2f6ab",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2f6b3",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2f6fb",
+          "target": "0x2c760"
+        },
+        {
+          "rva": "0x2f7bc",
+          "target": "0x2c690"
+        },
+        {
+          "rva": "0x2f7c4",
+          "target": "0x2c6e0"
+        },
+        {
+          "rva": "0x2f80c",
+          "target": "0x2c760"
+        }
+      ],
+      "semantic_observations": "Four variant/winding branches preserve signed WORD angle and radius truncation. All shading uses bank zero, irrespective of low flags. The same scratch vector is passed to all vector/project callbacks. Each vertex reads the live sine-root cell for x and z; corner coefficients and visit offsets are retained. The next packed word is read after projection.",
+      "ownership": "Existing src/eng1/mesh_unit_2e3b0.c: entries bracketed by 2ea50/2ef60/2f120/2ff50; existing ordinary source reused, never a new unit.",
+      "boundary": "Complete file-backed function-map span including alignment, ending at next mapped native entry."
+    },
+    {
+      "id": "eng1.dispatch_local_2f840",
+      "rva": "0x2f840",
+      "size": 816,
+      "span_sha256": "985fdfbb06dd42fe22a518984b016d89fbaab61a6166498353f0e16734af61b7",
+      "calls": [
+        {
+          "rva": "0x2fb43",
+          "target": "0x2c9d0"
+        },
+        {
+          "rva": "0x2fb51",
+          "target": "0x2c9f0"
+        }
+      ],
+      "semantic_observations": "Signed actor coordinate halves, signed row/layer counts and offsets, resource clamps and 16-byte mesh descriptor. Packed heading delta is sign extended from 12 bits. Arithmetic is x86 low32 before arithmetic shifts. Transform stores are in native order. Angle 1 maps to zero. The focal cell is reloaded after the screen-center callback.",
+      "ownership": "Existing src/eng1/mesh_unit_2e3b0.c: entries bracketed by 2ea50/2ef60/2f120/2ff50; existing ordinary source reused, never a new unit.",
+      "boundary": "Complete file-backed function-map span including alignment, ending at next mapped native entry."
+    },
+    {
+      "id": "eng1.dispatch_local_2fb70",
+      "rva": "0x2fb70",
+      "size": 992,
+      "span_sha256": "ea434f89ed0a3b4b7152ce2f41d1e41ddfa13884e3bed647d30f32b9e0357477",
+      "calls": [
+        {
+          "rva": "0x2fbac",
+          "target": "0x20ea0"
+        }
+      ],
+      "semantic_observations": "Prior y then prior x stores precede bounds callback. Signed byte bounds id and iteration count; actor root and x reloaded after bounds service. X-lock bit 0x100 is cached before the loop; other flag reads and signed loop-count reloads retain native timing. Thresholds scan unsigned WORD magnitudes. Wrapping is 12-bit around 0x80; z uses the quirk step & (iteration > 0) to skip y. Bounds results remain uninitialized until the modeled/native service writes them; no invented fallback.",
+      "ownership": "Existing src/eng1/mesh_unit_2e3b0.c: entries bracketed by 2ea50/2ef60/2f120/2ff50; existing ordinary source reused, never a new unit.",
+      "boundary": "Complete file-backed function-map span including alignment, ending at next mapped native entry."
+    }
+  ],
+  "incoming_calls": [
+    {
+      "owner_rva": "0x1f320",
+      "call_rva": "0x1f646",
+      "target_rva": "0x2f840"
+    },
+    {
+      "owner_rva": "0x1f320",
+      "call_rva": "0x1f64b",
+      "target_rva": "0x2fb70"
+    },
+    {
+      "owner_rva": "0x20300",
+      "call_rva": "0x2052e",
+      "target_rva": "0x2fb70"
+    },
+    {
+      "owner_rva": "0x20300",
+      "call_rva": "0x20533",
+      "target_rva": "0x2f840"
+    },
+    {
+      "owner_rva": "0x2df20",
+      "call_rva": "0x2e020",
+      "target_rva": "0x2f340"
+    },
+    {
+      "owner_rva": "0x2df20",
+      "call_rva": "0x2e065",
+      "target_rva": "0x2ed10"
+    }
+  ],
+  "cross_module_twins": [],
+  "twins_scope": "No cross-module equal masked complete span at the four starts in the existing twins index. Existing native unit and camera.c provide source, with only one active provider per symbol.",
+  "variants": [
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "81712a56d86b2c42d43e3855f61ef9be8aacda41cbb4b2c9493acc6fe81a8e41",
+      "demo_timestamp": 873198256,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/DUTCH/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "status": "different"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "6a5b6375ca06021c01af720161c70966242ff6e934bfe80a5def50a9c60b3a72",
+      "demo_timestamp": 873221774,
+      "text_identical": true,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/ENGLISH/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "identical"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "identical"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "status": "identical"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "identical"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "f35774f4b32298be1151e48de79c9b75e28cce33fcf0e39b7e518aeb2deff25f",
+      "demo_timestamp": 873200860,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/FRENCH/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "status": "different"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "1ae3baaa192105ec20b3b20f6aa00f5ddeb48a44223bd45b353ace8e95175869",
+      "demo_timestamp": 873205458,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/GERMAN/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "status": "different"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "3f729d008b936ce5a6b4113ef8544accb96f68a50ddac93199570166bce0c59b",
+      "demo_timestamp": 873208410,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/ITALIAN/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "status": "different"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "7c9d6da779ca56bedd199511b04d44b38c306c5a28397224220a93ea9bac2ef3",
+      "demo_timestamp": 873210466,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/SPANISH/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "shifted_rva": "0x2f830",
+          "status": "shifted_identical"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "module": "ENG1.DLL",
+      "demo_sha256": "98d21dd4e5ec2116b130302102968ba04a7b7012883ec9164540693e83d18005",
+      "demo_timestamp": 873215698,
+      "text_identical": false,
+      "paths": [
+        "HERCDEMO.BIN/DATA32.Z/SWEDISH/Eng1.dll"
+      ],
+      "selected": [
+        {
+          "rva": "0x2ed10",
+          "size": 592,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f340",
+          "size": 1280,
+          "status": "different"
+        },
+        {
+          "rva": "0x2f840",
+          "size": 816,
+          "shifted_rva": "0x2f830",
+          "status": "shifted_identical"
+        },
+        {
+          "rva": "0x2fb70",
+          "size": 992,
+          "status": "different"
+        }
+      ]
+    }
+  ],
+  "may1997_inputs": {
+    "work/variants/demo/extract/hercpc/HERCULES.EXE": "754ed3833343a99abf28c73ecb02e7cf50cb35c0d3b86ab206b8fd84856ba42c",
+    "work/variants/demo/extract/hercpc/SRC3.DLL": "9d998e2f212a5ef65c6fbbf1b177952db892aa84400e0db41f0cbda55b92b549"
+  },
+  "psx_types": {
+    "path": "evidence/psx_ov10_sym_types_2026_11_25.h",
+    "sha256": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908",
+    "limit": "Consulted for secondary types; PC instructions own the MeshVisit/descriptor/camera views and widths."
+  },
+  "native_data_owners": [
+    "src/eng1/resource_data.c: g_header_pointer_70d50",
+    "src/eng1/color_storage.c: g_mesh_colors_6f4e8[512]",
+    "src/eng1/camera_storage.c: camera_flags is a WORD, adjacent width at +0x12 is independent."
+  ],
+  "differential": [
+    {
+      "fixture": "fixture_2ed10.json",
+      "receipt": "differential_2ed10.json",
+      "passed": 112
+    },
+    {
+      "fixture": "fixture_2f340.json",
+      "receipt": "differential_2f340.json",
+      "passed": 112
+    },
+    {
+      "fixture": "fixture_2f840.json",
+      "receipt": "differential_2f840.json",
+      "passed": 144
+    },
+    {
+      "fixture": "fixture_2fb70.json",
+      "receipt": "differential_2fb70.json",
+      "passed": 144
+    }
+  ],
+  "limits": "No original OS module executed. Synthetic sizes do not prove native capacities. Register allocation/frame/scheduling differ; all four rows remain RECONSTRUCTED."
+}

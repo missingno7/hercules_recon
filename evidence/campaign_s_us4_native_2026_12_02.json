@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "Original retail PC operand/ordering review with finite modeled-service behavior. RECONSTRUCTED only.",
+  "head": "fcadaad395425f23cc014bbf9ad60268366e2c68",
+  "functions": [
+    {
+      "id": "eng1.call_270c0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x270c0",
+      "size": 272,
+      "source": "src/eng1/actor_pool_allocators.c",
+      "symbol": "_eng1_call_270c0",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "920eed6a01798e680955cfc14f3bf10415aaf079b5121b5716ae095caebb3b65",
+      "source_sha256": "334d39cf45ffaf886ecfd5a37ca2a6f9757481aca85d044c8f3dbe586141f8c0",
+      "observations": "Reuse reviewed normal factory in native allocator unit 26f70..271d0. Preserve initial kind across allocator/init, byte OR at record+0x0d, direction-Y snapshot after X read, render-flags snapshot after Y read, live descriptor root/kind reloads, group-owner subtraction and original callback kind."
+    },
+    {
+      "id": "eng1.actor_bounds_2a880",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2a880",
+      "size": 208,
+      "source": "src/eng1/spatial_neighbor_helpers.cpp",
+      "symbol": "_actor_bounds_2a880",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "d414b3b121bc82b26edbc5f47a6e0c596e13d0c3db8e0f4ef8905680ce02ee24",
+      "source_sha256": "0db773c862d2f17d50863ea37ff4c21b911b467e8ed6dfd8f68a32f3ce667ef5",
+      "observations": "Add u6 reviewed bounds implementation beside native consumer 2a950 in spatial_neighbor_helpers.cpp. Low-WORD mode, failure/empty extent gates, coordinate snapshots, unsigned low-WORD outputs, x-before-y-before-z stores and direction-byte reload after x stores preserve aliases."
+    },
+    {
+      "id": "eng1.447c0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x447c0",
+      "size": 1984,
+      "source": "src/eng1/actor_handlers_high.c",
+      "symbol": "_eng1_447c0",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "8c478f57fbff8092c69761e98f188af0651d051e2558228320abf312c0d47ab8",
+      "source_sha256": "570545b0afb25fec91385ce329da25188dd8e6edf8adb788a9019da4eeaf6d1f",
+      "observations": "Retain existing boss interpreter. Preserve re-entering state dispatch, command stream and child/global reloads, cursor loop/clamps, timer RNG/spawn ordering, unsigned invulnerability, signed health, damage divisions and unchecked last spawn timer store. Correct health subtraction to precede divisions as at44dc7/44dcf/44dd9."
+    },
+    {
+      "id": "eng3.0dc20",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0xdc20",
+      "size": 1024,
+      "source": "src/eng3/handlers_0dae0.c",
+      "symbol": "_eng3_0dc20",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "ac40f9202d277509420ee32d1e787c1b6609dc08f7b554ac59cae4a6fb07608f",
+      "source_sha256": "13fda9d379c650bbb9a9609361ea1041cd856ef1dceed332466090a41b787158",
+      "observations": "Add u8 reviewed four-child update beside constructor 0d7d0 and rotator0dae0. Exact state8/20 gates; live count/state/focus, signed WORD deltas, fourth-child sounds, z-before-y RNG, eight direction patterns, unconditional group release on removal."
+    }
+  ],
+  "notes": {
+    "ownership": "Historical u6/u7/u8 evidence reused; only us4 requested functions imported. No cross-module duplicate source.",
+    "twins": "ENG1 270c0/ENG3 1c9f0 are recorded masked twins; ENG3 already adapts the ENG1 allocator source. The other three starts have no recorded masked twin.",
+    "psx": "Developer NStype/SPtype support field widths; PC instructions govern control flow and accesses.",
+    "region_packet": "actor_pools packet refuses its split current ledger ownership; focused native decoding was used.",
+    "variants": "May SRC3/EXE witness spans vary; no May source code was available at this path, and retail PC remains the semantics oracle."
+  },
+  "inputs": {
+    "evidence/psx_ov10_sym_types_2026_11_25.h": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908"
+  },
+  "boss_entry_pointer": {
+    "rva": "0x6ab50",
+    "value": "0x100447c0",
+    "type": "PE HIGHLOW; frame_data.c consumes the same native callback entry"
+  }
+}

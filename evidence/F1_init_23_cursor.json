@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source_sha256": "2979abbca156c8cb0d4309803c9bcb1ceb1cfee6d931fc8714088edef74bbce3",
+  "folder": "23_cursor",
+  "source": "src/eng1/actor_handler_storage.c",
+  "consumer": "src/eng1/actor_handlers_high.c",
+  "symbol": "_g_eng1_cursor_701b8",
+  "rva": "0x701b8",
+  "size": 132,
+  "layout": "Existing Cursor has33 native32-bit cells: base pointer; five index/control cells; three step cells; twelve cubic coefficient cells; twelve position/forward-difference cells. Compile-time sizeof132 is already in its owner.",
+  "extent": "The45010 updater reads/writes Cursor.dddz at+0x80, requiring132 bytes;44740 initializes its control prefix. Native direct accesses use x/y/z and extra in this same interval. The next separately addressed70244 scalar is excluded.",
+  "ownership": "Reuse unchanged actor_handler_storage.c. It also owns native7019c DWORD and7028c DWORD; no substitute cursor or capacity is introduced.",
+  "end_exclusive": "0x7023c",
+  "initialization": "Loader-zero .data virtual tail. Existing uninitialized C definitions preserve this state.",
+  "native_absolute_instructions": [
+    {
+      "rva": "0x44722",
+      "bytes": "68b8010710",
+      "mnemonic": "push",
+      "operands": "0x100701b8"
+    },
+    {
+      "rva": "0x44b0b",
+      "bytes": "68b8010710",
+      "mnemonic": "push",
+      "operands": "0x100701b8"
+    },
+    {
+      "rva": "0x44b27",
+      "bytes": "68b8010710",
+      "mnemonic": "push",
+      "operands": "0x100701b8"
+    },
+    {
+      "rva": "0x44b4a",
+      "bytes": "8b0d1c020710",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x1007021c]"
+    },
+    {
+      "rva": "0x44b50",
+      "bytes": "a10c020710",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x1007020c]"
+    },
+    {
+      "rva": "0x44b55",
+      "bytes": "8b152c020710",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [0x1007022c]"
+    },
+    {
+      "rva": "0x44bd5",
+      "bytes": "391dcc010710",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x100701cc], ebx"
+    },
+    {
+      "rva": "0x458ed",
+      "bytes": "68b8010710",
+      "mnemonic": "push",
+      "operands": "0x100701b8"
+    }
+  ],
+  "every_native_relocation": [
+    {
+      "rva": "0x44723",
+      "target": "0x701b8"
+    },
+    {
+      "rva": "0x44b0c",
+      "target": "0x701b8"
+    },
+    {
+      "rva": "0x44b28",
+      "target": "0x701b8"
+    },
+    {
+      "rva": "0x44b4c",
+      "target": "0x7021c"
+    },
+    {
+      "rva": "0x44b51",
+      "target": "0x7020c"
+    },
+    {
+      "rva": "0x44b57",
+      "target": "0x7022c"
+    },
+    {
+      "rva": "0x44bd7",
+      "target": "0x701cc"
+    },
+    {
+      "rva": "0x458ee",
+      "target": "0x701b8"
+    }
+  ],
+  "native_argument_accesses": [
+    {
+      "rva": "0x45010",
+      "argument_tail_member": "DWORD at+0x80",
+      "instructions": [
+        {
+          "rva": "0x456f2",
+          "bytes": "899e80000000",
+          "mnemonic": "mov",
+          "operands": "dword ptr [esi + 0x80], ebx"
+        },
+        {
+          "rva": "0x4574d",
+          "bytes": "8b9680000000",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esi + 0x80]"
+        }
+      ]
+    }
+  ],
+  "every_source_reference": [
+    {
+      "source": "src/eng1/actor_handlers_high.c",
+      "accesses": [
+        {
+          "line": 1475,
+          "text": "extern Cursor g_eng1_cursor_701b8;"
+        },
+        {
+          "line": 1555,
+          "text": "while(!eng1_45010(&g_eng1_cursor_701b8)){eng1_44720();g_eng1_native_state_702a0=g_eng1_setup_dword_72014;}"
+        },
+        {
+          "line": 1557,
+          "text": "px=g_eng1_cursor_701b8.x>>16;py=g_eng1_cursor_701b8.y>>16;pz=g_eng1_cursor_701b8.z>>16;"
+        },
+        {
+          "line": 1561,
+          "text": "p->x=px<<16;p->y=py<<16;if(g_eng1_cursor_701b8.extra)p->z=pz<<16;"
+        },
+        {
+          "line": 1640,
+          "text": "init_cursor_44740(g_eng1_path_70018,20,&g_eng1_cursor_701b8,1);"
+        }
+      ]
+    },
+    {
+      "source": "src/eng1/actor_handler_storage.c",
+      "accesses": [
+        {
+          "line": 11,
+          "text": "Cursor g_eng1_cursor_701b8;"
+        }
+      ]
+    }
+  ],
+  "new_functions": 0,
+  "new_storage_bytes": 0,
+  "original_executed": false
+}

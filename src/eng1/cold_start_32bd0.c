@@ -154,7 +154,7 @@ static void draw_vertical_layout(s32 height, s32 position)
     s32 extra;
 
     span = height - 12;
-    pieces = (span + 63) / 64;
+    pieces = span / 64;
     for (index = 0; index < pieces; ++index)
         draw_33620(0x5c + index * 64, 0x1a, 0x18, 0x28,
                    0x40, 0x0d, 0);
@@ -162,7 +162,7 @@ static void draw_vertical_layout(s32 height, s32 position)
     draw_33620(0x5c + pieces * 64, 0x1a, 0x18, 0x28,
                span & 0x3f, 0x0d, 0);
 
-    rows = position / 6;
+    rows = position / 24;
     remainder = position % 24;
     for (index = 0; index < rows; ++index)
         draw_33620(0x52 + index * 24, 0x1d, 0, 0x28, 0x18, 6, 1);
@@ -170,22 +170,23 @@ static void draw_vertical_layout(s32 height, s32 position)
                remainder, 6, 1);
 
     tail = 24 - remainder;
-    extra = height / 6 - rows;
+    extra = height / 24 - rows;
     if (extra == 0) {
-        draw_33620(0x52, 0x1d, remainder, 0x30, height, 6, 1);
+        draw_33620(0x52 + position, 0x1d, remainder, 0x30, height - position, 6, 1);
     } else {
-        draw_33620(0x52, 0x1d, remainder, 0x30, tail, 6, 1);
+        draw_33620(0x52 + position, 0x1d, remainder, 0x30, tail, 6, 1);
     }
 
+    index = 0;
     if (extra > 1) {
         for (index = 0; index < extra - 1; ++index)
             draw_33620(0x52 + (rows + 1 + index) * 24,
                        0x1d, 0, 0x30, 0x18, 6, 1);
     }
 
-    span = height - 24 * (2 * rows + 1);
+    span = height - 24 * (rows + 1 + index);
     if (span > 0)
-        draw_33620(0x52 + 24 * (2 * rows + 1),
+        draw_33620(0x52 + 24 * (rows + 1 + index),
                    0x1d, 0, 0x30, span, 6, 1);
 }
 
@@ -204,10 +205,10 @@ static void draw_scaled_layout(s32 scale)
     base_y = (s32)state_word(0x1a);
     draw_33420(base_x - 20, base_y, 160, 80, 36, 16, 0);
     draw_33420(base_x + 48, base_y, 200, 80, 36, 16, 0);
-    for (index = 0; index <= 64; index += 64)
+    for (index = 0; index < 64; index += 64)
         draw_33420(base_x + index, base_y + 3, 24, 40, 64, 13, 0);
 
-    rows = scale / 6;
+    rows = scale / 24;
     remainder = scale % 24;
     for (index = 0; index < rows; ++index)
         draw_33420(base_x + index * 24, base_y + 6,
@@ -217,7 +218,7 @@ static void draw_scaled_layout(s32 scale)
     draw_33420(base_x + scale, base_y + 6,
                remainder, 48, 24 - remainder, 6, 1);
 
-    extra = (64 - scale) / 6;
+    extra = (64 - scale - (24 - remainder)) / 24;
     offset = 24 * (rows + 1);
     for (index = 0; index < extra; ++index)
         draw_33420(base_x + offset + index * 24,

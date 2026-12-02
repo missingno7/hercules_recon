@@ -53,8 +53,8 @@ extern short *g_sine_table_70f34;
 extern long g_camera_angle_x_70cd0;
 extern long g_mesh_scale_5ceb0[3];
 extern long g_mesh_cached_column_6ffb8;
-extern unsigned long *g_shade_corners_70d50;
-extern unsigned long g_shade_table_6f4e8[8][64];
+extern unsigned long *g_header_pointer_70d50;
+extern unsigned long g_mesh_colors_6f4e8[8][64];
 
 void title_0c760(void *v);
 void title_0c790(void);
@@ -382,8 +382,8 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
         column = 0;
         row = 0;
     }
-    col = g_shade_corners_70d50[visit->flags_02c >> 4];
-    shade = g_shade_table_6f4e8[visit->flags_02c & 7];
+    col = g_header_pointer_70d50[visit->flags_02c >> 4];
+    shade = g_mesh_colors_6f4e8[visit->flags_02c & 7];
     c0 = col & 0xff;
     c1 = (col >> 8) & 0xff;
     c2 = (col >> 16) & 0xff;
@@ -516,7 +516,7 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
     long w, anchor, a0, r0, top;
     short c0, c1, c2, c3, x, y, ang, d;
 
-    col = g_shade_corners_70d50[visit->flags_02c >> 4];
+    col = g_header_pointer_70d50[visit->flags_02c >> 4];
     c0 = col & 0xff;
     c1 = (col >> 8) & 0xff;
     c2 = (col >> 16) & 0xff;
@@ -539,7 +539,7 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
                 title_0c760(sv);
                 title_0c7b0();
                 top = c1 + ((x * (c0 - c1)) >> 6);
-                *(unsigned long *)&sv->vz = g_shade_table_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -556,7 +556,7 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
                 title_0c760(sv);
                 title_0c7b0();
                 top = c0 + ((x * (c1 - c0)) >> 6);
-                *(unsigned long *)&sv->vz = g_shade_table_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -577,7 +577,7 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
                 title_0c760(sv);
                 title_0c7b0();
                 top = c0 + ((x * (c1 - c0)) >> 6);
-                *(unsigned long *)&sv->vz = g_shade_table_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -594,7 +594,7 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
                 title_0c760(sv);
                 title_0c7b0();
                 top = c1 + ((x * (c0 - c1)) >> 6);
-                *(unsigned long *)&sv->vz = g_shade_table_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -602,6 +602,35 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
         }
     }
 }
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+
+/* Ordinary unsigned intermediates specify the x86 low32 arithmetic. */
+static __inline long add32(long a, long b) { return (long)((u32)a + (u32)b); }
+static __inline long sub32(long a, long b) { return (long)((u32)a - (u32)b); }
+static __inline long mul32(long a, long b) { return (long)((u32)a * (u32)b); }
+static __inline long shift32(long a, int n) { return (long)((u32)a << n); }
+static __inline long neg32(long a) { return (long)(0UL - (u32)a); }
+static __inline long actor_long(const u8 *p, int off) { return *(const long *)(p + off); }
+static __inline long actor_coord(const u8 *p, int off)
+{ return (long)(short)(actor_long(p, off) >> 16); }
+
+static __inline int camera_step(const u16 *table, long distance)
+{
+    u16 magnitude;
+    int index;
+    if (distance < 0) distance = neg32(distance);
+    magnitude = (u16)distance;
+    index = 1;
+    if (table[0] < magnitude)
+        /* Native pointer advances after every read, including the last one. */
+        while (table[index++] < magnitude) {}
+    return index - 1;
+}
+
 
 typedef struct CamActor {
     long x_000, y_004, z_008;
@@ -623,7 +652,7 @@ extern long g_camera_angle_y_70cd4;
 extern long g_camera_center_x_70cdc, g_camera_center_y_70ce0;
 extern long g_camera_focal_70ce4;
 extern unsigned char g_mode_table_value_70d00;
-extern unsigned long g_camera_flags_70d10;
+extern unsigned short g_camera_flags_70d10;
 extern short g_element_width_70d14;
 extern long g_camera_z_base_70d1c;
 extern long *g_rebuilt_row_pointers_70dcc[16];
@@ -634,79 +663,92 @@ extern MeshChild *g_header_pointer_70d58;
 void dispatch_engine_2c9d0(long x, long y);
 void dispatch_engine_2c9f0(long focal);
 
-void dispatch_local_2f840(void)
+void __cdecl dispatch_local_2f840(void)
 {
-    MeshChild *desc;
+    long actor_z, row, column, layer, row_start, packed, key;
+    long angle, initial_angle, base_x, base_y, phase, offset;
+    long sine, cosine, z_shift, x_shift, screen_x, screen_y;
+    u8 *descriptor, *row_data;
     short *trig;
-    long z, layer, row, column, start, key, packed, base, offset, phase, angle;
-    long x0, z0, s, c, turn, zs, xs, d, ox, oz;
+    short field;
+    u32 flags;
+    u8 *actor;
 
-    z = g_frame_global_734f4->z_008 >> 16;
-    column = g_frame_global_734f4->y_004 >> 16;
-    offset = 0;
-    layer = ((short)z + 0x40) >> 7;
+    actor = (u8 *)g_frame_global_734f4;
+    actor_z = actor_long(actor, 8) >> 16;
+    column = actor_long(actor, 4) >> 16;
+    layer = add32((long)(short)actor_z, 0x40) >> 7;
     row = g_camera_x_70ca0 >> 6;
-    column = (short)column >> 6;
-    if (layer < 0)
-        layer = 0;
-    else if (layer > g_group_count_70ece - 1)
-        layer = g_group_count_70ece - 1;
-    start = g_rebuilt_row_offsets_70e0c[layer + 16];
-    row -= start;
-    if (row < 0)
-        row = 0;
-    else if (row > g_rebuilt_row_offsets_70e0c[layer] - 1)
-        row = g_rebuilt_row_offsets_70e0c[layer] - 1;
-    if (column < 0)
-        column = 0;
-    else if (column > g_element_width_70d14 - 1)
-        column = g_element_width_70d14 - 1;
-    key = g_rebuilt_row_pointers_70dcc[layer][row * g_element_width_70d14 + column];
-    row += start;
-    desc = &g_header_pointer_70d58[g_header_pointer_70d54[(key >> 11) & 0x1fff].ref_000];
-    packed = desc->angle_008;
-    base = ((unsigned long)packed >> 24) << 4;
-    packed &= 0xfff;
-    if (g_mode_table_value_70d00)
-        offset = 0x20;
+    column = (long)(short)column >> 6;
+    if (layer < 0) layer = 0;
+    else if (layer > (int)(s8)g_group_count_70ece - 1)
+        layer = (int)(s8)g_group_count_70ece - 1;
+    row_start = (long)(short)g_rebuilt_row_offsets_70e0c[layer + 16];
+    row = sub32(row, row_start);
+    if (row < 0) row = 0;
+    else if (row > (long)(short)g_rebuilt_row_offsets_70e0c[layer] - 1)
+        row = (long)(short)g_rebuilt_row_offsets_70e0c[layer] - 1;
+    if (column < 0) column = 0;
+    else if (column > (long)g_element_width_70d14 - 1)
+        column = (long)g_element_width_70d14 - 1;
+    key = *(long *)((u8 *)g_rebuilt_row_pointers_70dcc[layer] +
+        mul32(add32(mul32(row, (long)g_element_width_70d14), column), 4));
+    row = add32(row, row_start);
+    key = (key >> 11) & 0x1fff;
+    row_data = (u8 *)g_header_pointer_70d54;
+    descriptor = (u8 *)g_header_pointer_70d58 +
+        shift32((long)*(u16 *)(row_data + key * 4), 4);
+    packed = *(long *)(descriptor + 8);
+    initial_angle = (long)(((u32)packed >> 24) << 4);
+    angle = packed & 0xfff;
+    offset = g_mode_table_value_70d00 ? 0x20 : 0;
     phase = g_camera_x_70ca0 & 0x3f;
-    angle = ((((((packed - base) << 20) >> 20) * phase) >> 6) + offset + base) & 0xfff;
-    x0 = desc->x;
-    z0 = desc->z;
+    angle = sub32(angle, initial_angle);
+    angle = shift32(angle, 20) >> 20;
+    angle = add32(mul32(angle, phase) >> 6, offset);
+    angle = add32(angle, initial_angle) & 0xfff;
+    base_x = *(long *)descriptor;
+    base_y = *(long *)(descriptor + 4);
+    field = *(short *)(descriptor + 0xe);
     trig = g_sine_table_70f34;
-    if (!(desc->row_00e & 0xc000)) {
-        row = (row - (desc->row_00e & 0x3fff)) << 6;
-        x0 += trig[packed & 0xfff] * row;
-        z0 += trig[(packed - 0x400) & 0xfff] * row;
+    if (!((u16)field & 0xc000)) {
+        row = shift32(sub32(row, field & 0x3fff), 6);
+        base_x = add32(base_x, mul32((long)trig[packed & 0xfff], row));
+        base_y = add32(base_y, mul32((long)trig[sub32(packed & 0xfff, 0x400) & 0xfff], row));
     }
-    s = trig[angle & 0xfff];
-    x0 += s * phase;
-    c = trig[(angle - 0x400) & 0xfff];
-    z0 += c * phase;
-    turn = g_camera_angle_y_70cd4 + 0x400;
-    z -= g_camera_z_base_70d1c;
-    zs = ((0x1000 - trig[(turn - 0x400) & 0xfff]) * z) >> 6;
-    xs = (trig[turn & 0xfff] * z) >> 6;
-    if (g_camera_flags_70d10 & 0x10) {
-        d = g_camera_x_70ca0 - (g_frame_global_734f4->x_000 >> 16);
-        zs -= (trig[(g_camera_angle_y_70cd4 - 0x400) & 0xfff] * d) >> 6;
-        xs -= ((0x1000 - trig[g_camera_angle_y_70cd4 & 0xfff]) * d) >> 6;
+    sine = (long)trig[angle & 0xfff];
+    cosine = (long)trig[sub32(angle, 0x400) & 0xfff];
+    base_x = add32(base_x, mul32(sine, phase));
+    base_y = add32(base_y, mul32(cosine, phase));
+    actor_z = sub32(actor_z, g_camera_z_base_70d1c);
+    initial_angle = add32(g_camera_angle_y_70cd4, 0x400);
+    z_shift = mul32(sub32(0x1000, (long)trig[sub32(initial_angle, 0x400) & 0xfff]), actor_z) >> 6;
+    x_shift = mul32((long)trig[initial_angle & 0xfff], actor_z) >> 6;
+    flags = g_camera_flags_70d10;
+    if ((u8)flags & 0x10) {
+        actor = (u8 *)g_frame_global_734f4;
+        row = sub32(g_camera_x_70ca0, actor_long(actor, 0) >> 16);
+        z_shift = sub32(z_shift, mul32((long)trig[sub32(g_camera_angle_y_70cd4, 0x400) & 0xfff], row) >> 6);
+        x_shift = sub32(x_shift, mul32(sub32(0x1000, (long)trig[g_camera_angle_y_70cd4 & 0xfff]), row) >> 6);
     }
-    x0 += (xs * s - zs * c) >> 6;
-    z0 += (xs * c + zs * s) >> 6;
-    ox = g_camera_offset_x_70cb8 >> 10;
-    oz = g_camera_offset_z_70cc0 >> 10;
-    g_render_transform_70c60[0] = x0 + ((ox * s - oz * c) >> 6);
-    g_render_transform_70c60[2] = z0 + ((ox * c + oz * s) >> 6);
-    g_render_transform_70c60[1] = (short)(g_camera_offset_y_70cbc >> 16) + g_camera_y_70ca4;
-    if (angle == 1)
-        angle = 0;
+    base_x = add32(base_x, sub32(mul32(x_shift, sine), mul32(z_shift, cosine)) >> 6);
+    base_y = add32(base_y, add32(mul32(x_shift, cosine), mul32(z_shift, sine)) >> 6);
+    x_shift = g_camera_offset_x_70cb8 >> 10;
+    z_shift = g_camera_offset_z_70cc0 >> 10;
+    base_x = add32(base_x, sub32(mul32(x_shift, sine), mul32(z_shift, cosine)) >> 6);
+    base_y = add32(base_y, add32(mul32(x_shift, cosine), mul32(z_shift, sine)) >> 6);
+    g_render_transform_70c60[0] = base_x;
+    g_render_transform_70c60[2] = base_y;
+    g_render_transform_70c60[1] = add32((long)(short)(g_camera_offset_y_70cbc >> 16), g_camera_y_70ca4);
+    if (angle == 1) angle = 0;
     g_render_transform_70c60[3] = g_camera_angle_x_70cd0;
-    g_render_transform_70c60[4] = g_camera_angle_y_70cd4 - angle;
-    g_render_transform_70c60[7] = ((g_camera_y_70ca4 - 0x20) >> 6) + 2;
-    g_render_transform_70c60[6] = (g_camera_x_70ca0 - 0x20) >> 6;
-    dispatch_engine_2c9d0(g_camera_center_x_70cdc, g_camera_center_y_70ce0);
-    dispatch_engine_2c9f0(g_camera_focal_70ce4);
+    g_render_transform_70c60[4] = sub32(g_camera_angle_y_70cd4, angle);
+    g_render_transform_70c60[7] = add32(sub32(g_camera_y_70ca4, 0x20) >> 6, 2);
+    screen_y = g_camera_center_y_70ce0;
+    screen_x = g_camera_center_x_70cdc;
+    g_render_transform_70c60[6] = sub32(g_camera_x_70ca0, 0x20) >> 6;
+    dispatch_engine_2c9d0((u32)screen_x, (u32)screen_y);
+    dispatch_engine_2c9f0((u32)g_camera_focal_70ce4);
 }
 
 extern long g_camera_z_70ca8;
@@ -722,166 +764,138 @@ extern unsigned short g_camera_threshold_y_5e080[];
 extern unsigned short g_camera_threshold_z_5e0a8[];
 int dispatch_local_20ea0(short *bounds, int id, int mode, long x);
 
-void dispatch_local_2fb70(void)
+void __cdecl dispatch_local_2fb70(void)
 {
-    CamActor *a;
-    unsigned short *p;
-    unsigned short flags, wrap;
-    long x, y, z, d, sign, step, lim, scale;
-    short depth;
-    int bounded, i;
-    short bounds[8];
+    long x, delta, step, value, scale;
+    int index, bounded;
+    u32 flags;
+    u8 *actor;
+    /* 20ea0 writes seven WORDs for every nonzero mode, including 0x18. */
+    short bounds[7];
 
     g_camera_prior_y_70cc8 = g_camera_y_70ca4;
     x = g_camera_x_70ca0;
     g_camera_prior_x_70cc4 = x;
     bounded = 0;
-    if (g_camera_flags_70d10 & 0x80) {
-        bounded = dispatch_local_20ea0(bounds, g_camera_bounds_id_70cff, 0x18, x);
+    if ((u8)g_camera_flags_70d10 & 0x80) {
+        bounded = dispatch_local_20ea0(bounds,
+            (int)(s8)g_camera_bounds_id_70cff, 0x18, x);
         x = g_camera_x_70ca0;
     }
-    a = g_frame_global_734f4;
-    for (i = 0; i < g_camera_iterations_70cfd; i++) {
-        if (!(g_camera_flags_70d10 & 0x100)) {
-            if (g_camera_flags_70d10 & 2) {
-                d = (short)(a->x_000 >> 16) - x;
-                wrap = g_camera_flags_70d10 & 1;
-                if (wrap)
-                    d = (d << 20) >> 20;
-                d += g_camera_center_x_70cdc;
-                d = d * 2 - 0x140;
-                if (wrap)
-                    d = (d << 19) >> 19;
-                lim = g_camera_adjust_x_70d02;
-                if (a->facing_094 == 0)
-                    lim = -lim;
-                d -= lim;
-                sign = d;
-                if (d < 0)
-                    d = -d;
-                p = g_camera_threshold_x_5e058;
-                while (*p++ < (unsigned short)d)
-                    ;
-                step = p - g_camera_threshold_x_5e058 - 1;
-                if (wrap) {
-                    if (sign > 0)
-                        x = ((x + step - 0x80) & 0xfff) + 0x80;
-                    else
-                        x = ((x - step - 0x80) & 0xfff) + 0x80;
-                    g_camera_x_70ca0 = x;
-                } else if (step) {
-                    if (sign > 0) {
-                        x += step;
-                        g_camera_x_70ca0 = x;
-                        if (x > g_frame_global_70cec) {
-                            x = g_frame_global_70cec;
-                            g_camera_x_70ca0 = x;
-                        }
-                    } else {
-                        x -= step;
-                        g_camera_x_70ca0 = x;
-                        if (x < g_frame_global_70ce8) {
-                            x = g_frame_global_70ce8;
-                            g_camera_x_70ca0 = x;
-                        }
-                    }
-                }
-            } else {
-                x = (short)(a->x_000 >> 16);
-                g_camera_x_70ca0 = x;
-                if (x > g_frame_global_70cec) {
-                    x = g_frame_global_70cec;
-                    g_camera_x_70ca0 = x;
-                } else if (x < g_frame_global_70ce8) {
-                    x = g_frame_global_70ce8;
-                    g_camera_x_70ca0 = x;
-                }
-            }
-        }
-        if (g_camera_flags_70d10 & 8) {
-            z = g_camera_z_70ca8;
-            d = ((short)(a->z_008 >> 16) - z + g_camera_z_offset_70d18 - g_camera_focal_70ce4) * 2
-                + g_camera_adjust_z_70d06;
-            sign = d;
-            if (d < 0)
-                d = -d;
-            p = g_camera_threshold_z_5e0a8;
-            while (*p++ < (unsigned short)d)
-                ;
-            step = p - g_camera_threshold_z_5e0a8 - 1;
-            if (step) {
-                if (sign > 0)
-                    z += step;
-                else
-                    z -= step;
-            }
-            g_camera_z_70ca8 = z;
-            if (step & (i > 0))
-                continue;
-        } else {
-            g_camera_z_70ca8 = (short)(a->z_008 >> 16) + g_camera_z_offset_70d18 - g_camera_focal_70ce4;
-        }
+
+    index = 0;
+    if ((int)(s8)g_camera_iterations_70cfd > 0) {
         flags = g_camera_flags_70d10;
-        if (!(flags & 0x200)) {
-            if (flags & 4) {
-                y = g_camera_y_70ca4;
-                d = ((short)(a->y_004 >> 16) - y + g_camera_center_y_70ce0) * 2 - 0x168;
-                if (g_camera_flags_70d10 & 0x40) {
-                    depth = a->depth_00e;
-                    if (depth < g_camera_depth_low_70d0c) {
-                        scale = (g_camera_depth_low_70d0c - depth + 0x10) << 4;
-                        if (scale > 0x200)
-                            scale = 0x200;
-                        d = (scale * d) >> 8;
+        actor = (u8 *)g_frame_global_734f4;
+        do {
+            flags = g_camera_flags_70d10;
+            if (!(flags & 0x100)) {
+                if ((u8)flags & 2) {
+                    delta = sub32(actor_coord(actor, 0), x);
+                    if (flags & 1) delta = shift32(delta, 20) >> 20;
+                    delta = add32(delta, g_camera_center_x_70cdc);
+                    delta = sub32(shift32(delta, 1), 0x140);
+                    if (flags & 1) delta = shift32(delta, 19) >> 19;
+                    value = (long)g_camera_adjust_x_70d02;
+                    if (actor[0x94] == 0) value = neg32(value);
+                    delta = sub32(delta, value);
+                    step = camera_step(g_camera_threshold_x_5e058, delta);
+                    if (flags & 1) {
+                        x = delta > 0 ? add32(x, step) : sub32(x, step);
+                        x = (long)(((u32)sub32(x, 0x80) & 0xfffUL) + 0x80UL);
+                        g_camera_x_70ca0 = x;
+                    } else if (step != 0) {
+                        if (delta > 0) {
+                            x = add32(x, step);
+                            g_camera_x_70ca0 = x;
+                            if (x <= (long)g_frame_global_70cec) goto camera_z;
+                            x = (long)g_frame_global_70cec;
+                        } else {
+                            x = sub32(x, step);
+                            g_camera_x_70ca0 = x;
+                            if (x >= (long)g_frame_global_70ce8) goto camera_z;
+                            x = (long)g_frame_global_70ce8;
+                        }
+                        g_camera_x_70ca0 = x;
                     }
-                    if (depth > g_camera_depth_high_70d0e) {
-                        scale = (depth - g_camera_depth_high_70d0e + 0x10) << 4;
-                        if (scale > 0x200)
-                            scale = 0x200;
-                        d = (scale * d) >> 8;
-                    }
-                }
-                d += g_camera_adjust_y_70d04;
-                sign = d;
-                if (d < 0)
-                    d = -d;
-                p = g_camera_threshold_y_5e080;
-                while (*p++ < (unsigned short)d)
-                    ;
-                step = p - g_camera_threshold_y_5e080 - 1;
-                if (step) {
-                    if (sign > 0) {
-                        y += step;
-                        lim = (g_element_width_70d14 << 6) - 0x40;
-                        if (y > lim)
-                            y = lim;
-                    } else {
-                        y -= step;
-                        if (y < 0x7c)
-                            y = 0x7c;
-                    }
-                }
-                if (bounded) {
-                    if (y < bounds[0])
-                        y = bounds[0];
-                    else if (y > bounds[2])
-                        y = bounds[2];
-                }
-            } else {
-                y = (short)(a->y_004 >> 16);
-                if (bounded) {
-                    if (y < bounds[0])
-                        y = bounds[0];
-                    else if (y > bounds[2])
-                        y = bounds[2];
                 } else {
-                    lim = (g_element_width_70d14 << 6) - 0x40;
-                    if (y > lim)
-                        y = lim;
+                    x = actor_coord(actor, 0);
+                    g_camera_x_70ca0 = x;
+                    if (x > (long)g_frame_global_70cec)
+                        x = (long)g_frame_global_70cec;
+                    else if (x < (long)g_frame_global_70ce8)
+                        x = (long)g_frame_global_70ce8;
+                    g_camera_x_70ca0 = x;
                 }
             }
-            g_camera_y_70ca4 = y;
-        }
+camera_z:
+            if ((u8)g_camera_flags_70d10 & 8) {
+                delta = sub32(actor_coord(actor, 8), g_camera_z_70ca8);
+                delta = sub32(add32(delta, g_camera_z_offset_70d18),
+                              g_camera_focal_70ce4);
+                delta = add32(shift32(delta, 1), (long)g_camera_adjust_z_70d06);
+                step = camera_step(g_camera_threshold_z_5e0a8, delta);
+                value = g_camera_z_70ca8;
+                if (step != 0)
+                    value = delta > 0 ? add32(value, step) : sub32(value, step);
+                g_camera_z_70ca8 = value;
+                /* Native TEST step,(index>0), not step!=0 && index>0. */
+                if (((u32)step & (u32)(index > 0)) != 0) goto next_iteration;
+            } else {
+                value = sub32(add32(actor_coord(actor, 8), g_camera_z_offset_70d18),
+                              g_camera_focal_70ce4);
+                g_camera_z_70ca8 = value;
+            }
+
+            flags = g_camera_flags_70d10;
+            if (!(flags & 0x200)) {
+                if ((u8)flags & 4) {
+                    value = g_camera_y_70ca4;
+                    delta = sub32(actor_coord(actor, 4), value);
+                    delta = add32(delta, g_camera_center_y_70ce0);
+                    delta = sub32(shift32(delta, 1), 0x168);
+                    if ((u8)g_camera_flags_70d10 & 0x40) {
+                        short depth;
+                        depth = *(short *)(actor + 0xe);
+                        if (depth < g_camera_depth_low_70d0c) {
+                            scale = shift32(add32(sub32(g_camera_depth_low_70d0c, depth), 0x10), 4);
+                            if (scale > 0x200) scale = 0x200;
+                            delta = mul32(scale, delta) >> 8;
+                        }
+                        if (depth > g_camera_depth_high_70d0e) {
+                            scale = shift32(add32(sub32(depth, g_camera_depth_high_70d0e), 0x10), 4);
+                            if (scale > 0x200) scale = 0x200;
+                            delta = mul32(scale, delta) >> 8;
+                        }
+                    }
+                    delta = add32(delta, (long)g_camera_adjust_y_70d04);
+                    step = camera_step(g_camera_threshold_y_5e080, delta);
+                    if (step != 0) {
+                        if (delta > 0) {
+                            value = add32(value, step);
+                            scale = sub32(shift32((long)g_element_width_70d14, 6), 0x40);
+                            if (value > scale) value = scale;
+                        } else {
+                            value = sub32(value, step);
+                            if (value < 0x7c) value = 0x7c;
+                        }
+                    }
+                } else {
+                    value = actor_coord(actor, 4);
+                    if (!bounded) {
+                        scale = sub32(shift32((long)g_element_width_70d14, 6), 0x40);
+                        if (value > scale) value = scale;
+                    }
+                }
+                if (bounded) {
+                    if (value < (long)bounds[0]) value = (long)bounds[0];
+                    else if (value > (long)bounds[2]) value = (long)bounds[2];
+                }
+                g_camera_y_70ca4 = value;
+            }
+next_iteration:
+            ++index;
+        } while (index < (int)(s8)g_camera_iterations_70cfd);
     }
     g_camera_grid_y_70cb0 = g_camera_y_70ca4 >> 6;
     g_camera_grid_x_70cac = x >> 6;

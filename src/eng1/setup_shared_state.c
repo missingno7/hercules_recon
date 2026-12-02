@@ -38,3 +38,6 @@ unsigned short g_eng1_setup_word_72194, g_eng1_setup_word_7219c;
 unsigned short g_eng1_setup_word_7219e, g_eng1_setup_word_721a0;
 unsigned short g_eng1_setup_word_721a2, g_eng1_setup_word_721a4;
 unsigned short g_eng1_setup_word_721a6;
+
+/* Native12236/12240: one loader-zero WORD decremented before panel updates. */
+short g_eng1_word_6ef50;

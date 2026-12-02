@@ -123,7 +123,9 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
         category = (int)(signed char)g_active_category_70cfe;
         slot_index = row + category * 8;
         slot = g_allocated_row_slots_71e40[slot_index];
-        eng1_target_02c480(slot, load_mode);
+        /* Native 1faf4 reads the saved sector count at ESP+18 after
+         * 1fae7 PUSH, not the mode argument at the entry stack +18. */
+        eng1_target_02c480(slot, (int)signed_byte_count);
         title_0c300();
         dispatch_local_1fb90();
         return 1;
@@ -142,7 +144,8 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
     prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
     suffix = (const char *)(g_frame_setup_callback_58a60 + 8);
     title_0c2a0(prefix, suffix, (int)sector_offset, slot,
-                           (unsigned long)(long)signed_byte_count);
+                           /* ESI was shifted left 11 at native 1fa39. */
+                           (unsigned long)(long)signed_byte_count << 11);
     return 1;
 }
 

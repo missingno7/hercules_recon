@@ -310,13 +310,6 @@
       "evidence": "evidence/eng1_host_control.json"
     },
     {
-      "source": "src/eng1/mesh_emit.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/eng1_geometry.json"
-    },
-    {
       "source": "src/eng1/mesh_prepare.c",
       "flags": [
         "/O2"
@@ -1012,13 +1005,6 @@
       "evidence": "evidence/eng1_query_2a170.json"
     },
     {
-      "source": "src/eng1/actor_bounds_2a880.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/eng1_actor_bounds_2a880.json"
-    },
-    {
       "source": "src/eng1/extent_producer_30e40.c",
       "flags": [
         "/O2"
@@ -1306,13 +1292,6 @@
       "evidence": "evidence/spatial_queries_recovery_2026_10_25.json"
     },
     {
-      "source": "src/eng1/nearest_actor_2aea0.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/spatial_queries_recovery_2026_10_25.json"
-    },
-    {
       "source": "src/shared/angle_lookup.c",
       "flags": [
         "/O2"
@@ -1425,6 +1404,20 @@
       "evidence": "evidence/F1_init_04_panel_file.json"
     },
     {
+      "source": "src/eng1/actor_handler_storage.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_init_23_cursor.json"
+    },
+    {
+      "source": "src/eng1/loader_zero_cells_3.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_init_26_control_word.json"
+    },
+    {
       "source": "src/eng1/render_dispatch_table.c",
       "flags": [
         "/O2"
@@ -1467,10 +1460,10 @@
     },
     {
       "rva": "0x21aa0",
-      "symbol": "_tick_spawn_phase",
+      "symbol": "_eng1_21aa0",
       "source": "src/eng1/actor_continuation.c",
-      "implementation_status": "plausible_unverified",
-      "evidence": "evidence/actor_continuation_region.json",
+      "implementation_status": "reconstructed",
+      "evidence": "evidence/us2_native_review_2026_12_02.json",
       "contract": "Contiguous actor/effect callbacks share measured actor layout, RNG, spawn and owner context; no original TU claim.",
       "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
     },
@@ -2284,20 +2277,26 @@
     {
       "rva": "0x2fb70",
       "symbol": "_dispatch_local_2fb70",
-      "source": "src/eng1/camera.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "implementation_status": "reconstructed",
       "contract": "Native actor-follow/grid-wrap camera and projection-state setup; x86 wrapping arithmetic and live callback reloads.",
-      "evidence": "evidence/eng1_camera.json",
-      "uncertainty": "47 synthetic source checks; native differential/gameplay not executed."
+      "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+      "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2f840",
       "symbol": "_dispatch_local_2f840",
-      "source": "src/eng1/camera.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "implementation_status": "reconstructed",
       "contract": "Native actor-follow/grid-wrap camera and projection-state setup; x86 wrapping arithmetic and live callback reloads.",
-      "evidence": "evidence/eng1_camera.json",
-      "uncertainty": "47 synthetic source checks; native differential/gameplay not executed."
+      "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+      "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2c670",
@@ -2745,20 +2744,26 @@
     {
       "rva": "0x2df20",
       "symbol": "_dispatch_local_2df20",
-      "source": "src/eng1/mesh_emit.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/control_unit_2c030.c",
+      "implementation_status": "reconstructed",
       "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
-      "evidence": "evidence/eng1_geometry.json",
-      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested."
+      "evidence": "evidence/us5_native_review_2026_12_02.json: Reused native mesh emitter. Preserves winding/variant setup, helper order, state reloads, variable shift, signed clipping, FT4/GT4 packet layouts, UV modes and ordering links. The 6f4e8 references use the existing shade-table owner name. Finite original/source differential fixtures; no equality claim.",
+      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2e3b0",
       "symbol": "_dispatch_local_2e3b0",
-      "source": "src/eng1/mesh_prepare.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "implementation_status": "reconstructed",
       "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
-      "evidence": "evidence/eng1_geometry.json",
-      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested."
+      "evidence": "evidence/us5_native_review_2026_12_02.json: Reused native mesh preparation: cached cell/turn, signed fixed-point transform, matrix calls, unsigned straight-screen tests versus signed rotated-screen test, signed depth cutoffs and WORD depth division. Finite original/source differential fixtures; no equality claim.",
+      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2e7a0",
@@ -2790,11 +2795,14 @@
     {
       "rva": "0x2ed10",
       "symbol": "_dispatch_local_2ed10",
-      "source": "src/eng1/primitive_emitters_b.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "implementation_status": "reconstructed",
       "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
-      "evidence": "evidence/eng1_geometry.json",
-      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested."
+      "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+      "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2f120",
@@ -2808,11 +2816,14 @@
     {
       "rva": "0x2f340",
       "symbol": "_dispatch_local_2f340",
-      "source": "src/eng1/primitive_emitters_b.c",
-      "implementation_status": "plausible_with_source_semantic_fixtures",
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "implementation_status": "reconstructed",
       "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
-      "evidence": "evidence/eng1_geometry.json",
-      "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested."
+      "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+      "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x5dc0",
@@ -3284,12 +3295,12 @@
     {
       "rva": "0x27720",
       "symbol": "_eng1_call_27720",
-      "source": "src/eng1/worklist_factories.c",
-      "evidence": "evidence/worklist_live_reads_recovery_2026_10_25.json",
-      "implementation_status": "behaviorally_validated_limited",
-      "contract": "Real allocator/init then native worklist stores. Normal reloads record.kind and asset root per asset field; middle/alternate retain cached low12-bit kind but reload their root. Callback uses initial kind. Existing source-prefix guards remain.",
+      "source": "src/eng1/middle_actor_factory.cpp",
+      "evidence": "evidence/us2_native_review_2026_12_02.json",
+      "implementation_status": "reconstructed",
+      "contract": "Native worklist factory in its middle-pool neighbour unit; preserve cached kind, init/store order and descriptor-root reloads.",
       "behavioral_test": "tests/eng1_worklist_factory_differential.c; tests/eng1_worklist_factory_spies.c",
-      "uncertainty": "108 group0 native/source cases with modeled callbacks/transparent guards and9 real source-prefix controls; compiler equality, indexed owner extent and dynamic dispatch proofs remain unclosed."
+      "uncertainty": "Finite controlled-call differential evidence; compiler equality and universal behavior are not claimed."
     },
     {
       "rva": "0x27c40",
@@ -3501,14 +3512,6 @@
       "evidence": "evidence/L1_eng1_source_plan_2026_12_01.json",
       "implementation_status": "reconstructed",
       "contract": "Selected ordinary C contribution from native-backed unit; matching status and independent reference proof remain exclusively in recovery.json."
-    },
-    {
-      "rva": "0x2a880",
-      "symbol": "_actor_bounds_2a880",
-      "source": "src/eng1/actor_bounds_2a880.c",
-      "implementation_status": "behaviorally_validated_limited",
-      "evidence": "evidence/eng1_actor_bounds_2a880.json",
-      "contract": "LowWORDmode extent call, six outputWORDs with inclusive actor-relative bounds; yflags reload afterxstores preserves actor/output alias."
     },
     {
       "rva": "0x31ec0",
@@ -3961,11 +3964,14 @@
     {
       "rva": "0x2aea0",
       "symbol": "_eng1_native_code_target_002aea0",
-      "source": "src/eng1/nearest_actor_2aea0.c",
-      "evidence": "evidence/spatial_queries_recovery_2026_10_25.json",
-      "implementation_status": "behaviorally_validated_limited",
+      "source": "src/eng1/spatial_neighbor_helpers.cpp",
+      "evidence": "evidence/us5_native_review_2026_12_02.json: Moved the existing query source into the compiler unit bracketed by 2ae50 and the following registry unit. Signed captured count; signed WORD wrap/absolute values including -32768; strict first-wins distance comparison. No worklist capacity inferred. Finite original/source differential fixtures; no equality claim.",
+      "implementation_status": "reconstructed",
       "contract": "Signed captured count; point highWORD coordinates; signed-short wrapped deltas/absolute values; depth limit arg2; best planar limit arg3; strict improvement keeps first equal-distance entry. Reuses the existing aggregate interior view at71580.",
-      "uncertainty": "Finite modeled bounds/syntheticworklist cases only; matching acceptance is recovery.json, and worklistcapacity remains unproved."
+      "uncertainty": "Finite modeled bounds/syntheticworklist cases only; matching acceptance is recovery.json, and worklistcapacity remains unproved.",
+      "flags": [
+        "/O2"
+      ]
     },
     {
       "rva": "0x2bf30",
@@ -4669,6 +4675,14 @@
         "/O2"
       ],
       "implementation_status": "reconstructed"
+    },
+    {
+      "rva": "0x2a880",
+      "symbol": "_actor_bounds_2a880",
+      "source": "src/eng1/spatial_neighbor_helpers.cpp",
+      "implementation_status": "reconstructed",
+      "evidence": "evidence/campaign_s_us4_native_2026_12_02.json: Add u6 reviewed bounds implementation beside native consumer 2a950 in spatial_neighbor_helpers.cpp. Low-WORD mode, failure/empty extent gates, coordinate snapshots, unsigned low-WORD outputs, x-before-y-before-z stores and direction-byte reload after x stores preserve aliases. Finite differential fixtures pass; no instruction/reference acceptance.",
+      "contract": "LowWORDmode extent call, six outputWORDs with inclusive actor-relative bounds; yflags reload afterxstores preserves actor/output alias."
     }
   ],
   "source_adaptations": {
@@ -5150,34 +5164,16 @@
     ],
     "src/eng1/player_scene_3a040.c": [
       {
-        "before": "g_actor_worklist_717c0",
-        "after": "((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x380])",
-        "count": 5,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
+        "before": "g_eng1_control_70ee6",
+        "after": "(g_eng1_actor_control_state_70ed8.words[7])",
+        "count": 12,
+        "reason": "Use established native WORD at70ed8+0e; evidence/F1_init_34_platform_control_word.json"
       },
       {
-        "before": "extern long ((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x380])[];",
-        "after": "extern long g_actor_worklist_717c0[];",
+        "before": "extern unsigned short (g_eng1_actor_control_state_70ed8.words[7]);",
+        "after": "extern unsigned short g_eng1_control_70ee6;",
         "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_frame_config_5df08",
-        "after": "eng1_profile_rows_5df08",
-        "count": 2,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_eng1_setup_word_7183c",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x3fc])",
-        "count": 3,
-        "reason": "Reuse established physical WORD at71440+3fc; evidence/F1_init_27_pipeline_panel_word.json"
-      },
-      {
-        "before": "extern short (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x3fc]);",
-        "after": "extern short g_eng1_setup_word_7183c;",
-        "count": 1,
-        "reason": "Preserve the genuine existing declaration context; all live uses bind the physical owner."
+        "reason": "Preserve declaration context; every live use binds the physical owner."
       }
     ],
     "src/eng1/render_unit_30010.cpp": [
@@ -5274,20 +5270,6 @@
         "after": "eng1_profile_rows_5df08",
         "count": 1,
         "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      }
-    ],
-    "src/eng1/player_scene_3a040.c": [
-      {
-        "before": "g_eng1_control_70ee6",
-        "after": "(g_eng1_actor_control_state_70ed8.words[7])",
-        "count": 12,
-        "reason": "Use established native WORD at70ed8+0e; evidence/F1_init_34_platform_control_word.json"
-      },
-      {
-        "before": "extern unsigned short (g_eng1_actor_control_state_70ed8.words[7]);",
-        "after": "extern unsigned short g_eng1_control_70ee6;",
-        "count": 1,
-        "reason": "Preserve declaration context; every live use binds the physical owner."
       }
     ]
   },
@@ -7003,6 +6985,34 @@
       "evidence": "evidence/F1_round2_initialization_boundaries_2026_12_01.json",
       "confidence": "native_same_physical_storage_and_consumer_width",
       "limits": "Data-boundary closure only; original source names and aggregate identities remain unproved."
+    },
+    "eng1_native_code_target_0418a0": {
+      "provider": "eng1_418a0",
+      "original_rva": "0x418a0",
+      "evidence": "evidence/us2_native_review_2026_12_02.json",
+      "confidence": "reviewed_reconstructed_provider_same_PC_entry",
+      "limits": "Build-name selection only; original PC call/table entry and observed pointer ABI. No strict reference acceptance."
+    },
+    "eng1_native_code_target_041a50": {
+      "provider": "eng1_41a50",
+      "original_rva": "0x41a50",
+      "evidence": "evidence/us2_native_review_2026_12_02.json",
+      "confidence": "reviewed_reconstructed_provider_same_PC_entry",
+      "limits": "Build-name selection only; original PC call/table entry and observed pointer ABI. No strict reference acceptance."
+    },
+    "eng1_native_code_target_043440": {
+      "provider": "eng1_43440",
+      "original_rva": "0x43440",
+      "evidence": "evidence/us2_native_review_2026_12_02.json",
+      "confidence": "reviewed_reconstructed_provider_same_PC_entry",
+      "limits": "Build-name selection only; original PC call/table entry and observed pointer ABI. No strict reference acceptance."
+    },
+    "eng1_native_code_target_0447c0": {
+      "provider": "eng1_447c0",
+      "original_rva": "0x447c0",
+      "evidence": "evidence/campaign_s_us4_native_2026_12_02.json",
+      "confidence": "same_native_cdecl_entry",
+      "limits": "Source-only build spelling; not independently accepted matching."
     }
   },
   "omit_functions": {
@@ -7487,11 +7497,6 @@
         "function": "dispatch_local_2da90",
         "provider": "src/eng1/mesh_traversal.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
-        "function": "dispatch_local_2df20",
-        "provider": "src/eng1/mesh_emit.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
       }
     ],
     "src/eng1/actor_control_tail.c": [
@@ -7566,11 +7571,6 @@
     ],
     "src/eng1/mesh_unit_2e3b0.c": [
       {
-        "function": "dispatch_local_2e3b0",
-        "provider": "src/eng1/mesh_prepare.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
         "function": "dispatch_local_2e7a0",
         "provider": "src/eng1/mesh_prepare.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
@@ -7581,11 +7581,6 @@
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
       },
       {
-        "function": "dispatch_local_2ed10",
-        "provider": "src/eng1/primitive_emitters_b.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
         "function": "dispatch_local_2ef60",
         "provider": "src/eng1/mesh_prepare.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
@@ -7593,21 +7588,6 @@
       {
         "function": "dispatch_local_2f120",
         "provider": "src/eng1/primitive_emitters_b.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
-        "function": "dispatch_local_2f340",
-        "provider": "src/eng1/primitive_emitters_b.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
-        "function": "dispatch_local_2f840",
-        "provider": "src/eng1/camera.c",
-        "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
-      },
-      {
-        "function": "dispatch_local_2fb70",
-        "provider": "src/eng1/camera.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
       }
     ],
@@ -7819,6 +7799,47 @@
         "function": "eng1_call_27c40",
         "provider": "src/eng1/actor_pool_allocators.c",
         "reason": "Retain the native-backed contribution in its neighboring compiler unit; this older guarded implementation becomes a declaration. See evidence/L1_eng1_source_plan_2026_12_01.json."
+      },
+      {
+        "function": "eng1_call_27720",
+        "provider": "src/eng1/middle_actor_factory.cpp",
+        "reason": "Select the reused native-neighbour implementation once; the older guarded provider becomes a declaration. See evidence/us2_native_review_2026_12_02.json."
+      },
+      {
+        "function": "eng1_call_270c0",
+        "provider": "src/eng1/actor_pool_allocators.c",
+        "reason": "Select the native normal factory once; see evidence/campaign_s_us4_native_2026_12_02.json."
+      }
+    ],
+    "src/eng1/primitive_emitters_b.c": [
+      {
+        "function": "dispatch_local_2ed10",
+        "provider": "src/eng1/mesh_unit_2e3b0.c",
+        "reason": "us1: reviewed native-unit provider, bounded original/source differential; one active definition."
+      },
+      {
+        "function": "dispatch_local_2f340",
+        "provider": "src/eng1/mesh_unit_2e3b0.c",
+        "reason": "us1: reviewed native-unit provider, bounded original/source differential; one active definition."
+      }
+    ],
+    "src/eng1/camera.c": [
+      {
+        "function": "dispatch_local_2f840",
+        "provider": "src/eng1/mesh_unit_2e3b0.c",
+        "reason": "us1: reviewed native-unit provider, bounded original/source differential; one active definition."
+      },
+      {
+        "function": "dispatch_local_2fb70",
+        "provider": "src/eng1/mesh_unit_2e3b0.c",
+        "reason": "us1: reviewed native-unit provider, bounded original/source differential; one active definition."
+      }
+    ],
+    "src/eng1/mesh_prepare.c": [
+      {
+        "function": "dispatch_local_2e3b0",
+        "provider": "src/eng1/mesh_unit_2e3b0.c",
+        "reason": "Select reviewed native neighbour unit; us5 source registration."
       }
     ]
   }

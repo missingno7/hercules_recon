@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "lane": "fa",
+  "authorization": "Integrator follow-up, 2026-12-02: canonical D01/D02 behavior correction packages",
+  "base": "fcadaad395425f23cc014bbf9ad60268366e2c68",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "rva": "0x1f9e0",
+  "source": "src/eng1/resource_completion.c",
+  "base_sha256": "0eaf18edc5c2c72a36337c097a383e996d290042cd046ab6d9e84e5dc5502eb4",
+  "candidate_sha256": "504054ba74c81f69988e0b8bb51eb0de8b48940ee7940ce9460c8306e894bf2d",
+  "original_instruction_receipt": "evidence/fa_d01_original_instructions_2026_12_02.json",
+  "claim": "Ordinary C behavior correction. No raw/relocated equality or whole-game fidelity claimed.",
+  "touched_unit_rows": [
+    {
+      "id": "eng1.dispatch_local_1fc60",
+      "status": "CODEGEN_SIMILAR",
+      "symbol": "_dispatch_local_1fc60"
+    }
+  ],
+  "affected_reconstructed_rows": [],
+  "native_experiment": "evidence/fa_d01_native_candidates_2026_12_02.json",
+  "corrections": [
+    "ENG1 1fa0c sign-extends the descriptor WORD sector count; 1fa17 saves it into entry argument storage.",
+    "After PUSH at 1fae7, 1faf4 reads saved sector count [ESP+18], not load_mode. 1fafe pushes count for 2c480.",
+    "1fa39 shifts ESI left 11; 1fb29 passes this byte count to asynchronous title_0c2a0. Unsigned 32-bit shift preserves wrapping."
+  ],
+  "native_result": "Baseline sector 518 reads zero sectors and still completes rows. Corrected operand reads 22 sectors / 45056 bytes, exposes unbound B810; with evidenced bindings first subsequent stop is _title_18600. This does not prove complete resource/gameplay equivalence.",
+  "peer_protection": "Existing eng1.dispatch_local_1fc60 must remain masked equal. Historical fresh 48-byte contribution and named relocation equality are also preserved in the audit receipt."
+}
