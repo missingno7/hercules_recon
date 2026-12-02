@@ -1,0 +1,103 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x171e1",
+      "field_rva": "0x171e3",
+      "target_rva": "0x41cfe",
+      "bytes": "66a3fe1c0410",
+      "text": "mov word ptr [0x10041cfe], ax",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x17265",
+      "field_rva": "0x17268",
+      "target_rva": "0x41cfe",
+      "bytes": "66891dfe1c0410",
+      "text": "mov word ptr [0x10041cfe], bx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1728f",
+      "field_rva": "0x17292",
+      "target_rva": "0x41cfe",
+      "bytes": "668915fe1c0410",
+      "text": "mov word ptr [0x10041cfe], dx",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x17372",
+      "field_rva": "0x17375",
+      "target_rva": "0x41cfe",
+      "bytes": "66391dfe1c0410",
+      "text": "cmp word ptr [0x10041cfe], bx",
+      "memory_widths": [
+        2
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/startup_hud_storage.c",
+  "symbol": "_g_eng3_41cfe",
+  "rva": "0x41cfe",
+  "bytes": 2,
+  "ctype": "short",
+  "semantics": "Native171e1 WORD reset and17210 WORD stores0/1/test; next independent WORD41d00. Exactly two bytes, existing signed short declaration, loader-zero.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010090",
+      "stop": [
+        {
+          "name": "_g_eng3_41cfe",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939280,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_171a0",
+            "probe_image_rva": "0x0001002b",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 893
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\070\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-1mgb575c\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\84_hud_cell_flag\\inputs\\startup_hud_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_41c70": 2,
+      "_g_eng3_41d20": 24,
+      "_g_eng3_41c6e": 2,
+      "_g_eng3_41cfc": 2,
+      "_g_eng3_41cfe": 2
+    },
+    "object_sha256": "2cf4e4b64dd07a9c31e0fc77c89d9b504a8956f39ecff81fe88235d5de44e03b"
+  }
+}

@@ -6,3 +6,15 @@ long g_eng3_41d20[6];
 
 /* Native171d4 WORD store7d and17210 WORD target reload/update; independent adjacent WORDs41c6c and41c70 bound two-byte scalar. Existing signed short PC declaration, loader-zero. */
 short g_eng3_41c6e;
+
+/* Native171db WORD reset and17210 WORD stores1/test; independent adjacent WORD41cfe. Existing PC signed short declaration, exactly two loader-zero bytes. */
+short g_eng3_41cfc;
+
+/* Native171e1 WORD reset and17210 WORD stores0/1/test; next independent WORD41d00. Exactly two bytes, existing signed short declaration, loader-zero. */
+short g_eng3_41cfe;
+
+/* Native171e7 WORD reset; next independent WORD41c6e and preceding unrelated pointer41c68 bound two-byte scalar. Existing signed short PC declaration, loader-zero. */
+short g_eng3_41c6c;
+
+/* Native171ed WORD store64;17210 signed WORD comparisons, decrement, reloads and reset7f. Exactly two-byte signed countdown, existing PC short declaration, loader-zero. */
+short g_eng3_41d00;

@@ -197,6 +197,34 @@
       "evidence": "evidence/eng1_actor_storage.json"
     },
     {
+      "source": "src/eng1/scene_startup_cells.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_round10_05_hydra_scene_reset.json"
+    },
+    {
+      "source": "src/eng1/vortex_context_cells.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_round10_04_vortex_x.json"
+    },
+    {
+      "source": "src/eng1/vortex_sequence_state.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_round10_06_vortex_states.json"
+    },
+    {
+      "source": "src/eng1/cluster_startup_cells.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_round10_02_medusa_reset.json"
+    },
+    {
       "source": "src/eng1/actor_handler_storage.c",
       "flags": [
         "/O2"
@@ -1570,6 +1598,13 @@
         "/O2"
       ],
       "evidence": "evidence/eng1_color_transition_init.json"
+    },
+    {
+      "source": "src/eng1/hydra_effect_data.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/F1_round10_hydra.json"
     },
     {
       "source": "src/eng1/camera_bounds_20ea0.c",
@@ -5057,6 +5092,24 @@
         "after": "#include \"data_views.h\"\n\nvoid __cdecl dispatch_local_1f0f0(void)",
         "count": 1,
         "reason": "One genuine object per native address; bind interior descriptor/profile views and copied context member, retaining original matching source."
+      },
+      {
+        "before": "#include <string.h>\n",
+        "after": "#include \"hydra_effect_data.h\"\n\n#include <string.h>\n",
+        "count": 1,
+        "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
+      },
+      {
+        "before": "g_frame_setup_callback_58a60",
+        "after": "((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)",
+        "count": 2,
+        "reason": "Native588a8+0x1b8 view; one physical allocation."
+      },
+      {
+        "before": "extern const u8 ((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)[];",
+        "after": "extern const u8 g_frame_setup_callback_58a60[];",
+        "count": 1,
+        "reason": "Keep the historical declaration context; all live uses bind the actual owner."
       }
     ],
     "src/eng1/resource_callbacks.c": [
@@ -5627,6 +5680,120 @@
         "after": "eng1_profile_rows_5df08",
         "count": 1,
         "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
+      }
+    ],
+    "src/eng1/frame_data.c": [
+      {
+        "before": "/* Only an observed 64-byte payload prefix at 0x58a60; original extent/type unknown. */\neng1_u8 g_frame_setup_callback_58a60[64] = {\n    0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x01U, 0x00U, 0x02U, 0x4dU, 0x41U, 0x50U, 0x5fU, 0x50U, 0x53U, 0x58U, 0x2eU,\n    0x42U, 0x49U, 0x4eU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U,\n    0x00U, 0x00U, 0x00U, 0x00U, 0x14U, 0x00U, 0x00U, 0x00U, 0x00U, 0xf6U, 0x23U, 0x00U, 0x00U, 0x2eU, 0x01U, 0x00U,\n    0x00U, 0xd8U, 0x02U, 0x00U, 0x7fU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U\n};\n",
+        "after": "",
+        "count": 1,
+        "reason": "Select the single measured Hydra physical span; the RECT/filename WORD reads are fields of that owner, not another64-byte allocation."
+      }
+    ],
+    "src/eng1/color_transition_storage.c": [
+      {
+        "before": "/* Separate measured prefixes. No original adjacency/placement claim.\n * The pointer at 0x71ec8 remains owned by frame_data.c. */\nEng1ColorTransitionPair8 g_eng1_color_transition_pairs_589b8[8] = {\n    { 100UL, 100UL },\n    { 90UL, 125UL },\n    { 80UL, 150UL },\n    { 70UL, 175UL },\n    { 60UL, 200UL },\n    { 50UL, 250UL },\n    { 50UL, 250UL },\n    { 50UL, 250UL }\n};\n",
+        "after": "/* Initialized color tables now share hydra_effect_data.c storage. */\n",
+        "count": 1,
+        "reason": "Preserve the timer/state owners; initialized pairs share the physical Hydra owner."
+      },
+      {
+        "before": "/* Native data58a20..58a5c; the following four bytes are not owned here. */\nunsigned char g_eng1_color_list_rows_58a20[10][6] = {\n    { 0, 0, 0, 96, 96, 96 },\n    { 0, 0, 0, 48, 48, 48 },\n    { 0, 0, 0, 32, 32, 32 },\n    { 0, 0, 0, 32, 32, 32 },\n    { 0, 0, 0, 255, 255, 255 },\n    { 0, 0, 0, 32, 32, 32 },\n    { 0, 0, 0, 255, 255, 255 },\n    { 0, 0, 0, 123, 128, 128 },\n    { 0, 0, 0, 32, 32, 32 },\n    { 0, 0, 0, 255, 255, 255 }\n};\n",
+        "after": "",
+        "count": 1,
+        "reason": "Ten color rows share the physical Hydra span."
+      }
+    ],
+    "src/eng1/color_transition_init.c": [
+      {
+        "before": "#include \"color_transition_views.h\"\n",
+        "after": "#include \"hydra_effect_data.h\"\n\n#include \"color_transition_views.h\"\n",
+        "count": 1,
+        "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
+      },
+      {
+        "before": "g_level6_effect_descriptors_588e0",
+        "after": "((ColorEffectDescriptor36 *)(void *)&g_eng1_hydra_static_data_588a8.fields.descriptors[0])",
+        "count": 13,
+        "reason": "Native588a8+0x38 view; one physical allocation."
+      },
+      {
+        "before": "extern ColorEffectDescriptor36 ((ColorEffectDescriptor36 *)(void *)&g_eng1_hydra_static_data_588a8.fields.descriptors[0])[];",
+        "after": "extern ColorEffectDescriptor36 g_level6_effect_descriptors_588e0[];",
+        "count": 1,
+        "reason": "Keep the historical declaration context; all live uses bind the actual owner."
+      },
+      {
+        "before": "g_level6_color_presets_589f8",
+        "after": "(g_eng1_hydra_static_data_588a8.fields.color_presets)",
+        "count": 3,
+        "reason": "Native588a8+0x150 view; one physical allocation."
+      },
+      {
+        "before": "extern unsigned char (g_eng1_hydra_static_data_588a8.fields.color_presets)[][6];",
+        "after": "extern unsigned char g_level6_color_presets_589f8[][6];",
+        "count": 1,
+        "reason": "Keep the historical declaration context; all live uses bind the actual owner."
+      },
+      {
+        "before": "g_eng1_color_transition_pairs_589b8",
+        "after": "(g_eng1_hydra_static_data_588a8.fields.color_pairs)",
+        "count": 4,
+        "reason": "Native588a8+0x110 view; one physical allocation."
+      }
+    ],
+    "src/eng1/color_list_producer_1ebf0.c": [
+      {
+        "before": "#include \"color_transition_views.h\"\n",
+        "after": "#include \"hydra_effect_data.h\"\n\n#include \"color_transition_views.h\"\n",
+        "count": 1,
+        "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
+      },
+      {
+        "before": "g_eng1_color_list_rows_58a20",
+        "after": "(g_eng1_hydra_static_data_588a8.fields.color_rows)",
+        "count": 1,
+        "reason": "Native588a8+0x178 view; one physical allocation."
+      }
+    ],
+    "src/eng1/startup_frame_helpers.c": [
+      {
+        "before": "/*\n",
+        "after": "#include \"hydra_effect_data.h\"\n\n/*\n",
+        "count": 1,
+        "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
+      },
+      {
+        "before": "g_frame_setup_callback_58a60",
+        "after": "((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)",
+        "count": 2,
+        "reason": "Native588a8+0x1b8 view; one physical allocation."
+      },
+      {
+        "before": "extern u8 ((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)[64];",
+        "after": "extern u8 g_frame_setup_callback_58a60[64];",
+        "count": 1,
+        "reason": "Keep the historical declaration context; all live uses bind the actual owner."
+      }
+    ],
+    "src/eng1/resource_completion.c": [
+      {
+        "before": "/* ENG1 resource completion.\n",
+        "after": "#include \"hydra_effect_data.h\"\n\n/* ENG1 resource completion.\n",
+        "count": 1,
+        "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
+      },
+      {
+        "before": "g_frame_setup_callback_58a60",
+        "after": "((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)",
+        "count": 3,
+        "reason": "Native588a8+0x1b8 view; one physical allocation."
+      },
+      {
+        "before": "extern u8 ((u8 *)(void *)&g_eng1_hydra_static_data_588a8.fields.clear_rect)[64];",
+        "after": "extern u8 g_frame_setup_callback_58a60[64];",
+        "count": 1,
+        "reason": "Keep the historical declaration context; all live uses bind the actual owner."
       }
     ]
   },
