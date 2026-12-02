@@ -127,6 +127,18 @@ First keep gameplay identical and widen only render visibility; inventory every
 gate that affects gameplay (activation, AI, spawn) separately from render-only
 culling. Gameplay adaptations come later as reviewed proposals.
 
+Inventory (2026-12-02, [native_renderer_boundaries.md](native_renderer_boundaries.md)):
+visibility is **shared simulation input**. ENG1 terrain bounds feed scripted actor
+positions; ENG3 terrain ranges feed spawning and cleanup; projected actor
+coordinates and visible/rejected flags drive lifetime, AI, sound and effect
+selection; camera framing feeds spawning. So the modern renderer keeps its own
+private projection and visibility, snapshots after the canonical writes of each
+tick, never re-runs render-list builders or animation interpreters, and never
+publishes widened values back into game state. The same document lists the
+per-tick order, pose, animation, allocation, release, restart, focus and clock
+facts that interpolation needs (stable identity requires port-side lifecycle
+observation; raw slots are reused).
+
 ## Verification
 
 | Subject | Criterion |
