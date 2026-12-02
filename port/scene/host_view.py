@@ -4,6 +4,12 @@ import sys
 
 source, output = map(Path, sys.argv[1:])
 t = source.read_text(encoding="utf-8")
+if source.name == 'cpu_video.c':
+    old='    scene_capture_packet(address, wire, length, &packet, &staging);'
+    if t.count(old)!=1:raise ValueError('review changed host material observation site')
+    t=t.replace(old,old+'\n#endif\n#ifdef HERCULES_SCENE_EXTRACTION\n    scene_l2_material_state(address, &staging);')
+    t='#include "scene/capture.h"\n#line 1 "'+source.as_posix()+'"\n'+t
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_bytes(t.encode('utf-8'));sys.exit(0)
 replacements = {
     '    scene_capture_install(&host_table);': '    scene_l2_install(&host_table);',
     '    scene_capture_begin(step, engine_active ? (eng3_active ? 3 : 1) : 0,\n                        context->unknown_000[0], context->tick_038);':

@@ -6,6 +6,7 @@
 #include "../../src/eng3/map_hud_storage.h"
 #include "../../src/eng3/view_state_405a0.h"
 #include "../../src/shared/resource_record.h"
+enum { SCENE_ENGINE_ACCESS_VERSION=2 };
 typedef struct SceneEngineView {
     const Eng3Map *map;
     const Eng3View *view;
@@ -20,10 +21,22 @@ typedef struct SceneEngineView {
     const int16_t *sine;
     const void *hud;
     int32_t follow[3], height, layer, colour, hidden;
+    const unsigned char *context, *header, *frame, *frame_base, *primitive;
+    const unsigned char *focus, *scratch_actor;
+    const void *header_owner;
+    uint32_t color, wrap_enabled;
+    const int16_t *clip_rects;
+    const void *billboard_matrix;
+    const int16_t *band_rects[2];uint32_t backdrop_kind;
+    int32_t band_active;
+    ScenePaletteCache palette_cache;
+    SceneSpriteProjection sprite_projection;
+    uint32_t effect_flags;
 } SceneEngineView;
 typedef struct SceneEngineAccess {
     uint32_t version, size, engine;
     int (__cdecl *read)(SceneEngineView *);
+    uint32_t view_size;
 } SceneEngineAccess;
 typedef const SceneEngineAccess *(__cdecl *SceneGetAccess)(void);
 #endif

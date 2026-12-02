@@ -17,7 +17,14 @@ enum SceneSectionKind {
     SCENE_CAMERA = 20, SCENE_RANGES, SCENE_ACTORS,
     SCENE_SPRITE_PARTS, SCENE_RESOURCES, SCENE_COLORS, SCENE_VRAM,
     SCENE_PALETTE_RGB, SCENE_CLUT_REMAP, SCENE_SHADE_LUT, SCENE_BLEND_LUTS,
-    SCENE_EFFECTS, SCENE_OVERLAYS, SCENE_HUD_STATE
+    SCENE_EFFECTS, SCENE_OVERLAYS, SCENE_HUD_STATE,
+    SCENE_OVERLAY_ITEMS, SCENE_EFFECTIVE_CAMERA, SCENE_ACTOR_POSES,
+    SCENE_SUBMISSIONS, SCENE_OBJECT_BLOCKS, SCENE_OBJECT_FACES,
+    SCENE_OBJECT_CACHE, SCENE_EPOCH, SCENE_SUBMISSION_PARTS,
+    SCENE_MORPH_POINTS, SCENE_OBJECT_INSTANCES, SCENE_PREMOVE_ACTORS, SCENE_PREMOVE_POSES,
+    SCENE_ACTOR_RENDER_INFO, SCENE_PREMOVE_PARTS, SCENE_SPRITE_ORIGINS, SCENE_BACKDROP_STATE,
+    SCENE_PALETTE_CACHE, SCENE_PREMOVE_RENDER_INFO, SCENE_SPRITE_PROJECTION,
+    SCENE_TEXTURE_VALIDITY
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -25,7 +32,10 @@ enum SceneCoverage {
     SCENE_IDENTITY_SAMPLED = 32u, /* Intra-tick free/reuse remains unobserved. */
     SCENE_OBJECT_FIRST_BLOCK_ONLY = 64u,
     SCENE_OVERLAYS_UNEXTRACTED = 128u, SCENE_SKY_UNEXTRACTED = 256u,
-    SCENE_EFFECTS_PARTIAL = 512u, SCENE_ENGINE_UNSUPPORTED = 1024u
+    SCENE_EFFECTS_PARTIAL = 512u, SCENE_ENGINE_UNSUPPORTED = 1024u,
+    SCENE_HAS_OVERLAYS = 2048u, SCENE_HAS_EFFECTIVE_CAMERA = 4096u,
+    SCENE_HAS_WORLD_POSES = 8192u, SCENE_HAS_OBJECT_BLOCKS = 16384u,
+    SCENE_HAS_SUBMISSIONS = 32768u
 };
 typedef struct SceneSection {
     uint32_t kind, offset, count, stride, bytes;
@@ -96,13 +106,94 @@ typedef struct SceneResource {
 } SceneResource;
 typedef struct SceneEffects {
     int32_t engine_colour, hidden, shade_level;
-    uint32_t flags; /* bit0 host shade known; other effects not yet extracted */
+    uint32_t flags; /* bit0 shade known, bit1 object face gate, bit2 gate known,
+                    * bit3 ambient known; bits8..15 native ambient byte */
 } SceneEffects;
 /* Reserved composition record; zero items means unextracted when coverage says so. */
 typedef struct SceneOverlay {
     uint32_t kind, order, actor, material;
     int32_t xywh[4];
 } SceneOverlay;
+enum SceneOverlayKind { SCENE_UI_HUD=1, SCENE_UI_BACKDROP=2, SCENE_UI_CLIP=3, SCENE_UI_PAGE=4 };
+typedef struct SceneOverlayItem {
+    uint32_t kind, order, ot_slot, flags; /* flags: bit0 linked, bit1 conditional band */
+    int32_t xywh[4];
+    SceneMaterial material;
+    uint32_t color, anchor; /* 0 native, 1 left, 2 right; native canvas 320x240 */
+    int32_t clip[4]; /* x,y,w,h, engine display-buffer Y removed */
+} SceneOverlayItem;
+typedef struct SceneEffectiveCamera {
+    int32_t view[9], height, active_layer, center_x, center_y, focal;
+    int32_t rotation_q12[9]; /* Factored native world-to-camera basis, includes x2. */
+    float translation[3];
+    uint32_t flags, simulation_tick; /* bit0 latched at slot175; bit1 pitch supported */
+} SceneEffectiveCamera;
+typedef struct SceneActorPose {
+    uint32_t actor, flags; /* bit0 world point valid, bit1 screen space, bit2 wrap */
+    float world[3];
+    int32_t track_basis_q12[9];
+} SceneActorPose;
+typedef struct SceneSubmission {
+    SceneActor state; /* Actual owner state at render, separate from final simulation. */
+    uint32_t owner_actor, order, color, flags; /* owner_actor UINT32_MAX = scratch child */
+    int32_t rotation_q12[9], translation[3], clip[4];
+    float world[3];
+    uint32_t first_part, part_count;
+    uint32_t draw_path, observed_parts; /* 1 native projected mode5, 2 extra231A0 */
+    int32_t screen[2], native_depth;
+    int32_t model_y_offset;
+} SceneSubmission;
+typedef struct SceneActorRenderInfo {
+    uint32_t actor;int32_t screen[2],native_depth;
+    uint32_t simulation_flags,status,shade_scale,shade_weight;
+} SceneActorRenderInfo;
+typedef struct SceneSpriteOrigin {
+    uint32_t owner_kind,owner,resource,frame; /* 0 final actor, 1 premove actor, 2 submission */
+    int32_t origin[2]; /* Signed ANIMPSX assembly origin, before facing/scale/rotation */
+    uint32_t part_count;
+} SceneSpriteOrigin;
+typedef struct SceneBackdropState {
+    uint32_t kind,active_band; /* 1 Gauntlet callback, 2 Cyclops callback, 0 absent */
+    int32_t scroll_x,scroll_y,band[2][4];
+    uint32_t color;
+} SceneBackdropState;
+typedef struct ScenePaletteCache {uint32_t assigned_mask;uint16_t keys[32];} ScenePaletteCache;
+typedef struct SceneSpriteProjection {int32_t center_x,center_y,focal;} SceneSpriteProjection;
+
+enum SceneValidityState { SCENE_UNKNOWN=0, SCENE_WRITE_COVERED=1, SCENE_INITIALISED=2 };
+typedef struct SceneTextureValidity {
+    uint32_t kind,id,generation; /* 1 texture page, 2 engine palette-cache row */
+    uint32_t offset[2],bytes[2]; /* Canonical SCENE_VRAM spans; CLUT rows split across pages. */
+    uint32_t state,covered,total,first_unknown;
+    uint32_t upload_event,upload_tick,flags; /* UINT32_MAX means event/tick unavailable. */
+    /* generation is the snapshot epoch. UNKNOWN is never material permission.
+     * first_unknown is a concatenated-span byte index, UINT32_MAX if none.
+     * flags bit0 raw storage, bit1 producer-assigned CLUT (not validity proof). */
+} SceneTextureValidity;
+typedef struct SceneObjectBlock {
+    uint32_t shape, index, first_point, point_count, first_face, face_count;
+    uint32_t first_cache, cache_count, continuation;
+} SceneObjectBlock;
+typedef struct SceneObjectFace {
+    uint32_t topology, material_word;
+    uint8_t vertex[4]; /* Native packet strip: 0,1,3,2 */
+    SceneMaterial material;
+} SceneObjectFace;
+typedef struct SceneMorphPoint {uint32_t block,index;int32_t xyz[3];} SceneMorphPoint;
+typedef struct SceneObjectInstance {
+    uint32_t actor,shape,next_shape,fraction,first_point,point_count,flags;
+    /* flags bit0 resolved; bit1 mode3 morph; bit2 projected-cache dependency;
+     * bit3 actor indexes PREMOVE_ACTORS (otherwise final ACTORS). */
+} SceneObjectInstance;
+enum SceneEpochReason {
+    SCENE_EPOCH_ENGINE=1, SCENE_EPOCH_HEADER=2, SCENE_EPOCH_POOL=4,
+    SCENE_EPOCH_RESTART=8, SCENE_EPOCH_FOCUS=16, SCENE_EPOCH_LAYER=32,
+    SCENE_EPOCH_WRAP=64, SCENE_EPOCH_RESOURCE=128
+};
+typedef struct SceneEpoch {
+    uint32_t reasons, continuity, focus_pool, focus_slot, camera_layer;
+    uint32_t lifecycle_samples, lifecycle_complete; /* complete remains zero */
+} SceneEpoch;
 /* A snapshot owns every byte. memcpy(snapshot, snapshot->bytes) is a deep copy.
  * Assets are separate immutable blobs; retain by ID until the last referencing tick.
  * Consumers never retain engine pointers and never call engine code. */

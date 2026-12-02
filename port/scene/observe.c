@@ -1,0 +1,298 @@
+/* Typed read-only engine/host state observations. No engine function is called.
+ * 2D item fields come from the engine's own HUD/backdrop writer records;
+ * the material callback receives host state only, never packet geometry. */
+#include "scene_internal.h"
+#include "capture.h"
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+typedef struct ObservedGte {
+    short v[3][3];int32_t mac[3][3];short xy[2][3];
+    int32_t cx,cy,focal,mac0;short rot[9];int32_t trans[4];
+} ObservedGte;
+extern ObservedGte g_host_gte;
+typedef void (__cdecl *Slot)(void);
+static Slot real[250];
+enum { CAP=4096 };
+static SceneOverlayItem items[CAP];
+static uintptr_t item_addresses[CAP],item_frames[CAP];
+static uint32_t item_count,sequence;
+static SceneSubmission draws[CAP];
+static SceneActor draw_owners[CAP];
+static SceneActor pre_actors[CAP];
+static SceneActorRenderInfo pre_render_info[CAP];
+static uint32_t pre_actor_count;
+static uint32_t draw_count;
+static uintptr_t last_draw_primitive;
+static const unsigned char *current_actor;
+static uint32_t current_pool,current_slot;
+static uint32_t current_path;
+static uintptr_t pending_hud;
+static const unsigned char *pending_frame;
+static SceneEffectiveCamera effective;
+static SceneEpoch signals;
+static SceneBackdropState backdrop;
+static SceneSpriteProjection sprite_projection;
+static uintptr_t old_header,old_pools[3],old_focus;
+static uintptr_t old_resources[10];
+static uint32_t old_layer,old_level,old_tick;
+static uint32_t old_x[3][65536];
+static uint8_t old_live[3][65536];
+static int installed,started;
+static uint32_t read32(const void *p){uint32_t x;memcpy(&x,p,4);return x;}
+static int16_t read16(const void *p){int16_t x;memcpy(&x,p,2);return x;}
+static void overflow(void){fputs("L2 scene: observation capacity exceeded\n",stderr);exit(2);}
+static SceneOverlayItem *item(uintptr_t p,const unsigned char *frame,uint32_t kind)
+{
+    SceneOverlayItem *x;if(item_count==CAP)overflow();
+    x=&items[item_count];memset(x,0,sizeof(*x));item_addresses[item_count]=p;item_frames[item_count]=(uintptr_t)frame;
+    item_count++;x->kind=kind;x->order=++sequence;x->ot_slot=UINT32_MAX;x->clip[2]=320;x->clip[3]=240;return x;
+}
+static void sprite_item(uintptr_t address,const unsigned char *frame,uint32_t kind)
+{
+    const unsigned char *p=(const unsigned char *)address;SceneOverlayItem *x=item(address,frame,kind);
+    int w=read16(p+16),h=read16(p+18);uint32_t u=p[12],v=p[13];
+    x->xywh[0]=read16(p+8);x->xywh[1]=read16(p+10);x->xywh[2]=w;x->xywh[3]=h;x->color=read32(p+4)&0xffffff;
+    x->material.clut=(uint16_t)read16(p+14);x->material.flags=(p[7]&2)?1:0;
+    x->material.uv[0]=(uint16_t)(u|(v<<8));x->material.uv[1]=(uint16_t)((uint8_t)(u+w-1)|(v<<8));
+    x->material.uv[2]=(uint16_t)(u|((uint8_t)(v+h-1)<<8));x->material.uv[3]=(uint16_t)((uint8_t)(u+w-1)|((uint8_t)(v+h-1)<<8));
+    /* Native 250F0 right group: panel (88,0), right icon (18,38),
+     * and gauge column C8. The variable-length bar cap stays left-anchored. */
+    if(kind==SCENE_UI_HUD)x->anchor=(u==0x88 && v==0 && w==64 && h==31) ||
+        (u==0x18 && v==0x38 && w==24 && h==24) || (u==0xc8 && v<0x20 && w==24)?2:1;
+}
+static void flush_hud(void)
+{
+    if(pending_hud){sprite_item(pending_hud,pending_frame,SCENE_UI_HUD);pending_hud=0;}
+}
+static int locate_actor(const SceneEngineView *v,const unsigned char *p,uint32_t *pool,uint32_t *slot)
+{
+    uint32_t i;uintptr_t at=(uintptr_t)p;
+    for(i=0;i<3;i++){
+        uintptr_t base=(uintptr_t)v->pools[i];uint64_t size=(uint64_t)v->limits[i]*v->strides[i];
+        if(base && at>=base && at-base<size && (at-base)%v->strides[i]==0){*pool=i;*slot=(uint32_t)((at-base)/v->strides[i]);return 1;}
+    }return 0;
+}
+static void latch_camera(const SceneEngineView *v)
+{
+    int yaw=v->view->yaw;int32_t c=v->sine[yaw&4095],s=v->sine[(yaw-1024)&4095];
+    memset(&effective,0,sizeof(effective));memcpy(effective.view,v->view,36);effective.height=v->height;effective.active_layer=v->layer;
+    sprite_projection=v->sprite_projection;
+    effective.center_x=g_host_gte.cx;effective.center_y=g_host_gte.cy;effective.focal=g_host_gte.focal;
+    effective.flags=1;effective.simulation_tick=read32(v->context+0x38);
+    /* Algebraic factoring of the native 20B60/21200/24BB0 camera. The
+     * native path uses per-track matrices and rounded translations; this
+     * continuous world basis is valid for its observed zero-pitch view. */
+    if(v->view->pitch==0){
+        effective.flags|=2;effective.rotation_q12[0]=2*c;effective.rotation_q12[2]=-2*s;
+        effective.rotation_q12[4]=8192;effective.rotation_q12[6]=2*s;effective.rotation_q12[8]=2*c;
+        effective.translation[0]=(float)(-2.0*(c*(v->view->x/4096.0)-s*(v->view->z/4096.0))/4096.0);
+        effective.translation[1]=(float)(-2.0*v->view->y);
+        effective.translation[2]=(float)(-2.0*(s*(v->view->x/4096.0)+c*(v->view->z/4096.0))/4096.0+2.0*v->height);
+    }
+}
+#define F(n,t) ((t)real[n])
+static void __cdecl focal(int32_t value)
+{
+    SceneEngineView v;F(175,void(__cdecl *)(int32_t))(value);
+    if(started && scene_live_view(&v)){latch_camera(&v);scene_identity_poll(&v);signals.lifecycle_samples++;}
+    if(started && scene_live_view(&v)){
+        uint32_t pool,slot;pre_actor_count=0;
+        for(pool=0;pool<3;pool++)if(v.pools[pool])for(slot=0;slot<v.limits[pool];slot++){
+            const unsigned char *p=v.pools[pool]+slot*v.strides[pool];
+            if(read16(p+0x2e)){
+                SceneActorRenderInfo *info;if(pre_actor_count==CAP)overflow();scene_read_actor(p,pool,slot,&pre_actors[pre_actor_count]);
+                info=&pre_render_info[pre_actor_count];info->actor=pre_actor_count;info->screen[0]=read16(p+12);info->screen[1]=read16(p+14);info->native_depth=read16(p+16);
+                info->simulation_flags=read32(p+0x50);info->status=p[0x1f];info->shade_scale=(uint16_t)read16(p+0x4a);info->shade_weight=p[0x24];pre_actor_count++;
+            }
+        }
+    }
+}
+static int __cdecl clut(int x,int y)
+{
+    SceneEngineView v;int result;flush_hud();result=F(122,int(__cdecl *)(int,int))(x,y);
+    if(started && x==0x160 && y>=0x20 && y<=0x24 && scene_live_view(&v)){
+        pending_hud=(uintptr_t)v.primitive;pending_frame=v.frame;
+    }return result;
+}
+static void __cdecl sprite(void *p)
+{
+    SceneEngineView v;flush_hud();F(188,void(__cdecl *)(void *))(p);
+    if(started && scene_live_view(&v) && p==v.primitive){
+        sprite_item((uintptr_t)p,v.frame,SCENE_UI_BACKDROP);backdrop.kind=v.backdrop_kind;backdrop.color=v.color;
+        backdrop.scroll_x=((v.view->yaw>>1)+(v.follow[2]>>4))&511;
+        if(!read16((unsigned char *)p+8))backdrop.scroll_y=read16((unsigned char *)p+10);
+    }
+}
+static void __cdecl draw_mode(void *p,uint32_t a,uint32_t b,uint32_t page,uint32_t extra)
+{
+    SceneEngineView v;flush_hud();F(171,void(__cdecl *)(void *,uint32_t,uint32_t,uint32_t,uint32_t))(p,a,b,page,extra);
+    if(started && scene_live_view(&v)){SceneOverlayItem *x=item((uintptr_t)p,v.frame,SCENE_UI_PAGE);x->material.tpage=(uint16_t)page;}
+}
+static void __cdecl draw_area(void *p,const int16_t *rect)
+{
+    SceneEngineView v;flush_hud();F(169,void(__cdecl *)(void *,const int16_t *))(p,rect);
+    if(started && scene_live_view(&v)){
+        SceneOverlayItem *x=item((uintptr_t)p,v.frame,SCENE_UI_CLIP);uint32_t i;
+        for(i=0;i<4;i++)x->clip[i]=rect[i];x->clip[1]&=255;
+        if(v.band_active && (rect==v.band_rects[0] || rect==v.band_rects[1])){
+            uint32_t band=rect==v.band_rects[1];backdrop.active_band=1;x->flags|=2;
+            for(i=0;i<4;i++)backdrop.band[band][i]=rect[i];backdrop.band[band][1]&=255;
+        }
+    }
+}
+static int __cdecl screen(short *out)
+{
+    SceneEngineView v;int result=F(114,int(__cdecl *)(short *))(out);const unsigned char *actor=(const unsigned char *)out-12;
+    if(started && scene_live_view(&v)){
+        uint32_t pool,slot;
+        if(locate_actor(&v,actor,&pool,&slot)){current_actor=actor;current_pool=pool;current_slot=slot;}
+        else if(actor==v.scratch_actor){current_actor=actor;current_pool=3;current_slot=0;}
+    }return result;
+}
+static void __cdecl rotation(void *matrix)
+{
+    SceneEngineView v;F(108,void(__cdecl *)(void *))(matrix);
+    if(started && scene_live_view(&v))current_path=matrix==v.billboard_matrix?2:1;
+}
+static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
+{
+    const ActorResource *r;const unsigned char *base;uint32_t descriptor;
+    if(a->resource>=10)return 0;r=v->resources+a->resource;
+    if(!r->references || a->frame>r->entry_count)return 0;
+    base=(const unsigned char *)r->references+4*(r->entry_count+1)+4;descriptor=read32(base+a->frame*4);
+    return descriptor?base[descriptor>>8]:0;
+}
+static void __cdecl packet3(unsigned char *p)
+{
+    SceneEngineView v;F(117,void(__cdecl *)(unsigned char *))(p);
+    if(started && current_actor && scene_live_view(&v) && current_actor[0x22] && (p[7]&0xfc)==0x2c){
+        SceneSubmission *s;SceneActor a;uint32_t i,path;
+        if(draw_count==CAP)overflow();scene_read_actor(current_actor,current_pool,current_slot,&a);
+        path=a.render_mode==5 && (read32(p+4)>>24)==0x2c?1:current_path;
+        if(draw_count && last_draw_primitive+40==(uintptr_t)p){
+            SceneSubmission *last=&draws[draw_count-1];int same=last->state.pool==a.pool && last->state.slot==a.slot &&
+                last->state.frame==a.frame && last->state.resource==a.resource && last->state.cache_cell==a.cache_cell && last->color==read32(p+4) &&
+                last->draw_path==path && last->observed_parts<expected_parts(&v,&a);
+            for(i=0;i<9;i++)if(last->rotation_q12[i]!=g_host_gte.rot[i])same=0;
+            if(memcmp(last->translation,g_host_gte.trans,12))same=0;
+            if(same){last->observed_parts++;last_draw_primitive=(uintptr_t)p;return;}
+        }
+        s=&draws[draw_count];memset(s,0,sizeof(*s));s->state=a;s->owner_actor=UINT32_MAX;s->order=++sequence;
+        s->color=read32(p+4);s->flags=1;for(i=0;i<9;i++)s->rotation_q12[i]=g_host_gte.rot[i];
+        s->draw_path=path;s->observed_parts=1;s->screen[0]=read16(current_actor+12);s->screen[1]=read16(current_actor+14);s->native_depth=read16(current_actor+16);
+        s->model_y_offset=read16(current_actor+0x26);
+        memcpy(s->translation,g_host_gte.trans,12);s->clip[2]=320;s->clip[3]=240;
+        if(v.clip_rects){for(i=0;i<4;i++)s->clip[i]=v.clip_rects[i];s->clip[1]&=255;}
+        if(effective.flags&2){
+            double r0=effective.rotation_q12[0]/4096.0,r2=effective.rotation_q12[6]/4096.0,norm=r0*r0+r2*r2;
+            double x=s->translation[0]-effective.translation[0],z=s->translation[2]-effective.translation[2];
+            if(norm){s->world[0]=(float)((r0*x+r2*z)/norm);s->world[1]=(s->translation[1]-effective.translation[1])/2;
+                s->world[2]=(float)((-r2*x+r0*z)/norm);s->flags|=2;}
+        }
+        draw_owners[draw_count]=a;draw_count++;last_draw_primitive=(uintptr_t)p;
+    }
+}
+static int __cdecl allocate(void **owner,uint32_t bytes,uint32_t align)
+{
+    SceneEngineView v;int result=F(30,int(__cdecl *)(void **,uint32_t,uint32_t))(owner,bytes,align);
+    if(started && scene_live_view(&v)){
+        scene_identity_poll(&v);signals.lifecycle_samples++;
+        if(owner==v.header_owner)signals.reasons|=SCENE_EPOCH_HEADER;
+    }return result;
+}
+static int __cdecl release(void *p)
+{
+    SceneEngineView v;
+    /* A pool may be released here. Observe before forwarding; its owning
+     * pointer cell is cleared by engine code only after this call returns. */
+    if(started && scene_live_view(&v)){scene_identity_poll(&v);signals.lifecycle_samples++;}
+    return F(16,int(__cdecl *)(void *))(p);
+}
+static int __cdecl reset(int value)
+{
+    SceneEngineView v;int r=F(59,int(__cdecl *)(int))(value);
+    if(started && value==4 && scene_live_view(&v) && read32(v.context+0x38)==0){
+        signals.reasons|=SCENE_EPOCH_RESTART;
+        item_count=draw_count=pre_actor_count=0;pending_hud=last_draw_primitive=0;current_actor=NULL;memset(&effective,0,sizeof(effective));
+    }
+    return r;
+}
+void scene_observe_install(void *table)
+{
+    uintptr_t *slots=table;
+#define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
+    WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
+    WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
+#undef WRAP
+    installed=1;
+}
+void scene_observe_begin(void)
+{
+    item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
+    signals.reasons=0;signals.lifecycle_samples=0;
+}
+void scene_observe_engine(void)
+{
+    memset(&effective,0,sizeof(effective));old_header=old_focus=old_pools[0]=old_pools[1]=old_pools[2]=0;
+    memset(old_live,0,sizeof(old_live));
+    memset(old_resources,0,sizeof(old_resources));
+    old_tick=0;signals.reasons|=SCENE_EPOCH_ENGINE;
+}
+void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView *s)
+{
+    uint32_t i;if(!started)return;
+    for(i=0;i<item_count;i++)if(item_addresses[i]==address){
+        SceneOverlayItem *x=&items[i];x->material.tpage=(uint16_t)(s->page.page_selector|(s->page.page_mode<<5)|(s->page.alternate_bank?0x180:0));
+        x->order=s->dispatch_sequence;x->flags|=4;
+        x->clip[0]=s->clip_bounds.left;x->clip[1]=s->clip_bounds.top;
+        x->clip[2]=s->clip_bounds.right-s->clip_bounds.left;x->clip[3]=s->clip_bounds.bottom-s->clip_bounds.top;
+    }
+}
+void scene_observe_finish(SceneHostView *host)
+{
+    SceneEngineView v;uint32_t i,bucket;flush_hud();
+    if(!scene_live_view(&v))return;
+    for(i=0;i<item_count;i++){
+        uintptr_t frame=item_frames[i],target=item_addresses[i];
+        for(bucket=0;bucket<2048;bucket++){
+            uintptr_t node=read32((void *)(frame+0x88+bucket*4));unsigned guard=0;
+            while(node && !(node>=frame+0x88 && node<=frame+0x2088) && ++guard<8192){
+                if(node==target){items[i].ot_slot=bucket;items[i].flags|=1;break;}node=read32((void *)node);
+            }
+            if(items[i].flags&1)break;
+        }
+    }
+    if(old_header && old_header!=(uintptr_t)v.header)signals.reasons|=SCENE_EPOCH_HEADER;
+    for(i=0;i<3;i++){if(old_header && old_pools[i]!=(uintptr_t)v.pools[i])signals.reasons|=SCENE_EPOCH_POOL;old_pools[i]=(uintptr_t)v.pools[i];}
+    if(old_header && old_focus!=(uintptr_t)v.focus)signals.reasons|=SCENE_EPOCH_FOCUS;
+    if(old_header && old_layer!=(uint32_t)v.layer)signals.reasons|=SCENE_EPOCH_LAYER;
+    if(old_header && (old_level!=v.context[0] || read32(v.context+0x38)<old_tick))signals.reasons|=SCENE_EPOCH_RESTART;
+    if(old_tick==UINT32_MAX && read32(v.context+0x38)==0)signals.reasons|=SCENE_EPOCH_WRAP;
+    for(i=0;i<10;i++){
+        uintptr_t ref=(uintptr_t)v.resources[i].references;
+        if(old_header && old_resources[i]!=ref)signals.reasons|=SCENE_EPOCH_RESOURCE;old_resources[i]=ref;
+    }
+    for(i=0;i<3;i++)if(v.pools[i]){
+        uint32_t slot;for(slot=0;slot<v.limits[i];slot++){
+            const unsigned char *p=v.pools[i]+slot*v.strides[i];uint32_t x=read32(p);int live=read16(p+0x2e)!=0;
+            if(v.wrap_enabled && live && old_live[i][slot]){
+                int64_t delta=(int64_t)(int32_t)x-(int32_t)old_x[i][slot];
+                /* 1BD40's modulo span is 0x20000000. A half-span crossing
+                 * under that authored wrap gate is a conservative cut. */
+                if(delta>0x10000000 || delta< -0x10000000)signals.reasons|=SCENE_EPOCH_WRAP;
+            }old_live[i][slot]=(uint8_t)live;old_x[i][slot]=x;
+        }
+    }
+    old_header=(uintptr_t)v.header;old_focus=(uintptr_t)v.focus;old_layer=v.layer;old_level=v.context[0];old_tick=read32(v.context+0x38);
+    signals.focus_pool=signals.focus_slot=UINT32_MAX;locate_actor(&v,v.focus,&signals.focus_pool,&signals.focus_slot);
+    signals.camera_layer=v.layer;signals.continuity=signals.reasons==0;signals.lifecycle_complete=0;
+    scene_identity_poll(&v);signals.lifecycle_samples++;
+    host->overlays=items;host->overlay_count=item_count;host->effective=effective.flags?&effective:NULL;
+    host->submissions=draws;host->submission_owners=draw_owners;host->submission_count=draw_count;host->epoch=signals;
+    host->pre_actors=pre_actors;host->pre_actor_count=pre_actor_count;
+    host->backdrop=&backdrop;
+    host->pre_render_info=pre_render_info;
+    host->sprite_projection=effective.flags?sprite_projection:v.sprite_projection;
+    started=0;
+}

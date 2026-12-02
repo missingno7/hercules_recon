@@ -18,7 +18,17 @@ function(hercules_scene_probe target)
     set_property(TARGET ${target} PROPERTY SOURCES "${sources}")
     target_sources(${target} PRIVATE "${view}"
         "${HERCULES_ROOT}/port/scene/scene.c" "${HERCULES_ROOT}/port/scene/extract.c"
-        "${HERCULES_ROOT}/port/scene/capture.c" "${HERCULES_ROOT}/port/scene/dump.c")
+        "${HERCULES_ROOT}/port/scene/capture.c" "${HERCULES_ROOT}/port/scene/dump.c"
+        "${HERCULES_ROOT}/port/scene/observe.c")
+    set(cpu_view "${CMAKE_CURRENT_BINARY_DIR}/scene/cpu_video.c")
+    add_custom_command(OUTPUT "${cpu_view}"
+        COMMAND Python3::Interpreter -B "${HERCULES_ROOT}/port/scene/host_view.py"
+            "${HERCULES_ROOT}/port/cpu_video.c" "${cpu_view}"
+        DEPENDS "${HERCULES_ROOT}/port/cpu_video.c" "${HERCULES_ROOT}/port/scene/host_view.py" VERBATIM)
+    get_target_property(sources ${target} SOURCES)
+    list(FILTER sources EXCLUDE REGEX "(^|[/\\])cpu_video\\.c$")
+    set_property(TARGET ${target} PROPERTY SOURCES "${sources}")
+    target_sources(${target} PRIVATE "${cpu_view}")
     target_include_directories(${target} PRIVATE "${HERCULES_ROOT}/port")
     target_compile_definitions(${target} PRIVATE HERCULES_SCENE_EXTRACTION=1)
 endfunction()

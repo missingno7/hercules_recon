@@ -20,6 +20,17 @@ extern long g_eng3_camera_x_405e0, g_eng3_camera_y_405e4, g_eng3_camera_z_405e8;
 extern long g_eng3_colour_40630;
 extern short g_eng3_height_40640;
 extern signed char g_eng3_layer_40638;
+extern unsigned char *g_eng3_map_40790, *g_eng3_frame_41448, *g_eng3_frame_4144c, *g_eng3_prim_43164;
+extern unsigned char *g_focus, *g_2dfa0;
+extern uint32_t g_eng3_color_43168;
+extern unsigned char g_eng3_levels_39870[12][32];
+extern int16_t g_4d800[2][4];
+extern int32_t g_eng3_matrix_394b8[8];
+extern void (*g_eng3_after_draw_4064c)(void);
+extern void eng3_16c40(void),eng3_071a0(void);
+extern int32_t g_eng3_unknown_3fb8c;
+extern uint16_t g_2d2a0[32][2];
+extern int32_t g_2cbe0[3];
 typedef char scene_native_x86[sizeof(void *)==4 && sizeof(long)==4 ? 1 : -1];
 typedef char scene_track_size[sizeof(SceneTrackCell)==16 ? 1 : -1];
 static int __cdecl read_eng3(SceneEngineView *v)
@@ -42,7 +53,23 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->follow[0]=g_eng3_camera_x_405e0; v->follow[1]=g_eng3_camera_y_405e4; v->follow[2]=g_eng3_camera_z_405e8;
     v->height=g_eng3_height_40640; v->layer=g_eng3_layer_40638;
     v->colour=g_eng3_colour_40630; v->hidden=g_engine_interface.context_004->unknown_040;
+    v->context=(const unsigned char *)g_engine_interface.context_004;
+    v->header=g_eng3_map_40790;v->header_owner=&g_eng3_map_40790;
+    v->frame=g_eng3_frame_41448;v->frame_base=g_eng3_frame_4144c;v->primitive=g_eng3_prim_43164;
+    v->focus=g_focus;v->scratch_actor=g_2dfa0;v->color=g_eng3_color_43168;
+    v->wrap_enabled=g_eng3_levels_39870[v->context[0]][3];v->clip_rects=&g_4d800[0][0];
+    v->billboard_matrix=g_eng3_matrix_394b8;
+    v->band_rects[0]=g_4d800[0];v->band_rects[1]=g_4d800[1];v->band_active=g_eng3_unknown_3fb8c;
+    v->backdrop_kind=g_eng3_after_draw_4064c==eng3_16c40?1:g_eng3_after_draw_4064c==eng3_071a0?2:0;
+    {unsigned i;for(i=0;i<32;i++){
+        uint16_t key=g_2d2a0[i][1];v->palette_cache.keys[i]=key;
+        if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;
+    }}
+    memcpy(&v->sprite_projection,g_2cbe0,sizeof(v->sprite_projection));
+    /* 3FC7C/40634 remain unowned guarded diagnostic data in the selected
+     * ENG3 projection. Do not touch those cells or invent their values. */
+    v->effect_flags=0;
     return 1;
 }
-static const SceneEngineAccess access_eng3={SCENE_VERSION,sizeof(SceneEngineAccess),3,read_eng3};
+static const SceneEngineAccess access_eng3={SCENE_ENGINE_ACCESS_VERSION,sizeof(SceneEngineAccess),3,read_eng3,sizeof(SceneEngineView)};
 __declspec(dllexport) const SceneEngineAccess *__cdecl hercules_scene_access_v1(void) { return &access_eng3; }

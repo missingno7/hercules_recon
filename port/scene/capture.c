@@ -43,16 +43,26 @@ void scene_l2_install(void *table)
     uintptr_t *slots=table;directory=getenv("HERCULES_L2_DUMP");
     if((directory && *directory) || scene_has_consumer()){
         real_shade=(int (__cdecl *)(int))slots[143];slots[143]=(uintptr_t)observe_shade;
+        scene_observe_install(table);
     }
 }
 void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsigned long tick)
 {
-    (void)dispatch;(void)tick;engine=e;level=l;started=1;
+    (void)dispatch;(void)tick;engine=e;level=l;started=1;scene_observe_begin();
 }
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
     engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
     scene_free(assets);assets=NULL;scene_identity_reset();
+    scene_observe_engine();
+}
+int scene_live_view(SceneEngineView *view)
+{
+    const SceneEngineAccess *a;
+    if(engine!=3)return 0;
+    if(!get_access){HMODULE m=GetModuleHandleA("hercules_eng3_diagnostic.dll");if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");}
+    if(!get_access)return 0;a=get_access();
+    return a->version==SCENE_ENGINE_ACCESS_VERSION && a->size==sizeof(*a) && a->engine==3 && a->view_size==sizeof(*view) && a->read(view);
 }
 void scene_l2_end(unsigned long tick)
 {
@@ -66,15 +76,18 @@ void scene_l2_end(unsigned long tick)
         if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");
         if(!get_access){fprintf(stderr,"L2 scene: source-built ENG3 accessor missing\n");exit(2);}
     }
-    a=get_access();if(a->version!=SCENE_VERSION || a->size!=sizeof(*a) || a->engine!=3 || !a->read(&view)){
+    a=get_access();if(a->version!=SCENE_ENGINE_ACCESS_VERSION || a->size!=sizeof(*a) || a->engine!=3 || a->view_size!=sizeof(view) || !a->read(&view)){
         fprintf(stderr,"L2 scene: ENG3 view unavailable\n");exit(2);
     }
-    if(tick==previous_tick)return;
-    if(map_key!=view.map->shapes_5c || tick<previous_tick){
+    memset(&host,0,sizeof(host));scene_observe_finish(&host);
+    if(tick==previous_tick && !host.epoch.reasons)return;
+    if(map_key!=view.map->shapes_5c || tick<previous_tick ||
+       (host.epoch.reasons&(SCENE_EPOCH_HEADER|SCENE_EPOCH_RESTART))){
         scene_free(assets);assets=NULL;map_key=view.map->shapes_5c;epoch++;scene_identity_reset();
     }
     if(!assets)assets=scene_extract_assets(&view,level,epoch);
-    memset(&host,0,sizeof(host));host.vram=g_host_vram;host.vram_bytes=sizeof(g_host_vram);
+    if(host.epoch.reasons)epoch++;
+    host.scene_epoch=epoch;host.vram=g_host_vram;host.vram_bytes=sizeof(g_host_vram);
     host.palette=cpu_video_palette();host.remap=g_host_graphics_tables_52c490.remap;
     host.shade=g_host_graphics_shade_51c488;host.blends=g_host_graphics_tables_52c490.average;
     host.center_x=g_host_gte.cx;host.center_y=g_host_gte.cy;host.focal=g_host_gte.focal;

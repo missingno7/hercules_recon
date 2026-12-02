@@ -6,8 +6,9 @@ handler, rebuilds a track, opens an asset, or writes through an engine pointer.
 It is independent of the classic boundary in `port/render/`. The `SCN1`
 SceneFrame v1 traces there are projection diagnostics, a different format.
 
-The present ENG3 reader is usable for static tile geometry, native camera and
-actor state, and ordinary ANIMPSX part descriptions. Coverage is explicit;
+The present ENG3 reader exposes tile and map-object topology, native and world
+poses, effective camera, render-time sprite submissions, and owned HUD/backdrop
+items. Coverage is explicit;
 this is not yet a complete modern scene or an interpolation-ready actor feed.
 
 ## Ownership and capture
@@ -48,8 +49,11 @@ editing `port/title_host.c`. `scene_l2_end` runs immediately after
 same thread. A transition can start as TITLE and finish as ENG3; the engine-load
 hook changes the current engine explicitly. Equal tick numbers are not captured
 twice. Level reload, changed map binding, and backwards tick reset asset/history
-state. The optional slot-143 wrapper forwards first and then records the shade
-scalar; the raster path stays unchanged.
+state. Typed host wrappers observe the shade scalar, camera setup, engine-owned
+2D writer records, projected sprite submissions and pool-level lifecycle seams.
+The raster path stays unchanged. A generated port CPU-video view reads effective
+host material state for already-identified 2D owners; its observer receives no
+packet geometry and never supplies world geometry to the modern renderer.
 
 ## C API and storage
 
@@ -73,8 +77,8 @@ Assets contain every decoded tile record including empty IDs and culled faces,
 packed point words, indexed quads, UV/page/CLUT/semitransparency descriptors,
 all decoded lanes and their cell words, layer stream bindings, the engine's
 already-built track cells, referenced attribute/shade tables and native
-trigonometry table. Map-object shapes currently retain their header and first
-vertex block only. This reader performs no archive or file-header parsing.
+trigonometry table. Map-object shapes retain all vertex blocks, topology and
+continuation/cache-save metadata. This reader performs no archive or file-header parsing.
 Relative mesh and UV indirections are the same in-memory data views read by
 206F0 and 23D90, not a second loader.
 
@@ -110,8 +114,9 @@ rotation, scales, render flags, current/next frame and interpolation scalar.
 The actor's +0x78 union is **not** copied as translation: in normal pool records
 it can contain pointers to its own XYZ fields. Only renderer scratch gives
 that offset a translation interpretation. `reserved_translation` stays zero.
-A fully factored world pose is not yet exposed. Screen-space actors also retain
-native position; use render flags to distinguish their coordinate mode.
+World points and the native track basis are in `SCENE_ACTOR_POSES`; projected
+render-time transforms are in `SCENE_SUBMISSIONS`. Screen-space actors retain
+native position and an explicit screen-space pose flag.
 Map-object continuation/morph streams also remain unresolved; `shape_id` is
 only a render-mode hint and is not a promise of resolved topology.
 
@@ -146,8 +151,11 @@ and resource entirely within one tick cannot be detected from endpoint state.
 Every actor and tick has `SCENE_IDENTITY_SAMPLED`; a consumer must snap actors
 while that flag is present. Do not enable actor interpolation based on these
 counters alone. Complete lifecycle observation remains required by
-`renderer_contract/temporal_state.md`. Camera cuts and teleports have no
-recovered explicit marker yet, so camera interpolation is also not enabled.
+`renderer_contract/temporal_state.md`. The original camera section alone has no
+continuity proof. The follow-up epoch/effective-camera records now expose
+observed cuts; a consumer may use those for a labelled conservative private
+camera policy. That is not proof of complete teleport/cut coverage, and does
+not permit actor interpolation while identity remains sampled.
 
 ## Visibility, composition and gaps
 
@@ -159,9 +167,10 @@ are classic render approximations; a modern consumer can replace those after
 it has recovered intentional composition. This package does not claim that
 all row/layer selection is render-only.
 
-Sky, explicit HUD/text/movie overlay items and clear/presentation composition
-are unextracted. Zero overlay records carry an explicit coverage flag. HUD
-source cells are included for future interpretation. Effects include engine
+HUD panel items and backdrop pieces are in `SCENE_OVERLAY_ITEMS`; the legacy
+reserved `SCENE_OVERLAYS` section stays empty. Pause/dialog/movie ownership and
+full clear/presentation episodes are not complete. HUD source cells remain
+available. Effects include engine
 colour, hidden state, the actual palette/LUTs, and the host shade scalar.
 `capture.c` observes host slot 143 after forwarding, preserving its return;
 `host_070c0` initializes the scalar to 0x80 and stores only non-FF arguments.
@@ -211,3 +220,99 @@ No new matching status or whole-image equality is claimed.
 
 Finite verification and every disagreement are recorded in
 `work/campaign_r/rX/verification.json` and `handoff.md`.
+
+## Follow-up sections and phase ownership
+
+Blob version 1 and every pre-existing record layout remain unchanged. The
+private engine accessor is ABI **2**, with both table-size and view-size checks;
+rebuild the source-built engine DLL and host together when `engine_view.h`
+changes. `hercules_scene_access_v1` is the retained export spelling, not its ABI.
+Current follow-up evidence is in `work/campaign_r/rX/followup2/`.
+
+| Section | Contents and consumer contract |
+| --- | --- |
+| 34 `SCENE_OVERLAY_ITEMS` | Typed HUD/backdrop rectangles, UV origin/material, colour, actual OT bucket/order, native 320x240 clip, group anchor. Kind 3/4 are clip/page episodes, not textured rectangles. Flags bit0 means linked, bit1 conditional backdrop band, bit2 effective host material observed. Draw items require linked/material flags. |
+| 35 `SCENE_EFFECTIVE_CAMERA` | View, height and host centre/H latched after slot 175 during 22070, before 08B20 and movement. Bit0 means latched; bit1 means the zero-pitch factored world basis is valid. Final follow-camera intent remains in the original camera section. |
+| 36 `SCENE_ACTOR_POSES` | Per-final-actor world point and track basis from already-built engine track cells and native trig table, using the source 24BB0 factoring. Flags distinguish world and screen coordinates. Native 16.16 remains untouched in SceneActor. |
+| 37 `SCENE_SUBMISSIONS` | Actual owner frame/cache/scale at the projected draw, its exact native GTE rotation/translation, colour, clip, native screen/depth, and one assembled part range. These matrices already include native scale: do not apply actor scale or the camera a second time. |
+| 38/39/40 object blocks/faces/cache | All blocks, indexed faces/materials and native continuation/save bytes. Object packet corner order is 0,1,3,2. Topology's authored flags remain raw, including sidedness/hiding. |
+| 41 `SCENE_EPOCH` | Observed engine/header/pool/restart/focus/layer/resource/wrap cuts and focus pool/slot. Continuity=1 means no cut observed; it is not proof of complete lifecycle continuity. `lifecycle_complete` stays zero. |
+| 42 `SCENE_SUBMISSION_PARTS` | One draw's normalized geometry/material. `draw_path=1` is the native projected route, `2` is the observed 231A0 billboard-matrix route. Do not emit both paths again. `observed_parts` tracks the actual part writers; consecutive parts are coalesced up to the decoded assembly's part count. |
+| 43/44 morph points/object instances | Native packed-coordinate interpolation from 24420, including 32-bit multiplication/wrap, packed X/Y carry and WORD narrowing. Flags bit0 resolved, bit1 mode-3 morph, bit2 projected-cache dependency, bit3 owner indexes PREMOVE_ACTORS (otherwise final ACTORS). Both phases append into the same arrays; each instance owns its point range. Modes 2/5/6 require additional cache provenance; a block catalog alone does not solve those dependencies. |
+| 45/46/48 premove actors/poses/parts | State latched at effective camera setup before 08B20. Parts use that frame, never the final advanced animation. Current engine reference/cache bindings are used, preferring actual observed submissions. Unassigned/unbound frames have zero parts. |
+| 47/52 final/premove render info | Original simulation enable flags, render status, projected XY/depth and shade scale/weight, keyed to the corresponding actor array. Premovement projected XY/depth may still be the prior draw; final render info retains the draw's stored results. |
+| 49 `SCENE_SPRITE_ORIGINS` | Signed ANIMPSX assembly origin before facing/scale/rotation, keyed by owner_kind: 0 final actor, 1 premove actor, 2 submission. Part coordinates already include this origin. |
+| 50 `SCENE_BACKDROP_STATE` | Actual configured callback kind, native scroll, conditional band episode/endpoints and colour. Callback identity comes from the decoded after_draw owner, not a hard-coded level number. |
+| 51 `SCENE_PALETTE_CACHE` | Assigned-row mask and keys from engine palette slots. Unassigned rows cannot produce sprite parts; this is assignment, not byte validity. |
+| 53 `SCENE_SPRITE_PROJECTION` | All three actual `g_2cbe0` fields, latched before collection. Its focal is the 9030 sprite-router focal, distinct from host GTE H. No fixed-320 assumption is used. |
+| 54 `SCENE_TEXTURE_VALIDITY` | 18 texture-page ranges and 32 split 512-byte engine CLUT rows. Raw span offsets, epoch generation, state/coverage, first unknown byte and upload event/tick. Currently all UNKNOWN, coverage zero, first unknown zero; unavailable event/tick are UINT32_MAX. Assignment is separately flagged. |
+
+`SCENE_SUBMISSIONS` covers observed projected sprites. Ordinary 9030 sprites
+are screen-scaled by their own focal/depth and do not have a meaningful native
+GTE submission matrix. Use premove state/parts, signed origins, the sprite
+projection section and render info for those. Group scratch children have
+`owner_actor=UINT32_MAX`; no false pool identity is assigned. Path tags derive
+from native matrix-owner setup plus the opaque mode-5 discriminator. Rare
+paired-frame/state-reuse paths still need joined provenance; actual captured
+matrices and colour are authoritative even where complete call identity is not.
+
+ENG3 does not retain one universal GTE world-camera matrix: terrain/actor
+paths build per-track matrices and rounded translations. The effective camera
+section is the algebraic world factoring of the **latched** native view using
+its own Q12 trig table and x2 scale; per-submission matrices are copied directly
+from host state. This distinguishes the actual draw phase from next-frame
+camera intent without claiming a universal bit-exact world matrix. Nonzero
+pitch clears the factored-basis-valid bit. World positions of submissions are
+derived by inverting that basis on the actual native camera translation.
+
+HUD/backdrop values are copied after their own writer computed them: slot 122
+identifies 25620's HUD palette request, and slot 188 observes 072A0's owned
+sprite record. Slot 169/171 observe clip/page state. Host material-state
+observation rejoins page selector, ABR and alternate-bank bits, including the
+HUD's 0x180 bank; no classic 3D packet geometry is consumed. In particular,
+rectangle width/height and UV **origin** are authoritative for these native
+variable sprites: byte-wrapped opposite-corner UVs must not erase a 256-wide
+span. Native source U progression can cross a byte boundary.
+
+The measured Gauntlet backdrop lives at host OT bucket 1 in the source-built
+fixture; retain the captured bucket/order rather than assuming a slot from an
+aggregate's relative array name. The HUD is at bucket 0x7fa. Right panel/icon/
+gauge anchors follow the source 250F0 groups; a long left bar cap remains left.
+The conditional band is captured by the engine's active flag and shared
+rectangle owners. Its visible trigger remains unexercised in the neutral run.
+
+Snapshot VRAM preserves raw host bytes, including unknown storage, as requested
+by rV. Palette reset 04760 marks never-assigned rows with key FFFF; 047D0 writes
+assigned 512-byte rows; 04870 uploads all 32 rows at (768,224,256,32). Section 51
+reports assignment and parts cannot expose an unassigned CLUT row. Only the
+cross-host diagnostic comparison masks producer-unassigned row halves on pages
+6/7, per integrator direction. Raw snapshot and host bytes are never zeroed or
+repaired. Engine/host memory and original initialization behavior
+are unchanged. The source of earlier cross-host differences is documented in
+`work/campaign_r/rM/vram/handoff.md`; assigned rows are never normalized.
+
+Section 54 is deliberately conservative: no release-safe per-byte producer
+proof or upload/move provenance is installed, so state is UNKNOWN for all 50
+regions, covered=0 and first_unknown=0. Upload event/tick use UINT32_MAX.
+The immutable record carries the snapshot epoch; a stale record cannot become
+valid when its storage slot is reused. Assignment flags do not authorize any
+sample. Consumers must refuse unknown sampled bytes. `port/diag/vram_validity.h`
+is diagnostic-only write coverage, not an initialization/taint proof, and is
+not included or called here. This leaves real producer validity/event tracing
+as an explicit follow-up rather than silently promoting uploads to validity.
+
+Effects flags reserve the native object-face visibility gate (bit1, known bit2)
+and ambient byte (bits8..15, known bit3) used by 23EF0/23B00. Both known bits
+are currently **clear**: the selected ENG3 diagnostic has guarded, unowned
+data for these names. An unconditional accessor read was rejected by the data
+guard and removed. No guard is weakened and no gameplay value is substituted.
+Keep the raw authored hiding flags and treat their unresolved gate explicitly.
+
+Lifecycle polls now occur at camera setup, pool allocations/releases and tick
+completion. A successful logical actor allocation scans kind==0 and can write
+the new kind without any host call; removal with no children/resources can
+likewise complete between seams. No port-only host wrapper can prove every
+such reuse. The sampled-identity flag therefore remains; no engine table or
+matched function is patched. Epoch cuts include the source restart reset call,
+header/pool rebinding, focus/layer/resource changes and authored position-wrap
+crossings. Neutral fixtures do not prove every restart/teleport/wrap path.
