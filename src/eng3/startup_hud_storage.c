@@ -18,3 +18,6 @@ short g_eng3_41c6c;
 
 /* Native171ed WORD store64;17210 signed WORD comparisons, decrement, reloads and reset7f. Exactly two-byte signed countdown, existing PC short declaration, loader-zero. */
 short g_eng3_41d00;
+
+/* Native178a0 copies middle-pool pointer bits with a DWORD store; existing PC long declaration, exactly four loader-zero bytes. Independent mode-dispatch table begins41c80. No static pointee buffer/capacity introduced. */
+long g_eng3_41c74;

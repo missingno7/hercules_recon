@@ -318,3 +318,32 @@ Eng3CommandPair g_eng3_script_37a68[25] = {
     { 144, 2 },
     { -1, 0 },
 };
+
+/* Native adjacent frame-pointer run. Existing program initializers above are
+ * unchanged. Ordinary compiler alignment supplies the four bytes at 0x37acc.
+ * Seventeen initialized cells are the observed prefix, not an unchecked
+ * allocation capacity. */
+extern Eng3CommandPair g_eng3_script_375b0[];
+extern Eng3CommandPair g_eng3_image_375f0[];
+extern Eng3CommandPair g_eng3_image_37618[];
+extern Eng3CommandPair g_eng3_script_37640[];
+extern Eng3CommandPair g_eng3_image_37658[];
+Eng3CommandPair *g_eng3_frames_37ad0[17] = {
+    g_eng3_script_375b0,
+    g_eng3_image_37678,
+    g_eng3_script_37750,
+    g_eng3_script_377b0,
+    g_eng3_script_376f0,
+    g_eng3_image_375f0,
+    g_eng3_image_37658,
+    g_eng3_script_376c0,
+    g_eng3_image_37618,
+    g_eng3_script_37640,
+    g_eng3_script_377f8,
+    g_eng3_script_37860,
+    g_eng3_script_378c8,
+    g_eng3_script_37930,
+    g_eng3_script_37998,
+    g_eng3_script_37a00,
+    g_eng3_script_37a68,
+};
