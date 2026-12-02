@@ -75,3 +75,6 @@ long g_eng3_40610;
 
 /* Native16af0 DWORD water-transition sound countdown, set0 or3, signed positive tests, ordered three sound calls and decrement. Independent DWORD3faf4 and WORD3fafc bound int4; zero from native loader BSS. Distinct from existing surface-sound countdown3faf4. */
 int g_eng3_3faf8;
+
+/* Native1a290 reads and writes signed BYTE selection cursor431e4, decrement with negative test and reset2, increment compare3 and reset0. All six native accesses are byte-wide; preceding long431e0 and following DWORD431e8 are separate. Loader-zero initial byte; original asymmetric wrap behavior retained. */
+signed char g_eng3_selection_431e4;
