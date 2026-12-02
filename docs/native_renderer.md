@@ -92,6 +92,12 @@ shadows, decals, transparency and HUD) as either **required for scene
 correctness** (intentional composition the modern renderer must reproduce) or
 **an approximation** that GPU depth testing, clipping and frustum culling replace.
 
+Classification (2026-12-02, [native_renderer_ordering.md](native_renderer_ordering.md)):
+34 mechanism families, 18 required, 7 approximations, 9 mixed. Opaque depth
+sorting is replaceable by the depth buffer; explicit priority, masks, shadows,
+blending, state episodes and script-driven visibility are not. Mixed rules are
+split by ownership before any visibility is widened.
+
 Any unavoidable source change follows the normal matching gates (and, if
 compiler-dependent, `docs/compiler_exceptions.md`). Strict guarantees are never
 weakened for the renderer.
