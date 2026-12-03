@@ -121,7 +121,16 @@ typedef struct ClipRect {
 
 extern EngInterface g_engine_interface;
 extern FxRow g_engine_fx_records[24];
+#ifdef ENGINE3
+/* ENG3 evidence: g_eng3_records_39548 has 20-byte rows; residency_state is +16.
+ * This SlotState view has the same 20-byte stride and exposes that byte at +0.
+ * Keep the original /DENGINE3 string symbols $SG525/$SG528/$SG529/$SG531
+ * for data RVAs 0x35470/0x35478/0x35490/0x354ac (see review.json). */
+extern unsigned char g_eng3_records_39548[];
+#define g_slots_5cef0 ((SlotState *)(g_eng3_records_39548 + 16))
+#else
 extern SlotState g_slots_5cef0[];
+#endif
 extern char *g_demo_paths[8];
 extern CtxMasks g_demo_masks;
 extern char *g_control_forwarded_value; /* first native path cell at 0x4d968 */
@@ -356,10 +365,18 @@ int game_state_60f9(void)
 #ifndef ENGINE3
         slot = 3;
         resource_destroy(slot);
+#ifdef ENGINE3
+        g_eng3_records_39548[slot].residency_state = 6;
+#else
         g_slots_5cef0[slot].state_00 = 6;
+#endif
         slot = 1;
         resource_destroy(slot);
+#ifdef ENGINE3
+        g_eng3_records_39548[slot].residency_state = 6;
+#else
         g_slots_5cef0[slot].state_00 = 6;
+#endif
         if (CTX->mode_09c == 1) {
             title_0c2d0();
             if (CTX->load_failed_0b4)

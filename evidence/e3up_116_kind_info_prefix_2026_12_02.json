@@ -1,0 +1,777 @@
+{
+  "scope": "Model the 88-byte accessed prefix as the existing exact eight-byte COMMON owner plus a distinct, immediately adjacent 80-byte tail owner. Native PCs 0x1c010, 0x1c290 and 0x1c430 use the same eight-byte indexed layout; retail layer counts 11/4/5 bound the accessed prefix. No total capacity or overlapping alias is claimed.",
+  "symbol": "_g_kind_info",
+  "rva": "0x3fbd0",
+  "bytes": 88,
+  "previous_bytes": 8,
+  "new_data_bytes": 80,
+  "layout": {
+    "stride": 8,
+    "address_bits_offset": 0,
+    "signed_count_reader_offset": 4,
+    "next_independent": "0x3fc70",
+    "owner_intervals": [
+      {
+        "symbol": "_g_kind_info",
+        "address": "0x3fbd0",
+        "bytes": 8,
+        "owner": "existing exact-size COMMON"
+      },
+      {
+        "symbol": "_g_kind_info_tail",
+        "address": "0x3fbd8",
+        "bytes": 80,
+        "owner": "adjacent tail; distinct interval"
+      }
+    ],
+    "tail_layout_evidence": "Fresh VC5 link map places _g_kind_info_tail at _g_kind_info + 8 with the exact-size COMMON kept intact; MSVC uses .bss; MinGW uses adjacent source-order BSS. Verify both port presets."
+  },
+  "retail_map_counts": {
+    "scope": "Read-only24-byte retail archive member headers.1af10 reads third WORD at+12 as layer count. These three fixed maps cover all current ENG3 descriptors; no malformed-input validation inferred.",
+    "maps": [
+      {
+        "path": "M:\\GRAFIX\\MAPS\\GAUNTLET\\MAP_PSX.BIN",
+        "key": "0x57e5a3d6",
+        "member_offset": 20149872,
+        "bytes": 1220136,
+        "header24": "69312e61289e1200c20320000b001e000000020008000800",
+        "shapes": 962,
+        "lanes": 32,
+        "layers": 11,
+        "entries": 2
+      },
+      {
+        "path": "M:\\GRAFIX\\MAPS\\CYCLOPS\\MAP_PSX.BIN",
+        "key": "0x4482b8ef",
+        "member_offset": 17644780,
+        "bytes": 1200516,
+        "header24": "69312e6184511200fd011000040034000100000009000900",
+        "shapes": 509,
+        "lanes": 16,
+        "layers": 4,
+        "entries": 0
+      },
+      {
+        "path": "M:\\GRAFIX\\MAPS\\TORMENT\\MAP_PSX.BIN",
+        "key": "0x4b83c8e3",
+        "member_offset": 25658520,
+        "bytes": 1085500,
+        "header24": "69312e613c90100087010600050010000200010005000500",
+        "shapes": 391,
+        "lanes": 6,
+        "layers": 5,
+        "entries": 1
+      }
+    ]
+  },
+  "archive": {
+    "path": "assets\\pc\\HERCULES\\HERCULES.FS",
+    "sha256": "affa380e45918448895932cd466ea9a02096b8dcf08644f91b9da5ec34cd48b4",
+    "scope": "Read-only original archive pin supporting24-byte header evidence; no extracted asset committed or retained."
+  },
+  "types": "Preserve existing two DWORD storage carriers exactly. Native first field is allocation-address bits and+4 is count; consumer typed-pointer/int views remain unchanged. PSX actor layouts supply profile WORD width, not global table capacity.",
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010134",
+      "stop": [
+        {
+          "name": "_g_kind_info",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939444,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1c010",
+            "probe_image_rva": "0x00015087",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3710
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\103\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "references": {
+    "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "references": [
+      {
+        "rva": "0x1aea",
+        "field_rva": "0x1aed",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x23be",
+        "field_rva": "0x23c1",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x25c3",
+        "field_rva": "0x25c6",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x3c12",
+        "field_rva": "0x3c15",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b1ccdd0fb0310",
+        "text": "mov ebx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x3dee",
+        "field_rva": "0x3df1",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04d5d0fb0310",
+        "text": "mov eax, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x45b0",
+        "field_rva": "0x45b3",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x48ee",
+        "field_rva": "0x48f1",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x4c31",
+        "field_rva": "0x4c34",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x4cb1",
+        "field_rva": "0x4cb4",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x4f10",
+        "field_rva": "0x4f13",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x5089",
+        "field_rva": "0x508c",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x5a3e",
+        "field_rva": "0x5a41",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x5b6a",
+        "field_rva": "0x5b6d",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04d5d0fb0310",
+        "text": "mov eax, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x5eab",
+        "field_rva": "0x5eae",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14d5d0fb0310",
+        "text": "mov edx, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x6349",
+        "field_rva": "0x634c",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x6c41",
+        "field_rva": "0x6c44",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x7060",
+        "field_rva": "0x7063",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xd695",
+        "field_rva": "0xd698",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cd5d0fb0310",
+        "text": "mov ecx, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xe737",
+        "field_rva": "0xe73a",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14c5d0fb0310",
+        "text": "mov edx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xf9c8",
+        "field_rva": "0xf9cb",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xfaec",
+        "field_rva": "0xfaef",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cd5d0fb0310",
+        "text": "mov edi, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xfeda",
+        "field_rva": "0xfedd",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0xfff7",
+        "field_rva": "0xfffa",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cd5d0fb0310",
+        "text": "mov edi, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x10386",
+        "field_rva": "0x10389",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x11402",
+        "field_rva": "0x11405",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x11489",
+        "field_rva": "0x1148c",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x11641",
+        "field_rva": "0x11644",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x11f02",
+        "field_rva": "0x11f05",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x12283",
+        "field_rva": "0x12286",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x12513",
+        "field_rva": "0x12516",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x12e9e",
+        "field_rva": "0x12ea1",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x13114",
+        "field_rva": "0x13117",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cd5d0fb0310",
+        "text": "mov edi, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x13b3e",
+        "field_rva": "0x13b41",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x13d9b",
+        "field_rva": "0x13d9e",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x13ebe",
+        "field_rva": "0x13ec1",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x15455",
+        "field_rva": "0x15458",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b3cc5d0fb0310",
+        "text": "mov edi, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1569b",
+        "field_rva": "0x1569e",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x16251",
+        "field_rva": "0x16254",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1c069",
+        "field_rva": "0x1c06c",
+        "target_rva": "0x3fbd0",
+        "bytes": "892cf5d0fb0310",
+        "text": "mov dword ptr [esi*8 + 0x1003fbd0], ebp",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1c091",
+        "field_rva": "0x1c094",
+        "target_rva": "0x3fbd0",
+        "bytes": "8d04f5d0fb0310",
+        "text": "lea eax, [esi*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1c317",
+        "field_rva": "0x1c31a",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b34ddd0fb0310",
+        "text": "mov esi, dword ptr [ebx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1c4cb",
+        "field_rva": "0x1c4ce",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b34fdd0fb0310",
+        "text": "mov esi, dword ptr [edi*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1cad7",
+        "field_rva": "0x1cada",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1cc63",
+        "field_rva": "0x1cc66",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14c5d0fb0310",
+        "text": "mov edx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1cd58",
+        "field_rva": "0x1cd5b",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04c5d0fb0310",
+        "text": "mov eax, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1cd98",
+        "field_rva": "0x1cd9b",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b04d5d0fb0310",
+        "text": "mov eax, dword ptr [edx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1d0d3",
+        "field_rva": "0x1d0d6",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1d21c",
+        "field_rva": "0x1d21f",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1d5b5",
+        "field_rva": "0x1d5b8",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1d763",
+        "field_rva": "0x1d766",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x1deb9",
+        "field_rva": "0x1debc",
+        "target_rva": "0x3fbd0",
+        "bytes": "0304cdd0fb0310",
+        "text": "add eax, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x26b94",
+        "field_rva": "0x26b97",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x26d5f",
+        "field_rva": "0x26d62",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x26f0f",
+        "field_rva": "0x26f12",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x272ef",
+        "field_rva": "0x272f2",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x279ff",
+        "field_rva": "0x27a02",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x27c1f",
+        "field_rva": "0x27c22",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x27dbf",
+        "field_rva": "0x27dc2",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x27f5f",
+        "field_rva": "0x27f62",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x280ff",
+        "field_rva": "0x28102",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x28253",
+        "field_rva": "0x28256",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x284ad",
+        "field_rva": "0x284b0",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b14cdd0fb0310",
+        "text": "mov edx, dword ptr [ecx*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x287bf",
+        "field_rva": "0x287c2",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x29154",
+        "field_rva": "0x29157",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      },
+      {
+        "rva": "0x2a1ab",
+        "field_rva": "0x2a1ae",
+        "target_rva": "0x3fbd0",
+        "bytes": "8b0cc5d0fb0310",
+        "text": "mov ecx, dword ptr [eax*8 + 0x1003fbd0]",
+        "memory_widths": [
+          4
+        ]
+      }
+    ],
+    "undecoded_fields": {}
+  },
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-c6ysp8ii\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\116_kind_info_prefix\\inputs\\kind_info_storage.c"
+    ],
+    "COMMON": {
+      "_g_kind_info": 88
+    },
+    "object_sha256": "bac44be7236e63e5536a18a87ada7c59b85722e611b3d375a374668273b600c7"
+  }
+}
