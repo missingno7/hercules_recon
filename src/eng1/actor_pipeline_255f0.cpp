@@ -327,9 +327,12 @@ void eng1_call_26040(void)
             place = (ForestPlacement *)(block + 10 + *(short *)(block + 10));
             for (i = 0; i < g_kind_info[group].count; i++) {
                 type = &types[place->type];
-                record->x = (place->x + type->x) << 16;
-                record->y = (place->y + type->y) << 16;
-                record->z = (place->z + type->z) << 16;
+                /* Native 0x26100..0x26127 adds sign-extended WORDs, then
+                 * shifts the 32-bit result left. Keep that low-32 behavior
+                 * defined when the sum is negative. */
+                record->x = (long)((unsigned long)((long)place->x + type->x) << 16);
+                record->y = (long)((unsigned long)((long)place->y + type->y) << 16);
+                record->z = (long)((unsigned long)((long)place->z + type->z) << 16);
                 record->flags = type->flags;
                 record->state = 0;
                 record->kind = type->kind;
@@ -354,9 +357,9 @@ void eng1_call_26040(void)
         for (i = 0; i < g_kind_info[group].count; i++) {
             type = &types[place->type];
             if (type->flags & 0x200) {
-                record->x = (place->x + type->x) << 16;
-                record->y = (place->y + type->y) << 16;
-                record->z = (place->z + type->z) << 16;
+                record->x = (long)((unsigned long)((long)place->x + type->x) << 16);
+                record->y = (long)((unsigned long)((long)place->y + type->y) << 16);
+                record->z = (long)((unsigned long)((long)place->z + type->z) << 16);
                 record->flags = type->flags;
                 record->state = 0;
                 record->kind = type->kind;
