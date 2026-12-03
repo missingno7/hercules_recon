@@ -1,0 +1,107 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x2214c",
+      "field_rva": "0x2214e",
+      "target_rva": "0x405f8",
+      "bytes": "8b0df8050410",
+      "text": "mov ecx, dword ptr [0x100405f8]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x225ff",
+      "field_rva": "0x22600",
+      "target_rva": "0x405f0",
+      "bytes": "a3f0050410",
+      "text": "mov dword ptr [0x100405f0], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x22604",
+      "field_rva": "0x22606",
+      "target_rva": "0x405f4",
+      "bytes": "8915f4050410",
+      "text": "mov dword ptr [0x100405f4], edx",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/map_background_storage.c",
+  "symbol": "_g_eng3_view_depth_405f4",
+  "rva": "0x405f4",
+  "bytes": 4,
+  "ctype": "long",
+  "semantics": "Native222c0 stores camera_z arithmetic-shifted7 as DWORD. Existing signed long view, exactly four loader-zero bytes before independently addressed offset_x405f8. Actual probe reaches depth before row due native-build scheduling.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010123",
+      "stop": [
+        {
+          "name": "_g_eng3_view_depth_405f4",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939427,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_222c0",
+            "probe_image_rva": "0x000064f0",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\track_unit_20010.cpp",
+            "line": 1518
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\123\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-05081ofc\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\136_camera_depth\\inputs\\map_background_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_ambient_40634": 1,
+      "_g_eng3_adjust_z_40644": 2,
+      "_g_eng3_prior_y_40608": 4,
+      "_g_eng3_angle_3fc78": 4,
+      "_g_eng3_offset_x_405f8": 4,
+      "_g_eng3_iterations_z_40637": 1,
+      "_g_eng3_view_depth_405f4": 4,
+      "_g_eng3_spread_4063c": 1,
+      "_g_eng3_prior_x_40604": 4,
+      "_g_eng3_camera_z_405e8": 4,
+      "_g_eng3_40628": 4,
+      "_g_eng3_adjust_y_40642": 2,
+      "_g_eng3_4063e": 2,
+      "_g_eng3_unknown_40580": 4,
+      "_g_eng3_offset_z_40600": 4,
+      "_g_eng3_iterations_y_40636": 1,
+      "_g_eng3_colour_40630": 4,
+      "_g_eng3_431d0": 4,
+      "_g_eng3_view_column_405ec": 4
+    },
+    "object_sha256": "aed540477caec46662cf1240ca0ea13ab0f216ec3fb0fcaf2a2a360c615f1b74"
+  }
+}

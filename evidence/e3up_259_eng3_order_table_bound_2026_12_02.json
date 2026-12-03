@@ -1,0 +1,42 @@
+{
+  "scope": "After153 host sprite binding: select native ENG3 OT800 decoder bound instead of TITLE500. Existing renderer_contract frame.h independently records ENG3 offset88/count800/stride2088 and TITLE/ENG1 count500. Original AC60 has no slot bound; the bound remains a modern decoder safety boundary. Existing walker and live-next-link ordering unchanged. No gameplay or ledger changes; port read-only during lane work.",
+  "failure": {
+    "kind": "module",
+    "name": "ENG3.DLL!PC_DLLEngineMain",
+    "original_rva": "0x1f830",
+    "caller": {
+      "name": "host_engine_resolve"
+    },
+    "message": "TITLE host: frame submission slot 89 (+0x164): order-table traversal failed (6)",
+    "tick": 1
+  },
+  "source_pins": {
+    "renderer_contract/hercules_frame.h": "e743695844317c5819cd969a93280b8931517ddff21e893238760aef990d2189",
+    "renderer_contract/hercules_frame.c": "0c51696b5aa5af4d9e08527151a1ce32021c64d378123bffd7df92672291c1a4"
+  },
+  "native_eng3_init": "Existing queued u1 native a700 primitive start initializes OT800; ENG3 native frame pair request4110/stride2088. Retail providers/matching remain separate from this decoder bound.",
+  "native_result": {
+    "level": 2,
+    "ticks": 1,
+    "identical_runs": 2,
+    "status": "0x00000000",
+    "first_frame_png_sha256": "5a34105e26ec8d3e41fbcf9603a0cd21cbca92612485b6966a3c1bef9214d64d",
+    "state": {
+      "engine.module": "eng3",
+      "engine.tick": 1,
+      "input.packet_buttons_active_low": 65535,
+      "input.packet_status": 0,
+      "input.packet_type": 64,
+      "resource.blocked": 0,
+      "resource.countdown": 0,
+      "resource.mode": 0,
+      "resource.remaining_sectors": 0,
+      "resource.total_sectors": 41,
+      "resource.transfer_result": 0,
+      "resource.transfer_status": 0,
+      "rng.host.shared_first": 35578,
+      "rng.host.shared_second": 26306
+    },
+    "scope": "Own source-built host and module, original asset reads; diagnostic boundary only. No original first-party code OS-executed."
+  }
+}

@@ -45,3 +45,15 @@ long g_eng3_prior_x_40604;
 
 /* Native222c0 DWORD copy of camera_y before follow update. Existing signed long declaration; four loader-zero bytes, independent of prior_x40604 and following4060c cell. */
 long g_eng3_prior_y_40608;
+
+/* Native signed WORD camera-Z adjustment load used in signed follow arithmetic. Existing short declaration, two loader-zero bytes; adjacent40642 is separate Y WORD and following cells independently addressed. */
+short g_eng3_adjust_z_40644;
+
+/* Native222c0 stores camera_x arithmetic-shifted7 as DWORD. Existing signed long view, exactly four loader-zero bytes before independently addressed view_row405f0. */
+long g_eng3_view_column_405ec;
+
+/* Native222c0 stores camera_z arithmetic-shifted7 as DWORD. Existing signed long view, exactly four loader-zero bytes before independently addressed offset_x405f8. Actual probe reaches depth before row due native-build scheduling. */
+long g_eng3_view_depth_405f4;
+
+/* Native222c0 stores camera_y arithmetic-shifted7 as DWORD. Existing signed long view, exactly four loader-zero bytes between independent column405ec and depth405f4. Actual probe reaches row after depth. */
+long g_eng3_view_row_405f0;
