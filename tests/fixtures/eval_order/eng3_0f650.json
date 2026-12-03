@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "family": "eoA_eng3_0f650_eval_order",
+  "scope": "One ENG3 0x0f650 actor initialization path. The actor is zero-filled synthetic storage; all callees are stubbed. The first two dispatch responses are equal to neutralize the separate 0xbcf expression. Distinct bounded responses at native 0xf713 (negative weighted) then 0xf723 (positive weighted) expose only the target call order and final actor fields. No unvisited function behavior is claimed.",
+  "functions": [
+    "eng3.0f650"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50000000",
+      "size": 296
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    },
+    "dispatch_engine_2c470": {
+      "args": [],
+      "symbols": [
+        "_dispatch_engine_2c470"
+      ],
+      "rva": "0x1fac0"
+    }
+  },
+  "cases": [
+    {
+      "name": "negative_then_positive",
+      "entry": "eng3.0f650",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 7
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 1
+          },
+          {
+            "eax": 291
+          },
+          {
+            "eax": 1110
+          }
+        ]
+      }
+    }
+  ],
+  "compiler_data_regions": true
+}

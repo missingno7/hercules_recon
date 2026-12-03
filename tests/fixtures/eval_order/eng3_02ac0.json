@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "family": "eoA_eng3_02ac0_mingw_order",
+  "scope": "One original ENG3 0x02ac0 state-0x20 group entry. The parent, focus, group, loop child and six spawned children are synthetic; vector/radius/transition/factory/action/RNG callees are explicit stubs. One group entry takes the native child through its six-spawn loop. Distinct responses compare native negative then positive random_limit(0x40) draws at 0x2d8c/0x2d9d through each complete spawned-child field. No pool, factory, action initializer or other state behavior is claimed.",
+  "functions": [
+    "eng3.02ac0"
+  ],
+  "compiler_data_regions": true,
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50000000",
+      "size": 296,
+      "writes": [
+        [
+          42,
+          "u16",
+          32
+        ],
+        [
+          48,
+          "u16",
+          1
+        ],
+        [
+          288,
+          "u32",
+          "$group"
+        ]
+      ]
+    },
+    {
+      "name": "focus",
+      "va": "0x50001000",
+      "size": 296,
+      "writes": [
+        [
+          286,
+          "u16",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "group",
+      "va": "0x50002000",
+      "size": 8,
+      "writes": [
+        [
+          0,
+          "u32",
+          1
+        ],
+        [
+          4,
+          "u32",
+          "$loop_child"
+        ]
+      ]
+    },
+    {
+      "name": "loop_child",
+      "va": "0x50003000",
+      "size": 296,
+      "writes": [
+        [
+          48,
+          "u16",
+          1
+        ],
+        [
+          50,
+          "u16",
+          0
+        ],
+        [
+          154,
+          "u16",
+          1
+        ],
+        [
+          224,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "security_cookie",
+      "va": "0x50004000",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          1592639710
+        ]
+      ]
+    },
+    {
+      "name": "g_focus",
+      "va": "0x10041d54",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          "$focus"
+        ]
+      ]
+    },
+    {
+      "name": "g_actor_3fb0c",
+      "va": "0x1003fb0c",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          "$focus"
+        ]
+      ]
+    },
+    {
+      "name": "g_middle_actions",
+      "va": "0x10040b98",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          "$middle_actions"
+        ]
+      ]
+    },
+    {
+      "name": "middle_actions",
+      "va": "0x50020000",
+      "size": 28,
+      "kind": "resource",
+      "writable": false,
+      "writes": [
+        [
+          24,
+          "u32",
+          "0x51000000"
+        ]
+      ]
+    },
+    {
+      "name": "spawn_child_0",
+      "va": "0x50005000",
+      "size": 296
+    },
+    {
+      "name": "spawn_child_1",
+      "va": "0x50006000",
+      "size": 296
+    },
+    {
+      "name": "spawn_child_2",
+      "va": "0x50007000",
+      "size": 296
+    },
+    {
+      "name": "spawn_child_3",
+      "va": "0x50008000",
+      "size": 296
+    },
+    {
+      "name": "spawn_child_4",
+      "va": "0x50009000",
+      "size": 296
+    },
+    {
+      "name": "spawn_child_5",
+      "va": "0x5000a000",
+      "size": 296
+    },
+    {
+      "name": "g_mode",
+      "va": "0x10041cb4",
+      "size": 2,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "g_host",
+      "va": "0x10040bb4",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          "$host_table"
+        ]
+      ]
+    },
+    {
+      "name": "host_table",
+      "va": "0x50022000",
+      "size": 180,
+      "kind": "resource",
+      "writable": false,
+      "writes": [
+        [
+          176,
+          "u32",
+          "0x51000004"
+        ]
+      ]
+    },
+    {
+      "name": "engine_interface",
+      "va": "0x100407a0",
+      "size": 32,
+      "kind": "global",
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "_g_focus": "$g_focus",
+    "_g_eng3_actor_3fb0c": "$g_actor_3fb0c",
+    "_g_eng3_middle_actions_40b98": "$g_middle_actions",
+    "___security_cookie": "$security_cookie",
+    "_g_eng3_mode_41cb4": "$g_mode",
+    "_g_eng3_host_40bb4": "$g_host",
+    "_g_engine_interface": "$engine_interface"
+  },
+  "stubs": {
+    "vec_diff_fixed_1420": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_vec_diff_fixed_1420"
+      ],
+      "rva": "0x1420",
+      "stack_scratch": {
+        "2": 12
+      }
+    },
+    "within_radius_1140": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_within_radius_1140"
+      ],
+      "rva": "0x1140",
+      "stack_scratch": {
+        "0": 16,
+        "1": 16
+      }
+    },
+    "eng3_01600": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_01600"
+      ],
+      "rva": "0x1600"
+    },
+    "create_eng3_middle_actor": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_create_eng3_middle_actor"
+      ],
+      "rva": "0x1d110"
+    },
+    "middle_action_init": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [],
+      "va": "0x51000000"
+    },
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    },
+    "eng3_1b920": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "rva": "0x1b920"
+    },
+    "remove_actor": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_remove_actor"
+      ],
+      "rva": "0x1cb90"
+    },
+    "security_check_cookie": {
+      "args": [
+        "ecx"
+      ],
+      "symbols": [
+        "@__security_check_cookie@4"
+      ],
+      "va": "0x51003000",
+      "compiler_runtime": "msvc_security_cookie",
+      "cookie": "$security_cookie"
+    },
+    "eng3_19200": {
+      "args": [],
+      "symbols": [
+        "_eng3_19200"
+      ],
+      "rva": "0x19200"
+    },
+    "eng3_028f0": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_028f0"
+      ],
+      "rva": "0x28f0"
+    },
+    "create_eng3_kind_actor": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_create_eng3_kind_actor"
+      ],
+      "rva": "0x1d670"
+    },
+    "remove_counted_value": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_remove_counted_value"
+      ],
+      "rva": "0x1f480"
+    },
+    "remove_actor_variant": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_remove_actor_variant"
+      ],
+      "rva": "0x1d190"
+    },
+    "host_method_b0": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [],
+      "va": "0x51000004"
+    },
+    "play_sound": {
+      "args": [
+        "u16",
+        "u32"
+      ],
+      "symbols": [
+        "_play_sound"
+      ],
+      "rva": "0xbc47"
+    }
+  },
+  "cases": [
+    {
+      "name": "one_group_entry_six_distinct_field_pairs",
+      "entry": "eng3.02ac0",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "vec_diff_fixed_1420": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                0,
+                "u32",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                4,
+                "u32",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u32",
+                0
+              ]
+            ]
+          }
+        ],
+        "within_radius_1140": [
+          {
+            "eax": 0
+          }
+        ],
+        "eng3_01600": [
+          {
+            "eax": 0
+          }
+        ],
+        "create_eng3_middle_actor": [
+          {
+            "eax": "$spawn_child_0"
+          },
+          {
+            "eax": "$spawn_child_1"
+          },
+          {
+            "eax": "$spawn_child_2"
+          },
+          {
+            "eax": "$spawn_child_3"
+          },
+          {
+            "eax": "$spawn_child_4"
+          },
+          {
+            "eax": "$spawn_child_5"
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 64
+          },
+          {
+            "eax": 65
+          },
+          {
+            "eax": 66
+          },
+          {
+            "eax": 67
+          },
+          {
+            "eax": 68
+          },
+          {
+            "eax": 69
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 7
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 4097
+          },
+          {
+            "eax": 4098
+          },
+          {
+            "eax": 4099
+          },
+          {
+            "eax": 4100
+          },
+          {
+            "eax": 4101
+          },
+          {
+            "eax": 1
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 20
+          },
+          {
+            "eax": 21
+          },
+          {
+            "eax": 22
+          },
+          {
+            "eax": 23
+          },
+          {
+            "eax": 24
+          },
+          {
+            "eax": 25
+          }
+        ],
+        "eng3_1b920": [
+          {
+            "eax": 0
+          }
+        ],
+        "middle_action_init": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ]
+}

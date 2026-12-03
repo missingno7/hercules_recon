@@ -1,0 +1,746 @@
+{
+  "schema": 1,
+  "family": "eoB_eng3_10df0_rng_order",
+  "scope": "Finite eng3.eng3_10df0 single pending actor path. The native entry consumes one initial 0x10000 random_limit response, then eight groups of Z-positive (0x20), Z-negative (0x20), and Y (0x80) draws before each create_eng3_middle_actor call. Distinct bounded responses expose the Z expression order in factory arguments and call order. vec_diff_fixed_1420 supplies d0=d1=d2=0; create_eng3_middle_actor returns null so its initializer behavior is excluded. Attached actors are declared because the native branch marks them before clearing pending pointers. All later direct dependencies are stubbed without gameplay effects; no other state/path is claimed.",
+  "functions": [
+    "eng3.eng3_10df0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50000000",
+      "writes": [
+        [
+          56,
+          "u16",
+          3
+        ],
+        [
+          220,
+          "u32",
+          1
+        ],
+        [
+          288,
+          "u32",
+          1342197760
+        ]
+      ]
+    },
+    {
+      "name": "pending",
+      "size": 8,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50005000",
+      "writes": [
+        [
+          0,
+          "u32",
+          1
+        ],
+        [
+          4,
+          "u32",
+          1342181376
+        ]
+      ]
+    },
+    {
+      "name": "pending_actor",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50001000",
+      "writes": [
+        [
+          0,
+          "u32",
+          16777216
+        ],
+        [
+          4,
+          "u32",
+          33554432
+        ],
+        [
+          8,
+          "u32",
+          50331648
+        ],
+        [
+          56,
+          "u16",
+          3
+        ],
+        [
+          151,
+          "u8",
+          0
+        ],
+        [
+          220,
+          "u32",
+          1342189568
+        ],
+        [
+          216,
+          "u32",
+          1342193664
+        ]
+      ]
+    },
+    {
+      "name": "focus",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50002000",
+      "writes": [
+        [
+          56,
+          "u16",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "attached_minus",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50003000"
+    },
+    {
+      "name": "attached_plus",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50004000"
+    },
+    {
+      "name": "g_focus",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x41d54",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342185472
+        ]
+      ]
+    },
+    {
+      "name": "g_eng3_game_40b8c",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x40b8c",
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "g_eng3_host_40bb4",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x40bb4",
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "g_eng3_middle_actions_40b98",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x40b98",
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "g_eng3_mode_41cb4",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x41cb4",
+      "writes": [
+        [
+          0,
+          "u32",
+          5
+        ]
+      ]
+    },
+    {
+      "name": "g_eng3_script_35be8",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "rva": "0x35be8",
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "security_cookie",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "va": "0x50022000",
+      "writes": [
+        [
+          0,
+          "u32",
+          3141592654
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_focus": "$g_focus",
+    "_g_eng3_game_40b8c": "$g_eng3_game_40b8c",
+    "_g_eng3_host_40bb4": "$g_eng3_host_40bb4",
+    "_g_eng3_middle_actions_40b98": "$g_eng3_middle_actions_40b98",
+    "_g_eng3_mode_41cb4": "$g_eng3_mode_41cb4",
+    "_g_eng3_script_35be8": "$g_eng3_script_35be8",
+    "___security_cookie": "$security_cookie"
+  },
+  "stubs": {
+    "security_check_cookie": {
+      "args": [
+        "ecx"
+      ],
+      "symbols": [
+        "@__security_check_cookie@4"
+      ],
+      "va": "0x51003000",
+      "compiler_runtime": "msvc_security_cookie",
+      "cookie": "$security_cookie"
+    },
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    },
+    "eng3_01190": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_01190"
+      ],
+      "rva": "0x1190",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "dispatch_secondary": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_dispatch_secondary"
+      ],
+      "rva": "0x13e0",
+      "responses": [
+        {}
+      ]
+    },
+    "dispatch_primary": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_dispatch_primary"
+      ],
+      "rva": "0x13a0",
+      "responses": [
+        {}
+      ]
+    },
+    "vec_diff_fixed_1420": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_vec_diff_fixed_1420"
+      ],
+      "rva": "0x1420",
+      "responses": [
+        {
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              0,
+              "u16",
+              0
+            ],
+            [
+              {
+                "arg": 2
+              },
+              2,
+              "u16",
+              0
+            ],
+            [
+              {
+                "arg": 2
+              },
+              4,
+              "u16",
+              0
+            ]
+          ]
+        }
+      ],
+      "stack_scratch": {
+        "2": 12
+      }
+    },
+    "create_eng3_kind_actor": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_create_eng3_kind_actor"
+      ],
+      "rva": "0x1d670",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "create_eng3_middle_actor": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_create_eng3_middle_actor"
+      ],
+      "rva": "0x1d110",
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "play_sound": {
+      "args": [
+        "u16",
+        "u32"
+      ],
+      "symbols": [
+        "_play_sound"
+      ],
+      "rva": "0xbc47",
+      "responses": [
+        {}
+      ]
+    },
+    "RemoveFxLinks_7ef6": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_RemoveFxLinks_7ef6"
+      ],
+      "rva": "0xcd9d",
+      "responses": [
+        {}
+      ]
+    },
+    "remove_counted_value": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_remove_counted_value"
+      ],
+      "rva": "0x1f480",
+      "responses": [
+        {}
+      ]
+    },
+    "eng3_1b4a0": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1b4a0"
+      ],
+      "rva": "0x1b4a0",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "eng3_1eeb0": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1eeb0"
+      ],
+      "rva": "0x1eeb0",
+      "responses": [
+        {}
+      ]
+    },
+    "advance_vertical_motion": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_advance_vertical_motion"
+      ],
+      "rva": "0x1f620",
+      "responses": [
+        {}
+      ]
+    },
+    "advance_planar_motion": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_advance_planar_motion"
+      ],
+      "rva": "0x1f550",
+      "responses": [
+        {}
+      ]
+    },
+    "eng3_1dbc0": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1dbc0"
+      ],
+      "rva": "0x1dbc0"
+    },
+    "eng3_1b920": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "rva": "0x1b920",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "release_pending_action": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_release_pending_action"
+      ],
+      "rva": "0x1f4d0"
+    },
+    "remove_actor": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_remove_actor"
+      ],
+      "rva": "0x1cb90"
+    },
+    "eng3_19200": {
+      "args": [],
+      "symbols": [
+        "_eng3_19200"
+      ],
+      "rva": "0x19200"
+    },
+    "title_08a50": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_title_08a50"
+      ],
+      "rva": "0x1cb00"
+    },
+    "game_method_378": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_game_method_378"
+      ],
+      "va": "0x51000000"
+    },
+    "host_method_b0": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_host_method_b0"
+      ],
+      "va": "0x51000004"
+    },
+    "middle_action_init": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_middle_action_init"
+      ],
+      "va": "0x51000008"
+    },
+    "eng3_01010": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_01010"
+      ],
+      "rva": "0x1010"
+    }
+  },
+  "cases": [
+    {
+      "name": "pending_actor_eight_spawns",
+      "entry": "eng3.eng3_10df0",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 12
+          },
+          {
+            "eax": 1
+          },
+          {
+            "eax": 11
+          },
+          {
+            "eax": 32
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 12
+          },
+          {
+            "eax": 33
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 13
+          },
+          {
+            "eax": 34
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 14
+          },
+          {
+            "eax": 35
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 15
+          },
+          {
+            "eax": 36
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 16
+          },
+          {
+            "eax": 37
+          },
+          {
+            "eax": 7
+          },
+          {
+            "eax": 17
+          },
+          {
+            "eax": 38
+          },
+          {
+            "eax": 8
+          },
+          {
+            "eax": 18
+          },
+          {
+            "eax": 39
+          }
+        ],
+        "eng3_01190": [
+          {
+            "eax": 0
+          }
+        ],
+        "vec_diff_fixed_1420": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                0,
+                "u16",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                2,
+                "u16",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                4,
+                "u16",
+                0
+              ]
+            ]
+          }
+        ],
+        "create_eng3_kind_actor": [
+          {
+            "eax": 0
+          }
+        ],
+        "create_eng3_middle_actor": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ],
+        "eng3_1b4a0": [
+          {
+            "eax": 0
+          }
+        ],
+        "eng3_1b920": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ]
+}

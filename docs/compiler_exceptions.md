@@ -1,15 +1,30 @@
-# Compiler compatibility exceptions
+# Compiler exception inventory
 
-Owner ruling 2026-12-02 (see AGENTS.md). A `#if HERC_VC5` region
-(`src/shared/vc5_compat.h`) is allowed only when no single portable form keeps
-an accepted VC5 match *and* the original runtime behaviour, and the
-compiler-dependent behaviour is proven from the original binary. Both arms must
-keep identical arithmetic, types, side effects, RNG call order and resulting
-state. Each entry needs fresh strict verification and an original-backed
-behavioural regression test. Revisit an entry when a single form is found.
+Each `HERC_VC5` region below preserves an accepted VC5 contribution while the
+non-VC5 arm sequences the same draws in the order observed in the original PE.
+The paired VC5 and modern MSVC x86 regressions run against the original function
+and the declared fixture state. MinGW evidence remains disassembly-only.
 
-`tests/test_compiler_exceptions.py` fails when a `HERC_VC5` use in `src/` is
-missing from this table, or when a row names a file without one.
+`tests/test_compiler_exceptions.py` checks this inventory against all
+`HERC_VC5` uses. `tests/test_eval_order_exceptions.py` runs every listed fixture
+in both compiler modes. The eoB `eng3.26550` and `eng3.26770` fixtures also check the portable
+single-form correction in `handlers_25040.c`; that function has no HERC region.
 
-| Source | Function | Original evidence | Reason | Behavioural test | Single-form attempts |
+| Source | Function | Original evidence | Reason | Behavioral test | Single-form attempts |
 |---|---|---|---|---|---|
+| `src/eng3/handlers_26b40.c` | eng3_27370 spawn 1 | ENG3.DLL 0x273c1, 0x273cf, 0x273e7 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_26b40.c` | eng3_27370 spawn 2 | ENG3.DLL 0x27433, 0x27441, 0x27459 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_26b40.c` | eng3_27370 spawn 3 | ENG3.DLL 0x274a0, 0x274ae, 0x274c6 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_26b40.c` | eng3_27370 spawn 4 | ENG3.DLL 0x2750e, 0x2751d, 0x27535 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_023a0.c` | eng3_042a0 | ENG3.DLL 0x4461, 0x4471 | Modern MSVC and GCC reverse the negative and positive weighted draws. The HERC_VC5 arm keeps the accepted expression; the other arm sequences negative, then positive. | `tests/test_eval_order_exceptions.py`, fixture `eng3_042a0.json` | Temporary-based sequencing changed the accepted VC5 contribution. |
+| `src/eng3/handlers_0e020.cpp` | eng3_0f650 | ENG3.DLL 0xf713, 0xf723 | Modern MSVC and GCC reverse the negative and positive weighted draws. The HERC_VC5 arm keeps the accepted expression; the other arm sequences negative, then positive. | `tests/test_eval_order_exceptions.py`, fixture `eng3_0f650.json` | Temporary-based sequencing changed the accepted VC5 contribution. |
+| `src/eng3/handlers_023a0.c` | eng3_02ac0 | ENG3.DLL 0x2d8c, 0x2d9d | The existing block-local sequence changed 310 of 1008 VC5 contribution bytes. The HERC_VC5 arm retains the accepted expression; the other arm sequences negative then positive and computes the same arithmetic. | `tests/test_eval_order_exceptions.py`, fixture `eng3_02ac0.json` | Modern MSVC's unsequenced form follows native draw order; the lane's modern old-source control passes. The sequenced form failed the VC5 contribution comparison. |
+| `src/eng3/handlers_10370.c` | eng3_10df0 | ENG3.DLL 0x11041, 0x11050, 0x11068 | Modern MSVC reverses the two Z draws. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then Y with live state reloads. | `tests/test_eval_order_exceptions.py`, fixture `eng3_10df0.json` | One temporary sequence changed 51 bytes in the accepted VC5 masked contribution. |
+| `src/eng3/handlers_0dae0.c` | eng3_0d3d0 | ENG3.DLL 0xd3e0, 0xd3ef | Modern MSVC evaluates the negative draw before the positive draw. The HERC_VC5 arm keeps the accepted expression; the other arm sequences positive, then negative. | `tests/test_eval_order_exceptions.py`, fixture `eng3_0d3d0.json` | Positive/negative temporaries changed 9 bytes in the accepted VC5 masked contribution. |
+| `src/title/u197f0.c` | title_19c90 | TITLE.DLL+0x19dad, +0x19db9, +0x19dd5 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X, matching the original call order. | `tests/test_eval_order_exceptions.py`, fixture `title_19c90.json` | The plain mixed candidate failed package masked similarity; the all-HERC candidate passed its package rehearsal. |
+| `src/title/u197f0.c` | title_1ac90 | TITLE.DLL+0x1b08e, +0x1b09a, +0x1b0b7 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X, matching the original call order. | `tests/test_eval_order_exceptions.py`, fixture `title_1ac90.json` | The plain mixed candidate failed package masked similarity; the all-HERC candidate passed its package rehearsal. |
+| `src/title/u197f0.c` | title_1b150 | TITLE.DLL+0x1b5d4, +0x1b5ea, +0x1b604 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X while retaining Z before Y. | `tests/test_eval_order_exceptions.py`, fixture `title_1b150.json` | Plain sequencing changed the accepted contribution; the all-HERC candidate passed its package rehearsal. |
+| `src/title/u197f0.c` | title_1beb0 state 2 | TITLE.DLL+0x1bf97, +0x1bfa4, +0x1bfc3 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X and retains the limit-one RNG draw. | `tests/test_eval_order_exceptions.py`, fixture `title_1beb0.json` | The all-HERC candidate passed its package rehearsal; the fixture also covers states 3 and 4. |
+| `src/title/u197f0.c` | title_1beb0 state 3 | TITLE.DLL+0x1c051, +0x1c05e, +0x1c080 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X and retains the limit-one RNG draw. | `tests/test_eval_order_exceptions.py`, fixture `title_1beb0.json` | The all-HERC candidate passed its package rehearsal; the fixture also covers states 2 and 4. |
+| `src/title/u197f0.c` | title_1beb0 state 4 | TITLE.DLL+0x1c1ad, +0x1c1ba, +0x1c1dc | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X and retains the limit-one RNG draw. | `tests/test_eval_order_exceptions.py`, fixture `title_1beb0.json` | The all-HERC candidate passed its package rehearsal; the fixture also covers states 2 and 3. |
+| `src/eng3/handlers_121c0.c` | eng3.133b0 | ENG3.DLL 0x1360c, 0x1361b, 0x13633 | Modern C operand evaluation reverses the two Z RNG samples. The central HERC_VC5 region preserves the accepted contribution; the other arm sequences the same arithmetic and effects. | `tests/test_eval_order_exceptions.py`, fixture `eng3_133b0.json` | Fifteen natural sequenced forms did not preserve the accepted contribution; the central macro passed its package checks. |

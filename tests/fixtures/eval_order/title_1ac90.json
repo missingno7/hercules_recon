@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "family": "title_rng_order_title_1ac90",
+  "scope": "Full TITLE+0x1ac90 entry, one state-5 tally object and three default-state objects only. The title RNG and sprite draw are stubbed; every other referenced title callee is declared fail-closed. Native frame/Y/X calls at TITLE+0x1b08e/+0x1b09a/+0x1b0b7 are compared with modern source state and declared memory. The declared title data is split at TITLE.DLL .data RawSize: RVAs 0x265d8..0x291ff come from file bytes; 0x29200..0x2b357 are zero-filled virtual data (section RVA 0x22000, RawSize 0x7200, VirtualSize 0xd0f8).",
+  "functions": [
+    "title.1ac90"
+  ],
+  "regions": [
+    {
+      "name": "title_data",
+      "rva": "0x265d8",
+      "size": "0x2c28",
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x265d8"
+      },
+      "writes": []
+    },
+    {
+      "name": "title_data_bss",
+      "rva": "0x29200",
+      "size": "0x2158",
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          8152,
+          "u32",
+          1342177280
+        ],
+        [
+          8156,
+          "u32",
+          1342177792
+        ],
+        [
+          8160,
+          "u32",
+          1342178304
+        ],
+        [
+          8164,
+          "u32",
+          1342178816
+        ],
+        [
+          7652,
+          "u32",
+          68
+        ],
+        [
+          8144,
+          "u32",
+          0
+        ],
+        [
+          7672,
+          "u32",
+          5
+        ],
+        [
+          7676,
+          "u32",
+          99
+        ],
+        [
+          7680,
+          "u32",
+          99
+        ],
+        [
+          7684,
+          "u32",
+          99
+        ]
+      ]
+    },
+    {
+      "name": "sprite_bank",
+      "va": "0x50000000",
+      "size": "0x800",
+      "kind": "buffer"
+    },
+    {
+      "name": "engine_interface",
+      "va": "0x50005000",
+      "size": 256,
+      "kind": "buffer"
+    }
+  ],
+  "bindings": {
+    "_g_2afe4": "0x1002afe4",
+    "_g_2aff8": "0x1002aff8",
+    "_g_2b0ec": "0x1002b0ec",
+    "_g_2b0f0": "0x1002b0f0",
+    "_g_2b1d0": "0x1002b1d0",
+    "_g_2b1d8": "0x1002b1d8",
+    "_g_engine_interface": "$engine_interface"
+  },
+  "stubs": {
+    "title_054f0": {
+      "rva": "0x54f0",
+      "symbols": [
+        "_title_054f0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ]
+    },
+    "title_05ad0": {
+      "rva": "0x5ad0",
+      "symbols": [
+        "_title_05ad0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ]
+    },
+    "title_0c4a0": {
+      "rva": "0xc4a0",
+      "symbols": [
+        "_title_0c4a0"
+      ],
+      "args": [
+        "u32"
+      ]
+    },
+    "title_17ad0": {
+      "rva": "0x17ad0",
+      "symbols": [
+        "_title_17ad0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ]
+    },
+    "title_19a40": {
+      "rva": "0x19a40",
+      "symbols": [
+        "_title_19a40"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "title_1ab70": {
+      "rva": "0x1ab70",
+      "symbols": [
+        "_title_1ab70"
+      ],
+      "args": [
+        "u32"
+      ]
+    },
+    "title_1ac10": {
+      "rva": "0x1ac10",
+      "symbols": [
+        "_title_1ac10"
+      ],
+      "args": [
+        "u32"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "one_tally_object",
+      "entry": "title.1ac90",
+      "responses": {
+        "title_0c4a0": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 1
+          }
+        ]
+      },
+      "writes": {
+        "sprite_bank": [
+          [
+            0,
+            "u32",
+            2097152
+          ],
+          [
+            4,
+            "u32",
+            3145728
+          ],
+          [
+            74,
+            "u16",
+            256
+          ],
+          [
+            586,
+            "u16",
+            0
+          ],
+          [
+            1098,
+            "u16",
+            0
+          ],
+          [
+            1610,
+            "u16",
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "instruction_limit": 100000
+}

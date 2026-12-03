@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "family": "eoB_eng3_0d3d0_rng_order",
+  "scope": "Finite nonzero count path of eng3.0d3d0. Compare both complete original globals and the RNG call stream; the two responses are distinct and below limit 6. Only the random_limit boundary is stubbed. No zero-count or surrounding handler behavior is claimed.",
+  "functions": [
+    "eng3.0d3d0"
+  ],
+  "regions": [
+    {
+      "name": "g_eng3_3fadc",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "rva": "0x3fadc"
+    },
+    {
+      "name": "g_eng3_405fc",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "rva": "0x405fc"
+    },
+    {
+      "name": "security_cookie",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "va": "0x50022000",
+      "writes": [
+        [
+          0,
+          "u32",
+          3141592654
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_eng3_3fadc": "$g_eng3_3fadc",
+    "_g_eng3_405fc": "$g_eng3_405fc",
+    "___security_cookie": "$security_cookie"
+  },
+  "stubs": {
+    "security_check_cookie": {
+      "args": [
+        "ecx"
+      ],
+      "symbols": [
+        "@__security_check_cookie@4"
+      ],
+      "va": "0x51003000",
+      "compiler_runtime": "msvc_security_cookie",
+      "cookie": "$security_cookie"
+    },
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    }
+  },
+  "cases": [
+    {
+      "name": "count_three",
+      "entry": "eng3.0d3d0",
+      "args": [
+        3
+      ],
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 2
+          },
+          {
+            "eax": 5
+          }
+        ]
+      }
+    }
+  ]
+}

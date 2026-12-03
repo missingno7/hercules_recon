@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "family": "eoB_eng3_26550_rng_order",
+  "scope": "Finite eng3.26550 initialization path with profile 3 and x above 0x74000000. Full actor bytes and ordered calls are compared against original ENG3. Native original is the oracle; three RNG responses are bounded to 0x80, 0x40 and 0x20. eng3_1eeb0 and select_frame are stubbed without side effects. No other branch or gameplay dependency behavior is claimed.",
+  "functions": [
+    "eng3.26550"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "size": 296,
+      "kind": "buffer",
+      "writable": true,
+      "va": "0x50000000",
+      "writes": [
+        [
+          0,
+          "u32",
+          1947205632
+        ],
+        [
+          4,
+          "u32",
+          603979776
+        ],
+        [
+          56,
+          "u16",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "security_cookie",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "va": "0x50022000",
+      "writes": [
+        [
+          0,
+          "u32",
+          3141592654
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "___security_cookie": "$security_cookie"
+  },
+  "stubs": {
+    "security_check_cookie": {
+      "args": [
+        "ecx"
+      ],
+      "symbols": [
+        "@__security_check_cookie@4"
+      ],
+      "va": "0x51003000",
+      "compiler_runtime": "msvc_security_cookie",
+      "cookie": "$security_cookie"
+    },
+    "eng3_1eeb0": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1eeb0"
+      ],
+      "rva": "0x1eeb0",
+      "responses": [
+        {}
+      ]
+    },
+    "select_frame": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_select_frame"
+      ],
+      "rva": "0x1e2e0",
+      "responses": [
+        {}
+      ]
+    },
+    "eng3_01010": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_01010"
+      ],
+      "rva": "0x1010"
+    }
+  },
+  "cases": [
+    {
+      "name": "positive_profile_boundary",
+      "entry": "eng3.26550",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "eng3_01010": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          }
+        ]
+      }
+    }
+  ]
+}
