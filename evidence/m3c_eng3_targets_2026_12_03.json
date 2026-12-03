@@ -1,0 +1,208 @@
+{
+  "scope": "Original-backed review of the seven ENG3 completion-map targets for lane m3c. The map classified them as missing source; three bodies already existed in selected source units and were registered without editing those shared units.",
+  "native_image": {
+    "path": "assets/pc/HERCULES/ENG3.DLL",
+    "sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+  },
+  "completion_map": "D:/Prog/hercules_recon/work/completion_20261203/map.json (read-only)",
+  "targets_file": "D:/Prog/hercules_recon/work/campaign_s/wave_u/m3c_targets.json (read-only)",
+  "boundary_method": "scripts/leaf.py packet; each map span is only a lead to the next aligned entry, not a reviewed function extent. RET/caller/call-target evidence confirms each entry is code.",
+  "targets": [
+    {
+      "rva": "0x1c010",
+      "lead_size": 640,
+      "symbol": "_eng3_1c010",
+      "source": "src/eng3/handlers_16240.cpp",
+      "source_body_preexisted": true,
+      "map_callers": [
+        "ENG3:1b9c0"
+      ],
+      "direct_call_sites": [
+        "0x1b9ca"
+      ],
+      "direct_call_targets": [
+        "0x1fa50"
+      ],
+      "packet": "work/m3c/packets/eng3_1c010.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Existing C body predates this lane and remains owned by ov1-3. It builds per-layer forest records and counters from map/config records. Native null guard on g_2bf50 is present; 0x40bc6 and 0x40c40 remain missing data owners.",
+      "status": "incomplete_guard",
+      "unit": "src/eng3/incomplete_targets.c",
+      "remaining_guard": "Fail-on-entry until the selected storage binding for the WORD at 0x40bc6, the two-DWORD counter pairs at 0x40c40, and capacity for reachable group counts are independently evidenced.",
+      "guard_evidence": "Original instructions at 0x1c03c..0x1c1c4 plus review.md CANNOT_DECIDE; no data layout or capacity is inferred."
+    },
+    {
+      "rva": "0x1c9f0",
+      "lead_size": 272,
+      "symbol": "_eng3_1c9f0",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "source_body_preexisted": false,
+      "map_callers": [
+        "ENG3:1c290",
+        "ENG3:1c430"
+      ],
+      "direct_call_sites": [
+        "0x1c389",
+        "0x1c3eb",
+        "0x1c558"
+      ],
+      "direct_call_targets": [
+        "0x1c8a0",
+        "0x1ce50"
+      ],
+      "packet": "work/m3c/packets/eng3_1c9f0.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Allocates a normal actor, copies forest record state/position, indexes the 16-byte kind row by the full WORD kind, stores group-relative record offset, and invokes the game action callback."
+    },
+    {
+      "rva": "0x1d050",
+      "lead_size": 192,
+      "symbol": "_eng3_1d050",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "source_body_preexisted": false,
+      "map_callers": [
+        "ENG3:1c290",
+        "ENG3:1c430"
+      ],
+      "direct_call_sites": [
+        "0x1c39a",
+        "0x1c3fc",
+        "0x1c569"
+      ],
+      "direct_call_targets": [
+        "0x1cf00",
+        "0x1d380"
+      ],
+      "packet": "work/m3c/packets/eng3_1d050.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Allocates/resets a middle actor, copies forest record state/position, retains the native z-bit spill in flags, indexes the 8-byte kind row by kind&0x0fff, stores group-relative record offset, and invokes the middle action callback."
+    },
+    {
+      "rva": "0x1d570",
+      "lead_size": 144,
+      "symbol": "_eng3_1d570",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "source_body_preexisted": false,
+      "map_callers": [
+        "ENG3:1c290",
+        "ENG3:1c430"
+      ],
+      "direct_call_sites": [
+        "0x1c40d",
+        "0x1c57a"
+      ],
+      "direct_call_targets": [
+        "0x1d430",
+        "0x1d8a0"
+      ],
+      "packet": "work/m3c/packets/eng3_1d570.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Allocates/initializes an alternate actor, copies record position/kind/group/relative offset, indexes the 8-byte kind row by kind&0x0fff, and invokes the host action callback."
+    },
+    {
+      "rva": "0x1db50",
+      "lead_size": 48,
+      "symbol": "_eng3_1db50",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "source_body_preexisted": false,
+      "map_callers": [
+        "ENG3:1c290",
+        "ENG3:1c430"
+      ],
+      "direct_call_sites": [
+        "0x1c3dc",
+        "0x1c549"
+      ],
+      "direct_call_targets": [
+        "0x85f0",
+        "0x8940"
+      ],
+      "packet": "work/m3c/packets/eng3_1db50.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Dispatches low-byte kind to title_04ea0 when input bit 0x0800 is set; otherwise dispatches to title_04b50."
+    },
+    {
+      "rva": "0x20190",
+      "lead_size": 816,
+      "symbol": "_eng3_20190",
+      "source": "src/eng3/track_unit_20010.cpp",
+      "source_body_preexisted": true,
+      "map_callers": [
+        "ENG3:1a560",
+        "ENG3:1abb0"
+      ],
+      "direct_call_sites": [
+        "0x1a89d",
+        "0x1ade8",
+        "0x1ae0d"
+      ],
+      "direct_call_targets": [
+        "0x204c0"
+      ],
+      "packet": "work/m3c/packets/eng3_20190.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Existing C++ camera/track traversal body is selected in its owner unit; it calls 0x204c0 and dispatches after traversal."
+    },
+    {
+      "rva": "0x22070",
+      "lead_size": 592,
+      "symbol": "_eng3_22070",
+      "source": "src/eng3/track_unit_20010.cpp",
+      "source_body_preexisted": true,
+      "map_callers": [
+        "ENG3:1a560",
+        "ENG3:1abb0"
+      ],
+      "direct_call_sites": [
+        "0x1a893",
+        "0x1ade3"
+      ],
+      "direct_call_targets": [
+        "0x1fff0",
+        "0x20010"
+      ],
+      "packet": "work/m3c/packets/eng3_22070.txt",
+      "function_confirmed": "RET in lead; direct call sites or referenced entry; not padding/data",
+      "behavior_summary": "Existing C++ camera-to-track interpolation body is selected in its owner unit; it reads cell/sine/damping tables, updates view state, and dispatches.",
+      "status": "incomplete_guard",
+      "unit": "src/eng3/incomplete_targets.c",
+      "remaining_guard": "Fail-on-entry because modern /O2 may remove the original WORD scan; changing its shared proof-pinned source unit is rejected by source pins.",
+      "guard_evidence": "Original 0x22224..0x2223b WORD scan, VC5 /O2 emitted scan, modern MSVC 14.44 /O2 removed scan, and source-pin gate failure for the reviewed source hunk."
+    }
+  ],
+  "owner_review": {
+    "src/eng3/handlers_16240.cpp": "Existing owner for 0x1c010; currently being changed by ov1-3 and not edited or packaged by m3c.",
+    "src/eng3/track_unit_20010.cpp": "Existing owner for 0x20190 and 0x22070; currently being changed by ov1-3 and not edited or packaged by m3c.",
+    "src/eng3/forest_record_actions_1c9f0.c": "New reconstructed owner for 0x1c9f0/0x1d050/0x1d570/0x1db50. This groups the related record handlers for build selection; original compiler-unit boundary is unknown.",
+    "neighbors": [
+      "src/title/u06bb0.cpp (1c8a0 family)",
+      "src/shared/remove_actor.c (1cb90)",
+      "src/eng3/actor_middle_create.c (1d110)",
+      "src/eng3/actor_middle_reset.c (1d380)",
+      "src/eng1/actor_links.c (1d600)",
+      "src/eng3/actor_kind_create.c (1d670)",
+      "src/eng3/actor_pools.c (1d8a0)",
+      "src/shared/object_commands.c (1db80)",
+      "src/eng3/actor_services_1e000.c (1e000)",
+      "src/eng3/track_unit_20010.cpp (20190/22070)"
+    ]
+  },
+  "remaining_data_debt": [
+    {
+      "address": "ENG3:40bc6",
+      "used_by": [
+        "0x1c010"
+      ],
+      "issue": "Missing data owner/type; native code reads and writes a WORD layer count."
+    },
+    {
+      "address": "ENG3:40c40",
+      "used_by": [
+        "0x1c010"
+      ],
+      "issue": "Missing data owner/type; native code writes two DWORD counters at an 8-byte per-layer stride. Capacity/layout is not proven."
+    }
+  ],
+  "guard_policy": "No guessed data or success stub was added. The native body at 0x1c010 is in an overlapping owner file, so a diagnostic fail-on-entry guard for the unresolved 0x40bc6/0x40c40 path must be added by that owner after the ov1-3 edit; this lane records the blocker in work/m3c/receipt.json and does not package a speculative edit to that file.",
+  "completion_map_source_state": "Six targets remain RECONSTRUCTED; ENG3:0x1c010 is guarded because storage ownership and the reachable counter-row capacity are not evidenced."
+}

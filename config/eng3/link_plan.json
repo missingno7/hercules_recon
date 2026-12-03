@@ -107,7 +107,7 @@
       "evidence": "recovery.json module contribution",
       "first_rva": "0xa470",
       "ledger_rows": 4,
-      "profile_reason": "Use the profile that enables this unit\u2019s ENG3-specific sprite paths.",
+      "profile_reason": "Use the profile that enables this unit’s ENG3-specific sprite paths.",
       "ledger_profiles": [
         [
           "/O2"
@@ -966,6 +966,126 @@
       ],
       "role": "additional_unit",
       "evidence": "evidence/engine_interface_storage_adoption_2026_10_11.json"
+    },
+    {
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Lane m3a reconstruction from original ENG3 instruction packets; original compiler-unit identity is unknown."
+    },
+    {
+      "source": "src/eng3/resource_records.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Existing native ENG3 resource-record owner; ten 20-byte rows are initialized from original PE evidence."
+    },
+    {
+      "source": "src/eng3/frame_buffer_setup_0a700.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "ENG3 0xa700 frame and primitive selection reconstructed from its native body and level initializer caller.",
+      "first_rva": "0xa700",
+      "ledger_rows": 0
+    },
+    {
+      "source": "src/eng3/color_fade_targets.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "ENG3 color fade providers 0xaaa0/0xad60 reconstructed from native instructions, neighboring fade calls, and owned palette/frame state.",
+      "first_rva": "0xaaa0",
+      "ledger_rows": 0
+    },
+    {
+      "source": "src/eng3/color_state_storage.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Exact 16-bit and 32-bit loader-zero cells observed at ENG3 0x3fa44 and 0x4062c."
+    },
+    {
+      "source": "src/eng3/level_config_data_39870.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Existing file-backed twelve-row ENG3 level table used by 0xa700."
+    },
+    {
+      "source": "src/eng3/map_background_storage.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Existing ENG3 packed color inputs/cache state used by 0xaaa0 and 0xad60."
+    },
+    {
+      "source": "src/eng3/map_hud_storage.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Existing ENG3 512-entry color table written by 0xaaa0."
+    },
+    {
+      "source": "src/eng3/raster_state_storage.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Existing ENG3 primitive-pool pointer selected by 0xa700."
+    },
+    {
+      "source": "src/eng3/incomplete.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Fail-on-entry runtime guard used by the explicitly incomplete ENG3 rows in work/m3b/receipt.json."
+    },
+    {
+      "source": "src/eng3/incomplete_targets.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "ENG3 incomplete target providers; original boundaries and dependencies inventoried in work/m3b/receipt.json",
+      "first_rva": "0x90e0",
+      "ledger_rows": 0
+    },
+    {
+      "source": "src/eng3/frame_buffer_state.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "data_unit",
+      "evidence": "ENG3 pointer cell observed at RVA 0x4144c; setup allocation evidence recorded in work/m3b/receipt.json",
+      "first_rva": "0x4144c",
+      "ledger_rows": 0
+    },
+    {
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: new reconstructed ENG3 record-action owner; original compiler-unit boundary is unproven."
+    },
+    {
+      "source": "src/title/title_common.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: existing selected source-profile owner for ENG3 runtime table-pointer cells 0x40ba4/0x40bac/0x40bbc and value cell 0x40c34 used by the target family."
     }
   ],
   "libraries": [
