@@ -1,0 +1,63 @@
+{
+  "scope": "Class (b) selection repair only. No canonical source or recovery row changes.",
+  "native_rva": "0xa960",
+  "size": 64,
+  "provider_source": "src/title/u02b70.c",
+  "provider_symbol": "_title_04760",
+  "accepted_provider_id": "eng3.shared_0a960",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "cause": "The old omission uses dispatch_local_05710, but its source body is now title_04760. project() removes bodies before applying aliases, so the stale name fails; skipping it emits a duplicate provider.",
+  "source_sha256": "3ff3b91d9de0825f67857cab969b1ad950db85230c0dbe21ea6cf5f588a7c401",
+  "selected_provider_sha256": "3b458c0d9f3441e617bdf04308717a40f4d97d61bc2d462ee9bd48812f3caa9b",
+  "before_duplicate": [
+    {
+      "unit": "src/title/u02b70.c",
+      "kind": "function"
+    },
+    {
+      "unit": "src/eng1/sprite_unit_03cd0.c",
+      "kind": "function"
+    }
+  ],
+  "compiler_check": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/DHERCULES_ENG3",
+      "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\e3u\\wt\\src\\eng1",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3u\\wt\\build\\match\\compile-1_0vnw6j\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3u\\wt\\work\\e3u\\focused\\sprite_unit_03cd0.c"
+    ],
+    "removed_functions": [
+      "_title_04760"
+    ],
+    "surviving_functions": 4,
+    "surviving_complete_instructions_and_relocations_identical": true,
+    "selected_provider_native_diagnostic": {
+      "masked_equal": true,
+      "compiled_size": 64,
+      "target_size": 64,
+      "differing_bytes": 0,
+      "mismatch_regions": [],
+      "symbols": {
+        "_g_22108": "0x35128",
+        "_g_2d2a0": "0x424c0",
+        "_g_2dfac": "0x431cc",
+        "_title_04710": "0xa910"
+      },
+      "conflicts": [],
+      "unsupported": [],
+      "relocations": 4
+    }
+  },
+  "evidence": [
+    "config/eng3/sources.json native_providers entry 0xa960",
+    "recovery.json eng3.shared_0a960",
+    "evidence/L3_eng3_selection_2026_12_01.json",
+    "src/eng1/sprite_unit_03cd0.c title_04760 definition"
+  ],
+  "limitations": "Omitting a borrowed extra provider does not establish that its source function is absent from ENG3. No new acceptance is claimed."
+}

@@ -5695,6 +5695,104 @@
       "implementation_status": "behaviorally_validated_limited",
       "evidence": "evidence/eng1_actor_bounds_2a880.json",
       "contract": "LowWORDmode extent call, six outputWORDs with inclusive actor-relative bounds; yflags reload afterxstores preserves actor/output alias."
+    },
+    {
+      "rva": "0x27a0",
+      "symbol": "_eng1_027a0",
+      "source": "src/eng1/level_frame_01e50.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "reconstructed",
+      "evidence": "work/m1/audit_027a0.md",
+      "contract": "Effect update: count clamp, depth callback, bounds checks, scroll rectangles, and four placement callbacks follow the native path.",
+      "uncertainty": "No standalone behavior differential; fresh VC5 contribution differs from the native bytes.",
+      "size": 384,
+      "body_size": 383
+    },
+    {
+      "rva": "0x21f60",
+      "symbol": "_eng1_native_code_target_021f60",
+      "source": "src/eng1/actor_handlers_mid.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "known_incomplete",
+      "evidence": "work/m1/audit_21f60.md",
+      "contract": "Cluster setup callback: position two group actors, reset cluster state, scan the configured actors, and call 0x22280.",
+      "uncertainty": "Current callback ABI is wrong; an explicit fail-on-entry diagnostic guard is registered until ov1-3 adds two leading __cdecl parameters and verifies argument position.",
+      "size": 352,
+      "body_size": 346
+    },
+    {
+      "rva": "0x22440",
+      "symbol": "_eng1_22440",
+      "source": "src/eng1/actor_handlers_mid.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "known_incomplete",
+      "evidence": "work/m1/audit_22440.md",
+      "contract": "Three-state cluster movement, effects, actor scans, and grouped actor creation.",
+      "uncertainty": "Group-index capacity and native Y-before-X call order are unresolved; explicit fail-on-entry diagnostic guard registered until ov1-3 closes both.",
+      "size": 1824,
+      "body_size": 1821
+    },
+    {
+      "rva": "0x418a0",
+      "symbol": "_eng1_418a0",
+      "source": "src/eng1/actor_handlers_high.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "reconstructed",
+      "evidence": "work/m1/audit_high_handlers.md",
+      "contract": "High actor linked-child update, member removals, attachment flags, screen bounds, and state-specific actor removal.",
+      "uncertainty": "No standalone behavior differential; relies on the existing actor layout and owner data.",
+      "size": 432,
+      "body_size": 431
+    },
+    {
+      "rva": "0x41a50",
+      "symbol": "_eng1_41a50",
+      "source": "src/eng1/actor_handlers_high.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "reconstructed",
+      "evidence": "work/m1/audit_high_handlers.md",
+      "contract": "Initialize high actor flags, copied state, direction, vertical target, randomized impulse, and timer.",
+      "uncertainty": "No standalone behavior differential; fresh VC5 output has a small masked residue.",
+      "size": 128,
+      "body_size": 127
+    },
+    {
+      "rva": "0x43440",
+      "symbol": "_eng1_43440",
+      "source": "src/eng1/actor_handlers_high.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "known_incomplete",
+      "evidence": "work/m1/audit_high_handlers.md",
+      "contract": "High actor movement, grid tests, collision responses, frame-stream updates, and exit handling.",
+      "uncertainty": "Hit response calls unaccepted 0x30290; grid_query_20d30 and grid data are owned by ov1-3. Existing fail-on-entry debt remains.",
+      "size": 1808,
+      "body_size": 1800
+    },
+    {
+      "rva": "0x447c0",
+      "symbol": "_eng1_447c0",
+      "source": "src/eng1/actor_handlers_high.c",
+      "flags": [
+        "/O2"
+      ],
+      "implementation_status": "known_incomplete",
+      "evidence": "work/m1/audit_447c0.md",
+      "contract": "Large actor state machine for movement, animation records, cursor clamp, spawn, damage/death, and child setup.",
+      "uncertainty": "Calls reconstructed/CODEGEN_SIMILAR helpers and indirect configuration callbacks with unresolved behavior. Existing fail-on-entry debt remains.",
+      "size": 1984,
+      "body_size": 1980
     }
   ],
   "source_adaptations": {

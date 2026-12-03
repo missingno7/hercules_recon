@@ -33,6 +33,42 @@
     },
     {
       "module": "ENG1.DLL",
+      "rva": "0x21f60",
+      "symbol": "_eng1_native_code_target_021f60",
+      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
+      "kind": "unimplemented_function",
+      "condition": "Always fails on entry until the callback ABI preserves the native third stack argument.",
+      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
+      "evidence": "Native 0x21f60 reads the actor pointer from [esp+0x20] after five saved registers, corresponding to entry argument 3; current C takes the actor as argument 1. See work/m1/audit_21f60.md.",
+      "consumers": [
+        {
+          "source": "src/eng1/actor_handlers_mid.c",
+          "kind": "function"
+        }
+      ],
+      "implementation_status": "known_incomplete",
+      "compiled_source_is_not_reconstructed_behavior": true
+    },
+    {
+      "module": "ENG1.DLL",
+      "rva": "0x22440",
+      "symbol": "_eng1_22440",
+      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
+      "kind": "unimplemented_function",
+      "condition": "Always fails on entry while the signed group-index extent and native random-call order are unresolved.",
+      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
+      "evidence": "Native reads signed group indexes without a proven capacity bound; current C also leaves two side-effecting calls unordered. Entire entry remains guarded until owner fixes are verified. See work/m1/audit_22440.md.",
+      "consumers": [
+        {
+          "source": "src/eng1/actor_handlers_mid.c",
+          "kind": "function"
+        }
+      ],
+      "implementation_status": "known_incomplete",
+      "compiled_source_is_not_reconstructed_behavior": true
+    },
+    {
+      "module": "ENG1.DLL",
       "rva": "0x63248",
       "source": "src/eng1/read_guard.c",
       "kind": "incomplete_data_continuation",
@@ -1267,18 +1303,6 @@
     },
     {
       "module": "ENG1.DLL",
-      "rva": "0x1f40",
-      "dependency_rva": "0x2100",
-      "source": "src/eng1/frame_runtime_callees.c",
-      "function": "dispatch_local_1f40",
-      "kind": "incomplete_data_read",
-      "condition": "Unexpected dispatch-map value outside0..6.",
-      "reporting": "eng1_incomplete_behavior before unsupported read or dispatch; noncontinuable diagnostic.",
-      "evidence": "evidence/eng1_dialog_frame.json",
-      "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86."
-    },
-    {
-      "module": "ENG1.DLL",
       "rva": "0x4ca0",
       "dependency_rva": "0x6e660",
       "source": "src/eng1/payload_dispatch.c",
@@ -2385,42 +2409,6 @@
     },
     {
       "module": "ENG1.DLL",
-      "rva": "0x418a0",
-      "symbol": "_eng1_418a0",
-      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
-      "kind": "unimplemented_function",
-      "condition": "Always fails on entry; behavior and returning argument protocol unsupported.",
-      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
-      "evidence": "Encoded native RVA and verified original .text section; diagnostic target, function extent not universally reviewed.",
-      "consumers": [
-        {
-          "source": "src/eng1/frame_data.c",
-          "kind": "function"
-        }
-      ],
-      "implementation_status": "known_incomplete",
-      "compiled_source_is_not_reconstructed_behavior": true
-    },
-    {
-      "module": "ENG1.DLL",
-      "rva": "0x41a50",
-      "symbol": "_eng1_41a50",
-      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
-      "kind": "unimplemented_function",
-      "condition": "Always fails on entry; behavior and returning argument protocol unsupported.",
-      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
-      "evidence": "Encoded native RVA and verified original .text section; diagnostic target, function extent not universally reviewed.",
-      "consumers": [
-        {
-          "source": "src/eng1/frame_data.c",
-          "kind": "function"
-        }
-      ],
-      "implementation_status": "known_incomplete",
-      "compiled_source_is_not_reconstructed_behavior": true
-    },
-    {
-      "module": "ENG1.DLL",
       "rva": "0x43440",
       "symbol": "_eng1_43440",
       "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
@@ -2489,24 +2477,6 @@
         },
         {
           "source": "src/eng1/config_aux_callbacks.c",
-          "kind": "function"
-        }
-      ],
-      "implementation_status": "known_incomplete",
-      "compiled_source_is_not_reconstructed_behavior": true
-    },
-    {
-      "module": "ENG1.DLL",
-      "rva": "0x27a0",
-      "symbol": "_eng1_target_027a0",
-      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
-      "kind": "unimplemented_function",
-      "condition": "Always fails on entry; behavior and returning argument protocol unsupported.",
-      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
-      "evidence": "Encoded native RVA and verified original .text section; diagnostic target, function extent not universally reviewed.",
-      "consumers": [
-        {
-          "source": "src/eng1/level_loading.c",
           "kind": "function"
         }
       ],

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "Resolve the stale impossible-value dialog-map diagnostic in the active source selection. No source owner or accepted function is changed.",
+  "oracle": {
+    "path": "assets/pc/HERCULES/ENG1.DLL",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "object": {
+    "rva": "0x2100",
+    "size": 127,
+    "section": ".text",
+    "storage": "file-backed executable-section constant bytes",
+    "sha256": "5226ca58a41524e39f852a94b57a2e9ea980668e76cd9bfac2f350fd63f4653e",
+    "distinct_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "native_relocations_in_range": 0,
+    "index_contract": "The dispatcher checks text_state in [2,128] before reading map[text_state-2], selecting exactly all 127 bytes."
+  },
+  "resolution": {
+    "entry_rva": "0x1f40",
+    "removed_condition": "Unexpected dispatch-map value outside 0..6",
+    "reason": "Every byte reachable through the checked index is 0..6; the unsupported-map default is impossible for original bytes and bounded state indices. The duplicate source body is omitted in the active selection in favor of src/eng1/level_frame_01e50.c, the unchanged FUNCTION_MATCH_RELOCATED provider, which switches directly on state and does not read 0x2100.",
+    "source_change": "No source change: config/eng1/sources.json omits this duplicate dispatch_local_1f40 body in favor of the unchanged accepted provider src/eng1/level_frame_01e50.c; that active implementation switches directly on the bounded state and does not read 0x2100. The diagnostic remains only in the inactive duplicate body."
+  },
+  "reach": {
+    "completion_map_levels": [
+      "forest",
+      "thebes",
+      "training"
+    ],
+    "evidence": "D:/Prog/hercules_recon/work/completion_20261203/map.json"
+  },
+  "evidence": [
+    "evidence/eng1_dialog_frame.json",
+    "config/eng1/sources.json",
+    "recovery.json"
+  ],
+  "limits": "The original lookup table resides in .text rather than .data/.rdata/.bss, so no .data owner is claimed. This removes only a stale manifest stop for an inactive duplicate body; script-id and mutable-string guards at 0x2450 remain."
+}
