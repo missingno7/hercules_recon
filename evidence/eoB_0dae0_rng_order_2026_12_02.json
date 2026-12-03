@@ -1,0 +1,34 @@
+{
+  "scope": "One ENG3 evaluation-order correction. The minimal VC5 arm preserves the existing CODEGEN_SIMILAR contribution; its masked proof is re-staged in place with status and source owner unchanged.",
+  "source": "src/eng3/handlers_0dae0.c",
+  "source_preimage_sha256": "b78b4b38ef373e21163b252d4dd0719969cbe4a6131f248fa5ab7b2e3c8cb87d",
+  "candidate_sha256": "b9538d8c20005f3642cbd8589688dab29e5d349dee59ae28f9ef47df85a059c5",
+  "function": {
+    "id": "eng3.0d3d0",
+    "symbol": "_eng3_0d3d0",
+    "rva": "0x0d3d0",
+    "status": "CODEGEN_SIMILAR"
+  },
+  "original_order": [
+    "0xd3e0 positive",
+    "0xd3ef negative"
+  ],
+  "modern_19_44_order": [
+    "0x10 random_limit(6) positive",
+    "0x19 random_limit(6) negative"
+  ],
+  "compiler": "19.44.35225.0",
+  "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+  "modern_receipt": "work/campaign_s/eoB/modern_order.json",
+  "vc5_compat": "#include \"../shared/vc5_compat.h\" with a minimal #if HERC_VC5 expression retained because the single sequenced form broke this function's masked comparison; both arms preserve the same arithmetic, call limits, state writes and draw order where the compiler defines it.",
+  "single_form_attempt": "Two sequenced random_limit(6) temporaries in original order produced a VC5 masked comparison with 9 differing bytes; it was rejected.",
+  "single_form_masked_bytes_different": 9,
+  "compat_candidate_vc5_masked_equal": true,
+  "behavioral_test": "eoT differential: eng3.0d3d0 fixed modern 1/1 PASS; old modern 0/1 FAIL on the resulting global pair. Fixed and old VC5 each 1/1 PASS. Fixture and receipts are in work/campaign_s/eoB/fixtures and receipts.",
+  "recovery_status_unchanged": true,
+  "original_module_executed": false,
+  "compiler_context_additions": {
+    "src/shared/vc5_compat.h": "97cc1da031384addb9eae083c641250b1339f1dda3ff82387a148b52e7ea5b07"
+  },
+  "masked_source_proof": "The CODEGEN_SIMILAR row is re-staged in place so its source hash matches the edited TU; status, source ownership, masked identity and symbol map must verify in the package rehearsal."
+}

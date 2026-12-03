@@ -1,3 +1,4 @@
+#include "../shared/vc5_compat.h"
 #include <windows.h>
 /* ENG3.DLL 0x23a0..0x6150: level actor handler family (lane y15 candidate).
  * Extended through 0x7330 by q10. Actor offsets are provisional shared names (from calibration/eng3/handlers_10370.c), not recovered types. */
@@ -767,7 +768,19 @@ void eng3_02ac0(Actor *o)
                             created->unknown_cc = created->unknown_ac >> 1;
                             if (j < 1)
                                 created->unknown_d8 = 1;
+                            /* ENG3 0x2d8c/0x2d9d draw negative then positive; GCC reverses and reassociates. */
+#if HERC_VC5
                             created->unknown_4a = 0x80 - random_limit(0x40) + random_limit(0x40);
+#else
+                            {
+                                int negative_draw;
+                                int positive_draw;
+
+                                negative_draw = random_limit(0x40);
+                                positive_draw = random_limit(0x40);
+                                created->unknown_4a = 0x80 - negative_draw + positive_draw;
+                            }
+#endif
                             if (j == 0 || j == 4 || j == 8 || j == 12) {
                                 created->unknown_96 = 0;
                                 created->unknown_94 = 0xff;
@@ -1419,8 +1432,20 @@ void eng3_042a0(Actor *o)
             c->unknown_a8 = c->unknown_ac << 5;
             c->unknown_b4 = random_limit(0x1000) + 0x1000;
             c->unknown_b0 = random_limit(0x1000) + 0x1000;
+#if HERC_VC5
+            /* ENG3+0x4461/0x4471: original negative-weighted draw before positive. */
             c->unknown_cc = ((dispatch_engine_2c470() & 0xfff) << 8) - ((dispatch_engine_2c470() & 0xfff) << 7);
             c->unknown_c8 = c->unknown_cc << 5;
+#else
+            {
+                unsigned int negative;
+                unsigned int positive;
+                negative = dispatch_engine_2c470();
+                positive = dispatch_engine_2c470();
+                c->unknown_cc = ((positive & 0xfff) << 8) - ((negative & 0xfff) << 7);
+                c->unknown_c8 = c->unknown_cc << 5;
+            }
+#endif
             c->unknown_d0 = random_limit(0x140) - 0x500;
             c->unknown_d4 = random_limit(0x1000) - 0x1000;
             c->unknown_95 = 0;

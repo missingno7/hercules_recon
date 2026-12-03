@@ -1,3 +1,4 @@
+#include "../shared/vc5_compat.h"
 extern "C" {
 /* ENG3.DLL 0xe020..0x10370: level-object handler family (lane y14 candidate), followed in the
  * module by calibration/eng3/handlers_10370.c. Actor offsets are provisional shared names, not
@@ -789,8 +790,20 @@ void eng3_0f650(Actor *o)
     o->unknown_a8 = o->unknown_ac << 5;
     o->unknown_b4 = random_limit(0x1000) + 0x1000;
     o->unknown_b0 = random_limit(0x1000) + 0x1000;
+#if HERC_VC5
+    /* ENG3+0xf713/0xf723: original negative-weighted draw before positive. */
     o->unknown_cc = ((dispatch_engine_2c470() & 0xfff) << 8) - ((dispatch_engine_2c470() & 0xfff) << 7);
     o->unknown_c8 = o->unknown_cc << 5;
+#else
+    {
+        unsigned int negative;
+        unsigned int positive;
+        negative = dispatch_engine_2c470();
+        positive = dispatch_engine_2c470();
+        o->unknown_cc = ((positive & 0xfff) << 8) - ((negative & 0xfff) << 7);
+        o->unknown_c8 = o->unknown_cc << 5;
+    }
+#endif
     o->unknown_d0 = random_limit(0x140) - 0x500;
     o->unknown_d4 = random_limit(0x1000) - 0x1000;
     o->unknown_95 = 0;

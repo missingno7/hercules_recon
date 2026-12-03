@@ -1,5 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "../shared/vc5_compat.h"
 /* ENG3.DLL 0x10370..0x12190: actor handler family (lane y8 candidate).
  * Actor offsets are provisional shared names, not recovered original types.
  * Actor.state is unsigned short here: 0x11f90 tests state & 0x100 as a byte test of +0x2b.
@@ -440,9 +441,21 @@ void eng3_10df0(Actor *o)
                     if (created)
                         g_eng3_host_40bb4->method_b0(created);
                     for (j = 0; j < 8; j++) {
+#if HERC_VC5
+                        /* ENG3+10df0 native order is Z+, Z-, Y at 0x11041/0x11050/0x11068. */
                         created = create_eng3_middle_actor(c->x, c->y - (random_limit(0x80) << 16),
                                                            c->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)),
                                                            0x4001);
+#else
+                        unsigned int positive_z, negative_z, rise;
+                        long z, y;
+                        positive_z = random_limit(0x20);
+                        negative_z = random_limit(0x20);
+                        z = c->z + ((positive_z << 16) - (negative_z << 16));
+                        rise = random_limit(0x80);
+                        y = c->y - (rise << 16);
+                        created = create_eng3_middle_actor(c->x, y, z, 0x4001);
+#endif
                         if (created) {
                             g_eng3_middle_actions_40b98[1].init(created);
                             created->category = 3;

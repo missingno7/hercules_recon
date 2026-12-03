@@ -1,3 +1,4 @@
+#include "../shared/vc5_compat.h"
 typedef struct Actor Actor;
 typedef union PendingActionGroup PendingActionGroup;
 
@@ -169,8 +170,18 @@ void eng3_0d280(Actor *o)
 void eng3_0d3d0(int count)
 {
     g_eng3_3fadc = count;
+#if HERC_VC5
+    /* ENG3+0d3d0 native order is plus then minus at 0xd3e0/0xd3ef. */
     if (count)
         g_eng3_405fc = (random_limit(6) << 16) - (random_limit(6) << 16);
+#else
+    if (count) {
+        unsigned int positive, negative;
+        positive = random_limit(6);
+        negative = random_limit(6);
+        g_eng3_405fc = (positive << 16) - (negative << 16);
+    }
+#endif
     g_eng3_3fadc--;
 }
 

@@ -562,6 +562,8 @@ typedef struct Eng3EffectMethods {
 extern Eng3EffectMethods *g_eng3_host_40bb4;
 extern Actor *create_eng3_kind_actor(long, long, long, int);
 
+#include "../shared/vc5_compat.h"
+
 void eng3_27370(Actor *o)
 {
     short d[6];
@@ -571,33 +573,101 @@ void eng3_27370(Actor *o)
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     if ((o->state & 8) && d[0] < 0x300) {
         play_sound(0xe287, o);
+#if HERC_VC5
+        /* ENG3+0x273c1/0x273cf/0x273e7: original Z+, Z-, then local Y draw order. */
         child = create_eng3_kind_actor(o->x - 0x400000,
             o->y - 0x200000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
+#else
+        {
+            unsigned int positive_z;
+            unsigned int negative_z;
+            unsigned int rise;
+            long x, y, z;
+            positive_z = random_limit(0x80);
+            negative_z = random_limit(0x80);
+            z = o->z + ((positive_z << 16) - (negative_z << 16));
+            rise = eng3_01010(0x200000);
+            y = o->y - 0x200000 - rise;
+            x = o->x - 0x400000;
+            child = create_eng3_kind_actor(x, y, z, 0x2016);
+        }
+#endif
         if (child) {
             g_eng3_host_40bb4->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
+#if HERC_VC5
+        /* ENG3+0x27433/0x27441/0x27459: original Z+, Z-, then local Y draw order. */
         child = create_eng3_kind_actor(o->x - 0x400000,
             o->y - 0x600000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
+#else
+        {
+            unsigned int positive_z;
+            unsigned int negative_z;
+            unsigned int rise;
+            long x, y, z;
+            positive_z = random_limit(0x80);
+            negative_z = random_limit(0x80);
+            z = o->z + ((positive_z << 16) - (negative_z << 16));
+            rise = eng3_01010(0x200000);
+            y = o->y - 0x600000 - rise;
+            x = o->x - 0x400000;
+            child = create_eng3_kind_actor(x, y, z, 0x2016);
+        }
+#endif
         if (child) {
             g_eng3_host_40bb4->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
+#if HERC_VC5
+        /* ENG3+0x274a0/0x274ae/0x274c6: original Z+, Z-, then local Y draw order. */
         child = create_eng3_kind_actor(o->x - 0x400000,
             o->y - 0x800000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x80) << 16) - (random_limit(0x80) << 16)), 0x2016);
+#else
+        {
+            unsigned int positive_z;
+            unsigned int negative_z;
+            unsigned int rise;
+            long x, y, z;
+            positive_z = random_limit(0x80);
+            negative_z = random_limit(0x80);
+            z = o->z + ((positive_z << 16) - (negative_z << 16));
+            rise = eng3_01010(0x200000);
+            y = o->y - 0x800000 - rise;
+            x = o->x - 0x400000;
+            child = create_eng3_kind_actor(x, y, z, 0x2016);
+        }
+#endif
         if (child) {
             g_eng3_host_40bb4->method_0b0(child);
             child->unknown_4a = 0x80;
             child->render_flags = 0x80000005;
         }
+#if HERC_VC5
+        /* ENG3+0x2750e/0x2751d/0x27535: original Z+, Z-, then local Y draw order. */
         child = create_eng3_kind_actor(o->x - 0x400000,
             o->y - 0xc40000 - eng3_01010(0x200000),
             o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)), 0x2016);
+#else
+        {
+            unsigned int positive_z;
+            unsigned int negative_z;
+            unsigned int rise;
+            long x, y, z;
+            positive_z = random_limit(0x20);
+            negative_z = random_limit(0x20);
+            z = o->z + ((positive_z << 16) - (negative_z << 16));
+            rise = eng3_01010(0x200000);
+            y = o->y - 0xc40000 - rise;
+            x = o->x - 0x400000;
+            child = create_eng3_kind_actor(x, y, z, 0x2016);
+        }
+#endif
         if (child) {
             g_eng3_host_40bb4->method_0b0(child);
             child->unknown_4a = 0x80;

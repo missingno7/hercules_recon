@@ -1,0 +1,36 @@
+{
+  "scope": "One ENG3 evaluation-order correction. The minimal VC5 arm preserves the existing CODEGEN_SIMILAR contribution; masked proof rows are re-staged in place with their status and source owner unchanged.",
+  "source": "src/eng3/handlers_10370.c",
+  "source_preimage_sha256": "72bf9f582f9a378f90e97942994efebcb9a9eac132b02c012cc03cd065c4d9ab",
+  "candidate_sha256": "f202599246c80465d87646596652e11825304f72626a4f23cd53e42f08d046a3",
+  "function": {
+    "id": "eng3.eng3_10df0",
+    "symbol": "_eng3_10df0",
+    "rva": "0x10df0",
+    "status": "CODEGEN_SIMILAR"
+  },
+  "original_order": [
+    "0x11041 Z+",
+    "0x11050 Z-",
+    "0x11068 Y"
+  ],
+  "modern_19_44_order": [
+    "0x232 random_limit(0x20) Z+",
+    "0x23b random_limit(0x20) Z-",
+    "0x250 random_limit(0x80) Y"
+  ],
+  "compiler": "19.44.35225.0",
+  "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+  "modern_receipt": "work/campaign_s/eoB/modern_order.json",
+  "vc5_compat": "#include \"../shared/vc5_compat.h\" with a minimal #if HERC_VC5 expression retained because the single sequenced form broke this function's masked comparison; both arms preserve the same arithmetic, call limits, state writes and draw order where the compiler defines it.",
+  "single_form_attempt": "Explicit positive Z draw, negative Z draw, live Z reload, Y draw and live Y reload produced a VC5 masked comparison with 51 differing bytes; it was rejected.",
+  "single_form_masked_bytes_different": 51,
+  "compat_candidate_vc5_masked_equal": true,
+  "behavioral_test": "eoT differential: eng3.eng3_10df0 fixed modern 1/1 PASS; old modern 0/1 FAIL at the first middle-actor spawn coordinates. Fixed and old VC5 each 1/1 PASS. Fixture and receipts are in work/campaign_s/eoB/fixtures and receipts.",
+  "recovery_status_unchanged": true,
+  "original_module_executed": false,
+  "compiler_context_additions": {
+    "src/shared/vc5_compat.h": "97cc1da031384addb9eae083c641250b1339f1dda3ff82387a148b52e7ea5b07"
+  },
+  "masked_source_proof": "Both CODEGEN_SIMILAR rows in this provider are re-staged in place so their shared source hash matches the edited TU; status, source ownership, masked identity and symbol maps must verify in the package rehearsal."
+}

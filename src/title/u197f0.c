@@ -355,6 +355,8 @@ void title_19b40(void)
 
 void title_19c90(void)
 {
+#include "../shared/vc5_compat.h"
+#line 358
     int i;
 
     g_2b350 ^= 1;
@@ -376,10 +378,28 @@ void title_19c90(void)
             g_2b098[i] -= g_2b098[i] >> 4;
             g_2af70[i]->unknown_004 += g_2b180[i];
             if (title_0c4a0(100) < 50) {
+                /* Native TITLE+0x19dad/+0x19db9/+0x19dd5 is frame/Y/X; sequence that order on modern compilers. */
+#if HERC_VC5
                 title_19a40(0x23f, 0x2012,
                             ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_000,
                             ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_004,
                             0, title_0c4a0(3), g_2afe4);
+#else
+                int palette;
+                unsigned int frame;
+                unsigned int dy;
+                unsigned int dx;
+                int y;
+                int x;
+
+                palette = g_2afe4;
+                frame = title_0c4a0(3);
+                dy = title_0c4a0(16);
+                y = ((dy - 8) << 16) + g_2af70[i]->unknown_004;
+                dx = title_0c4a0(16);
+                x = ((dx - 8) << 16) + g_2af70[i]->unknown_000;
+                title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
+#endif
             }
             if (g_2af70[i]->unknown_004 < 0x460000) {
                 g_2b00c = 0;
@@ -943,10 +963,28 @@ void title_1ac90(void)
             else
                 g_2aff8[i] = 6;
             if (g_2b1d0 != 4 && title_0c4a0(0x14) == 0) {
+                /* Native TITLE+0x1b08e/+0x1b09a/+0x1b0b7 is frame/Y/X; sequence that order on modern compilers. */
+#if HERC_VC5
                 title_19a40(0x23f, 0x2012,
                             ((title_0c4a0(0x20) - 0x10) << 16) + g_2b1d8[i]->unknown_000,
                             ((title_0c4a0(4) - 8) << 16) + g_2b1d8[i]->unknown_004,
                             0, title_0c4a0(3), g_2afe4);
+#else
+                int palette;
+                unsigned int frame;
+                unsigned int dy;
+                unsigned int dx;
+                int y;
+                int x;
+
+                palette = g_2afe4;
+                frame = title_0c4a0(3);
+                dy = title_0c4a0(4);
+                y = ((dy - 8) << 16) + g_2b1d8[i]->unknown_004;
+                dx = title_0c4a0(0x20);
+                x = ((dx - 0x10) << 16) + g_2b1d8[i]->unknown_000;
+                title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
+#endif
             }
             break;
         default:
@@ -1086,12 +1124,34 @@ void title_1b150(void)
         }
         if (g_2ae88[i] != 12) {
             if (!(g_2b330[i]->unknown_054 & 5) && g_2ae88[i] != 3 && title_0c4a0(0x64) < 3) {
+                /* Native TITLE+0x1b5d4/+0x1b5ea/+0x1b604 is frame/Y/X; sequence modern draws and keep Z before Y. */
+#if HERC_VC5
                 title_19a40(0x23f, 0x2012,
                             ((title_0c4a0(0x10) - 8) << 16) + g_2b330[i]->unknown_000,
                             g_2b330[i]->unknown_004 - (int)(title_0c4a0(0x18) << 16),
                             g_2b330[i]->unknown_008,
                             title_0c4a0(3),
                             g_2afe4);
+#else
+                {
+                    int palette;
+                    unsigned int frame;
+                    int z;
+                    unsigned int dy;
+                    unsigned int dx;
+                    int y;
+                    int x;
+
+                    palette = g_2afe4;
+                    frame = title_0c4a0(3);
+                    z = g_2b330[i]->unknown_008;
+                    dy = title_0c4a0(0x18);
+                    y = g_2b330[i]->unknown_004 - (int)(dy << 16);
+                    dx = title_0c4a0(0x10);
+                    x = ((dx - 8) << 16) + g_2b330[i]->unknown_000;
+                    title_19a40(0x23f, 0x2012, x, y, z, frame, palette);
+                }
+#endif
             }
             if (!(g_2b330[i]->unknown_054 & 5))
                 g_2b330[i]->unknown_04a = (unsigned short)g_2afe4;
@@ -1345,10 +1405,30 @@ void title_1beb0(void)
             g_2aff4 = 0;
         }
         title_18600(g_2afd0, &pos);
+        /* TITLE+0x1bf97/+0x1bfa4/+0x1bfc3 is frame(1)/Y/X; preserve the consuming frame draw and native order. */
+        #if HERC_VC5
         title_19a40(0x23f, 0x2012,
                     ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
                     ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
                     0, title_0c4a0(1), g_2afe4);
+        #else
+        {
+            int palette;
+            unsigned int frame;
+            unsigned int dy;
+            unsigned int dx;
+            int y;
+            int x;
+
+            palette = g_2afe4;
+            frame = title_0c4a0(1);
+            dy = title_0c4a0(0x10);
+            y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
+            dx = title_0c4a0(0x10);
+            x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
+            title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
+        }
+        #endif
         g_2afd0->unknown_000 += 0x30000;
         if (g_2afd0->unknown_000 > -0x800000) {
             g_2af68 = 3;
@@ -1357,10 +1437,30 @@ void title_1beb0(void)
         break;
     case 3:
         title_18600(g_2afd0, &pos);
+        /* TITLE+0x1c051/+0x1c05e/+0x1c080 is frame(1)/Y/X; preserve the consuming frame draw and native order. */
+        #if HERC_VC5
         title_19a40(0x23f, 0x2012,
                     ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
                     ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
                     0, title_0c4a0(1), g_2afe4);
+        #else
+        {
+            int palette;
+            unsigned int frame;
+            unsigned int dy;
+            unsigned int dx;
+            int y;
+            int x;
+
+            palette = g_2afe4;
+            frame = title_0c4a0(1);
+            dy = title_0c4a0(0x10);
+            y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
+            dx = title_0c4a0(0x10);
+            x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
+            title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
+        }
+        #endif
         g_2afd0->unknown_034 = g_26630[g_2aff4];
         g_2afd0->unknown_03e = g_26630[g_2aff4 + 1];
         g_2aff4 += 2;
@@ -1381,10 +1481,30 @@ void title_1beb0(void)
                 g_2aff4 = 0;
             }
             title_18600(g_2afd0, &pos);
+            /* TITLE+0x1c1ad/+0x1c1ba/+0x1c1dc is frame(1)/Y/X; preserve the consuming frame draw and native order. */
+            #if HERC_VC5
             title_19a40(0x23f, 0x2012,
                         ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
                         ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
                         0, title_0c4a0(1), g_2afe4);
+            #else
+            {
+                int palette;
+                unsigned int frame;
+                unsigned int dy;
+                unsigned int dx;
+                int y;
+                int x;
+
+                palette = g_2afe4;
+                frame = title_0c4a0(1);
+                dy = title_0c4a0(0x10);
+                y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
+                dx = title_0c4a0(0x10);
+                x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
+                title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
+            }
+            #endif
             g_2afd0->unknown_000 += 0x30000;
         }
         break;
@@ -1559,6 +1679,7 @@ void title_1d790(int a);
 
 #define TS ((TitleTallyContext *)g_engine_interface.context_004)
 
+#line 1562
 void title_1c500(TitleProc *self)
 {
     int local;

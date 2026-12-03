@@ -702,7 +702,12 @@ void eng3_26550(Actor *o)
     select_frame(o, 3);
     o->unknown_11e = 2;
     if ((o->profile == 3 || o->profile == 4) && o->x > 0x74000000) {
-        o->y += eng3_01010(0x80) - eng3_01010(0x40);
+        {
+            unsigned int positive, negative;
+            positive = eng3_01010(0x80);
+            negative = eng3_01010(0x40);
+            o->y += positive - negative;
+        }
         o->scale = 0x100 - eng3_01010(0x20);
     }
 }
@@ -768,7 +773,13 @@ void eng3_26770(Actor *o)
                                o->z + ((eng3_01010(0xf) - eng3_01010(0xf)) << 16), 0x3b);
             if (child) {
                 g_eng3_game_40b8c->method_2c4(child);
-                child->unknown_b8 = child->unknown_bc = ((eng3_01010(0x10) + 0x14) << 16) - (eng3_01010(0x10) << 16);
+                {
+                    unsigned int negative, positive;
+                    negative = eng3_01010(0x10);
+                    positive = eng3_01010(0x10);
+                    child->unknown_b8 = child->unknown_bc =
+                        ((positive + 0x14) << 16) - (negative << 16);
+                }
                 child->unknown_a8 = 0;
                 child->unknown_c8 = 0;
                 child->category = 4;

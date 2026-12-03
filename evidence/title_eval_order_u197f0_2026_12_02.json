@@ -1,0 +1,131 @@
+{
+  "scope": "Six TITLE RNG evaluation-order fixes in one source unit. Every affected function is CODEGEN_SIMILAR, with no FUNCTION_MATCH or FUNCTION_MATCH_RELOCATED row in this unit. The single form changed complete VC5 linked TITLE.DLL bytes at repin, so minimal HERC_VC5 arms retain each original expression. The non-VC5 arms use statement sequencing in original native call order. No original module executed.",
+  "source": "src/title/u197f0.c",
+  "source_preimage_sha256": "6f60d0230f53e90042c30ebb61e3907955b6de70c8afd83d53659b801a0a4512",
+  "candidate_sha256": "8a63d2df2688e2b8ab9f571f955bbd346594894c76a7cf160bba964eee7d21fc",
+  "compiler_compatibility": "Include src/shared/vc5_compat.h. The VC5 arm is the exact current expression; the non-VC5 arm sequences frame/Y/X while keeping arithmetic, types, RNG calls and live coordinate reads. Measured line steering: the header is placed at the start of title_19c90 with #line restoring its original line 358 and title_1c500 to original line 1562 after the conditional regions. The package rehearsal will verify complete VC5 linked output preservation.",
+  "single_form_attempt": "One natural temporary-based statement form per expression; modern call order passed, but first package rehearsal failed repin linked preservation for complete object bytes except timestamp TITLE.DLL:src/title/u197f0.c.",
+  "sites": [
+    {
+      "function": "title_19c90",
+      "target": "TITLE+0x19c90",
+      "original_draw_order": [
+        "frame:0x19dad",
+        "Y:0x19db9",
+        "X:0x19dd5"
+      ],
+      "modern_draw_order": [
+        "frame:0x104",
+        "Y:0x10d",
+        "X:0x123"
+      ],
+      "limits": [
+        "3",
+        "16",
+        "16"
+      ]
+    },
+    {
+      "function": "title_1ac90",
+      "target": "TITLE+0x1ac90",
+      "original_draw_order": [
+        "frame:0x1b08e",
+        "Y:0x1b09a",
+        "X:0x1b0b7"
+      ],
+      "modern_draw_order": [
+        "frame:0x3a1",
+        "Y:0x3aa",
+        "X:0x3c1"
+      ],
+      "limits": [
+        "3",
+        "4",
+        "32"
+      ]
+    },
+    {
+      "function": "title_1b150",
+      "target": "TITLE+0x1b150",
+      "original_draw_order": [
+        "frame:0x1b5d4",
+        "Y:0x1b5ea",
+        "X:0x1b604"
+      ],
+      "modern_draw_order": [
+        "frame:0x48c",
+        "Y:0x4a1",
+        "X:0x4b7"
+      ],
+      "limits": [
+        "3",
+        "24",
+        "16"
+      ],
+      "preserved": "palette load before frame; live Z load after frame and before Y; Y/X object coordinate reloads"
+    },
+    {
+      "function": "title_1beb0",
+      "target": "TITLE+0x1beb0",
+      "branch": "case 2",
+      "original_draw_order": [
+        "frame:0x1bf97",
+        "Y:0x1bfa4",
+        "X:0x1bfc3"
+      ],
+      "modern_draw_order": [
+        "frame:0xcc",
+        "Y:0xd5",
+        "X:0xf2"
+      ],
+      "limits": [
+        "1",
+        "16",
+        "16"
+      ],
+      "preserved": "limit-one frame call remains and consumes RNG"
+    },
+    {
+      "function": "title_1beb0",
+      "target": "TITLE+0x1beb0",
+      "branch": "case 3",
+      "original_draw_order": [
+        "frame:0x1c051",
+        "Y:0x1c05e",
+        "X:0x1c080"
+      ],
+      "modern_draw_order": [
+        "frame:0x176",
+        "Y:0x17f",
+        "X:0x19c"
+      ],
+      "limits": [
+        "1",
+        "16",
+        "16"
+      ],
+      "preserved": "limit-one frame call remains and consumes RNG"
+    },
+    {
+      "function": "title_1beb0",
+      "target": "TITLE+0x1beb0",
+      "branch": "case 4",
+      "original_draw_order": [
+        "frame:0x1c1ad",
+        "Y:0x1c1ba",
+        "X:0x1c1dc"
+      ],
+      "modern_draw_order": [
+        "frame:0x2a5",
+        "Y:0x2ae",
+        "X:0x2cb"
+      ],
+      "limits": [
+        "1",
+        "16",
+        "16"
+      ],
+      "preserved": "limit-one frame call remains and consumes RNG"
+    }
+  ]
+}

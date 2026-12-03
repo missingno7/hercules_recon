@@ -1,0 +1,449 @@
+{
+  "scope": "Evaluation-order correction(s) in this ENG3 unit. Original order is from the PC binary; accepted VC5 contributions retain their accepted source arm, and modern arms are checked against the original function with bounded fixtures.",
+  "source": "src/eng3/handlers_26b40.c",
+  "source_preimage_sha256": "29ba4cd9c1890c9ec5bd3685202f33e10afca24cb7435b0aff5dbd4e6797c69a",
+  "candidate_sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b",
+  "changed_functions": [
+    "eng3.27370"
+  ],
+  "compiler_compatibility": "Minimal #if HERC_VC5 regions include the existing accepted expression. HERC_VC5=0 evaluates explicit unsigned temporaries in original RNG call order, then applies the same arithmetic and live coordinate reads. Header inclusion is placed immediately before eng3_27370; file-start inclusion changed that accepted VC5 contribution.",
+  "native_and_modern_evidence": {
+    "path": "inputs/modern_order.json",
+    "sha256": "c5509de6f2e935fa8b244d9f3111c256caf64ad5e1bb9f8dbbb36915cce5d550",
+    "expressions": [
+      {
+        "source": "src/eng3/handlers_26b40.c",
+        "id": "eng3.27370",
+        "function": "_eng3_27370",
+        "function_rva": "0x27370",
+        "original_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x273c1",
+            "role": "Z positive",
+            "bytes": "e8ea86ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x273cf",
+            "role": "Z negative",
+            "bytes": "e8dc86ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x273e7",
+            "role": "local Y",
+            "bytes": "e8249cfdff",
+            "instruction": "call 0x1010"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x58",
+            "symbol": "_random_limit",
+            "instruction": "call 0x5d"
+          },
+          {
+            "coff_offset": "0x60",
+            "symbol": "_random_limit",
+            "instruction": "call 0x65"
+          },
+          {
+            "coff_offset": "0x75",
+            "symbol": "_eng3_01010",
+            "instruction": "call 0x7a"
+          }
+        ],
+        "modern_source_sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_26b40.c"
+        ]
+      },
+      {
+        "source": "src/eng3/handlers_26b40.c",
+        "id": "eng3.27370",
+        "function": "_eng3_27370",
+        "function_rva": "0x27370",
+        "original_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x27433",
+            "role": "Z positive",
+            "bytes": "e87886ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x27441",
+            "role": "Z negative",
+            "bytes": "e86a86ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x27459",
+            "role": "local Y",
+            "bytes": "e8b29bfdff",
+            "instruction": "call 0x1010"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0xc4",
+            "symbol": "_random_limit",
+            "instruction": "call 0xc9"
+          },
+          {
+            "coff_offset": "0xd0",
+            "symbol": "_random_limit",
+            "instruction": "call 0xd5"
+          },
+          {
+            "coff_offset": "0xe5",
+            "symbol": "_eng3_01010",
+            "instruction": "call 0xea"
+          }
+        ],
+        "modern_source_sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_26b40.c"
+        ]
+      },
+      {
+        "source": "src/eng3/handlers_26b40.c",
+        "id": "eng3.27370",
+        "function": "_eng3_27370",
+        "function_rva": "0x27370",
+        "original_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x274a0",
+            "role": "Z positive",
+            "bytes": "e80b86ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x274ae",
+            "role": "Z negative",
+            "bytes": "e8fd85ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x274c6",
+            "role": "local Y",
+            "bytes": "e8459bfdff",
+            "instruction": "call 0x1010"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x134",
+            "symbol": "_random_limit",
+            "instruction": "call 0x139"
+          },
+          {
+            "coff_offset": "0x140",
+            "symbol": "_random_limit",
+            "instruction": "call 0x145"
+          },
+          {
+            "coff_offset": "0x155",
+            "symbol": "_eng3_01010",
+            "instruction": "call 0x15a"
+          }
+        ],
+        "modern_source_sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_26b40.c"
+        ]
+      },
+      {
+        "source": "src/eng3/handlers_26b40.c",
+        "id": "eng3.27370",
+        "function": "_eng3_27370",
+        "function_rva": "0x27370",
+        "original_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x2750e",
+            "role": "Z positive",
+            "bytes": "e89d85ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x2751d",
+            "role": "Z negative",
+            "bytes": "e88e85ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x27535",
+            "role": "local Y",
+            "bytes": "e8d69afdff",
+            "instruction": "call 0x1010"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative",
+          "local Y"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x1a1",
+            "symbol": "_random_limit",
+            "instruction": "call 0x1a6"
+          },
+          {
+            "coff_offset": "0x1aa",
+            "symbol": "_random_limit",
+            "instruction": "call 0x1af"
+          },
+          {
+            "coff_offset": "0x1bf",
+            "symbol": "_eng3_01010",
+            "instruction": "call 0x1c4"
+          }
+        ],
+        "modern_source_sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_26b40.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_26b40.c"
+        ]
+      }
+    ]
+  },
+  "single_form_attempts": [
+    {
+      "path": "inputs/single_form_peer.json",
+      "sha256": "d381002932edbc9fbab7d86b5fd0a95938d06d3fbc4337a8f9618e4afe887df9",
+      "form": "function-scope unsigned temporaries and separate statements",
+      "result": "Each changed accepted target contribution differed."
+    },
+    {
+      "path": "inputs/single_form2_peer.json",
+      "sha256": "e4e9646503deecb4f792a596079732d16bf99160f8b9a74efb5a8f0374e557a7",
+      "form": "block-local declaration initializers",
+      "result": "Each changed accepted target contribution differed."
+    }
+  ],
+  "package_rehearsal": "See package rehearsal receipt generated by integrate.py; no acceptance state is changed by this lane.",
+  "compiler_context_additions": {
+    "path": "src/shared/vc5_compat.h",
+    "absolute_path": "D:\\Prog\\hercules_recon\\src\\shared\\vc5_compat.h",
+    "sha256": "97cc1da031384addb9eae083c641250b1339f1dda3ff82387a148b52e7ea5b07"
+  },
+  "behavioral_differential": [
+    {
+      "function": "eng3.27370",
+      "compiler": "cl 19.44.35225.0 x86 /O2 /Gy; eoT/differential.py --compiler modern-msvc",
+      "scope": "Finite fixture case under the declared synthetic state and explicit stub contracts.",
+      "fixture": {
+        "path": "inputs/behavior/eng3_27370.fixture.json",
+        "sha256": "a6aee3c6e82fcf9273b9d2faf96c7ba78f932ee9bd8243aacdb807e27295cbea"
+      },
+      "fixed_source": {
+        "path": "inputs/handlers_26b40.c",
+        "sha256": "1434e0197b037c39fbe183e5d51e09c7ed06d0d9bb64610da4f249f88c03d81b"
+      },
+      "fixed_receipt": {
+        "path": "inputs/behavior/eng3_27370.fixed.json",
+        "sha256": "77f6bb404ad9eab1ee669603794eb86a88954e03ca3e32eb714623896b384b19",
+        "status": "PASS",
+        "cases": "1/1"
+      },
+      "old_source": {
+        "path": "inputs/base_handlers_26b40.c",
+        "sha256": "29ba4cd9c1890c9ec5bd3685202f33e10afca24cb7435b0aff5dbd4e6797c69a"
+      },
+      "old_receipt": {
+        "path": "inputs/behavior/eng3_27370.old.json",
+        "sha256": "fe53a4dfbdef43f62a3531543533592937d73ff7869e1d65de8b687c5e5df805",
+        "status": "FAIL (expected order-sensitive divergence)",
+        "cases": "0/1"
+      },
+      "first_old_divergence": {
+        "case": "four_null_factories_distinct_spawn_values",
+        "entry": "eng3.27370",
+        "kind": "call",
+        "index": 5,
+        "original": {
+          "callee": "create_eng3_kind_actor",
+          "stubbed": true,
+          "arguments": [
+            264241152,
+            534773759,
+            805240832,
+            8214
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 0
+        },
+        "candidate": {
+          "callee": "create_eng3_kind_actor",
+          "stubbed": true,
+          "arguments": [
+            264241152,
+            534773759,
+            805371904,
+            8214
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 0
+        }
+      }
+    }
+  ],
+  "port_evidence": {
+    "mingw_order.json": {
+      "path": "inputs/port_flags/mingw_order.json",
+      "sha256": "efc40b167dfd15798263fbca84c4e6c8a6eb2ce89f6cd7a2dd8453eb191d9fbe"
+    },
+    "summary.json": {
+      "path": "inputs/port_flags/summary.json",
+      "sha256": "88094ffb0c1f9df0150c957c06f8c3f1c1f3981817934cb871e63a089cbacf59"
+    },
+    "modern_msvc_order.json": {
+      "path": "inputs/port_flags/modern_msvc_order.json",
+      "sha256": "74b1a540c027be1234739edcb45eae9fd2f3c063b711427053ff887e0932458d"
+    }
+  },
+  "port_differential": [
+    {
+      "run": "modern-mingw_eng3_27370_old",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_27370_old.json",
+      "receipt_sha256": "574bd4b32f1b1b927cc1eb7f8581b134e2bf619b7fd0fe20527d1b16408eae48",
+      "fixture": "inputs/port_flags/fixtures/eng3_27370.json",
+      "fixture_sha256": "476a2b5fa6f34223d5a6abbbeed1fcc8348b8d61fad78a9308aa8e4591719132"
+    },
+    {
+      "run": "modern-mingw_eng3_27370_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_27370_fixed.json",
+      "receipt_sha256": "698d332796d0c467025b3fed5322f7ae6a30822d07b6e27f1ee2869f59e3f45e",
+      "fixture": "inputs/port_flags/fixtures/eng3_27370.json",
+      "fixture_sha256": "476a2b5fa6f34223d5a6abbbeed1fcc8348b8d61fad78a9308aa8e4591719132"
+    },
+    {
+      "run": "modern-msvc_eng3_27370_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_27370_fixed.json",
+      "receipt_sha256": "dbef02bd3b6fa133fdc5782782ba9d59797fca3be7be73169070e3a20d1207e1",
+      "fixture": "inputs/port_flags/fixtures/eng3_27370.json",
+      "fixture_sha256": "476a2b5fa6f34223d5a6abbbeed1fcc8348b8d61fad78a9308aa8e4591719132"
+    }
+  ]
+}

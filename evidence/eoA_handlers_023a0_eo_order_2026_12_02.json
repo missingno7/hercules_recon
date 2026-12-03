@@ -1,0 +1,280 @@
+{
+  "scope": "Evaluation-order correction(s) in this ENG3 unit. Original order is from the PC binary; accepted VC5 contributions retain their accepted source arm, and modern arms are checked against the original function with bounded fixtures.",
+  "source": "src/eng3/handlers_023a0.c",
+  "source_preimage_sha256": "a64ee694f59d1c9d9252e8697ae2f303e7adb1d25cca2f3c3f49ced00204ca73",
+  "candidate_sha256": "e1c3e74cc04af77771840b165553db12820d8922aee075c38ac9a30deea07c7f",
+  "changed_functions": [
+    "eng3.eng3_042a0",
+    "eng3.02ac0"
+  ],
+  "compiler_compatibility": "Accepted eng3.042a0 and eng3.02ac0 retain minimal HERC_VC5 arms. Fresh pinned VC5 unit-delta check confirms all 43 accepted contributions are unchanged, including eng3.02ac0. HERC_VC5=0 sequences the negative then positive draws with unchanged arithmetic and types; the portable single form changes 310/1008 bytes.",
+  "native_and_modern_evidence": {
+    "path": "inputs/modern_order.json",
+    "sha256": "c354e99de06c3044b3d72f6987a396d6106311973597c955fd15759bd519a6f4",
+    "expressions": [
+      {
+        "source": "src/eng3/handlers_023a0.c",
+        "id": "eng3.eng3_042a0",
+        "function": "_eng3_042a0",
+        "function_rva": "0x42a0",
+        "original_order": [
+          "negative-weighted draw",
+          "positive-weighted draw"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x4461",
+            "role": "negative-weighted draw",
+            "bytes": "e85ab60100",
+            "instruction": "call 0x1fac0"
+          },
+          {
+            "rva": "0x4471",
+            "role": "positive-weighted draw",
+            "bytes": "e84ab60100",
+            "instruction": "call 0x1fac0"
+          }
+        ],
+        "modern_order": [
+          "negative-weighted draw",
+          "positive-weighted draw"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x17b",
+            "symbol": "_dispatch_engine_2c470",
+            "instruction": "call 0x180"
+          },
+          {
+            "coff_offset": "0x182",
+            "symbol": "_dispatch_engine_2c470",
+            "instruction": "call 0x187"
+          }
+        ],
+        "modern_source_sha256": "45605540c7c44152d50b885e70338aa8e7e55fa3d7316928faa90fa8741a33d0",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_023a0.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_023a0.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_023a0.c"
+        ]
+      }
+    ]
+  },
+  "single_form_attempts": [
+    {
+      "path": "inputs/single_form_peer.json",
+      "sha256": "d381002932edbc9fbab7d86b5fd0a95938d06d3fbc4337a8f9618e4afe887df9",
+      "form": "function-scope unsigned temporaries and separate statements",
+      "result": "Each changed accepted target contribution differed."
+    },
+    {
+      "path": "inputs/single_form2_peer.json",
+      "sha256": "e4e9646503deecb4f792a596079732d16bf99160f8b9a74efb5a8f0374e557a7",
+      "form": "block-local declaration initializers",
+      "result": "Each changed accepted target contribution differed."
+    },
+    {
+      "path": "inputs/probes/handlers_023a0_single_02ac0.c",
+      "sha256": "7dbcfcd575c897d6236400dcf8fd3276d98f2f60e20c59c99bd47ceac13d5053",
+      "form": "block-local negative and positive draw temporaries",
+      "result": "eng3.02ac0 MISMATCH: 310/1008 bytes; see inputs/port_flags/single_form_02ac0_receipt.json"
+    }
+  ],
+  "package_rehearsal": "Current rehearsal_batch06 stopped at package 1 before this unit; its VC5 unit-delta check is separate from the incomplete package rehearsal. No second rehearsal was run. See work/campaign_s/eoA/rehearsal_batch06_receipt.json.",
+  "compiler_context_additions": {
+    "path": "src/shared/vc5_compat.h",
+    "absolute_path": "D:\\Prog\\hercules_recon\\src\\shared\\vc5_compat.h",
+    "sha256": "97cc1da031384addb9eae083c641250b1339f1dda3ff82387a148b52e7ea5b07"
+  },
+  "behavioral_differential": [
+    {
+      "function": "eng3.eng3_042a0",
+      "compiler": "cl 19.44.35225.0 x86 /O2 /Gy; eoT/differential.py --compiler modern-msvc",
+      "scope": "Finite fixture case under the declared synthetic state and explicit stub contracts.",
+      "fixture": {
+        "path": "inputs/behavior/eng3_042a0.fixture.json",
+        "sha256": "e14b0264a783c473661b0a2ae92dd1ee46358cbaa44ec64c254da6f403cda942"
+      },
+      "fixed_source": {
+        "path": "inputs/handlers_023a0.c",
+        "sha256": "45605540c7c44152d50b885e70338aa8e7e55fa3d7316928faa90fa8741a33d0"
+      },
+      "fixed_receipt": {
+        "path": "inputs/behavior/eng3_042a0.fixed.json",
+        "sha256": "27b200b743cba6d3e05b1fc62c33ce2226c0a4f17a2d81f0cb6992a616086427",
+        "status": "PASS",
+        "cases": "1/1"
+      },
+      "old_source": {
+        "path": "inputs/base_handlers_023a0.c",
+        "sha256": "a64ee694f59d1c9d9252e8697ae2f303e7adb1d25cca2f3c3f49ced00204ca73"
+      },
+      "old_receipt": {
+        "path": "inputs/behavior/eng3_042a0.old.json",
+        "sha256": "e3cc0eacef28a6477c36c8abb208e3684a36fedafec567d15ce2cf481ff8b8c4",
+        "status": "FAIL (expected order-sensitive divergence)",
+        "cases": "0/1"
+      },
+      "first_old_divergence": {
+        "case": "one_child_distinct_weighted_rng",
+        "entry": "eng3.eng3_042a0",
+        "kind": "memory",
+        "region": "child",
+        "offset": 201,
+        "va": 1342181577,
+        "original": 144,
+        "candidate": 0
+      },
+      "exact_modern_literal_pool": {
+        "path": "inputs/behavior/eng3_042a0.literal_pool.json",
+        "sha256": "5e240144bcd12a119158b5f766adc72b9322a608035d63def837c0d2e7e1a534"
+      }
+    }
+  ],
+  "port_evidence": {
+    "mingw_order.json": {
+      "path": "inputs/port_flags/mingw_order.json",
+      "sha256": "efc40b167dfd15798263fbca84c4e6c8a6eb2ce89f6cd7a2dd8453eb191d9fbe"
+    },
+    "summary.json": {
+      "path": "inputs/port_flags/summary.json",
+      "sha256": "88094ffb0c1f9df0150c957c06f8c3f1c1f3981817934cb871e63a089cbacf59"
+    },
+    "modern_msvc_order.json": {
+      "path": "inputs/port_flags/modern_msvc_order.json",
+      "sha256": "74b1a540c027be1234739edcb45eae9fd2f3c063b711427053ff887e0932458d"
+    }
+  },
+  "port_differential": [
+    {
+      "run": "modern-mingw_eng3_042a0_old",
+      "passed": 0,
+      "cases": 1,
+      "expected_pass": false,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_042a0_old.json",
+      "receipt_sha256": "17ab6eeb93de4230dae10a0e63619d9b88ab0fa37efa789b3bee58eabf2422ee",
+      "fixture": "inputs/port_flags/fixtures/eng3_042a0.json",
+      "fixture_sha256": "5e3a3090afa2f1033c9eaf2e328aeeb67e2cdcf02f90c7bd1e4afb75a2d8285a"
+    },
+    {
+      "run": "modern-mingw_eng3_02ac0_old",
+      "passed": 0,
+      "cases": 1,
+      "expected_pass": false,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_02ac0_old.json",
+      "receipt_sha256": "fb491a386cf13d8b2afad9ecac8a2d9c08f338bfdc477d320d4f516ae5a91caa",
+      "fixture": "inputs/port_flags/fixtures/eng3_02ac0.json",
+      "fixture_sha256": "9b1a8720b9258748010f92337f055eff31051946fcf12b040ed16d3ce6f8c898"
+    },
+    {
+      "run": "modern-mingw_eng3_042a0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_042a0_fixed.json",
+      "receipt_sha256": "16f2b5ac47c4cf25fbf57e7c9ea4148808bd8f8620823b578c9c5b7b5cdfc3b0",
+      "fixture": "inputs/port_flags/fixtures/eng3_042a0.json",
+      "fixture_sha256": "5e3a3090afa2f1033c9eaf2e328aeeb67e2cdcf02f90c7bd1e4afb75a2d8285a"
+    },
+    {
+      "run": "modern-mingw_eng3_02ac0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_02ac0_fixed.json",
+      "receipt_sha256": "3056d961fa2eac652265c5d9902c40bfc9692827aeff413ead697a9f19cdd0fc",
+      "fixture": "inputs/port_flags/fixtures/eng3_02ac0.json",
+      "fixture_sha256": "9b1a8720b9258748010f92337f055eff31051946fcf12b040ed16d3ce6f8c898"
+    },
+    {
+      "run": "modern-msvc_eng3_042a0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_042a0_fixed.json",
+      "receipt_sha256": "0c53e5bdbca21e1654162bb04e0a35cfb7aabf51f4076a9d6bcf0019f5bc64df",
+      "fixture": "inputs/port_flags/fixtures/eng3_042a0.json",
+      "fixture_sha256": "5e3a3090afa2f1033c9eaf2e328aeeb67e2cdcf02f90c7bd1e4afb75a2d8285a"
+    },
+    {
+      "run": "modern-msvc_eng3_02ac0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_02ac0_fixed.json",
+      "receipt_sha256": "7bdf8d8bf8766afc1aea32508c0659c88d47c9f7962b42ddc2543bd62c25cb32",
+      "fixture": "inputs/port_flags/fixtures/eng3_02ac0.json",
+      "fixture_sha256": "9b1a8720b9258748010f92337f055eff31051946fcf12b040ed16d3ce6f8c898"
+    },
+    {
+      "run": "modern-msvc_eng3_02ac0_old",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_02ac0_old.json",
+      "receipt_sha256": "819692791d9f961aa91560aaf4828547840b0dcc17b5bf24b69a61b06e04f321",
+      "fixture": "inputs/port_flags/fixtures/eng3_02ac0.json",
+      "fixture_sha256": "9b1a8720b9258748010f92337f055eff31051946fcf12b040ed16d3ce6f8c898"
+    }
+  ],
+  "modern_order_additions": {
+    "path": "inputs/port_flags/modern_msvc_order.json",
+    "sha256": "74b1a540c027be1234739edcb45eae9fd2f3c063b711427053ff887e0932458d",
+    "compiler": "cl 19.44.35225.0 x86 /O2 /Gy, HERC_VC5=0",
+    "function": "_eng3_02ac0",
+    "original_order": [
+      "negative draw",
+      "positive draw"
+    ],
+    "original_calls": [
+      "0x2d8c",
+      "0x2d9d"
+    ],
+    "modern_order": [
+      "negative draw",
+      "positive draw"
+    ],
+    "site_calls": [
+      {
+        "role": "negative draw",
+        "original_rva": "0x2d8c",
+        "modern_coff_offset": "0x4be",
+        "symbol": "_random_limit",
+        "instruction": "call"
+      },
+      {
+        "role": "positive draw",
+        "original_rva": "0x2d9d",
+        "modern_coff_offset": "0x4c7",
+        "symbol": "_random_limit",
+        "instruction": "call"
+      }
+    ],
+    "source_sha256": "e1c3e74cc04af77771840b165553db12820d8922aee075c38ac9a30deea07c7f"
+  },
+  "vc5_unit_delta_check": {
+    "path": "inputs/port_flags/vc5_unit_delta_023a0.json",
+    "sha256": "8faf42c9445639e9c5d5135f04b5e721e1d681b8b44e03688f46f1d46cee726b",
+    "status": "PASS; 43 accepted contributions unchanged"
+  },
+  "direct_match_diagnostic": {
+    "path": "inputs/port_flags/vc5_direct_match_diagnostic.json",
+    "sha256": "4b4c83749f93c3fcca50605d4f494560fe3c478b9754b6deaed559498549831c",
+    "status": "UNRESOLVED; same 92/1008 mismatch for frozen base and candidate"
+  }
+}

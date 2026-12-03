@@ -1,0 +1,53 @@
+{
+  "scope": "Two ENG3 evaluation-order fixes using one sequenced form per expression. The accepted relocated 0x26550 contribution must remain exact under VC5; the reconstructed 0x26770 handler also receives the sequenced draw order. Both CODEGEN_SIMILAR rows in this provider are re-staged in place so their source proof pins match the edited translation unit.",
+  "source": "src/eng3/handlers_25040.c",
+  "source_preimage_sha256": "187b200925b5163efc014992865dd9cdb2b56ab14c172b1c3857277e7b98a661",
+  "candidate_sha256": "623a1aa692e347186c0bc3424ec2275bf25bd167e4e560dbc669f815a7def394",
+  "functions": [
+    {
+      "id": "eng3.26550",
+      "rva": "0x26550",
+      "status": "FUNCTION_MATCH_RELOCATED",
+      "original_order": [
+        "0x265bc eng3_01010(0x80) positive",
+        "0x265c8 eng3_01010(0x40) negative"
+      ],
+      "modern_expected_order": [
+        "positive",
+        "negative"
+      ],
+      "modern_call_offsets": [
+        "0x74 eng3_01010(0x80) positive",
+        "0x7d eng3_01010(0x40) negative"
+      ]
+    },
+    {
+      "id": "eng3.eng3_26770",
+      "rva": "0x26770",
+      "status": "RECONSTRUCTED",
+      "original_order": [
+        "0x26841 eng3_01010(0x10) negative",
+        "0x26850 eng3_01010(0x10) positive"
+      ],
+      "modern_expected_order": [
+        "negative",
+        "positive"
+      ],
+      "modern_call_offsets": [
+        "0xca eng3_01010(0x10) negative",
+        "0xd3 eng3_01010(0x10) positive"
+      ]
+    }
+  ],
+  "modern_compiler": "MSVC 19.44.35225.0 x86 /O2",
+  "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+  "modern_receipt": "work/campaign_s/eoB/modern_order.json",
+  "single_form": "Both expressions use explicit unsigned temporaries in native draw order; no HERC_VC5 compatibility arm was needed for the observed accepted VC5 contribution.",
+  "vc5_verification": "The package gate checks exact 0x26550 bytes and relocations and revalidates every other accepted contribution in this source; the outcome is in sibling rehearsal.json.",
+  "masked_proof_rows": [
+    "eng3.25060",
+    "eng3.259e0"
+  ],
+  "behavioral_test": "eoT differential: eng3.26550 and eng3.eng3_26770 fixed modern 1/1 PASS; old modern 0/1 FAIL at native RNG-order boundaries. Fixed VC5 1/1 PASS for both. Old VC5 26550 passes; old reconstructed 26770 fails on child velocity, as expected from the corrected behavior. Fixtures and receipts are in work/campaign_s/eoB/fixtures and receipts.",
+  "original_module_executed": false
+}
