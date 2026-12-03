@@ -175,14 +175,25 @@ unsigned long __cdecl dispatch_local_15d00(void)
             ((PlayerActor *)g_collision_context)->render_flags &= ~((unsigned long)(long)((PlayerActor *)g_collision_context)->program[((PlayerActor *)g_collision_context)->phase].operand << 16);
             break;
         case -23:
-            child = ((PlayerActor *)g_collision_context)->child;
+            {
+            PlayerActor *parent = (PlayerActor *)g_collision_context;
+            PlayerActor *normal = (PlayerActor *)g_normal_actor_pool;
+            unsigned long child_flags;
+            unsigned short child_sprite;
+            unsigned char child_facing;
+            child = parent->child;
             if (child) {
                 g_eng1_setup_dword_6efa0 = 2;
-                ((PlayerActor *)g_collision_context)->render_flags |= 0x800000;
-                child->render_flags &= ~4;
-                child->sprite = ((PlayerActor *)g_normal_actor_pool)->program[((PlayerActor *)g_normal_actor_pool)->phase].operand;
+                parent->render_flags |= 0x800000;
+                child_flags = child->render_flags & ~4UL;
+                child_sprite = *(unsigned short *)(void *)((unsigned char *)(void *)normal->program +
+                    (long)normal->phase * 4 + 2);
+                child->render_flags = child_flags;
+                child->sprite = child_sprite;
+                child_facing = parent->facing;
                 child->category = 1;
-                child->render_flags = (child->render_flags & ~0x10) | (((PlayerActor *)g_collision_context)->facing & 0x10);
+                child->render_flags = (child_flags & ~0x10UL) | (child_facing & 0x10);
+            }
             }
             break;
         case -24: ((PlayerActor *)g_collision_context)->x += actor->facing ? 0x100000 : -0x100000; break;

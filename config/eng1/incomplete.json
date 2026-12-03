@@ -34,38 +34,26 @@
     {
       "module": "ENG1.DLL",
       "rva": "0x21f60",
-      "symbol": "_eng1_native_code_target_021f60",
-      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
-      "kind": "unimplemented_function",
-      "condition": "Always fails on entry until the callback ABI preserves the native third stack argument.",
-      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
-      "evidence": "Native 0x21f60 reads the actor pointer from [esp+0x20] after five saved registers, corresponding to entry argument 3; current C takes the actor as argument 1. See work/m1/audit_21f60.md.",
-      "consumers": [
-        {
-          "source": "src/eng1/actor_handlers_mid.c",
-          "kind": "function"
-        }
-      ],
-      "implementation_status": "known_incomplete",
-      "compiled_source_is_not_reconstructed_behavior": true
+      "source": "src/eng1/actor_handlers_mid.c",
+      "function": "eng1_native_code_target_021f60",
+      "kind": "incomplete_data_read",
+      "condition": "Only before the native phase lookup for an in-range kind-0x2d actor: signed q->index < 0 or >= 8.",
+      "original_context": "Native 0x2206b scales the signed actor index into g_cluster_groups_6fd00. Eight records are source-owned at 0x6fd00; the valid index extent beyond 0..7 is not proven.",
+      "runtime_report": "The source guard calls eng1_incomplete_behavior(0x21f60, reason) before the out-of-prefix group-phase read.",
+      "evidence": "Native 0x21f60 reads p from [esp+0x20] after five saved registers (cdecl argument 3); 0x2206b..0x2207e reads the signed kind-0x2d actor index without a native range check. See work/m1/audit_21f60.md.",
+      "verification": "Callback ABI corrected to two leading 32-bit cdecl arguments and the actor pointer as argument 3. Invalid indexed reads remain fail-before-read; no range is guessed."
     },
     {
       "module": "ENG1.DLL",
       "rva": "0x22440",
-      "symbol": "_eng1_22440",
-      "source": "work/<explicit-diagnostic-build>/diagnostic/incomplete_bodies.c",
-      "kind": "unimplemented_function",
-      "condition": "Always fails on entry while the signed group-index extent and native random-call order are unresolved.",
-      "runtime_report": "Logs original RVA/name, raises noncontinuable0xe0484731, then ExitProcess; never fabricates success.",
-      "evidence": "Native reads signed group indexes without a proven capacity bound; current C also leaves two side-effecting calls unordered. Entire entry remains guarded until owner fixes are verified. See work/m1/audit_22440.md.",
-      "consumers": [
-        {
-          "source": "src/eng1/actor_handlers_mid.c",
-          "kind": "function"
-        }
-      ],
-      "implementation_status": "known_incomplete",
-      "compiled_source_is_not_reconstructed_behavior": true
+      "source": "src/eng1/actor_handlers_mid.c",
+      "function": "eng1_22440",
+      "kind": "incomplete_data_read",
+      "condition": "Before each native group-record read through q->index or s->index (and the post-call state index): signed index < 0 or >= 8.",
+      "original_context": "The callers pass group positions 2 and 5, while this function also indexes g_cluster_groups_6fd00 through actor and state indices. Eight source-owned records begin at 0x6fd00; larger valid index extent is not established.",
+      "runtime_report": "The source guard calls eng1_incomplete_behavior(0x22440, reason) before any out-of-prefix group-record read.",
+      "evidence": "Native 0x22440 has unchecked signed record reads, and 0x225cc..0x225f4 calls the Y random step before the X random step. See work/m1/audit_22440.md.",
+      "verification": "Y-then-X source calls now follow native order. Invalid record indices remain fail-before-read; no clamp or guessed range is introduced."
     },
     {
       "module": "ENG1.DLL",

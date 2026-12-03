@@ -1,6 +1,7 @@
 /* Initialized auxiliary callback prefixes; body and capacity limits remain external. */
 #include "config_aux_callbacks.h"
 struct Actor;
+struct ClusterActor;
 
 extern void __cdecl eng1_native_code_target_0015e0();
 extern void __cdecl eng1_native_code_target_001910();
@@ -11,7 +12,7 @@ extern void __cdecl eng1_native_code_target_0117b0();
 extern void __cdecl eng1_native_code_target_021810();
 extern void __cdecl eng1_native_code_target_021880();
 extern void __cdecl eng1_native_code_target_021a40();
-extern void __cdecl eng1_native_code_target_021f60();
+extern void __cdecl eng1_native_code_target_021f60(long, long, struct ClusterActor *);
 extern void __cdecl eng1_native_code_target_0220c0();
 extern void __cdecl eng1_native_code_target_023340();
 extern void __cdecl eng1_244d0(struct Actor *);
