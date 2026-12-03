@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "family": "eoA_eng3_297d0_eval_order",
+  "scope": "One ENG3 0x297d0 full 20-iteration spawn loop. Parent actor/group storage is synthetic; group acquisition, eng3_1f410 and random_limit are explicit stubs. The factory returns null each iteration after recording its arguments. Forty distinct values below 0x100 expose native positive-Z then negative-Z order at 0x2983a/0x2984c through each factory Z argument. No child initialization or group implementation is claimed.",
+  "functions": [
+    "eng3.297d0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50000000",
+      "size": 296,
+      "writes": [
+        [
+          0,
+          "u32",
+          268435456
+        ],
+        [
+          4,
+          "u32",
+          536870912
+        ],
+        [
+          8,
+          "u32",
+          805306368
+        ],
+        [
+          56,
+          "u16",
+          7
+        ]
+      ]
+    },
+    {
+      "name": "group",
+      "va": "0x50001000",
+      "size": 4
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "acquire_pending_action_group": {
+      "args": [],
+      "symbols": [
+        "_acquire_pending_action_group"
+      ],
+      "rva": "0x1f3c0"
+    },
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    },
+    "eng3_1f410": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1f410"
+      ],
+      "rva": "0x1f410"
+    }
+  },
+  "cases": [
+    {
+      "name": "twenty_distinct_positive_negative_pairs",
+      "entry": "eng3.297d0",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "acquire_pending_action_group": [
+          {
+            "eax": "$group"
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 7
+          },
+          {
+            "eax": 8
+          },
+          {
+            "eax": 9
+          },
+          {
+            "eax": 10
+          },
+          {
+            "eax": 11
+          },
+          {
+            "eax": 12
+          },
+          {
+            "eax": 13
+          },
+          {
+            "eax": 14
+          },
+          {
+            "eax": 15
+          },
+          {
+            "eax": 16
+          },
+          {
+            "eax": 17
+          },
+          {
+            "eax": 18
+          },
+          {
+            "eax": 19
+          },
+          {
+            "eax": 20
+          },
+          {
+            "eax": 21
+          },
+          {
+            "eax": 22
+          },
+          {
+            "eax": 23
+          },
+          {
+            "eax": 24
+          },
+          {
+            "eax": 25
+          },
+          {
+            "eax": 26
+          },
+          {
+            "eax": 27
+          },
+          {
+            "eax": 28
+          },
+          {
+            "eax": 29
+          },
+          {
+            "eax": 30
+          },
+          {
+            "eax": 31
+          },
+          {
+            "eax": 32
+          },
+          {
+            "eax": 33
+          },
+          {
+            "eax": 34
+          },
+          {
+            "eax": 35
+          },
+          {
+            "eax": 36
+          },
+          {
+            "eax": 37
+          },
+          {
+            "eax": 38
+          },
+          {
+            "eax": 39
+          },
+          {
+            "eax": 40
+          }
+        ],
+        "eng3_1f410": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ],
+  "compiler_data_regions": true
+}

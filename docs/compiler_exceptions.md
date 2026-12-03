@@ -1,7 +1,9 @@
 # Compiler exception inventory
 
-Each `HERC_VC5` region below preserves an accepted VC5 contribution while the
-non-VC5 arm sequences the same draws in the order observed in the original PE.
+Each `HERC_VC5` region below preserves its VC5 contribution while the non-VC5
+arm sequences the same draws in the order observed in the original PE. The
+`eng3_29ea0` entry preserves its existing CODEGEN_SIMILAR masked equality; this
+is not a FUNCTION_MATCH acceptance.
 The paired VC5 and modern MSVC x86 regressions run against the original function
 and the declared fixture state. MinGW evidence remains disassembly-only.
 
@@ -12,6 +14,9 @@ single-form correction in `handlers_25040.c`; that function has no HERC region.
 
 | Source | Function | Original evidence | Reason | Behavioral test | Single-form attempts |
 |---|---|---|---|---|---|
+| `src/eng3/handlers_28ae0.c` | eng3_28ae0 | ENG3.DLL 0x28d05, 0x28d14, 0x28d29 | Modern MSVC reverses the two Z draws and delays Y. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_28ae0.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_28ae0.c` | eng3_297d0 | ENG3.DLL 0x2983a, 0x2984c | Modern MSVC reverses the Z draws. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, then Z-. | `tests/test_eval_order_exceptions.py`, fixture `eng3_297d0.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
+| `src/eng3/handlers_28ae0.c` | eng3_29ea0 | ENG3.DLL 0x29f02, 0x29f14, 0x29f29 | The original calls draw Z-, then Z+, reads actor Z, then draw local Y. The HERC_VC5 arm keeps the expression needed for the masked row; the other arm sequences the same order and state read. | `tests/test_eval_order_exceptions.py`, fixture `eng3_29ea0.json` | The unconditional portable sequence changed the CODEGEN_SIMILAR contribution and failed masked equality; HERC_VC5 preserves its original form. |
 | `src/eng3/handlers_26b40.c` | eng3_27370 spawn 1 | ENG3.DLL 0x273c1, 0x273cf, 0x273e7 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
 | `src/eng3/handlers_26b40.c` | eng3_27370 spawn 2 | ENG3.DLL 0x27433, 0x27441, 0x27459 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |
 | `src/eng3/handlers_26b40.c` | eng3_27370 spawn 3 | ENG3.DLL 0x274a0, 0x274ae, 0x274c6 | Modern MSVC reverses Z draws and runs local Y first. The HERC_VC5 arm keeps the accepted expression; the other arm sequences Z+, Z-, then local Y. | `tests/test_eval_order_exceptions.py`, fixture `eng3_27370.json` | Function-scope temporaries and block-local initializers changed the accepted VC5 contribution. |

@@ -50,6 +50,9 @@ FIXTURE_RUNS = (
     ("eng3.eng3_042a0", "eng3_042a0.json"),
     ("eng3.0f650", "eng3_0f650.json"),
     ("eng3.27370", "eng3_27370.json"),
+    ("eng3.28ae0", "eng3_28ae0.json"),
+    ("eng3.297d0", "eng3_297d0.json"),
+    ("eng3.29ea0", "eng3_29ea0.json"),
     ("eng3.eng3_10df0", "eng3_10df0.json"),
     ("eng3.0d3d0", "eng3_0d3d0.json"),
     ("eng3.26550", "eng3_26550.json"),
@@ -64,6 +67,9 @@ FIXTURE_RUNS = (
 # Evidence strings and fixture names are mirrored in docs/compiler_exceptions.md
 # so every narrow HERC_VC5 source region has a durable original-backed case.
 SITE_COVERAGE = (
+    ("src/eng3/handlers_28ae0.c", "eng3_28ae0", "ENG3.DLL 0x28d05, 0x28d14, 0x28d29", "eng3_28ae0.json"),
+    ("src/eng3/handlers_28ae0.c", "eng3_297d0", "ENG3.DLL 0x2983a, 0x2984c", "eng3_297d0.json"),
+    ("src/eng3/handlers_28ae0.c", "eng3_29ea0", "ENG3.DLL 0x29f02, 0x29f14, 0x29f29", "eng3_29ea0.json"),
     ("src/eng3/handlers_26b40.c", "eng3_27370 spawn 1", "ENG3.DLL 0x273c1, 0x273cf, 0x273e7", "eng3_27370.json"),
     ("src/eng3/handlers_26b40.c", "eng3_27370 spawn 2", "ENG3.DLL 0x27433, 0x27441, 0x27459", "eng3_27370.json"),
     ("src/eng3/handlers_26b40.c", "eng3_27370 spawn 3", "ENG3.DLL 0x274a0, 0x274ae, 0x274c6", "eng3_27370.json"),

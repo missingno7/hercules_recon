@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "family": "eoA_eng3_29ea0_mingw_order",
+  "scope": "One original ENG3 0x29ea0 state path. The actor/focus storage and vector output are synthetic; local RNG, host trailing RNG, sound, middle-actor factory, and removal are explicit stubs. Sixteen factory arguments compare the native Z-negative, Z-positive, local-Y draws at 0x29f02/0x29f14/0x29f29. The factory returns null so no child initializer behavior is claimed.",
+  "functions": [
+    "eng3.29ea0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50000000",
+      "size": 296,
+      "writes": [
+        [
+          0,
+          "u32",
+          268435456
+        ],
+        [
+          4,
+          "u32",
+          536870912
+        ],
+        [
+          8,
+          "u32",
+          805306368
+        ],
+        [
+          152,
+          "u16",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "focus",
+      "va": "0x50001000",
+      "size": 296,
+      "writes": [
+        [
+          56,
+          "u16",
+          7
+        ]
+      ]
+    },
+    {
+      "name": "g_focus",
+      "va": "0x10041d54",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342181376
+        ]
+      ]
+    },
+    {
+      "name": "security_cookie",
+      "va": "0x50022000",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          1592639710
+        ]
+      ]
+    },
+    {
+      "name": "g_middle_actions",
+      "va": "0x10040b98",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x50020000"
+        ]
+      ]
+    },
+    {
+      "name": "middle_actions",
+      "va": "0x50020000",
+      "size": 28,
+      "kind": "resource",
+      "writable": false,
+      "writes": [
+        [
+          16,
+          "u32",
+          "0x51000010"
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_focus": "$g_focus",
+    "___security_cookie": "$security_cookie",
+    "_g_eng3_middle_actions_40b98": "$g_middle_actions"
+  },
+  "stubs": {
+    "vec_diff_fixed_1420": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_vec_diff_fixed_1420"
+      ],
+      "rva": "0x1420",
+      "stack_scratch": {
+        "2": 12
+      }
+    },
+    "eng3_08120": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_08120"
+      ],
+      "rva": "0x8120"
+    },
+    "play_sound": {
+      "args": [
+        "u16",
+        "u32"
+      ],
+      "symbols": [
+        "_play_sound"
+      ],
+      "rva": "0xbc47"
+    },
+    "eng3_01010": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_01010"
+      ],
+      "rva": "0x1010"
+    },
+    "create_eng3_middle_actor": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_create_eng3_middle_actor"
+      ],
+      "rva": "0x1d110"
+    },
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x1fab0"
+    },
+    "eng3_1b920": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "rva": "0x1b920"
+    },
+    "remove_actor": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_remove_actor"
+      ],
+      "rva": "0x1cb90"
+    },
+    "middle_action_init": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [],
+      "va": "0x51000010"
+    },
+    "security_check_cookie": {
+      "args": [
+        "ecx"
+      ],
+      "symbols": [
+        "@__security_check_cookie@4"
+      ],
+      "va": "0x51003000",
+      "compiler_runtime": "msvc_security_cookie",
+      "cookie": "$security_cookie"
+    }
+  },
+  "cases": [
+    {
+      "name": "sixteen_native_order_spawns",
+      "entry": "eng3.29ea0",
+      "args": [
+        "$actor"
+      ],
+      "responses": {
+        "vec_diff_fixed_1420": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                0,
+                "u32",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                4,
+                "u32",
+                0
+              ],
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u32",
+                0
+              ]
+            ]
+          }
+        ],
+        "eng3_08120": [
+          {
+            "eax": 0
+          }
+        ],
+        "play_sound": [
+          {
+            "eax": 0
+          }
+        ],
+        "eng3_01010": [
+          {
+            "eax": 40
+          },
+          {
+            "eax": 80
+          },
+          {
+            "eax": 1
+          },
+          {
+            "eax": 42
+          },
+          {
+            "eax": 82
+          },
+          {
+            "eax": 2
+          },
+          {
+            "eax": 44
+          },
+          {
+            "eax": 84
+          },
+          {
+            "eax": 3
+          },
+          {
+            "eax": 46
+          },
+          {
+            "eax": 86
+          },
+          {
+            "eax": 4
+          },
+          {
+            "eax": 48
+          },
+          {
+            "eax": 88
+          },
+          {
+            "eax": 5
+          },
+          {
+            "eax": 50
+          },
+          {
+            "eax": 90
+          },
+          {
+            "eax": 6
+          },
+          {
+            "eax": 52
+          },
+          {
+            "eax": 92
+          },
+          {
+            "eax": 7
+          },
+          {
+            "eax": 54
+          },
+          {
+            "eax": 94
+          },
+          {
+            "eax": 8
+          },
+          {
+            "eax": 56
+          },
+          {
+            "eax": 96
+          },
+          {
+            "eax": 9
+          },
+          {
+            "eax": 58
+          },
+          {
+            "eax": 98
+          },
+          {
+            "eax": 10
+          },
+          {
+            "eax": 60
+          },
+          {
+            "eax": 100
+          },
+          {
+            "eax": 11
+          },
+          {
+            "eax": 62
+          },
+          {
+            "eax": 102
+          },
+          {
+            "eax": 12
+          },
+          {
+            "eax": 64
+          },
+          {
+            "eax": 104
+          },
+          {
+            "eax": 13
+          },
+          {
+            "eax": 66
+          },
+          {
+            "eax": 106
+          },
+          {
+            "eax": 14
+          },
+          {
+            "eax": 68
+          },
+          {
+            "eax": 108
+          },
+          {
+            "eax": 15
+          },
+          {
+            "eax": 70
+          },
+          {
+            "eax": 110
+          },
+          {
+            "eax": 16
+          }
+        ],
+        "create_eng3_middle_actor": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "eng3_1b920": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ],
+  "compiler_data_regions": true
+}
