@@ -1,3 +1,5 @@
+#include "../shared/vc5_compat.h"
+
 /* ENG3.DLL 0x12190..0x14190: actor handler family (lane y10 candidate), plain C.
  * Actor offsets are provisional shared names, not recovered original types (view follows
  * handlers_10370.c: Actor.state unsigned short).
@@ -718,9 +720,23 @@ void eng3_133b0(Actor *o)
         o->unknown_118 = 0;
         g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
         for (j = 0; j < 8; j++) {
+            /* ENG3 0x1360c/0x1361b draw Z+ then Z-; 0x13633 draws Y.
+             * VC5 evaluates the accepted expression in that order. Other
+             * compilers need statements to avoid reversing the Z operands. */
+#if HERC_VC5
             created = create_eng3_middle_actor(o->x, o->y - (random_limit(0x80) << 16),
                                                o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)),
                                                0x4001);
+#else
+            unsigned int spread, y_offset;
+            long spawn_z;
+
+            spread = random_limit(0x20) << 16;
+            spread -= random_limit(0x20) << 16;
+            spawn_z = o->z + spread;
+            y_offset = random_limit(0x80) << 16;
+            created = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
+#endif
             g_eng3_middle_actions_40b98[1].init(created);
             created->category = 3;
             created->unknown_b8 = created->unknown_bc = (eng3_01010(4) + 0x10) << 16;

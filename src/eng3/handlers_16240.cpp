@@ -2624,14 +2624,14 @@ extern short g_eng3_3fa44;
 extern short g_eng3_3fba4, g_eng3_3fba8;
 extern long g_eng3_3fb94, g_eng3_3fb98;
 extern long g_eng3_camera_x_405e0;
-extern unsigned char g_eng3_431d0, g_eng3_431d1, g_eng3_431d2;
+extern unsigned long g_eng3_431d0;
 extern unsigned char g_2df50;
 extern long g_eng3_colour_40630;
 extern signed char g_eng3_spread_4063b;
 extern signed char g_eng3_spread_4063c;
 extern short g_eng3_4063e;
 extern void (*g_eng3_after_draw_4064c)(void);
-extern unsigned char g_eng3_40628, g_eng3_40629, g_eng3_4062a;
+extern unsigned long g_eng3_40628;
 /* Map header globals 0x40650..0x4078b (one object: stores to its arrays reload its pointers). */
 typedef struct Eng3Map {
     unsigned long *table_50;
@@ -2930,9 +2930,9 @@ void eng3_1a560(void)
                g_eng3_files_38528[g_engine_interface.context_004->level]
                    .subs_0c[g_engine_interface.context_004->sublevel].arg_08);
     eng3_1af10();
-    g_eng3_431d0 = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_00;
-    g_eng3_431d1 = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_01;
-    g_eng3_431d2 = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_02;
+    ((unsigned char *)&g_eng3_431d0)[0] = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_00;
+    ((unsigned char *)&g_eng3_431d0)[1] = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_01;
+    ((unsigned char *)&g_eng3_431d0)[2] = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_02;
     g_eng3_colour_40630 = -1;
     eng3_0aaa0(0, 0, 0, g_eng3_35168, g_eng3_35168, g_eng3_35168);
     g_eng3_4063e = 0x7fff;
@@ -3199,9 +3199,9 @@ void eng3_1af10(void)
     g_eng3_map_40650.layers_74 = (Eng3Layer *)(p + (*p >> 2));
     p++;
     colour = *p++;
-    g_eng3_40628 = colour;
-    g_eng3_40629 = colour >> 8;
-    g_eng3_4062a = colour >> 16;
+    *(unsigned char *)&g_eng3_40628 = colour;
+    *((unsigned char *)&g_eng3_40628 + 1) = colour >> 8;
+    *((unsigned char *)&g_eng3_40628 + 2) = colour >> 16;
     for (i = 0; i < lanes; i++, p++) {
         g_eng3_map_40650.lanes_84[i] = (unsigned long *)((unsigned short *)p + (*p >> 1));
         g_eng3_map_40650.lane_columns_144[i] = ((short *)g_eng3_map_40650.lanes_84[i])[0];
@@ -3334,7 +3334,7 @@ unsigned short eng3_1b4a0(unsigned short x, short y, unsigned short z, int layer
     unsigned char *shape;
     long cx, cz, height, dy;
     int flag, info;
-    int count, lane, xs, ys, zs;
+    int count, lane, zs, ys, xs;
 
     x -= 0x40;
     z += 0x300;

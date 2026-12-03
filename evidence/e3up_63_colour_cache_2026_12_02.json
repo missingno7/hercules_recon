@@ -1,0 +1,131 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0xaae8",
+      "field_rva": "0xaae9",
+      "target_rva": "0x4062c",
+      "bytes": "a32c060410",
+      "text": "mov dword ptr [0x1004062c], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0xab7b",
+      "field_rva": "0xab7d",
+      "target_rva": "0x40630",
+      "bytes": "8b0d30060410",
+      "text": "mov ecx, dword ptr [0x10040630]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0xab81",
+      "field_rva": "0xab82",
+      "target_rva": "0x40634",
+      "bytes": "a234060410",
+      "text": "mov byte ptr [0x10040634], al",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0xab9f",
+      "field_rva": "0xaba0",
+      "target_rva": "0x40630",
+      "bytes": "a330060410",
+      "text": "mov dword ptr [0x10040630], eax",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x1a646",
+      "field_rva": "0x1a648",
+      "target_rva": "0x40630",
+      "bytes": "c70530060410ffffffff",
+      "text": "mov dword ptr [0x10040630], 0xffffffff",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x23c20",
+      "field_rva": "0x23c21",
+      "target_rva": "0x40634",
+      "bytes": "a134060410",
+      "text": "mov eax, dword ptr [0x10040634]",
+      "memory_widths": [
+        4
+      ]
+    },
+    {
+      "rva": "0x23c6d",
+      "field_rva": "0x23c6e",
+      "target_rva": "0x40630",
+      "bytes": "a130060410",
+      "text": "mov eax, dword ptr [0x10040630]",
+      "memory_widths": [
+        4
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/map_background_storage.c",
+  "symbol": "_g_eng3_colour_40630",
+  "rva": "0x40630",
+  "bytes": 4,
+  "ctype": "long",
+  "semantics": "Native1a560 stores -1, then colour helper compares/updates the packed DWORD cache. Existing PC declarations use long; selected four-byte scalar, no aggregate/capacity inference.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe10100b0",
+      "stop": [
+        {
+          "name": "_g_eng3_colour_40630",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939312,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1a560",
+            "probe_image_rva": "0x00013195",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 2936
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\049\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-dh1ea3jr\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\63_colour_cache\\inputs\\map_background_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_40628": 4,
+      "_g_eng3_colour_40630": 4,
+      "_g_eng3_431d0": 4
+    },
+    "object_sha256": "bb2d7619e7dfa16f782539aeb28ec1172d224289e861e55d190b74fa3065c01e"
+  }
+}

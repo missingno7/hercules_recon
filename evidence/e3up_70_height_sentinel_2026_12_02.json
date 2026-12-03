@@ -1,0 +1,173 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x181a2",
+      "field_rva": "0x181a4",
+      "target_rva": "0x4063a",
+      "bytes": "c6053a0604103e",
+      "text": "mov byte ptr [0x1004063a], 0x3e",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x1a671",
+      "field_rva": "0x1a674",
+      "target_rva": "0x4063e",
+      "bytes": "66c7053e060410ff7f",
+      "text": "mov word ptr [0x1004063e], 0x7fff",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1b454",
+      "field_rva": "0x1b456",
+      "target_rva": "0x4063e",
+      "bytes": "66a13e060410",
+      "text": "mov ax, word ptr [0x1004063e]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1c7bf",
+      "field_rva": "0x1c7c2",
+      "target_rva": "0x40642",
+      "bytes": "66c70542060410c0ff",
+      "text": "mov word ptr [0x10040642], 0xffc0",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1c88c",
+      "field_rva": "0x1c88e",
+      "target_rva": "0x4063a",
+      "bytes": "c6053a0604102a",
+      "text": "mov byte ptr [0x1004063a], 0x2a",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x222c3",
+      "field_rva": "0x222c4",
+      "target_rva": "0x4063a",
+      "bytes": "a03a060410",
+      "text": "mov al, byte ptr [0x1004063a]",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x2233a",
+      "field_rva": "0x2233c",
+      "target_rva": "0x4063a",
+      "bytes": "8a0d3a060410",
+      "text": "mov cl, byte ptr [0x1004063a]",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x2237e",
+      "field_rva": "0x22380",
+      "target_rva": "0x4063a",
+      "bytes": "8a153a060410",
+      "text": "mov dl, byte ptr [0x1004063a]",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x22425",
+      "field_rva": "0x22427",
+      "target_rva": "0x4063a",
+      "bytes": "8a0d3a060410",
+      "text": "mov cl, byte ptr [0x1004063a]",
+      "memory_widths": [
+        1
+      ]
+    },
+    {
+      "rva": "0x2242b",
+      "field_rva": "0x2242e",
+      "target_rva": "0x40642",
+      "bytes": "668b3d42060410",
+      "text": "mov di, word ptr [0x10040642]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x22568",
+      "field_rva": "0x2256a",
+      "target_rva": "0x4063a",
+      "bytes": "8a0d3a060410",
+      "text": "mov cl, byte ptr [0x1004063a]",
+      "memory_widths": [
+        1
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/map_background_storage.c",
+  "symbol": "_g_eng3_4063e",
+  "rva": "0x4063e",
+  "bytes": 2,
+  "ctype": "short",
+  "semantics": "Native signed WORD load and16-bit sentinel comparison/subtraction; initializer stores7fff. Exactly two bytes before independent40640 cell, loader-zero.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe1010078",
+      "stop": [
+        {
+          "name": "_g_eng3_4063e",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939256,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1a560",
+            "probe_image_rva": "0x0001344c",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 2939
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\056\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-kwms62_b\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\70_height_sentinel\\inputs\\map_background_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_ambient_40634": 1,
+      "_g_eng3_40628": 4,
+      "_g_eng3_4063e": 2,
+      "_g_eng3_colour_40630": 4,
+      "_g_eng3_431d0": 4
+    },
+    "object_sha256": "97509d1a78c00a906bca752f87c627063d6e1e83d9497c97996349914dedf7f2"
+  }
+}
