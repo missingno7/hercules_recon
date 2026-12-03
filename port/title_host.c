@@ -87,6 +87,7 @@ extern void __cdecl host_0b320(void);
 extern void __cdecl host_0b430(HostSVector *, HostSVector *, HostSVector *);
 extern void __cdecl host_0b4a0(long *);
 extern void __cdecl host_0b4b0(void);
+extern void __cdecl host_0b740(void);
 extern void __cdecl host_0b570(unsigned char *);
 extern void __cdecl host_0b5c0(unsigned char *);
 extern void __cdecl host_0b6b0(long, long, long);
@@ -107,6 +108,11 @@ extern void __cdecl host_callback_ac50(void *, void *);
 extern void __cdecl host_callback_42e0(unsigned long);
 extern void __cdecl host_packet_command_0a570(void *);
 extern void __cdecl host_packet_command_0a580(void *);
+extern void __cdecl host_packet_command_0a590(void *);
+extern void __cdecl host_packet_command_0a5a0(void *);
+extern void __cdecl host_packet_command_0a5b0(void *);
+extern void __cdecl host_packet_command_0a5c0(void *);
+extern void __cdecl host_0a480(unsigned char *, int);
 extern void __cdecl host_packet_command_0a5d0(void *);
 extern void __cdecl host_packet_command_0a5e0(void *);
 extern void __cdecl host_packet_fields_0a5f0(void *, const unsigned long *);
@@ -870,6 +876,7 @@ static void initialize_title_host(void)
     host_table.slot_198 = (TitleSlot)host_0b430;
     host_table.slot_19c = (TitleSlot)host_0b840;
     host_table.slot_1a0 = (TitleSlot)host_0b4b0;
+    bind_opaque_slot(&host_table.unused_1a4, (TitleSlot)host_0b740); /* EXE B740, host_gte_0b2f0.c */
     host_table.slot_1a8 = (TitleSlot)host_0b920;
     host_table.slot_1ac = (TitleSlot)host_0b320;
     host_table.slot_1b0 = (TitleSlot)host_0b880;
@@ -918,6 +925,11 @@ static void initialize_title_host(void)
     host_table.slot_2bc = (TitleSlot)host_0b990; /* EXE 0xb990, host_gte_0b2f0.c */
     host_table.slot_2c8 = (TitleSlot)host_packet_command_0a570; /* EXE 0xa570, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2cc, (TitleSlot)host_packet_command_0a580); /* EXE 0xa580, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2d0, (TitleSlot)host_packet_command_0a590); /* EXE 0xa590, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2d4, (TitleSlot)host_packet_command_0a5a0); /* EXE 0xa5a0, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2d8, (TitleSlot)host_packet_command_0a5b0); /* EXE 0xa5b0, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2dc, (TitleSlot)host_packet_command_0a5c0); /* EXE 0xa5c0, packet_command_setters.c */
+    bind_opaque_slot(&host_table.unused_2e8, (TitleSlot)host_0a480); /* EXE 0xa480, host_gpu_0a3a0.c */
     host_table.slot_2e0 = (TitleSlot)host_packet_command_0a5d0; /* EXE 0xa5d0, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2f0, (TitleSlot)host_packet_command_0a5e0); /* e3up/153, EXE 0xa5e0 */
     host_table.slot_2ec = host_zero_callback;
