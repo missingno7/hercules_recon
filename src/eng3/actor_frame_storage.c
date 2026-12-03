@@ -99,3 +99,6 @@ short g_eng3_3fafc;
 
 /* Native17bf2 stores the existing42540 actor pool element14 pointer; seven DWORD reloads/calls in17ae0 use the same cell. Four-byte x86 Actor pointer with loader-zero NULL start; independently addressed3fb54 pointer is a separate cell. No new actor allocation or inferred pointee extent. */
 struct Actor * g_eng3_actor_3fb50;
+
+/* Native6f7f/6fa6/6fcd/6ff4 load and signed-test one DWORD sound gate at431dc. Exactly four accessed bytes, loader-zero start; independently addressed DWORD431d8 and signed step DWORD431e0 bracket this cell. No direct native writer is present in the HIGHLOW inventory, and no countdown update or wider ownership is invented. */
+long g_eng3_431dc;
