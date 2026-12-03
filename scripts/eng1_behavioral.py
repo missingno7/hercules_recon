@@ -19,6 +19,12 @@ from title_link import read_map
 CONFIG = ROOT / 'config/eng1/sources.json'
 
 
+def prepare_section_image(output, root=ROOT, original_root=None):
+    """Modern build projection only; never used by the pinned VC5 build below."""
+    from eng1_section_image import prepare
+    return prepare(Path(root), Path(output), Path(original_root) if original_root else None)
+
+
 def build(output, include_incomplete=False, original_root=None):
     output = output.resolve()
     if not output.is_relative_to(ROOT / 'work'):
@@ -256,6 +262,11 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT / 'work/eng1_behavioral/build')
     parser.add_argument('--original-root', type=Path,
                         help='Read originals and derived analysis from another checkout; source/recovery stay local')
+    parser.add_argument('--section-image-output', type=Path,
+                        help='Generate the modern build data projection only; do not run the historical compiler')
     parser.add_argument('--include-incomplete',action='store_true',help='Explicit transitional loader build; missing bodies fail on entry and do not count as implemented')
     arguments = parser.parse_args()
+    if arguments.section_image_output:
+        prepare_section_image(arguments.section_image_output, original_root=arguments.original_root)
+        raise SystemExit(0)
     raise SystemExit(build(arguments.output,arguments.include_incomplete,arguments.original_root))
