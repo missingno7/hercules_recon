@@ -218,6 +218,39 @@ class CompletionTests(unittest.TestCase):
             _, changed_calls = c.registry(c.Inputs(self.root), [self.row, other], {manifest}, {}, output, 2)
         self.assertEqual(changed_calls, 2)  # unchanged source, revised oracle extent
 
+    def test_instruction_equal_obligation_routes_to_reference_packet(self):
+        self.put('assets/ENG1.DLL', b'oracle')
+        self.row['target_sha256'] = sha256(b'oracle').hexdigest()
+        source_hash = sha256((self.root / self.source).read_bytes()).hexdigest()
+        diff = dict(id=self.row['id'], status=self.row['status'], source_sha256=source_hash,
+                    target_sha256=self.row['target_sha256'], tu_artifact_key='artifact',
+                    preprocessed_input_identity='input-identity', classes={'relocation-operand only': 1},
+                    compiled_relocations=[dict(offset=1, type=6, symbol='_target')],
+                    obligation=dict(schema_version=1, kind='reference-only', instruction_equal=True,
+                                    route='reference_work', basis='instructions equal',
+                                    first_divergence=None, decode_coverage={}))
+        examples = [dict(id='resolved.one', status='FUNCTION_MATCH', proof_scope='complete contribution',
+                         source_sha256=source_hash, target_sha256=self.row['target_sha256'],
+                         obligation=diff['obligation']),
+                    dict(id='resolved.two', status='FUNCTION_MATCH_RELOCATED', proof_scope='relocated match',
+                         source_sha256=source_hash, target_sha256=self.row['target_sha256'],
+                         obligation=diff['obligation'])]
+        queue_doc = dict(items=[dict(kind='strict_promotion_candidate', id=self.row['id'],
+                                     address='ENG1:01000', lane_kind='strict_matching')])
+        ledger = [self.row,
+                  dict(self.row, id='resolved.one', status='FUNCTION_MATCH', proof=dict(scope='complete contribution')),
+                  dict(self.row, id='resolved.two', status='FUNCTION_MATCH_RELOCATED', proof=dict(scope='relocated match'))]
+        with patch.object(c, '_native_task_listing', return_value=[dict(offset='0x0', instruction='ret')]):
+            c._attach_obligations(c.Inputs(self.root), queue_doc, ledger,
+                                  dict(current=True, rows=[diff, *examples]), packet_count=1)
+        item = queue_doc['items'][0]
+        self.assertEqual(item['lane_kind'], 'reference_work')
+        self.assertIn('independent references', item['next_work'])
+        self.assertEqual(item['task_packet']['first_obligation']['kind'], 'reference-only')
+        self.assertEqual(len(item['task_packet']['resolved_examples']), 2)
+        self.assertLessEqual(item['task_packet']['task_token_estimate'], 3000)
+        self.assertTrue(item['task_packet']['target_listing_tokens_excluded'])
+
     def test_unpinned_candidate_cannot_inherit_ledger_acceptance(self):
         self.row['status'] = 'FUNCTION_MATCH'
         self.row['proof'] = dict(source_sha256='different source')
