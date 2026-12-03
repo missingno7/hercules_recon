@@ -150,7 +150,7 @@ Every source read/write/dereference of those cells must use that layer while
 preserving original four-byte layout, integer cells, data-relative arithmetic,
 and comparison identity. Interior code labels additionally require explicit
 original-backed handling. None of that 64-bit conversion is implemented here.
-ENG3 and TITLE images are outside this change.
+ENG3 uses the same mechanism as described below. TITLE remains outside it.
 
 ## Canonical aliases and rehearsal inputs
 
@@ -192,3 +192,81 @@ those hashes. Source ownership/reference correction needs integrator review;
 no original executable was run for this diagnosis. L3/L9 match 3000 ticks, L7
 retains its canonical function stop, and Training matches the 44-tick canonical
 prefix before extending to 3000 ticks. Detailed controls live in the lane handoff.
+
+
+## ENG3 verified data bridge (2026-12-03)
+
+The same generator accepts `--module eng3`; its default and ENG1 API remain
+unchanged. It requires ENG3.DLL SHA-256
+`aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7`.
+The build-only image supplies `.rdata` (3,072 file bytes), `.data` (50,176 file
+bytes), and its 20,276-byte loader-zero tail. It emits no original instructions.
+There are 2,052 image relocation cells: 613 target data, including interior
+addresses, and 1,439 target code. The checked build binds 248 distinct code
+entry RVAs and traps ten other distinct RVAs exactly. It never rounds an
+interior code address to a function entry. Every image relocation is resolved.
+
+`config/eng3/section_image.json` supplies explicit bridge identities from existing
+ledger bindings, the existing L3 original-operand comparisons without conflicts,
+and small independently decoded original operands. These identities establish
+**original bytes available via image**, not **semantic data ownership recovered**.
+The initializer checker still compares every mapped source definition before
+retiring its storage. GNU long COFF section names are resolved before live-use
+classification, so debug references do not become false data dependencies.
+Dynamic initialization contributions (`.CRT$X*`, `.ctors`, `.init_array`) fail
+validation. No double initialization is installed.
+
+Bridge mode uses the reviewed ENG3 module source selection rather than the old
+partial ENG3-directory selection. `section_image_projection.json` removes the
+borrowed bodies superseded by existing explicit ENG3 guards and records their
+original entry aliases. In particular, the inherited `eng3_08050` alias and
+borrowed `dispatch_local_02cb0` body previously yielded duplicate providers;
+the diagnostic retains the guard. Original calls at 0x8518 and 0x858f establish
+the `title_04b70` spelling's ENG3 target 0x8610. This source selection is a modern
+diagnostic projection, not a change to any historical function or proof row.
+No ENG3 guard is removed: `data_bridge_guards.json` records an empty removed list.
+
+`HERCULES_BUILD_ENG3_DIAGNOSTIC=ON` exposes the diagnostic independently of ENG1,
+and `HERCULES_ENG3_SECTION_IMAGE` defaults ON. Configure with the same x86 MSVC
+or MinGW toolchain settings used by the port. The diagnostic contains no
+synthetic unresolved data or function-gap object: every ordinary source
+reference must link successfully. The image's exact-RVA fail traps and existing
+source guards remain. `HERCULES_ENG3_ORIGINAL_ROOT` can name a separate read-only
+oracle checkout. The `hercules_eng3_sweep_link_audit` has an empty translation
+unit because MSBuild otherwise skips the link of a .def-only target.
+
+Each DLL owns one image. A fresh LoadLibrary after FreeLibrary restores loader
+state; the native fixture verifies initialized RNG/gate cells and a mutated
+zero-tail cell for both builds. A call through original data cell 0x3ba28 is
+verified to report missing code RVA 0x2a280. A resident module still requires
+an actual unload to reset. All original pointer cells remain four bytes: this
+is i386 only; the explicit pointer-cell access layer described above is required
+for any future 64-bit implementation. No 64-bit build is implemented.
+
+The binding receipt reports overlapping views, including independent canonical
+storage for the same cells at 0x40654, 0x40b8c, 0x40b98, 0x40ba0, and 0x40bb0,
+and containment such as the 316-byte map view at 0x40650. These names now address
+one image. COFF allocation sizes and agreement do not establish semantic type
+agreement or owner capacities. The canonical eight-byte `g_kind_info` at
+0x3fbd0 also has consumers indexing later eight-byte rows; its separate 80-byte
+tail at 0x3fbd8 does not make C array indexing beyond the one-element owner valid.
+This bridge supplies the original range; the source ownership defect is reported
+for integrator review, without changing its canonical owner or accepted extent.
+
+The lane's fresh old partial projection has 368 unresolved names; the complete
+bridge projection has zero with both MSVC and MinGW. All image code targets
+without a compiled provider are separately inventoried in the receipt. The
+source-built `hercules_eng3_probe` runs TITLE's password routes for levels 2,
+8, and 10; each reaches ENG3 and stops at existing resource guard 0x8340 before
+any completed gameplay tick. This is a startup boundary, not a playable result
+or a comparison against original host execution. Level 10 repeats retain the
+same guard, handoff and slot stream, but the paired recorder rejects a differing
+last texture-upload diagnostic checksum; no repeat equality is claimed there.
+A 5,000-step TITLE budget is
+needed to reach these password routes; 1,000 steps was insufficient.
+
+Compiler-free regressions:
+
+```
+python -m unittest discover -s scripts -p 'test_eng[13]_section_image.py' -v
+```

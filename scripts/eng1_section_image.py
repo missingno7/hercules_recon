@@ -1,4 +1,4 @@
-"""Build-only ENG1 data image and checked i386 COFF data binding.
+"""Build-only ENG1/ENG3 data image and checked i386 COFF data binding.
 
 No executable oracle bytes are emitted. This is a behavioural build facility,
 never a historical matching transformation. All generated files belong in the
@@ -19,6 +19,8 @@ from coff import COFF
 from pe import PE
 
 ORACLE_SHA256 = '01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757'
+ORACLE_HASHES = {'eng1': ORACLE_SHA256,
+    'eng3': 'aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7'}
 IMAGE_GUARDS = {
     'src/eng1/read_guard.c': {
         'eng1_guard_program_read': 'program, index, stride, width',
@@ -83,13 +85,14 @@ def records(value):
 
 
 class Image:
-    def __init__(self, path, embedded=()):
+    def __init__(self, path, embedded=(), module='eng1'):
+        self.module = module
         self.pe = PE(path)
-        if sha(self.pe.data) != ORACLE_SHA256:
-            raise ValueError('ENG1 oracle SHA-256 mismatch')
+        if sha(self.pe.data) != ORACLE_HASHES[module]:
+            raise ValueError(f'{module.upper()} oracle SHA-256 mismatch')
         self.sections = [s for s in self.pe.sections if s['name'] in ('.rdata', '.data')]
         if {s['name'] for s in self.sections} != {'.rdata', '.data'}:
-            raise ValueError('Missing ENG1 data sections')
+            raise ValueError(f'Missing {module.upper()} data sections')
         for span in embedded:
             start, size = number(span['rva']), span['size']
             raw = self.pe.read_rva(start, size)
@@ -124,23 +127,30 @@ class Image:
                    s['virtual_address'] + s['virtual_size'] for s in self.pe.sections)
 
 
-def load_image(root, original_root=None):
-    config = root/'config/eng1/section_image.json'
+def load_image(root, original_root=None, module='eng1'):
+    config = root/f'config/{module}/section_image.json'
     spans = json.loads(config.read_bytes()).get('embedded_data_spans', []) if config.exists() else []
-    return Image((original_root or root)/'assets/pc/HERCULES/ENG1.DLL', spans)
+    path = (original_root or root)/f'assets/pc/HERCULES/{module.upper()}.DLL'
+    return Image(path, spans) if module == 'eng1' else Image(path, spans, module)
 
 
-def input_hashes(root):
+def input_hashes(root, module='eng1'):
     paths = ('recovery.json', 'config/eng1/sources.json', 'config/eng1/section_image.json',
              'config/eng1/data_bridge_guards.json', 'evidence/eng1_data_evidence_manifest.json',
              'evidence/eng1_section_image_references_2026_12_03.json',
              'scripts/eng1_section_image.py', 'port/cmake/eng1_sources.py')
+    if module != 'eng1':
+        paths = ('recovery.json', f'config/{module}/sources.json', f'config/{module}/section_image.json',
+                 f'config/{module}/data_bridge_guards.json', f'config/{module}/section_image_projection.json',
+                 'scripts/eng1_section_image.py',
+                 f'port/cmake/{module}_sources.py')
     return {p: sha((root/p).read_bytes()) for p in paths if (root/p).is_file()}
 
 
 def identities(root, image):
     """Consume explicit addresses, never infer an address from a symbol suffix."""
-    config = json.loads((root / 'config/eng1/sources.json').read_bytes())
+    module = getattr(image, 'module', 'eng1')
+    config = json.loads((root / f'config/{module}/sources.json').read_bytes())
     state = json.loads((root / 'recovery.json').read_bytes())
     symbols, sizes, evidence, code = {}, {}, {}, defaultdict(list)
 
@@ -155,18 +165,18 @@ def identities(root, image):
         if isinstance(size, int) and size > 0:
             sizes[name] = max(sizes.get(name, 0), size)
 
-    manifest = root / 'evidence/eng1_data_evidence_manifest.json'
-    for provider in json.loads(manifest.read_bytes())['providers']:
+    manifest = root / f'evidence/{module}_data_evidence_manifest.json'
+    for provider in (json.loads(manifest.read_bytes())['providers'] if manifest.exists() else []):
         for field in provider['fields']:
             add(field['symbol'], field['rva'], manifest.relative_to(root).as_posix(), field['size'])
     # Explicit reviewed supplements only. Arbitrary evidence rows may describe
     # a shifted member view or a consumer rather than a symbol's address.
-    supplement = root / 'config/eng1/section_image.json'
+    supplement = root / f'config/{module}/section_image.json'
     if supplement.is_file():
         for field in json.loads(supplement.read_bytes()).get('data_symbols', []):
             add(field['symbol'], field['rva'], field['evidence'], field.get('size'))
     for row in state['functions'] + config.get('functions', []):
-        if row.get('target') and Path(row['target']).name.upper() != 'ENG1.DLL':
+        if row.get('target') and Path(row['target']).name.upper() != module.upper()+'.DLL':
             continue
         # A shared identity does not select another unit into ENG1. It can name
         # a code target only when the current ENG1 graph actually compiled that
@@ -176,10 +186,11 @@ def identities(root, image):
             code[rva].append(row['symbol'])
     aliases = config.get('symbol_aliases', {})
     for old, binding in aliases.items():
-        if 'original_rva' in binding:
-            rva = number(binding['original_rva'])
-            add(old, rva, 'config/eng1/sources.json symbol_aliases')
-            add(binding['provider'], rva, 'config/eng1/sources.json symbol_aliases')
+        address = binding.get('original_rva', binding.get('native_rva'))
+        if address is not None:
+            rva = number(address)
+            add(old, rva, f'config/{module}/sources.json symbol_aliases')
+            add(binding['provider'], rva, f'config/{module}/sources.json symbol_aliases')
             if image.code(rva):
                 provider = decorated(binding['provider'])
                 if provider not in code[rva]:
@@ -226,10 +237,10 @@ def coff_object(data, definitions, relocations):
     return header + section + data + rels + table + strings
 
 
-def prepare(root, output, original_root=None):
+def prepare(root, output, original_root=None, module='eng1'):
     build_output(root, output, original_root)
     output.mkdir(parents=True, exist_ok=True)
-    image = load_image(root, original_root)
+    image = load_image(root, original_root) if module == 'eng1' else load_image(root, original_root, module)
     symbols, sizes, evidence, code = identities(root, image)
     targets = sorted({rva for rva in image.relocations.values() if image.code(rva)})
     # Compile traps as ordinary C. Never emit oracle instruction bytes.
@@ -240,7 +251,7 @@ def prepare(root, output, original_root=None):
     header = ('#ifndef ENG1_SECTION_IMAGE_H\n#define ENG1_SECTION_IMAGE_H\n'
               'extern unsigned char eng1_section_image_begin[];\n'
               'int eng1_section_readable(const void *, long long, unsigned long, unsigned long);\n#endif\n')
-    (output / 'section_image.h').write_bytes(header.encode())
+    (output / 'section_image.h').write_bytes(header.replace('eng1', module).replace('ENG1', module.upper()).encode())
     traps.extend(['#include <stdint.h>', '#include "section_image.h"',
         'int eng1_section_readable(const void *base, long long index, unsigned long stride, unsigned long width) {',
         '    uintptr_t p = (uintptr_t)base, begin = (uintptr_t)eng1_section_image_begin;',
@@ -250,12 +261,12 @@ def prepare(root, output, original_root=None):
     for s in image.sections:
         traps.append(f'    if (rva >= {s["virtual_address"]}LL && rva+(long long)width <= {s["virtual_address"]+max(s["virtual_size"], s["raw_size"])}LL) return 1;')
     traps.extend(['    return 0;', '}'])
-    (output / 'section_traps.c').write_bytes(('\n'.join(traps) + '\n').encode())
+    (output / 'section_traps.c').write_bytes(('\n'.join(traps) + '\n').replace('eng1', module).encode())
     for s in image.sections:
         start, size = s['virtual_address'], s['raw_size']
         (output / (s['name'][1:] + '.bin')).write_bytes(image.data[start:start+size])
-    metadata = dict(oracle_sha256=ORACLE_SHA256, sections=image.sections,
-        inputs_sha256=input_hashes(root),
+    metadata = dict(oracle_sha256=ORACLE_HASHES[module], sections=image.sections,
+        inputs_sha256=input_hashes(root, module),
         original_section_protections_reproduced=False,
         classification='VERIFIED DATA BRIDGE',
         original_bytes_available_via_image=True, semantic_data_ownership_recovered=False,
@@ -308,7 +319,7 @@ def pointer_identity(coff, rel, addend, symbols, code, image, expected):
             return rva + addend
     # These pre-existing generated spellings encode RVA operands. Corroborate
     # with the independently read original HIGHLOW target at this exact cell.
-    match = re.fullmatch(r'_eng1_(?:(?:frame_target|native_code_target|native_dep|target)_)?([0-9a-fA-F]+)', name)
+    match = re.fullmatch(r'_eng[13]_(?:(?:frame_target|native_code_target|native_dep|target)_)?([0-9a-fA-F]+)', name)
     if match and int(match[1], 16) + addend == expected:
         return expected
     target = next((s for s in coff.symbols.values() if s['name'] == name and s['section'] > 0), None)
@@ -330,10 +341,25 @@ def pointer_identity(coff, rel, addend, symbols, code, image, expected):
     raise ValueError(f'Unresolved initializer relocation {name}+{addend:#x} at native target {expected:#x}')
 
 
-def audit_object(path, image, symbols, sizes, code):
+def read_coff(path):
+    """Resolve GNU long section names before classifying live references."""
     coff = COFF(path)
+    symptr, count = struct.unpack_from('<II', coff.data, 8)
+    strings = coff.data[symptr+18*count:]
+    for sec in coff.sections:
+        if re.fullmatch(r'/[0-9]+', sec['name']):
+            at = int(sec['name'][1:])
+            if not 4 <= at < len(strings) or b'\0' not in strings[at:]:
+                raise ValueError('Invalid GNU COFF section name')
+            sec['name'] = strings[at:strings.index(b'\0', at)].decode('ascii')
+    return coff
+
+
+def audit_object(path, image, symbols, sizes, code):
+    coff = read_coff(path)
     checks, errors, ranges = [], [], []
-    if any(s['name'].startswith('.CRT$X') and s['size'] for s in coff.sections):
+    if any((s['name'].startswith('.CRT$X') or s['name'] in ('.ctors', '.init_array'))
+           and s['size'] for s in coff.sections):
         errors.append(dict(error='Source dynamic initialization requires original order/write evidence before using the data bridge'))
     for sym in coff.symbols.values():
         name = sym['name']
@@ -537,7 +563,7 @@ def externalize(path, coff, ranges, symbols, extra_definitions, unit_id, pruned=
     return prune_orphan_externals(result, candidates, pruned if pruned is not None else [])
 
 
-def bind(root, output, objects, archive=None, librarian=None, original_root=None):
+def bind(root, output, objects, archive=None, librarian=None, original_root=None, module='eng1'):
     build_output(root, output, original_root)
     # CMake has just created an unchecked raw archive. Never leave it usable
     # when any later validation, relocation, or librarian step fails.
@@ -546,11 +572,11 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
         if archive.suffix.lower() not in ('.a', '.lib'):
             raise ValueError('Expected a build-tree archive destination')
         archive.unlink(missing_ok=True)
-    image = load_image(root, original_root)
+    image = load_image(root, original_root) if module == 'eng1' else load_image(root, original_root, module)
     symbols, sizes, evidence, code = identities(root, image)
     output.mkdir(parents=True, exist_ok=True)
-    report = dict(oracle_sha256=ORACLE_SHA256, objects=[], errors=[], code_provider_bindings={},
-                  inputs_sha256=input_hashes(root),
+    report = dict(oracle_sha256=ORACLE_HASHES[module], objects=[], errors=[], code_provider_bindings={},
+                  inputs_sha256=input_hashes(root, module),
                   code_traps=[], data_symbols=len(symbols), instruction_bytes_unchanged=True,
                   classification='VERIFIED DATA BRIDGE', original_bytes_available_via_image=False,
                   semantic_data_ownership_recovered=False, overlapping_data_views=[],
@@ -560,7 +586,7 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
     # candidate address of its named data pointee. Check that pointee's full
     # compiled allocation below before accepting any binding. This is data-byte
     # bridge evidence, never function-reference or semantic-ownership acceptance.
-    parsed = [(path, COFF(path)) for path in objects]
+    parsed = [(path, read_coff(path)) for path in objects]
     for _ in range(len(objects)+1):
         added = False
         for path, coff in parsed:
@@ -666,14 +692,14 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
     rels = []
     for cell, target in sorted(image.relocations.items()):
         if image.contains(target):
-            name, addend = '_eng1_section_image_begin', target
+            name, addend = f'_{module}_section_image_begin', target
         elif image.code(target):
             providers = [p for p in code.get(target, []) if p in definitions]
             if providers:
                 name = providers[0]
                 report['code_provider_bindings'][hex(target)] = name
             else:
-                name = f'_eng1_section_missing_{target:08x}'
+                name = f'_{module}_section_missing_{target:08x}'
                 report['code_traps'].append(hex(target))
                 if name not in definitions:
                     raise ValueError('Missing compiled RVA trap: ' + name)
@@ -683,7 +709,7 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
         struct.pack_into('<I', data, cell, addend)
         rels.append((cell, name))
     image_object = output / 'section_image.obj'
-    image_object.write_bytes(coff_object(data, {**symbols, **extra, '_eng1_section_image_begin': 0}, rels))
+    image_object.write_bytes(coff_object(data, {**symbols, **extra, f'_{module}_section_image_begin': 0}, rels))
     bound.append(image_object)
     if archive:
         temporary = output / ('checked.lib' if librarian.name.lower() == 'lib.exe' else 'checked.a')
@@ -711,6 +737,7 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--module', choices=sorted(ORACLE_HASHES), default='eng1')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--original-root', type=Path, help='Read-only oracle checkout; configurations still come from --root')
     parser.add_argument('--output', type=Path, required=True)
@@ -721,9 +748,9 @@ def main():
     args = parser.parse_args()
     objects = args.objects or ([Path(line) for line in args.object_list.read_text().splitlines() if line] if args.object_list else None)
     if objects:
-        bind(args.root.resolve(), args.output.resolve(), objects, args.archive, args.librarian, args.original_root)
+        bind(args.root.resolve(), args.output.resolve(), objects, args.archive, args.librarian, args.original_root, args.module)
     else:
-        prepare(args.root.resolve(), args.output.resolve(), args.original_root)
+        prepare(args.root.resolve(), args.output.resolve(), args.original_root, args.module)
 
 
 if __name__ == '__main__':
