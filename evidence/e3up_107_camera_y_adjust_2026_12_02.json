@@ -1,0 +1,106 @@
+{
+  "oracle_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "references": [
+    {
+      "rva": "0x1a671",
+      "field_rva": "0x1a674",
+      "target_rva": "0x4063e",
+      "bytes": "66c7053e060410ff7f",
+      "text": "mov word ptr [0x1004063e], 0x7fff",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1b454",
+      "field_rva": "0x1b456",
+      "target_rva": "0x4063e",
+      "bytes": "66a13e060410",
+      "text": "mov ax, word ptr [0x1004063e]",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x1c7bf",
+      "field_rva": "0x1c7c2",
+      "target_rva": "0x40642",
+      "bytes": "66c70542060410c0ff",
+      "text": "mov word ptr [0x10040642], 0xffc0",
+      "memory_widths": [
+        2
+      ]
+    },
+    {
+      "rva": "0x2242b",
+      "field_rva": "0x2242e",
+      "target_rva": "0x40642",
+      "bytes": "668b3d42060410",
+      "text": "mov di, word ptr [0x10040642]",
+      "memory_widths": [
+        2
+      ]
+    }
+  ],
+  "undecoded_fields": {},
+  "source": "src/eng3/map_background_storage.c",
+  "symbol": "_g_eng3_adjust_y_40642",
+  "rva": "0x40642",
+  "bytes": 2,
+  "ctype": "short",
+  "semantics": "Native WORD store-40 during1c720 and signed WORD reload for camera follow. Two-byte scalar between independent40640/40644 WORDs, existing PC short declaration, loader-zero.",
+  "loader_zero": {
+    "raw_end_exclusive": "0x3f400",
+    "virtual_end_exclusive": "0x44334",
+    "initial_value": 0
+  },
+  "first_reach": [
+    {
+      "level": 2,
+      "ticks": 0,
+      "status": "0xe101008e",
+      "stop": [
+        {
+          "name": "_g_eng3_adjust_y_40642",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939278,
+          "module": "eng3",
+          "caller": {
+            "name": "eng3_1c720",
+            "probe_image_rva": "0x00015668",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\active-inputs\\src\\eng3\\handlers_16240.cpp",
+            "line": 3911
+          },
+          "access": "write",
+          "symbol_offset": 0,
+          "tick": 1
+        }
+      ],
+      "capture": "sweeps\\094\\level02\\capture.json",
+      "last_good_frame": null
+    }
+  ],
+  "compiler_storage": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-aymghmum\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\107_camera_y_adjust\\inputs\\map_background_storage.c"
+    ],
+    "COMMON": {
+      "_g_eng3_ambient_40634": 1,
+      "_g_eng3_spread_4063c": 1,
+      "_g_eng3_camera_z_405e8": 4,
+      "_g_eng3_40628": 4,
+      "_g_eng3_adjust_y_40642": 2,
+      "_g_eng3_4063e": 2,
+      "_g_eng3_colour_40630": 4,
+      "_g_eng3_431d0": 4
+    },
+    "object_sha256": "51343487c2a13031fd69a43d059e2ae24dbd53e2cb7523c5cc622c7e837daeab"
+  }
+}

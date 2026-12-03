@@ -18,3 +18,30 @@ signed char g_eng3_spread_4063c;
 
 /* Native DWORD start-position store of z shifted7, camera follow readers/writers reload full DWORD; existing PC long declaration. Four loader-zero bytes between independent camera_y405e4 and view_column405ec. */
 long g_eng3_camera_z_405e8;
+
+/* Native WORD store-40 during1c720 and signed WORD reload for camera follow. Two-byte scalar between independent40640/40644 WORDs, existing PC short declaration, loader-zero. */
+short g_eng3_adjust_y_40642;
+
+/* Native BYTE stores1/2, sign-extended BYTE iteration-loop reader; one byte between independent40635/40637 byte fields. Loader-zero; no wider cell or capacity. */
+signed char g_eng3_iterations_y_40636;
+
+/* Native BYTE store1 and sign-extended BYTE camera-loop reader. One byte immediately before independent layer40638. Loader-zero, original byte width and integer loop behavior retained. */
+signed char g_eng3_iterations_z_40637;
+
+/* Native22093 DWORD store-138, with DWORD readers at71c8 and16c57. Exactly four signed loader-zero bytes before independently owned leaf-buffer pointer40584. Existing PC long view, no new pointee/capacity. */
+long g_eng3_unknown_40580;
+
+/* Native camera transform reads signed DWORD then arithmetic-shifts10. Four loader-zero bytes before independently owned offset_y405fc and after view_depth405f4. Existing PC long view; no speculative vector or capacity. */
+long g_eng3_offset_x_405f8;
+
+/* Native camera transform reads signed DWORD then arithmetic-shifts10. Four loader-zero bytes between independent offset_y405fc and prior_x40604 cells. Existing PC long view, no guessed aggregate/capacity. */
+long g_eng3_offset_z_40600;
+
+/* Native camera transform stores full DWORD current angle, then future frames reload/sign-extract low12 for angle delta. Existing PC signed long declaration, exactly four loader-zero bytes; original wrap arithmetic unchanged. */
+long g_eng3_angle_3fc78;
+
+/* Native222c0 DWORD copy of camera_x before follow update. Existing signed long declaration; exactly four loader-zero bytes before independent prior_y40608. */
+long g_eng3_prior_x_40604;
+
+/* Native222c0 DWORD copy of camera_y before follow update. Existing signed long declaration; four loader-zero bytes, independent of prior_x40604 and following4060c cell. */
+long g_eng3_prior_y_40608;
