@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Six class-1 ENG1 source/data views from the minimized probe set. Each kept candidate is tied to existing original evidence and checked against accepted/masked function contributions; the player-scene view is dropped because it changes accepted/masked bytes. No recovery or acceptance rows are added.",
+  "sources": [
+    {
+      "source": "src/eng1/grid_query_data.c",
+      "candidate_sha256": "a82905da2eaa1cc754def4bf3417946fe70e647204c5794b5f65340e70abf627",
+      "evidence": [
+        "evidence/eng1_grid_query_20d30.json",
+        "evidence/ov1_n1_shared_atlas_views.json"
+      ],
+      "note": "typed 80-byte coefficient prefix at RVA 0x5e0d0 and four original mask bytes at 0x5e120; scope is limited to observed prefix/callers."
+    },
+    {
+      "source": "src/eng1/level_loading.c",
+      "candidate_sha256": "a9c1e19e1adcbd43c7fcf1da5fa75703e8a753042873265f802f28ff77b55477",
+      "evidence": [
+        "evidence/ov1_n1_shared_atlas_views.json",
+        "evidence/eng1_level_loading.json"
+      ],
+      "note": "target 0x31330 receives the loaded head DWORD from owner 0x73490, per native 0x3b06/0x3b0b/0x3b18."
+    },
+    {
+      "source": "src/eng1/render_unit_30010.cpp",
+      "candidate_sha256": "c15e59f72dc3415ea358f6fec09c5d2ee5cc9ed8e1e8c03f1bf4866dc3f63675",
+      "evidence": [
+        "evidence/F1_init_31_interface_sine_pointer.json",
+        "evidence/F1_round2_initialization_boundaries_2026_12_01.json"
+      ],
+      "note": "view sine pointer through interface +0x14 (RVA 0x70f34) and transform owner at 0x70c60."
+    },
+    {
+      "source": "src/eng1/sprite_unit_03cd0.c",
+      "candidate_sha256": "2b336bef5b80b1dc4fe3e3a473f935991b3ad9b0e3867bea98e8b18908b65df0",
+      "evidence": [
+        "evidence/ov1_n1_shared_atlas_views.json",
+        "evidence/eng1_data_evidence_manifest.json"
+      ],
+      "note": "views mask/profile/resource owners without new storage; no size change to existing COMMON."
+    },
+    {
+      "source": "src/eng1/actor_handlers_mid.c",
+      "candidate_sha256": "588f3a523e547e5c7d9d6ee06d575c68ac3b4d93f2ea24eb2aa1a66bc9f91087",
+      "evidence": [
+        "evidence/eng1_grid_query_20d30.json",
+        "evidence/ov1_n1_shared_atlas_views.json"
+      ],
+      "note": "maps coefficient and spatial reads to existing typed owners; no new COMMON."
+    },
+    {
+      "source": "src/eng1/frame_data.c",
+      "candidate_sha256": "fd8226bd20744a14fb32ea23475346d67290711353172968eda28e51f44c00ad",
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/d1_frame_callback_abi_round2_2026_12_01.json"
+      ],
+      "note": "profile row 9 at 0x5e010 points to existing ENG1 entry 0x3c600; original 64-byte callback payload at 0x58a60 is retained byte-for-byte."
+    }
+  ],
+  "dropped_sources": [
+    {
+      "source": "src/eng1/player_scene_3a040.c",
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/ov1_n1_shared_atlas_views.json"
+      ],
+      "reason": "The full overlay candidate changes accepted relocated row eng1.3a550 (2 non-relocation bytes) and masked rows eng1.3ca50, eng1.3cb90, eng1.3cf90, eng1.3d440, eng1.3d930, eng1.3dcd0. The full source rewrite is excluded; the required profile-table name is closed by a byte-preserving owner alias instead."
+    }
+  ],
+  "required_headers": [
+    {
+      "path": "src/eng1/grid_query_coefficients.h",
+      "sha256": "5f07de26ff129d97e571db9c71b83ce50983d114ccea665f2a93e8cd1786694e",
+      "evidence": [
+        "evidence/eng1_grid_query_20d30.json",
+        "evidence/ov1_n1_shared_atlas_views.json"
+      ],
+      "reason": "The typed five-record 0x5e0d0 prefix is shared by the data definition and coefficient consumer views; the adjacent 0x5e120 four-byte mask is a separate original object."
+    }
+  ],
+  "candidate_row_check": {
+    "receipt": "candidate_row_checks_reworked.json",
+    "sha256": "4739d44885b1b20b08b610a69f0fa8bb50e58ae9a198ca8ceb44f4e2fb7b63fb",
+    "kept_sources_passed": true,
+    "compiled_rows": 77,
+    "dropped_source_failures": [
+      "eng1.3a550",
+      "eng1.3ca50",
+      "eng1.3cb90",
+      "eng1.3cf90",
+      "eng1.3d440",
+      "eng1.3d930",
+      "eng1.3dcd0"
+    ]
+  },
+  "required_symbol_aliases": [
+    {
+      "alias": "g_frame_config_5df08",
+      "provider": "eng1_profile_rows_5df08",
+      "original_rva": "0x5df08",
+      "extent": 336,
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/frame_configuration_region.json"
+      ],
+      "identity_evidence": "The accepted data manifest binds _eng1_profile_rows_5df08 to the observed 336-byte prefix at RVA 0x5df08; native caller reads include the +0x100 reference that stopped Titans.",
+      "confidence": "verified_same_PC_entry_identity",
+      "limits": "Same original ENG1 profile-table object name at RVA 0x5df08 for the observed 336-byte prefix; name closure only, with no claim about full object extent, source provenance, or ownership beyond the evidence."
+    }
+  ],
+  "profile_alias_byte_check": {
+    "receipt": "profile_alias_row_check.json",
+    "sha256": "6615c0bad3ad871251714c8c375805d995a436e692cea0476355faedb53fca83",
+    "canonical_player_scene_rows": 115,
+    "failures": 0
+  },
+  "compatibility_adaptations": [
+    {
+      "source": "src/eng1/mesh_traversal.c",
+      "candidate_sha256": "30b47b3286dcb7b7cd61a19779a0781f566ca7ad7ea7f2cd534e8c558cf0bb0b",
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/frame_configuration_region.json"
+      ],
+      "source_locations": [
+        "src/eng1/mesh_traversal.c:14",
+        "src/eng1/mesh_traversal.c:27",
+        "src/eng1/mesh_traversal.c:53",
+        "src/eng1/mesh_traversal.c:57",
+        "src/eng1/data_views.h:11",
+        "src/eng1/data_layouts.h:30"
+      ],
+      "reason": "The config symbol_aliases entry force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08. Without this guard, the old extern becomes extern u8 eng1_profile_rows_5df08[] before data_layouts.h declares Eng1ProfileRow28 eng1_profile_rows_5df08[12], and data_views.h then redefines the macro. Guarding the extern and undefining the alias immediately before data_views.h lets its existing typed owner view provide the same two byte reads at offsets +8/+9."
+    },
+    {
+      "source": "src/eng1/frame_commands.c",
+      "candidate_sha256": "1b443faa761946996fa8c9007db91172e85c95447011bede7b2cdadbd6e394fc",
+      "materialized_sha256": "5edba1871e22723682953eedcb45b90ece5451bbaabdf20e93a048ddc2cff326",
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/frame_configuration_region.json"
+      ],
+      "accepted_peer_rows": [
+        "eng1.dispatch_local_058b0"
+      ],
+      "source_locations": [
+        "src/eng1/frame_commands.c:12",
+        "src/eng1/frame_commands.c:24",
+        "src/eng1/frame_commands.c:40",
+        "src/eng1/data_views.h:11",
+        "src/eng1/data_layouts.h:30"
+      ],
+      "reason": "The config symbol_aliases entry force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08. The old extern precedes data_views.h, whose typed declaration conflicts with the macro-expanded byte-array declaration. Guarding it and clearing the generated macro before the existing view header preserves the accepted relocated dispatch_local_058b0 code while allowing its existing byte-view macro to resolve the +6 primitive-pool read.",
+      "accepted_row_byte_check": {
+        "receipt": "frame_commands_alias_check.json",
+        "sha256": "468040dc6a3c8dc5ae9009d1ac6b502f6856ca31febfcb3fa0b0c3370aceeb05",
+        "id": "eng1.dispatch_local_058b0",
+        "masked_equal": true,
+        "differing_bytes": 0,
+        "relocations": 5
+      }
+    },
+    {
+      "source": "src/eng1/frame_bootstrap_family.c",
+      "evidence": [
+        "evidence/eng1_data_evidence_manifest.json",
+        "evidence/frame_configuration_region.json"
+      ],
+      "source_locations": [
+        "src/eng1/frame_bootstrap_family.c:31",
+        "src/eng1/frame_bootstrap_family.c:79",
+        "src/eng1/data_views.h:11",
+        "src/eng1/data_layouts.h:30"
+      ],
+      "existing_adaptation": "The canonical source_adaptations entry inserts data_views.h before dispatch_local_1f0f0; this package clears the generated alias immediately before that include.",
+      "reason": "The global alias force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08, while the existing view insertion adds data_layouts.h after the old byte-array extern. Guarding the extern and clearing the macro before data_views.h prevents a conflicting declaration; the view header then supplies the same byte-pointer expression for all profile reads."
+    }
+  ]
+}

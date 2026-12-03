@@ -1,0 +1,62 @@
+[
+  {
+    "source": "src/eng1/mesh_traversal.c",
+    "candidate_sha256": "30b47b3286dcb7b7cd61a19779a0781f566ca7ad7ea7f2cd534e8c558cf0bb0b",
+    "evidence": [
+      "evidence/eng1_data_evidence_manifest.json",
+      "evidence/frame_configuration_region.json"
+    ],
+    "source_locations": [
+      "src/eng1/mesh_traversal.c:14",
+      "src/eng1/mesh_traversal.c:27",
+      "src/eng1/mesh_traversal.c:53",
+      "src/eng1/mesh_traversal.c:57",
+      "src/eng1/data_views.h:11",
+      "src/eng1/data_layouts.h:30"
+    ],
+    "reason": "The config symbol_aliases entry force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08. Without this guard, the old extern becomes extern u8 eng1_profile_rows_5df08[] before data_layouts.h declares Eng1ProfileRow28 eng1_profile_rows_5df08[12], and data_views.h then redefines the macro. Guarding the extern and undefining the alias immediately before data_views.h lets its existing typed owner view provide the same two byte reads at offsets +8/+9."
+  },
+  {
+    "source": "src/eng1/frame_commands.c",
+    "candidate_sha256": "1b443faa761946996fa8c9007db91172e85c95447011bede7b2cdadbd6e394fc",
+    "materialized_sha256": "5edba1871e22723682953eedcb45b90ece5451bbaabdf20e93a048ddc2cff326",
+    "evidence": [
+      "evidence/eng1_data_evidence_manifest.json",
+      "evidence/frame_configuration_region.json"
+    ],
+    "accepted_peer_rows": [
+      "eng1.dispatch_local_058b0"
+    ],
+    "source_locations": [
+      "src/eng1/frame_commands.c:12",
+      "src/eng1/frame_commands.c:24",
+      "src/eng1/frame_commands.c:40",
+      "src/eng1/data_views.h:11",
+      "src/eng1/data_layouts.h:30"
+    ],
+    "reason": "The config symbol_aliases entry force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08. The old extern precedes data_views.h, whose typed declaration conflicts with the macro-expanded byte-array declaration. Guarding it and clearing the generated macro before the existing view header preserves the accepted relocated dispatch_local_058b0 code while allowing its existing byte-view macro to resolve the +6 primitive-pool read.",
+    "accepted_row_byte_check": {
+      "receipt": "frame_commands_alias_check.json",
+      "sha256": "468040dc6a3c8dc5ae9009d1ac6b502f6856ca31febfcb3fa0b0c3370aceeb05",
+      "id": "eng1.dispatch_local_058b0",
+      "masked_equal": true,
+      "differing_bytes": 0,
+      "relocations": 5
+    }
+  },
+  {
+    "source": "src/eng1/frame_bootstrap_family.c",
+    "evidence": [
+      "evidence/eng1_data_evidence_manifest.json",
+      "evidence/frame_configuration_region.json"
+    ],
+    "source_locations": [
+      "src/eng1/frame_bootstrap_family.c:31",
+      "src/eng1/frame_bootstrap_family.c:79",
+      "src/eng1/data_views.h:11",
+      "src/eng1/data_layouts.h:30"
+    ],
+    "existing_adaptation": "The canonical source_adaptations entry inserts data_views.h before dispatch_local_1f0f0; this package clears the generated alias immediately before that include.",
+    "reason": "The global alias force-includes g_frame_config_5df08 -> eng1_profile_rows_5df08, while the existing view insertion adds data_layouts.h after the old byte-array extern. Guarding the extern and clearing the macro before data_views.h prevents a conflicting declaration; the view header then supplies the same byte-pointer expression for all profile reads."
+  }
+]
