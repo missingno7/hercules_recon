@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "scope": "Typed data source recovery and original-backed extents; no new function matching, original type/TU identity or complete allocation claims.",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence_files": {
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "evidence/psx_ov10_sym_types_2026_11_25.h": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908",
+    "src/eng1/actor_control_tables.c": "5c47227dca8cb2be2768cfda2b8d9554acf6edae3f2cf186725c40a97c2550c8",
+    "src/eng1/row1_remaining_frames.c": "3560f3797e2350d37a820d9194d2a35c34c602d788456f70e89cb1e028c82b33",
+    "evidence/eng1_cursor_adoption_2026_10_11.json": "69235de8d5801198ecd8bf659404a9453ec60546a42fabc8bf014dfae9546dc5"
+  },
+  "proposed_sources": {
+    "src/eng1/high_actor_attachment_66a20_data.c": "b92f58c30a84b13e00a0400dee3a7e24eb38144a2269974c3cfa241131b5ef32",
+    "src/eng1/high_actor_initialized_data.h": "028c53d605e525f0334ee025577c127e5ef043afe7b29b1ee86665f978259f91",
+    "src/eng1/high_actor_program_670a8_data.c": "7f591f3b335d3a252a45e24b3cb92f99b882959aa7d493abb95d167a07b79749",
+    "src/eng1/high_actor_program_670c0_data.c": "c2e358a089cff8e501a9a0cbe423815f84f6221fb01a14617d6cbc1491fce92d",
+    "src/eng1/vortex_ambient_frames_69388_data.c": "1189fc9c3da1a15e8890ac55ff7cbcbc66982b7b73ee0cc2fcd263323b3ec666",
+    "src/eng1/vortex_path_696e8_data.c": "1cd3c5158f20fa09393f08b047d89622a3b211cb40fbfa00ac0c02efefd1d56e"
+  },
+  "owners": [
+    {
+      "symbol": "_g_eng1_attachments_66a20",
+      "rva": "0x66a20",
+      "size": 304,
+      "source": "src/eng1/high_actor_attachment_66a20_data.c",
+      "ctype": "Eng1AttachmentRecord",
+      "count": 19,
+      "evidence": "ENG1 66a20: eighteen writable attachment records and the full sentinel record. Native 26700 advances 16 bytes and tests WORD +14; 40b40 writes only the first eighteen records. Independent next root 66b50.",
+      "source_sha256": "b92f58c30a84b13e00a0400dee3a7e24eb38144a2269974c3cfa241131b5ef32",
+      "native_sha256": "9c0b2f1815ce83df4f47853f33b0e5bad620541be4724aa4a6d74dc88ae67b0f",
+      "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred.",
+      "native_instructions": [
+        {
+          "rva": "0x40b04",
+          "size": 5,
+          "mnemonic": "push",
+          "operands": "0x10066a20",
+          "sha256": "4c719e52592685b50a7174b295fafa69e464ce6a6e693f5cfd6e4575934ba399",
+          "highlow_fields": [
+            "0x40b05"
+          ]
+        },
+        {
+          "rva": "0x2670d",
+          "size": 3,
+          "mnemonic": "add",
+          "operands": "eax, 0xe",
+          "sha256": "7311d72f32118facad63f0d49e4b4d0e2a85d5ac633d1b77ac6ba68a214e8501",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x26710",
+          "size": 5,
+          "mnemonic": "cmp",
+          "operands": "word ptr [eax], 0xffff",
+          "sha256": "90dda26d6915e777593aad099c5e15a4bc26a652eb52580320b28ad1cfc08017",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x26717",
+          "size": 3,
+          "mnemonic": "add",
+          "operands": "eax, 0x10",
+          "sha256": "da1473ef85c8a495dc727888bccfaf9ccfa5b767cf96a03dd72b7d30484cee3d",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x40b66",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [ecx - 2], di",
+          "sha256": "16156baf014c3df78e370701911ad1784bd2c973ec8746c9c6114a85ccf9cd07",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x40b6c",
+          "size": 5,
+          "mnemonic": "mov",
+          "operands": "word ptr [ecx], 0x600",
+          "sha256": "ec91ac5eeed64188815dab564869dd8fe88b29490b49d1fc92e709ca9e9435ce",
+          "highlow_fields": []
+        }
+      ],
+      "compiled_contribution": {
+        "profile": "data-contribution-v1",
+        "size": 304,
+        "sha256": "9c0b2f1815ce83df4f47853f33b0e5bad620541be4724aa4a6d74dc88ae67b0f",
+        "base_rva": 420384,
+        "unique": true,
+        "relocations": []
+      },
+      "acceptance": "No function or ledger acceptance. Fresh complete initialized contribution equality/unique placement is a separate data observation."
+    },
+    {
+      "symbol": "_g_eng1_program_670a8",
+      "rva": "0x670a8",
+      "size": 20,
+      "source": "src/eng1/high_actor_program_670a8_data.c",
+      "ctype": "short",
+      "count": 10,
+      "evidence": "ENG1 670a8: delay WORD, 7 frame WORDs and all native trailing -1 loop entries. The repeated -1 values are initialized payload, not fabricated alignment. Four following zero bytes are excluded.",
+      "source_sha256": "7f591f3b335d3a252a45e24b3cb92f99b882959aa7d493abb95d167a07b79749",
+      "native_sha256": "a36972e2c7e039d123808c2ef5dc5c50e2553d68283c4d33150c8a51247e2c64",
+      "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred.",
+      "native_instructions": [
+        {
+          "rva": "0x40da9",
+          "size": 7,
+          "mnemonic": "mov",
+          "operands": "dword ptr [esi + 0x64], 0x100670a8",
+          "sha256": "21fc122285575555bf5b6da8cf8dc9f433126a38a7aee9e5ba150d6af1b5c929",
+          "highlow_fields": [
+            "0x40dac"
+          ]
+        },
+        {
+          "rva": "0x40db9",
+          "size": 2,
+          "mnemonic": "push",
+          "operands": "7",
+          "sha256": "d6d17c06627d7ad4b11b8405c753ec23196a55943425ead0b4310992cada3966",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x40dc3",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [esi + 0x32], ax",
+          "sha256": "70e2e855c6c17ea47d980d003d81777283703cf8009422869dfb17895db22999",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x2883d",
+          "size": 4,
+          "mnemonic": "inc",
+          "operands": "word ptr [esi + 0x32]",
+          "sha256": "1e32e3df06e33815832097c5d3b40856697ab7a2f7b9aa743f6a5317654e22e1",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x2884b",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "bp, word ptr [ecx + edx*2]",
+          "sha256": "a7d34d91f7c8c9691a9e5ff9f109ddf0d81f81e726a1e9496e3aeae0da486011",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x288ec",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [esi + 0x32], bx",
+          "sha256": "6d9aad5785570752dd4a326bc3c0f950f53c1a01881a20f900aa6666f6752d2c",
+          "highlow_fields": []
+        }
+      ],
+      "compiled_contribution": {
+        "profile": "data-contribution-v1",
+        "size": 20,
+        "sha256": "a36972e2c7e039d123808c2ef5dc5c50e2553d68283c4d33150c8a51247e2c64",
+        "base_rva": 422056,
+        "unique": true,
+        "relocations": []
+      },
+      "acceptance": "No function or ledger acceptance. Fresh complete initialized contribution equality/unique placement is a separate data observation."
+    },
+    {
+      "symbol": "_g_eng1_program_670c0",
+      "rva": "0x670c0",
+      "size": 20,
+      "source": "src/eng1/high_actor_program_670c0_data.c",
+      "ctype": "short",
+      "count": 10,
+      "evidence": "ENG1 670c0: delay WORD, 6 frame WORDs and all native trailing -1 loop entries. The repeated -1 values are initialized payload, not fabricated alignment. Four following zero bytes are excluded.",
+      "source_sha256": "c2e358a089cff8e501a9a0cbe423815f84f6221fb01a14617d6cbc1491fce92d",
+      "native_sha256": "0776fea107c64d011b168db72140e085d04df8398839ab0190b0f48ad48eac55",
+      "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred.",
+      "native_instructions": [
+        {
+          "rva": "0x40db2",
+          "size": 7,
+          "mnemonic": "mov",
+          "operands": "dword ptr [esi + 0x64], 0x100670c0",
+          "sha256": "d2d24e4b8ebce33699abc66b7b6d09443a8fbc351637416c4d4f3f8706f06647",
+          "highlow_fields": [
+            "0x40db5"
+          ]
+        },
+        {
+          "rva": "0x40db9",
+          "size": 2,
+          "mnemonic": "push",
+          "operands": "7",
+          "sha256": "d6d17c06627d7ad4b11b8405c753ec23196a55943425ead0b4310992cada3966",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x40dc3",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [esi + 0x32], ax",
+          "sha256": "70e2e855c6c17ea47d980d003d81777283703cf8009422869dfb17895db22999",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x2883d",
+          "size": 4,
+          "mnemonic": "inc",
+          "operands": "word ptr [esi + 0x32]",
+          "sha256": "1e32e3df06e33815832097c5d3b40856697ab7a2f7b9aa743f6a5317654e22e1",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x2884b",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "bp, word ptr [ecx + edx*2]",
+          "sha256": "a7d34d91f7c8c9691a9e5ff9f109ddf0d81f81e726a1e9496e3aeae0da486011",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x288ec",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [esi + 0x32], bx",
+          "sha256": "6d9aad5785570752dd4a326bc3c0f950f53c1a01881a20f900aa6666f6752d2c",
+          "highlow_fields": []
+        }
+      ],
+      "compiled_contribution": {
+        "profile": "data-contribution-v1",
+        "size": 20,
+        "sha256": "0776fea107c64d011b168db72140e085d04df8398839ab0190b0f48ad48eac55",
+        "base_rva": 422080,
+        "unique": true,
+        "relocations": []
+      },
+      "acceptance": "No function or ledger acceptance. Fresh complete initialized contribution equality/unique placement is a separate data observation."
+    },
+    {
+      "symbol": "_g_eng1_animation_rows_69388",
+      "rva": "0x69388",
+      "size": 96,
+      "source": "src/eng1/vortex_ambient_frames_69388_data.c",
+      "ctype": "AmbientFrameRow",
+      "count": 6,
+      "evidence": "ENG1 69388: six sixteen-byte frame/transition records. Initializer 46230 selects row zero; 46320 selects only indices 0..5 with random_limit(6) and reads offsets 0/4/8/12. Independent palette root 693e8 begins at the exclusive end.",
+      "source_sha256": "1189fc9c3da1a15e8890ac55ff7cbcbc66982b7b73ee0cc2fcd263323b3ec666",
+      "native_sha256": "6d9d74ccc1b9eaab47495a694bb473d78bd203ca3141ad89f77f5f14448e300e",
+      "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred.",
+      "native_instructions": [
+        {
+          "rva": "0x4626f",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "word ptr [esi + 0x36], di",
+          "sha256": "47892e8d2ffe0dc7b3dafb2c03af71759edd54b4c18f068f96cae27df772ff9c",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x4637b",
+          "size": 4,
+          "mnemonic": "mov",
+          "operands": "bp, word ptr [esi + 0x36]",
+          "sha256": "8b7d3a6e53b5174d7e4cabb5d7874a0169f3407d12da9061dc5565b543367e76",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x46398",
+          "size": 3,
+          "mnemonic": "shl",
+          "operands": "edi, 4",
+          "sha256": "921fd9a1173535af7c871b0f2cbb019dd65009afe6832a0a09133b74255d3432",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x463a0",
+          "size": 6,
+          "mnemonic": "cmp",
+          "operands": "eax, dword ptr [edi + 0x1006938c]",
+          "sha256": "00dadaa3804457ec8b23e2d1de2c3c8bd9746be949c3f205deb288d5554dc0cd",
+          "highlow_fields": [
+            "0x463a2"
+          ]
+        },
+        {
+          "rva": "0x463b7",
+          "size": 2,
+          "mnemonic": "push",
+          "operands": "6",
+          "sha256": "8fb92af601334ca5905b034f643e675e81f5eb7c13eff845d3a0085d19aad419",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x463be",
+          "size": 6,
+          "mnemonic": "mov",
+          "operands": "edi, dword ptr [edi + 0x10069394]",
+          "sha256": "0af6f519aaf105f58943b1d82389f65ec82c7f181c24ecfefb2018bcfb976c51",
+          "highlow_fields": [
+            "0x463c0"
+          ]
+        },
+        {
+          "rva": "0x463f2",
+          "size": 7,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [ecx + 0x10069390]",
+          "sha256": "d61ea39ba08d7d6003d0aeee2bca23f16a6dcdbb06b9f0aea8076b5c3c240ed3",
+          "highlow_fields": [
+            "0x463f5"
+          ]
+        },
+        {
+          "rva": "0x46434",
+          "size": 7,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [eax + 0x10069388]",
+          "sha256": "258f4855c5fb4e8c262c340819cafa6391e3e2a0f318a789cb03939f7075d5e4",
+          "highlow_fields": [
+            "0x46437"
+          ]
+        }
+      ],
+      "compiled_contribution": {
+        "profile": "data-contribution-v1",
+        "size": 96,
+        "sha256": "6d9d74ccc1b9eaab47495a694bb473d78bd203ca3141ad89f77f5f14448e300e",
+        "base_rva": 430984,
+        "unique": true,
+        "relocations": []
+      },
+      "acceptance": "No function or ledger acceptance. Fresh complete initialized contribution equality/unique placement is a separate data observation."
+    },
+    {
+      "symbol": "_g_eng1_path_696e8",
+      "rva": "0x696e8",
+      "size": 368,
+      "source": "src/eng1/vortex_path_696e8_data.c",
+      "ctype": "Entry16",
+      "count": 23,
+      "evidence": "ENG1 696e8: twenty path points in rows 2..21, with three native guard rows. 44720 passes limit 20 to 44740; 44740 writes rows 1 and 22, and 45010 reads through row 22. All original writable guard fields are retained.",
+      "source_sha256": "1cd3c5158f20fa09393f08b047d89622a3b211cb40fbfa00ac0c02efefd1d56e",
+      "native_sha256": "107b4cc27f6bba08497bee28cca24e976427f7ebc9e312e0e15697f60619a2ff",
+      "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred.",
+      "native_instructions": [
+        {
+          "rva": "0x44720",
+          "size": 2,
+          "mnemonic": "push",
+          "operands": "0",
+          "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x44727",
+          "size": 2,
+          "mnemonic": "push",
+          "operands": "0x14",
+          "sha256": "7f669ed508e315cd86497313bbea806626efea8cc271a2546c2040508bae3125",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x44729",
+          "size": 5,
+          "mnemonic": "push",
+          "operands": "0x100696e8",
+          "sha256": "b97bf44af18ef23725a1bfb28299afe3b916afa3752ea9e4decfb1694ddc7545",
+          "highlow_fields": [
+            "0x4472a"
+          ]
+        },
+        {
+          "rva": "0x44761",
+          "size": 3,
+          "mnemonic": "lea",
+          "operands": "edx, [ecx + 0x20]",
+          "sha256": "dc264c2a8c324132c0b36eaf0fb0db6b4cda1e0eaa6234fad13f5a049fede77f",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x44785",
+          "size": 3,
+          "mnemonic": "mov",
+          "operands": "ecx, dword ptr [eax + 4]",
+          "sha256": "000969314c592b24c4dc2bd90f3a07f9962941a71894af7a0fca3580ed5f86df",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x4478a",
+          "size": 3,
+          "mnemonic": "lea",
+          "operands": "edx, [ecx + 1]",
+          "sha256": "403981fa5c689a3696ce331316ff103f763489e50580c8e17f01050e3f8a5796",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x44795",
+          "size": 3,
+          "mnemonic": "shl",
+          "operands": "ecx, 4",
+          "sha256": "e30e381f61b9d8c67e2cfdb360069a39afc537aebc6df0941c0737fee114985e",
+          "highlow_fields": []
+        },
+        {
+          "rva": "0x447aa",
+          "size": 3,
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [edx + 0xc]",
+          "sha256": "b7f542ccd325fe774beeb59ef00bccbea668a9999c6e649c028dba2f082c8eeb",
+          "highlow_fields": []
+        }
+      ],
+      "compiled_contribution": {
+        "profile": "data-contribution-v1",
+        "size": 368,
+        "sha256": "107b4cc27f6bba08497bee28cca24e976427f7ebc9e312e0e15697f60619a2ff",
+        "base_rva": 431848,
+        "unique": true,
+        "relocations": []
+      },
+      "acceptance": "No function or ledger acceptance. Fresh complete initialized contribution equality/unique placement is a separate data observation."
+    }
+  ],
+  "blocked_lookup": {
+    "symbol": "_g_eng1_spawn_kinds_66e88",
+    "rva": "0x66e88",
+    "status": "open_no_production_definition",
+    "normal_read_window": {
+      "start": "0x66e88",
+      "end": "0x66e9a",
+      "size": 18,
+      "values": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "limitation": "Observed logical normal-index footprint only; not the original allocation capacity."
+    },
+    "classifier": {
+      "native_entry": "0x41fd0",
+      "table": "g_eng1_classifier_rows_65678",
+      "rows": 18,
+      "output_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        255
+      ],
+      "normal_x_high": "1..32767",
+      "exceptional_x_high": "-32768..0"
+    },
+    "exceptional_read": {
+      "index": 255,
+      "rva": "0x66f87",
+      "size": 1,
+      "existing_owner": "g_eng1_row1_remaining_frames_066f78",
+      "source": "src/eng1/row1_remaining_frames.c",
+      "member": "((unsigned char *)&g_eng1_row1_remaining_frames_066f78[3])[3]",
+      "pointer_field_rva": "0x66f84",
+      "pointer_target_rva": "0x66ef0",
+      "pe_highlow": true,
+      "preferred_base_value": 16,
+      "mutated_pointer_high_bytes_tested": [
+        16,
+        32,
+        127
+      ]
+    },
+    "native_instructions": [
+      {
+        "rva": "0x40eb4",
+        "size": 2,
+        "mnemonic": "mov",
+        "operands": "edx, dword ptr [esi]",
+        "sha256": "54e28ec66bcd769d61f3d104e007004f351d2cd1ed634230b0d16ecd6795d5c0",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x40eba",
+        "size": 5,
+        "mnemonic": "call",
+        "operands": "0x41fd0",
+        "sha256": "e5ca21454c5a5c8b87d6c6cf25ed72ba84d80c6dc9ab7624f87bec42c11e0b5c",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x40ec2",
+        "size": 5,
+        "mnemonic": "and",
+        "operands": "eax, 0xff",
+        "sha256": "64dd0a859562e8fdb11f517b18abe886df82ba88f7a159e7a4bfaeaff2d05657",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x40ecc",
+        "size": 6,
+        "mnemonic": "mov",
+        "operands": "cl, byte ptr [eax + 0x10066e88]",
+        "sha256": "7e1f68119539b7ab8830bdd1be8d4d513dbc615372a8128daba795f208a4d97e",
+        "highlow_fields": [
+          "0x40ece"
+        ]
+      },
+      {
+        "rva": "0x40edb",
+        "size": 5,
+        "mnemonic": "call",
+        "operands": "0x131c0",
+        "sha256": "3bf23964864bd3218977e963f34a760615a356ab0b562e628f485918268b8df3",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x41fd4",
+        "size": 6,
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [0x10065678]",
+        "sha256": "5bb7771e326f7773897673ecf92d975dc76b653c335dc2d535fb282eefd08d0e",
+        "highlow_fields": [
+          "0x41fd6"
+        ]
+      },
+      {
+        "rva": "0x41fda",
+        "size": 3,
+        "mnemonic": "sar",
+        "operands": "eax, 0x10",
+        "sha256": "b486660dba0421cfc5e013e3d5cda29078cfefdb84461ad201674df7dfeff0f7",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x41fdf",
+        "size": 3,
+        "mnemonic": "movsx",
+        "operands": "esi, ax",
+        "sha256": "73c68a23688434cfb4e12abc7745c9c33ecbcf0e9d24ff387ebf30251aa966db",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x41ff3",
+        "size": 2,
+        "mnemonic": "test",
+        "operands": "esi, esi",
+        "sha256": "8ab1132e0f39300a69111599262ce5db7c26e24b7eb3cc9ae866e97c67ff49bd",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x41fff",
+        "size": 2,
+        "mnemonic": "cmp",
+        "operands": "esi, edi",
+        "sha256": "dcbde6aabb93d78b10eec76142d18509cbeb77dd9c98b9fc88493ea965475933",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x42003",
+        "size": 1,
+        "mnemonic": "inc",
+        "operands": "eax",
+        "sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+        "highlow_fields": []
+      },
+      {
+        "rva": "0x4200e",
+        "size": 2,
+        "mnemonic": "or",
+        "operands": "al, 0xff",
+        "sha256": "df4388d6decb090ca52180602b8c34ac36c9af6db3c878f3462b56ef7afa8e9c",
+        "highlow_fields": []
+      }
+    ],
+    "wrong_owner_models": [
+      {
+        "model": "Six bytes from the nonzero initializer prefix",
+        "reason": "Actual normal classifier results include 6..17; a six-element owner omits observed reads."
+      },
+      {
+        "model": "Twenty-four bytes inferred from next root 66ea0",
+        "reason": "A next object bounds a gap but does not prove capacity, and it still omits index 255."
+      },
+      {
+        "model": "Flat 256-byte array copied from the original image",
+        "reason": "Overlaps switch records, three already-owned animation programs and four cells of the existing relocated pointer table; copying pointer bytes would lose their identities and relocation behavior."
+      },
+      {
+        "model": "Constant 16 for the exceptional case",
+        "reason": "Native cases with pointer high byte 32 or 127 spawn kinds 32 or 127 instead."
+      },
+      {
+        "model": "Second pointer variable instead of the array",
+        "reason": "The unchanged caller emits an indexed absolute byte read, so a pointer-cell definition is the wrong ABI."
+      }
+    ],
+    "possible_correction": "After pk2, a reader may use a bounded normal-byte owner and the existing pointer-owner byte view for classifier 255. This changes a packaged body or its data view and requires the integrator scope decision. No such game-source correction is applied here.",
+    "scope_decision": "Keep the 27 pk2 bodies untouched unless the integrator answers the pending clarification otherwise."
+  },
+  "psx_type_scope": "FXPCamPath corroborates a 16-byte XYZ/fourth-DWORD record. Other new record layouts are measured PC physical views; no PSX-to-PC function or original struct-name identity is inferred.",
+  "interval_scope": "Record and interpreter footprints plus complete fresh compiled storage. Compiler alignment, neighbouring roots and unique contents are kept distinct from original object capacity.",
+  "runtime_scope": "Only finite native functions in synthetic Unicorn mappings. No original host launch, game run or display changes."
+}

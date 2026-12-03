@@ -1,0 +1,323 @@
+[
+  {
+    "symbol": "_g_panel_prefix_6ffc0",
+    "source": "src/eng1/status_panel_32b10.c",
+    "before": "title_0c3f0(g_panel_prefix_6ffc0, g_panel_file_4da18, buffer, 0x21000);",
+    "after": "title_0c3f0(\"\", g_panel_file_4da18, buffer, 0x21000);",
+    "evidence": "ENG1 RVA 0x32b93 supplies the fixed empty prefix to RVA 0x32b98. evidence/resource_empty_literal.json and the verified d1 round2 status_panel_32b10.c use this pooled empty literal. F1 drop 04 names the d1 package dependency."
+  },
+  {
+    "symbol": "_g_actor_worklist_71b20",
+    "source": "src/eng1/actor_unit_282e0.cpp",
+    "before": "extern long g_actor_worklist_71b20[];",
+    "after": "#include \"actor_pipeline_storage_views.h\"",
+    "evidence": "ENG1 0x2a170, 0x2a18c and 0x2a1c8 reference RVA 0x71b20. src/eng1/actor_pipeline_storage_views.h exposes the same canonical dword storage at 0x71440 + 0x6e0."
+  },
+  {
+    "symbol": "_g_5e120",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "extern signed char g_5e120[4];",
+    "after": "#include \"grid_query_20d30.h\"\n#define g_5e120 ((signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[20])",
+    "owner": {
+      "source": "src/eng1/grid_query_data.c",
+      "view": "0x0f050301UL",
+      "defined": "signed char g_5e120[4]"
+    },
+    "evidence": "ENG1 0x4e1c reads signed BYTE table RVA 0x5e120. The selected grid_query_data.c already supplies bytes 01 03 05 0f at offset 0x50 of the prefix. u5 round2 findings and native_owner_witnesses confirm the separate four-byte object's extent."
+  },
+  {
+    "symbol": "_g_pipeline_word_71c5c",
+    "source": "src/eng1/mesh_unit_2e3b0.c",
+    "before": "extern short g_pipeline_word_71c5c;\nextern short g_pipeline_word_71bc4;\nextern unsigned long g_pipeline_dword_71840;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_pipeline_word_71c5c (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x81c / 2])\n#define g_pipeline_word_71bc4 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x784 / 2])\n#define g_pipeline_dword_71840 (g_actor_pipeline_storage_71440.dword_cells[0x400 / 4])",
+    "evidence": "ENG1 0x2ff98 and 0x2ffa7 compare and write the signed 0x71c5c word. Its paired 0x2ffad and 0x2ffbd access the same aggregate's upper word and count. actor_pipeline_storage_views.h and evidence/eng1_actor_pipeline_storage.json define the three original storage offsets."
+  },
+  {
+    "symbol": "_g_pipeline_word_71c5c",
+    "source": "src/eng1/player_modes_remaining.c",
+    "before": "extern short g_pipeline_word_71bc4, g_pipeline_word_71c5c;",
+    "after": "#define g_pipeline_word_71c5c (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x81c / 2])\n#define g_pipeline_word_71bc4 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x784 / 2])",
+    "evidence": "The audited link names two consumers. Preserve the signed WORD tests in the second consumer while referring to the established 0x71440 backing."
+  },
+  {
+    "symbol": "_g_eng1_control_70f0c",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern unsigned short g_eng1_control_70f0c;",
+    "after": "#define g_eng1_control_70f0c g_eng1_input_word_70f0c",
+    "evidence": "ENG1 0x3ca52 reads the WORD at 0x70f0c. The selected g_eng1_actor_control_state_70ed8 already owns it through word 26 in actor_control_state.h and the independent forest_level_update_3ca50.c view."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_7183c",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern short g_eng1_setup_word_7183c;",
+    "after": "#define g_eng1_setup_word_7183c (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x3fc / 2])",
+    "evidence": "ENG1 0x3ca67 and 0x3ca71 write this signed WORD and 0x2698f reads it. setup_shared_state.h identifies the original pipeline view at 0x7183c."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_7183c",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern short g_eng1_setup_word_7183c;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_eng1_setup_word_7183c (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x3fc / 2])",
+    "evidence": "ENG1 0x37585 stores the identical WORD in the selected pipeline backing. The link audit identifies this as the other selected consumer."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_7183c",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern Bounds g_actor_pipeline_storage_71440;",
+    "after": "extern ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;",
+    "evidence": "The original base at 0x71440 supplies the bounds prefix as well as interior WORD 0x7183c. The new view preserves the existing prefix pointer through the selected aggregate type."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_7183c",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "eng1_2a710(&g_actor_pipeline_storage_71440, p)",
+    "after": "eng1_2a710((Bounds *)(void *)&g_actor_pipeline_storage_71440, p)",
+    "count": 2,
+    "evidence": "Two existing bounds calls pass the same original 0x71440 base address."
+  },
+  {
+    "symbol": "_g_5cee0",
+    "source": "src/eng1/render_unit_30010.cpp",
+    "before": "extern TitleRecord g_5cee0[];",
+    "after": "#include \"../shared/resource_record.h\"\nextern ActorResource g_actor_resources[81];\ntypedef char title_resource_stride[(sizeof(TitleRecord) == sizeof(ActorResource)) ? 1 : -1];\n#define g_5cee0 ((TitleRecord *)(void *)g_actor_resources)",
+    "evidence": "Native RVA 0x5cee0 is the mutable 81-row table at stride 20 proven by lane d3 and evidence/resource_writer_layout.json. src/shared/resource_data.c already provides the initialized table. The first raster-side read offset 84 is row 4, WORD +4, the shared entry count."
+  },
+  {
+    "symbol": "_g_5cee0",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "extern TitleRecord g_5cee0[18];",
+    "after": "#include \"../shared/resource_record.h\"\nextern ActorResource g_actor_resources[81];\ntypedef char title_resource_stride[(sizeof(TitleRecord) == sizeof(ActorResource)) ? 1 : -1];\n#define g_5cee0 ((TitleRecord *)(void *)g_actor_resources)",
+    "evidence": "The other selected consumer uses WORD count at +4, data pointer at +12 and state at +16 of the same original 20-byte rows. Use the same canonical storage address."
+  },
+  {
+    "symbol": "_g_sine_table_70f34",
+    "source": "src/eng1/render_unit_30010.cpp",
+    "before": "extern short *g_sine_table_70f34;",
+    "after": "#define g_sine_table_70f34 ((short *)g_engine_interface.data_014)",
+    "evidence": "ENG1's copied host table starts at 0x70f20. The reached pointer at 0x70f34 is word 5, +0x014, and the same rendering unit already uses this field. The host fills it with the canonical 4,096 signed-Q12 entry owner."
+  },
+  {
+    "symbol": "_g_eng1_control_70ee6",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern unsigned short g_eng1_control_70ee6;",
+    "after": "#define g_eng1_control_70ee6 (g_eng1_actor_control_state_70ed8.words[7])",
+    "evidence": "ENG1 0x3cd64 and 0x3cd82 read the WORD at 0x70ee6. It is the same control backing used by the adjacent branches, at 0x70ed8 + 0xe."
+  },
+  {
+    "symbol": "_g_eng1_control_70ee6",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern unsigned short g_eng1_control_70efc;",
+    "after": "#define g_eng1_control_70efc (g_eng1_actor_control_state_70ed8.words[18])",
+    "evidence": "The audited source's paired WORD selector is 0x70ed8 + 0x24, within the same measured backing."
+  },
+  {
+    "symbol": "_g_level_profiles_5df08",
+    "source": "src/eng1/actor_pipeline_255f0.cpp",
+    "before": "#include \"actor_pipeline_storage.h\"\n/* Explicit typed views",
+    "after": "#include \"actor_pipeline_storage.h\"\n#include \"data_layouts.h\"\n/* Explicit typed views",
+    "evidence": "src/eng1/frame_data.c owns the 28-byte profile records through the typed view in data_layouts.h."
+  },
+  {
+    "symbol": "_g_level_profiles_5df08",
+    "source": "src/eng1/actor_pipeline_255f0.cpp",
+    "before": "g_level_profiles_5df08[(char)g_engine_interface.context_004->unknown_000[0]].wrap_x",
+    "after": "eng1_profile_rows_5df08[(char)g_engine_interface.context_004->unknown_000[0]].prefix_000_00b[3]",
+    "evidence": "ENG1 instruction 0x25f70 reads byte +3 of a profile row with stride 28. The observed forest read was offset 87, row 3 plus 3."
+  },
+  {
+    "symbol": "_eng1_target_31330",
+    "source": "src/eng1/level_loading.c",
+    "before": "eng1_target_31330((void *)&g_frame_owner_list_73490);",
+    "after": "eng1_target_31330((void *)(unsigned long)g_frame_owner_list_73490);",
+    "evidence": "ENG1 0x3b06 loads the live head DWORD, 0x3b0b pushes the value, and 0x3b18 calls 0x31330. The canonical callee tests that argument directly against the all-ones sentinel and walks it as an actor pointer. Passing the address of the owner cell is a source defect."
+  },
+  {
+    "symbol": "_eng1_frame_target_036c40",
+    "source": "src/eng1/frame_data.c",
+    "before": "extern unsigned char eng1_frame_target_036c40[];",
+    "after": "extern void __cdecl eng1_36c40(void);",
+    "evidence": "Native profile record 5 stores the executable address of 0x36c40 at 0x5dfa0. Ledger row eng1.36c40 selects the existing zero-argument provider from player_unit_36030.c. The corrected execute trap confirms mesh traversal as the caller."
+  },
+  {
+    "symbol": "_eng1_frame_target_036c40",
+    "source": "src/eng1/frame_data.c",
+    "before": "&eng1_frame_target_036c40[0]",
+    "after": "(void *)eng1_36c40",
+    "evidence": "Store the verified callback address in the copied profile entry consumed as a function by mesh_traversal.c."
+  },
+  {
+    "symbol": "_g_eng1_setup_dword_717b4",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern long g_eng1_setup_dword_717b4;",
+    "after": "#define g_eng1_setup_dword_717b4 (*(long *)&g_actor_pipeline_storage_71440.dword_cells[0x374 / 4])",
+    "evidence": "The level-9 player setup writes the camera accumulator owned by the pipeline aggregate at 0x71440 + 0x374. setup_shared_state.h and camera_smoothing_26730.c use the same DWORD."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_71a12",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern short g_eng1_setup_word_71848;\nextern short g_eng1_setup_word_718e0;\nextern short g_eng1_setup_word_71a12;",
+    "after": "#define g_eng1_setup_word_71848 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x408 / 2])\n#define g_eng1_setup_word_718e0 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])\n#define g_eng1_setup_word_71a12 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x5d2 / 2])",
+    "evidence": "Native level-9 setup writes the measured WORD cells, starting at 0x3758c for 0x71a12. The canonical views are documented in setup_shared_state.h at offsets 0x408, 0x4a0 and 0x5d2 from 0x71440."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_71a14",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern short g_eng1_setup_word_71a14;",
+    "after": "#define g_eng1_setup_word_71a14 (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x5d4 / 2])",
+    "evidence": "Native level-9 player setup writes the adjacent WORD at RVA 0x71a14. setup_shared_state.h documents the same pipeline backing offset, 0x5d4."
+  },
+  {
+    "symbol": "_g_eng1_control_70efe",
+    "source": "src/eng1/control_unit_2c030.c",
+    "before": "extern unsigned short g_eng1_control_70efe;",
+    "after": "#include \"actor_control_state.h\"\n#define g_eng1_control_70efe (g_eng1_actor_control_state_70ed8.words[19])",
+    "evidence": "F1 followup3/control_span_dependency.json identifies the existing 56-byte owner at 0x70ed8 and the exact native WORD offset. The initializer and update already use this backing. No independent scalar."
+  },
+  {
+    "symbol": "_g_eng1_control_70f0c",
+    "source": "src/eng1/control_unit_2c030.c",
+    "before": "extern unsigned short g_eng1_control_70f0c;",
+    "after": "#define g_eng1_control_70f0c g_eng1_input_word_70f0c",
+    "evidence": "F1 followup3/control_span_dependency.json identifies the existing 56-byte owner at 0x70ed8 and the exact native WORD offset. The initializer and update already use this backing. No independent scalar."
+  },
+  {
+    "symbol": "_g_eng1_control_70efe",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern unsigned short g_eng1_control_70efe;",
+    "after": "#define g_eng1_control_70efe (g_eng1_actor_control_state_70ed8.words[19])",
+    "evidence": "F1 followup3/control_span_dependency.json identifies the existing 56-byte owner at 0x70ed8 and the exact native WORD offset. The initializer and update already use this backing. No independent scalar."
+  },
+  {
+    "symbol": "_g_level_actors_6fe78",
+    "source": "src/eng1/actor_handlers_mid.c",
+    "before": "extern long g_level_actors_6fe78[];",
+    "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
+    "evidence": "F1 package 15 establishes count and first pointer at native 0x6fe78 and 0x6fe7c, inside the existing 70-byte spatial prefix at 0x6fe60. Preserve the shared physical address in the MSVC x86 diagnostic. No independent or enlarged allocation."
+  },
+  {
+    "symbol": "_g_level_actors_6fe78",
+    "source": "src/eng1/status_panel_32b10.c",
+    "before": "extern long g_level_actors_6fe78[];",
+    "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
+    "evidence": "F1 package 15 establishes count and first pointer at native 0x6fe78 and 0x6fe7c, inside the existing 70-byte spatial prefix at 0x6fe60. Preserve the shared physical address in the MSVC x86 diagnostic. No independent or enlarged allocation."
+  },
+  {
+    "symbol": "_g_level_actors_6fe78",
+    "source": "src/eng1/player_unit_36030.c",
+    "before": "extern long g_level_actors_6fe78[];",
+    "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
+    "evidence": "F1 package 15 establishes count and first pointer at native 0x6fe78 and 0x6fe7c, inside the existing 70-byte spatial prefix at 0x6fe60. Preserve the shared physical address in the MSVC x86 diagnostic. No independent or enlarged allocation."
+  },
+  {
+    "symbol": "_g_level_actors_6fe78",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern long g_level_actors_6fe78[];",
+    "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
+    "evidence": "F1 package 15 establishes count and first pointer at native 0x6fe78 and 0x6fe7c, inside the existing 70-byte spatial prefix at 0x6fe60. Preserve the shared physical address in the MSVC x86 diagnostic. No independent or enlarged allocation."
+  },
+  {
+    "symbol": "_g_level_actors_6fe78",
+    "source": "src/eng1/initial_spatial_roots.c",
+    "before": "Eng1SpatialType10 g_eng1_spatial_types_06fe60[7] = {",
+    "after": "__declspec(align(4)) Eng1SpatialType10 g_eng1_spatial_types_06fe60[7] = {",
+    "evidence": "The x86 diagnostic DWORD view starts at +0x18 of the native DWORD-aligned base 0x6fe60. Maintain the known alignment without changing the existing object size or contents."
+  },
+  {
+    "symbol": "_g_70c64",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "extern int g_70c64;",
+    "after": "extern long g_render_transform_70c60[8];\n#define g_70c64 (g_render_transform_70c60[1])",
+    "evidence": "Native ENG1 0x58ee reads the DWORD at 0x70c64, +4 from the 32-byte transform owner in camera_storage.c. camera.c writes word 1 and the F1 render overlay already reads it through that same owner."
+  },
+  {
+    "symbol": "_g_5e128",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "extern signed char g_5e128[];",
+    "after": "extern signed char g_actor_link_map[16];\n#define g_5e128 g_actor_link_map",
+    "evidence": "ENG1 at 0x40b7 and 0x4707 reads the 16-byte map at RVA 0x5e128. F1 split the 104-byte diagnostic coefficient view into five 16-byte records plus independent owners. The canonical g_actor_link_map owns the measured bytes. Use that owner for both sprite and shadow emitters."
+  },
+  {
+    "symbol": "_g_5e128",
+    "source": "src/eng1/render_unit_30010.cpp",
+    "before": "extern signed char g_5e128[];",
+    "after": "extern signed char g_actor_link_map[16];\n#define g_5e128 g_actor_link_map",
+    "evidence": "ENG1 at 0x40b7 and 0x4707 reads the 16-byte map at RVA 0x5e128. F1 split the 104-byte diagnostic coefficient view into five 16-byte records plus independent owners. The canonical g_actor_link_map owns the measured bytes. Use that owner for both sprite and shadow emitters."
+  },
+  {
+    "symbol": "_g_frame_config_5df08",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "typedef struct Eng1Level {\n    unsigned char unknown_00[6];\n    unsigned short prim_06;\n    unsigned char unknown_08[0x1c - 8];\n} Eng1Level;\nextern Eng1Level g_frame_config_5df08[];",
+    "after": "#include \"data_layouts.h\"",
+    "evidence": "ENG1 0x5600 uses the 28-byte level records at 0x5df08. Canonical frame_data.c owns the twelve initialized records as eng1_profile_rows_5df08. See evidence/eng1_data_evidence_manifest.json."
+  },
+  {
+    "symbol": "_g_frame_config_5df08",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "        g_frame_global_73484 = (TitlePrim *)g_frame_owner_70c80 + g_frame_config_5df08[(signed char)g_engine_interface.context_004->unknown_000[0]].prim_06;\n    else",
+    "after": "    {\n        const unsigned char *prefix = eng1_profile_rows_5df08[(signed char)g_engine_interface.context_004->unknown_000[0]].prefix_000_00b;\n        unsigned short start = (unsigned short)(prefix[6] | (prefix[7] << 8));\n        g_frame_global_73484 = (TitlePrim *)g_frame_owner_70c80 + start;\n    }\n    else",
+    "evidence": "Training trapped a WORD load at 0x5df08 + (1 * 28) + 6 in dispatch_local_05600. Row +6 is the primitive-pool start, initialized in the same canonical row. The same field is already used by the bootstrap."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_718e0",
+    "source": "src/eng1/actor_effects_0ef10.c",
+    "before": "extern unsigned short g_eng1_setup_word_718e0;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_eng1_setup_word_718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
+    "evidence": "RVA 0x718e0 is exactly 0x4a0 bytes into the already selected 0x71440 pipeline owner. Published views setup_shared_state.h and callback_storage_views.h both reference that native WORD. Preserve each declaration signedness."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_718e0",
+    "source": "src/eng1/actor_handlers_high.c",
+    "before": "extern unsigned short g_eng1_setup_word_718e0;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_eng1_setup_word_718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
+    "evidence": "RVA 0x718e0 is exactly 0x4a0 bytes into the already selected 0x71440 pipeline owner. Published views setup_shared_state.h and callback_storage_views.h both reference that native WORD. Preserve each declaration signedness."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_718e0",
+    "source": "src/eng1/level_actors_0c730.c",
+    "before": "extern unsigned short g_eng1_setup_word_718e0;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_eng1_setup_word_718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
+    "evidence": "RVA 0x718e0 is exactly 0x4a0 bytes into the already selected 0x71440 pipeline owner. Published views setup_shared_state.h and callback_storage_views.h both reference that native WORD. Preserve each declaration signedness."
+  },
+  {
+    "symbol": "_g_eng1_setup_word_718e0",
+    "source": "src/eng1/mode_handlers_16840.cpp",
+    "before": "extern unsigned short g_eng1_setup_word_718e0;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define g_eng1_setup_word_718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
+    "evidence": "RVA 0x718e0 is exactly 0x4a0 bytes into the already selected 0x71440 pipeline owner. Published views setup_shared_state.h and callback_storage_views.h both reference that native WORD. Preserve each declaration signedness."
+  },
+  {
+    "symbol": "_eng1_native_cell_0718e0",
+    "source": "src/eng1/spatial_effects.c",
+    "before": "extern unsigned short eng1_native_cell_0718e0;",
+    "after": "#include \"actor_pipeline_storage.h\"\n#define eng1_native_cell_0718e0 (g_actor_pipeline_storage_71440.word_cells[0x4a0 / 2])",
+    "evidence": "RVA 0x718e0 is exactly 0x4a0 bytes into the already selected 0x71440 pipeline owner. Published views setup_shared_state.h and callback_storage_views.h both reference that native WORD. Preserve each declaration signedness."
+  },
+  {
+    "symbol": "_g_eng1_control_actor_70eec",
+    "source": "src/eng1/player_scene_3a040.c",
+    "before": "extern Actor *g_eng1_control_actor_70eec;",
+    "after": "#include \"actor_control_state.h\"\n#define g_eng1_control_actor_70eec (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])",
+    "evidence": "ENG1 0x70eec is byte +0x14 in the existing actor-control state at 0x70ed8. Canonical actor_initializer_2cc50.c clears dwords[5]; the original platform handler writes the actor pointer to the same address."
+  },
+  {
+    "symbol": "_g_eng1_control_actor_70eec",
+    "source": "src/eng1/control_unit_2c030.c",
+    "before": "extern Actor *g_eng1_control_actor_70eec;",
+    "after": "#include \"actor_control_state.h\"\n#define g_eng1_control_actor_70eec (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])",
+    "evidence": "ENG1 0x70eec is byte +0x14 in the existing actor-control state at 0x70ed8. Canonical actor_initializer_2cc50.c clears dwords[5]; the original platform handler writes the actor pointer to the same address."
+  },
+  {
+    "symbol": "_g_6ee78",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "static int g_6ee78;",
+    "after": "extern unsigned long g_frame_upload_cursor_6ee78;\n#define g_6ee78 g_frame_upload_cursor_6ee78",
+    "evidence": "Original ENG1 04cac and 0502c access RVA 0x6ee78; canonical level_loading.c resets the same cell. This diagnostic reuses the measured g_frame_upload_cursor_6ee78 owner."
+  },
+  {
+    "symbol": "_g_6ee7c",
+    "source": "src/eng1/sprite_unit_03cd0.c",
+    "before": "static int g_6ee7c;",
+    "after": "extern unsigned long g_frame_upload_pending_6ee7c;\n#define g_6ee7c g_frame_upload_pending_6ee7c",
+    "evidence": "Original ENG1 04cb3 and 05022 access RVA 0x6ee7c; canonical level_loading.c resets the same cell. This diagnostic reuses the measured g_frame_upload_pending_6ee7c owner."
+  }
+]

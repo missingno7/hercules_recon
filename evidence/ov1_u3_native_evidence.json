@@ -1,0 +1,165 @@
+{
+  "scope": "Evidence-backed typed source storage. No function matching status, historical declaration identity, original allocation end or complete runtime claim.",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "objects": [
+    {
+      "symbol": "_g_damage_table_55348",
+      "rva": "0x55348",
+      "size": 136,
+      "compiled_type_size": 136,
+      "section": 2,
+      "section_offset_or_common_extent": 0
+    },
+    {
+      "symbol": "_g_eng1_dirs_54c78",
+      "rva": "0x54c78",
+      "size": 32,
+      "compiled_type_size": 32,
+      "section": 2,
+      "section_offset_or_common_extent": 0
+    },
+    {
+      "symbol": "_g_eng1_rows_54c98",
+      "rva": "0x54c98",
+      "size": 200,
+      "compiled_type_size": 200,
+      "section": 2,
+      "section_offset_or_common_extent": 32
+    },
+    {
+      "symbol": "_g_eng1_rows_54d60",
+      "rva": "0x54d60",
+      "size": 60,
+      "compiled_type_size": 60,
+      "section": 2,
+      "section_offset_or_common_extent": 232
+    },
+    {
+      "symbol": "_g_eng1_weapon_velocity_55448",
+      "rva": "0x55448",
+      "size": 48,
+      "compiled_type_size": 48,
+      "section": 2,
+      "section_offset_or_common_extent": 0
+    },
+    {
+      "symbol": "_g_eng1_weapon_entries_55548",
+      "rva": "0x55548",
+      "size": 336,
+      "compiled_type_size": 336,
+      "section": 2,
+      "section_offset_or_common_extent": 0
+    },
+    {
+      "symbol": "_g_eng1_weapon_trail_entries_55698",
+      "rva": "0x55698",
+      "size": 1408,
+      "compiled_type_size": 1408,
+      "section": 2,
+      "section_offset_or_common_extent": 336
+    },
+    {
+      "symbol": "_g_eng1_weapon_trails_55c18",
+      "rva": "0x55c18",
+      "size": 16,
+      "compiled_type_size": 16,
+      "section": 2,
+      "section_offset_or_common_extent": 1744
+    },
+    {
+      "symbol": "_g_71ee0",
+      "rva": "0x71ee0",
+      "size": 240,
+      "compiled_type_size": 240,
+      "section": 0,
+      "section_offset_or_common_extent": 240
+    },
+    {
+      "symbol": "_g_eng1_weapon_angle_71fd0",
+      "rva": "0x71fd0",
+      "size": 2,
+      "compiled_type_size": 2,
+      "section": 0,
+      "section_offset_or_common_extent": 2
+    },
+    {
+      "symbol": "_g_eng1_weapon_trail_71fd2",
+      "rva": "0x71fd2",
+      "size": 2,
+      "compiled_type_size": 2,
+      "section": 0,
+      "section_offset_or_common_extent": 2
+    },
+    {
+      "symbol": "_g_eng1_weapon_angles_71fe0",
+      "rva": "0x71fe0",
+      "size": 40,
+      "compiled_type_size": 40,
+      "section": 0,
+      "section_offset_or_common_extent": 40
+    }
+  ],
+  "native_witnesses": [
+    {
+      "rva": "0x26700",
+      "scope": "Original attach_entries stores its argument at actor +5c, reads WORD +0e with stride 16 until ffff, and stores the count at +36. Beam argument 55548 reads 21 records through 55698 exclusive: twenty live entries plus the complete terminal record."
+    },
+    {
+      "rva": "0x1a4fc",
+      "scope": "Native beam initializer passes 55548 to the real 26700 helper; count is 20, reduced to 17 only outside level 9 when camera offset exceeds -80."
+    },
+    {
+      "rva": "0x1a523",
+      "scope": "Native EDI=71fe0, ECX=10, REP STOSD writes 40 bytes. The angle history is therefore twenty WORDs."
+    },
+    {
+      "rva": "0x1a528",
+      "scope": "Native cursor starts 71ee6, stores WORDs at -6/0/-4/+2/-2/+4, advances 12 and loops while cursor<71fd6. The complete filled prefix is twenty 12-byte six-WORD bounds: 71ee0..71fd0."
+    },
+    {
+      "rva": "0x1a514",
+      "scope": "WORD store at 71fd2 initializes the ring index; native 1a652 increments WORD and 1a661 masks WORD with 3. Native 1a542 and 1a5c9 write/read a separate WORD at 71fd0."
+    },
+    {
+      "rva": "0x1a648",
+      "scope": "Native ring selector indexes four relocated DWORD pointers at 55c18. The four targets are 55698,557f8,55958,55ab8, spaced 352 bytes (22 complete 16-byte initialized records). The last span ends exactly at the pointer array."
+    },
+    {
+      "rva": "0x18e0b",
+      "scope": "Damage DWORDs read at 55348 with difficulty*32 and low-three-bit hit index*4. Three real health rows occupy 96 bytes. Difficulty 3 reads the same bytes as the WORD rates beginning +96."
+    },
+    {
+      "rva": "0x1a74f",
+      "scope": "Native beam update reads WORD rates at 553a8 + 2*i, with count from the real 20-entry list. The one combined owner covers 96 damage bytes plus 40 rate bytes, preserving overlap without a second symbol."
+    },
+    {
+      "rva": "0x18113",
+      "scope": "Coarse aim records have ten-byte stride; state entry selects first or index 5. Six actual angle bytes 0,8,16,24,32,40 map to velocity pairs at even element indices 0..10."
+    },
+    {
+      "rva": "0x181e4",
+      "scope": "Fine aim records have ten-byte stride, first/opposite initial entries 0/19, WORD fields at +0/+2/+4/+6/+8. Twenty rows end at coarse root 54d60."
+    }
+  ],
+  "layout_neighbors": {
+    "fine_aim": "previous direction table at 54c78; fine at 54c98; coarse at 54d60; coarse end54d9c; known motion owner begins54da0.",
+    "damage": "combined measured prefix ends553d0; unread bytes553d0..553e8 remain unowned; independent accepted mask owner begins553e8.",
+    "velocity": "end55478 equals the existing configuration WORD owner start.",
+    "entries": "start55548 follows the independent WORD-program root55538; sentinel ends55698; four trail spans end55c18; pointer array ends55c28, the next existing named root.",
+    "zero_storage": "bounds end71fd0 is the angle cell; ring ends71fd4; gap71fd4..71fe0 has no new owner; angle history ends72008, an existing independent setup DWORD."
+  },
+  "secondary_types": {
+    "path": "evidence/psx_ov10_sym_types_2026_11_25.h",
+    "sha256": "7aec2eeed0f4b6defb371046661bc7ddde99046f339420791e5e55f70bb1d908",
+    "scope": "NStype/SPtype WORD Frame/SubFrame, Class/pCtrl DWORDs, Shadow +5c and Atable +64 pointers, direction BYTEs and acting LONG fields corroborate the physical PC producer/consumer views. No PSX array count or object size is transferred without PC evidence."
+  },
+  "verification": {
+    "initialized_bytes": 2236,
+    "loader_zero_bytes": 284,
+    "fresh_full_contribution_placements": "owner_receipt.json",
+    "native_read_fill_receipt": "extent_receipt.json",
+    "one_name_check": "consistency.json",
+    "natural_link": "closure.json"
+  }
+}

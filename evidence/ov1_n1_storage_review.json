@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Two independent observed loader-zero DWORD cells; no adjacent capacity claimed.",
+  "owners": [
+    {
+      "source": "src/eng1/probe_pickup_storage.c",
+      "symbol": "_g_spawn_argument_72198",
+      "source_sha256": "368f609f8a49b531c33a7a5534ad809ee1e37f7c35afc6088f595c996ccc23c2",
+      "evidence": "ENG1 0x72198 in .data virtual tail (RVA 4d000, raw 21800, virtual 27658). Native 129ec writes DWORD, 12a3a reads low WORD, 12a47 reloads DWORD.",
+      "size": 4,
+      "storage": "loader-zero",
+      "rva": "0x72198",
+      "native_rvas": [
+        "0x129ec",
+        "0x12a3a",
+        "0x12a47"
+      ]
+    },
+    {
+      "source": "src/eng1/probe_render_storage.c",
+      "symbol": "_g_70c44",
+      "source_sha256": "a8cc876d2b55165f88e0e5ffbd2b80492fdbf7d887897a743df0e0c8261bebc8",
+      "evidence": "ENG1 .data 0x70c44 loader-zero within RVA 4d000 raw size 21800 virtual 27658. Original DWORD reset at 31554, reloads at 31a97 and 31bcb, updates at 31bb2 and 31d1f.",
+      "size": 4,
+      "storage": "loader-zero",
+      "rva": "0x70c44",
+      "native_rvas": [
+        "0x31554",
+        "0x31a97",
+        "0x31bb2",
+        "0x31bcb",
+        "0x31d1f"
+      ]
+    }
+  ]
+}

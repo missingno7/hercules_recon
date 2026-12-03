@@ -1,0 +1,62 @@
+[
+  {
+    "symbol": "_g_eng1_attachments_66a20",
+    "rva": "0x66a20",
+    "size": 304,
+    "source": "src/eng1/high_actor_attachment_66a20_data.c",
+    "ctype": "Eng1AttachmentRecord",
+    "count": 19,
+    "evidence": "ENG1 66a20: eighteen writable attachment records and the full sentinel record. Native 26700 advances 16 bytes and tests WORD +14; 40b40 writes only the first eighteen records. Independent next root 66b50.",
+    "source_sha256": "b92f58c30a84b13e00a0400dee3a7e24eb38144a2269974c3cfa241131b5ef32",
+    "native_sha256": "9c0b2f1815ce83df4f47853f33b0e5bad620541be4724aa4a6d74dc88ae67b0f",
+    "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred."
+  },
+  {
+    "symbol": "_g_eng1_program_670a8",
+    "rva": "0x670a8",
+    "size": 20,
+    "source": "src/eng1/high_actor_program_670a8_data.c",
+    "ctype": "short",
+    "count": 10,
+    "evidence": "ENG1 670a8: delay WORD, 7 frame WORDs and all native trailing -1 loop entries. The repeated -1 values are initialized payload, not fabricated alignment. Four following zero bytes are excluded.",
+    "source_sha256": "7f591f3b335d3a252a45e24b3cb92f99b882959aa7d493abb95d167a07b79749",
+    "native_sha256": "a36972e2c7e039d123808c2ef5dc5c50e2553d68283c4d33150c8a51247e2c64",
+    "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred."
+  },
+  {
+    "symbol": "_g_eng1_program_670c0",
+    "rva": "0x670c0",
+    "size": 20,
+    "source": "src/eng1/high_actor_program_670c0_data.c",
+    "ctype": "short",
+    "count": 10,
+    "evidence": "ENG1 670c0: delay WORD, 6 frame WORDs and all native trailing -1 loop entries. The repeated -1 values are initialized payload, not fabricated alignment. Four following zero bytes are excluded.",
+    "source_sha256": "c2e358a089cff8e501a9a0cbe423815f84f6221fb01a14617d6cbc1491fce92d",
+    "native_sha256": "0776fea107c64d011b168db72140e085d04df8398839ab0190b0f48ad48eac55",
+    "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred."
+  },
+  {
+    "symbol": "_g_eng1_animation_rows_69388",
+    "rva": "0x69388",
+    "size": 96,
+    "source": "src/eng1/vortex_ambient_frames_69388_data.c",
+    "ctype": "AmbientFrameRow",
+    "count": 6,
+    "evidence": "ENG1 69388: six sixteen-byte frame/transition records. Initializer 46230 selects row zero; 46320 selects only indices 0..5 with random_limit(6) and reads offsets 0/4/8/12. Independent palette root 693e8 begins at the exclusive end.",
+    "source_sha256": "1189fc9c3da1a15e8890ac55ff7cbcbc66982b7b73ee0cc2fcd263323b3ec666",
+    "native_sha256": "6d9d74ccc1b9eaab47495a694bb473d78bd203ca3141ad89f77f5f14448e300e",
+    "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred."
+  },
+  {
+    "symbol": "_g_eng1_path_696e8",
+    "rva": "0x696e8",
+    "size": 368,
+    "source": "src/eng1/vortex_path_696e8_data.c",
+    "ctype": "Entry16",
+    "count": 23,
+    "evidence": "ENG1 696e8: twenty path points in rows 2..21, with three native guard rows. 44720 passes limit 20 to 44740; 44740 writes rows 1 and 22, and 45010 reads through row 22. All original writable guard fields are retained.",
+    "source_sha256": "1cd3c5158f20fa09393f08b047d89622a3b211cb40fbfa00ac0c02efefd1d56e",
+    "native_sha256": "107b4cc27f6bba08497bee28cca24e976427f7ebc9e312e0e15697f60619a2ff",
+    "scope": "Complete typed compiled storage compared to the PC footprint; original allocation/type/TU identity is not inferred."
+  }
+]
