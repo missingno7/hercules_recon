@@ -14,7 +14,6 @@ from env import ROOT
 from coff import COFF
 from match import digest,compare,verify_toolchain,DEFAULT_TOOLCHAIN,ACCEPTED
 from macro_compare import declared_context_files
-from pe import PE
 
 
 def identity(value):
@@ -338,55 +337,7 @@ def _resolve_packet_context(entry,spec,state):
     return resolved_spec,baseline,provenance
 
 
-def _read_optional_json(path):
-    if path is None:
-        return None
-    path = Path(path)
-    if not path.is_absolute():
-        path = ROOT / path
-    return json.loads(path.read_text(encoding='utf-8-sig'))
-
-
-def _native_listing(target, rva, size):
-    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-    raw = PE(target).read_rva(rva, size)
-    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
-    instructions = list(decoder.disasm(raw, rva))
-    result = [dict(offset=f'{item.address-rva:#x}', bytes=bytes(item.bytes).hex(),
-                   instruction=item.mnemonic + (' ' + item.op_str if item.op_str else ''))
-              for item in instructions]
-    decoded = sum(item.size for item in instructions)
-    if decoded < len(raw):
-        result.append(dict(offset=f'{decoded:#x}', bytes=raw[decoded:].hex(),
-                           instruction='<undecoded tail; inline data may be present>'))
-    return result
-
-
-def _packet_examples(rows, kind, accepted, ledger_rows):
-    ledger_by_id={row.get('id'):row for row in ledger_rows}
-    examples = []
-    for row in rows:
-        obligation = row.get('obligation') or {}
-        if obligation.get('kind') != kind or row.get('status') not in accepted:
-            continue
-        ledger=ledger_by_id.get(row.get('id'))
-        if not ledger:
-            continue
-        source=ROOT/ledger.get('source','')
-        target=ROOT/ledger.get('target','')
-        if row.get('source_sha256') and (not source.is_file() or digest(source.read_bytes())!=row['source_sha256']):
-            continue
-        if row.get('target_sha256') and (not target.is_file() or digest(target.read_bytes())!=row['target_sha256']):
-            continue
-        examples.append(dict(id=row.get('id'), status=row.get('status'),
-                             evidence=ledger.get('proof', {}).get('scope'),
-                             first_divergence=obligation.get('first_divergence')))
-        if len(examples) == 2:
-            break
-    return examples
-
-
-def packet(region_id,more=False,funcdiff_path=None,examples_path=None):
+def packet(region_id,more=False):
     if not re.fullmatch(r'[a-z0-9_-]+',region_id):raise ValueError('Unsafe region name')
     catalog=read(ROOT/'evidence/region_index.json');entry=next(r for r in catalog['regions'] if r['id']==region_id)
     state=read(ROOT/'recovery.json');spec=read(ROOT/entry['spec'])
@@ -421,78 +372,7 @@ def packet(region_id,more=False,funcdiff_path=None,examples_path=None):
         progressive_references=entry.get('references',[]),model_policy='Luna xhigh normally; Sol high for unresolved explanation. See AGENTS.md.',
         baseline_source=baseline_resolution['resolved_baseline'],baseline_resolution=baseline_resolution,
         baseline_sha256=digest(base.encode()) if base is not None else None)
-    if more:
-        result['functions']=[dict(f,accepted_id=accepted.get((spec['target_sha256'],int(f['rva'],0)),{}).get('id')) for f in spec['functions']]
-        diagnostics=_read_optional_json(funcdiff_path)
-        example_report=_read_optional_json(examples_path) or diagnostics or {}
-        diagnostic_rows=diagnostics.get('rows',[]) if diagnostics else []
-        example_rows=example_report.get('rows',[]) if example_report else []
-        report_is_current=(diagnostics is not None and diagnostics.get('recovery_sha256')==digest((ROOT/'recovery.json').read_bytes()))
-        examples_current=(example_report is not None and
-            example_report.get('recovery_sha256')==digest((ROOT/'recovery.json').read_bytes()))
-        by_id={row.get('id'):row for row in diagnostic_rows if row.get('id')}
-        by_symbol={row.get('symbol'):row for row in diagnostic_rows if row.get('symbol')}
-        task_packets=[]
-        target=ROOT/spec['target']
-        target_current=target.is_file() and digest(target.read_bytes())==spec['target_sha256']
-        for function in spec['functions']:
-            if function['symbol'] not in unresolved:
-                continue
-            native_row=recorded.get((spec['target_sha256'],int(function['rva'],0)))
-            diff=(by_id.get(native_row.get('id')) if native_row else None) or by_symbol.get(function['symbol'])
-            current_diff=bool(report_is_current and diff and
-                (not diff.get('target_sha256') or diff.get('target_sha256')==spec['target_sha256']) and
-                (not diff.get('source_sha256') or not native_row or
-                 diff.get('source_sha256')==digest((ROOT/native_row['source']).read_bytes())))
-            obligation=(diff or {}).get('obligation') if current_diff else None
-            if obligation is None:
-                obligation=dict(schema_version=1,kind='unknown',instruction_equal=False,
-                    route='body_residue_review',basis='No current funcdiff obligation is attached.',
-                    first_divergence=None,decode_coverage={})
-            kind=obligation.get('kind','unknown')
-            examples=_packet_examples(example_rows,kind,ACCEPTED,state['functions']) if examples_current else []
-            raw_bindings=[]
-            raw_bindings.extend(dict(ref,origin='native_reference') for ref in function.get('references',[]))
-            raw_bindings.extend(dict(reloc,origin='candidate_coff_relocation')
-                                for reloc in (diff or {}).get('compiled_relocations',[]))
-            omissions=[]
-            if not current_diff:
-                omissions.append('No current, hash-matched funcdiff row; body residue and decode coverage are unknown.')
-            if not (diff or {}).get('referenced_types'):
-                omissions.append('No referenced native/source type slice is attached.')
-            if not function.get('references'):
-                omissions.append('No indexed native reference sites are attached.')
-            if not target_current:
-                omissions.append('Hash-pinned target image is absent or stale; target listing omitted.')
-                target_listing=[]
-            elif current_diff and diff.get('target_listing'):
-                target_listing=diff['target_listing']
-            else:
-                target_listing=_native_listing(target,int(function['rva'],0),int(function['size']))
-            if target_listing:
-                omissions.append('Target listing is linear and may include inline data or tables.')
-            from tu_artifacts import compact_task_packet, evidence_slice
-            bindings=[evidence_slice('native_and_candidate_references',raw_bindings,limit=8)] if raw_bindings else []
-            if bindings and bindings[0]['omitted']:
-                omissions.append(f'{bindings[0]["omitted"]} reference entries omitted; full-list SHA-256 {bindings[0]["all_entries_sha256"]}.')
-            raw_types=(diff or {}).get('referenced_types',[])
-            types=[evidence_slice('referenced_types',raw_types,limit=16)] if raw_types else []
-            task_packets.append(compact_task_packet(
-                task=dict(symbol=function['symbol'],recovery_id=native_row.get('id') if native_row else None,
-                          status=native_row.get('status') if native_row else 'unrecorded',
-                          source=native_row.get('source') if native_row else None,
-                          target=spec['target'],target_sha256=spec['target_sha256'],
-                          rva=function['rva'],size=function['size'],flags=spec.get('flags',[]),
-                          tu_artifact_key=(diff or {}).get('tu_artifact_key'),
-                          preprocessed_input_identity=(diff or {}).get('preprocessed_input_identity')),
-                target_listing=target_listing,
-                compact_diff=dict(classes=(diff or {}).get('classes',{}),
-                                  family=(diff or {}).get('family'),
-                                  first_real_difference=(diff or {}).get('first_real_difference')),
-                referenced_types=types,
-                bindings=bindings,first_obligation=obligation,
-                resolved_examples=examples,explicit_omissions=omissions))
-        result['task_packets']=task_packets
+    if more:result['functions']=[dict(f,accepted_id=accepted.get((spec['target_sha256'],int(f['rva'],0)),{}).get('id')) for f in spec['functions']]
     out=ROOT/'work/packets';out.mkdir(parents=True,exist_ok=True)
     path=out/(region_id+'-'+identity(result)[:16]+'.json')
     path.write_bytes((json.dumps(result,indent=2)+'\n').encode())
@@ -743,8 +623,6 @@ def matching_frontier(census_path,handoff_paths=(),ids=None,limit=8):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     q=sub.add_parser('packet');q.add_argument('region');q.add_argument('--more',action='store_true')
-    q.add_argument('--funcdiff',type=Path,help='current funcdiff JSON report for typed obligations')
-    q.add_argument('--resolved-examples',type=Path,help='hash-pinned funcdiff report supplying resolved analogues')
     f=sub.add_parser('matching-frontier',help='Emit current-hash-guarded matching candidates from explicit IDs/handoffs')
     f.add_argument('--census',type=Path,required=True);f.add_argument('--handoff',type=Path,action='append',default=[])
     f.add_argument('--ids',nargs='+');f.add_argument('--limit',type=int,default=8)
@@ -754,7 +632,7 @@ def main():
     c=sub.add_parser('check');c.add_argument('--meta',type=Path,required=True);c.add_argument('--spec',type=Path,required=True);c.add_argument('--baseline',type=Path,required=True);c.add_argument('--prior',type=Path,action='append',default=[])
     m=sub.add_parser('materialize');m.add_argument('--receipt',type=Path,required=True);m.add_argument('--baseline',type=Path,required=True);m.add_argument('--output',type=Path,required=True)
     a=parser.parse_args()
-    if a.command=='packet':packet(a.region,a.more,a.funcdiff,a.resolved_examples)
+    if a.command=='packet':packet(a.region,a.more)
     elif a.command=='matching-frontier':print(json.dumps(matching_frontier(a.census,a.handoff,a.ids,a.limit),indent=2))
     elif a.command=='record':record(a.spec,a.source,a.baseline,a.report,a.meta,a.parent)
     elif a.command=='check':check_reentry(read(a.meta),known_observations(a.prior),context_identity(read(a.spec),a.baseline.read_text()));print('New discriminator/context allowed; no proof or compilation cached.')

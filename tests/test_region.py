@@ -187,33 +187,6 @@ class RegionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Ambiguous recovery source ownership'):
                 packet('r')
 
-    def test_more_packet_emits_bounded_function_task_and_explicit_omissions(self):
-        scratch=Path(__file__).resolve().parents[1]/'work'
-        with tempfile.TemporaryDirectory(dir=scratch) as temp,patch('region.ROOT',Path(temp)), \
-             patch('region._native_listing',return_value=[dict(offset='0x0',bytes='c3',instruction='ret')]):
-            root=Path(temp)
-            def write(name,value):
-                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value))
-            write('toolchains/manifest.json',{})
-            target=root/'assets/target.dll';target.parent.mkdir(parents=True);target.write_bytes(b'\xc3')
-            target_hash=__import__('hashlib').sha256(target.read_bytes()).hexdigest()
-            source='src/unit.c';source_path=root/source;source_path.parent.mkdir(parents=True);source_path.write_text('void f(void) {}')
-            spec=dict(target='assets/target.dll',target_sha256=target_hash,
-                region=dict(id='r',ownership='inferred_region'),flags=['/O2'],source=source,
-                functions=[dict(symbol='_f',rva='0x1000',size=1,target_sha256=target_hash,references=[])])
-            write('evidence/spec.json',spec)
-            write('evidence/region_index.json',dict(regions=[dict(id='r',spec='evidence/spec.json',baseline=source)]))
-            write('recovery.json',dict(functions=[dict(id='f',symbol='_f',status='CODEGEN_SIMILAR',
-                target='assets/target.dll',target_sha256=target_hash,rva='0x1000',size=1,source=source)]))
-            with redirect_stdout(io.StringIO()):path=packet('r',more=True)
-            result=json.loads(path.read_text())
-            task=result['task_packets'][0]
-            self.assertEqual(task['first_obligation']['kind'],'unknown')
-            self.assertEqual(task['target_listing'][0]['instruction'],'ret')
-            self.assertLessEqual(task['task_token_estimate'],3000)
-            self.assertTrue(any('No current' in text for text in task['explicit_omissions']))
-            self.assertTrue(any('two resolved example' in text for text in task['explicit_omissions']))
-
     def test_packet_reports_split_current_units_without_reusing_receipts(self):
         scratch=Path(__file__).resolve().parents[1]/'work'
         with tempfile.TemporaryDirectory(dir=scratch) as temp,patch('region.ROOT',Path(temp)):

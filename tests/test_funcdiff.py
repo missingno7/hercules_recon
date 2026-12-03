@@ -7,7 +7,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from funcdiff import align_and_classify, _family, _first_real_difference
-from tu_artifacts import typed_obligation
 
 
 class FunctionDifferenceTests(unittest.TestCase):
@@ -62,10 +61,6 @@ class FunctionDifferenceTests(unittest.TestCase):
         )
         self.assertEqual(result["classes"], {"relocation-operand only": 1})
         self.assertIsNone(result["first_real_difference"])
-        obligation = typed_obligation(result)
-        self.assertEqual(obligation['kind'], 'reference-only')
-        self.assertEqual(obligation['first_divergence']['class'], 'relocation-operand only')
-        self.assertEqual(_family(result), 'reference-only')
 
     def test_relocation_byte_coverage_across_x86_operand_encodings(self):
         cases = [
@@ -93,35 +88,6 @@ class FunctionDifferenceTests(unittest.TestCase):
             "compiled_instruction": "mov edi, dword ptr [0]",
         }
         self.assertIsNone(_first_real_difference([pair], reordered=False))
-
-    def test_instruction_equal_routes_to_reference_work_with_complete_coverage(self):
-        result = align_and_classify(bytes.fromhex('90 c3'), bytes.fromhex('90 c3'))
-        obligation = typed_obligation(result)
-        self.assertEqual(obligation['kind'], 'reference-only')
-        self.assertTrue(obligation['instruction_equal'])
-        self.assertEqual(obligation['route'], 'reference_work')
-        self.assertTrue(obligation['decode_coverage']['native']['complete'])
-
-    def test_stack_register_order_and_unknown_residues_are_typed(self):
-        cases = [
-            ({'classes': {'stack-offset only': 1}}, 'frame'),
-            ({'classes': {'register only': 1}}, 'register'),
-            ({'classes': {'immediate only': 1}}, 'constant'),
-            ({'classes': {'different mnemonic/opcode': 1}}, 'unknown'),
-        ]
-        for result, expected in cases:
-            with self.subTest(kind=expected):
-                full = dict(size_equal=True, native_size=0, compiled_size=0,
-                            native_instruction_count=0, compiled_instruction_count=0,
-                            same_instruction_multiset=False, reordered=False, listing=[], **result)
-                self.assertEqual(typed_obligation(full)['kind'], expected)
-        order = dict(classes={'identical': 2}, size_equal=True, native_size=2, compiled_size=2,
-                     native_instruction_count=2, compiled_instruction_count=2,
-                     same_instruction_multiset=True, reordered=True,
-                     listing=[{'class': 'identical', 'moved': True,
-                               'native_bytes': '90', 'compiled_bytes': '90',
-                               'native_instruction': 'nop', 'compiled_instruction': 'nop'}])
-        self.assertEqual(typed_obligation(order)['kind'], 'order')
 
 
 if __name__ == "__main__":

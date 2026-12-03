@@ -2,7 +2,6 @@
 from collections import Counter
 import re
 import env  # Configure the pinned analysis dependency path before lazy decoding.
-from env import ROOT
 
 def instruction_rows(code, base, fields):
     """Mask only the encoded relocation operand, retaining constants and scales.
@@ -88,62 +87,25 @@ def mismatch_islands(expected, actual, regions, target_fields=(), object_fields=
     return dict(islands=islands, total_islands=len(groups), omitted_islands=max(0, len(groups)-limit))
 
 
-def residual(module, rva, size, symbol, source, flags, limit=4, *, cache_root=None):
+def residual(module, rva, size, symbol, source, flags, limit=4):
     from pathlib import Path
     import sqlite3
-    from leaf import module_path, DB
+    from leaf import check, module_path, DB
     from coff import COFF
     from masked import masked_compare
     from masked import REL32, DIR32
-    from match import compare, digest
+    from match import digest
     from pe import PE
-    from tu_artifacts import build_bundle, diagnostic_get, diagnostic_put
-
-    cache_root = Path(cache_root or ROOT / 'work/tu_artifacts')
-    source_path = Path(source)
-    if not source_path.is_absolute():
-        source_path = ROOT / source_path
-    source_path = source_path.resolve()
+    result = check(module, rva, size, symbol, source, flags)
     target = module_path(sqlite3.connect(DB), module)
-    source_before = digest(source_path.read_bytes())
-    target_before = digest(target.read_bytes())
-    bundle, _ = build_bundle(source_path, flags, cache_root=cache_root)
-    result = compare(bundle['object_path'], symbol, target, rva, size)
-    result.update(object=str(bundle['object_path']), source_sha256=source_before,
-                  target_file_sha256=target_before, command=bundle['command'],
-                  tu_artifact_key=bundle['cache_key'],
-                  preprocessed_input_identity=bundle['preprocessed_input_identity'])
     pe = PE(target)
-    section = COFF(bundle['object_path']).function(symbol)
-    cache_inputs = {
-        'algorithm': 'residual-obligations-v1', 'module': module,
-        'target_path': str(target.resolve()), 'target_sha256': target_before,
-        'source_path': str(source_path), 'source_sha256': source_before,
-        'rva': int(rva), 'size': int(size), 'symbol': symbol,
-        'flags': [str(flag) for flag in flags], 'limit': int(limit),
-        'artifact_key': bundle['cache_key'], 'obligation_schema': 1,
-        'parser_sha256': digest(Path(__file__).read_bytes()),
-        'masked_sha256': digest((ROOT / 'scripts/masked.py').read_bytes()),
-        'coff_sha256': digest((ROOT / 'scripts/coff.py').read_bytes()),
-        'pe_sha256': digest((ROOT / 'scripts/pe.py').read_bytes()),
-        'funcdiff_sha256': digest((ROOT / 'scripts/funcdiff.py').read_bytes()),
-        'tu_artifacts_sha256': digest((ROOT / 'scripts/tu_artifacts.py').read_bytes()),
-    }
-    saved, cache_key = diagnostic_get('residual-report-v1', cache_inputs, cache_root=cache_root)
-    if saved is not None:
-        return saved
-    masked = masked_compare(bundle['object_path'], symbol, target, rva, size)
+    section = COFF(result['object']).function(symbol)
+    masked = masked_compare(result['object'], symbol, target, rva, size)
     target_fields = {e.rva-rva for b in getattr(pe.pe, 'DIRECTORY_ENTRY_BASERELOC', []) for e in b.entries
                      if e.type and rva <= e.rva < rva + size}
     islands = mismatch_islands(pe.read_rva(rva, size), section['data'], masked['mismatch_regions'],
                               target_fields, {r['offset'] for r in section['relocations'] if r['type'] in (REL32, DIR32)}, limit)
-    from funcdiff import align_and_classify
-    from tu_artifacts import typed_obligation
-    alignment = align_and_classify(pe.read_rva(rva, size), section['data'], native_base=rva,
-                                   compiled_base=0, relocations=section['relocations'])
-    if digest(target.read_bytes()) != target_before or digest(source_path.read_bytes()) != source_before:
+    if digest(target.read_bytes()) != result['target_file_sha256'] or digest(Path(source).read_bytes()) != result['source_sha256']:
         raise ValueError('Source or oracle changed during residual analysis')
-    report = dict(scope='Diagnostic linear instruction windows; may include inline data. No recovery-state change.',
-                  raw=result, masked=masked, obligation=typed_obligation(alignment), **islands)
-    diagnostic_put('residual-report-v1', cache_key, report, cache_root=cache_root)
-    return report
+    return dict(scope='Diagnostic linear instruction windows; may include inline data. No recovery-state change.',
+                raw=result, masked=masked, **islands)

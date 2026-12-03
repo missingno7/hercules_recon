@@ -6,7 +6,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from residual import instruction_rows, mismatch_islands
-import residual as residual_tool
 import leaf
 
 SCRATCH = Path(__file__).resolve().parents[1] / 'work/test_residual'
@@ -63,52 +62,6 @@ class ResidualTests(unittest.TestCase):
         self.assertEqual(r['omitted_islands'], 1)
         with self.assertRaises(ValueError):
             mismatch_islands(a, b, [[0, 1]], limit=0)
-
-    def test_residual_reuses_tu_bundle_and_typed_report_cache(self):
-        from types import SimpleNamespace
-        import coff
-        import masked
-        import tu_artifacts
-        SCRATCH.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=SCRATCH) as directory:
-            root = Path(directory)
-            source = root / 'unit.c'
-            target = root / 'target.dll'
-            obj = root / 'unit.obj'
-            source.write_text('void unit(void) {}', encoding='utf-8')
-            target.write_bytes(b'\x90\xc3')
-            obj.write_bytes(b'fixture object')
-
-            class FakePE:
-                def __init__(self, path):
-                    self.pe = SimpleNamespace()
-                def read_rva(self, rva, size):
-                    return b'\x90\xc3'[:size]
-
-            class FakeCOFF:
-                def __init__(self, path):
-                    pass
-                def function(self, symbol):
-                    return dict(data=b'\x90\xc3', relocations=[])
-
-            bundle = dict(object_path=obj, command=['fake compiler'], cache_key='artifact',
-                          preprocessed_input_identity='input')
-            with patch('sqlite3.connect', return_value=None), \
-                 patch('leaf.module_path', return_value=target), \
-                 patch('pe.PE', FakePE), patch('coff.COFF', FakeCOFF), \
-                 patch('match.compare', return_value=dict(exact=True, target_size=2, compiled_size=2)), \
-                 patch('masked.masked_compare', return_value=dict(mismatch_regions=[], masked_equal=True)) as masked_compare, \
-                 patch.object(tu_artifacts, 'build_bundle', return_value=(bundle, False)) as build_bundle:
-                first = residual_tool.residual('TITLE.DLL', 0x1000, 2, '_unit', source, ['/O2'],
-                                               cache_root=root / 'cache')
-                second = residual_tool.residual('TITLE.DLL', 0x1000, 2, '_unit', source, ['/O2'],
-                                                cache_root=root / 'cache')
-
-            self.assertEqual(first, second)
-            self.assertEqual(first['obligation']['kind'], 'reference-only')
-            self.assertTrue(first['obligation']['instruction_equal'])
-            self.assertEqual(build_bundle.call_count, 2)
-            self.assertEqual(masked_compare.call_count, 1)
 
     def test_source_mutation_during_compile_is_refused(self):
         SCRATCH.mkdir(parents=True, exist_ok=True)

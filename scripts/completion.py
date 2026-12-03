@@ -562,20 +562,11 @@ def include_context(inputs, path, canonical):
 
 def compile_candidate(inputs, row, candidate, cache):
     import match
-    flags = list(row.get('flags', []))
-    if norm(candidate['path']) != norm(row['source']):
-        flags.append('/I' + str((inputs.root / row['source']).parent))
-    if not candidate.get('comparison_cacheable', True):
-        from types import FunctionType
-        compile_fn = FunctionType(match.compile_source.__code__, dict(match.compile_source.__globals__, ROOT=cache),
-                                  argdefs=match.compile_source.__defaults__)
-        obj, command = compile_fn(inputs.root / candidate['path'], flags)
-        return obj, command, False
-    from tu_artifacts import build_bundle
-    bundle, hit = build_bundle(inputs.root / candidate['path'], flags,
-                               toolchain=match.DEFAULT_TOOLCHAIN,
-                               cache_root=inputs.root / 'work/tu_artifacts')
-    return bundle['object_path'], bundle['command'], hit
+    from types import FunctionType
+    compile_fn = FunctionType(match.compile_source.__code__, dict(match.compile_source.__globals__, ROOT=cache),
+                              argdefs=match.compile_source.__defaults__)
+    return compile_fn(inputs.root / candidate['path'], list(row.get('flags', [])) +
+                      ['/I' + str((inputs.root / row['source']).parent)])
 
 
 def measure(inputs, row, candidate, cache, object_path=None):
@@ -596,7 +587,7 @@ def measure(inputs, row, candidate, cache, object_path=None):
     # Object/logs are regenerable; only the compact comparison survives.
     import shutil
     scratch = Path(obj).parent.resolve()
-    if object_path is None and scratch.is_relative_to((cache / 'build').resolve()):
+    if object_path is None and scratch.is_relative_to(cache.resolve()):
         shutil.rmtree(scratch)
     return result
 
@@ -712,8 +703,7 @@ def registry(inputs, ledger, files, receipts, output, budget):
     cache = output / '.cache'
     cache.mkdir(parents=True, exist_ok=True)
     tool_context = {p: inputs.digest(p) for p in ('scripts/completion.py', 'scripts/masked.py',
-                    'scripts/coff.py', 'scripts/pe.py', 'scripts/match.py',
-                    'scripts/tu_artifacts.py', 'toolchains/manifest.json')}
+                    'scripts/coff.py', 'scripts/pe.py', 'scripts/match.py', 'toolchains/manifest.json')}
     # Fixed first-N profiles, including cached profiles, make repeated runs
     # deterministic. The planner does not gradually change rank by filling a
     # different subset on each invocation.
@@ -726,28 +716,9 @@ def registry(inputs, ledger, files, receipts, output, budget):
                 continue
             row = by_id[fid]
             context = include_context(inputs, c['path'], row['source'])
-            flags = list(row.get('flags', []))
-            if norm(c['path']) != norm(row['source']):
-                flags.append('/I' + str((inputs.root / row['source']).parent))
-            try:
-                import match
-                from tu_artifacts import content_key, input_identity
-                tu_identity = input_identity(inputs.root / c['path'], flags, match.DEFAULT_TOOLCHAIN)
-                cacheable = True
-                identity_error = None
-            except Exception as exc:
-                # Unsupported modes may use the legacy compiler path, but are
-                # not persisted under a potentially incomplete input identity.
-                tu_identity = None
-                cacheable = False
-                identity_error = f'{type(exc).__name__}: {exc}'
-                from tu_artifacts import content_key
-            identity = dict(source=c['sha256'], path=c['path'], includes=context,
-                            preprocessed_input_identity=tu_identity['identity'] if tu_identity else None,
-                            input_identity_error=identity_error, flags=row.get('flags', []),
-                            target=row['target_sha256'], tools=tool_context,
-                            diagnostic_cacheable=cacheable)
-            token = content_key('completion-profile-comparison-v1', identity, schema=2)
+            identity = dict(source=c['sha256'], includes=context, flags=row.get('flags', []),
+                            target=row['target_sha256'], tools=tool_context)
+            token = sha256(encoded(identity)).hexdigest()
             profiles.setdefault(token, []).append((fid, c, identity))
     calls = 0
     tokens_by_fid = defaultdict(list)
@@ -767,11 +738,7 @@ def registry(inputs, ledger, files, receipts, output, budget):
                 selected_profiles.append(token)
     for token in selected_profiles:
         saved_path = cache / (token + '.json')
-        profile_cacheable = all(identity.get('diagnostic_cacheable', True)
-                                for _, _, identity in profiles[token])
-        for _, candidate, _ in profiles[token]:
-            candidate['comparison_cacheable'] = profile_cacheable
-        saved = json.loads(saved_path.read_bytes()) if profile_cacheable and saved_path.is_file() else {}
+        saved = json.loads(saved_path.read_bytes()) if saved_path.is_file() else {}
         changed = False
         object_path = None
         error = None
@@ -790,10 +757,8 @@ def registry(inputs, ledger, files, receipts, output, budget):
             try:
                 if not target_ok:
                     raise ValueError('original image hash mismatch or absent')
-                built = compile_candidate(inputs, row, candidate, cache)
-                object_path = built[0]
-                artifact_hit = built[2] if len(built) > 2 else False
-                calls += int(not artifact_hit)
+                calls += 1
+                object_path = compile_candidate(inputs, row, candidate, cache)[0]
             except Exception as exc:
                 error = f'{type(exc).__name__}: {exc}'.split('; see ')[0]
         for fid, c, identity in profiles[token]:
@@ -813,12 +778,10 @@ def registry(inputs, ledger, files, receipts, output, budget):
         if object_path:
             import shutil
             scratch = Path(object_path).parent.resolve()
-            if scratch.is_relative_to((cache / 'build').resolve()):
+            if scratch.is_relative_to(cache.resolve()):
                 shutil.rmtree(scratch)
-        if changed and profile_cacheable:
+        if changed:
             saved_path.write_bytes(encoded(saved))
-        for _, candidate, _ in profiles[token]:
-            candidate.pop('comparison_cacheable', None)
     registry_rows = []
     for fid, cs in sorted(candidates.items()):
         if len(cs) < 2:
@@ -926,133 +889,7 @@ def queue(inputs, rows, held, level_stops, registry_doc):
                              'Unknown inventory types are discovery leads; absence of a type field does not prove a source defect.'])
 
 
-def _obligation_rows(inputs, report_path):
-    if report_path is None:
-        return None
-    path = Path(report_path)
-    if not path.is_absolute():
-        path = inputs.root / path
-    path = path.resolve()
-    try:
-        name = path.relative_to(inputs.root.resolve()).as_posix()
-    except ValueError:
-        name = str(path)
-    report = inputs.read(name, optional=False)
-    report_hash = inputs.digest(name)
-    recovery_hash = inputs.digest('recovery.json')
-    if report.get('recovery_sha256') != recovery_hash:
-        return {'current': False, 'rows': [], 'sha256': report_hash}
-    return {'current': True, 'rows': report.get('rows', []), 'sha256': report_hash}
-
-
-def _native_task_listing(inputs, row):
-    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-    from pe import PE
-    target = inputs.path(row['target'])
-    if target is None or not target.is_file() or inputs.digest(row['target']) != row['target_sha256']:
-        return None
-    pe = PE(target)
-    rva = num(row['rva'])
-    raw = pe.read_rva(rva, int(row['size']))
-    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
-    instructions = list(decoder.disasm(raw, rva))
-    listing = [dict(offset=f'{item.address-rva:#x}', bytes=bytes(item.bytes).hex(),
-                    instruction=item.mnemonic + (' ' + item.op_str if item.op_str else ''))
-               for item in instructions]
-    decoded = sum(item.size for item in instructions)
-    if decoded < len(raw):
-        listing.append(dict(offset=f'{decoded:#x}', bytes=raw[decoded:].hex(),
-                            instruction='<undecoded tail; inline data may be present>'))
-    return listing
-
-
-def _attach_obligations(inputs, queue_doc, ledger, report, packet_count=0):
-    if not report:
-        return
-    rows_by_id = {row.get('id'): row for row in report.get('rows', []) if row.get('id')}
-    ledger_by_id = {row['id']: row for row in ledger}
-    examples = report.get('rows', [])
-    from tu_artifacts import compact_task_packet, evidence_slice
-    for index, item in enumerate(queue_doc['items']):
-        diff = rows_by_id.get(item['id']) if report.get('current') else None
-        row = ledger_by_id.get(item['id'])
-        current = bool(diff and row and
-                       (not diff.get('source_sha256') or inputs.digest(row['source']) == diff['source_sha256']) and
-                       (not diff.get('target_sha256') or diff['target_sha256'] == row['target_sha256']))
-        obligation = diff.get('obligation') if current else None
-        if obligation:
-            item['obligation'] = obligation
-            item['tu_artifact_key'] = diff.get('tu_artifact_key')
-            item['preprocessed_input_identity'] = diff.get('preprocessed_input_identity')
-            if obligation.get('instruction_equal'):
-                item['lane_kind'] = 'reference_work'
-                item['next_work'] = 'Close independent references, relocation roles, and exact extent.'
-            else:
-                item['next_work'] = 'Review the first typed body residue and decode coverage.'
-        elif report.get('current'):
-            item['obligation'] = dict(schema_version=1, kind='unknown', instruction_equal=False,
-                                      route='body_residue_review',
-                                      basis='No current funcdiff row is attached.',
-                                      first_divergence=None, decode_coverage={})
-        if index >= packet_count or not row:
-            continue
-        target_listing = _native_task_listing(inputs, row)
-        omissions = []
-        if not current:
-            omissions.append('No current hash-matched funcdiff obligation is attached.')
-        if target_listing is None:
-            omissions.append('Hash-pinned target image is absent or stale; target listing omitted.')
-            target_listing = []
-        else:
-            omissions.append('Target listing is linear and may include inline data or tables.')
-        raw_types = (diff or {}).get('referenced_types', [])
-        types = [evidence_slice('referenced_types', raw_types, limit=16)] if raw_types else []
-        if not raw_types:
-            omissions.append('No referenced native/source type slice is attached.')
-        raw_bindings = [dict(reloc, origin='candidate_coff_relocation')
-                        for reloc in (diff or {}).get('compiled_relocations', [])]
-        bindings = [evidence_slice('candidate_coff_relocations', raw_bindings, limit=8)] if raw_bindings else []
-        if raw_bindings:
-            omitted = bindings[0]['omitted']
-            if omitted:
-                omissions.append(f'{omitted} candidate relocation entries omitted; full-list SHA-256 {bindings[0]["all_entries_sha256"]}.')
-        else:
-            omissions.append('No candidate relocation records are attached; independent reference bindings remain open.')
-        kind = (obligation or {}).get('kind', 'unknown')
-        resolved = []
-        if report.get('current'):
-            for example in examples:
-                example_obligation = example.get('obligation') or {}
-                if example_obligation.get('kind') != kind or example.get('status') not in STRICT:
-                    continue
-                example_ledger = ledger_by_id.get(example.get('id'))
-                if not example_ledger:
-                    continue
-                if (example.get('source_sha256') and
-                        inputs.digest(example_ledger['source']) != example['source_sha256']):
-                    continue
-                if (example.get('target_sha256') and
-                        inputs.digest(example_ledger['target']) != example['target_sha256']):
-                    continue
-                resolved.append(dict(id=example.get('id'), status=example.get('status'),
-                                     evidence=example_ledger.get('proof', {}).get('scope'),
-                                     first_divergence=example_obligation.get('first_divergence')))
-                if len(resolved) == 2:
-                    break
-        item['task_packet'] = compact_task_packet(
-            task=dict(id=row['id'], status=row['status'], source=row['source'],
-                      target=row['target'], target_sha256=row['target_sha256'],
-                      rva=row['rva'], size=row['size'], symbol=row['symbol'], flags=row.get('flags', []),
-                      tu_artifact_key=(diff or {}).get('tu_artifact_key'),
-                      preprocessed_input_identity=(diff or {}).get('preprocessed_input_identity')),
-            target_listing=target_listing,
-            compact_diff=dict(classes=(diff or {}).get('classes', {}), family=(diff or {}).get('family'),
-                              first_real_difference=(diff or {}).get('first_real_difference')),
-            referenced_types=types, bindings=bindings, first_obligation=obligation or item.get('obligation'),
-            resolved_examples=resolved, explicit_omissions=omissions)
-
-
-def build(root, output, budget=4, obligation_report=None, packet_count=0, packet_ids=None):
+def build(root, output, budget=4):
     inputs = Inputs(root)
     ledger = inputs.read('recovery.json', False)['functions']
     files = set()
@@ -1067,19 +904,6 @@ def build(root, output, budget=4, obligation_report=None, packet_count=0, packet
     frames = frame_runs(inputs, files, rows)
     registry_doc, calls = registry(inputs, ledger, files, receipts, output, budget)
     queue_doc = queue(inputs, rows, held, level_stops, registry_doc)
-    current_report = _obligation_rows(inputs, obligation_report)
-    _attach_obligations(inputs, queue_doc, ledger, current_report, packet_count)
-    explicit_packets = []
-    if packet_ids:
-        ledger_by_id = {row['id']: row for row in ledger}
-        missing = [ident for ident in packet_ids if ident not in ledger_by_id]
-        if missing:
-            raise ValueError('Unknown packet recovery IDs: ' + ', '.join(missing))
-        packet_queue = dict(items=[dict(id=ident, kind='strict_promotion_candidate',
-                                        address=ledger_by_id[ident].get('address', ident),
-                                        lane_kind='strict_matching') for ident in packet_ids])
-        _attach_obligations(inputs, packet_queue, ledger, current_report, len(packet_ids))
-        explicit_packets = [item['task_packet'] for item in packet_queue['items']]
     states = Counter(r['source_state'] for r in rows.values())
     inputs.gaps.add('Data universe includes address-backed leads/cells, not a complete byte partition or proved aggregate/type census.')
     inputs.gaps.add('Recorded graph/data/family snapshots may predate canonical source; data owner/type state is recorded, not acceptance.')
@@ -1097,11 +921,6 @@ def build(root, output, budget=4, obligation_report=None, packet_count=0, packet
     output.mkdir(parents=True, exist_ok=True)
     for name, value in [('map.json', map_doc), ('candidates.json', registry_doc), ('queue.json', queue_doc)]:
         (output / name).write_bytes(encoded(value))
-    if explicit_packets:
-        (output / 'packets.json').write_bytes(encoded(dict(schema_version=1, diagnostic_only=True,
-            source_report_sha256=(current_report or {}).get('sha256'), packets=explicit_packets)))
-    else:
-        (output / 'packets.json').unlink(missing_ok=True)
     summary = ['# Completion map', '', SCOPE, '',
                f'Universe: {len(rows)} rows; {map_doc["universe"]["functions"]} functions, '
                f'{map_doc["universe"]["data_items"]} observed data identities/cells.', '',
@@ -1121,8 +940,7 @@ def build(root, output, budget=4, obligation_report=None, packet_count=0, packet
                      f'{item["lane_kind"]} | ' + ', '.join(item['evidence']) + ' |')
     (output / 'queue.md').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
     return dict(rows=len(rows), states=dict(states), queue=len(queue_doc['items']),
-                drift=sum(r['drift'] for r in registry_doc['rows']), compiler_calls=calls,
-                packets=len(explicit_packets))
+                drift=sum(r['drift'] for r in registry_doc['rows']), compiler_calls=calls)
 
 
 def main(argv=None):
@@ -1132,25 +950,14 @@ def main(argv=None):
                         help='Fixed first N candidate profiles, cached by all inputs; 0 is read-only diagnostics')
     parser.add_argument('--check-determinism', action='store_true',
                         help='Generate twice and require identical bytes for all five artifacts')
-    parser.add_argument('--obligations', type=Path, help='current funcdiff JSON report for typed queue routing')
-    parser.add_argument('--packet-count', type=int, default=0,
-                        help='attach compact packets to the first N queue items (requires --obligations)')
-    parser.add_argument('--packet-ids', nargs='+',
-                        help='emit compact packets for explicit recovery IDs (requires --obligations)')
     args = parser.parse_args(argv)
     output = (ROOT / args.output).resolve()
     if not output.is_relative_to((ROOT / 'work').resolve()):
         parser.error('Output must remain under repository work/')
     if not 0 <= args.max_compiler_calls <= 100:
         parser.error('Compiler budget must be between 0 and 100')
-    if args.packet_count < 0 or args.packet_count > 100:
-        parser.error('--packet-count must be between 0 and 100')
-    if args.packet_count and not args.obligations:
-        parser.error('--packet-count requires --obligations')
-    if args.packet_ids and not args.obligations:
-        parser.error('--packet-ids requires --obligations')
     started = time.perf_counter()
-    result = build(ROOT, output, args.max_compiler_calls, args.obligations, args.packet_count, args.packet_ids)
+    result = build(ROOT, output, args.max_compiler_calls)
     if args.check_determinism:
         names = ('map.json', 'map.md', 'candidates.json', 'queue.json', 'queue.md')
         before = {name: sha256((output / name).read_bytes()).hexdigest() for name in names}
