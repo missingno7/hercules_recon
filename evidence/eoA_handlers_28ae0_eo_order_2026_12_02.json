@@ -1,0 +1,491 @@
+{
+  "scope": "Evaluation-order correction(s) in this ENG3 unit. Original order is from the PC binary; accepted VC5 contributions retain their accepted source arm, and modern arms are checked against the original function with bounded fixtures.",
+  "source": "src/eng3/handlers_28ae0.c",
+  "source_preimage_sha256": "fe6d1cab842c5b0837071171b1bf9a802289446a41686ddcfdf1ae231c3e474e",
+  "candidate_sha256": "58f9954dc66c9ab5a917d737b2b929486f63a6fb503bb4a6e5b7bd6b4ae8fd76",
+  "changed_functions": [
+    "eng3.28ae0",
+    "eng3.297d0",
+    "eng3.29ea0"
+  ],
+  "compiler_compatibility": "Accepted eng3.28ae0/eng3.297d0 and CODEGEN_SIMILAR eng3.29ea0 keep their original VC5 expressions in HERC_VC5 arms. The portable 29ea0 arm sequences native Z-negative, Z-positive, reads o->z before local Y; its masked row is rechecked in-place.",
+  "native_and_modern_evidence": {
+    "path": "inputs/modern_order.json",
+    "sha256": "c354e99de06c3044b3d72f6987a396d6106311973597c955fd15759bd519a6f4",
+    "expressions": [
+      {
+        "source": "src/eng3/handlers_28ae0.c",
+        "id": "eng3.28ae0",
+        "function": "_eng3_28ae0",
+        "function_rva": "0x28ae0",
+        "original_order": [
+          "Z positive",
+          "Z negative",
+          "Y"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x28d05",
+            "role": "Z positive",
+            "bytes": "e8a66dffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x28d14",
+            "role": "Z negative",
+            "bytes": "e8976dffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x28d29",
+            "role": "Y",
+            "bytes": "e8826dffff",
+            "instruction": "call 0x1fab0"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative",
+          "Y"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x228",
+            "symbol": "_random_limit",
+            "instruction": "call 0x22d"
+          },
+          {
+            "coff_offset": "0x231",
+            "symbol": "_random_limit",
+            "instruction": "call 0x236"
+          },
+          {
+            "coff_offset": "0x243",
+            "symbol": "_random_limit",
+            "instruction": "call 0x248"
+          }
+        ],
+        "modern_source_sha256": "cb6a5056240fa8e89e6e4af3e8123e281d9d09ebb6e5c9ea5fa0bd6564943954",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_28ae0.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_28ae0.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_28ae0.c"
+        ]
+      },
+      {
+        "source": "src/eng3/handlers_28ae0.c",
+        "id": "eng3.297d0",
+        "function": "_eng3_297d0",
+        "function_rva": "0x297d0",
+        "original_order": [
+          "Z positive",
+          "Z negative"
+        ],
+        "original_calls": [
+          {
+            "rva": "0x2983a",
+            "role": "Z positive",
+            "bytes": "e87162ffff",
+            "instruction": "call 0x1fab0"
+          },
+          {
+            "rva": "0x2984c",
+            "role": "Z negative",
+            "bytes": "e85f62ffff",
+            "instruction": "call 0x1fab0"
+          }
+        ],
+        "modern_order": [
+          "Z positive",
+          "Z negative"
+        ],
+        "modern_calls": [
+          {
+            "coff_offset": "0x65",
+            "symbol": "_random_limit",
+            "instruction": "call 0x6a"
+          },
+          {
+            "coff_offset": "0x71",
+            "symbol": "_random_limit",
+            "instruction": "call 0x76"
+          }
+        ],
+        "modern_source_sha256": "cb6a5056240fa8e89e6e4af3e8123e281d9d09ebb6e5c9ea5fa0bd6564943954",
+        "compiler": "cl 19.44.35225.0 x86 /O2 /Gy /FAs",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/FAs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_28ae0.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\modern\\handlers_28ae0.obj",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\src\\eng3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\eoA\\final\\handlers_28ae0.c"
+        ]
+      }
+    ]
+  },
+  "single_form_attempts": [
+    {
+      "path": "inputs/single_form_peer.json",
+      "sha256": "d381002932edbc9fbab7d86b5fd0a95938d06d3fbc4337a8f9618e4afe887df9",
+      "form": "function-scope unsigned temporaries and separate statements",
+      "result": "Each changed accepted target contribution differed."
+    },
+    {
+      "path": "inputs/single_form2_peer.json",
+      "sha256": "e4e9646503deecb4f792a596079732d16bf99160f8b9a74efb5a8f0374e557a7",
+      "form": "block-local declaration initializers",
+      "result": "Each changed accepted target contribution differed."
+    }
+  ],
+  "package_rehearsal": "Current rehearsal_batch06 stopped at repin before this corrected v3 declaration was available; no second rehearsal was run. See work/campaign_s/eoA/rehearsal_batch06_receipt.json.",
+  "compiler_context_additions": {
+    "path": "src/shared/vc5_compat.h",
+    "absolute_path": "D:\\Prog\\hercules_recon\\src\\shared\\vc5_compat.h",
+    "sha256": "97cc1da031384addb9eae083c641250b1339f1dda3ff82387a148b52e7ea5b07"
+  },
+  "behavioral_differential": [
+    {
+      "function": "eng3.28ae0",
+      "compiler": "cl 19.44.35225.0 x86 /O2 /Gy; eoT/differential.py --compiler modern-msvc",
+      "scope": "Finite fixture case under the declared synthetic state and explicit stub contracts.",
+      "fixture": {
+        "path": "inputs/behavior/eng3_28ae0.fixture.json",
+        "sha256": "99394d588fd2fb96f9ba80d3ad0d03ae618525c1ed1d76676886fb3712964980"
+      },
+      "fixed_source": {
+        "path": "inputs/handlers_28ae0.c",
+        "sha256": "cb6a5056240fa8e89e6e4af3e8123e281d9d09ebb6e5c9ea5fa0bd6564943954"
+      },
+      "fixed_receipt": {
+        "path": "inputs/behavior/eng3_28ae0.fixed.json",
+        "sha256": "10ae68e129a02f6f4757519ee0fb422a8b59e0770f79ea1acfa2f9aba9b928cd",
+        "status": "PASS",
+        "cases": "1/1"
+      },
+      "old_source": {
+        "path": "inputs/base_handlers_28ae0.c",
+        "sha256": "fe6d1cab842c5b0837071171b1bf9a802289446a41686ddcfdf1ae231c3e474e"
+      },
+      "old_receipt": {
+        "path": "inputs/behavior/eng3_28ae0.old.json",
+        "sha256": "d8e3e4146039ee6b572b5ed7eb89ac2d9aa04ee21d233a205bcb6b6ef931b83e",
+        "status": "FAIL (expected order-sensitive divergence)",
+        "cases": "0/1"
+      },
+      "first_old_divergence": {
+        "case": "state2_twelve_distinct_spawn_values",
+        "entry": "eng3.28ae0",
+        "kind": "call",
+        "index": 21,
+        "original": {
+          "callee": "title_08a50",
+          "stubbed": true,
+          "arguments": [
+            268435456,
+            536674304,
+            805240832,
+            59
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 8
+        },
+        "candidate": {
+          "callee": "title_08a50",
+          "stubbed": true,
+          "arguments": [
+            268435456,
+            536674304,
+            805371904,
+            59
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 8
+        }
+      }
+    },
+    {
+      "function": "eng3.297d0",
+      "compiler": "cl 19.44.35225.0 x86 /O2 /Gy; eoT/differential.py --compiler modern-msvc",
+      "scope": "Finite fixture case under the declared synthetic state and explicit stub contracts.",
+      "fixture": {
+        "path": "inputs/behavior/eng3_297d0.fixture.json",
+        "sha256": "7145b30e3c27b8f30eb46fe25a65d415bda22a895caf0d028e48f71b41896686"
+      },
+      "fixed_source": {
+        "path": "inputs/handlers_28ae0.c",
+        "sha256": "cb6a5056240fa8e89e6e4af3e8123e281d9d09ebb6e5c9ea5fa0bd6564943954"
+      },
+      "fixed_receipt": {
+        "path": "inputs/behavior/eng3_297d0.fixed.json",
+        "sha256": "ac8309554900487710ba10fb0abba52b56178d56dcc3e6dbc26dd048d53099ee",
+        "status": "PASS",
+        "cases": "1/1"
+      },
+      "old_source": {
+        "path": "inputs/base_handlers_28ae0.c",
+        "sha256": "fe6d1cab842c5b0837071171b1bf9a802289446a41686ddcfdf1ae231c3e474e"
+      },
+      "old_receipt": {
+        "path": "inputs/behavior/eng3_297d0.old.json",
+        "sha256": "dd7ad0723eb6f4a4c9bae7085b5aee6218add0fc46d962731cc95752d456f2cf",
+        "status": "FAIL (expected order-sensitive divergence)",
+        "cases": "0/1"
+      },
+      "first_old_divergence": {
+        "case": "twenty_distinct_positive_negative_pairs",
+        "entry": "eng3.297d0",
+        "kind": "call",
+        "index": 3,
+        "original": {
+          "callee": "eng3_1f410",
+          "stubbed": true,
+          "arguments": [
+            1342181376,
+            268435456,
+            4269801472,
+            805240832,
+            16427,
+            7
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 0
+        },
+        "candidate": {
+          "callee": "eng3_1f410",
+          "stubbed": true,
+          "arguments": [
+            1342181376,
+            268435456,
+            4269801472,
+            805371904,
+            16427,
+            7
+          ],
+          "before": {},
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {},
+          "response_index": 0
+        }
+      }
+    }
+  ],
+  "portable_forms": [
+    {
+      "function": "eng3.29ea0",
+      "order": "Z-negative, Z-positive, local Y",
+      "form": "single sequenced temporaries",
+      "evidence": "inputs/port_flags/mingw_order.json and the eng3_29ea0 old/fixed compiler receipts; the CODEGEN_SIMILAR proof is restaged in place."
+    }
+  ],
+  "port_evidence": {
+    "mingw_order.json": {
+      "path": "inputs/port_flags/mingw_order.json",
+      "sha256": "efc40b167dfd15798263fbca84c4e6c8a6eb2ce89f6cd7a2dd8453eb191d9fbe"
+    },
+    "summary.json": {
+      "path": "inputs/port_flags/summary.json",
+      "sha256": "88094ffb0c1f9df0150c957c06f8c3f1c1f3981817934cb871e63a089cbacf59"
+    },
+    "modern_msvc_order.json": {
+      "path": "inputs/port_flags/modern_msvc_order.json",
+      "sha256": "74b1a540c027be1234739edcb45eae9fd2f3c063b711427053ff887e0932458d"
+    }
+  },
+  "port_differential": [
+    {
+      "run": "modern-mingw_eng3_28ae0_old",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_28ae0_old.json",
+      "receipt_sha256": "91823600faaf65d5b4bfba46eaa941b19955c4031e3997632ed2685fd27121cf",
+      "fixture": "inputs/port_flags/fixtures/eng3_28ae0.json",
+      "fixture_sha256": "9c3fc2a7455d43ceabf895b1251b105b0d7d9dbbcfa5272af65fe267c4f36c75"
+    },
+    {
+      "run": "modern-mingw_eng3_297d0_old",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_297d0_old.json",
+      "receipt_sha256": "64fc5a28229b6be9f15112c9367935e71cc8f986354980a73cf3788a89ba027e",
+      "fixture": "inputs/port_flags/fixtures/eng3_297d0.json",
+      "fixture_sha256": "0ba219cae732e12d85fdfee1f825ffaedd31d3f3cdd62d6406ffc929ee8f8512"
+    },
+    {
+      "run": "modern-mingw_eng3_29ea0_old",
+      "passed": 0,
+      "cases": 1,
+      "expected_pass": false,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_29ea0_old.json",
+      "receipt_sha256": "0bc4ad0cdf61a4d1e81dac5486b30fa8bac31560ee5a5f87ba5542d7b22ddb55",
+      "fixture": "inputs/port_flags/fixtures/eng3_29ea0.json",
+      "fixture_sha256": "7379a883bb0b16fb6c39790140f9aac7fdd4f2295ff6d6727e58d7621d7084cd"
+    },
+    {
+      "run": "modern-mingw_eng3_28ae0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_28ae0_fixed.json",
+      "receipt_sha256": "8ea2ee9333586e56af840b592cd7596b21b96c216a21bcb03e74110d2e6da40d",
+      "fixture": "inputs/port_flags/fixtures/eng3_28ae0.json",
+      "fixture_sha256": "9c3fc2a7455d43ceabf895b1251b105b0d7d9dbbcfa5272af65fe267c4f36c75"
+    },
+    {
+      "run": "modern-mingw_eng3_297d0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_297d0_fixed.json",
+      "receipt_sha256": "d1b551931e74a2993adaf1752db6f0516135955a361b3bdec9f65847fe57c42b",
+      "fixture": "inputs/port_flags/fixtures/eng3_297d0.json",
+      "fixture_sha256": "0ba219cae732e12d85fdfee1f825ffaedd31d3f3cdd62d6406ffc929ee8f8512"
+    },
+    {
+      "run": "modern-mingw_eng3_29ea0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-mingw_eng3_29ea0_fixed.json",
+      "receipt_sha256": "4919383d5d6ad097facd38b5f51d579cea773bbfb376a3f11cf9a3ed09a6a86d",
+      "fixture": "inputs/port_flags/fixtures/eng3_29ea0.json",
+      "fixture_sha256": "7379a883bb0b16fb6c39790140f9aac7fdd4f2295ff6d6727e58d7621d7084cd"
+    },
+    {
+      "run": "modern-msvc_eng3_28ae0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_28ae0_fixed.json",
+      "receipt_sha256": "ab855425d088bde775180be6b59e3882e4b4b4dde2198a4f68cd7db52e20e37e",
+      "fixture": "inputs/port_flags/fixtures/eng3_28ae0.json",
+      "fixture_sha256": "9c3fc2a7455d43ceabf895b1251b105b0d7d9dbbcfa5272af65fe267c4f36c75"
+    },
+    {
+      "run": "modern-msvc_eng3_297d0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_297d0_fixed.json",
+      "receipt_sha256": "ac87946eee78bdecc4e45e0af40f17a3686b95e4fecae68f60eb00d0efbdfb1e",
+      "fixture": "inputs/port_flags/fixtures/eng3_297d0.json",
+      "fixture_sha256": "0ba219cae732e12d85fdfee1f825ffaedd31d3f3cdd62d6406ffc929ee8f8512"
+    },
+    {
+      "run": "modern-msvc_eng3_29ea0_fixed",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_29ea0_fixed.json",
+      "receipt_sha256": "3586a69afbf11409d46b692efbf1b7e35ed4bc40ce01630543612e4e8ec1eff6",
+      "fixture": "inputs/port_flags/fixtures/eng3_29ea0.json",
+      "fixture_sha256": "7379a883bb0b16fb6c39790140f9aac7fdd4f2295ff6d6727e58d7621d7084cd"
+    },
+    {
+      "run": "modern-msvc_eng3_29ea0_old",
+      "passed": 1,
+      "cases": 1,
+      "expected_pass": true,
+      "receipt": "inputs/port_flags/results/modern-msvc_eng3_29ea0_old.json",
+      "receipt_sha256": "c973c2f45b60b67ea28d1b4424a04a810c0dc1660d9872788a114da24863cb2c",
+      "fixture": "inputs/port_flags/fixtures/eng3_29ea0.json",
+      "fixture_sha256": "7379a883bb0b16fb6c39790140f9aac7fdd4f2295ff6d6727e58d7621d7084cd"
+    }
+  ],
+  "modern_order_additions": {
+    "path": "inputs/port_flags/modern_msvc_order.json",
+    "sha256": "74b1a540c027be1234739edcb45eae9fd2f3c063b711427053ff887e0932458d",
+    "compiler": "cl 19.44.35225.0 x86 /O2 /Gy, HERC_VC5=0",
+    "function": "_eng3_29ea0",
+    "original_order": [
+      "Z negative",
+      "Z positive",
+      "local Y"
+    ],
+    "original_calls": [
+      "0x29f02",
+      "0x29f14",
+      "0x29f29"
+    ],
+    "modern_order": [
+      "Z negative",
+      "Z positive",
+      "local Y"
+    ],
+    "site_calls": [
+      {
+        "role": "Z negative",
+        "original_rva": "0x29f02",
+        "modern_coff_offset": "0x6b",
+        "symbol": "_eng3_01010",
+        "instruction": "call"
+      },
+      {
+        "role": "Z positive",
+        "original_rva": "0x29f14",
+        "modern_coff_offset": "0x77",
+        "symbol": "_eng3_01010",
+        "instruction": "call"
+      },
+      {
+        "role": "local Y",
+        "original_rva": "0x29f29",
+        "modern_coff_offset": "0x80",
+        "symbol": "_eng3_01010",
+        "instruction": "call"
+      }
+    ],
+    "source_sha256": "ab9cceded5349af78a85c2d9572a2cfbed1260a2563a898f5e8966b13144cb5f"
+  },
+  "vc5_unit_delta_check": {
+    "path": "inputs/port_flags/vc5_unit_delta_checks.json",
+    "sha256": "4cb5b2f1d563689ef648daa29a5f25e50d94a32d3f271e279d2a258cbc04c8b9",
+    "status": "PASS for 11 accepted contributions; only _eng3_29ea0 declared changed"
+  }
+}

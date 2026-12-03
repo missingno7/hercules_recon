@@ -1,3 +1,4 @@
+#include "../shared/vc5_compat.h"
 /* ENG3.DLL 0x28ae0..0x2a210: actor handler family (lane y4 candidate).
  * Actor offsets are provisional shared names, not recovered original types.
  * TU-context hypothesis: the lean windows.h include and the RVA-ordered extern list set the
@@ -208,8 +209,25 @@ void eng3_28ae0(Actor *o)
             }
         }
         for (i = 0; i < 0xc; i++) {
+#if HERC_VC5
+            /* ENG3+0x28d05/0x28d14/0x28d29: original Z+, Z-, then Y draw order. */
             child = title_08a50(o->x, o->y - (random_limit(0x60) << 16),
                                (random_limit(0x40) << 16) - (random_limit(0x40) << 16) + o->z, 0x3b);
+#else
+            {
+                unsigned int positive_z;
+                unsigned int negative_z;
+                unsigned int rise;
+                long z;
+                long y;
+                positive_z = random_limit(0x40);
+                negative_z = random_limit(0x40);
+                z = (positive_z << 16) - (negative_z << 16) + o->z;
+                rise = random_limit(0x60);
+                y = o->y - (rise << 16);
+                child = title_08a50(o->x, y, z, 0x3b);
+            }
+#endif
             if (!child)
                 continue;
             g_eng3_game_40b8c->method_2c4(child);
@@ -486,9 +504,23 @@ void eng3_297d0(Actor *o)
     if (group) {
         o->unknown_120 = group;
         for (i = 0; i < o->unknown_dc; i++) {
+#if HERC_VC5
+            /* ENG3+0x2983a/0x2984c: original positive-Z, then negative-Z draw order. */
             child = eng3_1f410(group, o->x - (i << 23), 0xfe800000,
                                (random_limit(0x100) << 16) - (random_limit(0x100) << 16) + o->z,
                                0x402b, o->profile);
+#else
+            {
+                unsigned int positive_z;
+                unsigned int negative_z;
+                long z;
+                positive_z = random_limit(0x100);
+                negative_z = random_limit(0x100);
+                z = (positive_z << 16) - (negative_z << 16) + o->z;
+                child = eng3_1f410(group, o->x - (i << 23), 0xfe800000,
+                                   z, 0x402b, o->profile);
+            }
+#endif
             if (!child)
                 continue;
             child->sprite = 7;
@@ -707,9 +739,28 @@ void eng3_29ea0(Actor *o)
         if (o->unknown_98) {
             play_sound(0x2a2, o);
             for (i = 0; i < 0x10; i++) {
+#if HERC_VC5
+                /* ENG3 0x29f02/0x29f14/0x29f29: preserve the VC5 contribution; native order is Z-, Z+, then local Y. */
                 child = create_eng3_middle_actor(o->x, o->y - (eng3_01010(0x40) << 16) - 0x800000,
                                                  (eng3_01010(0x100) << 16) - (eng3_01010(0x100) << 16) + o->z,
                                                  0x4002);
+#else
+                {
+                    int z_negative;
+                    int z_positive;
+                    int local_y;
+                    long z;
+                    long y;
+
+                    /* Read o->z before the native local-Y RNG call. */
+                    z_negative = eng3_01010(0x100);
+                    z_positive = eng3_01010(0x100);
+                    z = (z_positive << 16) - (z_negative << 16) + o->z;
+                    local_y = eng3_01010(0x40);
+                    y = o->y - (local_y << 16) - 0x800000;
+                    child = create_eng3_middle_actor(o->x, y, z, 0x4002);
+                }
+#endif
                 if (child) {
                     g_eng3_middle_actions_40b98[2].init(child);
                     child->unknown_4a = 0xc8;
