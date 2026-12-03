@@ -28,6 +28,7 @@ from coff import COFF
 from match import DEFAULT_TOOLCHAIN, compile_source
 from pe import PE
 from cv4_sizes import C11, records as _cv_records, type_sizes as _cv_type_sizes
+from tu_artifacts import build_bundle, diagnostic_get, diagnostic_put, typed_obligation
 
 
 RELOC_WIDTH = {
@@ -384,10 +385,12 @@ def align_and_classify(native_bytes: bytes, compiled_bytes: bytes, *, native_bas
         "classes": dict(sorted(classes.items())),
         "dominant_class": dominant,
         "first_real_difference": None if first_real is None else {
+            "class": first_real["class"],
             "native_offset": first_real["native_offset"],
             "compiled_offset": first_real["compiled_offset"],
             "native_instruction": first_real["native_instruction"],
             "compiled_instruction": first_real["compiled_instruction"],
+            "moved": first_real["moved"],
         },
         "permutation_only": permutation_only,
         "register_map": register_map,
@@ -419,6 +422,9 @@ def _family(result):
         return "extent"
     classes = result["classes"]
     changed = {key for key, value in classes.items() if value and key != "identical"}
+    if (not result.get("reordered") and changed <= {"relocation-operand only"} and
+            "unaligned" not in classes):
+        return "reference-only"
     if changed and changed <= ALLOCATOR_CLASSES:
         return "allocator-only"
     if result["same_instruction_multiset"] and result["reordered"]:
@@ -435,37 +441,68 @@ def _load_rows(ids):
     return state, [by_id[ident] for ident in ids]
 
 
-def _compile_groups(rows, frame=False, frame_debug=False):
+def _compile_groups(rows, frame=False, frame_debug=False, cache_root=None):
     groups = {}
     for row in rows:
         key = (str((ROOT / row["source"]).resolve()), tuple(row["flags"]))
         groups.setdefault(key, []).append(row)
     objects, errors = {}, {}
     calls = 0
+    cache_root = Path(cache_root or ROOT / "work/tu_artifacts")
     # The user-specified metrics directory is the default for both CLI modes.
     os.environ.setdefault("HERCULES_COMPILE_METRICS_DIR", "work/velocity_e/compiler_events")
     for key, members in groups.items():
         source, flags = key
         try:
-            listing_path = None
-            extra = []
+            # Frame analysis has historically required a fresh listing build
+            # (and an independent /Z7 sidecar when requested). Keep that path
+            # intact: it must honor funcdiff.ROOT, even when tests or callers
+            # point ROOT at a temporary checkout that match.py does not know.
             if frame:
                 scratch = ROOT / "build/match"
                 scratch.mkdir(parents=True, exist_ok=True)
                 listing_dir = Path(tempfile.mkdtemp(prefix="frame-", dir=scratch))
                 listing_path = listing_dir / "listing.asm"
-                extra = ["/FAcs", "/Fa" + str(listing_path)]
-            calls += 1
-            obj, command = compile_source(source, [*flags, *extra], DEFAULT_TOOLCHAIN)
-            objects[key] = {"path": obj, "command": command}
-            if listing_path is not None:
-                objects[key]["frame_listing"] = listing_path.read_text(errors="replace")
-                listing_path.unlink()
-                listing_dir.rmdir()
-            if frame_debug:
+                try:
+                    calls += 1
+                    obj, command = compile_source(
+                        source, [*flags, "/FAcs", "/Fa" + str(listing_path)], DEFAULT_TOOLCHAIN)
+                    objects[key] = {"path": obj, "command": command,
+                                    "frame_listing": listing_path.read_text(errors="replace")}
+                finally:
+                    listing_path.unlink(missing_ok=True)
+                    listing_dir.rmdir()
+                if frame_debug:
+                    calls += 1
+                    debug_obj, _ = compile_source(source, [*flags, "/Z7"], DEFAULT_TOOLCHAIN)
+                    objects[key]["frame_debug_object"] = debug_obj
+                continue
+
+            def counted_compile(compile_source_path, compile_flags, toolchain):
+                nonlocal calls
                 calls += 1
-                debug_obj, _ = compile_source(source, [*flags, "/Z7"], DEFAULT_TOOLCHAIN)
-                objects[key]["frame_debug_object"] = debug_obj
+                return compile_source(compile_source_path, compile_flags, toolchain)
+            calls_before_bundle = calls
+            try:
+                bundle, artifact_hit = build_bundle(source, flags, toolchain=DEFAULT_TOOLCHAIN,
+                                                    cache_root=cache_root, compile_fn=counted_compile)
+            except Exception:
+                # Identity/input discovery runs before the compiler. If it
+                # cannot describe a caller's inputs, preserve the old compile
+                # attempt and its failure accounting; never retry a compiler
+                # invocation that already happened inside build_bundle.
+                if calls != calls_before_bundle:
+                    raise
+                calls += 1
+                obj, command = compile_source(source, flags, DEFAULT_TOOLCHAIN)
+                objects[key] = {"path": obj, "command": command,
+                                "artifact_cache_hit": False}
+                continue
+            objects[key] = {"path": bundle["object_path"], "command": bundle["command"],
+                            "artifact_key": bundle["cache_key"],
+                            "input_identity": bundle["preprocessed_input_identity"],
+                            "artifact_cache_hit": artifact_hit,
+                            "listing_sha256": bundle["listing_sha256"]}
         except Exception as exc:
             # compile_source records failed compiler attempts in the metrics
             # directory too; count the attempted call once and retain the error.
@@ -473,7 +510,7 @@ def _compile_groups(rows, frame=False, frame_debug=False):
     return groups, objects, errors, calls
 
 
-def _classify_row(row, object_record, state=None):
+def _classify_row(row, object_record, state=None, *, keep_listing=False):
     target = (ROOT / row["target"]).resolve()
     target_bytes = target.read_bytes()
     if _digest(target_bytes) != row["target_sha256"]:
@@ -488,10 +525,19 @@ def _classify_row(row, object_record, state=None):
                    "family": _family(result),
                    "source_sha256": _digest((ROOT / row["source"]).read_bytes()),
                    "target_sha256": row["target_sha256"],
-                   "relocation_count": len(section["relocations"])})
+                   "tu_artifact_key": object_record.get("artifact_key"),
+                   "preprocessed_input_identity": object_record.get("input_identity"),
+                   "object_sha256": _digest(Path(object_record["path"]).read_bytes()),
+                   "relocation_count": len(section["relocations"]),
+                   "compiled_relocations": [dict(r) for r in section["relocations"]],
+                   "target_listing": [dict(offset=item["native_offset"], bytes=item["native_bytes"],
+                                            instruction=item["native_instruction"])
+                                      for item in result["listing"] if item["native_offset"] is not None]})
     if "frame_listing" in object_record:
         _add_frame_report(result, row, object_record, state, native_bytes, section)
-    result.pop("listing")
+    result["obligation"] = typed_obligation(result)
+    if not keep_listing:
+        result.pop("listing")
     return result
 
 
@@ -500,7 +546,7 @@ def _summary(rows, compiler_calls, groups):
     dominant = Counter(row["dominant_class"] for row in rows)
     return {"row_count": len(rows), "group_count": groups, "compiler_calls": compiler_calls,
             "families": {name: families.get(name, 0) for name in
-                         ("allocator-only", "scheduling", "real logic", "extent")},
+                         ("reference-only", "allocator-only", "scheduling", "real logic", "extent")},
             "dominant_classes": dict(sorted(dominant.items())),
             "permutation_only_count": sum(bool(row["permutation_only"]) for row in rows),
             "register_map_inconsistent_count": sum(not row["register_map_consistent"] for row in rows)}
@@ -512,7 +558,7 @@ def _write_markdown(path, rows, summary):
              f"Rows: {summary['row_count']}  |  source/flag groups: {summary['group_count']}  |  compiler calls: {summary['compiler_calls']}", "",
              "## Counts by family", "",
              "| Family | Rows |", "|---|---:|"]
-    for family in ("allocator-only", "scheduling", "real logic", "extent"):
+    for family in ("reference-only", "allocator-only", "scheduling", "real logic", "extent"):
         lines.append(f"| {family} | {summary['families'].get(family, 0)} |")
     candidates = [row for row in rows if row["family"] in {"allocator-only", "scheduling"}]
     sort_key = lambda row: (row["real_difference_count"],
@@ -550,12 +596,42 @@ def _revision():
         return None
 
 
-def run_batch(ids, output, frame=False, frame_debug=False):
+def _diagnostic_inputs(row, object_record, state):
+    target = (ROOT / row["target"]).resolve()
+    target_bytes = target.read_bytes()
+    if _digest(target_bytes) != row["target_sha256"]:
+        raise ValueError(f"Target hash mismatch for {row['id']}: {target}")
+    section = COFF(object_record["path"]).function(row["symbol"])
+    native = PE(target).read_rva(int(row["rva"], 0), int(row["size"]))
+    return {"algorithm": "funcdiff-obligations-v1", "id": row["id"],
+            "source_sha256": _digest((ROOT / row["source"]).read_bytes()),
+            "target_sha256": _digest(target_bytes), "rva": row["rva"], "size": row["size"],
+            "symbol": row["symbol"], "status": row["status"],
+            "artifact_key": object_record.get("artifact_key"),
+            "input_identity": object_record.get("input_identity"),
+            "section_sha256": _digest(section["data"]),
+            "relocations_sha256": _digest(json.dumps(section["relocations"], sort_keys=True).encode()),
+            "native_span_sha256": _digest(native),
+            "frame_listing_sha256": object_record.get("listing_sha256") if "frame_listing" in object_record else None,
+            "frame_debug_sha256": _digest(Path(object_record["frame_debug_object"]).read_bytes())
+                                  if object_record.get("frame_debug_object") else None,
+            "frame": "frame_listing" in object_record,
+            "frame_debug": bool(object_record.get("frame_debug_object")),
+            "recovery_sha256": _digest((ROOT / "recovery.json").read_bytes()),
+            "parser_sha256": _digest(Path(__file__).read_bytes()),
+            "obligation_parser_sha256": _digest((ROOT / "scripts/tu_artifacts.py").read_bytes()),
+            "cv4_sha256": _digest((ROOT / "scripts/cv4_sizes.py").read_bytes())}
+
+
+def run_batch(ids, output, frame=False, frame_debug=False, cache_root=None):
     state, rows = _load_rows(ids)
     state_bytes = (ROOT / "recovery.json").read_bytes()
     recovery_sha = _digest(state_bytes)
-    groups, objects, errors, calls = _compile_groups(rows, frame=frame, frame_debug=frame_debug)
+    cache_root = Path(cache_root or ROOT / "work/tu_artifacts")
+    groups, objects, errors, calls = _compile_groups(rows, frame=frame, frame_debug=frame_debug,
+                                                     cache_root=cache_root)
     results = []
+    diagnostic_hits = diagnostic_misses = 0
     for key, members in groups.items():
         if key in errors:
             for row in members:
@@ -566,7 +642,19 @@ def run_batch(ids, output, frame=False, frame_debug=False):
             continue
         for row in members:
             try:
-                results.append(_classify_row(row, objects[key], state))
+                if frame or frame_debug or not objects[key].get("artifact_key"):
+                    results.append(_classify_row(row, objects[key], state))
+                    continue
+                cache_inputs = _diagnostic_inputs(row, objects[key], state)
+                saved, cache_key = diagnostic_get("funcdiff-row-v1", cache_inputs, cache_root=cache_root)
+                if saved is not None:
+                    diagnostic_hits += 1
+                    results.append(saved)
+                else:
+                    diagnostic_misses += 1
+                    classified = _classify_row(row, objects[key], state)
+                    diagnostic_put("funcdiff-row-v1", cache_key, classified, cache_root=cache_root)
+                    results.append(classified)
             except Exception as exc:
                 results.append({"id": row["id"], "source": row["source"], "family": "real logic",
                                 "error": f"{type(exc).__name__}: {exc}", "classes": {},
@@ -576,9 +664,13 @@ def run_batch(ids, output, frame=False, frame_debug=False):
     results.sort(key=lambda result: next(i for i, row in enumerate(rows) if row["id"] == result["id"]))
     if (ROOT / "recovery.json").read_bytes() != state_bytes:
         raise RuntimeError("recovery.json changed during classification")
-    summary = _summary(results, calls, len(groups))
+    # Stable reports describe the uncached compiler-call baseline. Actual calls
+    # for this invocation are recorded separately in the .run.json telemetry.
+    fresh_calls = len(groups) * (2 if frame_debug else 1)
+    summary = _summary(results, fresh_calls, len(groups))
     report = {"schema_version": 1, "diagnostic_only": True, "base_revision": _revision(),
-              "recovery_sha256": recovery_sha, "compiler_calls": calls,
+              "recovery_sha256": recovery_sha, "compiler_calls": fresh_calls,
+              "compiler_calls_scope": "fresh uncached TU baseline; invocation calls are in .run.json",
               "summary": summary, "rows": results,
               "compile_errors": {"/".join([source, ",".join(flags)]): error
                                  for (source, flags), error in errors.items()}}
@@ -596,7 +688,8 @@ def run_batch(ids, output, frame=False, frame_debug=False):
         "candidate_paths": [],
         "binding_paths": [],
         "native_review_paths": [],
-        "compiler_calls": calls,
+        "compiler_calls": fresh_calls,
+        "compiler_calls_scope": "fresh uncached TU baseline",
         "source_flag_groups": len(groups),
         "verified_result": {
             "batch classification (ordered IDs recorded in function_ids)":
@@ -614,6 +707,15 @@ def run_batch(ids, output, frame=False, frame_debug=False):
     }
     output.with_suffix(".handoff.json").write_text(
         json.dumps(handoff, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output.with_suffix(".run.json").write_text(json.dumps({
+        "actual_compiler_calls": calls,
+        "artifact_cache_hits": sum(bool(record.get("artifact_cache_hit")) for record in objects.values()),
+        "artifact_cache_misses": sum(not bool(record.get("artifact_cache_hit")) for record in objects.values()),
+        "diagnostic_cache_hits": diagnostic_hits,
+        "diagnostic_cache_misses": diagnostic_misses,
+        "source_flag_groups": len(groups),
+        "output_sha256": _digest(output.read_bytes()),
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
     return report
 
@@ -1215,6 +1317,7 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     parser.add_argument("--frame", action="store_true", help="explain frames with a freshly emitted VC5 /FAcs listing")
     parser.add_argument("--frame-debug", action="store_true", help="with --frame, compile a /Z7 sidecar; attach locals only if code and relocations agree")
+    parser.add_argument("--artifact-cache", type=Path, help="diagnostic TU/artifact cache directory (default: work/tu_artifacts)")
     parser.add_argument("--full", action="store_true", help="print each aligned instruction pair")
     args = parser.parse_args(argv)
     if args.frame_debug and not args.frame:
@@ -1222,25 +1325,19 @@ def main(argv=None):
     if args.ids_file:
         if args.id or not args.output:
             parser.error("batch mode requires --ids-file and --output, with no positional ID")
-        run_batch(_load_ids(args.ids_file), args.output.resolve() if args.output.is_absolute() else ROOT / args.output, frame=args.frame, frame_debug=args.frame_debug)
+        run_batch(_load_ids(args.ids_file), args.output.resolve() if args.output.is_absolute() else ROOT / args.output,
+                  frame=args.frame, frame_debug=args.frame_debug, cache_root=args.artifact_cache)
         return 0
     if not args.id or args.output:
         parser.error("single-row mode requires one ID; --output is for batch mode")
     state, rows = _load_rows([args.id])
-    groups, objects, errors, calls = _compile_groups(rows, frame=args.frame, frame_debug=args.frame_debug)
+    groups, objects, errors, calls = _compile_groups(rows, frame=args.frame, frame_debug=args.frame_debug,
+                                                     cache_root=args.artifact_cache)
     key = next(iter(groups))
     if key in errors:
         raise RuntimeError(errors[key])
     row = rows[0]
-    target = (ROOT / row["target"]).resolve()
-    if _digest(target.read_bytes()) != row["target_sha256"]:
-        raise ValueError("Target hash mismatch")
-    section = COFF(objects[key]["path"]).function(row["symbol"])
-    native = PE(target).read_rva(int(row["rva"], 0), int(row["size"]))
-    result = align_and_classify(native, section["data"], native_base=int(row["rva"], 0),
-                                compiled_base=0, relocations=section["relocations"])
-    if args.frame:
-        _add_frame_report(result, row, objects[key], state, native, section)
+    result = _classify_row(row, objects[key], state, keep_listing=args.full)
     if args.full:
         print(json.dumps(result, indent=2))
     else:
