@@ -1390,6 +1390,13 @@
       "evidence": "evidence/eng1_query_2a170.json"
     },
     {
+      "source": "src/eng1/actor_bounds_2a880.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/eng1_actor_bounds_2a880.json"
+    },
+    {
       "source": "src/eng1/extent_producer_30e40.c",
       "flags": [
         "/O2"
@@ -1678,6 +1685,13 @@
     },
     {
       "source": "src/eng1/target_actor_motion.c",
+      "flags": [
+        "/O2"
+      ],
+      "evidence": "evidence/spatial_queries_recovery_2026_10_25.json"
+    },
+    {
+      "source": "src/eng1/nearest_actor_2aea0.c",
       "flags": [
         "/O2"
       ],
@@ -4363,14 +4377,11 @@
     {
       "rva": "0x2aea0",
       "symbol": "_eng1_native_code_target_002aea0",
-      "source": "src/eng1/spatial_neighbor_helpers.cpp",
-      "evidence": "evidence/us5_native_review_2026_12_02.json: Moved the existing query source into the compiler unit bracketed by 2ae50 and the following registry unit. Signed captured count; signed WORD wrap/absolute values including -32768; strict first-wins distance comparison. No worklist capacity inferred. Finite original/source differential fixtures; no equality claim.",
-      "implementation_status": "reconstructed",
+      "source": "src/eng1/nearest_actor_2aea0.c",
+      "evidence": "evidence/spatial_queries_recovery_2026_10_25.json",
+      "implementation_status": "behaviorally_validated_limited",
       "contract": "Signed captured count; point highWORD coordinates; signed-short wrapped deltas/absolute values; depth limit arg2; best planar limit arg3; strict improvement keeps first equal-distance entry. Reuses the existing aggregate interior view at71580.",
-      "uncertainty": "Finite modeled bounds/syntheticworklist cases only; matching acceptance is recovery.json, and worklistcapacity remains unproved.",
-      "flags": [
-        "/O2"
-      ]
+      "uncertainty": "Finite modeled bounds/syntheticworklist cases only; matching acceptance is recovery.json, and worklistcapacity remains unproved."
     },
     {
       "rva": "0x2bf30",
@@ -5078,9 +5089,9 @@
     {
       "rva": "0x2a880",
       "symbol": "_actor_bounds_2a880",
-      "source": "src/eng1/spatial_neighbor_helpers.cpp",
-      "implementation_status": "reconstructed",
-      "evidence": "evidence/campaign_s_us4_native_2026_12_02.json: Add u6 reviewed bounds implementation beside native consumer 2a950 in spatial_neighbor_helpers.cpp. Low-WORD mode, failure/empty extent gates, coordinate snapshots, unsigned low-WORD outputs, x-before-y-before-z stores and direction-byte reload after x stores preserve aliases. Finite differential fixtures pass; no instruction/reference acceptance.",
+      "source": "src/eng1/actor_bounds_2a880.c",
+      "implementation_status": "behaviorally_validated_limited",
+      "evidence": "evidence/eng1_actor_bounds_2a880.json",
       "contract": "LowWORDmode extent call, six outputWORDs with inclusive actor-relative bounds; yflags reload afterxstores preserves actor/output alias."
     }
   ],
