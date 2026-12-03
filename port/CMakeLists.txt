@@ -29,6 +29,10 @@ find_package(SDL3 3.4.16 EXACT REQUIRED CONFIG COMPONENTS SDL3-shared)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 include(cmake/TitleSources.cmake)
 include(cmake/Eng1Sources.cmake)
+option(HERCULES_BUILD_ENG3_DIAGNOSTIC "Enable the separate ENG3 source diagnostic" OFF)
+if(HERCULES_BUILD_ENG3_DIAGNOSTIC)
+    include(cmake/Eng3SweepProbe.cmake)
+endif()
 add_subdirectory("${HERCULES_ROOT}/renderer_contract" renderer_contract EXCLUDE_FROM_ALL)
 
 set(compat_title_units r16110 u0cc90)
@@ -270,4 +274,16 @@ if(HERCULES_BUILD_ENG1_INIT_PROBE)
         target_sources(hercules_eng1_probe PRIVATE modern/modern.cpp modern/scene_mesh.cpp)
         target_compile_definitions(hercules_eng1_probe PRIVATE HERCULES_MODERN_RENDERER=1)
     endif()
+endif()
+
+# ENG3 can exercise TITLE's password route without building an ENG1 module.
+if(HERCULES_BUILD_ENG3_DIAGNOSTIC AND NOT HERCULES_BUILD_ENG1_INIT_PROBE)
+    add_title_host(hercules_eng3_probe)
+    set_target_properties(hercules_eng3_probe PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    target_sources(hercules_eng3_probe PRIVATE
+        instrumentation/startup_probe.c instrumentation/replay_state.c instrumentation/traced_slots.c
+        instrumentation/eng1_probe_driver.c instrumentation/title_password_probe.c instrumentation/oracle_probe.c)
+    target_compile_definitions(hercules_eng3_probe PRIVATE HERCULES_TRACE_BOOT=1 HERCULES_TRACE_ENG1=1)
+    target_link_libraries(hercules_eng3_probe PRIVATE bcrypt)
+    add_dependencies(hercules_eng3_probe hercules_eng3_diagnostic)
 endif()

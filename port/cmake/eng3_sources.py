@@ -128,11 +128,75 @@ void title_0ca00(void);
     write_changed(output / "sources.cmake", "\n".join(include))
 
 
+def bridge_main(root, output, mingw=False):
+    """Use the already reviewed per-module selection, without changing source units."""
+    sys.path.insert(0, str(root / "scripts"))
+    from eng3_behavioral import project
+    from refinery_forms import function_text, replace_function
+    sys.path.insert(0, str(root / "port/cmake"))
+    from eng1_sources import GNU_DECLARATIONS
+    sys.path.insert(0, str(root / "port/compat"))
+    from title_unit import DECLARATIONS
+    selection = json.loads((root / "config/eng3/sources.json").read_bytes())
+    bridge = json.loads((root / "config/eng3/section_image_projection.json").read_bytes())
+    ledger = json.loads((root / "recovery.json").read_bytes())["functions"]
+    units = {u["source"]: u for u in selection["objects"]}
+    for row in ledger + selection["functions"]:
+        if row.get("target", "assets/pc/HERCULES/ENG3.DLL").endswith("ENG3.DLL"):
+            units.setdefault(row["source"], dict(source=row["source"], flags=row.get("flags", [])))
+    output.mkdir(parents=True, exist_ok=True)
+    aliases = {**selection["symbol_aliases"], **bridge["code_aliases"]}
+    # The existing 0x8050 alias points from the guard spelling to the borrowed
+    # spelling. Redirect that chain to the selected guard rather than creating
+    # a preprocessor cycle when the bridge adds the reverse identity.
+    for old, binding in bridge["code_aliases"].items():
+        for alias, value in list(aliases.items()):
+            if value["provider"] == old:
+                aliases[alias] = {**value, "provider": binding["provider"]}
+    write_changed(output / "aliases.h", "".join(f'#define {old} {value["provider"]}\n'
+        for old, value in aliases.items() if old != value["provider"]) + '#define title_0c1f0 PC_DLLEngineMain\n')
+    lines = ["set(eng3_sources)", "set(eng3_overlay_includes)"]
+    for source, unit in sorted(units.items()):
+        path = root / source
+        text = path.read_text(encoding="utf-8")
+        if mingw:
+            for before, after, count in GNU_DECLARATIONS.get(source, ()):
+                if text.count(before) != count:
+                    raise ValueError(f"review GNU ENG3 declaration in {source}: {before}")
+                text = text.replace(before, after)
+        if mingw and source.startswith("src/title/"):
+            for before, after in DECLARATIONS.get(path.name, ()):
+                if text.count(before) != 1:
+                    raise ValueError(f"review GNU title declaration in {source}: {before}")
+                text = text.replace(before, after)
+        text = project(text, source, selection)
+        for name in bridge["omit_borrowed_functions"].get(source, []):
+            body = function_text(text, name)
+            text = replace_function(text, name, body[:body.index("{")].rstrip() + ";")
+        view = output / source.replace("/", "__")
+        write_changed(view, f'#line 1 "{path.as_posix()}"\n' + text)
+        definitions = [f[2:] for f in unit["flags"] if f.startswith("/D")]
+        props = f'INCLUDE_DIRECTORIES "{path.parent.as_posix()}"'
+        if definitions:
+            props += ' COMPILE_DEFINITIONS "' + ';'.join(definitions) + '"'
+        lines += [f'list(APPEND eng3_sources "{view.as_posix()}")',
+                  f'set_source_files_properties("{view.as_posix()}" PROPERTIES {props})',
+                  f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{path.as_posix()}")']
+    write_changed(output / "sources.cmake", "\n".join(lines) + "\n")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--probe-overlay", type=Path)
+    parser.add_argument("--section-image", action="store_true")
+    parser.add_argument("--mingw", action="store_true")
     args = parser.parse_args()
-    main(args.root.resolve(), args.output.resolve(),
-         args.probe_overlay.resolve() if args.probe_overlay else None)
+    if args.section_image:
+        if args.probe_overlay:
+            parser.error("The verified ENG3 projection requires the canonical per-module selection")
+        bridge_main(args.root.resolve(), args.output.resolve(), args.mingw)
+    else:
+        main(args.root.resolve(), args.output.resolve(),
+             args.probe_overlay.resolve() if args.probe_overlay else None)

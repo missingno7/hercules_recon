@@ -19,10 +19,21 @@ static const struct Gap {
     unsigned int id;
     bool data;
 } gaps[] = {
+#ifdef HERCULES_NO_LINK_GAPS
+    {NULL, 0, false} /* C requires a nonempty array; GAP_COUNT excludes this row. */
+#else
 #include "eng1_gaps.inc"
+#endif
 };
 
+#ifdef HERCULES_NO_LINK_GAPS
+#define GAP_COUNT 0U
+#define eng1_gap_data_begin ((unsigned char *)0)
+#define eng1_gap_data_end ((unsigned char *)0)
+#else
+#define GAP_COUNT (sizeof(gaps) / sizeof(*gaps))
 extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];
+#endif
 static HANDLE process;
 static bool symbols_ready;
 static Eng1StopObserver stop_observer;
@@ -164,7 +175,8 @@ static uintptr_t guard_caller(void)
     buffer.symbol.MaxNameLen = MAX_SYM_NAME;
     for (i = 0; i + 1 < count; ++i) {
         if (SymFromAddr(process, (uintptr_t)frames[i] - 1, &displacement, &buffer.symbol) &&
-            strcmp(buffer.symbol.Name, "eng1_incomplete_behavior") == 0)
+            (strcmp(buffer.symbol.Name, "eng1_incomplete_behavior") == 0 ||
+             strcmp(buffer.symbol.Name, "eng3_incomplete_behavior") == 0))
             return (uintptr_t)frames[i + 1] - 1;
     }
     return 0;
@@ -192,7 +204,7 @@ static _Noreturn void stop_at_gap(const struct Gap *gap, uintptr_t caller, bool 
 _Noreturn void __cdecl eng1_gap_abort_function(unsigned int id, const void *return_address)
 {
     size_t i;
-    for (i = 0; i < sizeof(gaps) / sizeof(*gaps); ++i) {
+    for (i = 0; i < GAP_COUNT; ++i) {
         if (gaps[i].id == id)
             stop_at_gap(&gaps[i], (uintptr_t)return_address - 1, false, NULL, 0);
     }
@@ -210,9 +222,10 @@ static LONG WINAPI on_data_access(EXCEPTION_POINTERS *exception)
     ULONG_PTR mode;
     uintptr_t caller;
 
-    /* src/eng1/incomplete.c deliberately raises this application exception
+    /* The engine incomplete.c deliberately raises its application exception
      * on a measured source guard. Keep its failure status and avoid WER. */
-    if (stop_observer && record->ExceptionCode == 0xe0484731UL && record->NumberParameters == 2) {
+    if (stop_observer && (record->ExceptionCode == 0xe0484731UL || record->ExceptionCode == 0xe0484733UL) &&
+        record->NumberParameters == 2) {
         printf("{\"eng1_source_guard\":{\"original_rva\":\"0x%lx\",",
                (unsigned long)record->ExceptionInformation[0]);
         print_caller(guard_caller());
@@ -235,7 +248,7 @@ static LONG WINAPI on_data_access(EXCEPTION_POINTERS *exception)
                               &return_address, sizeof(return_address), NULL) && return_address)
             caller = return_address - 1;
     }
-    for (i = 0; i < sizeof(gaps) / sizeof(*gaps); ++i) {
+    for (i = 0; i < GAP_COUNT; ++i) {
         if (gaps[i].data && index-- == 0)
             stop_at_gap(&gaps[i], caller, mode != 8,
                         mode == 0 ? "read" : mode == 1 ? "write" : "execute",
@@ -271,7 +284,7 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     size_t data_count = 0, i;
 
     GetSystemInfo(&system);
-    for (i = 0; i < sizeof(gaps) / sizeof(*gaps); ++i)
+    for (i = 0; i < GAP_COUNT; ++i)
         data_count += gaps[i].data;
     if (system.dwPageSize != data_prefix || (data_count && begin % data_prefix) || end < begin ||
         end - begin != data_count * data_stride)
@@ -290,7 +303,7 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
         return false;
     }
     printf("{\"eng1_traps_armed\":{\"functions\":%u,\"data\":%u}}\n",
-           (unsigned int)(sizeof(gaps) / sizeof(*gaps) - data_count), (unsigned int)data_count);
+           (unsigned int)(GAP_COUNT - data_count), (unsigned int)data_count);
     return true;
 }
 
