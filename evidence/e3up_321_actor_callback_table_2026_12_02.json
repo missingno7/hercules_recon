@@ -1,0 +1,116 @@
+{
+  "scope": "Typed initialized minimum16-byte owner, not a full native table/end/capacity claim. No function matching/placement acceptance. Original indexed calls plus independent loader pointer fields establish identity. Unknown tail is guarded in a separate diagnostic-only caller view.",
+  "rva": "0x33078",
+  "bytes": 16,
+  "extent_claim": "minimum",
+  "native_sha256": "70d0590d1e594b8a9f86d488b28d5f69e03fc2c69e184329ec6816bac667ca9f",
+  "entries": [
+    "NULL",
+    "ENG3 0x1260",
+    "ENG3 0x1300",
+    "ENG3 0x1300"
+  ],
+  "native_roots": [
+    {
+      "rva": "0x13c8",
+      "bytes": "ff148d78300310",
+      "text": "call dword ptr [ecx*4 + 0x10033078]"
+    },
+    {
+      "rva": "0x1408",
+      "bytes": "ff148d78300310",
+      "text": "call dword ptr [ecx*4 + 0x10033078]"
+    }
+  ],
+  "native_HIGHLOW": [
+    {
+      "field_rva": "0x3307c",
+      "target_rva": "0x1260"
+    },
+    {
+      "field_rva": "0x33080",
+      "target_rva": "0x1300"
+    },
+    {
+      "field_rva": "0x33084",
+      "target_rva": "0x1300"
+    }
+  ],
+  "compiler": {
+    "command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\build\\match\\compile-oybh_vej\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\e3up\\321_actor_callback_table\\inputs\\actor_callback_table.c"
+    ],
+    "object_sha256": "d09ac7e2221fb649b5e584dcb1b00c50b0e3e90f2e83965d44b3ef26b7decc98",
+    "symbol": {
+      "name": "_g_actor_callbacks",
+      "value": 0,
+      "section": 2,
+      "type": 0,
+      "storage": 2,
+      "aux": []
+    },
+    "complete_initialized_storage_bytes": 16
+  },
+  "neighbor": "Existing next initialized owner330b8 does not establish that the48 zero bytes at33088..330b8 belong to this table.",
+  "psx": "PSX NStype+0x97 is unsigned char Boomshanka; PC counted_dispatch independently loads unsigned byte97 as the callback index. No PSX callback-table length inferred.",
+  "coordination": {
+    "d4_release_line": "[integrator 2026-12-02] RELEASED: ENG3.DLL 0x33078 reassigned to e3up (d4 inactive, no delivered owner).",
+    "integrator_assignment": "Current explicit ruling",
+    "canonical_definitions": "No existing source definition; existing sole accepted spellings _g_actor_callbacks at33078 retained."
+  },
+  "first_reach": [
+    {
+      "level": 8,
+      "ticks": 154,
+      "status": "0xe101002e",
+      "stop": [
+        {
+          "name": "_g_actor_callbacks",
+          "kind": "data",
+          "first_reach_order": 1,
+          "status": 3774939182,
+          "module": "eng3",
+          "caller": {
+            "name": "dispatch_primary",
+            "probe_image_rva": "0x00026998",
+            "source": "D:\\Prog\\hercules_recon\\src\\eng3\\counted_dispatch.c",
+            "line": 32
+          },
+          "access": "read",
+          "symbol_offset": 8,
+          "tick": 155
+        }
+      ],
+      "capture": "longrun/runs/318/level08/capture.json",
+      "last_good_frame": {
+        "tick": 154,
+        "png": "last_good.png",
+        "palette": "last_good.rgb",
+        "indexed_and_palette_sha256": "b3c67edbcd98c1ae9cd58ecff292f69064c716e6828b46209358c89b477274bc",
+        "state": {
+          "engine.module": "eng3",
+          "engine.tick": 154,
+          "input.packet_buttons_active_low": 65535,
+          "input.packet_status": 0,
+          "input.packet_type": 64,
+          "resource.blocked": 0,
+          "resource.countdown": 0,
+          "resource.mode": 0,
+          "resource.remaining_sectors": 0,
+          "resource.total_sectors": 41,
+          "resource.transfer_result": 0,
+          "resource.transfer_status": 0,
+          "rng.host.shared_first": 53110,
+          "rng.host.shared_second": 13172
+        },
+        "state_sha256": "082f2c20709ab5624469184385be27b22784db9270e1938a0e8731f52f995d90"
+      }
+    }
+  ]
+}

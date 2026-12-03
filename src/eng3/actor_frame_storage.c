@@ -93,3 +93,9 @@ int g_eng3_3fb7c;
 
 /* Native195d0 stores DWORD10 into reaction-state cell41cb8. It follows separate mode WORD41cb4 and precedes independent DWORD41cbc; canonical reader type int and sole native DWORD store establish4 accessed bytes, loader-zero start. No counter behavior or reader is invented. */
 int g_eng3_41cb8;
+
+/* Native16f71/16ff9 initialize this signed WORD countdown to140/100;16fdb/16fe7 and17033/1703e reload, decrement and store exactly16 bits before signed expiration branches. Accessed extent2 bytes, loader-zero start; preceding3faf8 DWORD and independent3fb00 WORD remain separate objects. No inferred extra capacity or neighbor storage. */
+short g_eng3_3fafc;
+
+/* Native17bf2 stores the existing42540 actor pool element14 pointer; seven DWORD reloads/calls in17ae0 use the same cell. Four-byte x86 Actor pointer with loader-zero NULL start; independently addressed3fb54 pointer is a separate cell. No new actor allocation or inferred pointee extent. */
+struct Actor * g_eng3_actor_3fb50;
