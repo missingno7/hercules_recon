@@ -11,3 +11,7 @@ NStype *g_6f3f4;
 long g_6f3ec,g_6f460,g_6f3e8,g_6f440,g_6f464;
 long g_scene_cell_6f44c,g_scene_cell_6f454,g_scene_cell_6efb8;
 long g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f3e4;
+
+/* Native1ac10 selects/reloads independent program pointer cells;
+ *1b761..1b7e2 advance and restore the cursor. Four bytes each, loader-zero. */
+long *g_scene_current_palette_6f3c8, *g_scene_palette_6f3cc;

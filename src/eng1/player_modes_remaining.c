@@ -1096,6 +1096,9 @@ int __cdecl eng1_196f0(void)
 
 unsigned short __cdecl eng1_18c50(void)
 {
+    /* Native18d54/18d6b/18d7d/18db5: roots outside the95-pair54558 owner. */
+    extern unsigned char g_player_hit_program_54718[], g_player_hit_program_546d8[];
+    extern unsigned char g_player_hit_program_54750[], g_player_hit_program_54798[];
     unsigned short hit = eng1_sim_state_6feb4;
     int suppress_motion = hit & 0x10;
     int test_clearance = hit & 0x20;
@@ -1121,7 +1124,7 @@ unsigned short __cdecl eng1_18c50(void)
         case 2: case 4: case 5: case 7: case 0x13:
             context = (unsigned char *)g_engine_interface.context_004;
             if (!(context[0x30] & 2)) {
-                actor->image = g_eng1_setup_program_54558 + 0x240;
+                actor->image = g_player_hit_program_54798;
                 ((ModeActor *)g_normal_actor_pool)->phase = -1;
                 ((ModeActor *)g_normal_actor_pool)->ticks = -1;
                 g_eng1_setup_word_6ef7c = 0;
@@ -1140,13 +1143,13 @@ unsigned short __cdecl eng1_18c50(void)
                         direction ^= 2;
                     if (direction & 2) {
                         eng1_sim_state_72108 = 0x11;
-                        actor->image = g_eng1_setup_program_54558 + 0x1f8;
+                        actor->image = g_player_hit_program_54750;
                     } else if (test_clearance && eng1_196f0() == 1) {
                         eng1_sim_state_72108 = 0x11;
-                        ((ModeActor *)g_normal_actor_pool)->image = g_eng1_setup_program_54558 + 0x1c0;
+                        ((ModeActor *)g_normal_actor_pool)->image = g_player_hit_program_54718;
                     } else {
                         eng1_sim_state_72108 = 0x11;
-                        ((ModeActor *)g_normal_actor_pool)->image = g_eng1_setup_program_54558 + 0x180;
+                        ((ModeActor *)g_normal_actor_pool)->image = g_player_hit_program_546d8;
                     }
                     ((ModeActor *)g_normal_actor_pool)->ticks = -1;
                     ((ModeActor *)g_normal_actor_pool)->phase = -1;
