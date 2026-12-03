@@ -103,6 +103,8 @@ def main(args):
             evidence.append("L1 function inventory")
         if evidence and name in known_data and "COFF function type" not in evidence:
             raise ValueError(f"review conflicting data/function evidence for {name}")
+        if args.require_data_rvas and not evidence:
+            raise ValueError(f"verified data bridge: unresolved data {name}; an original RVA and image binding are required")
         if name in bindings:
             binding = bindings[name]
             provider = binding["provider"]
@@ -142,4 +144,6 @@ if __name__ == "__main__":
     parser.add_argument("assembler")
     parser.add_argument("--kinds", type=Path, help="L1 COFF kind receipt for address-only references")
     parser.add_argument("--bindings", type=Path, help="reviewed aliases for a deeper diagnostic run")
+    parser.add_argument("--require-data-rvas", action="store_true",
+                        help="Forbid synthetic gap data when using the verified data bridge")
     main(parser.parse_args())

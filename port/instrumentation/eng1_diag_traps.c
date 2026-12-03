@@ -273,7 +273,7 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     GetSystemInfo(&system);
     for (i = 0; i < sizeof(gaps) / sizeof(*gaps); ++i)
         data_count += gaps[i].data;
-    if (system.dwPageSize != data_prefix || begin % data_prefix || end < begin ||
+    if (system.dwPageSize != data_prefix || (data_count && begin % data_prefix) || end < begin ||
         end - begin != data_count * data_stride)
         return false;
     process = GetCurrentProcess();
@@ -282,7 +282,10 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     handler = AddVectoredExceptionHandler(1, on_data_access);
     if (!handler)
         return false;
-    if (end != begin && !VirtualProtect((void *)begin, end - begin, PAGE_NOACCESS, &previous)) {
+    /* With zero data gaps the two assembly boundary labels alias. MSVC may
+     * assume distinct C array declarations compare unequal, so use the actual
+     * inventory count to decide whether there is a range to protect. */
+    if (data_count && !VirtualProtect((void *)begin, end - begin, PAGE_NOACCESS, &previous)) {
         RemoveVectoredExceptionHandler(handler);
         return false;
     }

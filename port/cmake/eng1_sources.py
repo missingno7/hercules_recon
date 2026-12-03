@@ -7,6 +7,12 @@ import sys
 
 
 GNU_DECLARATIONS = {
+    "src/eng1/player_modes_remaining.c": (
+        # Both views return one EAX word on Windows x86. Use the existing int
+        # declaration consistently; canonical historical source stays intact.
+        ("extern long __cdecl eng1_2a010(long, long, long, int);",
+         "extern int __cdecl eng1_2a010(long, long, long, int);", 1),
+    ),
     "src/eng1/actor_handlers_high.c": (
         ("extern int eng1_native_code_target_002a710(void *, void *);", "", 1),
         ("extern void remove_counted_value(ActorList *, Actor *);", "extern void remove_counted_value(long *, long);", 1),
@@ -56,9 +62,10 @@ def write_changed(path, text):
         path.write_bytes(data)
 
 
-def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_panel=False):
+def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_panel=False, section_image=False):
     sys.path.insert(0, str(root / "scripts"))
     from refinery_forms import function_text, replace_function
+    from eng1_section_image import IMAGE_GUARDS, project_guards
 
     config = json.loads((root / "config/eng1/sources.json").read_bytes())
     ledger = json.loads((root / "recovery.json").read_bytes())
@@ -162,7 +169,7 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             declarations = ()  # L1's source selection already opens the compatible owner view.
         if mingw:
             declarations += GNU_DECLARATIONS.get(source, ())
-        if edits or omissions or extensions or declarations or candidate:
+        if edits or omissions or extensions or declarations or candidate or (section_image and source in IMAGE_GUARDS):
             input_path = candidate or path
             text = input_path.read_text(encoding="utf-8")
             for entry in omissions:
@@ -192,7 +199,7 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
                 text = text.replace(before, after)
             for before, after, count in declarations:
                 present = text.count(before)
-                if (after and text.count(after) == count) or (not after and not present):
+                if not present and (not after or text.count(after) == count):
                     continue
                 if present != count:
                     raise ValueError(f"review changed native declaration in {source}: {before}")
@@ -200,6 +207,8 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             for fragment in extensions:
                 text += f'\n#include "{(root / fragment).as_posix()}"\n'
                 lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{(root / fragment).as_posix()}")')
+            if section_image:
+                text = project_guards(text, source, output / 'section-image/section_image.h')
             native = output / source.replace("/", "__")
             write_changed(native, f'#line 1 "{input_path.as_posix()}"\n' + text)
             include_paths = path.parent.as_posix()
@@ -223,6 +232,7 @@ if __name__ == "__main__":
     parser.add_argument("--l1-selection", type=Path)
     parser.add_argument("--probe-overlay", type=Path)
     parser.add_argument("--alternate-panel", action="store_true")
+    parser.add_argument("--section-image", action="store_true")
     args = parser.parse_args()
     main(args.root.resolve(), args.output.resolve(), args.mingw, args.l1_selection,
-         args.probe_overlay.resolve() if args.probe_overlay else None, args.alternate_panel)
+         args.probe_overlay.resolve() if args.probe_overlay else None, args.alternate_panel, args.section_image)
