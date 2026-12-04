@@ -1,0 +1,110 @@
+{
+  "scope": "Behavioral differential of selected reconstructed TITLE routines, called statically from their repository sources, against original functions reached by loaded module base plus recovery-pinned RVA. Not byte acceptance or whole-DLL equivalence.",
+  "toolchain": "msvc5_rtm",
+  "toolchain_path": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953",
+  "toolchain_manifest_sha256": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+  "toolchain_provenance": {
+    "repository": "https://github.com/archaic-msvc/msvc500",
+    "commit": "8abf95ce980161ad87b0b02402269cce76988953",
+    "archive_sha256": "5f7728d1b3b8b8c61bb35e42a7680211019d290b30376c1a0a8faaa6d166cd1f",
+    "installed_tree": {
+      "bytes": 176448826,
+      "files": 1167,
+      "sha256": "29fc5aea67aa10a8135d65f8f371f7456bfc10ec8ef36dc0050ca5406bf9d92e"
+    },
+    "key_file_sha256": {
+      "bin/cl.exe": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+      "bin/c1.dll": "e519dfe6f45cc0503b7aac43d125b2f156305269b89f0dc765c40d29627c0943",
+      "bin/c2.exe": "6d1406af5f62647347cfa7175cd7e108b838d6841a546396f29252198a14d73d",
+      "bin/link.exe": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1"
+    }
+  },
+  "oracle_provenance": {
+    "documentation": "docs\\inventory.md",
+    "documentation_sha256": "ea972a556a151204744bda8bffcdcca5fe69eb55c053f2907f43d50ba0745325",
+    "note": "Repository inventory identifies assets/pc/HERCULES as the immutable matching targets and reports the installer DLLs byte-identical. It also notes the source PC disc image is a later repack, so an independently authenticated retail disc remains unverified."
+  },
+  "compile_command": [
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+    "/nologo",
+    "/O2",
+    "/Gy",
+    "/ML",
+    "/W3",
+    "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\title_behavioral\\differential\\stl_refresh\\",
+    "/FeD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\title_behavioral\\differential\\stl_refresh\\oracle_diff.exe",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\tests\\title_oracle_differential.c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\title_behavioral\\differential\\stl_refresh\\decimal_digits_from_unit.c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\title\\pilot.c",
+    "/link",
+    "/INCREMENTAL:NO"
+  ],
+  "fixture_command": [
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\title_behavioral\\differential\\stl_refresh\\oracle_diff.exe",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\assets\\pc\\HERCULES\\TITLE.DLL"
+  ],
+  "fixture_architecture": "x86 PE32",
+  "original_exe_launched": false,
+  "resolution_method": "loaded module base + reviewed RVA; no GetProcAddress",
+  "compile_exit_code": 0,
+  "fixture_exit_code": 0,
+  "compile_inputs_sha256": {
+    "scripts\\title_differential.py": "22a5af51a53ca07872d49cd3f5fbe14613124aaefb060ec86f4e8291c145f3b8",
+    "tests\\title_oracle_differential.c": "c39b26f353f1ae312209b2c75eaefff798f266319923d1b7f3c1ab1c68b11ded",
+    "src\\title\\u197f0.c": "8a63d2df2688e2b8ab9f571f955bbd346594894c76a7cf160bba964eee7d21fc",
+    "src\\title\\pilot.c": "b52f52a2e17d2fc7bb26951a4b6212182804ed248705a66dfae8ba0706465372",
+    "recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+    "toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+    "docs\\inventory.md": "ea972a556a151204744bda8bffcdcca5fe69eb55c053f2907f43d50ba0745325",
+    "assets\\pc\\HERCULES\\TITLE.DLL": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b"
+  },
+  "executable_sha256": "59a2584060e22ff8c9eec93e275ae6de41414d61883d9be3f5d361f5edc0c4da",
+  "original_oracle": {
+    "path": "assets\\pc\\HERCULES\\TITLE.DLL",
+    "sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+    "machine": "x86 PE32",
+    "image_base": "0x10000000",
+    "pe_timestamp_utc": "1997-08-20T14:19:45+00:00",
+    "linker_version": "5.0",
+    "exports": [
+      {
+        "name": "PC_DLLEngineMain",
+        "ordinal": 1,
+        "rva": "0xc1f0"
+      }
+    ],
+    "imports": [
+      {
+        "dll": "KERNEL32.dll",
+        "count": 46
+      }
+    ],
+    "load_method": "LoadLibraryA; fixture calls selected functions only at loaded_base + recovery RVA",
+    "file_modified": false,
+    "functions": {
+      "title.make_colour": {
+        "symbol": "_make_colour",
+        "rva": "0x189a0",
+        "size": 64,
+        "recovery_status": "FUNCTION_MATCH"
+      },
+      "title.sentinel_count": {
+        "symbol": "_sentinel_count",
+        "rva": "0xcee0",
+        "size": 32,
+        "recovery_status": "FUNCTION_MATCH"
+      },
+      "title.decimal_digits": {
+        "symbol": "_set_decimal_digits",
+        "rva": "0x1a2c0",
+        "size": 224,
+        "recovery_status": "RECONSTRUCTED"
+      }
+    }
+  },
+  "fixture_output": "PASS set_decimal_digits cases=31095 alias_partitions=15 boundary_values=25 random_values=2048 full_state_bytes=352\nPASS make_colour cases=198656 exhaustive_intensities=65536 flags=0,4,ffffffff\nPASS sentinel_count cases=2177 lengths=0..128 plus 2048 deterministic random\nPASS all selected original-RVA behavioral comparisons\n",
+  "logs": {
+    "compile": "work\\title_behavioral\\differential\\stl_refresh\\compile.log",
+    "runtime": "work\\title_behavioral\\differential\\stl_refresh\\runtime.log"
+  }
+}

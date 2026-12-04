@@ -1,0 +1,83 @@
+{
+  "scope": "Complete initialized-table audit and finite isolated unpatched angle-search cases; no module initialization or game execution.",
+  "all_equal": true,
+  "case_count": 3522,
+  "by_entry": {
+    "ENG1.DLL:0x2bf30": 1174,
+    "ENG3.DLL:0x1f7b0": 1174,
+    "ENG1.DLL:0x2bfb0": 1174
+  },
+  "tables": {
+    "_g_243e0": {
+      "size": 2048,
+      "sha256": "2b2d866b8efe4b0ee47853d0c292a9ffea6ebbf6379fc693b0bde2df6b056ac5",
+      "unique_native_positions": {
+        "TITLE.DLL": "0x243e0",
+        "ENG1.DLL": "0x5a848",
+        "ENG3.DLL": "0x38688"
+      }
+    },
+    "_g_tangent_quarter_degrees": {
+      "size": 1440,
+      "sha256": "61ad1295704dc0f3afe2558cae0fca16addff281920c20ed9737ff37d54c195e",
+      "unique_native_positions": {
+        "TITLE.DLL": "0x24be0",
+        "ENG1.DLL": "0x5b048",
+        "ENG3.DLL": "0x38e88"
+      }
+    }
+  },
+  "input_sha256": {
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\angle_lookup_differential.py": "8fa3625166062c74a336f0059123c0cc5894b2aedb1ed51d688f56ca9e876f74",
+    "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\shared\\angle_lookup.c": "d75f2153a85f2694b7dd5967871d4c40010283fde2c09a354b286c28c697b3ce",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\title\\title_sine.c": "b5abce4a7d6a2f9ef44433812669b028e4f0ee659ecd01c0bd75cece054f511b"
+  },
+  "original_sha256": {
+    "TITLE.DLL": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+    "ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+  },
+  "commands": [
+    [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\build\\match\\compile-kz_s6156\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\shared\\angle_lookup.c"
+    ],
+    [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "/nologo",
+      "/c",
+      "/Gy",
+      "/O2",
+      "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\build\\match\\compile-t6bi9vu9\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\title\\title_sine.c"
+    ],
+    [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+      "/NOLOGO",
+      "/DLL",
+      "/NOENTRY",
+      "/NODEFAULTLIB",
+      "/INCREMENTAL:NO",
+      "/OPT:NOREF",
+      "/BASE:0x45000000",
+      "/OUT:D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\stl\\receipts\\angle_lookup_differential\\fixture.dll",
+      "/MAP:D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\stl\\receipts\\angle_lookup_differential\\fixture.map",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\build\\match\\compile-kz_s6156\\candidate.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\build\\match\\compile-t6bi9vu9\\candidate.obj"
+    ]
+  ],
+  "object_sha256": [
+    "d14e028d147e5a7aea090db35472640a6a55a65d9b103effe00a732267a9c9df",
+    "5b183d857cc5ed2dddb6bfdb236e4851628975c24c6870f4f688e66d03583900"
+  ],
+  "image_sha256": "ac4ecc5b429721cdb38a972f6dddaee8cd56536c20311502259eb2c0c4f7114e",
+  "cases_sha256": "4b9803272f591325b04c5a2055eb83bd30de336aba4c3bef80355bedd364b6ba",
+  "faults": 1
+}

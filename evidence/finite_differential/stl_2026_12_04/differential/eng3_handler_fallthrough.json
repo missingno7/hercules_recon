@@ -1,0 +1,1011 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "eng3_handler_fallthrough",
+  "selector": "eng3_handler_fallthrough",
+  "scope": "ENG3.DLL 0x15680's finite noninteraction/fallthrough paths for one Actor argument with profile 0. The original zero-filled global area is mapped at native RVAs. The engine-managed kind-info entry is explicitly initialized for this fixture with sidecar offset 0, and a synthetic owner-context record supplies its y value. Cases cover the idle state, state-bit 2 progression above the sidecar threshold, and bit-3 progression with an out-of-switch interaction code. Calls to 0x1dbc0 and 0x1b920 are recorded as stubs; interaction, sound, removal and frame helpers are bound but not reached. No ENG1 module call is executed, no game startup is simulated, and no positive interaction branch is claimed.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "5d041509acc313a01f6a1f822466cc0c227877fb",
+    "recovery_sha256": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+    "fixture_sha256": "f7726fa4a20ee891994db8348ca160a3528df0fd39143b7ac0405247371102f6",
+    "harness_sha256": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+    "target": "assets/pc/HERCULES/ENG3.DLL",
+    "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng3/handlers_14190.cpp": "f5443564fec5c2d3bcbe2f7b001be33c676c152d4dc451fef5adfce7e8bca26f",
+      "src/eng3/effect_descriptor.h": "f889b489ec5cad5d621567281b03948ebe025f6a0b50d6bd416dd06c2f731e47"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    },
+    "input_sha256": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\evidence\\behavior\\differential_v4_2026_12_01\\fixtures\\eng3_handler_fallthrough.json": "f7726fa4a20ee891994db8348ca160a3528df0fd39143b7ac0405247371102f6",
+      "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\scripts\\differential.py": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+      "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng3\\handlers_14190.cpp": "f5443564fec5c2d3bcbe2f7b001be33c676c152d4dc451fef5adfce7e8bca26f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng3\\effect_descriptor.h": "f889b489ec5cad5d621567281b03948ebe025f6a0b50d6bd416dd06c2f731e47"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng3/handlers_14190.cpp",
+      "compiled_source": "src/eng3/handlers_14190.cpp",
+      "source_sha256": "f5443564fec5c2d3bcbe2f7b001be33c676c152d4dc451fef5adfce7e8bca26f",
+      "compiler": "vc5",
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng3",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\stl\\receipts\\differential\\differential-jnye2urg\\unit-0.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng3\\handlers_14190.cpp"
+      ],
+      "flags": [
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng3"
+      ],
+      "object_sha256": "e1b6fb8fbd99e7488d83e5bcdfd6f7e342136d95a0eb24f1f59d9acf97f833f9"
+    }
+  ],
+  "compiler_calls": 1,
+  "compiler_readonly": {},
+  "compiler_blocked_sections": [],
+  "compiler_clones": {},
+  "compiler_unbound_externals": {},
+  "compiler_mapped_code": {},
+  "functions": [
+    {
+      "id": "eng3.eng3_15680",
+      "status": "RECONSTRUCTED",
+      "rva": "0x15680",
+      "size": 2064,
+      "source": "src/eng3/handlers_14190.cpp",
+      "symbol": "_eng3_15680",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "92e11bdf7136d499fc9d3e3445e2f695ed1442020f0774de5e07da54eaffe741",
+      "candidate_va": 1879048192,
+      "candidate_size": 2064,
+      "candidate_sha256": "415ab7b3628a507f0ea126b8a49fabca1d9decf9f6fea6dd429b1778f82ae2dd"
+    }
+  ],
+  "regions": {
+    "eng3_globals": {
+      "va": 268696292,
+      "size": 8820,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "07ea5ea17707a76161bbd844ce43df20f0c7aa4dd344d6ebbade6adff1324096",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "actor": {
+      "va": 1627455488,
+      "size": 304,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "focus": {
+      "va": 1627459584,
+      "size": 304,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "level_context": {
+      "va": 1627463680,
+      "size": 40,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    },
+    "owner_context": {
+      "va": 1627467776,
+      "size": 16,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "writable": true,
+      "trace_writes": true,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_eng3_3fae4": 268696292,
+    "_g_eng3_3fae8": 268696296,
+    "_g_eng3_3faec": 268696300,
+    "_g_eng3_3fb20": 268696352,
+    "_g_eng3_41c72": 268704882,
+    "_g_eng3_41cb0": 268704944,
+    "_g_eng3_41d50": 268705104,
+    "_g_engine_interface": 268699552,
+    "_g_focus": 268705108,
+    "_g_kind_info": 268696528,
+    "_eng1_2a660": 1627652096,
+    "_play_sound": 1627652112,
+    "_eng3_1cd80": 268553600,
+    "_eng3_1dbc0": 268557248,
+    "_eng3_1b920": 268548384,
+    "_remove_actor": 1627652128,
+    "_select_frame": 1627652144,
+    "_eng3_1eff0": 268562416
+  },
+  "stubs": {
+    "interaction_test": {
+      "va": "0x61040000",
+      "symbols": [
+        "_eng1_2a660"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 1627652096
+    },
+    "play_sound": {
+      "va": "0x61040010",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 1627652112
+    },
+    "eng3_1cd80": {
+      "rva": "0x1cd80",
+      "symbols": [
+        "_eng3_1cd80"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 268553600
+    },
+    "eng3_1dbc0": {
+      "rva": "0x1dbc0",
+      "symbols": [
+        "_eng3_1dbc0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268557248
+    },
+    "eng3_1b920": {
+      "rva": "0x1b920",
+      "symbols": [
+        "_eng3_1b920"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "resolved_va": 268548384
+    },
+    "remove_actor": {
+      "va": "0x61040020",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 1627652128
+    },
+    "select_frame": {
+      "va": "0x61040030",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 1627652144
+    },
+    "eng3_1eff0": {
+      "rva": "0x1eff0",
+      "symbols": [
+        "_eng3_1eff0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {},
+      "resolved_va": 268562416
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "eng3_globals": 268696292,
+    "actor": 1627455488,
+    "focus": 1627459584,
+    "level_context": 1627463680,
+    "owner_context": 1627467776
+  },
+  "random_cases": [],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 3,
+  "passed": 3,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "idle_state_no_interaction",
+      "entry": "eng3.eng3_15680",
+      "inputs": {
+        "name": "idle_state_no_interaction",
+        "entry": "eng3.eng3_15680",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0xcc0",
+              "u32",
+              "$level_context"
+            ],
+            [
+              "0x2270",
+              "u32",
+              "$focus"
+            ],
+            [
+              "0xec",
+              "u32",
+              0
+            ],
+            [
+              "0xf0",
+              "u32",
+              0
+            ]
+          ],
+          "actor": [
+            [
+              4,
+              "u32",
+              1048576
+            ],
+            [
+              42,
+              "u16",
+              0
+            ],
+            [
+              58,
+              "u16",
+              0
+            ],
+            [
+              88,
+              "u32",
+              "$owner_context"
+            ],
+            [
+              220,
+              "u32",
+              0
+            ]
+          ],
+          "focus": [
+            [
+              236,
+              "u8",
+              0
+            ]
+          ],
+          "level_context": [
+            [
+              0,
+              "u8",
+              8
+            ]
+          ],
+          "owner_context": [
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "63dfaf3d9fec8211d1150c90c00bb66a43281ffcaf066ba99e1179cd3d149469",
+        "actor": "4fd0d8e39aa2f3e7ced4a32251f566e2e623622b830d9d51fbc392fc6b2f8093",
+        "focus": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+        "level_context": "0c223d1e3efb80ce8dbfd4cf1a2d41bf3fb1a550e26b3c014f103624077ff010",
+        "owner_context": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "focus": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "level_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "owner_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "state2_sidecar_y_above_threshold",
+      "entry": "eng3.eng3_15680",
+      "inputs": {
+        "name": "state2_sidecar_y_above_threshold",
+        "entry": "eng3.eng3_15680",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0xcc0",
+              "u32",
+              "$level_context"
+            ],
+            [
+              "0x2270",
+              "u32",
+              "$focus"
+            ],
+            [
+              "0xec",
+              "u32",
+              0
+            ],
+            [
+              "0xf0",
+              "u32",
+              0
+            ]
+          ],
+          "actor": [
+            [
+              4,
+              "u32",
+              1048576
+            ],
+            [
+              42,
+              "u16",
+              2
+            ],
+            [
+              58,
+              "u16",
+              0
+            ],
+            [
+              88,
+              "u32",
+              "$owner_context"
+            ],
+            [
+              220,
+              "u32",
+              16
+            ]
+          ],
+          "focus": [
+            [
+              236,
+              "u8",
+              0
+            ]
+          ],
+          "level_context": [
+            [
+              0,
+              "u8",
+              8
+            ]
+          ],
+          "owner_context": [
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "63dfaf3d9fec8211d1150c90c00bb66a43281ffcaf066ba99e1179cd3d149469",
+        "actor": "537981e0b9958d62fc0fe3b1a2b41c1a7fa35ae91a5c58a9d4c5313805ed93fe",
+        "focus": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+        "level_context": "0c223d1e3efb80ce8dbfd4cf1a2d41bf3fb1a550e26b3c014f103624077ff010",
+        "owner_context": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1dbc0",
+            "stubbed": true,
+            "arguments": [
+              1627455488
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00001000",
+            "after": "00000800",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1dbc0",
+            "stubbed": true,
+            "arguments": [
+              1627455488
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [
+          {
+            "region": "actor",
+            "offset": 4,
+            "before": "00001000",
+            "after": "00000800",
+            "origin": "machine",
+            "calls_entered": 0
+          }
+        ],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [
+            {
+              "offset": 6,
+              "before": "10",
+              "after": "08"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 6,
+              "before": "10",
+              "after": "08"
+            }
+          ],
+          "equal": true
+        },
+        "focus": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "level_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "owner_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "state8_out_of_switch_negative_control",
+      "entry": "eng3.eng3_15680",
+      "inputs": {
+        "name": "state8_out_of_switch_negative_control",
+        "entry": "eng3.eng3_15680",
+        "args": [
+          "$actor"
+        ],
+        "writes": {
+          "eng3_globals": [
+            [
+              "0xcc0",
+              "u32",
+              "$level_context"
+            ],
+            [
+              "0x2270",
+              "u32",
+              "$focus"
+            ],
+            [
+              "0xec",
+              "u32",
+              0
+            ],
+            [
+              "0xf0",
+              "u32",
+              0
+            ]
+          ],
+          "actor": [
+            [
+              4,
+              "u32",
+              1048576
+            ],
+            [
+              42,
+              "u16",
+              8
+            ],
+            [
+              58,
+              "u16",
+              0
+            ],
+            [
+              88,
+              "u32",
+              "$owner_context"
+            ],
+            [
+              220,
+              "u32",
+              16
+            ]
+          ],
+          "focus": [
+            [
+              236,
+              "u8",
+              0
+            ]
+          ],
+          "level_context": [
+            [
+              0,
+              "u8",
+              8
+            ]
+          ],
+          "owner_context": [
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1627455488
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "eng3_globals": "63dfaf3d9fec8211d1150c90c00bb66a43281ffcaf066ba99e1179cd3d149469",
+        "actor": "e8abdf079920e885d4d6ea3c553537b69f9a3e03ecd69b1028701b26526d188e",
+        "focus": "e2fc162ed9124452d23c85e81d60a0c228f414c3214a5de635737e25fbd29ac1",
+        "level_context": "0c223d1e3efb80ce8dbfd4cf1a2d41bf3fb1a550e26b3c014f103624077ff010",
+        "owner_context": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1dbc0",
+            "stubbed": true,
+            "arguments": [
+              1627455488
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "eng3_1dbc0",
+            "stubbed": true,
+            "arguments": [
+              1627455488
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          },
+          {
+            "callee": "eng3_1b920",
+            "stubbed": true,
+            "arguments": [
+              1627455488,
+              256
+            ],
+            "before": {},
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {},
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "eng3_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "actor": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "focus": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "level_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "owner_context": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

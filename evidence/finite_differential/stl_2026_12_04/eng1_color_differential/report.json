@@ -1,0 +1,83 @@
+{
+  "scope": "Bounded native original vs canonical source color helper behavior; not linked ENG1 or gameplay validation.",
+  "toolchain": "msvc5_rtm",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "command": [
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+    "/nologo",
+    "/O2",
+    "/Gy",
+    "/MT",
+    "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\stl\\receipts\\eng1_color_differential\\",
+    "/FeD:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\work\\stl\\receipts\\eng1_color_differential\\fixture.exe",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\tests\\eng1_color_differential.c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng1\\color.c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng1\\color_storage.c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\stl\\wt\\src\\eng1\\host_color_callback.c",
+    "/link",
+    "/INCREMENTAL:NO",
+    "kernel32.lib"
+  ],
+  "host_low_byte_evidence": {
+    "path": "work\\discs\\pc_install\\HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "rva": "0x70c0",
+    "input_load_bytes": "8a442404",
+    "input_load": "mov al, byte ptr [esp+4]",
+    "scope": "Read-only exact native instruction corroborates existing host-body evidence; host code is not executed by this fixture.",
+    "existing_body_evidence": "evidence/eng1_runtime_color.json"
+  },
+  "context_sha256": {
+    "src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+    "src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+    "tests\\eng1_color_differential.c": "a27d05fd6048b4e32b767f09c05d97acf249bef28ac4b09a7e1cfbaa80771c86",
+    "src\\eng1\\color_transition_views.h": "bd336ff423a225772b1f145356eb98a3355664890d428c7ecb1fd21be9b0f31d",
+    "tests\\eng1_color_producer_fixture_storage.h": "fc500294c51815746c0424e438743d1d023ee7c7b917e79952277f4765704247",
+    "src\\eng1\\initial_spatial_roots.h": "3795d4ef0f121ed7ca659a0ddc507bd39af86057a4300d2a7bacd75a05f17cfe",
+    "src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "src\\eng1\\color.c": "e7ccedcde005d4480cee9b6533e52070743b90911663984b52bd1a931533d5a4",
+    "src\\eng1\\color_storage.c": "8d05e9ab44df05bb0bd53510eff89a83e3d782b990b4b9bb8392b639b36d5e77",
+    "src\\eng1\\host_color_callback.c": "d807fb743f450d6ffe4509ecaf60713f8fbb3c69268e4584eec042ca58f06bea",
+    "evidence\\eng1_color_differential_prediction.json": "e5d284ccff46d6f9fea0812bcc6d497de1b37a729843424acf7f1e05c5922831",
+    "scripts\\eng1_color_differential.py": "f81ab0ea3dceac9842486eb9a21177c8671f00c043e4896ae89eb8182a41bf84"
+  },
+  "compile_exit_code": 0,
+  "native_rvas": [
+    "0x5a60",
+    "0x5d50",
+    "0x5dc0",
+    "0x5e00",
+    "0x2c830"
+  ],
+  "native_execution": "Standalone x86 DONT_RESOLVE_DLL_REFERENCES, synthetic guarded base/current frame views, copied interface spy.",
+  "memory_checks": "Snapshot every mapped section, allow only seven named output field ranges; restore original writable sections between cases and before unload.",
+  "callbacks": "Compare low byte, order, all 512 DWORDs, both complete guarded frames and scalar state at invocation. Capture full DWORD and separately report fade upper residue differences. Direct wrapper probes require full DWORD equality.",
+  "limitations": [
+    "Finite input states, not universal equivalence.",
+    "No instruction patches or game process.",
+    "No FUNCTION_MATCH, source identity, module integration, callback reentrancy or gameplay claim."
+  ],
+  "exit_code": 0,
+  "stdout": "RAW_CALLBACK 5d50-profile-cache-hit-callback-residue case=0 ordinal=0 native=00976565 source=00000065\nnative_states=2484 checks=36001 failures=0 raw_callback_differences=1\n",
+  "stderr": "",
+  "executable_sha256": "012e2374dfc98727549d58b4f0278624e7f0b934734d6f07bae937f99ec970a2",
+  "object_sha256": {
+    "color.obj": "5b9187c80e1cf26093093db3ca10ea49310ed5f2722ac93951680a367b15f60c",
+    "color_storage.obj": "bba9f5c67a2a15aaf0a9ba046e5eee3583df7aa107b967b72bc8afae909278a5",
+    "eng1_color_differential.obj": "44600307c5e68aa80799e14485ca746f813ff2f51fe2d52412f9d997906a46f1",
+    "host_color_callback.obj": "73e52267813fbeaa6b5678ce82a84a735ed2a9b13f6884177ce8eb10a53c4657"
+  },
+  "native_states": 2484,
+  "checks": 36001,
+  "semantic_failures": 0,
+  "low_byte_semantic_status": "PASS",
+  "raw_fade_callback_dword_status": "DIAGNOSTIC_DISAGREEMENT",
+  "raw_fade_callback_dword_differences": 1,
+  "raw_callback_observations": [
+    "RAW_CALLBACK 5d50-profile-cache-hit-callback-residue case=0 ordinal=0 native=00976565 source=00000065"
+  ],
+  "original_code_and_data_neighbors_preserved": true,
+  "inputs_unchanged": true,
+  "oracle_unchanged": true,
+  "host_oracle_unchanged": true
+}
