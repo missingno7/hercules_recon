@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "One mutable four-byte source cell for the hit-result and setup-state views at ENG1 RVA 0x72008.",
+  "original_cell": {
+    "rva": "0x72008",
+    "size": 4,
+    "initial_bytes": "00000000"
+  },
+  "native_accesses": [
+    {
+      "rva": "0x266ea",
+      "bytes": "a108200710",
+      "instruction": "mov eax, dword ptr [0x10072008]",
+      "meaning": "The native 0x266a0 entry returns this DWORD as the hit result."
+    },
+    {
+      "rva": "0x15917",
+      "bytes": "893d08200710",
+      "instruction": "mov dword ptr [0x10072008], edi"
+    },
+    {
+      "rva": "0x15928",
+      "bytes": "891d08200710",
+      "instruction": "mov dword ptr [0x10072008], ebx"
+    },
+    {
+      "rva": "0x15c41",
+      "bytes": "891d08200710",
+      "instruction": "mov dword ptr [0x10072008], ebx"
+    }
+  ],
+  "source_owner": "g_hit_result_72008",
+  "source_view": "actor_region.h and eng1_actor_zero_cells.c retain the semantically specific signed hit-result declaration and sole definition. setup_shared_state.c no longer defines a second cell. setup_source.c and simulation_iteration.c declare the owner as plain extern long, then activate the portable C source rename only at the original setup-cell uses; those references resolve to the one _g_hit_result_72008 external. No linker alias directive is used. Fresh compiler-renaming proof: evidence/fx2_storage_alias_proof_72008.json.",
+  "owner_basis": "Keep the semantically specific actor hit-result name as owner because native entry 0x266a0 reads and returns this cell. The setup spelling remains an address-backed unsigned view; this does not assert original source spelling or translation-unit identity.",
+  "source_alias": {
+    "kind": "compile-renaming",
+    "header": "src/eng1/setup_hit_result_alias.h",
+    "renames": {
+      "g_eng1_setup_dword_72008": "g_hit_result_72008"
+    }
+  },
+  "source_alias_size": 4,
+  "source_alias_tool_limit": "scripts/storage_alias.py currently permits kind compile-renaming only for size-2 WORD scalars. The alias uses the same documented record shape and generic fresh COFF verifier for the original DWORD; no tool extension was made."
+}

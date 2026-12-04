@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Same-entry identity only. Each alias is supported by an original ENG1 direct CALL whose decoded target is the exact provider entry RVA; no function acceptance is added.",
+  "aliases": [
+    {
+      "alias": "eng1_0ef10",
+      "provider": "eng1_native_code_target_000ef10",
+      "original_rva": "0xef10",
+      "provider_entry": {"recovery_id": "eng1.native_code_target_000ef10", "status": "FUNCTION_MATCH_RELOCATED", "rva": "0xef10"},
+      "native_call_sites": [
+        {"caller_rva": "0x43abf", "bytes": "e84cb4fcff", "target_rva": "0xef10"}
+      ],
+      "identity_evidence": "The direct call at 0x43abf resolves to the exact 0xef10 entry."
+    },
+    {
+      "alias": "eng1_native_code_target_0019b40",
+      "provider": "eng1_19b40",
+      "original_rva": "0x19b40",
+      "provider_entry": {"recovery_id": "eng1.19b40", "status": "FUNCTION_MATCH_RELOCATED", "rva": "0x19b40"},
+      "native_call_sites": [
+        {"caller_rva": "0x117b", "bytes": "e8c0890100", "target_rva": "0x19b40"},
+        {"caller_rva": "0x144b", "bytes": "e8f0860100", "target_rva": "0x19b40"}
+      ],
+      "identity_evidence": "Both direct calls resolve to the exact 0x19b40 entry."
+    },
+    {
+      "alias": "eng1_target_027a0",
+      "provider": "eng1_027a0",
+      "original_rva": "0x27a0",
+      "provider_entry": {"source": "src/eng1/level_frame_01e50.c", "rva": "0x27a0"},
+      "native_call_sites": [
+        {"caller_rva": "0x3b37", "bytes": "e864ecffff", "target_rva": "0x27a0"}
+      ],
+      "identity_evidence": "The native registration caller directly calls the exact 0x27a0 entry."
+    },
+    {
+      "alias": "title_04ea0",
+      "provider": "resource_cancel",
+      "original_rva": "0x3870",
+      "provider_entry": {"source": "src/eng1/resource_callbacks.c", "evidence": "evidence/resource_callbacks_region.json", "rva": "0x3870"},
+      "native_call_sites": [
+        {"caller_rva": "0x371a", "bytes": "e851010000", "target_rva": "0x3870"},
+        {"caller_rva": "0x3836", "bytes": "e835000000", "target_rva": "0x3870"}
+      ],
+      "identity_evidence": "Native callers at 0x371a and 0x3836 target the exact 0x3870 entry recorded for resource_cancel."
+    },
+    {
+      "alias": "title_08cd0",
+      "provider": "initialize_normal_actor",
+      "original_rva": "0x27520",
+      "provider_entry": {"recovery_id": "eng1.shared_27520", "status": "FUNCTION_MATCH_RELOCATED", "rva": "0x27520"},
+      "native_call_sites": [
+        {"caller_rva": "0x270df", "bytes": "e83c040000", "target_rva": "0x27520"},
+        {"caller_rva": "0x271e6", "bytes": "e835030000", "target_rva": "0x27520"}
+      ],
+      "identity_evidence": "The original ENG1 callers directly target the exact 0x27520 entry; identity does not rely on cross-module similarity."
+    }
+  ],
+  "limits": "Original source spelling and translation-unit ownership are not proved. The title_17ad0 alias is outside this review and remains untouched."
+}

@@ -2,7 +2,9 @@
 #define ENG1_SIMULATION_DATA_OWNERS_H
 
 /* Typed views for measured ENG1 simulation data prefixes.
- * No historical name, full capacity, or linked RVA placement is asserted. */
+ * No historical name, full capacity, or linked RVA placement is asserted.
+ * The player command stream continues through 0x5392f; source extent past the
+ * previously measured prefix is provisional and comes from the verified PE. */
 typedef unsigned char sim_data_u8;
 typedef unsigned short sim_data_u16;
 typedef unsigned long sim_data_u32;
@@ -15,6 +17,7 @@ typedef struct Eng1SimulationWordSlot {
 typedef struct Eng1SimulationLookupOwner {
     void *pointer_prefix_537e0[8];
     sim_data_u32 value_view_53800[64];
+    sim_data_u32 player_command_tail_53900[12];
 } Eng1SimulationLookupOwner;
 
 extern Eng1SimulationWordSlot eng1_native_data_target_0052b70[8];

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "../shared/engine_interface.h"
 #include "setup_shared_state.h"
+extern long g_hit_result_72008;
 #include "script_54558_owner.h"
 #include "data_layouts.h"
 #include "simulation_data_owners.h"
@@ -208,6 +209,9 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_word_72158 = 0;
     g_eng1_setup_dword_72114 = 0;
     g_eng1_setup_dword_6efa8 = 0;
+#define ENG1_SETUP_HIT_RESULT_ALIAS_ACTIVE
+#include "setup_hit_result_alias.h"
+#undef ENG1_SETUP_HIT_RESULT_ALIAS_ACTIVE
     g_eng1_setup_dword_72008 = 1;
     g_eng1_setup_dword_7201c = 0;
     g_eng1_setup_word_6ef98 = 0;

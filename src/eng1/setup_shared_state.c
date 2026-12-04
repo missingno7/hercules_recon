@@ -3,7 +3,6 @@
 /* Each definition is a measured mutable loader-zero cell or table prefix.
  * Gaps between native cells supply no aggregate or adjacency evidence. */
 Eng1SetupHandler g_eng1_setup_handlers_72040[48];
-unsigned long g_eng1_setup_dword_72008;
 unsigned char g_eng1_setup_byte_72010, g_eng1_setup_byte_72011;
 unsigned short g_eng1_setup_word_72012;
 unsigned long g_eng1_setup_dword_72014, g_eng1_setup_dword_7201c;

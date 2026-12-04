@@ -1,0 +1,74 @@
+{
+  "source_alias": {
+    "kind": "compile-renaming",
+    "header": "src/eng1/setup_hit_result_alias.h",
+    "renames": {
+      "g_eng1_setup_dword_72008": "g_hit_result_72008"
+    }
+  },
+  "size": 4,
+  "tool_limit": "storage_alias.alias_names accepts compile-renaming only for size-2 WORD scalars; DWORD scalar size 4 is not expressible. No tool change made.",
+  "rows": {
+    "src/eng1/setup_source.c": {
+      "function": "_dispatch_local_15090",
+      "baseline_sha256": "30f0b19120ba8d4b513e9b0a05b9f038c08f3ea28d1b0fbb53b11aab77d84e56",
+      "adapted_sha256": "144c9936e4b65bdb8c2624b7ba9cd94ad5f126ae2423e1bb1a4ba7a159a43de0",
+      "baseline_command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\build\\match\\compile-lhn4jl7n\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\work\\fx2\\scratch\\build\\match\\alias-tqt6wiev.c"
+      ],
+      "adapted_command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\build\\match\\compile-rd2x2_6d\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\work\\fx2\\scratch\\build\\match\\alias-118c28vw.c"
+      ],
+      "result": {
+        "scope": "Fresh complete COFF functions, non-code contributions and external inventory equal after explicit data-symbol renaming only.",
+        "functions": 3,
+        "symbols": {
+          "_g_eng1_setup_dword_72008": "_g_hit_result_72008"
+        }
+      }
+    },
+    "src/eng1/simulation_iteration.c": {
+      "function": "_eng1_native_code_target_0015780",
+      "baseline_sha256": "8eaa6edabd495fc3e0764020f190757de89fb9117958f7527ce81dd5ca86f2e7",
+      "adapted_sha256": "22357c751df7d7d601cbea700797a506227020698a88fee8760fc0da1caa39b6",
+      "baseline_command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\build\\match\\compile-0y5h3q4v\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\work\\fx2\\scratch\\build\\match\\alias-a6c73vws.c"
+      ],
+      "adapted_command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\build\\match\\compile-1x8gbyik\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\fx2\\wt\\work\\fx2\\scratch\\build\\match\\alias-w5e9cs58.c"
+      ],
+      "result": {
+        "scope": "Fresh complete COFF functions, non-code contributions and external inventory equal after explicit data-symbol renaming only.",
+        "functions": 2,
+        "symbols": {
+          "_g_eng1_setup_dword_72008": "_g_hit_result_72008"
+        }
+      }
+    }
+  },
+  "evidence_scope": "Fresh current-main and source-renamed MSVC 5.0 builds used the same storage-alias include wrapper. Every complete COFF function/data contribution and external inventory matched after renaming only the setup DWORD external; relocation arrays were compared in original order."
+}

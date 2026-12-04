@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Measured ENG1 player command stream and provisional contiguous source-data view; original C aggregate ownership is not established.",
+  "interpreter": {
+    "opcode_read_rva": "0x15d3c",
+    "opcode_read_bytes": "668b1488",
+    "operand_read_rva": "0x166a3",
+    "operand_read_bytes": "668b549102",
+    "selected_stream_rva": "0x538d0",
+    "selected_stream_instruction_rva": "0x15efc",
+    "selected_stream_instruction_bytes": "c74064d0380510",
+    "next_selected_stream_rva": "0x53930",
+    "next_stream_instruction_rva": "0x15eee",
+    "next_stream_instruction_bytes": "c7426430390510"
+  },
+  "measured_stream": {
+    "rva": "0x538d0",
+    "size": 96,
+    "end_exclusive": "0x53930",
+    "record_size": 4,
+    "record_count": 24,
+    "terminator_rva": "0x5392c",
+    "terminator_words": [65528, 0]
+  },
+  "crossing_record": {
+    "rva": "0x53900",
+    "opcode_word": 573,
+    "operand_word": 2,
+    "bytes": "3d020200"
+  },
+  "tail_bytes_from_verified_pe": {
+    "rva": "0x53900",
+    "size": 48,
+    "bytes": "3d0202003e020c00440202004502020046020200e3ff09004702020048020200490202004a0202004b020200f8ff0000",
+    "dwords_le": [131645, 787006, 131652, 131653, 131654, 655331, 131655, 131656, 131657, 131658, 131659, 65528]
+  },
+  "references": {
+    "direct_indexed_references_into_0x53900_0x53930": [],
+    "consumer": "The interpreter selected at 0x15efc reads opcode/operand WORDs dynamically from program + phase*4 at 0x15d3c and 0x166a3; cursor 12 reaches 0x53900.",
+    "boundary": "The last record at 0x5392c is -8,0 and a separate branch selects another stream at 0x53930."
+  },
+  "source_view": {
+    "base_rva": "0x537e0",
+    "measured_size": 336,
+    "end_exclusive": "0x53930",
+    "previously_measured_prefix_size": 288,
+    "change": "Extend Eng1SimulationLookupOwner with 12 DWORDs at owner+0x120 (RVA 0x53900) through the separate stream pointer at 0x53930. The 48 bytes are copied from the verified PE. This establishes the measured source allocation extent needed by the selected stream, while semantic/original aggregate ownership remains provisional."
+  }
+}

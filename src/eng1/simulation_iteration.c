@@ -4,6 +4,7 @@
  */
 #include "../shared/engine_interface.h"
 #include "setup_shared_state.h"
+extern long g_hit_result_72008;
 #include "actor_control_cells.h"
 
 typedef unsigned char eng1_sim_u8;
@@ -147,6 +148,9 @@ void __cdecl eng1_native_code_target_0015780(void)
     if (((PlayerContext *)g_engine_interface.context_004)->flags & 0x100) g_eng1_setup_clear_72140[4] = 5;
     if ((long)--g_eng1_setup_clear_72140[(signed char)g_eng1_setup_byte_6efb4] < 0)
         g_eng1_setup_clear_72140[(signed char)g_eng1_setup_byte_6efb4] = g_weapon_timers_55320[(signed char)g_eng1_setup_byte_6efb4];
+#define ENG1_SETUP_HIT_RESULT_ALIAS_ACTIVE
+#include "setup_hit_result_alias.h"
+#undef ENG1_SETUP_HIT_RESULT_ALIAS_ACTIVE
     g_eng1_setup_dword_72008 = 1;
     if (g_eng1_setup_byte_6efb4 == 4) {
         g_eng1_setup_dword_72008 = 0;

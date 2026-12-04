@@ -8,8 +8,10 @@ typedef char sim_data_u16_is_two[(sizeof(sim_data_u16) == 2) ? 1 : -1];
 typedef char sim_data_u32_is_four[(sizeof(sim_data_u32) == 4) ? 1 : -1];
 typedef char sim_data_pointer_is_four[(sizeof(void *) == 4) ? 1 : -1];
 typedef char sim_data_slot_is_four[(sizeof(Eng1SimulationWordSlot) == 4) ? 1 : -1];
-typedef char sim_data_lookup_size_is_120[(sizeof(Eng1SimulationLookupOwner) == 0x120) ? 1 : -1];
+typedef char sim_data_lookup_size_is_150[(sizeof(Eng1SimulationLookupOwner) == 0x150) ? 1 : -1];
 typedef char sim_data_lookup_view_at_20[(offsetof(Eng1SimulationLookupOwner, value_view_53800) == 0x20) ? 1 : -1];
+typedef char sim_data_player_command_tail_at_120[
+    (offsetof(Eng1SimulationLookupOwner, player_command_tail_53900) == 0x120) ? 1 : -1];
 
 sim_data_u8 g_eng1_simulation_data_bytes_53620[0x1c0] = {
     0x01U, 0x00U, 0xeeU, 0xffU, 0x02U, 0x00U, 0x14U, 0x01U, 0xeeU, 0xffU, 0x06U, 0x00U, 0x02U, 0x00U, 0x03U, 0x00U,
@@ -73,5 +75,9 @@ Eng1SimulationLookupOwner g_eng1_simulation_lookup_owner_537e0 = {
     0x00020119UL, 0x0002011aUL, 0x0002011bUL, 0x0002011cUL, 0x0002011dUL, 0x0002011eUL, 0x0002011fUL, 0x00020120UL,
     0x00020121UL, 0x00020122UL, 0x00020123UL, 0x0000fff8UL, 0x0001fff3UL, 0x00020233UL, 0x00020234UL, 0x00020235UL,
     0x0009ffe3UL, 0x00020236UL, 0x00020237UL, 0x00020238UL, 0x00020239UL, 0x0002023aUL, 0x0002023bUL, 0x0002023cUL
+    },
+    {
+    0x0002023dUL, 0x000c023eUL, 0x00020244UL, 0x00020245UL, 0x00020246UL, 0x0009ffe3UL,
+    0x00020247UL, 0x00020248UL, 0x00020249UL, 0x0002024aUL, 0x0002024bUL, 0x0000fff8UL
     }
 };
