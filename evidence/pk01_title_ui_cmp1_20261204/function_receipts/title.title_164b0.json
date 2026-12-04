@@ -1,0 +1,100 @@
+{
+  "id": "title.title_164b0",
+  "module": "assets/pc/HERCULES/TITLE.DLL",
+  "rva": "0x164b0",
+  "size": 5664,
+  "symbol": "_title_164b0",
+  "source": "src/title/r16110.c",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_basis": "Dual-compiler interpreter fixture compares ordered external call transcript, call-boundary writable-memory digests, final writable memory, and function return state in a stated finite domain.",
+  "base_revision": "5d041509acc313a01f6a1f822466cc0c227877fb",
+  "recovery_status": "RECONSTRUCTED",
+  "source_sha256": "a0a20ea06e2016fadc3f5f316b0b345209c7209b9d6ddacb21f0ad83b4506cfe",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "fresh_vc5_recipe": {
+    "toolchain": "msvc5_rtm",
+    "flags": [
+      "/O2"
+    ],
+    "fresh_unit_object_sha256": "e903a3af6f9129936b7ad0f4a6e9746f5fc3b8ea4236b854dbc40065bd1e6f6f",
+    "compiler_call_scope": "one fresh compile of this source/flag unit; shared only by same-unit in-scope functions"
+  },
+  "normalized_instruction_cfg": {
+    "dominant_class": "identical",
+    "size_equal": true,
+    "same_instruction_multiset": false,
+    "permutation_only": false,
+    "normalized_classes": {
+      "different mnemonic/opcode": 6,
+      "identical": 1335,
+      "relocation-operand only": 248,
+      "stack-offset only": 2,
+      "unaligned": 290
+    },
+    "first_real_difference": {
+      "class": "different mnemonic/opcode",
+      "compiled_instruction": "add byte ptr [eax], al",
+      "compiled_offset": "0x1408",
+      "moved": false,
+      "native_instruction": "mov fs, word ptr [esi + 1]",
+      "native_offset": "0x1408"
+    }
+  },
+  "exact_contribution": {
+    "match": "MISMATCH",
+    "different_bytes": 1391,
+    "compiled_size": 5664,
+    "target_size": 5664,
+    "relocations": {
+      "object": 346,
+      "target": 237
+    },
+    "first_mismatch_intervals": [
+      "[[44, 48], [51, 55], [57, 61], [73, 77], [79, 83], [84, 88], [99, 103], [109, 113], [135, 139], [151, 155], [156, 160], [168, 172]]"
+    ],
+    "compiler_calls": 0,
+    "receipt": "inputs/exact_byte_comparisons.json"
+  },
+  "call_targets": {
+    "native_direct_call_count": 109,
+    "compiled_direct_call_count": 109,
+    "paired_call_count": 109,
+    "paired_target_mismatches": [
+      {
+        "native_offset": "0xdcc",
+        "compiled_offset": "0xdcc",
+        "native_target": "RVA_1d7b0",
+        "compiled_target": "SYM:rand",
+        "same_target": false
+      }
+    ],
+    "target_sequence_equal": false,
+    "sequence_detail_receipt": "evidence/pk01_title_ui_cmp1_20261204/call_target_summaries.json"
+  },
+  "register_stack_classification": {
+    "register_map_consistent": true,
+    "register_map": {},
+    "stack_slot_map": {
+      "12": [
+        16
+      ],
+      "24": [
+        28
+      ]
+    },
+    "normalized_classes": {
+      "different mnemonic/opcode": 6,
+      "identical": 1335,
+      "relocation-operand only": 248,
+      "stack-offset only": 2,
+      "unaligned": 290
+    }
+  },
+  "memory_and_behavioral_evidence": "fixtures/title_observable/title_title_164b0.json",
+  "blocker": "Finite dual-compiler TITLE state-machine fixture passes across every top-level state plus seeded input, fade/hold, level, engine-path, and random-choice cases. Bound: selected context fields and deterministic callee returns; other engine profiles and timing sequences remain outside the domain.",
+  "runtime_symbol_binding": {
+    "source_symbol": "_rand",
+    "original_target_rva": "0x1d7b0",
+    "fixture_hook": "seeded return values 0,1,6,7,0x7fffffff"
+  }
+}

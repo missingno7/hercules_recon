@@ -1,0 +1,138 @@
+{
+  "id": "title.title_03740",
+  "module": "assets/pc/HERCULES/TITLE.DLL",
+  "rva": "0x3740",
+  "size": 624,
+  "symbol": "_title_03740",
+  "source": "src/title/u02b70.c",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_basis": "Dual-compiler interpreter fixture compares ordered external call transcript, call-boundary writable-memory digests, final writable memory, and function return state in a stated finite domain.",
+  "base_revision": "5d041509acc313a01f6a1f822466cc0c227877fb",
+  "recovery_status": "RECONSTRUCTED",
+  "source_sha256": "3b458c0d9f3441e617bdf04308717a40f4d97d61bc2d462ee9bd48812f3caa9b",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "fresh_vc5_recipe": {
+    "toolchain": "msvc5_rtm",
+    "flags": [
+      "/O2"
+    ],
+    "fresh_unit_object_sha256": "46f135dd0179a41c5042658803920fb06d8a17926500af39b82dbc423dfbf828",
+    "compiler_call_scope": "one fresh compile of this source/flag unit; shared only by same-unit in-scope functions"
+  },
+  "normalized_instruction_cfg": {
+    "dominant_class": "identical",
+    "size_equal": true,
+    "same_instruction_multiset": false,
+    "permutation_only": false,
+    "normalized_classes": {
+      "branch-target only": 2,
+      "different mnemonic/opcode": 18,
+      "identical": 104,
+      "register only": 66,
+      "relocation-operand only": 4,
+      "unaligned": 22
+    },
+    "first_real_difference": {
+      "class": "different mnemonic/opcode",
+      "compiled_instruction": "mov esi, dword ptr [esp + 0x40]",
+      "compiled_offset": "0x6",
+      "moved": false,
+      "native_instruction": "mov edi, dword ptr [esp + 0x44]",
+      "native_offset": "0x7"
+    }
+  },
+  "exact_contribution": {
+    "match": "MISMATCH",
+    "different_bytes": 586,
+    "compiled_size": 624,
+    "target_size": 624,
+    "relocations": {
+      "object": 7,
+      "target": 6
+    },
+    "first_mismatch_intervals": [
+      "[[6, 12], [13, 16], [26, 59], [60, 153], [155, 202], [203, 218], [219, 221], [222, 243], [244, 265], [266, 268], [269, 297], [298, 391]]"
+    ],
+    "compiler_calls": 0,
+    "receipt": "inputs/exact_byte_comparisons.json"
+  },
+  "call_targets": {
+    "native_direct_call_count": 1,
+    "compiled_direct_call_count": 1,
+    "paired_call_count": 1,
+    "paired_target_mismatches": [],
+    "target_sequence_equal": true,
+    "sequence_detail_receipt": "evidence/pk01_title_ui_cmp1_20261204/call_target_summaries.json"
+  },
+  "register_stack_classification": {
+    "register_map_consistent": false,
+    "register_map": {
+      "al": [
+        "bl"
+      ],
+      "bl": [
+        "al",
+        "dl"
+      ],
+      "di": [
+        "si"
+      ],
+      "dl": [
+        "al",
+        "bl"
+      ],
+      "dx": [
+        "ax"
+      ],
+      "eax": [
+        "ecx",
+        "edi",
+        "edx",
+        "esi"
+      ],
+      "ebp": [
+        "ebx"
+      ],
+      "ebx": [
+        "edi",
+        "esi"
+      ],
+      "ecx": [
+        "eax"
+      ],
+      "edi": [
+        "eax",
+        "ebx",
+        "edx",
+        "esi"
+      ],
+      "edx": [
+        "eax",
+        "ebx",
+        "edi",
+        "esi"
+      ],
+      "esi": [
+        "eax",
+        "ebp",
+        "ebx",
+        "edi",
+        "edx"
+      ],
+      "si": [
+        "ax"
+      ]
+    },
+    "stack_slot_map": {},
+    "normalized_classes": {
+      "branch-target only": 2,
+      "different mnemonic/opcode": 18,
+      "identical": 104,
+      "register only": 66,
+      "relocation-operand only": 4,
+      "unaligned": 22
+    }
+  },
+  "memory_and_behavioral_evidence": "fixtures/title_observable/title_title_03740.json",
+  "blocker": "Finite dual-compiler emitter fixture passes 24 stream/object cases, including signed 8.8 scale edges, comparing primitive records, ordering-table links, call transcript, and writable memory. Bound: count set {0,1,2,3,255} and the stated scales/typed prefixes."
+}

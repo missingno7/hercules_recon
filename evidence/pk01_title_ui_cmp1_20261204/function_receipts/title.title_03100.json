@@ -1,0 +1,154 @@
+{
+  "id": "title.title_03100",
+  "module": "assets/pc/HERCULES/TITLE.DLL",
+  "rva": "0x3100",
+  "size": 800,
+  "symbol": "_title_03100",
+  "source": "src/title/u02b70.c",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_basis": "Dual-compiler interpreter fixture compares ordered external call transcript, call-boundary writable-memory digests, final writable memory, and function return state in a stated finite domain.",
+  "base_revision": "5d041509acc313a01f6a1f822466cc0c227877fb",
+  "recovery_status": "RECONSTRUCTED",
+  "source_sha256": "3b458c0d9f3441e617bdf04308717a40f4d97d61bc2d462ee9bd48812f3caa9b",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "fresh_vc5_recipe": {
+    "toolchain": "msvc5_rtm",
+    "flags": [
+      "/O2"
+    ],
+    "fresh_unit_object_sha256": "46f135dd0179a41c5042658803920fb06d8a17926500af39b82dbc423dfbf828",
+    "compiler_call_scope": "one fresh compile of this source/flag unit; shared only by same-unit in-scope functions"
+  },
+  "normalized_instruction_cfg": {
+    "dominant_class": "identical",
+    "size_equal": true,
+    "same_instruction_multiset": false,
+    "permutation_only": false,
+    "normalized_classes": {
+      "branch-target only": 3,
+      "different mnemonic/opcode": 21,
+      "identical": 169,
+      "immediate only": 3,
+      "register only": 48,
+      "relocation-operand only": 3,
+      "stack-offset only": 3,
+      "unaligned": 21
+    },
+    "first_real_difference": {
+      "class": "different mnemonic/opcode",
+      "compiled_instruction": "movzx bx, byte ptr [esi + 0x1e]",
+      "compiled_offset": "0x48",
+      "moved": false,
+      "native_instruction": "movsx ecx, byte ptr [edi]",
+      "native_offset": "0x33"
+    }
+  },
+  "exact_contribution": {
+    "match": "MISMATCH",
+    "different_bytes": 739,
+    "compiled_size": 800,
+    "target_size": 800,
+    "relocations": {
+      "object": 7,
+      "target": 7
+    },
+    "first_mismatch_intervals": [
+      "[[13, 16], [22, 23], [24, 31], [33, 34], [36, 37], [41, 42], [44, 45], [46, 53], [54, 81], [83, 243], [244, 308], [310, 335]]"
+    ],
+    "compiler_calls": 0,
+    "receipt": "inputs/exact_byte_comparisons.json"
+  },
+  "call_targets": {
+    "native_direct_call_count": 1,
+    "compiled_direct_call_count": 1,
+    "paired_call_count": 1,
+    "paired_target_mismatches": [],
+    "target_sequence_equal": true,
+    "sequence_detail_receipt": "evidence/pk01_title_ui_cmp1_20261204/call_target_summaries.json"
+  },
+  "register_stack_classification": {
+    "register_map_consistent": false,
+    "register_map": {
+      "ax": [
+        "bp"
+      ],
+      "bl": [
+        "cl",
+        "dl"
+      ],
+      "bp": [
+        "ax"
+      ],
+      "bx": [
+        "si"
+      ],
+      "dl": [
+        "al"
+      ],
+      "dx": [
+        "si"
+      ],
+      "eax": [
+        "ebp",
+        "ebx",
+        "edx",
+        "esi"
+      ],
+      "ebp": [
+        "eax",
+        "ebx",
+        "edi"
+      ],
+      "ebx": [
+        "ebp",
+        "ecx",
+        "edx",
+        "esi"
+      ],
+      "ecx": [
+        "eax",
+        "ebx",
+        "esi"
+      ],
+      "edi": [
+        "ebx",
+        "edx",
+        "esi"
+      ],
+      "edx": [
+        "ebx",
+        "esi"
+      ],
+      "esi": [
+        "edi",
+        "edx"
+      ],
+      "si": [
+        "dx"
+      ]
+    },
+    "stack_slot_map": {
+      "20": [
+        32
+      ],
+      "40": [
+        20
+      ],
+      "52": [
+        56
+      ]
+    },
+    "normalized_classes": {
+      "branch-target only": 3,
+      "different mnemonic/opcode": 21,
+      "identical": 169,
+      "immediate only": 3,
+      "register only": 48,
+      "relocation-operand only": 3,
+      "stack-offset only": 3,
+      "unaligned": 21
+    }
+  },
+  "memory_and_behavioral_evidence": "fixtures/title_observable/title_title_03100.json",
+  "blocker": "Finite dual-compiler emitter fixture passes 19 stream/object cases, comparing full synthetic primitive pool, ordering-table links, call transcript, writable module, and return state. Bound: count set {0,1,2,3,255} and seeded stream/object prefixes."
+}

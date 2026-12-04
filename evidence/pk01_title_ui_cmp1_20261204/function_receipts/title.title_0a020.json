@@ -1,0 +1,97 @@
+{
+  "id": "title.title_0a020",
+  "module": "assets/pc/HERCULES/TITLE.DLL",
+  "rva": "0xa020",
+  "size": 736,
+  "symbol": "_title_0a020",
+  "source": "src/title/u09a40.c",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_basis": "Dual-compiler interpreter fixture compares ordered external call transcript, call-boundary writable-memory digests, final writable memory, and function return state in a stated finite domain.",
+  "base_revision": "5d041509acc313a01f6a1f822466cc0c227877fb",
+  "recovery_status": "RECONSTRUCTED",
+  "source_sha256": "2bc65d39883ecebbeaa1d8383ee864cc4981397203121443792e26fce35c444e",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "fresh_vc5_recipe": {
+    "toolchain": "msvc5_rtm",
+    "flags": [
+      "/O2"
+    ],
+    "fresh_unit_object_sha256": "cdc804e7bffb2b9965d32f91fb690fe2b90d14dc1586864e45efa5a8e51e6c6a",
+    "compiler_call_scope": "one fresh compile of this source/flag unit; shared only by same-unit in-scope functions"
+  },
+  "normalized_instruction_cfg": {
+    "dominant_class": "identical",
+    "size_equal": true,
+    "same_instruction_multiset": false,
+    "permutation_only": false,
+    "normalized_classes": {
+      "different mnemonic/opcode": 17,
+      "identical": 68,
+      "register only": 13,
+      "relocation-operand only": 57,
+      "unaligned": 28
+    },
+    "first_real_difference": {
+      "class": "different mnemonic/opcode",
+      "compiled_instruction": "movsx edx, word ptr [eax + 2]",
+      "compiled_offset": "0x65",
+      "moved": false,
+      "native_instruction": "movsx eax, word ptr [eax + 0x10025712]",
+      "native_offset": "0x65"
+    }
+  },
+  "exact_contribution": {
+    "match": "MISMATCH",
+    "different_bytes": 580,
+    "compiled_size": 736,
+    "target_size": 736,
+    "relocations": {
+      "object": 78,
+      "target": 75
+    },
+    "first_mismatch_intervals": [
+      "[[1, 5], [11, 12], [18, 20], [21, 22], [24, 28], [34, 38], [45, 49], [51, 55], [64, 68], [78, 82], [85, 89], [95, 99]]"
+    ],
+    "compiler_calls": 0,
+    "receipt": "inputs/exact_byte_comparisons.json"
+  },
+  "call_targets": {
+    "native_direct_call_count": 3,
+    "compiled_direct_call_count": 3,
+    "paired_call_count": 3,
+    "paired_target_mismatches": [],
+    "target_sequence_equal": true,
+    "sequence_detail_receipt": "evidence/pk01_title_ui_cmp1_20261204/call_target_summaries.json"
+  },
+  "register_stack_classification": {
+    "register_map_consistent": false,
+    "register_map": {
+      "ah": [
+        "dh"
+      ],
+      "cx": [
+        "dx"
+      ],
+      "eax": [
+        "edx"
+      ],
+      "ecx": [
+        "edx"
+      ],
+      "edx": [
+        "eax",
+        "ecx"
+      ]
+    },
+    "stack_slot_map": {},
+    "normalized_classes": {
+      "different mnemonic/opcode": 17,
+      "identical": 68,
+      "register only": 13,
+      "relocation-operand only": 57,
+      "unaligned": 28
+    }
+  },
+  "memory_and_behavioral_evidence": "fixtures/title_observable/title_title_0a020.json",
+  "blocker": "Finite dual-compiler script-table fixture passes all 13 state cases, including a 999 marker and sound-hook argument. Bound: each table override is a seeded short prefix; other script-table contents and capacities are outside the domain."
+}

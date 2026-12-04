@@ -1,0 +1,993 @@
+{
+  "scope": "Bounded TITLE native/source instruction fixtures with explicit call hooks.\n\nOriginal PC code is interpreted under Unicorn. No original DLL is loaded by the\nWindows loader or executed as a host process. Native and relocatable source\ncontributions share the TITLE image/data coordinate system; every callee entry\noutside the selected function is stopped, recorded, seeded, and returned from.\n",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "base": "0x10000000",
+  "data_domain": {
+    "writable_module_spans": [
+      {
+        "rva": "0x22000",
+        "size": 53496,
+        "section": ".data"
+      },
+      {
+        "rva": "0x30000",
+        "size": 1224,
+        "section": ".idata"
+      }
+    ],
+    "synthetic_data_base": "0x61000000",
+    "synthetic_data_bytes_mapped": 524288,
+    "synthetic_writable_bytes_hashed": 393216,
+    "synthetic_constant_reserve": {
+      "base": "0x61060000",
+      "bytes": 131072,
+      "included_in_writable_digest": false
+    },
+    "stack_capture": "All 64 KiB of writable stack are hashed at each call entry/return and function return. Raw stack hashes and addresses are diagnostic only because compiler frame layout differs; pointer arguments to stack locals are canonicalized and their pointed-to dword values are compared.",
+    "external_calls": "Every control transfer outside the selected function is intercepted. Records include original target RVA, source-derived argument count or caller-cleanup inference, raw and canonical arguments, stack pointee values, full writable-module and synthetic-domain digests at call entry/return, and the seeded result."
+  },
+  "function_id": "title.title_0a020",
+  "fixture_script": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\pk01\\title_fixture.py",
+  "fixture_script_sha256": "8108632ecc24b417bc1ecb1a8ec7ef5e06d07179aa2c9724dc55cedfa777d069",
+  "modern_toolchain": {
+    "kind": "modern-msvc-x86",
+    "version": "19.44.35225.0",
+    "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+    "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+    "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+    "tools_sha256": {
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+    },
+    "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+  },
+  "function_return_contract": "void entrypoint; EAX at return is undefined and intentionally not compared",
+  "source_sha256": {
+    "src/title/u09a40.c": "2bc65d39883ecebbeaa1d8383ee864cc4981397203121443792e26fce35c444e"
+  },
+  "vc5_objects": {
+    "src/title/u09a40.c": {
+      "path": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\build\\match\\compile-2l1ztvcu\\candidate.obj",
+      "sha256": "cdc804e7bffb2b9965d32f91fb690fe2b90d14dc1586864e45efa5a8e51e6c6a",
+      "source_sha256": "2bc65d39883ecebbeaa1d8383ee864cc4981397203121443792e26fce35c444e",
+      "compiler_event": {
+        "command": [
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+          "/nologo",
+          "/c",
+          "/Gy",
+          "/O2",
+          "/FAcs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\cmp1-02\\tu-cache\\staging\\a7a716bbe066-apjrsnkd\\listing.asm",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\build\\match\\compile-2l1ztvcu\\candidate.obj",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\u09a40.c"
+        ],
+        "elapsed_seconds": 0.10139800002798438,
+        "ended_utc": "2026-12-04T12:47:24.004661+00:00",
+        "error": null,
+        "flags": [
+          "/O2",
+          "/FAcs",
+          "/FaD:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\cmp1-02\\tu-cache\\staging\\a7a716bbe066-apjrsnkd\\listing.asm"
+        ],
+        "returncode": 0,
+        "source_path": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\u09a40.c",
+        "source_sha256": "2bc65d39883ecebbeaa1d8383ee864cc4981397203121443792e26fce35c444e",
+        "started_utc": "2026-12-04T12:47:23.903128+00:00",
+        "toolchain_id": "msvc5_rtm"
+      }
+    }
+  },
+  "modern_builds": {
+    "src/title/u09a40.c": {
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Gy",
+        "/GS-",
+        "/TC",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\pk01\\modern\\u09a40.modern.deps.json",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\pk01\\modern\\u09a40.modern.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\u09a40.c"
+      ],
+      "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\work\\pk01\\modern\\u09a40.modern.obj",
+      "object_sha256": "8048eb8e882f326f438cd867e50367f344288494719af6b090cea317dd24c11e",
+      "source_sha256": "2bc65d39883ecebbeaa1d8383ee864cc4981397203121443792e26fce35c444e",
+      "includes": [
+        "d:\\prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\title_engine.h",
+        "d:\\prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\shared\\resource_context.h",
+        "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stddef.h",
+        "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt.h",
+        "c:\\program files\\microsoft visual studio\\2022\\community\\vc\\tools\\msvc\\14.44.35207\\include\\vcruntime.h",
+        "c:\\program files\\microsoft visual studio\\2022\\community\\vc\\tools\\msvc\\14.44.35207\\include\\sal.h",
+        "c:\\program files\\microsoft visual studio\\2022\\community\\vc\\tools\\msvc\\14.44.35207\\include\\concurrencysal.h",
+        "c:\\program files\\microsoft visual studio\\2022\\community\\vc\\tools\\msvc\\14.44.35207\\include\\vadefs.h",
+        "d:\\prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\title_screen.h",
+        "d:\\prog\\hercules_recon\\work\\campaign_s\\pk01\\wt\\src\\title\\title_proc.h"
+      ],
+      "exit_code": 0,
+      "stdout": "u09a40.c\r\n"
+    }
+  },
+  "cases": [
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_0_prefix",
+        "state_1c4": 0,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "972246836ce12cba3f7013227311ea83f492b6725b18ef781e1bc6fdeaaca5ae",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "972246836ce12cba3f7013227311ea83f492b6725b18ef781e1bc6fdeaaca5ae",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "972246836ce12cba3f7013227311ea83f492b6725b18ef781e1bc6fdeaaca5ae",
+            "final_stack_memory_sha256": "c43576b19a1de76b561e7380bc3a0138af55074aa9db1f0d242ab20583936402",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_1_prefix",
+        "state_1c4": 1,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "67fe1423e07a2458f39ad76cbab764b7a2cfec05baf59bc21984d45b71903dba",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "67fe1423e07a2458f39ad76cbab764b7a2cfec05baf59bc21984d45b71903dba",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "67fe1423e07a2458f39ad76cbab764b7a2cfec05baf59bc21984d45b71903dba",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_2_prefix",
+        "state_1c4": 2,
+        "index_1c0": 0,
+        "table_overrides": {
+          "0x25710": [
+            2,
+            999,
+            795,
+            -1
+          ]
+        }
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [
+          {
+            "target_rva": "0x54f0",
+            "argc": 2,
+            "args": [
+              "0x431b",
+              "0x61001400"
+            ],
+            "args_raw": [
+              "0x431b",
+              "0x61001400"
+            ],
+            "stack_esp": "0x63007ff0",
+            "stack_pointees_before": [
+              null,
+              null
+            ],
+            "stack_pointees_after": [
+              null,
+              null
+            ],
+            "stack_memory_before_sha256": "d36549268aaa42beb11bb8852b105a02e2e5408ad0cbe33ddfde8a14d78f2ebc",
+            "stack_memory_after_sha256": "d36549268aaa42beb11bb8852b105a02e2e5408ad0cbe33ddfde8a14d78f2ebc",
+            "memory_before_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+            "memory_after_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+            "result": "0x0"
+          }
+        ],
+        "final_memory_sha256": "5ddbd28427976b5d9dcd947ccc50fbffb7a38adc49a4f4f15644cb73aefa6367",
+        "final_stack_memory_sha256": "d36549268aaa42beb11bb8852b105a02e2e5408ad0cbe33ddfde8a14d78f2ebc",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "c325595b2cece08a8af4f726c3de486d2d5d1d3d76cf74a824c014eef4a8b9da",
+                "stack_memory_after_sha256": "c325595b2cece08a8af4f726c3de486d2d5d1d3d76cf74a824c014eef4a8b9da",
+                "memory_before_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+                "memory_after_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "5ddbd28427976b5d9dcd947ccc50fbffb7a38adc49a4f4f15644cb73aefa6367",
+            "final_stack_memory_sha256": "c325595b2cece08a8af4f726c3de486d2d5d1d3d76cf74a824c014eef4a8b9da",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "18dca3db69d15d6edcbcf7c64e2057c0c01a48a9f5a80022fbae918f98672b6e",
+                "stack_memory_after_sha256": "18dca3db69d15d6edcbcf7c64e2057c0c01a48a9f5a80022fbae918f98672b6e",
+                "memory_before_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+                "memory_after_sha256": "cf7a3e4b6c7cd9fa56a1e2421e222e6a86bb68852934c96c07ed1328782efda9",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "5ddbd28427976b5d9dcd947ccc50fbffb7a38adc49a4f4f15644cb73aefa6367",
+            "final_stack_memory_sha256": "18dca3db69d15d6edcbcf7c64e2057c0c01a48a9f5a80022fbae918f98672b6e",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_3_prefix",
+        "state_1c4": 3,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "cd570bbfdf4d19eaf695daa888c7df70e2594b878fbc5437b951329de2640e93",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "cd570bbfdf4d19eaf695daa888c7df70e2594b878fbc5437b951329de2640e93",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "cd570bbfdf4d19eaf695daa888c7df70e2594b878fbc5437b951329de2640e93",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_4_prefix",
+        "state_1c4": 4,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [
+          {
+            "target_rva": "0x54f0",
+            "argc": 2,
+            "args": [
+              "0x430c",
+              "0x61001400"
+            ],
+            "args_raw": [
+              "0x430c",
+              "0x61001400"
+            ],
+            "stack_esp": "0x63007ff0",
+            "stack_pointees_before": [
+              null,
+              null
+            ],
+            "stack_pointees_after": [
+              null,
+              null
+            ],
+            "stack_memory_before_sha256": "827f178cb52e5f3c7404ff8d97a6fae242481c95385bebc9c5750fb822501233",
+            "stack_memory_after_sha256": "827f178cb52e5f3c7404ff8d97a6fae242481c95385bebc9c5750fb822501233",
+            "memory_before_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+            "memory_after_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+            "result": "0x0"
+          }
+        ],
+        "final_memory_sha256": "22aefc993f9000d71ee858a35eaccbc4c8b80d10ed0432370fe5238530a92230",
+        "final_stack_memory_sha256": "827f178cb52e5f3c7404ff8d97a6fae242481c95385bebc9c5750fb822501233",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x430c",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x430c",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "8be074306bb12a79a36164ba84a13afd0cfcc6d45285f9a0e110b561d2c96ddb",
+                "stack_memory_after_sha256": "8be074306bb12a79a36164ba84a13afd0cfcc6d45285f9a0e110b561d2c96ddb",
+                "memory_before_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+                "memory_after_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "22aefc993f9000d71ee858a35eaccbc4c8b80d10ed0432370fe5238530a92230",
+            "final_stack_memory_sha256": "8be074306bb12a79a36164ba84a13afd0cfcc6d45285f9a0e110b561d2c96ddb",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x430c",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x430c",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "d86bfc9d0a9272a86de34729f54dc4522a3e99e498da18d61dad7a51c31b7283",
+                "stack_memory_after_sha256": "d86bfc9d0a9272a86de34729f54dc4522a3e99e498da18d61dad7a51c31b7283",
+                "memory_before_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+                "memory_after_sha256": "bdf84bba44ded92879ba655da2093bff8bc94fd255ebda3d951ed0ef41f812f5",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "22aefc993f9000d71ee858a35eaccbc4c8b80d10ed0432370fe5238530a92230",
+            "final_stack_memory_sha256": "d86bfc9d0a9272a86de34729f54dc4522a3e99e498da18d61dad7a51c31b7283",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_5_prefix",
+        "state_1c4": 5,
+        "index_1c0": 0,
+        "table_overrides": {
+          "0x25748": [
+            3,
+            -1
+          ]
+        }
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "83ff8e115b40f8ef3548bff7bb3a8b4564596728f2082bc89485b196074cf38d",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "83ff8e115b40f8ef3548bff7bb3a8b4564596728f2082bc89485b196074cf38d",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "83ff8e115b40f8ef3548bff7bb3a8b4564596728f2082bc89485b196074cf38d",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_6_prefix",
+        "state_1c4": 6,
+        "index_1c0": 0,
+        "table_overrides": {
+          "0x25778": [
+            4,
+            -1
+          ]
+        }
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "a74fa23f165e6d86f40d21530fef6438a8f1eaa774478f290a4775aa9e459a95",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "a74fa23f165e6d86f40d21530fef6438a8f1eaa774478f290a4775aa9e459a95",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "a74fa23f165e6d86f40d21530fef6438a8f1eaa774478f290a4775aa9e459a95",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_7_prefix",
+        "state_1c4": 7,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "940ed0c43738241cfb70df7b9ce58a7b832a7d49e8b3196ede0d0ae861523e23",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "940ed0c43738241cfb70df7b9ce58a7b832a7d49e8b3196ede0d0ae861523e23",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "940ed0c43738241cfb70df7b9ce58a7b832a7d49e8b3196ede0d0ae861523e23",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_8_prefix",
+        "state_1c4": 8,
+        "index_1c0": 0,
+        "table_overrides": {
+          "0x25790": [
+            5,
+            -1
+          ]
+        }
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "d108ef912889ffd28112ea56632fbc1df54cb5bfe8f99c69a955c95fb92ba83e",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "d108ef912889ffd28112ea56632fbc1df54cb5bfe8f99c69a955c95fb92ba83e",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "d108ef912889ffd28112ea56632fbc1df54cb5bfe8f99c69a955c95fb92ba83e",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_9_prefix",
+        "state_1c4": 9,
+        "index_1c0": 0,
+        "table_overrides": {
+          "0x25790": [
+            6,
+            999,
+            795,
+            24,
+            -1
+          ]
+        }
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [
+          {
+            "target_rva": "0x54f0",
+            "argc": 2,
+            "args": [
+              "0x431b",
+              "0x61001400"
+            ],
+            "args_raw": [
+              "0x431b",
+              "0x61001400"
+            ],
+            "stack_esp": "0x63007ff0",
+            "stack_pointees_before": [
+              null,
+              null
+            ],
+            "stack_pointees_after": [
+              null,
+              null
+            ],
+            "stack_memory_before_sha256": "3522ec11e1fe525bead9b6876fe5b9f9e502978c65b9e956c6d3d50a71aef8a4",
+            "stack_memory_after_sha256": "3522ec11e1fe525bead9b6876fe5b9f9e502978c65b9e956c6d3d50a71aef8a4",
+            "memory_before_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+            "memory_after_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+            "result": "0x0"
+          }
+        ],
+        "final_memory_sha256": "a6a762dd9a91a0663462ac52617489c05f2d3f31d2861bfe89fcc1f95b89f046",
+        "final_stack_memory_sha256": "3522ec11e1fe525bead9b6876fe5b9f9e502978c65b9e956c6d3d50a71aef8a4",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "da92c13fe73c1840a7660fec786139c822badf0802b2146579f5ca9631a62cd1",
+                "stack_memory_after_sha256": "da92c13fe73c1840a7660fec786139c822badf0802b2146579f5ca9631a62cd1",
+                "memory_before_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+                "memory_after_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "a6a762dd9a91a0663462ac52617489c05f2d3f31d2861bfe89fcc1f95b89f046",
+            "final_stack_memory_sha256": "da92c13fe73c1840a7660fec786139c822badf0802b2146579f5ca9631a62cd1",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [
+              {
+                "target_rva": "0x54f0",
+                "argc": 2,
+                "args": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "args_raw": [
+                  "0x431b",
+                  "0x61001400"
+                ],
+                "stack_esp": "0x63007ff0",
+                "stack_pointees_before": [
+                  null,
+                  null
+                ],
+                "stack_pointees_after": [
+                  null,
+                  null
+                ],
+                "stack_memory_before_sha256": "302cb9690e86e709a4a5bfe27d172c02870fd5f931da2c2092f18d815f45ff62",
+                "stack_memory_after_sha256": "302cb9690e86e709a4a5bfe27d172c02870fd5f931da2c2092f18d815f45ff62",
+                "memory_before_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+                "memory_after_sha256": "7e940817cf89dc3126b036bdd1faf8b447078cc22b6ad0281f38b1f0d628ae94",
+                "result": "0x0"
+              }
+            ],
+            "final_memory_sha256": "a6a762dd9a91a0663462ac52617489c05f2d3f31d2861bfe89fcc1f95b89f046",
+            "final_stack_memory_sha256": "302cb9690e86e709a4a5bfe27d172c02870fd5f931da2c2092f18d815f45ff62",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_10_prefix",
+        "state_1c4": 10,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "39dfa06692644ac661d6f0e840a4721a0589ef26456957b81c01e07ffd2256d6",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "39dfa06692644ac661d6f0e840a4721a0589ef26456957b81c01e07ffd2256d6",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "39dfa06692644ac661d6f0e840a4721a0589ef26456957b81c01e07ffd2256d6",
+            "final_stack_memory_sha256": "c43576b19a1de76b561e7380bc3a0138af55074aa9db1f0d242ab20583936402",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "state_11_prefix",
+        "state_1c4": 11,
+        "index_1c0": 0,
+        "table_overrides": {}
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "33c2d077e035fe91eaceeec9d0d7153d5c5b1d3cd3bb99e63efcafb91b8cbf49",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "33c2d077e035fe91eaceeec9d0d7153d5c5b1d3cd3bb99e63efcafb91b8cbf49",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "33c2d077e035fe91eaceeec9d0d7153d5c5b1d3cd3bb99e63efcafb91b8cbf49",
+            "final_stack_memory_sha256": "c43576b19a1de76b561e7380bc3a0138af55074aa9db1f0d242ab20583936402",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    },
+    {
+      "id": "title.title_0a020",
+      "case": {
+        "name": "invalid_state",
+        "state_1c4": 256,
+        "index_1c0": 0
+      },
+      "source_calls": {
+        "title_054f0": [
+          2
+        ]
+      },
+      "native": {
+        "calls": [],
+        "final_memory_sha256": "0789f8a9b3e7eef6a97b8975eeb9652630aaeefe6bd784d6cd06ae1c4c4e04e1",
+        "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+        "synthetic_constant_sections": [],
+        "stack_at_return": "0x63008004"
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "0789f8a9b3e7eef6a97b8975eeb9652630aaeefe6bd784d6cd06ae1c4c4e04e1",
+            "final_stack_memory_sha256": "164664442418499557e98b66a6d7687b83462ea856f59354e211a9db6bda4409",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        },
+        "modern_msvc": {
+          "equal": true,
+          "source": {
+            "calls": [],
+            "final_memory_sha256": "0789f8a9b3e7eef6a97b8975eeb9652630aaeefe6bd784d6cd06ae1c4c4e04e1",
+            "final_stack_memory_sha256": "c43576b19a1de76b561e7380bc3a0138af55074aa9db1f0d242ab20583936402",
+            "synthetic_constant_sections": [],
+            "stack_at_return": "0x63008004"
+          }
+        }
+      }
+    }
+  ]
+}

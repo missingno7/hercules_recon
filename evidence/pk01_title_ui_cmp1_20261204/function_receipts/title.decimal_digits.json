@@ -1,0 +1,87 @@
+{
+  "id": "title.decimal_digits",
+  "module": "assets/pc/HERCULES/TITLE.DLL",
+  "rva": "0x1a2c0",
+  "size": 224,
+  "symbol": "_set_decimal_digits",
+  "source": "src/title/u197f0.c",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_basis": "Dual-compiler finite original-RVA observable-effect fixture passes in its stated value and alias domain.",
+  "base_revision": "5d041509acc313a01f6a1f822466cc0c227877fb",
+  "recovery_status": "RECONSTRUCTED",
+  "source_sha256": "8a63d2df2688e2b8ab9f571f955bbd346594894c76a7cf160bba964eee7d21fc",
+  "original_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+  "fresh_vc5_recipe": {
+    "toolchain": "msvc5_rtm",
+    "flags": [
+      "/O2"
+    ],
+    "fresh_unit_object_sha256": "819db2b6c188c1a048c2d6d797992329cb43bef55e1613ef57b7b65314c10a1d",
+    "compiler_call_scope": "one fresh compile of this source/flag unit; shared only by same-unit in-scope functions"
+  },
+  "normalized_instruction_cfg": {
+    "dominant_class": "identical",
+    "size_equal": true,
+    "same_instruction_multiset": false,
+    "permutation_only": false,
+    "normalized_classes": {
+      "identical": 80,
+      "register only": 4,
+      "unaligned": 3
+    },
+    "first_real_difference": {
+      "class": "unaligned",
+      "compiled_instruction": null,
+      "compiled_offset": null,
+      "moved": false,
+      "native_instruction": "nop",
+      "native_offset": "0xde"
+    }
+  },
+  "exact_contribution": {
+    "match": "MISMATCH",
+    "different_bytes": 188,
+    "compiled_size": 224,
+    "target_size": 224,
+    "relocations": {
+      "object": 0,
+      "target": 0
+    },
+    "first_mismatch_intervals": [
+      "[[28, 89], [90, 129], [130, 156], [157, 158], [159, 163], [164, 221]]"
+    ],
+    "compiler_calls": 0,
+    "receipt": "inputs/exact_byte_comparisons.json"
+  },
+  "call_targets": {
+    "native_direct_call_count": 0,
+    "compiled_direct_call_count": 0,
+    "paired_call_count": 0,
+    "paired_target_mismatches": [],
+    "target_sequence_equal": true,
+    "sequence_detail_receipt": "evidence/pk01_title_ui_cmp1_20261204/call_target_summaries.json"
+  },
+  "register_stack_classification": {
+    "register_map_consistent": false,
+    "register_map": {
+      "eax": [
+        "ecx",
+        "edx"
+      ],
+      "ebx": [
+        "ecx"
+      ],
+      "ecx": [
+        "edx"
+      ]
+    },
+    "stack_slot_map": {},
+    "normalized_classes": {
+      "identical": 80,
+      "register only": 4,
+      "unaligned": 3
+    }
+  },
+  "memory_and_behavioral_evidence": "fixtures/decimal_digits_dual_compiler.json: 31,095 cases; full 352-byte output state compared.",
+  "blocker": "Existing dual-compiler fixture passes 31,095 cases over 25 signed boundaries, 2,048 deterministic values, and all 15 pointer-alias partitions. Bound: sampled signed-int values, not the complete 2^32 domain."
+}
