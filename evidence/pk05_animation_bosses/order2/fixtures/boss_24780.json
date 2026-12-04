@@ -1,0 +1,676 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_boss_24780",
+  "scope": "Finite domain with actor, boss and collision prefixes, pipeline/drop counters, the 0x8c0-byte actor-pipeline backing, and pointer cells. Every external callee is a recording hook, including same-unit 0x24980. Cases cover active angle update, boss-follow callback output through a four-byte stack scratch record, boss-state-six unlink, and zero-marker release.",
+  "functions": [
+    "eng1.24780"
+  ],
+  "regions": [
+    {
+      "name": "actor_arena",
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "pipeline_counters",
+      "size": 292,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ],
+        [
+          288,
+          "u16",
+          0
+        ]
+      ],
+      "rva": "0x6fec4"
+    },
+    {
+      "name": "pipeline_storage",
+      "size": 2240,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          1496,
+          "u32",
+          0
+        ]
+      ],
+      "rva": "0x71440"
+    },
+    {
+      "name": "boss_pointer",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342251008
+        ]
+      ],
+      "rva": "0x71e28"
+    },
+    {
+      "name": "collision_pointer",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342255104
+        ]
+      ],
+      "rva": "0x7217c"
+    }
+  ],
+  "bindings": {
+    "_g_pipeline_word_6fec4": "0x1006fec4",
+    "_g_boss_drop_count_6ffe4": "0x1006ffe4",
+    "_g_actor_pipeline_storage_71440": "0x10071440",
+    "_g_boss_71e28": "0x10071e28",
+    "_g_collision_context": "0x1007217c"
+  },
+  "stubs": {
+    "eng1_2bd20": {
+      "rva": "0x2bd20",
+      "symbols": [
+        "_eng1_2bd20"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_24980": {
+      "rva": "0x24980",
+      "symbols": [
+        "_eng1_24980"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "title_18600": {
+      "rva": "0x31000",
+      "symbols": [
+        "_title_18600"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582,
+        "writes": [
+          [
+            {
+              "arg": 1
+            },
+            0,
+            "u16",
+            4
+          ],
+          [
+            {
+              "arg": 1
+            },
+            2,
+            "u16",
+            -3
+          ]
+        ]
+      },
+      "stack_scratch": {
+        "1": 4
+      }
+    },
+    "unlink_12c": {
+      "rva": "0x294b0",
+      "symbols": [
+        "_unlink_12c"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_2a710": {
+      "rva": "0x2a710",
+      "symbols": [
+        "_eng1_2a710"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_131c0": {
+      "rva": "0x131c0",
+      "symbols": [
+        "_eng1_131c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_native_code_target_00266a0": {
+      "rva": "0x266a0",
+      "symbols": [
+        "_eng1_native_code_target_00266a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_native_code_target_002aa30": {
+      "rva": "0x2aa30",
+      "symbols": [
+        "_eng1_native_code_target_002aa30"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "pipeline_counters",
+        "pipeline_storage",
+        "boss_pointer",
+        "collision_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "24780/active-state-angle",
+      "entry": "eng1.24780",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            1118208
+          ],
+          [
+            4100,
+            "u32",
+            2236416
+          ],
+          [
+            4104,
+            "u32",
+            3354624
+          ],
+          [
+            12408,
+            "u16",
+            0
+          ],
+          [
+            12410,
+            "u16",
+            0
+          ],
+          [
+            12412,
+            "u16",
+            0
+          ],
+          [
+            12414,
+            "u16",
+            10
+          ],
+          [
+            12416,
+            "u16",
+            10
+          ],
+          [
+            12418,
+            "u16",
+            10
+          ],
+          [
+            4138,
+            "u16",
+            2
+          ],
+          [
+            4208,
+            "u16",
+            256
+          ],
+          [
+            8234,
+            "u16",
+            2
+          ]
+        ],
+        "pipeline_counters": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            288,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_storage": [
+          [
+            1496,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "24780/follow-boss-offset",
+      "entry": "eng1.24780",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            1118208
+          ],
+          [
+            4100,
+            "u32",
+            2236416
+          ],
+          [
+            4104,
+            "u32",
+            3354624
+          ],
+          [
+            12408,
+            "u16",
+            0
+          ],
+          [
+            12410,
+            "u16",
+            0
+          ],
+          [
+            12412,
+            "u16",
+            0
+          ],
+          [
+            12414,
+            "u16",
+            10
+          ],
+          [
+            12416,
+            "u16",
+            10
+          ],
+          [
+            12418,
+            "u16",
+            10
+          ],
+          [
+            4138,
+            "u16",
+            0
+          ],
+          [
+            4396,
+            "u32",
+            1
+          ],
+          [
+            8234,
+            "u16",
+            2
+          ],
+          [
+            8192,
+            "u32",
+            5242880
+          ],
+          [
+            8196,
+            "u32",
+            6291456
+          ],
+          [
+            8340,
+            "u8",
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "name": "24780/boss-state-six-unlink",
+      "entry": "eng1.24780",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            1118208
+          ],
+          [
+            4100,
+            "u32",
+            2236416
+          ],
+          [
+            4104,
+            "u32",
+            3354624
+          ],
+          [
+            12408,
+            "u16",
+            0
+          ],
+          [
+            12410,
+            "u16",
+            0
+          ],
+          [
+            12412,
+            "u16",
+            0
+          ],
+          [
+            12414,
+            "u16",
+            10
+          ],
+          [
+            12416,
+            "u16",
+            10
+          ],
+          [
+            12418,
+            "u16",
+            10
+          ],
+          [
+            4138,
+            "u16",
+            0
+          ],
+          [
+            4396,
+            "u32",
+            1
+          ],
+          [
+            4300,
+            "u32",
+            1048576
+          ],
+          [
+            8234,
+            "u16",
+            6
+          ],
+          [
+            8364,
+            "u32",
+            6291456
+          ]
+        ]
+      }
+    },
+    {
+      "name": "24780/zero-marker-release",
+      "entry": "eng1.24780",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            1118208
+          ],
+          [
+            4100,
+            "u32",
+            2236416
+          ],
+          [
+            4104,
+            "u32",
+            3354624
+          ],
+          [
+            12408,
+            "u16",
+            0
+          ],
+          [
+            12410,
+            "u16",
+            0
+          ],
+          [
+            12412,
+            "u16",
+            0
+          ],
+          [
+            12414,
+            "u16",
+            10
+          ],
+          [
+            12416,
+            "u16",
+            10
+          ],
+          [
+            12418,
+            "u16",
+            10
+          ],
+          [
+            4138,
+            "u16",
+            0
+          ],
+          [
+            4396,
+            "u32",
+            0
+          ],
+          [
+            8234,
+            "u16",
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "actor": 1342246912,
+    "boss": 1342251008,
+    "collision": 1342255104
+  },
+  "instruction_limit": 100000
+}

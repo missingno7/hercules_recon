@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_masked_001a220",
+  "scope": "Finite actor-pair domain with two 0x138-byte actor records and the exact setup-pointer cells at RVAs 0x72018 and 0x72164. Every direct callee, including the same-unit 0x1a2b0 helper, is a recording hook with seeded register outputs. Cases cover the zero-state initialization path and the already-initialized path; claims are limited to these two states and records.",
+  "functions": [
+    "eng1.native_code_target_001a220"
+  ],
+  "regions": [
+    {
+      "name": "actor_arena",
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "setup_globals",
+      "size": 384,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342246912
+        ],
+        [
+          332,
+          "u32",
+          1342251008
+        ]
+      ],
+      "rva": "0x72018"
+    }
+  ],
+  "bindings": {
+    "_g_eng1_setup_pointer_72018": "0x10072018",
+    "_g_eng1_setup_pointer_72164": "0x10072164"
+  },
+  "stubs": {
+    "initialize_middle_actor": {
+      "rva": "0x27a50",
+      "symbols": [
+        "_initialize_middle_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_native_code_target_01a2b0": {
+      "rva": "0x1a2b0",
+      "symbols": [
+        "_eng1_native_code_target_01a2b0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "1a220/initialize-both",
+      "entry": "eng1.native_code_target_001a220",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4142,
+            "u16",
+            0
+          ],
+          [
+            8238,
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "1a220/reuse-initialized",
+      "entry": "eng1.native_code_target_001a220",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4142,
+            "u16",
+            16390
+          ],
+          [
+            8238,
+            "u16",
+            16390
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "actor_a": 1342246912,
+    "actor_b": 1342251008
+  },
+  "instruction_limit": 100000
+}

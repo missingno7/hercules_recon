@@ -1,0 +1,738 @@
+{
+  "schema": "pk05.call-audit.v1",
+  "functions": [
+    {
+      "id": "eng1.native_code_target_019f50",
+      "rva": "0x19f50",
+      "candidate_object": "work\\tu_artifacts\\objects\\824edb91e1709e5a7e74873eef7ebc775e2dd9f3dedddaec2723e0ff36044a18.obj",
+      "candidate_function_bytes": 416,
+      "native_calls": [
+        {
+          "offset": "0x6",
+          "target_rva": "0x29260",
+          "target_id": "eng1.reset_frame_state",
+          "target_symbol": "_reset_frame_state",
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x130",
+          "target_rva": "0x2aea0",
+          "target_id": null,
+          "target_symbol": null,
+          "preceding_instructions": [
+            "mov dword ptr [esi + 0xc0], eax",
+            "mov dword ptr [esi + 0xc4], ecx",
+            "mov dword ptr [esi + 0xc8], 0",
+            "mov dword ptr [esi + 0xcc], edx",
+            "mov dword ptr [esi + 0xd0], eax",
+            "mov dword ptr [esi + 0xd4], ecx"
+          ]
+        },
+        {
+          "offset": "0x148",
+          "target_rva": "0x75e3",
+          "target_id": "eng1.od_075e3",
+          "target_symbol": "_LinkedSoundFxAt_75e3",
+          "preceding_instructions": [
+            "add esp, 0xc",
+            "mov dword ptr [esi + 0x5c], eax",
+            "mov ecx, dword ptr [0x1007217c]",
+            "push ecx",
+            "push esi",
+            "push 0x4811"
+          ]
+        }
+      ],
+      "compiled_calls": [
+        {
+          "offset": "0x6",
+          "relocation_targets": [
+            "_reset_frame_state"
+          ],
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x130",
+          "relocation_targets": [
+            "_eng1_native_code_target_002aea0"
+          ],
+          "preceding_instructions": [
+            "mov dword ptr [esi + 0xc0], eax",
+            "mov dword ptr [esi + 0xc4], ecx",
+            "mov dword ptr [esi + 0xc8], 0",
+            "mov dword ptr [esi + 0xcc], edx",
+            "mov dword ptr [esi + 0xd0], eax",
+            "mov dword ptr [esi + 0xd4], ecx"
+          ]
+        },
+        {
+          "offset": "0x148",
+          "relocation_targets": [
+            "_LinkedSoundFxAt_75e3"
+          ],
+          "preceding_instructions": [
+            "add esp, 0xc",
+            "mov dword ptr [esi + 0x5c], eax",
+            "mov ecx, dword ptr [0]",
+            "push ecx",
+            "push esi",
+            "push 0x4811"
+          ]
+        }
+      ],
+      "call_count_equal": true,
+      "limits": [
+        "Call contexts are inspection aids; they do not prove memory or behavioral equivalence.",
+        "Unmapped native targets remain explicit and require independent identity evidence."
+      ]
+    },
+    {
+      "id": "eng1.native_code_target_01a0f0",
+      "rva": "0x1a0f0",
+      "candidate_object": "work\\tu_artifacts\\objects\\824edb91e1709e5a7e74873eef7ebc775e2dd9f3dedddaec2723e0ff36044a18.obj",
+      "candidate_function_bytes": 224,
+      "native_calls": [
+        {
+          "offset": "0xa",
+          "target_rva": "0x28820",
+          "target_id": "eng1.interpret_word_stream",
+          "target_symbol": "_eng1_interpret_word_stream",
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push edi",
+            "push esi",
+            "mov edi, dword ptr [esi + 0x5c]"
+          ]
+        },
+        {
+          "offset": "0x23",
+          "target_rva": "0x2aea0",
+          "target_id": null,
+          "target_symbol": null,
+          "preceding_instructions": [
+            "add esp, 4",
+            "test edi, edi",
+            "jne 0x1a11f",
+            "push 0x140",
+            "push 0x30",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x4e",
+          "target_rva": "0x2b5e0",
+          "target_id": "eng1.native_code_target_002b5e0",
+          "target_symbol": "_eng1_native_code_target_002b5e0",
+          "preceding_instructions": [
+            "push 3",
+            "push edi",
+            "jmp 0x1a13d",
+            "push 0x40",
+            "push 0",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x5a",
+          "target_rva": "0x29f50",
+          "target_id": "eng1.29f50",
+          "target_symbol": "_eng1_29f50",
+          "preceding_instructions": [
+            "push 0",
+            "push esi",
+            "call 0x2b5e0",
+            "add esp, 0xc",
+            "mov dword ptr [esi + 0x5c], edi",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x69",
+          "target_rva": "0x30290",
+          "target_id": "eng1.30290",
+          "target_symbol": "_eng1_30290",
+          "preceding_instructions": [
+            "call 0x29f50",
+            "add esp, 4",
+            "test eax, eax",
+            "je 0x1a161",
+            "push 1",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x7e",
+          "target_rva": "0x30010",
+          "target_id": "eng1.dispatch_local_30010",
+          "target_symbol": "_dispatch_local_30010",
+          "preceding_instructions": [
+            "mov ecx, dword ptr [esi + 4]",
+            "mov edx, dword ptr [esi]",
+            "push 1",
+            "push eax",
+            "push ecx",
+            "push edx"
+          ]
+        },
+        {
+          "offset": "0x8d",
+          "target_rva": "0x30290",
+          "target_id": "eng1.30290",
+          "target_symbol": "_eng1_30290",
+          "preceding_instructions": [
+            "call 0x30010",
+            "add esp, 0x10",
+            "test eax, eax",
+            "je 0x1a185",
+            "push 1",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xa4",
+          "target_rva": "0x2aa30",
+          "target_id": "eng1.native_code_target_002aa30",
+          "target_symbol": "_eng1_native_code_target_002aa30",
+          "preceding_instructions": [
+            "add esp, 8",
+            "test edi, edi",
+            "je 0x1a1ac",
+            "push 0x100",
+            "push 0x100",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xb1",
+          "target_rva": "0x27860",
+          "target_id": "eng1.remove_actor_variant",
+          "target_symbol": "_remove_actor_variant",
+          "preceding_instructions": [
+            "push esi",
+            "call 0x2aa30",
+            "add esp, 0xc",
+            "test eax, eax",
+            "je 0x1a1c6",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xc1",
+          "target_rva": "0x2aa30",
+          "target_id": "eng1.native_code_target_002aa30",
+          "target_symbol": "_eng1_native_code_target_002aa30",
+          "preceding_instructions": [
+            "pop edi",
+            "pop esi",
+            "ret",
+            "push 0x40",
+            "push 0x40",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xce",
+          "target_rva": "0x27860",
+          "target_id": "eng1.remove_actor_variant",
+          "target_symbol": "_remove_actor_variant",
+          "preceding_instructions": [
+            "push esi",
+            "call 0x2aa30",
+            "add esp, 0xc",
+            "test eax, eax",
+            "je 0x1a1c6",
+            "push esi"
+          ]
+        }
+      ],
+      "compiled_calls": [
+        {
+          "offset": "0xa",
+          "relocation_targets": [
+            "_eng1_interpret_word_stream"
+          ],
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push edi",
+            "push esi",
+            "mov edi, dword ptr [esi + 0x5c]"
+          ]
+        },
+        {
+          "offset": "0x24",
+          "relocation_targets": [
+            "_eng1_native_code_target_002aea0"
+          ],
+          "preceding_instructions": [
+            "add esp, 4",
+            "test edi, edi",
+            "jne 0x30",
+            "push 0x140",
+            "push 0x30",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x4f",
+          "relocation_targets": [
+            "_eng1_native_code_target_002b5e0"
+          ],
+          "preceding_instructions": [
+            "sbb eax, eax",
+            "and al, 0xc3",
+            "add eax, 0x40",
+            "push eax",
+            "push edi",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x5b",
+          "relocation_targets": [
+            "_eng1_29f50"
+          ],
+          "preceding_instructions": [
+            "push edi",
+            "push esi",
+            "call 0x54",
+            "add esp, 0xc",
+            "mov dword ptr [esi + 0x5c], edi",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x6a",
+          "relocation_targets": [
+            "_eng1_30290"
+          ],
+          "preceding_instructions": [
+            "call 0x60",
+            "add esp, 4",
+            "test eax, eax",
+            "je 0x72",
+            "push 1",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0x7f",
+          "relocation_targets": [
+            "_dispatch_local_30010"
+          ],
+          "preceding_instructions": [
+            "mov edx, dword ptr [esi + 4]",
+            "mov eax, dword ptr [esi]",
+            "push 1",
+            "push ecx",
+            "push edx",
+            "push eax"
+          ]
+        },
+        {
+          "offset": "0x8e",
+          "relocation_targets": [
+            "_eng1_30290"
+          ],
+          "preceding_instructions": [
+            "call 0x84",
+            "add esp, 0x10",
+            "test eax, eax",
+            "je 0x96",
+            "push 1",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xa5",
+          "relocation_targets": [
+            "_eng1_native_code_target_002aa30"
+          ],
+          "preceding_instructions": [
+            "add esp, 8",
+            "test edi, edi",
+            "je 0xbd",
+            "push 0x100",
+            "push 0x100",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xb2",
+          "relocation_targets": [
+            "_remove_actor_variant"
+          ],
+          "preceding_instructions": [
+            "push esi",
+            "call 0xaa",
+            "add esp, 0xc",
+            "test eax, eax",
+            "je 0xd7",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xc2",
+          "relocation_targets": [
+            "_eng1_native_code_target_002aa30"
+          ],
+          "preceding_instructions": [
+            "pop edi",
+            "pop esi",
+            "ret",
+            "push 0x40",
+            "push 0x40",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xcf",
+          "relocation_targets": [
+            "_remove_actor_variant"
+          ],
+          "preceding_instructions": [
+            "push esi",
+            "call 0xc7",
+            "add esp, 0xc",
+            "test eax, eax",
+            "je 0xd7",
+            "push esi"
+          ]
+        }
+      ],
+      "call_count_equal": true,
+      "limits": [
+        "Call contexts are inspection aids; they do not prove memory or behavioral equivalence.",
+        "Unmapped native targets remain explicit and require independent identity evidence."
+      ]
+    },
+    {
+      "id": "eng1.native_code_target_01a1d0",
+      "rva": "0x1a1d0",
+      "candidate_object": "work\\tu_artifacts\\objects\\824edb91e1709e5a7e74873eef7ebc775e2dd9f3dedddaec2723e0ff36044a18.obj",
+      "candidate_function_bytes": 80,
+      "native_calls": [
+        {
+          "offset": "0x6",
+          "target_rva": "0x29260",
+          "target_id": "eng1.reset_frame_state",
+          "target_symbol": "_reset_frame_state",
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push esi"
+          ]
+        }
+      ],
+      "compiled_calls": [
+        {
+          "offset": "0x6",
+          "relocation_targets": [
+            "_reset_frame_state"
+          ],
+          "preceding_instructions": [
+            "push esi",
+            "mov esi, dword ptr [esp + 8]",
+            "push esi"
+          ]
+        }
+      ],
+      "call_count_equal": true,
+      "limits": [
+        "Call contexts are inspection aids; they do not prove memory or behavioral equivalence.",
+        "Unmapped native targets remain explicit and require independent identity evidence."
+      ]
+    },
+    {
+      "id": "eng1.native_code_target_01a440",
+      "rva": "0x1a440",
+      "candidate_object": "work\\tu_artifacts\\objects\\824edb91e1709e5a7e74873eef7ebc775e2dd9f3dedddaec2723e0ff36044a18.obj",
+      "candidate_function_bytes": 352,
+      "native_calls": [
+        {
+          "offset": "0xab",
+          "target_rva": "0x29260",
+          "target_id": "eng1.reset_frame_state",
+          "target_symbol": "_reset_frame_state",
+          "preceding_instructions": [
+            "mov ecx, dword ptr [0x1007217c]",
+            "mov dx, word ptr [ecx + 0x38]",
+            "mov word ptr [esi + 0x4a], 0xe0",
+            "mov word ptr [esi + 0x38], dx",
+            "mov dword ptr [esi + 0x64], 0x100554f0",
+            "mov byte ptr [esi + 0x22], 2"
+          ]
+        },
+        {
+          "offset": "0xb4",
+          "target_rva": "0x28820",
+          "target_id": "eng1.interpret_word_stream",
+          "target_symbol": "_eng1_interpret_word_stream",
+          "preceding_instructions": [
+            "mov word ptr [esi + 0x38], dx",
+            "mov dword ptr [esi + 0x64], 0x100554f0",
+            "mov byte ptr [esi + 0x22], 2",
+            "call 0x29260",
+            "add esp, 4",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xc2",
+          "target_rva": "0x26700",
+          "target_id": "eng1.attach_entries",
+          "target_symbol": "_attach_entries",
+          "preceding_instructions": [
+            "add esp, 4",
+            "push esi",
+            "call 0x28820",
+            "add esp, 4",
+            "push 0x10055548",
+            "push esi"
+          ]
+        }
+      ],
+      "compiled_calls": [
+        {
+          "offset": "0xab",
+          "relocation_targets": [
+            "_reset_frame_state"
+          ],
+          "preceding_instructions": [
+            "mov ecx, dword ptr [0]",
+            "mov dx, word ptr [ecx + 0x38]",
+            "mov word ptr [esi + 0x4a], 0xe0",
+            "mov word ptr [esi + 0x38], dx",
+            "mov dword ptr [esi + 0x64], 0x78",
+            "mov byte ptr [esi + 0x22], 2"
+          ]
+        },
+        {
+          "offset": "0xb4",
+          "relocation_targets": [
+            "_eng1_interpret_word_stream"
+          ],
+          "preceding_instructions": [
+            "mov word ptr [esi + 0x38], dx",
+            "mov dword ptr [esi + 0x64], 0x78",
+            "mov byte ptr [esi + 0x22], 2",
+            "call 0xb0",
+            "add esp, 4",
+            "push esi"
+          ]
+        },
+        {
+          "offset": "0xc2",
+          "relocation_targets": [
+            "_attach_entries"
+          ],
+          "preceding_instructions": [
+            "add esp, 4",
+            "push esi",
+            "call 0xb9",
+            "add esp, 4",
+            "push 0",
+            "push esi"
+          ]
+        }
+      ],
+      "call_count_equal": true,
+      "limits": [
+        "Call contexts are inspection aids; they do not prove memory or behavioral equivalence.",
+        "Unmapped native targets remain explicit and require independent identity evidence."
+      ]
+    },
+    {
+      "id": "eng1.native_code_target_01a5a0",
+      "rva": "0x1a5a0",
+      "candidate_object": "work\\tu_artifacts\\objects\\824edb91e1709e5a7e74873eef7ebc775e2dd9f3dedddaec2723e0ff36044a18.obj",
+      "candidate_function_bytes": 912,
+      "native_calls": [
+        {
+          "offset": "0xc",
+          "target_rva": "0x28820",
+          "target_id": "eng1.interpret_word_stream",
+          "target_symbol": "_eng1_interpret_word_stream",
+          "preceding_instructions": [
+            "push ebx",
+            "push ebp",
+            "mov ebp, dword ptr [esp + 0x34]",
+            "push esi",
+            "push edi",
+            "push ebp"
+          ]
+        },
+        {
+          "offset": "0x48",
+          "target_rva": "0x27db0",
+          "target_id": "eng1.spawn_kind",
+          "target_symbol": "_spawn_kind",
+          "preceding_instructions": [
+            "mov edx, dword ptr [ebp + 4]",
+            "mov eax, dword ptr [ebp]",
+            "push 0x2004",
+            "push ecx",
+            "push edx",
+            "push eax"
+          ]
+        },
+        {
+          "offset": "0x89",
+          "target_rva": "0x29260",
+          "target_id": "eng1.reset_frame_state",
+          "target_symbol": "_reset_frame_state",
+          "preceding_instructions": [
+            "mov byte ptr [ebx + 0x23], 4",
+            "mov cx, word ptr [ebp + 0x4a]",
+            "mov word ptr [ebx + 0x4a], cx",
+            "mov dx, word ptr [0x10071fd0]",
+            "push ebx",
+            "mov word ptr [ebx + 0x74], dx"
+          ]
+        },
+        {
+          "offset": "0x92",
+          "target_rva": "0x28820",
+          "target_id": "eng1.interpret_word_stream",
+          "target_symbol": "_eng1_interpret_word_stream",
+          "preceding_instructions": [
+            "mov dx, word ptr [0x10071fd0]",
+            "push ebx",
+            "mov word ptr [ebx + 0x74], dx",
+            "call 0x29260",
+            "add esp, 4",
+            "push ebx"
+          ]
+        },
+        {
+          "offset": "0x325",
+          "target_rva": "0x2a170",
+          "target_id": "eng1.dispatch_local_2a170",
+          "target_symbol": "_dispatch_local_2a170",
+          "preceding_instructions": [
+            "movsx edx, word ptr [esi - 2]",
+            "and ecx, 0xffffffd0",
+            "add ecx, 0x10",
+            "add ecx, edx",
+            "shl ecx, 0x10",
+            "push ecx"
+          ]
+        },
+        {
+          "offset": "0x383",
+          "target_rva": "0x129e0",
+          "target_id": "eng1.129e0",
+          "target_symbol": "_eng1_129e0",
+          "preceding_instructions": [
+            "movsx edx, word ptr [esi - 8]",
+            "and ecx, 0xfffffff0",
+            "add ecx, 0x10",
+            "add ecx, edx",
+            "shl ecx, 0x10",
+            "push ecx"
+          ]
+        }
+      ],
+      "compiled_calls": [
+        {
+          "offset": "0xc",
+          "relocation_targets": [
+            "_eng1_interpret_word_stream"
+          ],
+          "preceding_instructions": [
+            "push ebx",
+            "push ebp",
+            "mov ebp, dword ptr [esp + 0x2c]",
+            "push esi",
+            "push edi",
+            "push ebp"
+          ]
+        },
+        {
+          "offset": "0x48",
+          "relocation_targets": [
+            "_spawn_kind"
+          ],
+          "preceding_instructions": [
+            "mov edx, dword ptr [ebp + 4]",
+            "mov eax, dword ptr [ebp]",
+            "push 0x2004",
+            "push ecx",
+            "push edx",
+            "push eax"
+          ]
+        },
+        {
+          "offset": "0x89",
+          "relocation_targets": [
+            "_reset_frame_state"
+          ],
+          "preceding_instructions": [
+            "mov byte ptr [ebx + 0x23], 4",
+            "mov cx, word ptr [ebp + 0x4a]",
+            "mov word ptr [ebx + 0x4a], cx",
+            "mov dx, word ptr [0]",
+            "push ebx",
+            "mov word ptr [ebx + 0x74], dx"
+          ]
+        },
+        {
+          "offset": "0x92",
+          "relocation_targets": [
+            "_eng1_interpret_word_stream"
+          ],
+          "preceding_instructions": [
+            "mov dx, word ptr [0]",
+            "push ebx",
+            "mov word ptr [ebx + 0x74], dx",
+            "call 0x8e",
+            "add esp, 4",
+            "push ebx"
+          ]
+        },
+        {
+          "offset": "0x308",
+          "relocation_targets": [
+            "_dispatch_local_2a170"
+          ],
+          "preceding_instructions": [
+            "sbb eax, eax",
+            "and al, 0xd0",
+            "add eax, 0x10",
+            "add ecx, eax",
+            "shl ecx, 0x10",
+            "push ecx"
+          ]
+        },
+        {
+          "offset": "0x368",
+          "relocation_targets": [
+            "_eng1_129e0"
+          ],
+          "preceding_instructions": [
+            "sbb eax, eax",
+            "and al, 0xf0",
+            "add eax, 0x10",
+            "add ecx, eax",
+            "shl ecx, 0x10",
+            "push ecx"
+          ]
+        }
+      ],
+      "call_count_equal": true,
+      "limits": [
+        "Call contexts are inspection aids; they do not prove memory or behavioral equivalence.",
+        "Unmapped native targets remain explicit and require independent identity evidence."
+      ]
+    }
+  ]
+}

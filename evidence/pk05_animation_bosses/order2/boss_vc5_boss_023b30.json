@@ -1,0 +1,3535 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "cmp1_masked_boss_023b30",
+  "selector": "eng1.native_code_target_023b30",
+  "scope": "Finite synthetic domain: one 0x134-byte cluster actor, owner and collision records; bounded program prefixes at original program RVAs 0x58d78..0x59140; three counter cells; and setup/owner globals. Every direct external call, including same-unit 0x24090 and 0x24120, is replaced by a recording hook. The cases cover active animation/movement and bounds, direction/program transition with a seeded script delay, and the lifetime/death cleanup path. Script opcodes and all hook results are explicitly seeded; claims stop at these cases and prefixes.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "5d041509acc313a01f6a1f822466cc0c227877fb",
+    "recovery_sha256": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+    "fixture_sha256": "62c6eec3254def6b23397502f9e8ae9689db4355a815f924ae0112e7969f4e90",
+    "harness_sha256": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+    "target": "assets/pc/HERCULES/ENG1.DLL",
+    "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng1/boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "src/eng1/actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "src/eng1/actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "src/eng1/cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    },
+    "input_sha256": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\fixtures\\boss_023b30.json": "62c6eec3254def6b23397502f9e8ae9689db4355a815f924ae0112e7969f4e90",
+      "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\differential.py": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+      "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng1/boss_unit_24090.c",
+      "compiled_source": "src/eng1/boss_unit_24090.c",
+      "source_sha256": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "compiler": "vc5",
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\differential-6khcy8pu\\unit-0.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c"
+      ],
+      "flags": [
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1"
+      ],
+      "object_sha256": "eb260ddb277d57dce2f7cf9bbfa6669e709afbe1a72c93718ab1c10328ebf229"
+    }
+  ],
+  "compiler_calls": 1,
+  "compiler_readonly": {},
+  "compiler_blocked_sections": [],
+  "compiler_clones": {},
+  "compiler_unbound_externals": {},
+  "compiler_mapped_code": {},
+  "functions": [
+    {
+      "id": "eng1.native_code_target_023b30",
+      "status": "CODEGEN_SIMILAR",
+      "rva": "0x23b30",
+      "size": 1376,
+      "source": "src/eng1/boss_unit_24090.c",
+      "symbol": "_eng1_native_code_target_023b30",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "6471db90f06d13bdf6ace1d9479b763a6a58287dd3ef6174569e0489164106cb",
+      "candidate_va": 1879048192,
+      "candidate_size": 1376,
+      "candidate_sha256": "9b6d54217f7d88a8bb9b2e5b189b2e482d1e46b3d3ba388447c16eac8b20102a"
+    }
+  ],
+  "regions": {
+    "actor_arena": {
+      "va": 1342242816,
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          16504,
+          "u16",
+          0
+        ],
+        [
+          16506,
+          "u16",
+          0
+        ],
+        [
+          16508,
+          "u16",
+          0
+        ],
+        [
+          16510,
+          "u16",
+          10
+        ],
+        [
+          16512,
+          "u16",
+          10
+        ],
+        [
+          16514,
+          "u16",
+          10
+        ]
+      ]
+    },
+    "cluster_program_prefix": {
+      "va": 268799352,
+      "size": 976,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "116d7399ce18e417bb9d1586091987731f6b78e79edbea12349960da3b9269b2",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          5
+        ],
+        [
+          4,
+          "u32",
+          2
+        ],
+        [
+          16,
+          "u32",
+          5
+        ],
+        [
+          20,
+          "u32",
+          2
+        ],
+        [
+          32,
+          "u32",
+          5
+        ],
+        [
+          36,
+          "u32",
+          2
+        ],
+        [
+          240,
+          "u32",
+          5
+        ],
+        [
+          244,
+          "u32",
+          2
+        ],
+        [
+          320,
+          "u32",
+          5
+        ],
+        [
+          324,
+          "u32",
+          2
+        ],
+        [
+          384,
+          "u32",
+          5
+        ],
+        [
+          388,
+          "u32",
+          2
+        ],
+        [
+          416,
+          "u32",
+          5
+        ],
+        [
+          420,
+          "u32",
+          2
+        ],
+        [
+          520,
+          "u32",
+          5
+        ],
+        [
+          524,
+          "u32",
+          2
+        ],
+        [
+          544,
+          "u32",
+          5
+        ],
+        [
+          548,
+          "u32",
+          2
+        ],
+        [
+          656,
+          "u32",
+          5
+        ],
+        [
+          660,
+          "u32",
+          2
+        ],
+        [
+          768,
+          "u32",
+          5
+        ],
+        [
+          772,
+          "u32",
+          2
+        ],
+        [
+          856,
+          "u32",
+          5
+        ],
+        [
+          860,
+          "u32",
+          2
+        ],
+        [
+          968,
+          "u32",
+          5
+        ],
+        [
+          972,
+          "u32",
+          2
+        ]
+      ]
+    },
+    "cluster_counters": {
+      "va": 268893672,
+      "size": 116,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          2
+        ],
+        [
+          56,
+          "u32",
+          2
+        ],
+        [
+          112,
+          "u32",
+          1
+        ]
+      ]
+    },
+    "boss_globals": {
+      "va": 268902420,
+      "size": 384,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          252,
+          "u32",
+          0
+        ],
+        [
+          340,
+          "u16",
+          0
+        ],
+        [
+          0,
+          "u32",
+          0
+        ],
+        [
+          360,
+          "u32",
+          1342259200
+        ]
+      ]
+    },
+    "frame_owner_pointer": {
+      "va": 268904544,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342251008
+        ]
+      ]
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_frame_owner_72860": 268904544,
+    "_g_cluster_bosses_6fde8": 268893672,
+    "_g_cluster_count_6fe20": 268893728,
+    "_g_cluster_last_6fe58": 268893784,
+    "_eng1_sim_state_72110": 268902672,
+    "_g_native_word_72168": 268902760,
+    "_g_eng1_setup_dword_72014": 268902420,
+    "_g_collision_context": 268902780,
+    "_g_cluster_program_58d78": 268799352,
+    "_g_cluster_program_58d88": 268799368,
+    "_g_cluster_program_58d98": 268799384,
+    "_g_cluster_program_58e68": 268799592,
+    "_g_cluster_program_58eb8": 268799672,
+    "_g_cluster_program_58ef8": 268799736,
+    "_g_cluster_program_58f18": 268799768,
+    "_g_cluster_program_58f80": 268799872,
+    "_g_cluster_program_58f98": 268799896,
+    "_g_cluster_program_59008": 268800008,
+    "_g_cluster_program_59078": 268800120,
+    "_g_cluster_program_590d0": 268800208,
+    "_g_cluster_program_59140": 268800320,
+    "_wrapped_delta": 268572640,
+    "_LinkedSoundFx_6da0": 268463520,
+    "_random_limit": 268616800,
+    "_actor_bounds_2a880": 268609664,
+    "_overlap_wrapped_bounds": 268566960,
+    "_eng1_native_code_target_00266a0": 268592800,
+    "_eng1_20250": 268567120,
+    "_eng1_19b40": 268540736,
+    "_eng1_1aba0": 268544928,
+    "_eng1_30290": 268632720,
+    "_title_0c4d0": 268616896,
+    "_eng1_24090": 268583056,
+    "_eng1_131c0": 268513728,
+    "_eng1_24120": 268583200,
+    "_remove_actor": 268595808
+  },
+  "stubs": {
+    "wrapped_delta": {
+      "rva": "0x217e0",
+      "symbols": [
+        "_wrapped_delta"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268572640
+    },
+    "LinkedSoundFx_6da0": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_LinkedSoundFx_6da0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268463520
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268616800
+    },
+    "actor_bounds_2a880": {
+      "rva": "0x2a880",
+      "symbols": [
+        "_actor_bounds_2a880"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 1,
+        "ecx": 3735928559,
+        "edx": 3405691582,
+        "writes": [
+          [
+            {
+              "arg": 1
+            },
+            0,
+            "u16",
+            0
+          ],
+          [
+            {
+              "arg": 1
+            },
+            2,
+            "u16",
+            0
+          ],
+          [
+            {
+              "arg": 1
+            },
+            4,
+            "u16",
+            0
+          ],
+          [
+            {
+              "arg": 1
+            },
+            6,
+            "u16",
+            10
+          ],
+          [
+            {
+              "arg": 1
+            },
+            8,
+            "u16",
+            10
+          ],
+          [
+            {
+              "arg": 1
+            },
+            10,
+            "u16",
+            10
+          ]
+        ]
+      },
+      "stack_scratch": {
+        "1": 12
+      },
+      "resolved_va": 268609664
+    },
+    "overlap_wrapped_bounds": {
+      "rva": "0x201b0",
+      "symbols": [
+        "_overlap_wrapped_bounds"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 1,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "stack_scratch": {
+        "1": 12
+      },
+      "stack_scratch_inputs": [
+        "1"
+      ],
+      "resolved_va": 268566960
+    },
+    "eng1_native_code_target_00266a0": {
+      "rva": "0x266a0",
+      "symbols": [
+        "_eng1_native_code_target_00266a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268592800
+    },
+    "eng1_20250": {
+      "rva": "0x20250",
+      "symbols": [
+        "_eng1_20250"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268567120
+    },
+    "eng1_19b40": {
+      "rva": "0x19b40",
+      "symbols": [
+        "_eng1_19b40"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268540736
+    },
+    "eng1_1aba0": {
+      "rva": "0x1aba0",
+      "symbols": [
+        "_eng1_1aba0"
+      ],
+      "args": [],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268544928
+    },
+    "eng1_30290": {
+      "rva": "0x30290",
+      "symbols": [
+        "_eng1_30290"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268632720
+    },
+    "title_0c4d0": {
+      "rva": "0x2c4c0",
+      "symbols": [
+        "_title_0c4d0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268616896
+    },
+    "eng1_24090": {
+      "rva": "0x24090",
+      "symbols": [
+        "_eng1_24090"
+      ],
+      "args": [],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268583056
+    },
+    "eng1_131c0": {
+      "rva": "0x131c0",
+      "symbols": [
+        "_eng1_131c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268513728
+    },
+    "eng1_24120": {
+      "rva": "0x24120",
+      "symbols": [
+        "_eng1_24120"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268583200
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "cluster_program_prefix",
+        "cluster_counters",
+        "boss_globals",
+        "frame_owner_pointer"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268595808
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "actor": 1342246912,
+    "owner": 1342251008,
+    "collision": 1342259200,
+    "actor_arena": 1342242816,
+    "cluster_program_prefix": 268799352,
+    "cluster_counters": 268893672,
+    "boss_globals": 268902420,
+    "frame_owner_pointer": 268904544
+  },
+  "random_cases": [],
+  "instruction_limit": 100000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 3,
+  "passed": 3,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "23b30/active-program-motion-and-bounds",
+      "entry": "eng1.native_code_target_023b30",
+      "inputs": {
+        "name": "23b30/active-program-motion-and-bounds",
+        "entry": "eng1.native_code_target_023b30",
+        "args": [
+          "$actor"
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "actor_arena": [
+            [
+              4096,
+              "u32",
+              1048576
+            ],
+            [
+              8192,
+              "u32",
+              1048576
+            ],
+            [
+              4244,
+              "u8",
+              1
+            ],
+            [
+              4156,
+              "u16",
+              100
+            ],
+            [
+              4138,
+              "u16",
+              1
+            ],
+            [
+              4144,
+              "u16",
+              2
+            ],
+            [
+              4328,
+              "u8",
+              5
+            ],
+            [
+              4330,
+              "u16",
+              4
+            ],
+            [
+              4196,
+              "u32",
+              268799768
+            ],
+            [
+              4364,
+              "u32",
+              268799768
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1342246912
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor_arena": "46dd9fe2df6e8bb660ff9087ab6ca75292d3e4e011fd6633417f78927f2d6993",
+        "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+        "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+        "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+        "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              1048576,
+              1048576
+            ],
+            "before": {
+              "actor_arena": "46dd9fe2df6e8bb660ff9087ab6ca75292d3e4e011fd6633417f78927f2d6993",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "46dd9fe2df6e8bb660ff9087ab6ca75292d3e4e011fd6633417f78927f2d6993",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "actor_arena": "8d74fa7c7cba0fc74bebf0c5d9fa3169a600e5425190092773317b533b6ed6e3",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "8d74fa7c7cba0fc74bebf0c5d9fa3169a600e5425190092773317b533b6ed6e3",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 3,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              1048576,
+              1048576
+            ],
+            "before": {
+              "actor_arena": "46dd9fe2df6e8bb660ff9087ab6ca75292d3e4e011fd6633417f78927f2d6993",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "46dd9fe2df6e8bb660ff9087ab6ca75292d3e4e011fd6633417f78927f2d6993",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "actor_arena": "8d74fa7c7cba0fc74bebf0c5d9fa3169a600e5425190092773317b533b6ed6e3",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "8d74fa7c7cba0fc74bebf0c5d9fa3169a600e5425190092773317b533b6ed6e3",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "aa6dbff2bb08de1d23aa7f8dd0f6fdb009840474e2354fa15282c2bc94b1100c",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 3,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor_arena": {
+          "original": [
+            {
+              "offset": 4098,
+              "before": "10",
+              "after": "14"
+            },
+            {
+              "offset": 4144,
+              "before": "02",
+              "after": "01"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4098,
+              "before": "10",
+              "after": "14"
+            },
+            {
+              "offset": 4144,
+              "before": "02",
+              "after": "01"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "equal": true
+        },
+        "cluster_program_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "cluster_counters": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "equal": true
+        },
+        "boss_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "frame_owner_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "23b30/turn-to-owner-and-fetch-delay",
+      "entry": "eng1.native_code_target_023b30",
+      "inputs": {
+        "name": "23b30/turn-to-owner-and-fetch-delay",
+        "entry": "eng1.native_code_target_023b30",
+        "args": [
+          "$actor"
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "actor_arena": [
+            [
+              4096,
+              "u32",
+              65536
+            ],
+            [
+              8192,
+              "u32",
+              131072
+            ],
+            [
+              4244,
+              "u8",
+              1
+            ],
+            [
+              4156,
+              "u16",
+              0
+            ],
+            [
+              4138,
+              "u16",
+              0
+            ],
+            [
+              4144,
+              "u16",
+              0
+            ],
+            [
+              4328,
+              "u8",
+              5
+            ],
+            [
+              4330,
+              "u16",
+              4
+            ],
+            [
+              4196,
+              "u32",
+              268799768
+            ],
+            [
+              4364,
+              "u32",
+              268799768
+            ]
+          ]
+        },
+        "responses": {
+          "wrapped_delta": [
+            {
+              "eax": -1
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1342246912
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor_arena": "16dac6bce712c8c04a33b6af10f7dd4a18b22a571a1cd1ac3f7908526c65e5ff",
+        "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+        "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+        "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+        "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              65536,
+              131072
+            ],
+            "before": {
+              "actor_arena": "16dac6bce712c8c04a33b6af10f7dd4a18b22a571a1cd1ac3f7908526c65e5ff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294967295
+            },
+            "after": {
+              "actor_arena": "16dac6bce712c8c04a33b6af10f7dd4a18b22a571a1cd1ac3f7908526c65e5ff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": 0
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 1,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              65536,
+              131072
+            ],
+            "before": {
+              "actor_arena": "16dac6bce712c8c04a33b6af10f7dd4a18b22a571a1cd1ac3f7908526c65e5ff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 4294967295
+            },
+            "after": {
+              "actor_arena": "16dac6bce712c8c04a33b6af10f7dd4a18b22a571a1cd1ac3f7908526c65e5ff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": 0
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "95518d0028ba0a28472dc5ec98d416179fdfe472efa62b04a8d222e79ba6e29f",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 1,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor_arena": {
+          "original": [
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4144,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 4148,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            },
+            {
+              "offset": 4196,
+              "before": "18",
+              "after": "88"
+            },
+            {
+              "offset": 4364,
+              "before": "18",
+              "after": "80"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4144,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 4148,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            },
+            {
+              "offset": 4196,
+              "before": "18",
+              "after": "88"
+            },
+            {
+              "offset": 4364,
+              "before": "18",
+              "after": "80"
+            }
+          ],
+          "equal": true
+        },
+        "cluster_program_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "cluster_counters": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "equal": true
+        },
+        "boss_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "frame_owner_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "23b30/lifetime-hit-and-death-cleanup",
+      "entry": "eng1.native_code_target_023b30",
+      "inputs": {
+        "name": "23b30/lifetime-hit-and-death-cleanup",
+        "entry": "eng1.native_code_target_023b30",
+        "args": [
+          "$actor"
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "actor_arena": [
+            [
+              4096,
+              "u32",
+              1048576
+            ],
+            [
+              8192,
+              "u32",
+              1048576
+            ],
+            [
+              4244,
+              "u8",
+              1
+            ],
+            [
+              4156,
+              "u16",
+              100
+            ],
+            [
+              4138,
+              "u16",
+              1
+            ],
+            [
+              4144,
+              "u16",
+              2
+            ],
+            [
+              4328,
+              "u8",
+              5
+            ],
+            [
+              4330,
+              "u16",
+              0
+            ],
+            [
+              4196,
+              "u32",
+              268799768
+            ],
+            [
+              4364,
+              "u32",
+              268799768
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1342246912
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor_arena": "218b574fe157fc358671bd62c3162aa7bfc1c044d5069a5d161d701c42d7aaff",
+        "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+        "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+        "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+        "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              1048576,
+              1048576
+            ],
+            "before": {
+              "actor_arena": "218b574fe157fc358671bd62c3162aa7bfc1c044d5069a5d161d701c42d7aaff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "218b574fe157fc358671bd62c3162aa7bfc1c044d5069a5d161d701c42d7aaff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "actor_arena": "a9adb4bce1557b71f2a64c75dffb4de47cc4f882c9844450d8178c90f9f78d84",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "a9adb4bce1557b71f2a64c75dffb4de47cc4f882c9844450d8178c90f9f78d84",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 3,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "wrapped_delta",
+            "stubbed": true,
+            "arguments": [
+              1048576,
+              1048576
+            ],
+            "before": {
+              "actor_arena": "218b574fe157fc358671bd62c3162aa7bfc1c044d5069a5d161d701c42d7aaff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "218b574fe157fc358671bd62c3162aa7bfc1c044d5069a5d161d701c42d7aaff",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "actor_arena": "a9adb4bce1557b71f2a64c75dffb4de47cc4f882c9844450d8178c90f9f78d84",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "a9adb4bce1557b71f2a64c75dffb4de47cc4f882c9844450d8178c90f9f78d84",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "actor_bounds_2a880",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              {
+                "stack_scratch_bytes": 12
+              },
+              2
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 0
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 2
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 4
+                },
+                "bytes": "0000"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 6
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 8
+                },
+                "bytes": "0a00"
+              },
+              {
+                "va": {
+                  "scratch_argument": 1,
+                  "offset": 10
+                },
+                "bytes": "0a00"
+              }
+            ],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "overlap_wrapped_bounds",
+            "stubbed": true,
+            "arguments": [
+              1342259336,
+              {
+                "stack_scratch_bytes": 12
+              }
+            ],
+            "scratch_inputs": {
+              "1": "0000000000000a000a000a00"
+            },
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 1,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_native_code_target_00266a0",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              1,
+              0
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_20250",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "LinkedSoundFx_6da0",
+            "stubbed": true,
+            "arguments": [
+              53727,
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24090",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "eng1_24120",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "remove_actor",
+            "stubbed": true,
+            "arguments": [
+              1342246912
+            ],
+            "before": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "9bec6c8de737771ae855ca98e83983da42f4453d1f0e6e315f40650d8b6f85a9",
+              "cluster_program_prefix": "2b1c3c22ef8c0636cc85df3fceec2703f713f143789be5365183a2a617d2c478",
+              "cluster_counters": "59da6467361640db0e1eed548d22bb4ede8b4d9f789c4fc41a9109473c5301e1",
+              "boss_globals": "86b93ff09371059165c71d07214b33ecf4ecbf1ba1241caa591501cb881b1f25",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": [
+          {
+            "call_index": 2,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          },
+          {
+            "call_index": 3,
+            "argument": 1,
+            "va": 1644199924,
+            "size": 12
+          }
+        ]
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor_arena": {
+          "original": [
+            {
+              "offset": 4098,
+              "before": "10",
+              "after": "14"
+            },
+            {
+              "offset": 4144,
+              "before": "02",
+              "after": "01"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4098,
+              "before": "10",
+              "after": "14"
+            },
+            {
+              "offset": 4144,
+              "before": "02",
+              "after": "01"
+            },
+            {
+              "offset": 4180,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "equal": true
+        },
+        "cluster_program_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "cluster_counters": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "01"
+            }
+          ],
+          "equal": true
+        },
+        "boss_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "frame_owner_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

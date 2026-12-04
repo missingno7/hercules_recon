@@ -1,0 +1,993 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "cmp1_masked_boss_24090",
+  "selector": "eng1.24090",
+  "scope": "Finite script-reader domain with a 0x2000-byte synthetic word buffer, separate cursor/start pointer cells at RVAs 0x6fcf4/0x6fcf8, and low/high cells at 0x6fe34/0x6fe38. Random-limit is a seeded recording hook. Cases exercise ordinary acceptance, opcode-zero bound loading, negative-op rewind, and random rejection with cursor restoration.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "5d041509acc313a01f6a1f822466cc0c227877fb",
+    "recovery_sha256": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+    "fixture_sha256": "6895bf5a3950da159bc05f9aa576baabef3d055a6221e6431d52ae412b2b5b67",
+    "harness_sha256": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+    "target": "assets/pc/HERCULES/ENG1.DLL",
+    "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng1/boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "src/eng1/actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "src/eng1/actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "src/eng1/cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    },
+    "input_sha256": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\fixtures\\boss_24090.json": "6895bf5a3950da159bc05f9aa576baabef3d055a6221e6431d52ae412b2b5b67",
+      "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\differential.py": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+      "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng1/boss_unit_24090.c",
+      "compiled_source": "src/eng1/boss_unit_24090.c",
+      "source_sha256": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "compiler": "vc5",
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\differential-i9so46t0\\unit-0.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c"
+      ],
+      "flags": [
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1"
+      ],
+      "object_sha256": "be4199eb059a036bfb4c44388d21ec3dfc0a33f589eaf7566dfdbe141580d9ae"
+    }
+  ],
+  "compiler_calls": 1,
+  "compiler_readonly": {},
+  "compiler_blocked_sections": [],
+  "compiler_clones": {},
+  "compiler_unbound_externals": {},
+  "compiler_mapped_code": {},
+  "functions": [
+    {
+      "id": "eng1.24090",
+      "status": "CODEGEN_SIMILAR",
+      "rva": "0x24090",
+      "size": 144,
+      "source": "src/eng1/boss_unit_24090.c",
+      "symbol": "_eng1_24090",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "48852a8d212a9ffe5ba28d808a8d50c20c2b227da902109fd9d0dfb72d0eb599",
+      "candidate_va": 1879048192,
+      "candidate_size": 144,
+      "candidate_sha256": "e7a87b61efc140cc57744d242f9607dbeb8a89a188f97f4831782ec68cca7e71"
+    }
+  ],
+  "regions": {
+    "script_prefix": {
+      "va": 1342242816,
+      "size": 8192,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "script_pointers": {
+      "va": 268893428,
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "script_random_bounds": {
+      "va": 268893748,
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_script_cursor_6fcf4": 268893428,
+    "_g_script_start_6fcf8": 268893432,
+    "_g_script_low_6fe34": 268893748,
+    "_g_script_high_6fe38": 268893752,
+    "_random_limit": 268616800
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "script_prefix",
+        "script_pointers",
+        "script_random_bounds"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268616800
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "script_a": 1342246912,
+    "script_b": 1342247424,
+    "script_prefix": 1342242816,
+    "script_pointers": 268893428,
+    "script_random_bounds": 268893748
+  },
+  "random_cases": [],
+  "instruction_limit": 100000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 4,
+  "passed": 4,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "24090/ordinary-op-accepted",
+      "entry": "eng1.24090",
+      "inputs": {
+        "name": "24090/ordinary-op-accepted",
+        "entry": "eng1.24090",
+        "args": [],
+        "returns": [
+          "eax:u32"
+        ],
+        "pop": 0,
+        "writes": {
+          "script_prefix": [
+            [
+              4096,
+              "u32",
+              7
+            ]
+          ],
+          "script_pointers": [
+            [
+              0,
+              "u32",
+              1342246912
+            ],
+            [
+              4,
+              "u32",
+              1342246912
+            ]
+          ],
+          "script_random_bounds": [
+            [
+              0,
+              "u32",
+              0
+            ],
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "script_prefix": "1889a315501c02dbdfb824ded42781585538ac3e243f3544ee93fa4790b6c278",
+        "script_pointers": "aa9fd555ccf35c6961063010fbaeebb5adb5d898e3799aea04b43621842128cc",
+        "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 7
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              0
+            ],
+            "before": {
+              "script_prefix": "1889a315501c02dbdfb824ded42781585538ac3e243f3544ee93fa4790b6c278",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "script_prefix": "1889a315501c02dbdfb824ded42781585538ac3e243f3544ee93fa4790b6c278",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 7
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              0
+            ],
+            "before": {
+              "script_prefix": "1889a315501c02dbdfb824ded42781585538ac3e243f3544ee93fa4790b6c278",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "script_prefix": "1889a315501c02dbdfb824ded42781585538ac3e243f3544ee93fa4790b6c278",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "script_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "script_pointers": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "equal": true
+        },
+        "script_random_bounds": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "24090/zero-op-loads-range",
+      "entry": "eng1.24090",
+      "inputs": {
+        "name": "24090/zero-op-loads-range",
+        "entry": "eng1.24090",
+        "args": [],
+        "returns": [
+          "eax:u32"
+        ],
+        "pop": 0,
+        "writes": {
+          "script_prefix": [
+            [
+              4096,
+              "u32",
+              0
+            ],
+            [
+              4100,
+              "u32",
+              2
+            ],
+            [
+              4104,
+              "u32",
+              4
+            ],
+            [
+              4108,
+              "u32",
+              9
+            ]
+          ],
+          "script_pointers": [
+            [
+              0,
+              "u32",
+              1342246912
+            ],
+            [
+              4,
+              "u32",
+              1342246912
+            ]
+          ],
+          "script_random_bounds": [
+            [
+              0,
+              "u32",
+              0
+            ],
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        },
+        "responses": {
+          "random_limit": [
+            {
+              "eax": 2
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "script_prefix": "912ddc77b561004a806f207a9111c06229e1f4d3cab1e3fba5152e6abe32b3c5",
+        "script_pointers": "aa9fd555ccf35c6961063010fbaeebb5adb5d898e3799aea04b43621842128cc",
+        "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 9
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "script_prefix": "912ddc77b561004a806f207a9111c06229e1f4d3cab1e3fba5152e6abe32b3c5",
+              "script_pointers": "c326c997a1873c997fdb6ab1c7f59d872553ca7c4e537fc38d4b14dc43c2eab8",
+              "script_random_bounds": "5821e0d4c400650dd06f099d465f0aa8d18a53da3f106272a1ab49035f253b04"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2
+            },
+            "after": {
+              "script_prefix": "912ddc77b561004a806f207a9111c06229e1f4d3cab1e3fba5152e6abe32b3c5",
+              "script_pointers": "c326c997a1873c997fdb6ab1c7f59d872553ca7c4e537fc38d4b14dc43c2eab8",
+              "script_random_bounds": "5821e0d4c400650dd06f099d465f0aa8d18a53da3f106272a1ab49035f253b04"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 9
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "script_prefix": "912ddc77b561004a806f207a9111c06229e1f4d3cab1e3fba5152e6abe32b3c5",
+              "script_pointers": "c326c997a1873c997fdb6ab1c7f59d872553ca7c4e537fc38d4b14dc43c2eab8",
+              "script_random_bounds": "5821e0d4c400650dd06f099d465f0aa8d18a53da3f106272a1ab49035f253b04"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 2
+            },
+            "after": {
+              "script_prefix": "912ddc77b561004a806f207a9111c06229e1f4d3cab1e3fba5152e6abe32b3c5",
+              "script_pointers": "c326c997a1873c997fdb6ab1c7f59d872553ca7c4e537fc38d4b14dc43c2eab8",
+              "script_random_bounds": "5821e0d4c400650dd06f099d465f0aa8d18a53da3f106272a1ab49035f253b04"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "script_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "script_pointers": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "10"
+            }
+          ],
+          "equal": true
+        },
+        "script_random_bounds": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 4,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 4,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "24090/negative-op-rewinds-to-start",
+      "entry": "eng1.24090",
+      "inputs": {
+        "name": "24090/negative-op-rewinds-to-start",
+        "entry": "eng1.24090",
+        "args": [],
+        "returns": [
+          "eax:u32"
+        ],
+        "pop": 0,
+        "writes": {
+          "script_prefix": [
+            [
+              4096,
+              "u32",
+              4294967295
+            ],
+            [
+              4608,
+              "u32",
+              8
+            ]
+          ],
+          "script_pointers": [
+            [
+              0,
+              "u32",
+              1342246912
+            ],
+            [
+              4,
+              "u32",
+              1342247424
+            ]
+          ],
+          "script_random_bounds": [
+            [
+              0,
+              "u32",
+              0
+            ],
+            [
+              4,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "script_prefix": "4e42986d73c0a30b10fdd569d450f734ab64cacff0aa534c44c4d6b2d0b963bc",
+        "script_pointers": "b292ca857047127de83eb2e9951a1a4001f13bca44515f264a898f20e4d21052",
+        "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 8
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              0
+            ],
+            "before": {
+              "script_prefix": "4e42986d73c0a30b10fdd569d450f734ab64cacff0aa534c44c4d6b2d0b963bc",
+              "script_pointers": "0adf3cebffc41319f4f8860f7c051fc552a105e03484a4213293b639853296b9",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "script_prefix": "4e42986d73c0a30b10fdd569d450f734ab64cacff0aa534c44c4d6b2d0b963bc",
+              "script_pointers": "0adf3cebffc41319f4f8860f7c051fc552a105e03484a4213293b639853296b9",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 8
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              0
+            ],
+            "before": {
+              "script_prefix": "4e42986d73c0a30b10fdd569d450f734ab64cacff0aa534c44c4d6b2d0b963bc",
+              "script_pointers": "0adf3cebffc41319f4f8860f7c051fc552a105e03484a4213293b639853296b9",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "script_prefix": "4e42986d73c0a30b10fdd569d450f734ab64cacff0aa534c44c4d6b2d0b963bc",
+              "script_pointers": "0adf3cebffc41319f4f8860f7c051fc552a105e03484a4213293b639853296b9",
+              "script_random_bounds": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "script_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "script_pointers": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "0010",
+              "after": "0412"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "0010",
+              "after": "0412"
+            }
+          ],
+          "equal": true
+        },
+        "script_random_bounds": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "24090/random-range-rejects-and-restores-cursor",
+      "entry": "eng1.24090",
+      "inputs": {
+        "name": "24090/random-range-rejects-and-restores-cursor",
+        "entry": "eng1.24090",
+        "args": [],
+        "returns": [
+          "eax:u32"
+        ],
+        "pop": 0,
+        "writes": {
+          "script_prefix": [
+            [
+              4096,
+              "u32",
+              9
+            ]
+          ],
+          "script_pointers": [
+            [
+              0,
+              "u32",
+              1342246912
+            ],
+            [
+              4,
+              "u32",
+              1342246912
+            ]
+          ],
+          "script_random_bounds": [
+            [
+              0,
+              "u32",
+              10
+            ],
+            [
+              4,
+              "u32",
+              20
+            ]
+          ]
+        },
+        "responses": {
+          "random_limit": [
+            {
+              "eax": 9
+            }
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "script_prefix": "b5536897b6897f96c278763d930802a3792c444a929f818e3bba6158922f171e",
+        "script_pointers": "aa9fd555ccf35c6961063010fbaeebb5adb5d898e3799aea04b43621842128cc",
+        "script_random_bounds": "0d9330506fd1d6da3fbc3a5b83eb6dd05f86bdad7ce710c0fae1d68955f03fb4"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              20
+            ],
+            "before": {
+              "script_prefix": "b5536897b6897f96c278763d930802a3792c444a929f818e3bba6158922f171e",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "0d9330506fd1d6da3fbc3a5b83eb6dd05f86bdad7ce710c0fae1d68955f03fb4"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 9
+            },
+            "after": {
+              "script_prefix": "b5536897b6897f96c278763d930802a3792c444a929f818e3bba6158922f171e",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "0d9330506fd1d6da3fbc3a5b83eb6dd05f86bdad7ce710c0fae1d68955f03fb4"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {
+          "eax:u32": 0
+        },
+        "calls": [
+          {
+            "callee": "random_limit",
+            "stubbed": true,
+            "arguments": [
+              20
+            ],
+            "before": {
+              "script_prefix": "b5536897b6897f96c278763d930802a3792c444a929f818e3bba6158922f171e",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "0d9330506fd1d6da3fbc3a5b83eb6dd05f86bdad7ce710c0fae1d68955f03fb4"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 9
+            },
+            "after": {
+              "script_prefix": "b5536897b6897f96c278763d930802a3792c444a929f818e3bba6158922f171e",
+              "script_pointers": "4c4370c184ca9e325ad7490023dd073a70cb0f3e10db44167cbf4451369466a7",
+              "script_random_bounds": "0d9330506fd1d6da3fbc3a5b83eb6dd05f86bdad7ce710c0fae1d68955f03fb4"
+            },
+            "response_index": 0
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "script_prefix": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "script_pointers": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "script_random_bounds": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,890 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "cmp1_masked_boss_023a50",
+  "selector": "eng1.native_code_target_023a50",
+  "scope": "Finite domain with three 0x134-byte cluster records, the frame-owner pointer at RVA 0x72860, a synthetic boss counter at 0x6fde8, and a one-cell program identity at 0x58d98. Spawn is a seeded recording hook. Cases cover both owner-x orderings, the high-word velocity range branch, and null/non-null child mutation.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "5d041509acc313a01f6a1f822466cc0c227877fb",
+    "recovery_sha256": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+    "fixture_sha256": "10bc45961e0776e0e08edabd5165353789c15c622b69a3e651c5be916bf6bebb",
+    "harness_sha256": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+    "target": "assets/pc/HERCULES/ENG1.DLL",
+    "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "toolchain": "msvc5_rtm",
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/eng1/boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "src/eng1/actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "src/eng1/actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "src/eng1/cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "toolchain/include/stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    },
+    "input_sha256": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\fixtures\\boss_023a50.json": "10bc45961e0776e0e08edabd5165353789c15c622b69a3e651c5be916bf6bebb",
+      "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\scripts\\differential.py": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+      "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\cluster_view.h": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/eng1/boss_unit_24090.c",
+      "compiled_source": "src/eng1/boss_unit_24090.c",
+      "source_sha256": "4306827b8a896ade76e2edb2383658435dd5fc45fd988bfea44989056478d80a",
+      "compiler": "vc5",
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\work\\cmp1-05\\evidence\\order2\\differential-3z2ubdsb\\unit-0.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1\\boss_unit_24090.c"
+      ],
+      "flags": [
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk05\\wt\\src\\eng1"
+      ],
+      "object_sha256": "cf8acde52483ed872edbe3b5799539de5e54f15a2c2eab964fb68c21aa0a2892"
+    }
+  ],
+  "compiler_calls": 1,
+  "compiler_readonly": {},
+  "compiler_blocked_sections": [],
+  "compiler_clones": {},
+  "compiler_unbound_externals": {},
+  "compiler_mapped_code": {},
+  "functions": [
+    {
+      "id": "eng1.native_code_target_023a50",
+      "status": "CODEGEN_SIMILAR",
+      "rva": "0x23a50",
+      "size": 224,
+      "source": "src/eng1/boss_unit_24090.c",
+      "symbol": "_eng1_native_code_target_023a50",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "a28e77cd13e017786bfd11968559e614c09fd284e3d1d81ec8af5911a30ac344",
+      "candidate_va": 1879048192,
+      "candidate_size": 224,
+      "candidate_sha256": "e53fdd1c44cd6f65584b3bbfe4d2f6125bc8c5b07f4276caf9b7111e1f2664e9"
+    }
+  ],
+  "regions": {
+    "actor_arena": {
+      "va": 1342242816,
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "frame_owner_pointer": {
+      "va": 268904544,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342251008
+        ]
+      ]
+    },
+    "cluster_boss_count": {
+      "va": 268893672,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          2
+        ]
+      ]
+    },
+    "cluster_program_58d98": {
+      "va": 268799384,
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "writable": false,
+      "trace_writes": false,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "bindings": {
+    "_g_frame_owner_72860": 268904544,
+    "_g_cluster_program_58d98": 268799384,
+    "_g_cluster_bosses_6fde8": 268893672,
+    "_action_spawn_27d40": 268598592
+  },
+  "stubs": {
+    "action_spawn_27d40": {
+      "rva": "0x27d40",
+      "symbols": [
+        "_action_spawn_27d40"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "frame_owner_pointer",
+        "cluster_boss_count",
+        "cluster_program_58d98"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      },
+      "resolved_va": 268598592
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "actor": 1342246912,
+    "owner": 1342251008,
+    "child": 1342255104,
+    "actor_arena": 1342242816,
+    "frame_owner_pointer": 268904544,
+    "cluster_boss_count": 268893672,
+    "cluster_program_58d98": 268799384
+  },
+  "random_cases": [],
+  "instruction_limit": 100000,
+  "observation_budget_bytes_per_side": 4194304,
+  "cases_run": 2,
+  "passed": 2,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "23a50/no-child-owner-left",
+      "entry": "eng1.native_code_target_023a50",
+      "inputs": {
+        "name": "23a50/no-child-owner-left",
+        "entry": "eng1.native_code_target_023a50",
+        "args": [
+          "$actor"
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "actor_arena": [
+            [
+              4096,
+              "u32",
+              1048576
+            ],
+            [
+              8192,
+              "u32",
+              2097152
+            ],
+            [
+              8200,
+              "u32",
+              3145728
+            ],
+            [
+              8360,
+              "u32",
+              0
+            ],
+            [
+              4192,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1342246912
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor_arena": "634f336489a82a56a1e9b33a698d1054df4758bab8ce7c323dd1179daec3a0cc",
+        "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+        "cluster_boss_count": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+        "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "action_spawn_27d40",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              41006
+            ],
+            "before": {
+              "actor_arena": "1ddab0c278d7c2ef48c7e0ebfb30d870fb283a537f4dbc38a24dc14c93ae4d69",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "1ddab0c278d7c2ef48c7e0ebfb30d870fb283a537f4dbc38a24dc14c93ae4d69",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "action_spawn_27d40",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              41006
+            ],
+            "before": {
+              "actor_arena": "1ddab0c278d7c2ef48c7e0ebfb30d870fb283a537f4dbc38a24dc14c93ae4d69",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "1ddab0c278d7c2ef48c7e0ebfb30d870fb283a537f4dbc38a24dc14c93ae4d69",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor_arena": {
+          "original": [
+            {
+              "offset": 4106,
+              "before": "00",
+              "after": "30"
+            },
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4156,
+              "before": "00",
+              "after": "5a"
+            },
+            {
+              "offset": 4176,
+              "before": "0000",
+              "after": "0202"
+            },
+            {
+              "offset": 4183,
+              "before": "00",
+              "after": "80"
+            },
+            {
+              "offset": 4196,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 4244,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4332,
+              "before": "00",
+              "after": "32"
+            },
+            {
+              "offset": 4334,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 4364,
+              "before": "00000000",
+              "after": "988d0510"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4106,
+              "before": "00",
+              "after": "30"
+            },
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4156,
+              "before": "00",
+              "after": "5a"
+            },
+            {
+              "offset": 4176,
+              "before": "0000",
+              "after": "0202"
+            },
+            {
+              "offset": 4183,
+              "before": "00",
+              "after": "80"
+            },
+            {
+              "offset": 4196,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 4244,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4332,
+              "before": "00",
+              "after": "32"
+            },
+            {
+              "offset": 4334,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 4364,
+              "before": "00000000",
+              "after": "988d0510"
+            }
+          ],
+          "equal": true
+        },
+        "frame_owner_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "cluster_boss_count": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "03"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "03"
+            }
+          ],
+          "equal": true
+        },
+        "cluster_program_58d98": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "23a50/child-mutation-and-high-velocity",
+      "entry": "eng1.native_code_target_023a50",
+      "inputs": {
+        "name": "23a50/child-mutation-and-high-velocity",
+        "entry": "eng1.native_code_target_023a50",
+        "args": [
+          "$actor"
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "actor_arena": [
+            [
+              4096,
+              "u32",
+              3145728
+            ],
+            [
+              8192,
+              "u32",
+              1048576
+            ],
+            [
+              8200,
+              "u32",
+              4194304
+            ],
+            [
+              8360,
+              "u32",
+              65536
+            ],
+            [
+              4192,
+              "u32",
+              1342255104
+            ],
+            [
+              12372,
+              "u32",
+              16
+            ],
+            [
+              12368,
+              "u32",
+              32
+            ],
+            [
+              12362,
+              "u16",
+              1
+            ],
+            [
+              12340,
+              "u16",
+              2
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1342246912
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "actor_arena": "b7d51b2a503e0873965ee17f64a6315be7a94254dab0236c3f350678a443a559",
+        "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+        "cluster_boss_count": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+        "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "action_spawn_27d40",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              41006
+            ],
+            "before": {
+              "actor_arena": "32f984ab6a17a55d472ae165776e01a52ade25c037b0cc569710d20217829149",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "32f984ab6a17a55d472ae165776e01a52ade25c037b0cc569710d20217829149",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "action_spawn_27d40",
+            "stubbed": true,
+            "arguments": [
+              1342246912,
+              41006
+            ],
+            "before": {
+              "actor_arena": "32f984ab6a17a55d472ae165776e01a52ade25c037b0cc569710d20217829149",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 3735928559,
+              "edx": 3405691582
+            },
+            "after": {
+              "actor_arena": "32f984ab6a17a55d472ae165776e01a52ade25c037b0cc569710d20217829149",
+              "frame_owner_pointer": "22105fc05a088a5964003b260ca85c55118d8e7b203e024ead697991c0e08996",
+              "cluster_boss_count": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178",
+              "cluster_program_58d98": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "actor_arena": {
+          "original": [
+            {
+              "offset": 4106,
+              "before": "00",
+              "after": "40"
+            },
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4156,
+              "before": "00",
+              "after": "64"
+            },
+            {
+              "offset": 4176,
+              "before": "0000",
+              "after": "0202"
+            },
+            {
+              "offset": 4183,
+              "before": "00",
+              "after": "80"
+            },
+            {
+              "offset": 4196,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 4332,
+              "before": "00",
+              "after": "32"
+            },
+            {
+              "offset": 4334,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 4364,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 12340,
+              "before": "02",
+              "after": "9f"
+            },
+            {
+              "offset": 12362,
+              "before": "01",
+              "after": "80"
+            },
+            {
+              "offset": 12368,
+              "before": "20",
+              "after": "00"
+            },
+            {
+              "offset": 12372,
+              "before": "1000",
+              "after": "1506"
+            },
+            {
+              "offset": 12375,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 4106,
+              "before": "00",
+              "after": "40"
+            },
+            {
+              "offset": 4138,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 4156,
+              "before": "00",
+              "after": "64"
+            },
+            {
+              "offset": 4176,
+              "before": "0000",
+              "after": "0202"
+            },
+            {
+              "offset": 4183,
+              "before": "00",
+              "after": "80"
+            },
+            {
+              "offset": 4196,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 4332,
+              "before": "00",
+              "after": "32"
+            },
+            {
+              "offset": 4334,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 4364,
+              "before": "00000000",
+              "after": "988d0510"
+            },
+            {
+              "offset": 12340,
+              "before": "02",
+              "after": "9f"
+            },
+            {
+              "offset": 12362,
+              "before": "01",
+              "after": "80"
+            },
+            {
+              "offset": 12368,
+              "before": "20",
+              "after": "00"
+            },
+            {
+              "offset": 12372,
+              "before": "1000",
+              "after": "1506"
+            },
+            {
+              "offset": 12375,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "equal": true
+        },
+        "frame_owner_pointer": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "cluster_boss_count": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "03"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "02",
+              "after": "03"
+            }
+          ],
+          "equal": true
+        },
+        "cluster_program_58d98": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ]
+}

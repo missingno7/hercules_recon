@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_boss_023a50",
+  "scope": "Finite domain with three 0x134-byte cluster records, the frame-owner pointer at RVA 0x72860, a synthetic boss counter at 0x6fde8, and a one-cell program identity at 0x58d98. Spawn is a seeded recording hook. Cases cover both owner-x orderings, the high-word velocity range branch, and null/non-null child mutation.",
+  "functions": [
+    "eng1.native_code_target_023a50"
+  ],
+  "regions": [
+    {
+      "name": "actor_arena",
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "frame_owner_pointer",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342251008
+        ]
+      ],
+      "rva": "0x72860"
+    },
+    {
+      "name": "cluster_boss_count",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          2
+        ]
+      ],
+      "rva": "0x6fde8"
+    },
+    {
+      "name": "cluster_program_58d98",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": false,
+      "writes": [],
+      "rva": "0x58d98"
+    }
+  ],
+  "bindings": {
+    "_g_frame_owner_72860": "0x10072860",
+    "_g_cluster_program_58d98": "0x10058d98",
+    "_g_cluster_bosses_6fde8": "0x1006fde8"
+  },
+  "stubs": {
+    "action_spawn_27d40": {
+      "rva": "0x27d40",
+      "symbols": [
+        "_action_spawn_27d40"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "frame_owner_pointer",
+        "cluster_boss_count",
+        "cluster_program_58d98"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "23a50/no-child-owner-left",
+      "entry": "eng1.native_code_target_023a50",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            1048576
+          ],
+          [
+            8192,
+            "u32",
+            2097152
+          ],
+          [
+            8200,
+            "u32",
+            3145728
+          ],
+          [
+            8360,
+            "u32",
+            0
+          ],
+          [
+            4192,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "23a50/child-mutation-and-high-velocity",
+      "entry": "eng1.native_code_target_023a50",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4096,
+            "u32",
+            3145728
+          ],
+          [
+            8192,
+            "u32",
+            1048576
+          ],
+          [
+            8200,
+            "u32",
+            4194304
+          ],
+          [
+            8360,
+            "u32",
+            65536
+          ],
+          [
+            4192,
+            "u32",
+            1342255104
+          ],
+          [
+            12372,
+            "u32",
+            16
+          ],
+          [
+            12368,
+            "u32",
+            32
+          ],
+          [
+            12362,
+            "u16",
+            1
+          ],
+          [
+            12340,
+            "u16",
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "actor": 1342246912,
+    "owner": 1342251008,
+    "child": 1342255104
+  },
+  "instruction_limit": 100000
+}

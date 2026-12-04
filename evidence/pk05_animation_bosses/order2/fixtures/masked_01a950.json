@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_masked_01a950",
+  "scope": "Finite 0x8000-byte synthetic actor/entry arena with a four-record, 16-byte entry prefix. Word-stream interpretation and release are recording hooks. Cases cover four alternating sprite assignments and the null-entry release path.",
+  "functions": [
+    "eng1.native_code_target_01a950"
+  ],
+  "regions": [
+    {
+      "name": "actor_arena",
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "setup_globals",
+      "size": 384,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342246912
+        ],
+        [
+          332,
+          "u32",
+          1342251008
+        ],
+        [
+          8,
+          "u32",
+          1342246912
+        ],
+        [
+          8,
+          "u32",
+          1342246912
+        ],
+        [
+          356,
+          "u32",
+          1342251008
+        ]
+      ],
+      "rva": "0x72018"
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "eng1_interpret_word_stream": {
+      "rva": "0x28820",
+      "symbols": [
+        "_eng1_interpret_word_stream"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "release_actor": {
+      "rva": "0x27e20",
+      "symbols": [
+        "_release_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "1a950/write-four-entry-sprites",
+      "entry": "eng1.native_code_target_01a950",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4188,
+            "u32",
+            1342255104
+          ],
+          [
+            4148,
+            "u16",
+            9
+          ],
+          [
+            4150,
+            "u16",
+            4
+          ],
+          [
+            12294,
+            "u16",
+            256
+          ],
+          [
+            12310,
+            "u16",
+            257
+          ],
+          [
+            12326,
+            "u16",
+            258
+          ],
+          [
+            12342,
+            "u16",
+            259
+          ]
+        ]
+      }
+    },
+    {
+      "name": "1a950/release-null-entry-list",
+      "entry": "eng1.native_code_target_01a950",
+      "args": [
+        "$actor"
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4188,
+            "u32",
+            0
+          ],
+          [
+            4148,
+            "u16",
+            0
+          ],
+          [
+            4150,
+            "u16",
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "actor": 1342246912,
+    "entries": 1342255104
+  },
+  "instruction_limit": 100000
+}

@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_boss_24090",
+  "scope": "Finite script-reader domain with a 0x2000-byte synthetic word buffer, separate cursor/start pointer cells at RVAs 0x6fcf4/0x6fcf8, and low/high cells at 0x6fe34/0x6fe38. Random-limit is a seeded recording hook. Cases exercise ordinary acceptance, opcode-zero bound loading, negative-op rewind, and random rejection with cursor restoration.",
+  "functions": [
+    "eng1.24090"
+  ],
+  "regions": [
+    {
+      "name": "script_prefix",
+      "size": 8192,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "script_pointers",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "rva": "0x6fcf4"
+    },
+    {
+      "name": "script_random_bounds",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "rva": "0x6fe34"
+    }
+  ],
+  "bindings": {
+    "_g_script_cursor_6fcf4": "0x1006fcf4",
+    "_g_script_start_6fcf8": "0x1006fcf8",
+    "_g_script_low_6fe34": "0x1006fe34",
+    "_g_script_high_6fe38": "0x1006fe38"
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "script_prefix",
+        "script_pointers",
+        "script_random_bounds"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "24090/ordinary-op-accepted",
+      "entry": "eng1.24090",
+      "args": [],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "script_prefix": [
+          [
+            4096,
+            "u32",
+            7
+          ]
+        ],
+        "script_pointers": [
+          [
+            0,
+            "u32",
+            1342246912
+          ],
+          [
+            4,
+            "u32",
+            1342246912
+          ]
+        ],
+        "script_random_bounds": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "24090/zero-op-loads-range",
+      "entry": "eng1.24090",
+      "args": [],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "script_prefix": [
+          [
+            4096,
+            "u32",
+            0
+          ],
+          [
+            4100,
+            "u32",
+            2
+          ],
+          [
+            4104,
+            "u32",
+            4
+          ],
+          [
+            4108,
+            "u32",
+            9
+          ]
+        ],
+        "script_pointers": [
+          [
+            0,
+            "u32",
+            1342246912
+          ],
+          [
+            4,
+            "u32",
+            1342246912
+          ]
+        ],
+        "script_random_bounds": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "24090/negative-op-rewinds-to-start",
+      "entry": "eng1.24090",
+      "args": [],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "script_prefix": [
+          [
+            4096,
+            "u32",
+            4294967295
+          ],
+          [
+            4608,
+            "u32",
+            8
+          ]
+        ],
+        "script_pointers": [
+          [
+            0,
+            "u32",
+            1342246912
+          ],
+          [
+            4,
+            "u32",
+            1342247424
+          ]
+        ],
+        "script_random_bounds": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "24090/random-range-rejects-and-restores-cursor",
+      "entry": "eng1.24090",
+      "args": [],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "script_prefix": [
+          [
+            4096,
+            "u32",
+            9
+          ]
+        ],
+        "script_pointers": [
+          [
+            0,
+            "u32",
+            1342246912
+          ],
+          [
+            4,
+            "u32",
+            1342246912
+          ]
+        ],
+        "script_random_bounds": [
+          [
+            0,
+            "u32",
+            10
+          ],
+          [
+            4,
+            "u32",
+            20
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 9
+          }
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "script_a": 1342246912,
+    "script_b": 1342247424
+  },
+  "instruction_limit": 100000
+}

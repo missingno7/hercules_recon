@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "family": "cmp1_masked_masked_001a3e0",
+  "scope": "Finite one-actor domain with a pointer cell at RVA 0x72020. Initialization and 0x1a440 are recording hooks. Cases cover state zero and nonzero; the callee bodies are separately owned.",
+  "functions": [
+    "eng1.native_code_target_001a3e0"
+  ],
+  "regions": [
+    {
+      "name": "actor_arena",
+      "size": 32768,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [],
+      "va": "0x50010000"
+    },
+    {
+      "name": "setup_globals",
+      "size": 384,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342246912
+        ],
+        [
+          332,
+          "u32",
+          1342251008
+        ],
+        [
+          8,
+          "u32",
+          1342246912
+        ]
+      ],
+      "rva": "0x72018"
+    }
+  ],
+  "bindings": {
+    "_g_eng1_setup_pointer_72020": "0x10072020"
+  },
+  "stubs": {
+    "initialize_middle_actor": {
+      "rva": "0x27a50",
+      "symbols": [
+        "_initialize_middle_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    },
+    "eng1_native_code_target_01a440": {
+      "rva": "0x1a440",
+      "symbols": [
+        "_eng1_native_code_target_01a440"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "actor_arena",
+        "setup_globals"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "ecx": 3735928559,
+        "edx": 3405691582
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "1a3e0/initialize-state-zero",
+      "entry": "eng1.native_code_target_001a3e0",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4142,
+            "u16",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "1a3e0/reuse-nonzero-state",
+      "entry": "eng1.native_code_target_001a3e0",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "actor_arena": [
+          [
+            4142,
+            "u16",
+            16385
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "constants": {
+    "actor": 1342246912
+  },
+  "instruction_limit": 100000
+}

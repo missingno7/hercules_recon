@@ -1,0 +1,21 @@
+{
+  "schema": "cmp1.packet.tooling_diagnostics.v1",
+  "triple_frame_listing": {
+    "result": "funcdiff --frame fails during frame binding",
+    "reason": "ValueError: overlapping listing bytes",
+    "effect": "No behavior fixture was blocked; the native/source differential harness ran the configured extent directly."
+  },
+  "conservative_fixture_gen": {
+    "result": "Earlier no-compile triple generator attempt exited without a receipt after approximately 89 seconds.",
+    "effect": "Replaced by the explicit finite-domain triple fixture consumed by scripts/differential.py."
+  },
+  "modern_stock_inlining": {
+    "result": "Stock modern MSVC /O2 replay passed 14/15 cases; select_frame was inlined, so the source side did not enter the external recording hook.",
+    "counterexample": false,
+    "resolution": "A fixture-only __declspec(noinline) on the select_frame declaration retained the call boundary; the same pinned modern MSVC then passed 15/15. The helper body and canonical source are unchanged.",
+    "canonical_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+    "fixture_override_sha256": "1aadd71fd67644a1673319bbc35a9a3e08ea04134fbc7ff5ed089c4a927c85e8"
+  },
+  "source_changes": [],
+  "recovery_changes": []
+}
