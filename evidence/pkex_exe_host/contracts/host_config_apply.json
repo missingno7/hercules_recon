@@ -1,0 +1,226 @@
+{
+  "scope": "Host configuration apply under a finite synthetic state: mode 0x3fff, startup guard 1, config byte 0x0c = 1, config DWORD 0x18 = 3. Recording hooks replay source-backed side effects of audio_native_fdd0 and the two context setters. No configuration layout ownership or untested state claims.",
+  "data_providers": [
+    {
+      "name": "fixture_registry_config_prefix",
+      "rva": "0x79e858",
+      "type": "u8",
+      "count": 72,
+      "symbols": [
+        "_g_registry_config"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          16,
+          "u32",
+          16383
+        ],
+        [
+          24,
+          "u32",
+          3
+        ],
+        [
+          12,
+          "u8",
+          1
+        ]
+      ],
+      "domain": "72-byte fixture-only prefix used by the existing host-config contract; no recovered capacity claim."
+    },
+    {
+      "name": "fixture_startup_guard_prefix",
+      "rva": "0x51c450",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_startup_apply_guard_rva_51c450"
+      ],
+      "initial": {
+        "fill": 1
+      },
+      "domain": "One fixture DWORD gate at the observed native reference; no ownership claim."
+    },
+    {
+      "name": "fixture_audio_gain_left",
+      "rva": "0x79e438",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_exe_79e438"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One synthetic gain word touched by the recorded audio helper."
+    },
+    {
+      "name": "fixture_audio_gain_right",
+      "rva": "0x79e43c",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_exe_79e43c"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One synthetic gain word touched by the recorded audio helper."
+    },
+    {
+      "name": "fixture_host_interface_pointer_prefix",
+      "rva": "0x361b8",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_host_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x361b8"
+      },
+      "domain": "Two original-backed interface pointer cells; no full structure or capacity claim."
+    },
+    {
+      "name": "fixture_context_backing_prefix",
+      "va": "0x615c98",
+      "type": "u8",
+      "count": 15,
+      "symbols": [
+        "__fixture_context_backing_prefix"
+      ],
+      "initial": {
+        "pe_rva": "0x215c98"
+      },
+      "domain": "15-byte writable fixture backing at the original interface context pointer, sufficient for recorded writes at offsets 0x0b, 0x0c and 0x0e only."
+    }
+  ],
+  "recording_hooks": {
+    "audio_native_fdd0": {
+      "rva": "0xfdd0",
+      "symbols": [
+        "_audio_native_fdd0"
+      ],
+      "args": [
+        "u16",
+        "u16"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "writes": [
+            [
+              "$fixture_audio_gain_left",
+              0,
+              "u16",
+              16383
+            ],
+            [
+              "$fixture_audio_gain_right",
+              0,
+              "u16",
+              16383
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "writes": [
+          [
+            "$fixture_audio_gain_left",
+            0,
+            "u16",
+            16383
+          ],
+          [
+            "$fixture_audio_gain_right",
+            0,
+            "u16",
+            16383
+          ]
+        ]
+      },
+      "domain": "Source-backed helper behavior for arguments 0x3fff/0x3fff: store each low 16-bit argument at its corresponding gain global; no audio backend behavior modeled."
+    },
+    "context_mode_setter_1fb0": {
+      "rva": "0x1fb0",
+      "symbols": [
+        "_cleanup_native_1fb0"
+      ],
+      "args": [
+        "u8"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "writes": [
+            [
+              "$fixture_context_backing_prefix",
+              11,
+              "u8",
+              3
+            ],
+            [
+              "$fixture_context_backing_prefix",
+              12,
+              "u8",
+              3
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "writes": [
+          [
+            "$fixture_context_backing_prefix",
+            11,
+            "u8",
+            3
+          ],
+          [
+            "$fixture_context_backing_prefix",
+            12,
+            "u8",
+            3
+          ]
+        ]
+      },
+      "domain": "Source-backed setter behavior with the declared config DWORD 3: write its low byte to context offsets 0x0b and 0x0c."
+    },
+    "context_flag_setter_1fd0": {
+      "rva": "0x1fd0",
+      "symbols": [
+        "_cleanup_native_1fd0"
+      ],
+      "args": [
+        "u8"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "writes": [
+            [
+              "$fixture_context_backing_prefix",
+              14,
+              "u8",
+              1
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "writes": [
+          [
+            "$fixture_context_backing_prefix",
+            14,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "domain": "Source-backed setter behavior with config byte 0x0c equal to 1: write that byte to context offset 0x0e."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "pkex-first-party-scope-exclusion-proposal-v1",
+  "base_head": "35e54475c31a8cc4a5d887fe462860e23cc208ad",
+  "packet": "cmp1-21",
+  "proposal_only": true,
+  "oracle": {
+    "path": "D:\\Prog\\hercules_recon\\work\\discs\\pc_install\\HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d"
+  },
+  "evidence_path": "evidence/pkex_exe_host/native_startup_unowned.json",
+  "proposals": [
+    {
+      "id": "EXE:10a20",
+      "rva": "0x10a20",
+      "extent": 16,
+      "bytes_hex": "ff254856ba00ff255056ba00cccccccc",
+      "bytes_sha256": "12596d40d0709b5eb7b1703b73d4791bcfcb31554c198508026c021b68fc941e",
+      "observed_role": "Two indirect-jump import thunks through the DirectDrawCreate and DirectSoundCreate IAT cells.",
+      "proposed_disposition": "Exclude from first-party game-source reconstruction; retain as linker/import contribution evidence.",
+      "integrator_action": "Review whether completion should represent this as non-source linker/import output; do not add a guessed body or edit shared registries from this lane."
+    },
+    {
+      "id": "EXE:10a30",
+      "rva": "0x10a30",
+      "extent": 16,
+      "bytes_hex": "e8cb1600008b4c2404894814c3909090",
+      "bytes_sha256": "a51ab048ed7ab4f9fb5fd70fd131d018ae62332e24a2deafa14ef4733b053c6b",
+      "observed_role": "CRT per-thread seed-state helper: calls mapped __getptd and stores the argument at thread offset 0x14 beside mapped CRT _rand.",
+      "proposed_disposition": "Exclude from first-party game-source reconstruction pending exact CRT archive-member/source identity.",
+      "integrator_action": "Resolve runtime-library ownership; do not add a guessed game-source body or edit shared registries from this lane."
+    }
+  ],
+  "shared_registry_edits": [],
+  "first_blocker": "Integrator review of the proposed non-source ownership for the two thunks is required before shared completion metadata changes."
+}

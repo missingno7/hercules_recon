@@ -1,0 +1,629 @@
+{
+  "schema": 1,
+  "family": "exe_host_setup_slots_reset_a1a0",
+  "scope": "Finite host setup reset case using the existing fixture prefixes for one setup flag, 16 file-handle DWORDs, and count. The canonical source uses memset only in the flag-set branch; this boundary models the modern compiler's compiler-generated i386 memset contract from the pinned CRT source.",
+  "functions": [
+    "exe.host_setup_slots_reset_a1a0"
+  ],
+  "regions": [
+    {
+      "name": "global_g_host_setup_slots_first_3744c",
+      "rva": "0x3744c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x3744c"
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_public_file_handles",
+      "rva": "0x56e640",
+      "size": 64,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_public_file_count",
+      "rva": "0x56e638",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_host_setup_slots_first_3744c": "$global_g_host_setup_slots_first_3744c",
+    "_g_public_file_handles": "$global_g_public_file_handles",
+    "_g_public_file_count": "$global_g_public_file_count"
+  },
+  "stubs": {
+    "modern_i386_memset": {
+      "va": "0x63000000",
+      "symbols": [
+        "_memset"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "compiler_runtime": "msvc_memset"
+    },
+    "virtual_file_close": {
+      "rva": "0xa350",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_virtual_file_close"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 1142286780
+        },
+        {
+          "eax": 4013910842
+        },
+        {
+          "eax": 10420215
+        },
+        {
+          "eax": 2624821971
+        },
+        {
+          "eax": 2374804001
+        },
+        {
+          "eax": 333811461
+        },
+        {
+          "eax": 1314656260
+        },
+        {
+          "eax": 60573447
+        },
+        {
+          "eax": 3006550529
+        },
+        {
+          "eax": 3834819415
+        },
+        {
+          "eax": 2418818594
+        },
+        {
+          "eax": 3517504598
+        },
+        {
+          "eax": 3311060644
+        },
+        {
+          "eax": 50293661
+        },
+        {
+          "eax": 1975627624
+        },
+        {
+          "eax": 3746032829
+        },
+        {
+          "eax": 2456536721
+        },
+        {
+          "eax": 3333936439
+        },
+        {
+          "eax": 3227785097
+        },
+        {
+          "eax": 2249716100
+        },
+        {
+          "eax": 486552811
+        },
+        {
+          "eax": 3022190492
+        },
+        {
+          "eax": 1984787589
+        },
+        {
+          "eax": 3279760549
+        },
+        {
+          "eax": 2201611495
+        },
+        {
+          "eax": 694565242
+        },
+        {
+          "eax": 252194528
+        },
+        {
+          "eax": 3922873079
+        },
+        {
+          "eax": 3671286932
+        },
+        {
+          "eax": 3170140071
+        },
+        {
+          "eax": 3430045823
+        },
+        {
+          "eax": 319535098
+        }
+      ],
+      "default": {
+        "eax": 319535098
+      }
+    }
+  },
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "exe.host_setup_slots_reset_a1a0",
+      "args": [],
+      "vars": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "callee_return_sequence",
+      "subject": "modern_i386_memset",
+      "declared_type": null,
+      "reason": "No source declaration supplied the callee return type.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "exe.host_setup_slots_reset_a1a0",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+    "prototype": {
+      "id": "exe.host_setup_slots_reset_a1a0",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/pc/host_setup.c",
+      "symbol": "_host_setup_slots_reset_a1a0",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0xa1a0",
+      "size": 112,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl host_setup_slots_reset_a1a0(void)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_host_setup_slots_first_3744c",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_public_file_handles",
+        "offset": 19,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_setup_slots_first_3744c",
+        "offset": 25,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_public_file_count",
+        "offset": 35,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_public_file_handles",
+        "offset": 51,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_virtual_file_close",
+        "offset": 64,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_public_file_handles",
+        "offset": 77,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_public_file_count",
+        "offset": 86,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_setup.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\build\\6b4856ef0fd6cb48.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07242350000888109,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+      },
+      "stdout": "host_setup.c\r\n",
+      "stderr": "",
+      "object_sha256": "9a9c38e8111f16999d1a4f9cd55f66f18b07825be35c5512746e32b496444080",
+      "object_path": "work\\pkex_fxt\\fixtures\\build\\6b4856ef0fd6cb48.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "HERCULES.EXE",
+        "rva": 226380,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_host_setup_slots_first_3744c",
+        "region": "global_g_host_setup_slots_first_3744c",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.host_setup_slots_reset_a1a0",
+            "symbol": "_g_host_setup_slots_first_3744c"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x3744c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.host_setup_slots_reset_a1a0",
+                "symbol": "_g_host_setup_slots_first_3744c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695040,
+        "size": 64,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_public_file_handles",
+        "region": "global_g_public_file_handles",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.virtual_file_open",
+            "symbol": "_g_public_file_handles"
+          },
+          {
+            "owner": "exe.virtual_file_seek",
+            "symbol": "_g_public_file_handles"
+          },
+          {
+            "owner": "exe.virtual_file_read",
+            "symbol": "_g_public_file_handles"
+          },
+          {
+            "owner": "exe.virtual_file_close",
+            "symbol": "_g_public_file_handles"
+          },
+          {
+            "owner": "exe.host_setup_slots_reset_a1a0",
+            "symbol": "_g_public_file_handles"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e640",
+            "size": 64,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.virtual_file_open",
+                "symbol": "_g_public_file_handles"
+              },
+              {
+                "owner": "exe.virtual_file_seek",
+                "symbol": "_g_public_file_handles"
+              },
+              {
+                "owner": "exe.virtual_file_read",
+                "symbol": "_g_public_file_handles"
+              },
+              {
+                "owner": "exe.virtual_file_close",
+                "symbol": "_g_public_file_handles"
+              },
+              {
+                "owner": "exe.host_setup_slots_reset_a1a0",
+                "symbol": "_g_public_file_handles"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695032,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_public_file_count",
+        "region": "global_g_public_file_count",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.virtual_file_open",
+            "symbol": "_g_public_file_count"
+          },
+          {
+            "owner": "exe.virtual_file_seek",
+            "symbol": "_g_public_file_count"
+          },
+          {
+            "owner": "exe.virtual_file_read",
+            "symbol": "_g_public_file_count"
+          },
+          {
+            "owner": "exe.virtual_file_close",
+            "symbol": "_g_public_file_count"
+          },
+          {
+            "owner": "exe.host_setup_slots_reset_a1a0",
+            "symbol": "_g_public_file_count"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e638",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.virtual_file_open",
+                "symbol": "_g_public_file_count"
+              },
+              {
+                "owner": "exe.virtual_file_seek",
+                "symbol": "_g_public_file_count"
+              },
+              {
+                "owner": "exe.virtual_file_read",
+                "symbol": "_g_public_file_count"
+              },
+              {
+                "owner": "exe.virtual_file_close",
+                "symbol": "_g_public_file_count"
+              },
+              {
+                "owner": "exe.host_setup_slots_reset_a1a0",
+                "symbol": "_g_public_file_count"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "virtual_file_close",
+        "callee": "virtual_file_close",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          1142286780,
+          -281056454,
+          10420215,
+          -1670145325,
+          -1920163295,
+          333811461,
+          1314656260,
+          60573447,
+          -1288416767,
+          -460147881,
+          -1876148702,
+          -777462698,
+          -983906652,
+          50293661,
+          1975627624,
+          -548934467,
+          -1838430575,
+          -961030857,
+          -1067182199,
+          -2045251196,
+          486552811,
+          -1272776804,
+          1984787589,
+          -1015206747,
+          -2093355801,
+          694565242,
+          252194528,
+          -372094217,
+          -623680364,
+          -1124827225,
+          -864921473,
+          319535098
+        ],
+        "seed": 1539632719,
+        "source": "extern int __cdecl virtual_file_close(int)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 108,
+      "udt_layouts": 4,
+      "type_stream_sha256": "29bb398971715273fdcefe05651d6ed0c678d5dd0572b0a5868d7f90f05f46bc"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {
+        "_g_host_setup_slots_first_3744c": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_g_public_file_count": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.152067499991972,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

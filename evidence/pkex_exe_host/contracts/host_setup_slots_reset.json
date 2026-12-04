@@ -1,0 +1,6 @@
+{
+  "scope": "Finite host setup reset case using the existing fixture prefixes for one setup flag, 16 file-handle DWORDs, and count. The canonical source uses memset only in the flag-set branch; this boundary models the modern compiler's compiler-generated i386 memset contract from the pinned CRT source.",
+  "stubs": {
+    "modern_i386_memset": {"va":"0x63000000","symbols":["_memset"],"args":["u32","u32","u32"],"pop":0,"compiler_runtime":"msvc_memset"}
+  }
+}

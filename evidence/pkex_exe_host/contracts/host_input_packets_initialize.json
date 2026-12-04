@@ -1,0 +1,73 @@
+{
+  "scope": "Finite packet-registration caller fixture: two 34-byte fixture-only buffer prefixes, one recorded call to the original registration callee entry, exact four stack arguments, return value 1, and its original-backed packet-pointer store. Buffer content is not interpreted; no buffer capacity or full registration-service claim.",
+  "data_providers": [
+    {
+      "name": "fixture_setup_input_buffer0",
+      "rva": "0x7a2a00",
+      "type": "u8",
+      "count": 34,
+      "symbols": [
+        "_g_host_setup_input_buffer0_7a2a00"
+      ],
+      "initial": {
+        "fill": 161
+      },
+      "domain": "34-byte fixture prefix passed as argument; no production capacity claim."
+    },
+    {
+      "name": "fixture_setup_input_buffer1",
+      "rva": "0x7a2a40",
+      "type": "u8",
+      "count": 34,
+      "symbols": [
+        "_g_host_setup_input_buffer1_7a2a40"
+      ],
+      "initial": {
+        "fill": 178
+      },
+      "domain": "34-byte fixture prefix passed as argument; no production capacity claim."
+    },
+    {
+      "name": "fixture_input_packet_cell",
+      "rva": "0x68e78c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_host_input_packet_68e78c"
+      ],
+      "initial": {
+        "pe_rva": "0x68e78c"
+      },
+      "domain": "One fixture DWORD corresponding to the exact store observed in the callee body."
+    }
+  ],
+  "recording_hooks": {
+    "host_register_input_packet": {
+      "rva": "0xbd30",
+      "symbols": [
+        "_host_register_input_packet_bd30"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1,
+          "writes": [
+            [
+              "0xa8e78c",
+              0,
+              "u32",
+              12200512
+            ]
+          ]
+        }
+      ],
+      "domain": "The original callee is independently observed at RVA 0xbd30: it stores stack argument 0 to RVA 0x68e78c, returns 1, and uses caller cleanup. The input pair is (buffer1, 0x22, buffer0, 0x22)."
+    }
+  }
+}

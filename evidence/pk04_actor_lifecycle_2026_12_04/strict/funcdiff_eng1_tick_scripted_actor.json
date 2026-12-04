@@ -1,0 +1,281 @@
+{
+  "classes": {
+    "identical": 36,
+    "relocation-operand only": 3
+  },
+  "compiled_instruction_count": 39,
+  "compiled_relocations": [
+    {
+      "offset": 29,
+      "symbol": "_g_frame_script_58d50_prefix",
+      "type": 6
+    },
+    {
+      "offset": 53,
+      "symbol": "_g_frame_script_58d50_prefix",
+      "type": 6
+    },
+    {
+      "offset": 73,
+      "symbol": "_release_actor",
+      "type": 20
+    }
+  ],
+  "compiled_size": 96,
+  "compiler_calls": 0,
+  "dominant_class": "identical",
+  "family": "reference-only",
+  "first_real_difference": null,
+  "id": "eng1.tick_scripted_actor",
+  "moved_pair_count": 0,
+  "native_instruction_count": 39,
+  "native_size": 96,
+  "object_sha256": "f70a5ab84282750a6ae882fe74e166f9f66d94fa1f83f57010a4c9a2b1766476",
+  "obligation": {
+    "basis": "decoded instructions equal; relocation/reference binding remains",
+    "decode_coverage": {
+      "compiled": {
+        "complete": true,
+        "decoded_bytes": 96,
+        "instructions": 39,
+        "total_bytes": 96,
+        "undecoded_bytes": 0
+      },
+      "native": {
+        "complete": true,
+        "decoded_bytes": 96,
+        "instructions": 39,
+        "total_bytes": 96,
+        "undecoded_bytes": 0
+      }
+    },
+    "first_divergence": {
+      "class": "relocation-operand only",
+      "compiled_instruction": "mov dx, word ptr [edx*4]",
+      "compiled_offset": "0x19",
+      "moved": false,
+      "native_instruction": "mov dx, word ptr [edx*4 + 0x10058d50]",
+      "native_offset": "0x19"
+    },
+    "helper_evidence": [],
+    "instruction_equal": true,
+    "kind": "reference-only",
+    "route": "reference_work",
+    "schema_version": 1
+  },
+  "permutation_only": false,
+  "preprocessed_input_identity": "d3386fce97e75c92d224590aedfaea1a0acd6f8243d041dc46ee9aad3ebd2622",
+  "real_difference_count": 0,
+  "register_map": {},
+  "register_map_consistent": true,
+  "relocation_count": 3,
+  "reordered": false,
+  "rva": "0x219e0",
+  "same_instruction_multiset": true,
+  "size_equal": true,
+  "source": "src/eng1/actor_continuation.c",
+  "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+  "stack_slot_map": {},
+  "status": "FUNCTION_MATCH_RELOCATED",
+  "symbol": "_tick_scripted_actor",
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_listing": [
+    {
+      "bytes": "8b442404",
+      "instruction": "mov eax, dword ptr [esp + 4]",
+      "offset": "0x0"
+    },
+    {
+      "bytes": "66ff4830",
+      "instruction": "dec word ptr [eax + 0x30]",
+      "offset": "0x4"
+    },
+    {
+      "bytes": "668b4830",
+      "instruction": "mov cx, word ptr [eax + 0x30]",
+      "offset": "0x8"
+    },
+    {
+      "bytes": "6685c9",
+      "instruction": "test cx, cx",
+      "offset": "0xc"
+    },
+    {
+      "bytes": "7f3f",
+      "instruction": "jg 0x21a30",
+      "offset": "0xf"
+    },
+    {
+      "bytes": "668b4832",
+      "instruction": "mov cx, word ptr [eax + 0x32]",
+      "offset": "0x11"
+    },
+    {
+      "bytes": "0fbfd1",
+      "instruction": "movsx edx, cx",
+      "offset": "0x15"
+    },
+    {
+      "bytes": "41",
+      "instruction": "inc ecx",
+      "offset": "0x18"
+    },
+    {
+      "bytes": "668b1495508d0510",
+      "instruction": "mov dx, word ptr [edx*4 + 0x10058d50]",
+      "offset": "0x19"
+    },
+    {
+      "bytes": "66894832",
+      "instruction": "mov word ptr [eax + 0x32], cx",
+      "offset": "0x21"
+    },
+    {
+      "bytes": "6685d2",
+      "instruction": "test dx, dx",
+      "offset": "0x25"
+    },
+    {
+      "bytes": "66895030",
+      "instruction": "mov word ptr [eax + 0x30], dx",
+      "offset": "0x28"
+    },
+    {
+      "bytes": "7c19",
+      "instruction": "jl 0x21a27",
+      "offset": "0x2c"
+    },
+    {
+      "bytes": "0fbfd1",
+      "instruction": "movsx edx, cx",
+      "offset": "0x2e"
+    },
+    {
+      "bytes": "668b1495508d0510",
+      "instruction": "mov dx, word ptr [edx*4 + 0x10058d50]",
+      "offset": "0x31"
+    },
+    {
+      "bytes": "6683c276",
+      "instruction": "add dx, 0x76",
+      "offset": "0x39"
+    },
+    {
+      "bytes": "41",
+      "instruction": "inc ecx",
+      "offset": "0x3d"
+    },
+    {
+      "bytes": "66895034",
+      "instruction": "mov word ptr [eax + 0x34], dx",
+      "offset": "0x3e"
+    },
+    {
+      "bytes": "66894832",
+      "instruction": "mov word ptr [eax + 0x32], cx",
+      "offset": "0x42"
+    },
+    {
+      "bytes": "c3",
+      "instruction": "ret",
+      "offset": "0x46"
+    },
+    {
+      "bytes": "50",
+      "instruction": "push eax",
+      "offset": "0x47"
+    },
+    {
+      "bytes": "e8f3630000",
+      "instruction": "call 0x27e20",
+      "offset": "0x48"
+    },
+    {
+      "bytes": "83c404",
+      "instruction": "add esp, 4",
+      "offset": "0x4d"
+    },
+    {
+      "bytes": "c3",
+      "instruction": "ret",
+      "offset": "0x50"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x51"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x52"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x53"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x54"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x55"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x56"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x57"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x58"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x59"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5a"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5b"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5c"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5d"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5e"
+    },
+    {
+      "bytes": "90",
+      "instruction": "nop",
+      "offset": "0x5f"
+    }
+  ],
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "tu_artifact_key": "8c2f697152deec340a49c8e5f229a9a71d5f04d87cd6b0c9ad22d7f067a80418"
+}

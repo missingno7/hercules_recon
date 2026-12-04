@@ -1,0 +1,18 @@
+{
+  "scope": "Finite disabled-input/empty-joystick collector state: registry input enable and device availability are zero, so the collector evaluates the short-circuit paths and call boundary without consulting real devices. The IAT endpoints are present as recorded fixture boundaries but receive no calls in this state.",
+  "data_providers": [
+    {"name":"fixture_registry_config_prefix","rva":"0x79e858","type":"u8","count":72,"symbols":["_g_registry_config"],"initial":{"fill":0},"domain":"72-byte synthetic configuration prefix; no production ownership/capacity claim."},
+    {"name":"fixture_joy_available_prefix","rva":"0x79e8a0","type":"u8","count":16,"symbols":["_g_host_input_joy_available_rva_79e8a0"],"initial":{"fill":0},"domain":"Sixteen synthetic unavailable-device flags; no capacity claim."},
+    {"name":"fixture_joy_caps_prefix","rva":"0x79e8b0","type":"u8","count":6464,"symbols":["_g_host_input_joy_caps_rva_79e8b0"],"initial":{"fill":0},"domain":"Fixture-only 6464-byte capability prefix; no capacity or ownership claim."},
+    {"name":"fixture_config_table_a","rva":"0x56e4f0","type":"u32","count":28,"symbols":["_g_config_table_a_rva_56e4f0"],"initial":{"fill":0},"domain":"28-DWORD synthetic table prefix referenced after inlining the joystick helper."},
+    {"name":"fixture_config_table_b","rva":"0x56e560","type":"u32","count":28,"symbols":["_g_config_table_b_rva_56e560"],"initial":{"fill":0},"domain":"28-DWORD synthetic table prefix referenced after inlining the joystick helper."},
+    {"name":"fixture_last_state_first","rva":"0x56e5d0","type":"u32","count":1,"symbols":["_g_host_input_last_state_first_rva_56e5d0"],"initial":{"fill":0},"domain":"One DWORD state prefix."},
+    {"name":"fixture_last_state_second","rva":"0x56e5d4","type":"u32","count":1,"symbols":["_g_host_input_last_state_second_rva_56e5d4"],"initial":{"fill":0},"domain":"One DWORD state prefix."},
+    {"name":"fixture_get_async_key_state_iat","rva":"0x7a5a64","type":"u32","count":1,"symbols":["__imp__GetAsyncKeyState@4"],"initial":{"hex":"00000063"},"domain":"Recorded user32 import cell at the native IAT RVA."},
+    {"name":"fixture_joy_pos_ex_iat","rva":"0x7a5b0c","type":"u32","count":1,"symbols":["__imp__joyGetPosEx@8"],"initial":{"hex":"10000063"},"domain":"Recorded WinMM import cell at the native IAT RVA."}
+  ],
+  "recording_hooks": {
+    "winuser_GetAsyncKeyState":{"va":"0x63000000","symbols":[],"args":["u32"],"pop":4,"responses":[{"eax":0}],"default":{"eax":0},"domain":"Fixture-only all-up keyboard response."},
+    "winmm_joyGetPosEx":{"va":"0x63000010","symbols":[],"args":["u32","u32"],"pop":8,"stack_scratch":{"1":52},"stack_scratch_inputs":[1],"responses":[{"eax":0,"writes":[[{"arg":1},8,"u32",500],[{"arg":1},12,"u32",500],[{"arg":1},32,"u32",0]]}],"default":{"eax":0,"writes":[[{"arg":1},8,"u32",500],[{"arg":1},12,"u32",500],[{"arg":1},32,"u32",0]]},"domain":"Fixture-only neutral joystick position response; no real WinMM behavior."}
+  }
+}

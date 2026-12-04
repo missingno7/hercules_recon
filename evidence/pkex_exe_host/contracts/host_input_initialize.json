@@ -1,0 +1,180 @@
+{
+  "scope": "Finite host-input initialization with fixture-owned prefixes, joyGetPos success followed by joyGetDevCaps failure for device zero, remaining joystick probes failing, and all-up GetAsyncKeyState for virtual keys 0..255. This compares reset writes, ordered WinMM/user32 calls, and final state. It excludes device discovery success, OS/device behavior, and capacity ownership.",
+  "data_providers": [
+    {
+      "name": "fixture_joy_available_prefix",
+      "rva": "0x79e8a0",
+      "type": "u8",
+      "count": 16,
+      "symbols": [
+        "_g_host_input_joy_available_rva_79e8a0"
+      ],
+      "initial": {
+        "fill": 204
+      },
+      "domain": "Fixture-only 16-byte observed access prefix; no production capacity claim."
+    },
+    {
+      "name": "fixture_joy_caps_prefix",
+      "rva": "0x79e8b0",
+      "type": "u8",
+      "count": 6464,
+      "symbols": [
+        "_g_host_input_joy_caps_rva_79e8b0"
+      ],
+      "initial": {
+        "fill": 204
+      },
+      "domain": "Fixture-only 16*404-byte observed reset prefix; no production capacity claim."
+    },
+    {
+      "name": "fixture_joy_count",
+      "rva": "0x7a0218",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_host_input_joy_count_rva_7a0218"
+      ],
+      "initial": {
+        "hex": "ffffffff"
+      },
+      "domain": "One DWORD observed by this routine."
+    },
+    {
+      "name": "fixture_last_state_first",
+      "rva": "0x56e5d0",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_host_input_last_state_first_rva_56e5d0"
+      ],
+      "initial": {
+        "fill": 120
+      },
+      "domain": "One DWORD observed by this routine."
+    },
+    {
+      "name": "fixture_last_state_second",
+      "rva": "0x56e5d4",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_host_input_last_state_second_rva_56e5d4"
+      ],
+      "initial": {
+        "fill": 154
+      },
+      "domain": "One DWORD observed by this routine."
+    },
+    {
+      "name": "fixture_joy_get_pos_iat",
+      "rva": "0x7a5b10",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__joyGetPos@8"
+      ],
+      "initial": {
+        "hex": "00000063"
+      },
+      "domain": "One fixture IAT cell redirected to a recorded WinMM endpoint at 0x63000000."
+    },
+    {
+      "name": "fixture_joy_get_caps_iat",
+      "rva": "0x7a5b18",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__joyGetDevCapsA@12"
+      ],
+      "initial": {
+        "hex": "10000063"
+      },
+      "domain": "One fixture IAT cell redirected to a recorded WinMM endpoint at 0x63000010."
+    },
+    {
+      "name": "fixture_get_async_key_state_iat",
+      "rva": "0x7a5a64",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__GetAsyncKeyState@4"
+      ],
+      "initial": {
+        "hex": "20000063"
+      },
+      "domain": "One fixture IAT cell redirected to a recorded user32 endpoint at 0x63000020."
+    }
+  ],
+  "recording_hooks": {
+    "winmm_joyGetPos": {
+      "va": "0x63000000",
+      "symbols": [],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "default": {
+        "eax": 1
+      },
+      "domain": "Fixture responses: device 0 position query succeeds without output fields consumed by this caller; later device probes return error. No WinMM implementation claim."
+    },
+    "winmm_joyGetDevCapsA": {
+      "va": "0x63000010",
+      "symbols": [],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 12,
+      "responses": [
+        {
+          "eax": 1
+        }
+      ],
+      "default": {
+        "eax": 1
+      },
+      "domain": "Recorded error response; caller does not consume output memory on this path."
+    },
+    "winuser_GetAsyncKeyState": {
+      "va": "0x63000020",
+      "symbols": [],
+      "args": [
+        "u32"
+      ],
+      "pop": 4,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recorded all-up SHORT response for each key probe; no OS behavior claim."
+    }
+  },
+  "stubs": {
+    "modern_i386_memset": {
+      "va": "0x63000030",
+      "symbols": [
+        "_memset"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "compiler_runtime": "msvc_memset"
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "family": "exe_host_input_packets_initialize_4180",
+  "scope": "Finite packet-registration caller fixture: two 34-byte fixture-only buffer prefixes, one recorded call to the original registration callee entry, exact four stack arguments, return value 1, and its original-backed packet-pointer store. Buffer content is not interpreted; no buffer capacity or full registration-service claim.",
+  "functions": [
+    "exe.host_input_packets_initialize_4180"
+  ],
+  "regions": [
+    {
+      "name": "fixture_setup_input_buffer0",
+      "size": 34,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 161
+      },
+      "writes": [],
+      "rva": "0x7a2a00"
+    },
+    {
+      "name": "fixture_setup_input_buffer1",
+      "size": 34,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 178
+      },
+      "writes": [],
+      "rva": "0x7a2a40"
+    },
+    {
+      "name": "fixture_input_packet_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x68e78c"
+      },
+      "writes": [],
+      "rva": "0x68e78c"
+    }
+  ],
+  "bindings": {
+    "_g_host_setup_input_buffer0_7a2a00": "$fixture_setup_input_buffer0",
+    "_g_host_setup_input_buffer1_7a2a40": "$fixture_setup_input_buffer1",
+    "_g_host_input_packet_68e78c": "$fixture_input_packet_cell"
+  },
+  "stubs": {
+    "host_register_input_packet": {
+      "rva": "0xbd30",
+      "symbols": [
+        "_host_register_input_packet_bd30"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1,
+          "writes": [
+            [
+              "0xa8e78c",
+              0,
+              "u32",
+              12200512
+            ]
+          ]
+        }
+      ],
+      "observe": [
+        "fixture_setup_input_buffer0",
+        "fixture_setup_input_buffer1",
+        "fixture_input_packet_cell"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "fixture_setup_input_buffer0",
+        "rva": "0x7a2a00",
+        "type": "u8",
+        "count": 34,
+        "symbols": [
+          "_g_host_setup_input_buffer0_7a2a00"
+        ],
+        "initial": {
+          "fill": 161
+        },
+        "domain": "34-byte fixture prefix passed as argument; no production capacity claim."
+      },
+      {
+        "name": "fixture_setup_input_buffer1",
+        "rva": "0x7a2a40",
+        "type": "u8",
+        "count": 34,
+        "symbols": [
+          "_g_host_setup_input_buffer1_7a2a40"
+        ],
+        "initial": {
+          "fill": 178
+        },
+        "domain": "34-byte fixture prefix passed as argument; no production capacity claim."
+      },
+      {
+        "name": "fixture_input_packet_cell",
+        "rva": "0x68e78c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_host_input_packet_68e78c"
+        ],
+        "initial": {
+          "pe_rva": "0x68e78c"
+        },
+        "domain": "One fixture DWORD corresponding to the exact store observed in the callee body."
+      }
+    ],
+    "recording_hooks": {
+      "host_register_input_packet": {
+        "rva": "0xbd30",
+        "symbols": [
+          "_host_register_input_packet_bd30"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 1,
+            "writes": [
+              [
+                "0xa8e78c",
+                0,
+                "u32",
+                12200512
+              ]
+            ]
+          }
+        ],
+        "domain": "The original callee is independently observed at RVA 0xbd30: it stores stack argument 0 to RVA 0x68e78c, returns 1, and uses caller cleanup. The input pair is (buffer1, 0x22, buffer0, 0x22)."
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "exe.host_input_packets_initialize_4180",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "exe.host_input_packets_initialize_4180",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+    "prototype": {
+      "id": "exe.host_input_packets_initialize_4180",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/pc/host_setup.c",
+      "symbol": "_host_input_packets_initialize_4180",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0x4180",
+      "size": 32,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl host_input_packets_initialize_4180(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_host_setup_input_buffer0_7a2a00",
+        "offset": 3,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_setup_input_buffer1_7a2a40",
+        "offset": 10,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_register_input_packet_bd30",
+        "offset": 15,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_setup.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\build\\6b4856ef0fd6cb48.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.062231300049461424,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+      },
+      "stdout": "host_setup.c\r\n",
+      "stderr": "",
+      "object_sha256": "c69acf354d1b6b7d05861b089e1b46800f2ceeefae09edda61cb555c80b354c0",
+      "object_path": "work\\pkex_fxt\\fixtures\\build\\6b4856ef0fd6cb48.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_host_setup_input_buffer0_7a2a00",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_host_setup_input_buffer1_7a2a40",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_host_input_packet_68e78c",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 108,
+      "udt_layouts": 4,
+      "type_stream_sha256": "29bb398971715273fdcefe05651d6ed0c678d5dd0572b0a5868d7f90f05f46bc"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.1328617999679409,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

@@ -1,0 +1,1071 @@
+{
+  "schema": 1,
+  "kind": "dual_compiler_bounded_function_differential",
+  "selector": "exe.host_setup_slots_reset_a1a0",
+  "compilers": {
+    "vc5": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "exe_host_setup_slots_reset_a1a0",
+      "selector": "exe.host_setup_slots_reset_a1a0",
+      "scope": "Finite host setup reset case using the existing fixture prefixes for one setup flag, 16 file-handle DWORDs, and count. The canonical source uses memset only in the flag-set branch; this boundary models the modern compiler's compiler-generated i386 memset contract from the pinned CRT source.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "33e1a430565bdcb61382df391cdc231a17dfa59d",
+        "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+        "fixture_sha256": "b92a895f6421eebe231a8cf1bc52c1289dcce41215c5d6b94c0f5da88a438185",
+        "harness_sha256": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+        "target": "work/discs/pc_install/HERCULES.EXE",
+        "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+        "toolchain": "msvc5_rtm",
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/pc/host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+          "src/pc/host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+          "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+          "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+          "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "src/pc/host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\host_setup_slots_reset.json": "b92a895f6421eebe231a8cf1bc52c1289dcce41215c5d6b94c0f5da88a438185",
+          "D:\\Prog\\hercules_recon\\work\\discs\\pc_install\\HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\differential.py": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/pc/host_setup.c",
+          "compiled_source": "src/pc/host_setup.c",
+          "source_sha256": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "compiler": "vc5",
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+          ],
+          "flags": [
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc"
+          ],
+          "object_sha256": "8694c6fd61a892bf1891c2d8c6e4c15ee5f817e0fc6d959c22b2e85015dd87d5"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "exe.host_setup_slots_reset_a1a0",
+          "status": "CODEGEN_SIMILAR",
+          "rva": "0xa1a0",
+          "size": 112,
+          "source": "src/pc/host_setup.c",
+          "symbol": "_host_setup_slots_reset_a1a0",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "80240d870157cd6cb476d65c6ec0fb563779358c82264360bcde364c54df402f",
+          "candidate_va": 1879048192,
+          "candidate_size": 112,
+          "candidate_sha256": "cf2136ed52ee5007eb25115aa032d3b7c76d418378109daeae6c57d71b5ffb9d"
+        }
+      ],
+      "regions": {
+        "global_g_host_setup_slots_first_3744c": {
+          "va": 4420684,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "pe_rva": "0x3744c"
+          },
+          "initial_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_g_public_file_handles": {
+          "va": 9889344,
+          "size": 64,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_g_public_file_count": {
+          "va": 9889336,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {},
+      "bindings": {
+        "_g_host_setup_slots_first_3744c": 4420684,
+        "_g_public_file_handles": 9889344,
+        "_g_public_file_count": 9889336,
+        "_memset": 1660944384,
+        "_virtual_file_close": 4236112
+      },
+      "stubs": {
+        "modern_i386_memset": {
+          "va": "0x63000000",
+          "symbols": [
+            "_memset"
+          ],
+          "args": [
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "pop": 0,
+          "compiler_runtime": "msvc_memset",
+          "resolved_va": 1660944384
+        },
+        "virtual_file_close": {
+          "rva": "0xa350",
+          "args": [
+            "u32"
+          ],
+          "pop": 0,
+          "symbols": [
+            "_virtual_file_close"
+          ],
+          "responses": [
+            {
+              "eax": 2147483648
+            },
+            {
+              "eax": 2147483649
+            },
+            {
+              "eax": 4294967295
+            },
+            {
+              "eax": 0
+            },
+            {
+              "eax": 1
+            },
+            {
+              "eax": 2147483646
+            },
+            {
+              "eax": 2147483647
+            },
+            {
+              "eax": 1142286780
+            },
+            {
+              "eax": 4013910842
+            },
+            {
+              "eax": 10420215
+            },
+            {
+              "eax": 2624821971
+            },
+            {
+              "eax": 2374804001
+            },
+            {
+              "eax": 333811461
+            },
+            {
+              "eax": 1314656260
+            },
+            {
+              "eax": 60573447
+            },
+            {
+              "eax": 3006550529
+            },
+            {
+              "eax": 3834819415
+            },
+            {
+              "eax": 2418818594
+            },
+            {
+              "eax": 3517504598
+            },
+            {
+              "eax": 3311060644
+            },
+            {
+              "eax": 50293661
+            },
+            {
+              "eax": 1975627624
+            },
+            {
+              "eax": 3746032829
+            },
+            {
+              "eax": 2456536721
+            },
+            {
+              "eax": 3333936439
+            },
+            {
+              "eax": 3227785097
+            },
+            {
+              "eax": 2249716100
+            },
+            {
+              "eax": 486552811
+            },
+            {
+              "eax": 3022190492
+            },
+            {
+              "eax": 1984787589
+            },
+            {
+              "eax": 3279760549
+            },
+            {
+              "eax": 2201611495
+            },
+            {
+              "eax": 694565242
+            },
+            {
+              "eax": 252194528
+            },
+            {
+              "eax": 3922873079
+            },
+            {
+              "eax": 3671286932
+            },
+            {
+              "eax": 3170140071
+            },
+            {
+              "eax": 3430045823
+            },
+            {
+              "eax": 319535098
+            }
+          ],
+          "default": {
+            "eax": 319535098
+          },
+          "resolved_va": 4236112
+        }
+      },
+      "trace_helpers": {},
+      "constants": {
+        "global_g_host_setup_slots_first_3744c": 4420684,
+        "global_g_public_file_handles": 9889344,
+        "global_g_public_file_count": 9889336
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 1,
+      "passed": 1,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "base-p0",
+          "entry": "exe.host_setup_slots_reset_a1a0",
+          "inputs": {
+            "name": "base-p0",
+            "entry": "exe.host_setup_slots_reset_a1a0",
+            "args": [],
+            "vars": {},
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "global_g_host_setup_slots_first_3744c": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_g_public_file_handles": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+            "global_g_public_file_count": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 0
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 0
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "global_g_host_setup_slots_first_3744c": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_g_public_file_handles": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_g_public_file_count": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+          ]
+        }
+      ]
+    },
+    "modern-msvc": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "exe_host_setup_slots_reset_a1a0",
+      "selector": "exe.host_setup_slots_reset_a1a0",
+      "scope": "Finite host setup reset case using the existing fixture prefixes for one setup flag, 16 file-handle DWORDs, and count. The canonical source uses memset only in the flag-set branch; this boundary models the modern compiler's compiler-generated i386 memset contract from the pinned CRT source.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "33e1a430565bdcb61382df391cdc231a17dfa59d",
+        "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+        "fixture_sha256": "b92a895f6421eebe231a8cf1bc52c1289dcce41215c5d6b94c0f5da88a438185",
+        "harness_sha256": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+        "target": "work/discs/pc_install/HERCULES.EXE",
+        "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+        "toolchain": {
+          "kind": "modern-msvc-x86",
+          "version": "19.44.35225.0",
+          "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+          "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "tools_sha256": {
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+          },
+          "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+        },
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/pc/host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "src/pc/host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+          "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+          "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "src/pc/host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\host_setup_slots_reset.json": "b92a895f6421eebe231a8cf1bc52c1289dcce41215c5d6b94c0f5da88a438185",
+          "D:\\Prog\\hercules_recon\\work\\discs\\pc_install\\HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\scripts\\differential.py": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\crt\\src\\i386\\memset.asm": "cad46c05d2dc3c4e120a18f685e7821514b87c7c70b98cee118256ea564414a3",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\string.h": "39767b2e1963b8ef679b62d5e27cb2d0ca1de6a6173b75389b79c9d575da92fc",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime.h": "a2fe9117dc2640e243f91fa94e1d05fc35083218c2a67a446db9e34cece779b5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\sal.h": "cda06459ca38681800ce5e98703c66534c74a803aa652bd4bc2b3407dd45ed46",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\concurrencysal.h": "1ea9a2e32a6ff298ad7904610cc71028caa9b172399a579ca90a120d1b1aec12",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vadefs.h": "200b49c2efd26bc7a92e9dfa3b847cc612b237dff5c7291d9f901d39b4a5e52e",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memory.h": "18ca520416579183bc369c0a8e555914db5c7577075b9359173fc6bc45595560",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memcpy_s.h": "359f3ce9e84bc00c983f01d9c3375d0ca9e0ef6a42e797d16e119c62b2ef333b",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\errno.h": "c64e8df96f057fdebc0474bd765cee3ae17de34a2b1fc9d197597321f2d1e447",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime_string.h": "b05204f6814d1d7b7ca729b41d4192d0e47722f162c0b1d322f994bf9650af63",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_wstring.h": "c485f918d43f0f846d77a36eaee9e111f57bf2eec32db7d9719ff924771744c6",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup_storage.h": "06ec1043f81ee29e969828e0c33cd2276cad003e544ac8b57357f8fdf1d8ff8d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\stddef.h": "3f1f7eeefad270928749c89a2a2094ccc3f38829b1d8c197f6ce7483ead2284c",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_callback_protocol_externs.h": "8378717a0962be2ea3c0c97d4cbd4ab3d643fe4c2749f2fbb2fd4145de0e53ea"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/pc/host_setup.c",
+          "compiled_source": "src/pc/host_setup.c",
+          "source_sha256": "709e88631807bf5de690561e7f2fe25ce7f1a7e169c5866568cebb535b83329c",
+          "compiler": "modern-msvc",
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TC",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+          ],
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TC",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.obj"
+          ],
+          "object_sha256": "9b3886a1cd1da53d7c658b41b14332468df0edf86384acd1a45db3a38889eb03"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "exe.host_setup_slots_reset_a1a0",
+          "status": "CODEGEN_SIMILAR",
+          "rva": "0xa1a0",
+          "size": 112,
+          "source": "src/pc/host_setup.c",
+          "symbol": "_host_setup_slots_reset_a1a0",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "80240d870157cd6cb476d65c6ec0fb563779358c82264360bcde364c54df402f",
+          "candidate_va": 1879048192,
+          "candidate_size": 106,
+          "candidate_sha256": "516b70c0776657d8cf21c786bbc354857b782fda68f5e57a38231326c2262cf8"
+        }
+      ],
+      "regions": {
+        "global_g_host_setup_slots_first_3744c": {
+          "va": 4420684,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "pe_rva": "0x3744c"
+          },
+          "initial_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_g_public_file_handles": {
+          "va": 9889344,
+          "size": 64,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_g_public_file_count": {
+          "va": 9889336,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {},
+      "bindings": {
+        "_g_host_setup_slots_first_3744c": 4420684,
+        "_g_public_file_handles": 9889344,
+        "_g_public_file_count": 9889336,
+        "_memset": 1660944384,
+        "_virtual_file_close": 4236112
+      },
+      "stubs": {
+        "modern_i386_memset": {
+          "va": "0x63000000",
+          "symbols": [
+            "_memset"
+          ],
+          "args": [
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "pop": 0,
+          "compiler_runtime": "msvc_memset",
+          "resolved_va": 1660944384
+        },
+        "virtual_file_close": {
+          "rva": "0xa350",
+          "args": [
+            "u32"
+          ],
+          "pop": 0,
+          "symbols": [
+            "_virtual_file_close"
+          ],
+          "responses": [
+            {
+              "eax": 2147483648
+            },
+            {
+              "eax": 2147483649
+            },
+            {
+              "eax": 4294967295
+            },
+            {
+              "eax": 0
+            },
+            {
+              "eax": 1
+            },
+            {
+              "eax": 2147483646
+            },
+            {
+              "eax": 2147483647
+            },
+            {
+              "eax": 1142286780
+            },
+            {
+              "eax": 4013910842
+            },
+            {
+              "eax": 10420215
+            },
+            {
+              "eax": 2624821971
+            },
+            {
+              "eax": 2374804001
+            },
+            {
+              "eax": 333811461
+            },
+            {
+              "eax": 1314656260
+            },
+            {
+              "eax": 60573447
+            },
+            {
+              "eax": 3006550529
+            },
+            {
+              "eax": 3834819415
+            },
+            {
+              "eax": 2418818594
+            },
+            {
+              "eax": 3517504598
+            },
+            {
+              "eax": 3311060644
+            },
+            {
+              "eax": 50293661
+            },
+            {
+              "eax": 1975627624
+            },
+            {
+              "eax": 3746032829
+            },
+            {
+              "eax": 2456536721
+            },
+            {
+              "eax": 3333936439
+            },
+            {
+              "eax": 3227785097
+            },
+            {
+              "eax": 2249716100
+            },
+            {
+              "eax": 486552811
+            },
+            {
+              "eax": 3022190492
+            },
+            {
+              "eax": 1984787589
+            },
+            {
+              "eax": 3279760549
+            },
+            {
+              "eax": 2201611495
+            },
+            {
+              "eax": 694565242
+            },
+            {
+              "eax": 252194528
+            },
+            {
+              "eax": 3922873079
+            },
+            {
+              "eax": 3671286932
+            },
+            {
+              "eax": 3170140071
+            },
+            {
+              "eax": 3430045823
+            },
+            {
+              "eax": 319535098
+            }
+          ],
+          "default": {
+            "eax": 319535098
+          },
+          "resolved_va": 4236112
+        }
+      },
+      "trace_helpers": {},
+      "constants": {
+        "global_g_host_setup_slots_first_3744c": 4420684,
+        "global_g_public_file_handles": 9889344,
+        "global_g_public_file_count": 9889336
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 1,
+      "passed": 1,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "base-p0",
+          "entry": "exe.host_setup_slots_reset_a1a0",
+          "inputs": {
+            "name": "base-p0",
+            "entry": "exe.host_setup_slots_reset_a1a0",
+            "args": [],
+            "vars": {},
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "global_g_host_setup_slots_first_3744c": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_g_public_file_handles": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+            "global_g_public_file_count": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 0
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 0
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [
+              {
+                "check": "msvc_memset",
+                "destination": 9889344,
+                "fill": 0,
+                "count": 64
+              }
+            ],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "global_g_host_setup_slots_first_3744c": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_g_public_file_handles": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_g_public_file_count": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TC",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\evidence\\differential-vl2t_0nm\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_setup.c"
+          ]
+        }
+      ]
+    }
+  },
+  "compiler_calls": 2,
+  "passed": 2,
+  "cases_run": 2,
+  "first_divergence": null,
+  "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only."
+}

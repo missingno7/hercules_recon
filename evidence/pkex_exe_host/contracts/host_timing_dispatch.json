@@ -1,0 +1,150 @@
+{
+  "scope": "Finite timing-dispatch caller domain: previous timestamp 0 or 900, reset latch 0 or 1, accumulator -40/0/20, and recorded timeGetTime result 1000. The host timing service and engine dispatch are recorded opaque void callees; their internal state effects and OS timer behavior are excluded. The fixture compares this caller's dispatch order, call flag, timer cells, and accumulator state only.",
+  "random_count": 8,
+  "data_providers": [
+    {
+      "name": "fixture_timing_accumulator",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_exe_cell_91c470"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One signed-LONG timing accumulator cell, tested as finite u32 bit patterns.",
+      "va": "0x91c470"
+    },
+    {
+      "name": "fixture_timing_previous",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_exe_cell_91c474"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One previous-timestamp DWORD cell.",
+      "va": "0x91c474"
+    },
+    {
+      "name": "fixture_timing_reset_latch",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_exe_91c46c"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One reset-latch DWORD cell.",
+      "va": "0x91c46c"
+    },
+    {
+      "name": "fixture_engine_call_flag",
+      "rva": "0x7a01fc",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_host_engine_call_flag_7a01fc"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "One call-boundary flag byte."
+    },
+    {
+      "name": "fixture_timegettime_iat_cell",
+      "rva": "0x7a5b24",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__timeGetTime@0"
+      ],
+      "initial": {
+        "hex": "00000063"
+      },
+      "domain": "One fixture IAT cell redirected to a recorded timer endpoint at 0x63000000."
+    }
+  ],
+  "global_domains": [
+    {
+      "name": "previous_timestamp",
+      "region": "fixture_timing_previous",
+      "kind": "u32",
+      "domain": {
+        "choices": [
+          0,
+          900
+        ]
+      }
+    },
+    {
+      "name": "reset_latch",
+      "region": "fixture_timing_reset_latch",
+      "kind": "u32",
+      "domain": {
+        "choices": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "accumulator",
+      "region": "fixture_timing_accumulator",
+      "kind": "u32",
+      "domain": {
+        "choices": [
+          -40,
+          0,
+          20
+        ]
+      }
+    }
+  ],
+  "recording_hooks": {
+    "winmm_timeGetTime": {
+      "va": "0x63000000",
+      "symbols": [],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1000
+        }
+      ],
+      "default": {
+        "eax": 1000
+      },
+      "domain": "Recorded WINAPI timer result 1000; native timer service excluded."
+    },
+    "host_timing_service": {
+      "rva": "0x9cd0",
+      "symbols": [
+        "_host_timing_service_409cd0"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "domain": "Opaque void timing service call boundary; its CD playback state and nested host_cd_play behavior are excluded."
+    },
+    "host_engine_dispatch": {
+      "rva": "0x5ec0",
+      "symbols": [
+        "_host_engine_dispatch_5ec0"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "domain": "Opaque void engine-dispatch call boundary; engine execution, longjmp, and engine state are excluded."
+    }
+  }
+}

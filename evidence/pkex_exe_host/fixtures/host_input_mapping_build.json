@@ -1,0 +1,1270 @@
+{
+  "schema": 1,
+  "family": "exe_host_input_mapping_build",
+  "scope": "Finite mapping-table builder domain over six configuration DWORDs at offsets 0x30..0x44. Calls to cleanup_native_7b70 are recorded with the shared seeded return sequence; this isolates the builder's call order/index updates and table writes. The helper's own population semantics are measured in the separate mapping-append fixture.",
+  "functions": [
+    "exe.host_input_mapping_build"
+  ],
+  "regions": [
+    {
+      "name": "fixture_registry_config_prefix",
+      "size": 72,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          48,
+          "u32",
+          7
+        ],
+        [
+          52,
+          "u32",
+          3
+        ],
+        [
+          56,
+          "u32",
+          1
+        ],
+        [
+          60,
+          "u32",
+          3
+        ],
+        [
+          64,
+          "u32",
+          5
+        ],
+        [
+          68,
+          "u32",
+          2
+        ]
+      ],
+      "rva": "0x79e858"
+    },
+    {
+      "name": "global_g_config_table_a_rva_56e4f0",
+      "rva": "0x56e4f0",
+      "size": 112,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_config_table_b_rva_56e560",
+      "rva": "0x56e560",
+      "size": 112,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_registry_config": "$fixture_registry_config_prefix",
+    "_g_config_table_a_rva_56e4f0": "$global_g_config_table_a_rva_56e4f0",
+    "_g_config_table_b_rva_56e560": "$global_g_config_table_b_rva_56e560"
+  },
+  "stubs": {
+    "cleanup_native_7b70": {
+      "rva": "0x7b70",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_cleanup_native_7b70"
+      ],
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 254
+        },
+        {
+          "eax": 255
+        },
+        {
+          "eax": 120
+        },
+        {
+          "eax": 20
+        },
+        {
+          "eax": 239
+        },
+        {
+          "eax": 77
+        },
+        {
+          "eax": 160
+        },
+        {
+          "eax": 145
+        },
+        {
+          "eax": 155
+        },
+        {
+          "eax": 236
+        },
+        {
+          "eax": 130
+        },
+        {
+          "eax": 94
+        },
+        {
+          "eax": 13
+        },
+        {
+          "eax": 242
+        },
+        {
+          "eax": 33
+        },
+        {
+          "eax": 202
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 84
+        },
+        {
+          "eax": 252
+        },
+        {
+          "eax": 199
+        },
+        {
+          "eax": 228
+        },
+        {
+          "eax": 128
+        },
+        {
+          "eax": 59
+        },
+        {
+          "eax": 184
+        },
+        {
+          "eax": 234
+        },
+        {
+          "eax": 194
+        },
+        {
+          "eax": 129
+        },
+        {
+          "eax": 150
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 223
+        },
+        {
+          "eax": 175
+        },
+        {
+          "eax": 232
+        },
+        {
+          "eax": 181
+        },
+        {
+          "eax": 96
+        }
+      ],
+      "default": {
+        "eax": 96
+      }
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "fixture_registry_config_prefix",
+        "rva": "0x79e858",
+        "type": "u8",
+        "count": 72,
+        "symbols": [
+          "_g_registry_config"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "writes": [
+          [
+            48,
+            "u32",
+            7
+          ],
+          [
+            52,
+            "u32",
+            3
+          ],
+          [
+            56,
+            "u32",
+            1
+          ],
+          [
+            60,
+            "u32",
+            3
+          ],
+          [
+            64,
+            "u32",
+            5
+          ],
+          [
+            68,
+            "u32",
+            2
+          ]
+        ],
+        "domain": "72-byte fixture-only config prefix with six mapped action DWORDs at 0x30..0x44; no capacity or ownership claim."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry0-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            48,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry0-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            48,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry0-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            48,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry0-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            48,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry1-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            52,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry1-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            52,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry1-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            52,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry1-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            52,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry2-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            56,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry2-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            56,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry2-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            56,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry2-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            56,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry3-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            60,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry3-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            60,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry3-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            60,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry3-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            60,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry4-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            64,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry4-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            64,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry4-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            64,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry4-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            64,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry5-00000000",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            68,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry5-00000001",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            68,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry5-00000003",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            68,
+            "u32",
+            3
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-entry5-00000007",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            68,
+            "u32",
+            7
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "global-random-p0",
+      "entry": "exe.host_input_mapping_build",
+      "args": [],
+      "vars": {},
+      "generate": {
+        "input_entry0": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        },
+        "input_entry1": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        },
+        "input_entry2": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        },
+        "input_entry3": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        },
+        "input_entry4": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        },
+        "input_entry5": {
+          "choices": [
+            0,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "seed": 7048983,
+      "count": 32,
+      "writes": {
+        "fixture_registry_config_prefix": [
+          [
+            48,
+            "u32",
+            "$input_entry0"
+          ],
+          [
+            52,
+            "u32",
+            "$input_entry1"
+          ],
+          [
+            56,
+            "u32",
+            "$input_entry2"
+          ],
+          [
+            60,
+            "u32",
+            "$input_entry3"
+          ],
+          [
+            64,
+            "u32",
+            "$input_entry4"
+          ],
+          [
+            68,
+            "u32",
+            "$input_entry5"
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "exe.host_input_mapping_build",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "b17f22df9c142ef9c3e01c59699eeb8ea187683f518e52d3c32a510859fc3df5",
+    "prototype": {
+      "id": "exe.host_input_mapping_build",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/pc/host_config_helpers.c",
+      "symbol": "_cleanup_native_7aa0",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0x7aa0",
+      "size": 208,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl cleanup_native_7aa0(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": [
+        {
+          "name": "entry0",
+          "region": "fixture_registry_config_prefix",
+          "offset": 48,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "name": "entry1",
+          "region": "fixture_registry_config_prefix",
+          "offset": 52,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "name": "entry2",
+          "region": "fixture_registry_config_prefix",
+          "offset": 56,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "name": "entry3",
+          "region": "fixture_registry_config_prefix",
+          "offset": 60,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "name": "entry4",
+          "region": "fixture_registry_config_prefix",
+          "offset": 64,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "name": "entry5",
+          "region": "fixture_registry_config_prefix",
+          "offset": 68,
+          "kind": "u32",
+          "width": 4,
+          "domain": {
+            "choices": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    "relocations": [
+      {
+        "symbol": "_g_config_table_a_rva_56e4f0",
+        "offset": 10,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_config_table_b_rva_56e560",
+        "offset": 24,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 36,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 49,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 63,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 76,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 90,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 103,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 116,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 129,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 143,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 156,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 170,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_7b70",
+        "offset": 180,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_config_helpers.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\build\\9ff0becdfc571abd.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_config_helpers.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.12956929998472333,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_config_helpers.c": "b17f22df9c142ef9c3e01c59699eeb8ea187683f518e52d3c32a510859fc3df5",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windows.h": "1de22ddc1b079d330a8f5b02338a5ad5681b060cf3ac86f984a243ff2bdd9303",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winresrc.h": "11b7cb81346fdb5868a17e28e6d478a33e63a0e30cab57b9fb0fdf7b77620cdf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dlgs.h": "574abaa60ee96ca80c660badf12201a26d705f0aa0d2fd8461b3dfb2f3a64c44",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winver.h": "3300c37a50556184b9350efed0340bd745543c90e5b4eb732b545c0e5ffbd9ab",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\excpt.h": "f55feba8c0b082fd6fcb4b0c4994f45524663268201caacdd6debe7a11c57f40",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdarg.h": "0b757d642e8c3825d898f8856c810c3d5b30709a28b76fb0f832f3c71b9b7a35",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windef.h": "766cb00a0cfef84ae773f88426b3daf2be078651e3edb7f1e9c37a0ccdc55cd6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnt.h": "1dd56925da5382831a1cc2ce3dd35421608f495d5e17600ed49a723a265f6ea2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ctype.h": "0e78f9365bbefc267bc828eb62a284b9e264242735e1f8d62978a1d41a8aabf6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack4.h": "e7fe25e42321b87ddac3f409523d363179b9d48841c013924a06df1f7dbfe416",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\poppack.h": "2285f7d4b158ae700dd5c2840fea412613238e7b90384ef8853bd5350e417e67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack2.h": "e9bab3bee620c8af1adf83c49eb75910bb3cdd2a049123a13e6a60f5296ee921",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winbase.h": "343f4e188107520e0e215bcb074c95924a999d0debf36ecd5a74fbedc43c9e2f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winerror.h": "c0c74a389028deb19cb407b2159bee4fc1c789f25f8bf212b46ee15083f119ce",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wingdi.h": "23f25eec95cf776f75add1c694f0cb920e8e54dd9bf26320755e864ac76f0554",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack1.h": "28725bcd47f82df5b75ee8e8057cbbb9818386533f12ad538d8fbe0c1bc00953",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winuser.h": "df89c70f2c4392643f25d8b7e70d19b2052041d3bf4e2cb08f671ee6483a20ea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnls.h": "7fff71440b5eb8bc49ee2fef8586d815159c4f0632b513d7b3b9ef9d02012249",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincon.h": "e5f81f33185cade977c962bb25f46255dc71a51352a1cde230025f2cfdb3af8f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winreg.h": "0737d6be515977cf2e3574e9071b8f2f1d6e7bd835db538ab91d5ee4ca758f1d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnetwk.h": "3ec8a55f41ea158638963d32fafdd068688e53083686416c3e106ea82bfe4cea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cderr.h": "da0d72c38f6268810b94f721845fb745979f290b2813e40796b7ea8f76fff2b0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dde.h": "ef0fa2aa9775651ba62e96ea1ebdad1f038b0c220d5a2faa3fabe2bfd0f99758",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ddeml.h": "87280ef211e489bb59249143d61953843aa7b733a3f524b8face8731d59c0c75",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\lzexpand.h": "a425be116f26a76708161a4ce687ab3cd3d4aa60efae9cb818f5498a60b9c452",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mmsystem.h": "3ba7c98ffc53b070a60d3ea18fb3b0cdb4c0ceb1743fad6239d6dda9cb8c09f0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\nb30.h": "ea9df4be61e7a50a2aae841d5da8344d45692c5a39bb0b327858509fb762fe72",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpc.h": "3d7e3afb3600d79164e3a63d7192ac70750e40d1cda11b8759d46e27a7cf03b4",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdce.h": "8c23d02c36ae0e5a91996d8ffc1530ac0fc07c24f638d5349bbd8c7325049775",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdcep.h": "05de5cf218e56e213ea9658341eaf60e393954309a880b05ac69ed4366ed7ac2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsi.h": "b9fb67d0f6b53dd16a262ded2d5099ef07465c9db8450b9ebfdc6d4a5ea4a8bf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnterr.h": "380678ead8758442cc7ad69e99c8b0fb887af547a7e522ee89afa28390cabdfa",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\shellapi.h": "494520fe788d0538cb27158d2dad7f6a5366852ad86f840643a8dc702f146e31",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winperf.h": "cd783635384bc6c59a79c17b1ff3c4045a2103fb827158d809f8a32c6dc3de15",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock2.h": "4865b037234d0852380d27f192cbf8cf731fba8b61af81812945e84ff092a2cb",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mswsock.h": "c34752d2456927fb4079f65b7c2268a0664b7fab0f15427cb27a33b2a92403bd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock.h": "4f74706eb39d851b15bfb2d05b473e9ec1f3ca331ac917e686081ad0d2fbbb11",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincrypt.h": "169cafded4dd1da79b1b86eaee91d73fb8ed3b4a35a83ba75304015bee48c38d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\commdlg.h": "b7a108e6a73169d950e27f5e6cf66c673f52ec4b22088c8072fa3d88f962ec3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winspool.h": "9b94359ceaf4fa70e634e688c19345b5648dff46a9fba26380648a52fa961f71",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\prsht.h": "21989b733a0ea8e0f74e95865239ebb349084608902aabf7bf7b13cd6d060bcd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole.h": "a3a8c2c7fe2913fa103b09c6ede7b31dec9443c15e4662ddd2db617c75986071",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole2.h": "a22c4339e6e64a90e7ef75fcdbacc752c59852e11bc15649cae3cdf5813d55ae",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack8.h": "52d62aa2959c87054194387de0e84f223fa88e8b4092e28f312f7e636dfc8658",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objbase.h": "17bb4450555c046ad995c8af7d921296b510cf30f916f56f23c232b800b6c418",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcndr.h": "a2af090d449fe24f8218367e79630e803fcbaf992a432c98483cf4bf291a671f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsip.h": "389e9ab616c887452ad891a7efea363a9f15c4bfe37b56c7ffa791bc83455972",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wtypes.h": "b78d73651e374bdb981ce3be29d255b9733165c8ea88234a36d68849357f6b7f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\unknwn.h": "c8aa825b43be35df38faea40dd4c6eda2874fbd50dd3af62ebf2896ecbe92ca1",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objidl.h": "dbfb3320d07a3944de5769fd8efba3b31e3e160921c35e2661889dfbff81226f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cguid.h": "8febc26d3a317c29a53e1da0a7e9af9bf1e44c6e91b695970c8e860e90e08669",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleauto.h": "a34e06ca11208ed48bf83e3631a2901772088687d21bb949c9d41623d5ba5271",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oaidl.h": "7907293e23cab3f5f6993eb2f206d57692811b2da99eae9d180fe7a367d1ee73",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleidl.h": "06d9e9bd79bd50902d56ced82d6dc310f3478e4d98f77cb0a98026e27d998f3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsvc.h": "fef31bda20de40b9f769317ede721d0f3b897ebce4d9c1617d04c6617bd7fd42",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mcx.h": "10e6cd5919883ed49ba3ea3fcf792b8c521cb9b2c9c80e2bcb6d7b04131927ac",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\imm.h": "d024b7cd9fd5db3fd5dbcf1431e0eb3744c1710409a790c40e6c44c4f1d83e5a",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+      },
+      "stdout": "host_config_helpers.c\r\n",
+      "stderr": "",
+      "object_sha256": "b95328eef9b64856220448790c345a984e9e8e62301bf3f3466dd1f2d2ba5945",
+      "object_path": "work\\pkex_fxt\\fixtures\\build\\9ff0becdfc571abd.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_registry_config",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5694704,
+        "size": 112,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_config_table_a_rva_56e4f0",
+        "region": "global_g_config_table_a_rva_56e4f0",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.host_input_joystick",
+            "symbol": "_g_config_table_a_rva_56e4f0"
+          },
+          {
+            "owner": "exe.host_input_mapping_build",
+            "symbol": "_g_config_table_a_rva_56e4f0"
+          },
+          {
+            "owner": "exe.host_input_mapping_append",
+            "symbol": "_g_config_table_a_rva_56e4f0"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e4f0",
+            "size": 112,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.host_input_joystick",
+                "symbol": "_g_config_table_a_rva_56e4f0"
+              },
+              {
+                "owner": "exe.host_input_mapping_build",
+                "symbol": "_g_config_table_a_rva_56e4f0"
+              },
+              {
+                "owner": "exe.host_input_mapping_append",
+                "symbol": "_g_config_table_a_rva_56e4f0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5694816,
+        "size": 112,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_config_table_b_rva_56e560",
+        "region": "global_g_config_table_b_rva_56e560",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.host_input_joystick",
+            "symbol": "_g_config_table_b_rva_56e560"
+          },
+          {
+            "owner": "exe.host_input_mapping_build",
+            "symbol": "_g_config_table_b_rva_56e560"
+          },
+          {
+            "owner": "exe.host_input_mapping_append",
+            "symbol": "_g_config_table_b_rva_56e560"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e560",
+            "size": 112,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.host_input_joystick",
+                "symbol": "_g_config_table_b_rva_56e560"
+              },
+              {
+                "owner": "exe.host_input_mapping_build",
+                "symbol": "_g_config_table_b_rva_56e560"
+              },
+              {
+                "owner": "exe.host_input_mapping_append",
+                "symbol": "_g_config_table_b_rva_56e560"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "cleanup_native_7b70",
+        "callee": "cleanup_native_7b70",
+        "declared_type": "BYTE",
+        "domain": {
+          "kind": "scalar",
+          "bits": 8,
+          "signed": false,
+          "min": 0,
+          "max": 255,
+          "declared_type": "BYTE"
+        },
+        "values": [
+          0,
+          1,
+          254,
+          255,
+          120,
+          20,
+          239,
+          77,
+          160,
+          145,
+          155,
+          236,
+          130,
+          94,
+          13,
+          242,
+          33,
+          202,
+          0,
+          84,
+          252,
+          199,
+          228,
+          128,
+          59,
+          184,
+          234,
+          194,
+          129,
+          150,
+          1,
+          223,
+          175,
+          232,
+          181,
+          96
+        ],
+        "seed": 1429721738,
+        "source": "BYTE __cdecl cleanup_native_7b70(DWORD level, DWORD selected_index,\n                                 DWORD config_value, DWORD mask)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 322,
+      "udt_layouts": 33,
+      "type_stream_sha256": "9c7cac0d0b7bb2074ea5c65903dcfd6c160d0acec35040c6c3657c54bd54eace"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3385351999895647,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

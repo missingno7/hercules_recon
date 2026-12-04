@@ -1,0 +1,205 @@
+{
+  "schema": "pkex-function-classes-v1",
+  "packets": [
+    "cmp1-11",
+    "cmp1-21"
+  ],
+  "base_head": "35e54475c31a8cc4a5d887fe462860e23cc208ad",
+  "replay_base_head": "33e1a430565bdcb61382df391cdc231a17dfa59d",
+  "counts": {
+    "STRICT": 0,
+    "VERIFIED_BEHAVIOURAL": 11,
+    "PROVISIONAL": 5,
+    "DISCREPANT": 1,
+    "UNSUPPORTED": 0
+  },
+  "functions": [
+    {
+      "id": "exe.host_input_initialize",
+      "rva": "0x7bb0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_initialize_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_initialize.json",
+        "evidence/pkex_exe_host/fixtures/host_input_initialize.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_input_sample",
+      "rva": "0x7c50",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_sample_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_sample.json",
+        "evidence/pkex_exe_host/fixtures/host_input_sample.json",
+        "evidence/pkex_exe_host/diagnostics/funcdiff_exe_host_input_sample.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_input_keyboard",
+      "rva": "0x7f30",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_keyboard_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_keyboard.json",
+        "evidence/pkex_exe_host/fixtures/host_input_keyboard.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_input_collect",
+      "rva": "0x8040",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_collect_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_collect.json",
+        "evidence/pkex_exe_host/fixtures/host_input_collect.json"
+      ],
+      "blocker": "Modern MSVC could not bind the same-unit _host_input_sample_7c50 contribution; VC5 alone passed. The fixture still needs an internal-helper contribution mapping."
+    },
+    {
+      "id": "exe.host_input_packets_initialize_4180",
+      "rva": "0x4180",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_packets_initialize_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_packets_initialize.json",
+        "evidence/pkex_exe_host/fixtures/host_input_packets_initialize.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_config_apply",
+      "rva": "0x4ac0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_config_apply_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_config_apply.json",
+        "evidence/pkex_exe_host/fixtures/host_config_apply.json",
+        "evidence/pkex_exe_host/diagnostics/funcdiff_exe_host_config_apply.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_registry_read_config",
+      "rva": "0x4ce0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_registry_read_config_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_registry_read_config.json",
+        "evidence/pkex_exe_host/fixtures/host_registry_read_config.json",
+        "evidence/pkex_exe_host/diagnostics/funcdiff_exe_host_registry_read_config.json"
+      ],
+      "blocker": "Verified fixture domain is the open-failure path only; the success-query path remains unverified because its provider pointer identity is unresolved."
+    },
+    {
+      "id": "exe.host_set_config_apply_guard_5750",
+      "rva": "0x5750",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_set_config_apply_guard_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_set_config_apply_guard.json",
+        "evidence/pkex_exe_host/fixtures/host_set_config_apply_guard.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_timing_dispatch_5f20",
+      "rva": "0x5f20",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_timing_dispatch_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_timing_dispatch.json",
+        "evidence/pkex_exe_host/fixtures/host_timing_dispatch.json",
+        "evidence/pkex_exe_host/diagnostics/funcdiff_exe_host_timing_dispatch_5f20.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_input_mapping_build",
+      "rva": "0x7aa0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_mapping_build_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_mapping_build.json",
+        "evidence/pkex_exe_host/fixtures/host_input_mapping_build.json"
+      ],
+      "blocker": "The modern replay diverges at the helper boundary: original records cleanup_native_7b70 arguments (3,0,7,32768), candidate has no corresponding call record. The helper contribution/call model remains unresolved."
+    },
+    {
+      "id": "exe.host_input_mapping_append",
+      "rva": "0x7b70",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_input_mapping_append_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_input_mapping_append.json",
+        "evidence/pkex_exe_host/fixtures/host_input_mapping_append.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "EXE:09410",
+      "rva": "0x9410",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pkex_exe_host/native_startup_unowned.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/native_startup_unowned.json"
+      ],
+      "blocker": "Native evidence shows a vtable-slot thunk through offset 0xdc, but the owning interface and callback role are unknown; no first-party source body is supported."
+    },
+    {
+      "id": "exe.host_frame_paint_9740",
+      "rva": "0x9740",
+      "class": "DISCREPANT",
+      "evidence_path": "evidence/pkex_exe_host/frame_paint_differential.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/diagnostics/funcdiff_exe_host_frame_paint_9740.json"
+      ],
+      "blocker": "Concrete normal-path discrepancy: the original 96-byte frame registers an inactive outer EH node (0xffffffff); the 48-byte candidate omits it at paint/presentation boundaries."
+    },
+    {
+      "id": "exe.host_setup_slots_reset_a1a0",
+      "rva": "0xa1a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_setup_slots_reset_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_setup_slots_reset.json",
+        "evidence/pkex_exe_host/fixtures/host_setup_slots_reset.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "exe.host_frame_header_copy",
+      "rva": "0xa4a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pkex_exe_host/receipts/host_frame_header_copy_both.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/contracts/host_frame_header_copy.json",
+        "evidence/pkex_exe_host/fixtures/host_frame_header_copy.json"
+      ],
+      "blocker": "Finite declared fixture domain only; recorded OS/service responses and untested states remain outside this evidence."
+    },
+    {
+      "id": "EXE:10a20",
+      "rva": "0x10a20",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pkex_exe_host/source_scope_exclusion_proposal.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/native_startup_unowned.json"
+      ],
+      "blocker": "First-party-scope exclusion proposed for linker/import-library thunks; integrator decision remains open and no shared registry was edited."
+    },
+    {
+      "id": "EXE:10a30",
+      "rva": "0x10a30",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pkex_exe_host/source_scope_exclusion_proposal.json",
+      "related_evidence": [
+        "evidence/pkex_exe_host/native_startup_unowned.json"
+      ],
+      "blocker": "First-party-scope exclusion proposed for CRT per-thread seed-state code; exact archive-member ownership and integrator decision remain open."
+    }
+  ]
+}

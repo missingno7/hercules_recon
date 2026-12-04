@@ -1,0 +1,24 @@
+{
+  "scope": "Finite keyboard sampling domain: enabled state 0/1, configured virtual-key words from 0x41/0x42, and all-up GetAsyncKeyState responses; added cases cover Alt suppression, Escape state reuse, Space state reuse, and the first configured key. No real keyboard or OS timing claim.",
+  "random_count": 8,
+  "global_domains": [
+    {"name":"input_enabled","region":"global_g_registry_config","offset":20,"kind":"u8","domain":{"choices":[0,1]}},
+    {"name":"key0","region":"global_g_registry_config","offset":28,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key1","region":"global_g_registry_config","offset":30,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key2","region":"global_g_registry_config","offset":32,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key3","region":"global_g_registry_config","offset":34,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key4","region":"global_g_registry_config","offset":36,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key5","region":"global_g_registry_config","offset":38,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key6","region":"global_g_registry_config","offset":40,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key7","region":"global_g_registry_config","offset":42,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"key8","region":"global_g_registry_config","offset":44,"kind":"u16","domain":{"choices":[65,66]}},
+    {"name":"last_state_first","region":"global_g_host_input_last_state_first_rva_56e5d0","offset":0,"kind":"u32","domain":{"choices":[16,128]}},
+    {"name":"last_state_second","region":"global_g_host_input_last_state_second_rva_56e5d4","offset":0,"kind":"u32","domain":{"choices":[32,64]}}
+  ],
+  "data_providers": [
+    {"name":"fixture_get_async_key_state_iat","rva":"0x7a5a64","type":"u32","count":1,"symbols":["__imp__GetAsyncKeyState@4"],"initial":{"hex":"00000063"},"domain":"One fixture IAT cell redirected to a recorded user32 endpoint at 0x63000000."}
+  ],
+  "recording_hooks": {
+    "winuser_GetAsyncKeyState": {"va":"0x63000000","symbols":[],"args":["u32"],"pop":4,"responses":[{"eax":0}],"default":{"eax":0},"domain":"Recorded all-up SHORT response for each requested VK; no real user32 behavior."}
+  }
+}

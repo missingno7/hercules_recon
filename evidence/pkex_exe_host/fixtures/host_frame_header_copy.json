@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "family": "exe_host_frame_header_copy",
+  "scope": "Fixture copies exactly 23 DWORDs from a typed synthetic source prefix to the observed 23-DWORD destination prefix. Only this measured extent is exercised; no larger structure or capacity claim.",
+  "functions": [
+    "exe.host_frame_header_copy"
+  ],
+  "regions": [
+    {
+      "name": "fixture_frame_header_output",
+      "size": 92,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "va": "0x96e680"
+    },
+    {
+      "name": "fixture_frame_header_input",
+      "va": "0x50010000",
+      "size": 92,
+      "kind": "buffer",
+      "initial": {
+        "hex": "962fb43eaff32ec0e6534add1f19fdba4503407cf4056de8af0e578afb921a4bafc96ce63b674f3868368c9b441b45bffde8ac88d57d7770aeaf70a1be71f7a1b08c641c603f269540ce7eb46a6f1cd1c171e59c5c2ff5193567d1fc"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_host_frame_prefix": "$fixture_frame_header_output"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "fixture_frame_header_output",
+        "va": "0x96e680",
+        "type": "u32",
+        "count": 23,
+        "symbols": [
+          "_g_host_frame_prefix"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "23 fixture DWORD output cells at the native destination address directly encoded at RVA 0xa4a0; no larger extent claim."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "exe.host_frame_header_copy",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$fixture_frame_header_input"
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "exe.host_frame_header_copy",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "70e29b08ad5b5971535d3db03c7cfe596a08eaeb54c3e61b2e27de8f4b8d320a",
+    "prototype": {
+      "id": "exe.host_frame_header_copy",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/pc/host_frame_adapters.c",
+      "symbol": "_host_frame_header_copy",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0xa4a0",
+      "size": 32,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl host_frame_header_copy(const unsigned long *source)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "source",
+          "type": "const unsigned long *",
+          "base_type": "unsigned long",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "element_type": "unsigned long",
+            "count": 23,
+            "name": "fixture_frame_header_input",
+            "shape": {
+              "type": "unsigned long",
+              "declared_size": 4,
+              "accesses": [
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x12",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 4,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 4,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "fixture_frame_header_input": []
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_host_frame_prefix",
+        "offset": 12,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_frame_adapters.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\work\\pkex_fxt\\fixtures\\build\\e8d0685835e7e6a7.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_frame_adapters.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06411499995738268,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkex\\wt\\work\\pkex\\scratch\\src\\pc\\host_frame_adapters.c": "70e29b08ad5b5971535d3db03c7cfe596a08eaeb54c3e61b2e27de8f4b8d320a",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+      },
+      "stdout": "host_frame_adapters.c\r\n",
+      "stderr": "",
+      "object_sha256": "27dff5c16e9b5757456a895fc00a79138d234300b085ecd7cdc78c0f60e505c1",
+      "object_path": "work\\pkex_fxt\\fixtures\\build\\e8d0685835e7e6a7.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_host_frame_prefix",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 5,
+      "udt_layouts": 0,
+      "type_stream_sha256": "72754c19250761bfcb548e602d56912f095677ad7d4a2cbd43076be1d8ec96eb"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "unsigned long",
+          "declared_size": 4,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 4,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.12931739998748526,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

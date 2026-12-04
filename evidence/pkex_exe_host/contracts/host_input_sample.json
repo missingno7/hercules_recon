@@ -1,0 +1,214 @@
+{
+  "scope": "Finite joystick sampling domain: devices 0, 1, 2 and 15 with a synthetic available-capability prefix, fixed axis ranges, and one recorded joyGetPosEx response per call. This models only the declared prefix and WinMM output, not device ownership or OS behavior.",
+  "domains": {
+    "0": {
+      "choices": [
+        0,
+        1,
+        2,
+        15
+      ]
+    }
+  },
+  "data_providers": [
+    {
+      "name": "fixture_joy_available_prefix",
+      "rva": "0x79e8a0",
+      "type": "u8",
+      "count": 16,
+      "symbols": [
+        "_g_host_input_joy_available_rva_79e8a0"
+      ],
+      "initial": {
+        "fill": 1
+      },
+      "domain": "Sixteen fixture-only available slots; no capacity or ownership claim."
+    },
+    {
+      "name": "fixture_joy_caps_prefix",
+      "rva": "0x79e8b0",
+      "type": "u8",
+      "count": 6464,
+      "symbols": [
+        "_g_host_input_joy_caps_rva_79e8b0"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          36,
+          "u32",
+          0
+        ],
+        [
+          40,
+          "u32",
+          1000
+        ],
+        [
+          44,
+          "u32",
+          0
+        ],
+        [
+          48,
+          "u32",
+          1000
+        ],
+        [
+          440,
+          "u32",
+          0
+        ],
+        [
+          444,
+          "u32",
+          1000
+        ],
+        [
+          448,
+          "u32",
+          0
+        ],
+        [
+          452,
+          "u32",
+          1000
+        ],
+        [
+          844,
+          "u32",
+          0
+        ],
+        [
+          848,
+          "u32",
+          1000
+        ],
+        [
+          852,
+          "u32",
+          0
+        ],
+        [
+          856,
+          "u32",
+          1000
+        ],
+        [
+          6096,
+          "u32",
+          0
+        ],
+        [
+          6100,
+          "u32",
+          1000
+        ],
+        [
+          6104,
+          "u32",
+          0
+        ],
+        [
+          6108,
+          "u32",
+          1000
+        ]
+      ],
+      "domain": "Four device-specific synthetic JOYCAPSA prefixes sized by the fixture, using measured axis field offsets from the existing input replay."
+    },
+    {
+      "name": "fixture_joy_pos_ex_iat_cell",
+      "rva": "0x7a5b0c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__joyGetPosEx@8"
+      ],
+      "initial": {
+        "hex": "00000063"
+      },
+      "domain": "One fixture IAT cell redirected to the recorded WinMM endpoint at 0x63000000; not a recovered import binding."
+    }
+  ],
+  "recording_hooks": {
+    "winmm_joyGetPosEx": {
+      "symbols": [],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "stack_scratch": {
+        "1": 52
+      },
+      "stack_scratch_inputs": [
+        1
+      ],
+      "responses": [
+        {
+          "eax": 0,
+          "writes": [
+            [
+              {
+                "arg": 1
+              },
+              8,
+              "u32",
+              500
+            ],
+            [
+              {
+                "arg": 1
+              },
+              12,
+              "u32",
+              500
+            ],
+            [
+              {
+                "arg": 1
+              },
+              32,
+              "u32",
+              15
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 0,
+        "writes": [
+          [
+            {
+              "arg": 1
+            },
+            8,
+            "u32",
+            500
+          ],
+          [
+            {
+              "arg": 1
+            },
+            12,
+            "u32",
+            500
+          ],
+          [
+            {
+              "arg": 1
+            },
+            32,
+            "u32",
+            15
+          ]
+        ]
+      },
+      "domain": "Recorded WINAPI joyGetPosEx calls for the declared function domain; cdecl caller excluded and the observed output prefix is limited to X, Y, and button mask.",
+      "va": "0x63000000"
+    }
+  }
+}

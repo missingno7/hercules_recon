@@ -1,0 +1,181 @@
+{
+  "scope": "Finite registry-reader failure-path fixture: RegOpenKeyExA succeeds with handle 0x1234; RegQueryValueExA returns error 2 without output writes; RegCloseKey follows, then the three native cleanup callees are recorded opaque boundaries. Exact 72-byte config, key string, and Config string prefixes are fixture providers. Cleanup internals, registry contents, OS behavior, and successful query/checksum paths are excluded.",
+  "data_providers": [
+    {
+      "name": "fixture_registry_key",
+      "rva": "0x36184",
+      "type": "u8",
+      "count": 44,
+      "symbols": [
+        "_g_registry_key"
+      ],
+      "initial": {
+        "pe_rva": "0x36184"
+      },
+      "domain": "44-byte original-backed key prefix used only as RegOpenKeyExA argument; no ownership claim."
+    },
+    {
+      "name": "fixture_config_value_name",
+      "rva": "0x361b0",
+      "type": "u8",
+      "count": 7,
+      "symbols": [
+        "??_C@_06OELI@Config?$AA@"
+      ],
+      "initial": {
+        "pe_rva": "0x361b0"
+      },
+      "domain": "Seven original-backed bytes for the literal passed to RegQueryValueExA."
+    },
+    {
+      "name": "fixture_registry_config_prefix",
+      "rva": "0x79e858",
+      "type": "u8",
+      "count": 72,
+      "symbols": [
+        "_g_registry_config"
+      ],
+      "initial": {
+        "fill": 90
+      },
+      "domain": "Exact query output prefix length 0x48; fixture-only writable provider."
+    },
+    {
+      "name": "fixture_regopen_iat",
+      "rva": "0x7a5624",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__RegOpenKeyExA@20"
+      ],
+      "initial": {
+        "hex": "40000063"
+      },
+      "domain": "Fixture IAT cell redirected to a recorded advapi endpoint at 0x63000040."
+    },
+    {
+      "name": "fixture_regquery_iat",
+      "rva": "0x7a5628",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__RegQueryValueExA@24"
+      ],
+      "initial": {
+        "hex": "50000063"
+      },
+      "domain": "Fixture IAT cell redirected to a recorded advapi endpoint at 0x63000050."
+    },
+    {
+      "name": "fixture_regclose_iat",
+      "rva": "0x7a5618",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "__imp__RegCloseKey@4"
+      ],
+      "initial": {
+        "hex": "60000063"
+      },
+      "domain": "Fixture IAT cell redirected to a recorded advapi endpoint at 0x63000060."
+    }
+  ],
+  "recording_hooks": {
+    "advapi_RegOpenKeyExA": {
+      "va": "0x63000040",
+      "symbols": [],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 20,
+      "stack_scratch": {
+        "4": 4
+      },
+      "responses": [
+        {
+          "eax": 5
+        }
+      ],
+      "domain": "Recorded open failure before a handle is produced; query, close, and real registry behavior are excluded."
+    },
+    "advapi_RegQueryValueExA": {
+      "va": "0x63000050",
+      "symbols": [],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 24,
+      "stack_scratch": {
+        "5": 4
+      },
+      "responses": [
+        {
+          "eax": 2
+        }
+      ],
+      "domain": "Recorded query error with no output write; no registry query semantics claim."
+    },
+    "advapi_RegCloseKey": {
+      "va": "0x63000060",
+      "symbols": [],
+      "args": [
+        "u32"
+      ],
+      "pop": 4,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Recorded close return; OS handle behavior excluded."
+    },
+    "cleanup_native_4be0": {
+      "rva": "0x4be0",
+      "symbols": [
+        "_cleanup_native_4be0"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "domain": "Opaque native cleanup call boundary; internal effects excluded."
+    },
+    "cleanup_native_7aa0": {
+      "rva": "0x7aa0",
+      "symbols": [
+        "_cleanup_native_7aa0"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "domain": "Opaque native cleanup call boundary; internal effects excluded."
+    },
+    "cleanup_native_4ac0": {
+      "rva": "0x4ac0",
+      "symbols": [
+        "_cleanup_native_4ac0"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "domain": "Opaque native cleanup call boundary; internal effects excluded."
+    }
+  }
+}

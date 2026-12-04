@@ -1,0 +1,296 @@
+{
+  "schema": "pkex-native-startup-unowned-v1",
+  "packet": "cmp1-21",
+  "oracle": {
+    "path": "D:\\Prog\\hercules_recon\\work\\discs\\pc_install\\HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d"
+  },
+  "disassembler": {
+    "library": "Capstone",
+    "version": "5.0.7",
+    "pefile_version": "2024.8.26"
+  },
+  "functions": [
+    {
+      "id": "EXE:09410",
+      "rva": "0x9410",
+      "extent": 16,
+      "file_offset": "0x8810",
+      "bytes_hex": "8b01ffa0dc000000cccccccccccccccc",
+      "bytes_sha256": "8c323a3d5614220110d51653c54647da43ce21a2edc986b428bbcfeb076999be",
+      "instructions": [
+        {
+          "rva": "0x9410",
+          "bytes": "8b01",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [ecx]"
+        },
+        {
+          "rva": "0x9412",
+          "bytes": "ffa0dc000000",
+          "mnemonic": "jmp",
+          "operands": "dword ptr [eax + 0xdc]"
+        },
+        {
+          "rva": "0x9418",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x9419",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941a",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941b",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941c",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941d",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941e",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x941f",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        }
+      ]
+    },
+    {
+      "id": "EXE:10a20",
+      "rva": "0x10a20",
+      "extent": 16,
+      "file_offset": "0xfe20",
+      "bytes_hex": "ff254856ba00ff255056ba00cccccccc",
+      "bytes_sha256": "12596d40d0709b5eb7b1703b73d4791bcfcb31554c198508026c021b68fc941e",
+      "instructions": [
+        {
+          "rva": "0x10a20",
+          "bytes": "ff254856ba00",
+          "mnemonic": "jmp",
+          "operands": "dword ptr [0xba5648]"
+        },
+        {
+          "rva": "0x10a26",
+          "bytes": "ff255056ba00",
+          "mnemonic": "jmp",
+          "operands": "dword ptr [0xba5650]"
+        },
+        {
+          "rva": "0x10a2c",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a2d",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a2e",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a2f",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "operands": ""
+        }
+      ]
+    },
+    {
+      "id": "EXE:10a30",
+      "rva": "0x10a30",
+      "extent": 16,
+      "file_offset": "0xfe30",
+      "bytes_hex": "e8cb1600008b4c2404894814c3909090",
+      "bytes_sha256": "a51ab048ed7ab4f9fb5fd70fd131d018ae62332e24a2deafa14ef4733b053c6b",
+      "instructions": [
+        {
+          "rva": "0x10a30",
+          "bytes": "e8cb160000",
+          "mnemonic": "call",
+          "operands": "0x412100"
+        },
+        {
+          "rva": "0x10a35",
+          "bytes": "8b4c2404",
+          "mnemonic": "mov",
+          "operands": "ecx, dword ptr [esp + 4]"
+        },
+        {
+          "rva": "0x10a39",
+          "bytes": "894814",
+          "mnemonic": "mov",
+          "operands": "dword ptr [eax + 0x14], ecx"
+        },
+        {
+          "rva": "0x10a3c",
+          "bytes": "c3",
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a3d",
+          "bytes": "90",
+          "mnemonic": "nop",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a3e",
+          "bytes": "90",
+          "mnemonic": "nop",
+          "operands": ""
+        },
+        {
+          "rva": "0x10a3f",
+          "bytes": "90",
+          "mnemonic": "nop",
+          "operands": ""
+        }
+      ]
+    }
+  ],
+  "references": {
+    "exe_09410": {
+      "file_offset": "0x2d654",
+      "section": ".rdata",
+      "rva": "0x2e454",
+      "va": "0x42e454",
+      "stored_pointer": "0x409410",
+      "context_dwords": [
+        {
+          "file_offset": "0x2d644",
+          "value": "0x0"
+        },
+        {
+          "file_offset": "0x2d648",
+          "value": "0x44b"
+        },
+        {
+          "file_offset": "0x2d64c",
+          "value": "0x44b"
+        },
+        {
+          "file_offset": "0x2d650",
+          "value": "0xc"
+        },
+        {
+          "file_offset": "0x2d654",
+          "value": "0x409410"
+        },
+        {
+          "file_offset": "0x2d658",
+          "value": "0x0"
+        },
+        {
+          "file_offset": "0x2d65c",
+          "value": "0x0"
+        },
+        {
+          "file_offset": "0x2d660",
+          "value": "0x0"
+        },
+        {
+          "file_offset": "0x2d664",
+          "value": "0x0"
+        }
+      ]
+    },
+    "exe_10a20_imports": [
+      {
+        "iat_va": "0xba5648",
+        "dll": "DDRAW.dll",
+        "symbol": "DirectDrawCreate"
+      },
+      {
+        "iat_va": "0xba5650",
+        "dll": "DSOUND.dll",
+        "symbol": "DirectSoundCreate"
+      }
+    ]
+  },
+  "existing_library_map": {
+    "path": "D:\\Prog\\hercules_recon\\work\\library_map\\library_map.json",
+    "sha256": "a9d3b07a9fef962d5832c72383391851a7f43c15ea384afdc792ee6626863a4e",
+    "rows": [
+      {
+        "rva": "0x10a40",
+        "size": 48,
+        "library": "lib/libcmt.lib",
+        "member": 307,
+        "names": [
+          "_rand"
+        ],
+        "relocations": 1
+      },
+      {
+        "rva": "0x120e0",
+        "size": 32,
+        "library": "lib/libcmt.lib",
+        "member": 346,
+        "names": [
+          "__initptd"
+        ],
+        "relocations": 1
+      },
+      {
+        "rva": "0x12100",
+        "size": 128,
+        "library": "lib/libcmt.lib",
+        "member": 346,
+        "names": [
+          "__getptd"
+        ],
+        "relocations": 11
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "id": "EXE:09410",
+      "observation": "ECX supplies an object pointer; code loads the vtable then tail-jumps through slot offset 0xDC. A file-backed .rdata word at 0x42E454 points to 0x409410.",
+      "inference": "thiscall-style virtual dispatch thunk; containing class, method signature, and source/TU identity are unresolved."
+    },
+    {
+      "id": "EXE:10a20",
+      "observation": "Two six-byte indirect tail jumps reference IAT cells resolved to DDRAW.dll!DirectDrawCreate and DSOUND.dll!DirectSoundCreate; remaining four bytes are CC fill.",
+      "inference": "linker/import thunks; no game source body proposed."
+    },
+    {
+      "id": "EXE:10a30",
+      "observation": "Calls 0x412100 (RVA 0x12100), reads the single stack argument, stores it at returned pointer +0x14, and returns with caller cleanup. The library map identifies RVA 0x12100 as __getptd in libcmt.lib member 346; adjacent RVA 0x10A40 is _rand in libcmt.lib member 307.",
+      "inference": "updates the per-thread random seed used by _rand, consistent with a seed setter; exact source/library contribution for 0x10A30 is not present in the existing map, so do not assign a production unit yet."
+    }
+  ],
+  "scope_limit": "Read-only PC PE bytes, imports, and existing library map only; no original host execution, no source/TU identity inferred from address alone."
+}
