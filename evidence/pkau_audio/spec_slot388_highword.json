@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "family": "pkau_slot388_argument2_highword_regression",
+  "scope": "Original host 0xbf20 with a populated 16-entry synthetic bank table and one 0x200-byte bank prefix. For each low-WORD program {0,1,127,128,65535}, vary the incoming upper WORD over {0,0x5007,0xffff}. The live path reads only AX at 0xbf38, checks AX, then sign-extends AX at 0xbf50. The reached host_0c160 loads the voice DWORD at 0xc168 but reduces it with movsx eax,cx at 0xc174; volumes use WORD reads at 0xc16c/0xc177. Recording observes those effective widths. No production capacity is inferred.",
+  "functions": [
+    "exe.host_0bf20"
+  ],
+  "regions": [
+    {
+      "name": "global_g_host_music_bank_headers_rva_68e790",
+      "rva": "0x68e790",
+      "size": 64,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342701568
+        ]
+      ]
+    },
+    {
+      "name": "populated_bank_prefix_200",
+      "va": "0x50080000",
+      "size": 512,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          68,
+          "u16",
+          5
+        ],
+        [
+          70,
+          "u16",
+          6
+        ],
+        [
+          322,
+          "u16",
+          132
+        ],
+        [
+          324,
+          "u8",
+          96
+        ],
+        [
+          325,
+          "u8",
+          100
+        ],
+        [
+          451,
+          "u8",
+          110
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_host_music_bank_headers_rva_68e790": "$global_g_host_music_bank_headers_rva_68e790"
+  },
+  "stubs": {
+    "host_0f940": {
+      "rva": "0xf940",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_0f940"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 4054131280
+        },
+        {
+          "eax": 1775805747
+        },
+        {
+          "eax": 1789035585
+        },
+        {
+          "eax": 280485599
+        },
+        {
+          "eax": 2491697293
+        },
+        {
+          "eax": 724840519
+        },
+        {
+          "eax": 743961543
+        },
+        {
+          "eax": 1526295576
+        },
+        {
+          "eax": 3421425345
+        },
+        {
+          "eax": 530393468
+        },
+        {
+          "eax": 2899233087
+        },
+        {
+          "eax": 350706663
+        },
+        {
+          "eax": 783147438
+        },
+        {
+          "eax": 243719860
+        },
+        {
+          "eax": 3991778499
+        },
+        {
+          "eax": 2539643839
+        },
+        {
+          "eax": 1302090297
+        },
+        {
+          "eax": 2370167606
+        },
+        {
+          "eax": 580345709
+        },
+        {
+          "eax": 4082267274
+        },
+        {
+          "eax": 3548351127
+        },
+        {
+          "eax": 72824584
+        },
+        {
+          "eax": 1928827009
+        },
+        {
+          "eax": 4018857446
+        },
+        {
+          "eax": 2196859986
+        },
+        {
+          "eax": 4110642189
+        },
+        {
+          "eax": 1505474461
+        },
+        {
+          "eax": 157289359
+        },
+        {
+          "eax": 3940820871
+        },
+        {
+          "eax": 3359122873
+        },
+        {
+          "eax": 324291912
+        },
+        {
+          "eax": 1658527744
+        }
+      ],
+      "default": {
+        "eax": 1658527744
+      },
+      "observe": [
+        "global_g_host_music_bank_headers_rva_68e790",
+        "populated_bank_prefix_200"
+      ],
+      "observe_sha256": true
+    },
+    "host_0c160": {
+      "rva": "0xc160",
+      "args": [
+        "u16",
+        "u16",
+        "u16"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_0c160"
+      ],
+      "responses": [
+        {
+          "eax": 32768
+        },
+        {
+          "eax": 32769
+        },
+        {
+          "eax": 65535
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 32766
+        },
+        {
+          "eax": 32767
+        },
+        {
+          "eax": 50082
+        },
+        {
+          "eax": 10394
+        },
+        {
+          "eax": 38279
+        },
+        {
+          "eax": 5742
+        },
+        {
+          "eax": 15847
+        },
+        {
+          "eax": 43805
+        },
+        {
+          "eax": 16371
+        },
+        {
+          "eax": 48360
+        },
+        {
+          "eax": 43831
+        },
+        {
+          "eax": 28703
+        },
+        {
+          "eax": 33591
+        },
+        {
+          "eax": 4324
+        },
+        {
+          "eax": 20143
+        },
+        {
+          "eax": 48638
+        },
+        {
+          "eax": 43200
+        },
+        {
+          "eax": 17369
+        },
+        {
+          "eax": 32755
+        },
+        {
+          "eax": 64864
+        },
+        {
+          "eax": 64394
+        },
+        {
+          "eax": 4688
+        },
+        {
+          "eax": 53540
+        },
+        {
+          "eax": 15293
+        },
+        {
+          "eax": 989
+        },
+        {
+          "eax": 64865
+        },
+        {
+          "eax": 11928
+        },
+        {
+          "eax": 46027
+        },
+        {
+          "eax": 18095
+        },
+        {
+          "eax": 43801
+        },
+        {
+          "eax": 681
+        },
+        {
+          "eax": 19840
+        },
+        {
+          "eax": 6242
+        },
+        {
+          "eax": 23658
+        }
+      ],
+      "default": {
+        "eax": 23658
+      },
+      "observe": [
+        "global_g_host_music_bank_headers_rva_68e790",
+        "populated_bank_prefix_200"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "program_0000_upper_0000",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        0,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0000_upper_5007",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1342636032,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0000_upper_ffff",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        4294901760,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0001_upper_0000",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0001_upper_5007",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1342636033,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0001_upper_ffff",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        4294901761,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_007f_upper_0000",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        127,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_007f_upper_5007",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1342636159,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_007f_upper_ffff",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        4294901887,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0080_upper_0000",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        128,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0080_upper_5007",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1342636160,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_0080_upper_ffff",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        4294901888,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_ffff_upper_0000",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        65535,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_ffff_upper_5007",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        1342701567,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "program_ffff_upper_ffff",
+      "entry": "exe.host_0bf20",
+      "args": [
+        0,
+        4294967295,
+        0,
+        60,
+        0,
+        40,
+        60
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": []
+}

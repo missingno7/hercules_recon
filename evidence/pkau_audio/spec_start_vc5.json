@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "family": "exe_host_sound_startup_hooks",
+  "scope": "Finite host audio startup domain. Seeded writable state spans RVA 0x690a18..0x7a0204 (1,112,044 bytes, including 16,384 signed volume entries, 1 MiB scratch and adjacent typed tables); synthetic DirectSound device/buffer objects and vtables occupy 0x50010000..0x50013fff. Three cases cover successful initialization, a null DirectSound device, and failed DirectSoundCreate with a stale device followed by failed primary-buffer creation with output-pointer retention. Every engine helper, DirectSound API and COM call is replaced by a recording hook with ordered arguments and full declared-state SHA-256 snapshots at entry/return; scripted HRESULT/output-pointer values are identical on native and source sides. The internal x86 __ftol helper at HERCULES.EXE RVA 0x10d90 is replayed directly in Unicorn because the pinned VC5 CRT member is byte-identical to the original 39-byte helper; no original process is launched. The 1 MiB scratch extent is the declared synthetic domain; writes beyond it are outside-domain.",
+  "functions": [
+    "exe.host_sound_startup_fdf0"
+  ],
+  "regions": [
+    {
+      "name": "audio_state",
+      "rva": "0x690a18",
+      "size": 1112044,
+      "kind": "global",
+      "initial": {
+        "fill": 165
+      },
+      "writable": true
+    },
+    {
+      "name": "ds_heap",
+      "va": "0x50010000",
+      "size": 16384,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342251008
+        ],
+        [
+          4096,
+          "u32",
+          1342255104
+        ],
+        [
+          8204,
+          "u32",
+          1610612768
+        ],
+        [
+          8216,
+          "u32",
+          1610612752
+        ],
+        [
+          12344,
+          "u32",
+          1610612784
+        ]
+      ]
+    },
+    {
+      "name": "native_math_constants",
+      "rva": "0x2eb60",
+      "size": 40,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x2eb60"
+      },
+      "writable": false
+    },
+    {
+      "name": "ftol_runtime",
+      "rva": "0x10d90",
+      "size": 39,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x10d90"
+      },
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "_g_host_sound_volume_table_690a18": "0xa90a18",
+    "_g_host_sound_channel_lanes_79e408": "0xb9e408",
+    "_g_host_sound_next_slot_79e448": "0xb9e448",
+    "_g_host_sound_paused_79e44c": "0xb9e44c",
+    "_g_host_sound_primary_format_698ec8": "0xa98ec8",
+    "_g_exe_799908": "0xb99908",
+    "_g_host_sound_bank_counters_698ed8": "0xa98ed8",
+    "_g_host_audio_channel_ids_799848": "0xb99848",
+    "_g_host_audio_channel_cursors_7998a8": "0xb998a8",
+    "_g_host_sound_loop_flags_698a18": "0xa98a18",
+    "_g_host_sound_scratch_699848": "0xa99848",
+    "_g_exe_79e440": "0xb9e440",
+    "_g_exe_79e444": "0xb9e444",
+    "_g_exe_79e438": "0xb9e438",
+    "_g_exe_79e43c": "0xb9e43c",
+    "_g_registry_config": "0xb9e858",
+    "_g_fatal_owner_window": "0xba0200",
+    "__ftol": "0x410d90"
+  },
+  "stubs": {
+    "audio_native_fdd0": {
+      "rva": "0xfdd0",
+      "args": [
+        "u16",
+        "u16"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_audio_native_fdd0"
+      ],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      }
+    },
+    "host_sound_primary_format_fd50": {
+      "rva": "0xfd50",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_sound_primary_format_fd50"
+      ],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      }
+    },
+    "DirectSoundCreate": {
+      "rva": "0x10a26",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 12,
+      "symbols": [
+        "_DirectSoundCreate@12"
+      ],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      }
+    },
+    "DS_SetCooperativeLevel": {
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 12,
+      "symbols": [],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "va": "0x60000010"
+    },
+    "DS_CreateSoundBuffer": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 16,
+      "symbols": [],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "stack_scratch": {
+        "1": 20
+      },
+      "stack_scratch_inputs": [
+        1
+      ],
+      "va": "0x60000020"
+    },
+    "DS_SetFormat": {
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "symbols": [],
+      "observe": [
+        "audio_state",
+        "ds_heap"
+      ],
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "va": "0x60000030"
+    },
+    "memset": {
+      "va": "0x60000040",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_memset"
+      ],
+      "compiler_runtime": "msvc_memset"
+    }
+  },
+  "cases": [
+    {
+      "name": "normal",
+      "entry": "exe.host_sound_startup_fdf0",
+      "args": [],
+      "writes": {
+        "audio_state": [
+          [
+            1104424,
+            "u32",
+            0
+          ],
+          [
+            1104428,
+            "u32",
+            0
+          ],
+          [
+            1104432,
+            "u32",
+            2864434397
+          ],
+          [
+            1104436,
+            "u32",
+            2309737967
+          ],
+          [
+            1112040,
+            "u32",
+            305419896
+          ],
+          [
+            1105488,
+            "u32",
+            2882343476
+          ]
+        ]
+      },
+      "responses": {
+        "DirectSoundCreate": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                {
+                  "arg": 1
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ],
+        "DS_SetCooperativeLevel": [
+          {
+            "eax": 0
+          }
+        ],
+        "DS_CreateSoundBuffer": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                0,
+                "u32",
+                1342246912
+              ]
+            ]
+          }
+        ],
+        "audio_native_fdd0": [
+          {
+            "eax": 0
+          }
+        ],
+        "host_sound_primary_format_fd50": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0,
+      "original_code_ranges": [
+        [
+          "0x10d90",
+          39
+        ]
+      ]
+    },
+    {
+      "name": "null_device",
+      "entry": "exe.host_sound_startup_fdf0",
+      "args": [],
+      "writes": {
+        "audio_state": [
+          [
+            1104424,
+            "u32",
+            0
+          ],
+          [
+            1104428,
+            "u32",
+            0
+          ],
+          [
+            1104432,
+            "u32",
+            2864434397
+          ],
+          [
+            1104436,
+            "u32",
+            2309737967
+          ],
+          [
+            1112040,
+            "u32",
+            305419896
+          ],
+          [
+            1105488,
+            "u32",
+            2882343476
+          ]
+        ]
+      },
+      "responses": {
+        "DirectSoundCreate": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                {
+                  "arg": 1
+                },
+                0,
+                "u32",
+                0
+              ]
+            ]
+          }
+        ],
+        "audio_native_fdd0": [
+          {
+            "eax": 0
+          }
+        ],
+        "host_sound_primary_format_fd50": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0,
+      "original_code_ranges": [
+        [
+          "0x10d90",
+          39
+        ]
+      ]
+    },
+    {
+      "name": "stale_device_on_failure_with_create_failure",
+      "entry": "exe.host_sound_startup_fdf0",
+      "args": [],
+      "writes": {
+        "audio_state": [
+          [
+            1104424,
+            "u32",
+            1342242816
+          ],
+          [
+            1104428,
+            "u32",
+            0
+          ],
+          [
+            1104432,
+            "u32",
+            2864434397
+          ],
+          [
+            1104436,
+            "u32",
+            2309737967
+          ],
+          [
+            1112040,
+            "u32",
+            305419896
+          ],
+          [
+            1105488,
+            "u32",
+            2882343476
+          ],
+          [
+            1104428,
+            "u32",
+            1342246912
+          ]
+        ]
+      },
+      "responses": {
+        "DirectSoundCreate": [
+          {
+            "eax": 2147500037
+          }
+        ],
+        "DS_SetCooperativeLevel": [
+          {
+            "eax": 0
+          }
+        ],
+        "DS_CreateSoundBuffer": [
+          {
+            "eax": 2147500037
+          }
+        ],
+        "audio_native_fdd0": [
+          {
+            "eax": 0
+          }
+        ],
+        "host_sound_primary_format_fd50": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0,
+      "original_code_ranges": [
+        [
+          "0x10d90",
+          39
+        ]
+      ]
+    }
+  ],
+  "instruction_limit": 1000000
+}

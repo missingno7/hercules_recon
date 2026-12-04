@@ -1,0 +1,1715 @@
+{
+  "schema": 1,
+  "family": "pkau_sound_bank_observable",
+  "scope": "Finite synthetic domain: index 1 with an empty slot and seeded archive header/packed prefix, index 1 with an occupied slot, and index 1200 (upper-bound return). All archive, decoder, cleanup, and DirectSound callees are recording hooks with seeded responses. The complete declared 1 MiB scratch allocation, channel tables, 4,800-entry handle prefix, COM objects, and locked PCM block are compared at every hook boundary and on return; this does not assert production capacities.",
+  "functions": [
+    "exe.host_sound_bank_initialize_f3d0"
+  ],
+  "regions": [
+    {
+      "name": "sound_state_and_scratch",
+      "size": 1052208,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x698a18"
+    },
+    {
+      "name": "sound_handles_4800",
+      "size": 19200,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x799908"
+    },
+    {
+      "name": "sound_device_cell",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x79e440",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342246912
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_directsound_objects",
+      "size": 12288,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "va": "0x50010000",
+      "writes": [
+        [
+          4096,
+          "u32",
+          1342242816
+        ],
+        [
+          12,
+          "u32",
+          1342308352
+        ],
+        [
+          20,
+          "u32",
+          1342308368
+        ],
+        [
+          6144,
+          "u32",
+          1342244864
+        ],
+        [
+          2092,
+          "u32",
+          1342308448
+        ],
+        [
+          2100,
+          "u32",
+          1342308384
+        ],
+        [
+          2108,
+          "u32",
+          1342308432
+        ],
+        [
+          2112,
+          "u32",
+          1342308416
+        ],
+        [
+          2116,
+          "u32",
+          1342308400
+        ],
+        [
+          2124,
+          "u32",
+          1342308464
+        ],
+        [
+          8192,
+          "u32",
+          1342244864
+        ],
+        [
+          8448,
+          "u32",
+          1342244864
+        ],
+        [
+          8704,
+          "u32",
+          1342244864
+        ],
+        [
+          8960,
+          "u32",
+          1342244864
+        ]
+      ]
+    },
+    {
+      "name": "locked_pcm_block",
+      "size": 4096,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "va": "0x50013000"
+    },
+    {
+      "name": "original_sound_literals",
+      "rva": "0x3a500",
+      "size": 64,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x3a500"
+      },
+      "writable": false
+    },
+    {
+      "name": "original_archive_mode",
+      "rva": "0x35fe4",
+      "size": 3,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x35fe4"
+      },
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "_g_host_sound_header_699838": 11114552,
+    "_g_host_sound_scratch_699848": 11114568,
+    "_g_host_sound_bank_counters_698ed8": 11112152,
+    "_g_host_sound_loop_flags_698a18": 11110936,
+    "_g_exe_799908": 12163336,
+    "_g_exe_79e440": 12182592,
+    "_g_host_sound_filename_format": 4433168,
+    "_g_host_sound_create_error": 4433152,
+    "_g_archive_read_mode": 4415460
+  },
+  "stubs": {
+    "sprintf": {
+      "rva": "0x10f40",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_sprintf"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "stack_scratch": {
+        "0": 256
+      },
+      "cstring_args": {
+        "1": 128
+      },
+      "sprintf_single_decimal": true,
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "archive_open": {
+      "rva": "0x5130",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_archive_open"
+      ],
+      "default": {
+        "eax": 3
+      },
+      "cstring_args": {
+        "0": 256,
+        "1": 16
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "archive_read": {
+      "rva": "0x5210",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_archive_read"
+      ],
+      "responses": [
+        {
+          "eax": 1,
+          "writes": [
+            [
+              {
+                "arg": 0
+              },
+              0,
+              "u32",
+              54940485
+            ],
+            [
+              {
+                "arg": 0
+              },
+              4,
+              "u32",
+              32
+            ],
+            [
+              {
+                "arg": 0
+              },
+              8,
+              "u32",
+              305419810
+            ],
+            [
+              {
+                "arg": 0
+              },
+              12,
+              "u32",
+              256
+            ]
+          ]
+        },
+        {
+          "eax": 1,
+          "writes": [
+            [
+              {
+                "arg": 0
+              },
+              0,
+              "u32",
+              1985229328
+            ],
+            [
+              {
+                "arg": 0
+              },
+              4,
+              "u32",
+              839939668
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 1
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "archive_fatal": {
+      "rva": "0x10460",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_archive_fatal"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "archive_close": {
+      "rva": "0x51f0",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_archive_close"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "host_sound_decode_2410": {
+      "rva": "0x2410",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_sound_decode_2410"
+      ],
+      "stack_scratch": {
+        "3": 4
+      },
+      "stack_scratch_inputs": [
+        3
+      ],
+      "default": {
+        "eax": 0,
+        "writes": [
+          [
+            {
+              "arg": 1
+            },
+            0,
+            "u16",
+            4096
+          ],
+          [
+            {
+              "arg": 1
+            },
+            2,
+            "u16",
+            8192
+          ],
+          [
+            {
+              "arg": 1
+            },
+            4,
+            "u16",
+            12288
+          ],
+          [
+            {
+              "arg": 1
+            },
+            6,
+            "u16",
+            16384
+          ],
+          [
+            {
+              "arg": 1
+            },
+            8,
+            "u16",
+            20480
+          ],
+          [
+            {
+              "arg": 1
+            },
+            10,
+            "u16",
+            24576
+          ],
+          [
+            {
+              "arg": 1
+            },
+            12,
+            "u16",
+            28672
+          ],
+          [
+            {
+              "arg": 1
+            },
+            14,
+            "u16",
+            32512
+          ],
+          [
+            {
+              "arg": 1
+            },
+            16,
+            "u16",
+            32768
+          ],
+          [
+            {
+              "arg": 1
+            },
+            18,
+            "u16",
+            36864
+          ],
+          [
+            {
+              "arg": 1
+            },
+            20,
+            "u16",
+            40960
+          ],
+          [
+            {
+              "arg": 1
+            },
+            22,
+            "u16",
+            45056
+          ],
+          [
+            {
+              "arg": 1
+            },
+            24,
+            "u16",
+            49152
+          ],
+          [
+            {
+              "arg": 1
+            },
+            26,
+            "u16",
+            53248
+          ],
+          [
+            {
+              "arg": 1
+            },
+            28,
+            "u16",
+            57344
+          ],
+          [
+            {
+              "arg": 1
+            },
+            30,
+            "u16",
+            61440
+          ]
+        ]
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "cleanup_native_f710": {
+      "rva": "0xf710",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_cleanup_native_f710"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_create_buffer": {
+      "va": 1342308352,
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 16,
+      "symbols": [],
+      "default": {
+        "eax": 0,
+        "writes": [
+          [
+            {
+              "arg": 2
+            },
+            0,
+            "u32",
+            1342251008
+          ]
+        ]
+      },
+      "stack_scratch": {
+        "1": 20
+      },
+      "stack_scratch_inputs": [
+        1
+      ],
+      "stack_pointer_inputs": {
+        "1": {
+          "16": 16
+        }
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_duplicate_buffer": {
+      "va": 1342308368,
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 12,
+      "symbols": [],
+      "responses": [
+        {
+          "eax": 0,
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              0,
+              "u32",
+              1342251264
+            ]
+          ]
+        },
+        {
+          "eax": 0,
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              0,
+              "u32",
+              1342251520
+            ]
+          ]
+        },
+        {
+          "eax": 0,
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              0,
+              "u32",
+              1342251776
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_set_position": {
+      "va": 1342308384,
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_set_frequency": {
+      "va": 1342308400,
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_set_pan": {
+      "va": 1342308416,
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_set_volume": {
+      "va": 1342308432,
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 8,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_lock": {
+      "va": 1342308448,
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 32,
+      "symbols": [],
+      "stack_scratch": {
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4
+      },
+      "default": {
+        "eax": 0,
+        "writes": [
+          [
+            {
+              "arg": 3
+            },
+            0,
+            "u32",
+            1342255104
+          ],
+          [
+            {
+              "arg": 4
+            },
+            0,
+            "u32",
+            16
+          ],
+          [
+            {
+              "arg": 5
+            },
+            0,
+            "u32",
+            0
+          ],
+          [
+            {
+              "arg": 6
+            },
+            0,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    },
+    "ds_unlock": {
+      "va": 1342308464,
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 20,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "sound_state_and_scratch",
+        "sound_handles_4800",
+        "sound_device_cell",
+        "synthetic_directsound_objects",
+        "locked_pcm_block",
+        "original_sound_literals",
+        "original_archive_mode"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "index_1200_upper_bound",
+      "entry": "exe.host_sound_bank_initialize_f3d0",
+      "args": [
+        1200
+      ],
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "index_1_occupied_slot",
+      "entry": "exe.host_sound_bank_initialize_f3d0",
+      "args": [
+        1
+      ],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "sound_handles_4800": [
+          [
+            16,
+            "u32",
+            1342251008
+          ]
+        ]
+      }
+    },
+    {
+      "name": "index_1_construct_8bit",
+      "entry": "exe.host_sound_bank_initialize_f3d0",
+      "args": [
+        1
+      ],
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "eef80fd58cb07fa859801a266478341c0bac0a8754480cc0ced10116fe94d2d0",
+    "recovery_id": "exe.host_sound_bank_initialize_f3d0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "2b4d2bdf0aff3a74724e01c9ca5705c3c9119174f19b029e9d11c86737996880",
+    "prototype": {
+      "id": "exe.host_sound_bank_initialize_f3d0",
+      "status": "RECONSTRUCTED",
+      "source": "src/pc/host_sound_bank.cpp",
+      "symbol": "_host_sound_bank_initialize_f3d0",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0xf3d0",
+      "size": 832,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "index",
+          "type": "unsigned int",
+          "base_type": "unsigned int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_0": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned int"
+        }
+      },
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_exe_799908",
+        "offset": 52,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_filename_format",
+        "offset": 79,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_sprintf",
+        "offset": 85,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_archive_read_mode",
+        "offset": 97,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_archive_open",
+        "offset": 103,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 126,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_archive_read",
+        "offset": 131,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 136,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_create_error",
+        "offset": 151,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_archive_fatal",
+        "offset": 156,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 165,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 173,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 307,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_79e440",
+        "offset": 337,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 408,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_scratch_699848",
+        "offset": 413,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_archive_read",
+        "offset": 427,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 433,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 472,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 521,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_scratch_699848",
+        "offset": 532,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_sound_decode_2410",
+        "offset": 546,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 551,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_scratch_699848",
+        "offset": 581,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_scratch_699848",
+        "offset": 644,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_79e440",
+        "offset": 717,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_799908",
+        "offset": 729,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_799908",
+        "offset": 751,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_f710",
+        "offset": 773,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_sound_header_699838",
+        "offset": 786,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_bank_counters_698ed8",
+        "offset": 795,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_sound_loop_flags_698a18",
+        "offset": 803,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_archive_close",
+        "offset": 808,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_sound_bank.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\fixture_specs\\build\\2a25d796eb1c6053.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_bank.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.207251299987547,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_bank.cpp": "2b4d2bdf0aff3a74724e01c9ca5705c3c9119174f19b029e9d11c86737996880",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windows.h": "1de22ddc1b079d330a8f5b02338a5ad5681b060cf3ac86f984a243ff2bdd9303",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winresrc.h": "11b7cb81346fdb5868a17e28e6d478a33e63a0e30cab57b9fb0fdf7b77620cdf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dlgs.h": "574abaa60ee96ca80c660badf12201a26d705f0aa0d2fd8461b3dfb2f3a64c44",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winver.h": "3300c37a50556184b9350efed0340bd745543c90e5b4eb732b545c0e5ffbd9ab",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\excpt.h": "f55feba8c0b082fd6fcb4b0c4994f45524663268201caacdd6debe7a11c57f40",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdarg.h": "0b757d642e8c3825d898f8856c810c3d5b30709a28b76fb0f832f3c71b9b7a35",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windef.h": "766cb00a0cfef84ae773f88426b3daf2be078651e3edb7f1e9c37a0ccdc55cd6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnt.h": "1dd56925da5382831a1cc2ce3dd35421608f495d5e17600ed49a723a265f6ea2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ctype.h": "0e78f9365bbefc267bc828eb62a284b9e264242735e1f8d62978a1d41a8aabf6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack4.h": "e7fe25e42321b87ddac3f409523d363179b9d48841c013924a06df1f7dbfe416",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\poppack.h": "2285f7d4b158ae700dd5c2840fea412613238e7b90384ef8853bd5350e417e67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack2.h": "e9bab3bee620c8af1adf83c49eb75910bb3cdd2a049123a13e6a60f5296ee921",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winbase.h": "343f4e188107520e0e215bcb074c95924a999d0debf36ecd5a74fbedc43c9e2f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winerror.h": "c0c74a389028deb19cb407b2159bee4fc1c789f25f8bf212b46ee15083f119ce",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wingdi.h": "23f25eec95cf776f75add1c694f0cb920e8e54dd9bf26320755e864ac76f0554",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack1.h": "28725bcd47f82df5b75ee8e8057cbbb9818386533f12ad538d8fbe0c1bc00953",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winuser.h": "df89c70f2c4392643f25d8b7e70d19b2052041d3bf4e2cb08f671ee6483a20ea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnls.h": "7fff71440b5eb8bc49ee2fef8586d815159c4f0632b513d7b3b9ef9d02012249",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincon.h": "e5f81f33185cade977c962bb25f46255dc71a51352a1cde230025f2cfdb3af8f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winreg.h": "0737d6be515977cf2e3574e9071b8f2f1d6e7bd835db538ab91d5ee4ca758f1d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnetwk.h": "3ec8a55f41ea158638963d32fafdd068688e53083686416c3e106ea82bfe4cea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cderr.h": "da0d72c38f6268810b94f721845fb745979f290b2813e40796b7ea8f76fff2b0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dde.h": "ef0fa2aa9775651ba62e96ea1ebdad1f038b0c220d5a2faa3fabe2bfd0f99758",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ddeml.h": "87280ef211e489bb59249143d61953843aa7b733a3f524b8face8731d59c0c75",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\lzexpand.h": "a425be116f26a76708161a4ce687ab3cd3d4aa60efae9cb818f5498a60b9c452",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mmsystem.h": "3ba7c98ffc53b070a60d3ea18fb3b0cdb4c0ceb1743fad6239d6dda9cb8c09f0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\nb30.h": "ea9df4be61e7a50a2aae841d5da8344d45692c5a39bb0b327858509fb762fe72",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpc.h": "3d7e3afb3600d79164e3a63d7192ac70750e40d1cda11b8759d46e27a7cf03b4",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdce.h": "8c23d02c36ae0e5a91996d8ffc1530ac0fc07c24f638d5349bbd8c7325049775",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdcep.h": "05de5cf218e56e213ea9658341eaf60e393954309a880b05ac69ed4366ed7ac2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsi.h": "b9fb67d0f6b53dd16a262ded2d5099ef07465c9db8450b9ebfdc6d4a5ea4a8bf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnterr.h": "380678ead8758442cc7ad69e99c8b0fb887af547a7e522ee89afa28390cabdfa",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\shellapi.h": "494520fe788d0538cb27158d2dad7f6a5366852ad86f840643a8dc702f146e31",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winperf.h": "cd783635384bc6c59a79c17b1ff3c4045a2103fb827158d809f8a32c6dc3de15",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock2.h": "4865b037234d0852380d27f192cbf8cf731fba8b61af81812945e84ff092a2cb",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mswsock.h": "c34752d2456927fb4079f65b7c2268a0664b7fab0f15427cb27a33b2a92403bd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock.h": "4f74706eb39d851b15bfb2d05b473e9ec1f3ca331ac917e686081ad0d2fbbb11",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincrypt.h": "169cafded4dd1da79b1b86eaee91d73fb8ed3b4a35a83ba75304015bee48c38d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\commdlg.h": "b7a108e6a73169d950e27f5e6cf66c673f52ec4b22088c8072fa3d88f962ec3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winspool.h": "9b94359ceaf4fa70e634e688c19345b5648dff46a9fba26380648a52fa961f71",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\prsht.h": "21989b733a0ea8e0f74e95865239ebb349084608902aabf7bf7b13cd6d060bcd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole.h": "a3a8c2c7fe2913fa103b09c6ede7b31dec9443c15e4662ddd2db617c75986071",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole2.h": "a22c4339e6e64a90e7ef75fcdbacc752c59852e11bc15649cae3cdf5813d55ae",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack8.h": "52d62aa2959c87054194387de0e84f223fa88e8b4092e28f312f7e636dfc8658",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objbase.h": "17bb4450555c046ad995c8af7d921296b510cf30f916f56f23c232b800b6c418",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcndr.h": "a2af090d449fe24f8218367e79630e803fcbaf992a432c98483cf4bf291a671f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsip.h": "389e9ab616c887452ad891a7efea363a9f15c4bfe37b56c7ffa791bc83455972",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wtypes.h": "b78d73651e374bdb981ce3be29d255b9733165c8ea88234a36d68849357f6b7f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\unknwn.h": "c8aa825b43be35df38faea40dd4c6eda2874fbd50dd3af62ebf2896ecbe92ca1",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objidl.h": "dbfb3320d07a3944de5769fd8efba3b31e3e160921c35e2661889dfbff81226f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cguid.h": "8febc26d3a317c29a53e1da0a7e9af9bf1e44c6e91b695970c8e860e90e08669",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleauto.h": "a34e06ca11208ed48bf83e3631a2901772088687d21bb949c9d41623d5ba5271",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oaidl.h": "7907293e23cab3f5f6993eb2f206d57692811b2da99eae9d180fe7a367d1ee73",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleidl.h": "06d9e9bd79bd50902d56ced82d6dc310f3478e4d98f77cb0a98026e27d998f3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsvc.h": "fef31bda20de40b9f769317ede721d0f3b897ebce4d9c1617d04c6617bd7fd42",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mcx.h": "10e6cd5919883ed49ba3ea3fcf792b8c521cb9b2c9c80e2bcb6d7b04131927ac",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\imm.h": "d024b7cd9fd5db3fd5dbcf1431e0eb3744c1710409a790c40e6c44c4f1d83e5a",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dsound.h": "e1d10405620bf8fb08d355662c1b559b1348ae8d51ea95c38d56b6f45c68a085",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdio.h": "b8347d1031e2425177c047a69121adffa39d41932c38c95a45b71c1c59378652",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_bank.h": "20d8b0f35c01a1666d680e204863e6d8acd48467b59220868353ee12a0846b90",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_channel_storage.h": "3d8d5a48bd98973e572bdf1f2e36fc5e4fb43ec3d616905228c8ad941ce4f593",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.h": "0b82f9ab78527e662ced3210dd56076d4f0bb93732b46fbb3f16b0fe21b8123f"
+      },
+      "stdout": "host_sound_bank.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "e27f4a9c0f6d30ea161253633c67437a8a069c49ec078559d8d9b9511719e0a8",
+      "object_path": "work\\pkau\\fixture_specs\\build\\2a25d796eb1c6053.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "HERCULES.EXE",
+        "rva": 7969032,
+        "size": 19200,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_799908",
+        "region": "global_g_exe_799908",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_f710",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_sound_channel_stop_fa10",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_sound_bank_restore_f760",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_sound_pause_ffb0",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_sound_resume_10030",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_audio_poll",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_0f7c0",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_0f940",
+            "symbol": "_g_exe_799908"
+          },
+          {
+            "owner": "exe.host_0fbf0",
+            "symbol": "_g_exe_799908"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x799908",
+            "size": 19200,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_f710",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_sound_channel_stop_fa10",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_sound_bank_restore_f760",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_sound_pause_ffb0",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_sound_resume_10030",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_audio_poll",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_0f7c0",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_0f940",
+                "symbol": "_g_exe_799908"
+              },
+              {
+                "owner": "exe.host_0fbf0",
+                "symbol": "_g_exe_799908"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 7988288,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_79e440",
+        "region": "global_g_exe_79e440",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_ff70",
+            "symbol": "_g_exe_79e440"
+          },
+          {
+            "owner": "exe.host_sound_primary_format_fd50",
+            "symbol": "_g_exe_79e440"
+          },
+          {
+            "owner": "exe.host_05450",
+            "symbol": "_g_exe_79e440"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x79e440",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_ff70",
+                "symbol": "_g_exe_79e440"
+              },
+              {
+                "owner": "exe.host_sound_primary_format_fd50",
+                "symbol": "_g_exe_79e440"
+              },
+              {
+                "owner": "exe.host_05450",
+                "symbol": "_g_exe_79e440"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 6917848,
+        "size": 2400,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_host_sound_bank_counters_698ed8",
+        "region": "global_g_host_sound_bank_counters_698ed8",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.host_0f940",
+            "symbol": "_g_host_sound_bank_counters_698ed8"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x698ed8",
+            "size": 2400,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.host_0f940",
+                "symbol": "_g_host_sound_bank_counters_698ed8"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 6916632,
+        "size": 1200,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_host_sound_loop_flags_698a18",
+        "region": "global_g_host_sound_loop_flags_698a18",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.host_sound_resume_10030",
+            "symbol": "_g_host_sound_loop_flags_698a18"
+          },
+          {
+            "owner": "exe.host_0f940",
+            "symbol": "_g_host_sound_loop_flags_698a18"
+          },
+          {
+            "owner": "exe.host_0fbf0",
+            "symbol": "_g_host_sound_loop_flags_698a18"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x698a18",
+            "size": 1200,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.host_sound_resume_10030",
+                "symbol": "_g_host_sound_loop_flags_698a18"
+              },
+              {
+                "owner": "exe.host_0f940",
+                "symbol": "_g_host_sound_loop_flags_698a18"
+              },
+              {
+                "owner": "exe.host_0fbf0",
+                "symbol": "_g_host_sound_loop_flags_698a18"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "archive_open",
+        "callee": "archive_open",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "seed": 3364103683,
+        "source": "int __cdecl archive_open(const char *,const char *)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "archive_read",
+        "callee": "archive_read",
+        "declared_type": "size_t",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "size_t"
+        },
+        "values": [
+          0,
+          1,
+          4294967294,
+          4294967295
+        ],
+        "seed": 136417338,
+        "source": "size_t __cdecl archive_read(void *,size_t,size_t,int)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "archive_close",
+        "callee": "archive_close",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "seed": 3901016483,
+        "source": "int __cdecl archive_close(int)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 666,
+      "udt_layouts": 74,
+      "type_stream_sha256": "7e18fa5fa7faca3bd9b0c896c7829d3a90e142a673c429c15f48f69eab12c132"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {
+        "_g_exe_79e440": {
+          "type": "IDirectSound",
+          "declared_size": 4,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x15e",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2d4",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 4,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_exe_79e440",
+            "rva": 7988288,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_exe_79e440",
+          "parent_region": "global_g_exe_79e440"
+        }
+      },
+      "direct_globals": {
+        "_g_exe_79e440": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [
+        {
+          "key": [
+            "('global', '_g_exe_79e440', 0)",
+            "12"
+          ],
+          "accesses": [
+            {
+              "offset": 12,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x169",
+              "indexed": false
+            }
+          ]
+        },
+        {
+          "key": [
+            "('global', '_g_exe_79e440', 0)",
+            "20"
+          ],
+          "accesses": [
+            {
+              "offset": 20,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2e2",
+              "indexed": false
+            }
+          ]
+        }
+      ],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_exe_79e440": {
+        "type": "IDirectSound",
+        "shape": {
+          "type": "IDirectSound",
+          "declared_size": 4,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x15e",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2d4",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 4,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_exe_79e440",
+            "rva": 7988288,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_exe_79e440",
+          "parent_region": "global_g_exe_79e440"
+        },
+        "pointer_offset": 0,
+        "size": 4
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 1.4871865000459366,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

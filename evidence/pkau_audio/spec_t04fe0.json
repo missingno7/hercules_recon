@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "family": "title_04fe0_direct",
+  "scope": "Direct source-extent fixture: native TITLE.DLL RVA 0x4fe0 compared with freshly compiled src/title/r04d80.c contribution; existing 160-byte recovery extent is used; no ledger state changes. Synthetic domain: 256 writable 12-byte TitleCell records at RVA 0x2d340, all bytes seeded with 0xa5 except per-case typed next_04 prefixes. Compare complete writable region and ordered external-call transcript.",
+  "functions": [
+    "title.title_04fe0"
+  ],
+  "regions": [
+    {
+      "name": "title_cells",
+      "rva": "0x2d340",
+      "size": 3072,
+      "kind": "global",
+      "initial": {
+        "fill": 165
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_2d340": "$title_cells"
+  },
+  "cases": [
+    {
+      "name": "seed_zero_prefix",
+      "entry": "title.title_04fe0",
+      "args": [],
+      "writes": {
+        "title_cells": [
+          [
+            4,
+            "u16",
+            0
+          ],
+          [
+            1532,
+            "u16",
+            0
+          ],
+          [
+            3068,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "seed_ones_prefix",
+      "entry": "title.title_04fe0",
+      "args": [],
+      "writes": {
+        "title_cells": [
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            1532,
+            "u16",
+            43690
+          ],
+          [
+            3068,
+            "u16",
+            21845
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "seed_mixed_prefix",
+      "entry": "title.title_04fe0",
+      "args": [],
+      "writes": {
+        "title_cells": [
+          [
+            4,
+            "u16",
+            4660
+          ],
+          [
+            1532,
+            "u16",
+            22136
+          ],
+          [
+            3068,
+            "u16",
+            39612
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ]
+}

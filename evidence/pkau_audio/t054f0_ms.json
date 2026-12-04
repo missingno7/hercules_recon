@@ -1,0 +1,2879 @@
+{
+  "schema": 1,
+  "kind": "bounded_function_differential",
+  "family": "pkau_title_054f0_observable",
+  "selector": "title.title_054f0",
+  "scope": "Synthetic title audio domain: 0x3e8-byte engine-interface view pointing to a 0x1b34-byte context prefix with 2,048 three-byte sound entries, 24 64-byte records, and a 0x134-byte owner record. Cases cover a normal sound, the 0xff bank sentinel, the id 0x800 branch, and a high nonlinked volume scale. All direct title callees are recording hooks with seeded scalar returns; formatted string pointers are compared by contents. Full declared memory and SHA-256 snapshots at each hook boundary are compared; no full engine-object capacity is inferred. Argument 2 at title_0cc10 is observed as its low WORD: original interface slot +0x388 always resolves to HERCULES.EXE 0xbf20, whose sole argument-2 read is mov ax,word ptr [esp+0x18] at 0xbf38 (entry ESP+8 after four saved registers); 0xbf3d/0xbf46 check AX and 0xbf50 sign-extends AX for table indexing. Upper 16 bits never escape to a callee. See slot388_consumption.json. Linked 0x4000 cases and title_fx_pan execution remain outside this finite fixture.",
+  "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+  "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+  "provenance": {
+    "head": "5d041509acc313a01f6a1f822466cc0c227877fb",
+    "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+    "fixture_sha256": "2f140de82581061b87d605d2930bd58f6e96efae23aa695564585c127208305f",
+    "harness_sha256": "18e100b35ed51aabfa499f0780d55244894152f4b276f2c91324ae11b3846acd",
+    "target": "assets/pc/HERCULES/TITLE.DLL",
+    "target_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+    "toolchain": {
+      "kind": "modern-msvc-x86",
+      "version": "19.44.35225.0",
+      "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+      "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+      "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+      "tools_sha256": {
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+      },
+      "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+    },
+    "emulator": {
+      "engine": "Unicorn CPU emulator",
+      "unicorn_version": "2.1.4",
+      "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+      "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+      "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "dependency_origin": {
+        "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+        "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+        "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+      }
+    },
+    "python": "3.11.9",
+    "source_sha256": {
+      "src/title/r04d80.c": "3da3ac403e6a26d434960c8e3db31d21161e32fb906ef551ae3f0581db035e74",
+      "src/title/title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+      "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "src/title/title_slots.h": "301aded52d8e071ec0fd4788caeefed6b7528fe1d1fc6459cf27c693dc221a66",
+      "src/title/title_screen.h": "18ddb6112c5592b914e64880e1cc8426b2f556d95ef3dcd7c5ef4e1d14f7f3fd",
+      "src/title/title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc"
+    },
+    "support_sha256": {
+      "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "scripts/fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+      "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+    },
+    "input_sha256": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\specs\\spec_t054f0.json": "2f140de82581061b87d605d2930bd58f6e96efae23aa695564585c127208305f",
+      "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\TITLE.DLL": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\differential_fixture_runtime.py": "18e100b35ed51aabfa499f0780d55244894152f4b276f2c91324ae11b3846acd",
+      "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\r04d80.c": "3da3ac403e6a26d434960c8e3db31d21161e32fb906ef551ae3f0581db035e74",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\port\\compat\\title_context.h": "f1c89031f1828d4e6ff022607422e90cb9b224a328548f4d7637e14eab958c53",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\limits.h": "2ed583abdb8a052b919d4652b10839e28a6fadbe63674108dcc65f719c9ff51c",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime.h": "a2fe9117dc2640e243f91fa94e1d05fc35083218c2a67a446db9e34cece779b5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\sal.h": "cda06459ca38681800ce5e98703c66534c74a803aa652bd4bc2b3407dd45ed46",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\concurrencysal.h": "1ea9a2e32a6ff298ad7904610cc71028caa9b172399a579ca90a120d1b1aec12",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vadefs.h": "200b49c2efd26bc7a92e9dfa3b847cc612b237dff5c7291d9f901d39b4a5e52e",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\string.h": "39767b2e1963b8ef679b62d5e27cb2d0ca1de6a6173b75389b79c9d575da92fc",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memory.h": "18ca520416579183bc369c0a8e555914db5c7577075b9359173fc6bc45595560",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memcpy_s.h": "359f3ce9e84bc00c983f01d9c3375d0ca9e0ef6a42e797d16e119c62b2ef333b",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\errno.h": "c64e8df96f057fdebc0474bd765cee3ae17de34a2b1fc9d197597321f2d1e447",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime_string.h": "b05204f6814d1d7b7ca729b41d4192d0e47722f162c0b1d322f994bf9650af63",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_wstring.h": "c485f918d43f0f846d77a36eaee9e111f57bf2eec32db7d9719ff924771744c6",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+      "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\stddef.h": "3f1f7eeefad270928749c89a2a2094ccc3f38829b1d8c197f6ce7483ead2284c",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\title_slots.h": "301aded52d8e071ec0fd4788caeefed6b7528fe1d1fc6459cf27c693dc221a66",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\title_screen.h": "18ddb6112c5592b914e64880e1cc8426b2f556d95ef3dcd7c5ef4e1d14f7f3fd",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc"
+    }
+  },
+  "builds": [
+    {
+      "source": "src/title/r04d80.c",
+      "compiled_source": "src/title/r04d80.c",
+      "source_sha256": "3da3ac403e6a26d434960c8e3db31d21161e32fb906ef551ae3f0581db035e74",
+      "compiler": "modern-msvc",
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Ob0",
+        "/Ob1",
+        "/Gy",
+        "/GS-",
+        "/D_NO_CRT_STDIO_INLINE",
+        "/TC",
+        "/FID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\port\\compat\\title_context.h",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\fixtures\\t054f0_ms_scratch\\unit-0.deps.json",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\fixtures\\t054f0_ms_scratch\\unit-0.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title\\r04d80.c"
+      ],
+      "flags": [
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Ob0",
+        "/Ob1",
+        "/Gy",
+        "/GS-",
+        "/D_NO_CRT_STDIO_INLINE",
+        "/TC",
+        "/FID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\port\\compat\\title_context.h",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\title",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\fixtures\\t054f0_ms_scratch\\unit-0.deps.json",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\fixtures\\t054f0_ms_scratch\\unit-0.obj"
+      ],
+      "object_sha256": "0172e4115fbc23fc47d0f0111460db454844f253fe62b8a0a4aa7c7a3d0c6512"
+    }
+  ],
+  "compiler_calls": 1,
+  "compiler_readonly": {
+    "object0:37:.rdata": {
+      "va": 1879052288,
+      "size": 28,
+      "sha256": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53"
+    },
+    "object0:38:.rdata": {
+      "va": 1879056384,
+      "size": 19,
+      "sha256": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+    }
+  },
+  "compiler_blocked_sections": [
+    {
+      "section": ".text$mn",
+      "va": 1879060480,
+      "size": 558,
+      "policy": "execution forbidden"
+    }
+  ],
+  "compiler_clones": {},
+  "compiler_unbound_externals": {},
+  "compiler_mapped_code": {},
+  "functions": [
+    {
+      "id": "title.title_054f0",
+      "status": "RECONSTRUCTED",
+      "rva": "0x54f0",
+      "size": 1408,
+      "source": "src/title/r04d80.c",
+      "symbol": "_title_054f0",
+      "flags": [
+        "/O2"
+      ],
+      "native_extent_sha256": "6bd0b105204e4726bdf97ef3e80e6d97aad6ded17500886e0ff4ab74ab55cb13",
+      "candidate_va": 1879048192,
+      "candidate_size": 825,
+      "candidate_sha256": "a71355355ae96757ac04363512e820bc244f6dc80fa69add904c814f7ffaf731"
+    }
+  ],
+  "regions": {
+    "synthetic_engine_interface_3e8": {
+      "va": 268614464,
+      "size": 1000,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "541b3e9daa09b20bf85fa273e5cbd3e80185aa4ec298e765db87742b70138a53",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          4,
+          "u32",
+          1342640128
+        ]
+      ]
+    },
+    "synthetic_resource_context_1b34": {
+      "va": 1342640128,
+      "size": 6964,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "ddb54a5168790e5786433ef304ff9c0621b7f54b326f4154d9c05aa25b701968",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "title_sound_records_24": {
+      "va": 268618912,
+      "size": 1536,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "object_0_0": {
+      "va": 1342636032,
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "740d40c8e8c9187505cb9d64faff7397e8aa874f06c352b78d5b114c4d0e82d4474b65a8d828dcc91a5a4aa639b5da62bd5db1b8ee5b5f6de419a0898777c7b29b73941d67db4f54898230beff814bebab96a98294778999df7ac5fc54b39885fdb789826965146728f59c944ee36c4d6b9b81db1e21556b9f5de9a335dc9dba4d93949f489beb5974a82bfc9817f70e39d9a926302abc0e66688bc8ac9ae1e5eba82d77a6a6476a94768514fb47df2445d56566860c01eba290ba4283b28ad578ec918dba140bff96a7f65133fc75a4a42b70e0484ab59a678c9888215c1d37ea0277482a2e687c318a0945b52b1d08f0d2c014987e7be211ae577efd6270ab353aa9c3353881b02195dddd0a1023c9c0c7d814004e463a7de78504cc2956b2b4d587f1e6cdcd2b987fb4558650090952c8c2db"
+      },
+      "initial_sha256": "4545dc29c472db008e85816e0869031ab90dd599ab8b383929e7bb4180f78ff6",
+      "writable": true,
+      "trace_writes": false,
+      "writes": [
+        [
+          88,
+          "u32",
+          0
+        ],
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          104,
+          "u32",
+          0
+        ],
+        [
+          108,
+          "u32",
+          0
+        ],
+        [
+          288,
+          "u32",
+          0
+        ]
+      ]
+    },
+    "title_audio_globals": {
+      "va": 268606888,
+      "size": 104,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "title_pan_globals": {
+      "va": 268618860,
+      "size": 28,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "initial_sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+      "writable": true,
+      "trace_writes": false,
+      "writes": []
+    },
+    "original_title_format_linked": {
+      "va": 268575144,
+      "size": 28,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x221a8"
+      },
+      "initial_sha256": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+      "writable": false,
+      "trace_writes": false,
+      "writes": []
+    },
+    "original_title_format_values": {
+      "va": 268575124,
+      "size": 19,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x22194"
+      },
+      "initial_sha256": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6",
+      "writable": false,
+      "trace_writes": false,
+      "writes": []
+    }
+  },
+  "entry_defaults": {
+    "registers": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355,
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "eflags": 514
+    },
+    "stack_va": 1644167168,
+    "stack_size": 65536,
+    "esp": 1644199936,
+    "return_sentinel": 1644228608,
+    "stack_fill": 0
+  },
+  "fixture_scaffolding": {},
+  "bindings": {
+    "_g_engine_interface": 268614464,
+    "_g_29da8$S197": 268606888,
+    "_g_29da8": 268606888,
+    "_g_29dac$S194": 268606892,
+    "_g_29dac": 268606892,
+    "_g_29db0$S198": 268606896,
+    "_g_29db0": 268606896,
+    "_g_29db4$S199": 268606900,
+    "_g_29db4": 268606900,
+    "_g_29db8$S195": 268606904,
+    "_g_29db8": 268606904,
+    "_g_29dc0$S200": 268606912,
+    "_g_29dc0": 268606912,
+    "_g_29e04$S196": 268606980,
+    "_g_29e04": 268606980,
+    "_g_29e00$S201": 268606976,
+    "_g_29e00": 268606976,
+    "_g_2cc78": 268618872,
+    "_g_2cc7c": 268618876,
+    "_g_2cc6c": 268618860,
+    "_g_2cc70": 268618864,
+    "_g_2cc74": 268618868,
+    "_g_2cc80": 268618880,
+    "_g_2cc84": 268618884,
+    "_g_2cca0": 268618912,
+    "??_C@_0BM@IIBA@?6?5LinkedSoundFx?5?$CFd?5?3?3?5?$CFd?5?$CFd?$AA@": 268575144,
+    "??_C@_0BD@CMGJ@?6?50x?$CFx?50x?$CFx?50x?$CFx?5?6?$AA@": 268575124,
+    "_title_0c6f0": 268486384,
+    "_title_016e0": 268441312,
+    "_title_05080": 268456064,
+    "_title_0cc10": 268487696,
+    "_title_0c700": 268486400
+  },
+  "stubs": {
+    "title_0c6f0": {
+      "rva": "0xc6f0",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_title_0c6f0"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "synthetic_engine_interface_3e8",
+        "synthetic_resource_context_1b34",
+        "title_sound_records_24",
+        "object_0_0",
+        "title_audio_globals",
+        "title_pan_globals",
+        "original_title_format_linked",
+        "original_title_format_values"
+      ],
+      "observe_sha256": true,
+      "resolved_va": 268486384
+    },
+    "title_016e0": {
+      "rva": "0x16e0",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_title_016e0"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "cstring_args": {
+        "0": 128
+      },
+      "observe": [
+        "synthetic_engine_interface_3e8",
+        "synthetic_resource_context_1b34",
+        "title_sound_records_24",
+        "object_0_0",
+        "title_audio_globals",
+        "title_pan_globals",
+        "original_title_format_linked",
+        "original_title_format_values"
+      ],
+      "observe_sha256": true,
+      "resolved_va": 268441312
+    },
+    "title_05080": {
+      "rva": "0x5080",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_title_05080"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0
+      },
+      "observe": [
+        "synthetic_engine_interface_3e8",
+        "synthetic_resource_context_1b34",
+        "title_sound_records_24",
+        "object_0_0",
+        "title_audio_globals",
+        "title_pan_globals",
+        "original_title_format_linked",
+        "original_title_format_values"
+      ],
+      "observe_sha256": true,
+      "resolved_va": 268456064
+    },
+    "title_0cc10": {
+      "rva": "0xcc10",
+      "args": [
+        "u32",
+        "u16",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_title_0cc10"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "synthetic_engine_interface_3e8",
+        "synthetic_resource_context_1b34",
+        "title_sound_records_24",
+        "object_0_0",
+        "title_audio_globals",
+        "title_pan_globals",
+        "original_title_format_linked",
+        "original_title_format_values"
+      ],
+      "observe_sha256": true,
+      "resolved_va": 268487696
+    },
+    "title_0c700": {
+      "rva": "0xc700",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_title_0c700"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "synthetic_engine_interface_3e8",
+        "synthetic_resource_context_1b34",
+        "title_sound_records_24",
+        "object_0_0",
+        "title_audio_globals",
+        "title_pan_globals",
+        "original_title_format_linked",
+        "original_title_format_values"
+      ],
+      "observe_sha256": true,
+      "resolved_va": 268486400
+    }
+  },
+  "trace_helpers": {},
+  "constants": {
+    "synthetic_engine_interface_3e8": 268614464,
+    "synthetic_resource_context_1b34": 1342640128,
+    "title_sound_records_24": 268618912,
+    "object_0_0": 1342636032,
+    "title_audio_globals": 268606888,
+    "title_pan_globals": 268618860,
+    "original_title_format_linked": 268575144,
+    "original_title_format_values": 268575124
+  },
+  "random_cases": [],
+  "instruction_limit": 50000,
+  "observation_budget_bytes_per_side": 33554432,
+  "cases_run": 4,
+  "passed": 4,
+  "first_divergence": null,
+  "cases": [
+    {
+      "case": "normal_sound",
+      "entry": "title.title_054f0",
+      "inputs": {
+        "name": "normal_sound",
+        "entry": "title.title_054f0",
+        "args": [
+          1,
+          0
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "synthetic_resource_context_1b34": [
+            [
+              755,
+              "u8",
+              3
+            ],
+            [
+              756,
+              "u8",
+              4
+            ],
+            [
+              757,
+              "u8",
+              127
+            ],
+            [
+              6936,
+              "u32",
+              128
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        1,
+        0
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+        "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+        "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+        "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+        "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+        "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+        "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              1,
+              3,
+              4
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_05080",
+            "stubbed": true,
+            "arguments": [
+              1
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 0,
+              "edx": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0cc10",
+            "stubbed": true,
+            "arguments": [
+              3,
+              4,
+              0,
+              60,
+              0,
+              127,
+              127
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "5b5d78de8619655122685b6ebc8b53ddc3b68043e0d1a1d8369e61244d597bb2",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "5b5d78de8619655122685b6ebc8b53ddc3b68043e0d1a1d8369e61244d597bb2",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              1,
+              3,
+              4
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_05080",
+            "stubbed": true,
+            "arguments": [
+              1
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 0,
+              "edx": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0cc10",
+            "stubbed": true,
+            "arguments": [
+              3,
+              4,
+              0,
+              60,
+              0,
+              127,
+              127
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "5b5d78de8619655122685b6ebc8b53ddc3b68043e0d1a1d8369e61244d597bb2",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "c278b8ca328129aaab710edd13bc4907768011ebb4f924e3649c96e4992e28a4",
+              "title_sound_records_24": "5b5d78de8619655122685b6ebc8b53ddc3b68043e0d1a1d8369e61244d597bb2",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "20541cfc88d7ae7022704e920c2b7cc3213f8069de741ce797bd7afd5d30600f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "synthetic_engine_interface_3e8": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "synthetic_resource_context_1b34": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_sound_records_24": {
+          "original": [
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "03"
+            },
+            {
+              "offset": 14,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 16,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 20,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 32,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 36,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 52,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 56,
+              "before": "00",
+              "after": "7f"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "03"
+            },
+            {
+              "offset": 14,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 16,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 20,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 32,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 36,
+              "before": "00",
+              "after": "7f"
+            },
+            {
+              "offset": 52,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 56,
+              "before": "00",
+              "after": "7f"
+            }
+          ],
+          "equal": true
+        },
+        "object_0_0": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_audio_globals": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "03"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "03"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "04"
+            }
+          ],
+          "equal": true
+        },
+        "title_pan_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_linked": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_values": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "bank_sentinel",
+      "entry": "title.title_054f0",
+      "inputs": {
+        "name": "bank_sentinel",
+        "entry": "title.title_054f0",
+        "args": [
+          2,
+          0
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "synthetic_resource_context_1b34": [
+            [
+              758,
+              "u8",
+              255
+            ],
+            [
+              759,
+              "u8",
+              5
+            ],
+            [
+              760,
+              "u8",
+              64
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        2,
+        0
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+        "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+        "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+        "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+        "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+        "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+        "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              2,
+              255,
+              5
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              2,
+              255,
+              5
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "428db754e7a8d9d4a4ac337954202eb28672940dd331ab03a98c87a957d74ec1",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "569b38b0c60d1c21081e5b7a3253ca1422074ae9ab08d5b0dab3588f24ba5b2f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "synthetic_engine_interface_3e8": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "synthetic_resource_context_1b34": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_sound_records_24": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "object_0_0": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_audio_globals": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "ff"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "05"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "02"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "ff"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "05"
+            }
+          ],
+          "equal": true
+        },
+        "title_pan_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_linked": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_values": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "reserved_id_0800",
+      "entry": "title.title_054f0",
+      "inputs": {
+        "name": "reserved_id_0800",
+        "entry": "title.title_054f0",
+        "args": [
+          2049,
+          0
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "synthetic_resource_context_1b34": [
+            [
+              755,
+              "u8",
+              4
+            ],
+            [
+              756,
+              "u8",
+              6
+            ],
+            [
+              757,
+              "u8",
+              96
+            ],
+            [
+              6936,
+              "u32",
+              192
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        2049,
+        0
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+        "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+        "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+        "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+        "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+        "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+        "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              1,
+              4,
+              6
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              1,
+              4,
+              6
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "01eaf1db085f1182fa789ad560c4c90c677e19d2aec1f02b701102de877b7481",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "80d747f6af57eefeece5fbb526d410cd94792485a6fc9930a93f2dd7dfa16a7f",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "synthetic_engine_interface_3e8": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "synthetic_resource_context_1b34": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_sound_records_24": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "object_0_0": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_audio_globals": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "06"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "01"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "06"
+            }
+          ],
+          "equal": true
+        },
+        "title_pan_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_linked": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_values": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    },
+    {
+      "case": "nonlinked_high_scale",
+      "entry": "title.title_054f0",
+      "inputs": {
+        "name": "nonlinked_high_scale",
+        "entry": "title.title_054f0",
+        "args": [
+          4,
+          0
+        ],
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "synthetic_resource_context_1b34": [
+            [
+              764,
+              "u8",
+              5
+            ],
+            [
+              765,
+              "u8",
+              7
+            ],
+            [
+              766,
+              "u8",
+              55
+            ],
+            [
+              6936,
+              "u32",
+              255
+            ]
+          ]
+        }
+      },
+      "resolved_variables": {},
+      "stack_args": [
+        4,
+        0
+      ],
+      "entry_registers": {
+        "ebx": 305419896,
+        "esi": 591751049,
+        "edi": 878082202,
+        "ebp": 1164413355,
+        "eax": 0,
+        "ecx": 0,
+        "edx": 0,
+        "eflags": 514
+      },
+      "initial_sha256": {
+        "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+        "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+        "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+        "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+        "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+        "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+        "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+      },
+      "original": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              4,
+              5,
+              7
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_05080",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 0,
+              "edx": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0cc10",
+            "stubbed": true,
+            "arguments": [
+              5,
+              7,
+              0,
+              60,
+              0,
+              253,
+              253
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "ae9e52b485f3f68d5eb664a6e5ef1b9bc1a9cd92b9a25f52c81546eda89f4c52",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "ae9e52b485f3f68d5eb664a6e5ef1b9bc1a9cd92b9a25f52c81546eda89f4c52",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "candidate": {
+        "outcome": {
+          "kind": "returned"
+        },
+        "abi": {
+          "esp_delta": 4,
+          "nonvolatile": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355
+          }
+        },
+        "returns": {},
+        "calls": [
+          {
+            "callee": "title_0c6f0",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a204c696e6b6564536f756e644678202564203a3a202564202564",
+                "nul_terminated": true
+              },
+              4,
+              5,
+              7
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_016e0",
+            "stubbed": true,
+            "arguments": [
+              {
+                "cstring_hex": "0a203078257820307825782030782578200a",
+                "nul_terminated": true
+              },
+              0,
+              0,
+              0
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_05080",
+            "stubbed": true,
+            "arguments": [
+              4
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0,
+              "ecx": 0,
+              "edx": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0cc10",
+            "stubbed": true,
+            "arguments": [
+              5,
+              7,
+              0,
+              60,
+              0,
+              253,
+              253
+            ],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          },
+          {
+            "callee": "title_0c700",
+            "stubbed": true,
+            "arguments": [],
+            "before": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "ae9e52b485f3f68d5eb664a6e5ef1b9bc1a9cd92b9a25f52c81546eda89f4c52",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "writes": [],
+            "register_outputs": {
+              "eax": 0
+            },
+            "after": {
+              "synthetic_engine_interface_3e8": "cc47c0f944e94c117fc1139b597ea115d29724b583ff81b6aecb0e93b6ca0f33",
+              "synthetic_resource_context_1b34": "8d9d8ad4991ba0cc24caefb2f8e2569a81ed3b4df6d0d68e7c0c832e55a884cc",
+              "title_sound_records_24": "ae9e52b485f3f68d5eb664a6e5ef1b9bc1a9cd92b9a25f52c81546eda89f4c52",
+              "object_0_0": "856d77202eb602006bf693323e8a25575eb9bc20ed56f5039f31424055e01a01",
+              "title_audio_globals": "f1390ba3524ddc1f01e9c63c193b4ba2fcbd96c063fe916bca494348020d5094",
+              "title_pan_globals": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+              "original_title_format_linked": "c5c0fd17f20e848c7ab94e2e4ed3dcd3bd91795ffde04c8957b5b70c53569e53",
+              "original_title_format_values": "d226bef6daef5845837634177ec2079f91a0548229ee3e8b4234d7df942ec8d6"
+            },
+            "response_index": "default"
+          }
+        ],
+        "state_transitions": [],
+        "compiler_checks": [],
+        "scratch_addresses": []
+      },
+      "first_divergence": null,
+      "memory": {
+        "synthetic_engine_interface_3e8": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "synthetic_resource_context_1b34": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_sound_records_24": {
+          "original": [
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 14,
+              "before": "00",
+              "after": "07"
+            },
+            {
+              "offset": 16,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 20,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 32,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 36,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 52,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 56,
+              "before": "00",
+              "after": "37"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 14,
+              "before": "00",
+              "after": "07"
+            },
+            {
+              "offset": 16,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 20,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 32,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 36,
+              "before": "00",
+              "after": "fd"
+            },
+            {
+              "offset": 52,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 56,
+              "before": "00",
+              "after": "37"
+            }
+          ],
+          "equal": true
+        },
+        "object_0_0": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "title_audio_globals": {
+          "original": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "07"
+            }
+          ],
+          "candidate": [
+            {
+              "offset": 0,
+              "before": "00",
+              "after": "04"
+            },
+            {
+              "offset": 8,
+              "before": "00",
+              "after": "05"
+            },
+            {
+              "offset": 12,
+              "before": "00",
+              "after": "07"
+            }
+          ],
+          "equal": true
+        },
+        "title_pan_globals": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_linked": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        },
+        "original_title_format_values": {
+          "original": [],
+          "candidate": [],
+          "equal": true
+        }
+      }
+    }
+  ],
+  "modern_recipe_note": "Main source is unmodified. MSVC /O2 /Gy with /Ob0 and /GS- preserves fixture call boundaries; TITLE /Ob1 keeps title_05080 as a call and reserves the unexecuted title_fx_pan section as execution-forbidden. Audio /DDIRECTSOUND_VERSION=0x0600 selects the original 20-byte descriptor (EXE 0xfefc); startup /fp:fast retains the declared seeded log10 compiler-runtime experiment. TITLE argument 2 is observed as u16 because the installed provider EXE 0xbf38 reads only that WORD.",
+  "private_harness_sha256": "2431a4db78f543688900cc90b7300e17681758d483be326da201162cc589547f"
+}

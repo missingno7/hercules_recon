@@ -1,0 +1,1199 @@
+{
+  "schema": 1,
+  "family": "pkau_music_observable",
+  "scope": "Synthetic typed domain: 256 x 8-byte path table, 1,000-byte engine interface, 2,048-byte music context, 8,192-byte file buffer, and 0x158-byte seeded string prefix. Inputs cover bank/slot {0,1,15,16,255}; all direct callees are seeded recording hooks. At each call the ordered stack words and SHA-256 digests of every declared region are recorded. No production capacity is inferred.",
+  "functions": [
+    "exe.host_music_load_1110"
+  ],
+  "regions": [
+    {
+      "name": "path_table_256",
+      "size": 2048,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x35178"
+    },
+    {
+      "name": "music_sfx_string_prefix",
+      "size": 344,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x35bd8"
+    },
+    {
+      "name": "engine_interface_1000",
+      "size": 1000,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x361b8",
+      "writes": [
+        [
+          4,
+          "u32",
+          1342177280
+        ]
+      ]
+    },
+    {
+      "name": "music_context_2048",
+      "size": 2048,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "va": "0x50000000"
+    },
+    {
+      "name": "file_buffer_8192",
+      "size": 8192,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "va": "0x50002000"
+    }
+  ],
+  "bindings": {
+    "_g_host_music_paths_rva_35178": 4411768,
+    "_g_host_engine_interface": 4415928,
+    "_g_host_music_load_text": 4414488,
+    "_g_host_music_filename": 4414476,
+    "_g_host_music_open_error": 4414452,
+    "_g_host_music_download_error": 4414424
+  },
+  "stubs": {
+    "host_diagnostic": {
+      "rva": "0x63c0",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_diagnostic"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "resource_file_length": {
+      "rva": "0x40d0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_resource_file_length"
+      ],
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 4294967294
+        },
+        {
+          "eax": 4294967295
+        }
+      ],
+      "default": {
+        "eax": 2048
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "host_allocate": {
+      "rva": "0x4570",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_allocate"
+      ],
+      "default": {
+        "eax": 1,
+        "writes": [
+          [
+            {
+              "arg": 0
+            },
+            0,
+            "u32",
+            1342185472
+          ]
+        ]
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "host_file_sync": {
+      "rva": "0x3b50",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_file_sync"
+      ],
+      "default": {
+        "eax": 1
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "empty_host_callback": {
+      "rva": "0xbe30",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_empty_host_callback"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "host_music_bank_register_c040": {
+      "rva": "0xc040",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_music_bank_register_c040"
+      ],
+      "responses": [
+        {
+          "eax": 32768
+        },
+        {
+          "eax": 32769
+        },
+        {
+          "eax": 65535
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 32766
+        },
+        {
+          "eax": 32767
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "host_music_bank_preload_c090": {
+      "rva": "0xc090",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_host_music_bank_preload_c090"
+      ],
+      "responses": [
+        {
+          "eax": 32768
+        },
+        {
+          "eax": 32769
+        },
+        {
+          "eax": 65535
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 32766
+        },
+        {
+          "eax": 32767
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "return_true": {
+      "rva": "0xc240",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_return_true"
+      ],
+      "responses": [
+        {
+          "eax": 32768
+        },
+        {
+          "eax": 32769
+        },
+        {
+          "eax": 65535
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 32766
+        },
+        {
+          "eax": 32767
+        }
+      ],
+      "default": {
+        "eax": 1
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "host_zero_callback": {
+      "rva": "0xa340",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_host_zero_callback"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    },
+    "shrink_relocate": {
+      "rva": "0x4690",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_shrink_relocate"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "path_table_256",
+        "music_sfx_string_prefix",
+        "engine_interface_1000",
+        "music_context_2048",
+        "file_buffer_8192"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "bank0_slot0",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        0,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank0_slot1",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        0,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank0_slot15",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        0,
+        15
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank0_slot16",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        0,
+        16
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank0_slot255",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        0,
+        255
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank1_slot0",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank1_slot1",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank1_slot15",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        15
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank1_slot16",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        16
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank1_slot255",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        255
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank15_slot0",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        15,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank15_slot1",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        15,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank15_slot15",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        15,
+        15
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank15_slot16",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        15,
+        16
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank15_slot255",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        15,
+        255
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank16_slot0",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        16,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank16_slot1",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        16,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank16_slot15",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        16,
+        15
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank16_slot16",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        16,
+        16
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank16_slot255",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        16,
+        255
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank255_slot0",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        255,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank255_slot1",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        255,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank255_slot15",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        255,
+        15
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank255_slot16",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        255,
+        16
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "bank255_slot255",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        255,
+        255
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "allocator_failure",
+      "entry": "exe.host_music_load_1110",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "host_allocate": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "eef80fd58cb07fa859801a266478341c0bac0a8754480cc0ced10116fe94d2d0",
+    "recovery_id": "exe.host_music_load_1110",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "c52786e84764dc51a8aad56b294aff664c4904f74e4ba9c5577b0ee23160c3d6",
+    "prototype": {
+      "id": "exe.host_music_load_1110",
+      "status": "RECONSTRUCTED",
+      "source": "src/pc/host_music.c",
+      "symbol": "_host_music_load_1110",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0x1110",
+      "size": 544,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl host_music_load_1110(unsigned int bank,unsigned int slot)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "bank",
+          "type": "unsigned int",
+          "base_type": "unsigned int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 1,
+          "name": "slot",
+          "type": "unsigned int",
+          "base_type": "unsigned int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_0": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned int"
+        },
+        "arg_1": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned int"
+        }
+      },
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_host_music_load_text",
+        "offset": 27,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_diagnostic",
+        "offset": 32,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 37,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_music_paths_rva_35178",
+        "offset": 55,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_music_filename",
+        "offset": 60,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_resource_file_length",
+        "offset": 66,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 72,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_allocate",
+        "offset": 111,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 132,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_music_paths_rva_35178",
+        "offset": 139,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_music_filename",
+        "offset": 150,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_file_sync",
+        "offset": 156,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 161,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 194,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 208,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 226,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 243,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 261,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 279,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_empty_host_callback",
+        "offset": 293,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 299,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_music_bank_register_c040",
+        "offset": 309,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_music_open_error",
+        "offset": 322,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_diagnostic",
+        "offset": 327,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 344,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_music_bank_preload_c090",
+        "offset": 358,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_music_download_error",
+        "offset": 371,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_host_diagnostic",
+        "offset": 376,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_return_true",
+        "offset": 394,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_host_zero_callback",
+        "offset": 410,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 416,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 431,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_host_engine_interface",
+        "offset": 476,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_shrink_relocate",
+        "offset": 499,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_music.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\fixture_specs\\build\\e992ea1b94447c8b.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_music.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.08003459998872131,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_music.c": "c52786e84764dc51a8aad56b294aff664c4904f74e4ba9c5577b0ee23160c3d6",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_music.h": "d022c1a0e9de9bd69b8c541e8e28922bb17ef81720376aa8a3b7e5c460521600",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_file_callbacks.h": "b8e1cd07662de4d8e10b8c69f3bf5593a69e01091ad322b8ba105ecf8e702819"
+      },
+      "stdout": "host_music.c\r\n",
+      "stderr": "",
+      "object_sha256": "61df30c5bbd2cf236d5bdb63e8673af45c9921b027df707de5d29ca7765e50a2",
+      "object_path": "work\\pkau\\fixture_specs\\build\\e992ea1b94447c8b.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "resource_file_length",
+        "callee": "resource_file_length",
+        "declared_type": "unsigned long",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned long"
+        },
+        "values": [
+          0,
+          1,
+          4294967294,
+          4294967295
+        ],
+        "seed": 935783258,
+        "source": "unsigned long __cdecl resource_file_length(const char *, const char *)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "host_music_bank_register_c040",
+        "callee": "host_music_bank_register_c040",
+        "declared_type": "short",
+        "domain": {
+          "kind": "scalar",
+          "bits": 16,
+          "signed": true,
+          "min": -32768,
+          "max": 32767,
+          "declared_type": "short"
+        },
+        "values": [
+          -32768,
+          -32767,
+          -1,
+          0,
+          1,
+          32766,
+          32767
+        ],
+        "seed": 1593027980,
+        "source": "short __cdecl host_music_bank_register_c040(void *,short)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "host_music_bank_preload_c090",
+        "callee": "host_music_bank_preload_c090",
+        "declared_type": "short",
+        "domain": {
+          "kind": "scalar",
+          "bits": 16,
+          "signed": true,
+          "min": -32768,
+          "max": 32767,
+          "declared_type": "short"
+        },
+        "values": [
+          -32768,
+          -32767,
+          -1,
+          0,
+          1,
+          32766,
+          32767
+        ],
+        "seed": 1282488277,
+        "source": "short __cdecl host_music_bank_preload_c090(void *,short)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "return_true",
+        "callee": "return_true",
+        "declared_type": "short",
+        "domain": {
+          "kind": "scalar",
+          "bits": 16,
+          "signed": true,
+          "min": -32768,
+          "max": 32767,
+          "declared_type": "short"
+        },
+        "values": [
+          -32768,
+          -32767,
+          -1,
+          0,
+          1,
+          32766,
+          32767
+        ],
+        "seed": 3270465609,
+        "source": "extern short __cdecl return_true(int)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "host_zero_callback",
+        "callee": "host_zero_callback",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "seed": 1496301725,
+        "source": "extern int __cdecl host_zero_callback()",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 104,
+      "udt_layouts": 3,
+      "type_stream_sha256": "83576b6fb349c1f63b27a0f16d84bb48015662291a4deb25b502ef25633716f4"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.16140520002227277,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

@@ -1,0 +1,1756 @@
+{
+  "target": "exe.host_sound_decode_2410",
+  "scope": "native PE instructions vs modern MSVC source object under the existing Unicorn fixture; no game process",
+  "modern_toolchain": {
+    "kind": "modern-msvc-x86",
+    "version": "19.44.35225.0",
+    "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+    "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+    "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+    "tools_sha256": {
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+    },
+    "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+  },
+  "compiles": [
+    {
+      "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder.c",
+      "source_sha256": "b7ffbc16ef332706736df410188a1af478f5cca29ad029799e8adbcb9d8a99b8",
+      "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj",
+      "object_sha256": "ead3bc00b300a072a20ee774cdd222b82d83f4cb651374bc9ce239dd7bc75a8b",
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Gy",
+        "/GS-",
+        "/D_NO_CRT_STDIO_INLINE",
+        "/TC",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.deps.json",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder.c"
+      ]
+    },
+    {
+      "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.c",
+      "source_sha256": "31018aaf9de1a9da587252893ea832435a330af4a31b64fe7d2ecaf245a9366a",
+      "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.obj",
+      "object_sha256": "8e2370ee808935add414f4018ae1c9a40f6fb4f3f1dfb3cbfd9f343eacd27c26",
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Gy",
+        "/GS-",
+        "/D_NO_CRT_STDIO_INLINE",
+        "/TC",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.deps.json",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.c"
+      ]
+    },
+    {
+      "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.c",
+      "source_sha256": "83fe087f4b246906c4f5db41d7b662bbd35fc26364e877bfc218ee03b64c42c3",
+      "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.obj",
+      "object_sha256": "967eceb05ce93defea6bb090edde101168baf17a399c3251a88f64dd809074ed",
+      "command": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "/nologo",
+        "/c",
+        "/O2",
+        "/Gy",
+        "/GS-",
+        "/D_NO_CRT_STDIO_INLINE",
+        "/TC",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms",
+        "/sourceDependencies",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.deps.json",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.c"
+      ]
+    }
+  ],
+  "compiler_calls": 3,
+  "build": {
+    "inputs": {
+      "D:\\Prog\\hercules_recon\\work\\discs\\pc_install\\HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder.c": "b7ffbc16ef332706736df410188a1af478f5cca29ad029799e8adbcb9d8a99b8",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.c": "31018aaf9de1a9da587252893ea832435a330af4a31b64fe7d2ecaf245a9366a",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.h": "0b82f9ab78527e662ced3210dd56076d4f0bb93732b46fbb3f16b0fe21b8123f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decode_vc5.py": "627089d238f91f7e6df5523f97d1d1c9b2159fd03dcb638059f16c508011159e",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\masked.py": "b185141ab4ef44095e31b6bc912c6d26c14f475d54049bad9e8e735d11811a5c",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4"
+    },
+    "compiles": [
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder.c",
+        "source_sha256": "b7ffbc16ef332706736df410188a1af478f5cca29ad029799e8adbcb9d8a99b8",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/GS-",
+          "/D_NO_CRT_STDIO_INLINE",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc",
+          "/sourceDependencies",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.deps.json",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder.c"
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj",
+        "object_sha256": "ead3bc00b300a072a20ee774cdd222b82d83f4cb651374bc9ce239dd7bc75a8b"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.c",
+        "source_sha256": "31018aaf9de1a9da587252893ea832435a330af4a31b64fe7d2ecaf245a9366a",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/GS-",
+          "/D_NO_CRT_STDIO_INLINE",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc",
+          "/sourceDependencies",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.deps.json",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.obj",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.c"
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.obj",
+        "object_sha256": "8e2370ee808935add414f4018ae1c9a40f6fb4f3f1dfb3cbfd9f343eacd27c26"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.c",
+        "source_sha256": "83fe087f4b246906c4f5db41d7b662bbd35fc26364e877bfc218ee03b64c42c3",
+        "command": [
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "/nologo",
+          "/c",
+          "/O2",
+          "/Gy",
+          "/GS-",
+          "/D_NO_CRT_STDIO_INLINE",
+          "/TC",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+          "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+          "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+          "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms",
+          "/sourceDependencies",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.deps.json",
+          "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.obj",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.c"
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.obj",
+        "object_sha256": "967eceb05ce93defea6bb090edde101168baf17a399c3251a88f64dd809074ed"
+      }
+    ],
+    "dll": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.dll",
+    "dll_sha256": "456abb0690471c8b10a02efbc470e1d621d60173baa80f42bc6e4e5b2ac09edd",
+    "map_sha256": "6d0ef078ed77330368b0f1eae94908e74179513a823f2d6d0905dcdd7304db10",
+    "link_command": [
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+      "/nologo",
+      "/DLL",
+      "/NOENTRY",
+      "/NODEFAULTLIB",
+      "/INCREMENTAL:NO",
+      "/OPT:REF",
+      "/OPT:NOICF",
+      "/OUT:D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.dll",
+      "/MAP:D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\fixture.map",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_tables_31018aaf9d.obj",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\fixture_83fe087f4b.obj"
+    ],
+    "symbols": {
+      "___AbsoluteZero": 0,
+      "___arm64x_extra_rfe_table": 0,
+      "___arm64x_extra_rfe_table_size": 0,
+      "___arm64x_native_entrypoint": 0,
+      "___arm64x_redirection_metadata": 0,
+      "___arm64x_redirection_metadata_count": 0,
+      "___dynamic_value_reloc_table": 0,
+      "___enclave_config": 0,
+      "___guard_check_icall_a64n_fptr": 0,
+      "___guard_eh_cont_count": 0,
+      "___guard_eh_cont_table": 0,
+      "___guard_fids_count": 0,
+      "___guard_fids_table": 0,
+      "___guard_iat_count": 0,
+      "___guard_iat_table": 0,
+      "___guard_longjmp_count": 0,
+      "___guard_longjmp_table": 0,
+      "___hybrid_auxiliary_delayload_iat": 0,
+      "___hybrid_auxiliary_delayload_iat_copy": 0,
+      "___hybrid_auxiliary_iat": 0,
+      "___hybrid_auxiliary_iat_copy": 0,
+      "___hybrid_code_map": 0,
+      "___hybrid_code_map_count": 0,
+      "___hybrid_image_info_bitfield": 0,
+      "___safe_se_handler_count": 0,
+      "___safe_se_handler_table": 0,
+      "___x64_code_ranges_to_entry_points": 0,
+      "___x64_code_ranges_to_entry_points_count": 0,
+      "___guard_flags": 256,
+      "_host_sound_decode_2410": 268439552,
+      "_anchor": 268439792,
+      "_g_host_sound_index_deltas_35e08": 268443648,
+      "_g_host_sound_steps_35e48": 268443712,
+      "___volatile_metadata": 268444168,
+      ".edata": 268444096,
+      "rgpv": 268444136,
+      "rgszName": 268444140,
+      "rgwOrd": 268444144,
+      "szName": 268444146,
+      "$N00001": 268444158
+    },
+    "raw": {
+      "exact": false,
+      "scope": "complete relocation-free function COFF contribution",
+      "target_size": 288,
+      "compiled_size": 237,
+      "target_sha256": "622abe9cdbf8359b4eaad99ad87dda50b33f7b125deaafc36603977114461fd4",
+      "compiled_sha256": "c1fe0aba891b12187c2ff05b165bea8c3cd1e8beb0098731aa1d2611209ff1d7",
+      "different_bytes": 283,
+      "mismatch_regions": [
+        [
+          0,
+          71
+        ],
+        [
+          72,
+          202
+        ],
+        [
+          204,
+          217
+        ],
+        [
+          219,
+          288
+        ]
+      ],
+      "relocations": [
+        {
+          "offset": 28,
+          "symbol": "_g_host_sound_steps_35e48",
+          "type": 6
+        },
+        {
+          "offset": 90,
+          "symbol": "_g_host_sound_index_deltas_35e08",
+          "type": 6
+        },
+        {
+          "offset": 200,
+          "symbol": "_g_host_sound_steps_35e48",
+          "type": 6
+        }
+      ],
+      "target_relocations": [],
+      "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\lowword\\decoder_ms\\modern_objects\\host_sound_decoder_b7ffbc16ef.obj"
+    },
+    "diagnostic": {
+      "masked_equal": false,
+      "compiled_size": 237,
+      "target_size": 288,
+      "differing_bytes": 273,
+      "mismatch_regions": [
+        [
+          0,
+          28
+        ],
+        [
+          32,
+          71
+        ],
+        [
+          72,
+          90
+        ],
+        [
+          94,
+          200
+        ],
+        [
+          204,
+          217
+        ],
+        [
+          219,
+          288
+        ]
+      ],
+      "symbols": {
+        "_g_host_sound_index_deltas_35e08": "0x240c8924",
+        "_g_host_sound_steps_35e48": "0xf84b10f8"
+      },
+      "conflicts": [
+        {
+          "symbol": "_g_host_sound_steps_35e48",
+          "offset": 200,
+          "implied": "0xffc07fff",
+          "previous": "0xf84b10f8"
+        }
+      ],
+      "unsupported": [],
+      "relocations": 3
+    },
+    "data": [
+      {
+        "symbol": "_g_host_sound_index_deltas_35e08",
+        "rva": "0x35e08",
+        "bytes": 64,
+        "raw_initialized_equal": true,
+        "sha256": "0b45ddadddc2d6d1b0cbfaf3fabfbe714ae2b22b74af4c5df04c35a5194f1396"
+      },
+      {
+        "symbol": "_g_host_sound_steps_35e48",
+        "rva": "0x35e48",
+        "bytes": 356,
+        "raw_initialized_equal": true,
+        "sha256": "0d9dfda921258ad4f2e62a1f93df7f6aaa0bd2b58569d53a74883f24e67b4c68"
+      }
+    ],
+    "toolchain": {
+      "kind": "vc5",
+      "identity": "msvc5_rtm",
+      "compiler": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+      "compiler_sha256": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+      "linker": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+      "linker_sha256": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1",
+      "inputs": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\scripts\\legacy_replay.py": "c8c2208829b8344a14a763b14d83f8c6773ae618954d63123681f565557db7cf",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1"
+      },
+      "compiler_calls": 0,
+      "commands": [],
+      "matching_acceptance": false
+    }
+  },
+  "cases": [
+    {
+      "scenario": {
+        "name": "all_nibbles"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2896cb2f759a709c71a6df550d831d48a53e957b94906d419956a63875460fe1",
+        "final_state": 4294966916,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2896cb2f759a709c71a6df550d831d48a53e957b94906d419956a63875460fe1",
+        "final_state": 4294966916,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "null_zero",
+        "source": null,
+        "target": null,
+        "count": 0
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "1d718340bea23f7d090e35fafc0f11c1957a589f7e7e7207d199a74608254fd7",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "1d718340bea23f7d090e35fafc0f11c1957a589f7e7e7207d199a74608254fd7",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "negative_count",
+        "source": null,
+        "target": null,
+        "count": -1
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "1d718340bea23f7d090e35fafc0f11c1957a589f7e7e7207d199a74608254fd7",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "1d718340bea23f7d090e35fafc0f11c1957a589f7e7e7207d199a74608254fd7",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_0",
+        "packed": "0000000000000000"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "802b73a16eec9818c5020d3876cc2a9a576cde9499f9de651b13264c27fe8ddb",
+        "final_state": 0,
+        "samples_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "802b73a16eec9818c5020d3876cc2a9a576cde9499f9de651b13264c27fe8ddb",
+        "final_state": 0,
+        "samples_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_1",
+        "packed": "1111111111111111"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "c87cf23f99ac7dc8cc22d030d8df584f2ab869b32cfccb37b0b753b17e8706a3",
+        "final_state": 16,
+        "samples_hex": "0100020003000400050006000700080009000a000b000c000d000e000f001000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "c87cf23f99ac7dc8cc22d030d8df584f2ab869b32cfccb37b0b753b17e8706a3",
+        "final_state": 16,
+        "samples_hex": "0100020003000400050006000700080009000a000b000c000d000e000f001000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_2",
+        "packed": "2222222222222222"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "46f9180f5575394c8e96df01e1675d37ebe08382ecd3d4c9adee7cb031f874f6",
+        "final_state": 48,
+        "samples_hex": "0300060009000c000f001200150018001b001e002100240027002a002d003000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "46f9180f5575394c8e96df01e1675d37ebe08382ecd3d4c9adee7cb031f874f6",
+        "final_state": 48,
+        "samples_hex": "0300060009000c000f001200150018001b001e002100240027002a002d003000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_3",
+        "packed": "3333333333333333"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2c946b6db2b4845104dae0f0a65ac31cde2f48f262430d7f4429611f78611752",
+        "final_state": 64,
+        "samples_hex": "040008000c001000140018001c002000240028002c003000340038003c004000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2c946b6db2b4845104dae0f0a65ac31cde2f48f262430d7f4429611f78611752",
+        "final_state": 64,
+        "samples_hex": "040008000c001000140018001c002000240028002c003000340038003c004000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_4",
+        "packed": "4444444444444444"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "44ea87066c565399484fd2e175338350b88c603d83d62e479ed55ce86526c12c",
+        "final_state": 2097944,
+        "samples_hex": "070011001d002b003d0052006b008a00b000de0016015901ab010e0286021803"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "44ea87066c565399484fd2e175338350b88c603d83d62e479ed55ce86526c12c",
+        "final_state": 2097944,
+        "samples_hex": "070011001d002b003d0052006b008a00b000de0016015901ab010e0286021803"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_5",
+        "packed": "5555555555555555"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "e358df15007e21fc0437fe8a972d44d8a0e04ee0f0d293c20faf243409a867f9",
+        "final_state": 4204119,
+        "samples_hex": "080016002c004a007800bc002001b2018902c403930539081c0ccd11231a5726"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "e358df15007e21fc0437fe8a972d44d8a0e04ee0f0d293c20faf243409a867f9",
+        "final_state": 4204119,
+        "samples_hex": "080016002c004a007800bc002001b2018902c403930539081c0ccd11231a5726"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_6",
+        "packed": "6666666666666666"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "0e9629177bd33ce99b71547a574448aed580c005a9084f209a8b0c732ad76045",
+        "final_state": 5799935,
+        "samples_hex": "0a001e0042008400fa00cd014203d905710a941200218e3ad367ff7fff7fff7f"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "0e9629177bd33ce99b71547a574448aed580c005a9084f209a8b0c732ad76045",
+        "final_state": 5799935,
+        "samples_hex": "0a001e0042008400fa00cd014203d905710a941200218e3ad367ff7fff7fff7f"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_7",
+        "packed": "7777777777777777"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "c911ae5e32d085b3292bae8021e4a988602110c937f738bdf9268307fb2a8903",
+        "final_state": 5799935,
+        "samples_hex": "0b0029006800f00015028c04d9093715932dcf61ff7fff7fff7fff7fff7fff7f"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "c911ae5e32d085b3292bae8021e4a988602110c937f738bdf9268307fb2a8903",
+        "final_state": 5799935,
+        "samples_hex": "0b0029006800f00015028c04d9093715932dcf61ff7fff7fff7fff7fff7fff7f"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_8",
+        "packed": "8888888888888888"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "77de86a403c2b45f2ab5499ff4c916126821b247fe9c7c80cf4ec6fef237ae07",
+        "final_state": 0,
+        "samples_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "77de86a403c2b45f2ab5499ff4c916126821b247fe9c7c80cf4ec6fef237ae07",
+        "final_state": 0,
+        "samples_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_9",
+        "packed": "9999999999999999"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "97773c81082bf12339f39672a0424e77ff422c925758ce0ef13e9614568d427f",
+        "final_state": 4294967280,
+        "samples_hex": "fffffefffdfffcfffbfffafff9fff8fff7fff6fff5fff4fff3fff2fff1fff0ff"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "97773c81082bf12339f39672a0424e77ff422c925758ce0ef13e9614568d427f",
+        "final_state": 4294967280,
+        "samples_hex": "fffffefffdfffcfffbfffafff9fff8fff7fff6fff5fff4fff3fff2fff1fff0ff"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_10",
+        "packed": "aaaaaaaaaaaaaaaa"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f1dfc4c5fa7f5b05e30d02f2e8b71e79b28938306b31ebb0eb0efc7355f3bbcf",
+        "final_state": 4294967248,
+        "samples_hex": "fdfffafff7fff4fff1ffeeffebffe8ffe5ffe2ffdfffdcffd9ffd6ffd3ffd0ff"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f1dfc4c5fa7f5b05e30d02f2e8b71e79b28938306b31ebb0eb0efc7355f3bbcf",
+        "final_state": 4294967248,
+        "samples_hex": "fdfffafff7fff4fff1ffeeffebffe8ffe5ffe2ffdfffdcffd9ffd6ffd3ffd0ff"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_11",
+        "packed": "bbbbbbbbbbbbbbbb"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "fc9a1eb28e6ab8d6b985907ef06f1194cde0333d6a0e73c79865fb203b802572",
+        "final_state": 4294967232,
+        "samples_hex": "fcfff8fff4fff0ffecffe8ffe4ffe0ffdcffd8ffd4ffd0ffccffc8ffc4ffc0ff"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "fc9a1eb28e6ab8d6b985907ef06f1194cde0333d6a0e73c79865fb203b802572",
+        "final_state": 4294967232,
+        "samples_hex": "fcfff8fff4fff0ffecffe8ffe4ffe0ffdcffd8ffd4ffd0ffccffc8ffc4ffc0ff"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_12",
+        "packed": "cccccccccccccccc"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "e2124a19b1ea50e59c57d58d0c3a98e75359e731692754a9ba1393f2fe16315c",
+        "final_state": 4294966504,
+        "samples_hex": "f9ffefffe3ffd5ffc3ffaeff95ff76ff50ff22ffeafea7fe55fef2fd7afde8fc"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "e2124a19b1ea50e59c57d58d0c3a98e75359e731692754a9ba1393f2fe16315c",
+        "final_state": 4294966504,
+        "samples_hex": "f9ffefffe3ffd5ffc3ffaeff95ff76ff50ff22ffeafea7fe55fef2fd7afde8fc"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_13",
+        "packed": "dddddddddddddddd"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "027b1f62c73e06432da37cc784731b260497ab0e9a6d2c75c7d73fca1d14bbd3",
+        "final_state": 4294957481,
+        "samples_hex": "f8ffeaffd4ffb6ff88ff44ffe0fe4efe77fd3cfc6dfac7f7e4f333eedde5a9d9"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "027b1f62c73e06432da37cc784731b260497ab0e9a6d2c75c7d73fca1d14bbd3",
+        "final_state": 4294957481,
+        "samples_hex": "f8ffeaffd4ffb6ff88ff44ffe0fe4efe77fd3cfc6dfac7f7e4f333eedde5a9d9"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_14",
+        "packed": "eeeeeeeeeeeeeeee"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "88dddcd446ff81be2a2d14b5305a1c688b9c474a2d455087e9050e99593ff1c6",
+        "final_state": 4294934528,
+        "samples_hex": "f6ffe2ffbeff7cff06ff33febefc27fa8ff56ced00df72c52d98008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "88dddcd446ff81be2a2d14b5305a1c688b9c474a2d455087e9050e99593ff1c6",
+        "final_state": 4294934528,
+        "samples_hex": "f6ffe2ffbeff7cff06ff33febefc27fa8ff56ced00df72c52d98008000800080"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "nibble_15",
+        "packed": "ffffffffffffffff"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f057eb73c30fdd2fbda0a9bd82836fb1349296a79d6fe75d0859faa44509c059",
+        "final_state": 4294934528,
+        "samples_hex": "f5ffd7ff98ff10ffebfd74fb27f6c9ea6dd2319e008000800080008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f057eb73c30fdd2fbda0a9bd82836fb1349296a79d6fe75d0859faa44509c059",
+        "final_state": 4294934528,
+        "samples_hex": "f5ffd7ff98ff10ffebfd74fb27f6c9ea6dd2319e008000800080008000800080"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0x0",
+        "initial_state": 0
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2896cb2f759a709c71a6df550d831d48a53e957b94906d419956a63875460fe1",
+        "final_state": 4294966916,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2896cb2f759a709c71a6df550d831d48a53e957b94906d419956a63875460fe1",
+        "final_state": 4294966916,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0xffff",
+        "initial_state": 65535
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2e4aefa06b61fbe5a03a5cc18c8a4b9a338b0084ff899ff410f0a99e00ad8fa8",
+        "final_state": 2391595,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7ff97fe97fd07fb17f8b7f537ff27e2b7e"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2e4aefa06b61fbe5a03a5cc18c8a4b9a338b0084ff899ff410f0a99e00ad8fa8",
+        "final_state": 2391595,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7ff97fe97fd07fb17f8b7f537ff27e2b7e"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0x18000",
+        "initial_state": 98304
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2e4aefa06b61fbe5a03a5cc18c8a4b9a338b0084ff899ff410f0a99e00ad8fa8",
+        "final_state": 2391595,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7ff97fe97fd07fb17f8b7f537ff27e2b7e"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "2e4aefa06b61fbe5a03a5cc18c8a4b9a338b0084ff899ff410f0a99e00ad8fa8",
+        "final_state": 2391595,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7ff97fe97fd07fb17f8b7f537ff27e2b7e"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0x580000",
+        "initial_state": 5767168
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "bdefc9a9f381f50b724a4c65bf2daf59cdfef833063d1c5d0518864452ce643b",
+        "final_state": 4294934528,
+        "samples_hex": "ff0fa33bc37dff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "bdefc9a9f381f50b724a4c65bf2daf59cdfef833063d1c5d0518864452ce643b",
+        "final_state": 4294934528,
+        "samples_hex": "ff0fa33bc37dff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0x587fff",
+        "initial_state": 5799935
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "af246447d4de73d256b97a64de4fdde98155444255876fb41c61230950d60a1a",
+        "final_state": 4294934528,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "af246447d4de73d256b97a64de4fdde98155444255876fb41c61230950d60a1a",
+        "final_state": 4294934528,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_0x58ffff",
+        "initial_state": 5832703
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "af246447d4de73d256b97a64de4fdde98155444255876fb41c61230950d60a1a",
+        "final_state": 4294934528,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "af246447d4de73d256b97a64de4fdde98155444255876fb41c61230950d60a1a",
+        "final_state": 4294934528,
+        "samples_hex": "ff7fff7fff7fff7fff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_0",
+        "count": 0
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "d7982523d7870c0b6c87b0480e1a05d07d4b37264f7c954096aca21c1b763161",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "d7982523d7870c0b6c87b0480e1a05d07d4b37264f7c954096aca21c1b763161",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_1",
+        "count": 1
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "d7982523d7870c0b6c87b0480e1a05d07d4b37264f7c954096aca21c1b763161",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "d7982523d7870c0b6c87b0480e1a05d07d4b37264f7c954096aca21c1b763161",
+        "final_state": 0,
+        "samples_hex": ""
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_2",
+        "count": 2
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "9911aa9e92057b61baa8b93732e3ff777ff06cbbca279f5995d5e1ccb3df47df",
+        "final_state": 0,
+        "samples_hex": "0000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "9911aa9e92057b61baa8b93732e3ff777ff06cbbca279f5995d5e1ccb3df47df",
+        "final_state": 0,
+        "samples_hex": "0000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_3",
+        "count": 3
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "9911aa9e92057b61baa8b93732e3ff777ff06cbbca279f5995d5e1ccb3df47df",
+        "final_state": 0,
+        "samples_hex": "0000"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "9911aa9e92057b61baa8b93732e3ff777ff06cbbca279f5995d5e1ccb3df47df",
+        "final_state": 0,
+        "samples_hex": "0000"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_5",
+        "count": 5
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f0bc7db6ea498df6cc2416e4eaf48ce2e27858f79af50b0a501573cc0586b640",
+        "final_state": 1,
+        "samples_hex": "00000100"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "f0bc7db6ea498df6cc2416e4eaf48ce2e27858f79af50b0a501573cc0586b640",
+        "final_state": 1,
+        "samples_hex": "00000100"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_6",
+        "count": 6
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cc313005717aa2a1140816e18c283ebc3e4955ebd214baec9b062879d2393e4f",
+        "final_state": 4,
+        "samples_hex": "000001000400"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cc313005717aa2a1140816e18c283ebc3e4955ebd214baec9b062879d2393e4f",
+        "final_state": 4,
+        "samples_hex": "000001000400"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_7",
+        "count": 7
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cc313005717aa2a1140816e18c283ebc3e4955ebd214baec9b062879d2393e4f",
+        "final_state": 4,
+        "samples_hex": "000001000400"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cc313005717aa2a1140816e18c283ebc3e4955ebd214baec9b062879d2393e4f",
+        "final_state": 4,
+        "samples_hex": "000001000400"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_9",
+        "count": 9
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "caa2ce9edd25012a929a4974ead55094853c07cd5967492dbc43cce813e35186",
+        "final_state": 8,
+        "samples_hex": "0000010004000800"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "caa2ce9edd25012a929a4974ead55094853c07cd5967492dbc43cce813e35186",
+        "final_state": 8,
+        "samples_hex": "0000010004000800"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "count_31",
+        "count": 31
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "da4d786e7c42488ec4898fa3a64bfcd0645262c4df53d6050f89bf21cd06467b",
+        "final_state": 4294967115,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "da4d786e7c42488ec4898fa3a64bfcd0645262c4df53d6050f89bf21cd06467b",
+        "final_state": 4294967115,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "forward_alias",
+        "target": 4097
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "ff1de4b44948d377c9771f074787ebefb347b29941ee36da2ada130e393705cd",
+        "final_state": 4,
+        "samples_hex": "0000010001000100010001000100020002000200020003000300030003000400"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "ff1de4b44948d377c9771f074787ebefb347b29941ee36da2ada130e393705cd",
+        "final_state": 4,
+        "samples_hex": "0000010001000100010001000100020002000200020003000300030003000400"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "backward_alias",
+        "source": 4100,
+        "target": 4096
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "6d6ce2e5a05133d02c6ea64d0cfb81dd925fdaa0fc6a753f8467679613a566b9",
+        "final_state": 8,
+        "samples_hex": "0000010004000800080008000800080008000800080008000800080008000800"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "6d6ce2e5a05133d02c6ea64d0cfb81dd925fdaa0fc6a753f8467679613a566b9",
+        "final_state": 8,
+        "samples_hex": "0000010004000800080008000800080008000800080008000800080008000800"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_output_alias",
+        "state": 32768
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cac56ce956fd758d5e9a147ad46ca1d396df74015460997c05d9e84153f25157",
+        "final_state": 4294966916,
+        "samples_hex": "84feffff040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "cac56ce956fd758d5e9a147ad46ca1d396df74015460997c05d9e84153f25157",
+        "final_state": 4294966916,
+        "samples_hex": "84feffff040008000f001b002f0058005200420029000a00e4ffacff4bff84fe"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "state_input_alias",
+        "state": 4096,
+        "initial_state": 0
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "121ba9457eacfcc40d6915afac893e88b2c43ab61f946d6826c307f3077bc7f3",
+        "final_state": 4294967208,
+        "samples_hex": "000000000000000000000000000000000000fffffcfff8fff1ffe5ffd1ffa8ff"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "121ba9457eacfcc40d6915afac893e88b2c43ab61f946d6826c307f3077bc7f3",
+        "final_state": 4294967208,
+        "samples_hex": "000000000000000000000000000000000000fffffcfff8fff1ffe5ffd1ffa8ff"
+      },
+      "equal": true
+    },
+    {
+      "scenario": {
+        "name": "long_sequence",
+        "packed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      "native": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "5df67d4e9e457698180d2f0c8b7c262672e73758df93ae07da9942adc7d5b5a5",
+        "final_state": 4294934528,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fea0feeefe64fffaffaa00ae0172030f078b062305000348001afd66f843f09fdfffe17be84ff2d1fe6f0d0e237748ff7f11754357192a9ef06ead008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "candidate": {
+        "checks": {
+          "whole_arena": true,
+          "sentinel": true,
+          "stack": true,
+          "nonvolatiles": true,
+          "guards": true,
+          "whitelist": true
+        },
+        "arena_sha256": "5df67d4e9e457698180d2f0c8b7c262672e73758df93ae07da9942adc7d5b5a5",
+        "final_state": 4294934528,
+        "samples_hex": "00000100040008000f001b002f0058005200420029000a00e4ffacff4bff84fea0feeefe64fffaffaa00ae0172030f078b062305000348001afd66f843f09fdfffe17be84ff2d1fe6f0d0e237748ff7f11754357192a9ef06ead008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080ff8fa3bbc3fdea51ff7fff7fff7fff7f00705c443c0215ae0080008000800080"
+      },
+      "equal": true
+    }
+  ],
+  "all_equal": true,
+  "case_count": 39,
+  "inputs_sha256": {
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_sound_decoder_tables.h": "0b82f9ab78527e662ced3210dd56076d4f0bb93732b46fbb3f16b0fe21b8123f"
+  }
+}

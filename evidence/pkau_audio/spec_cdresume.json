@@ -1,0 +1,1269 @@
+{
+  "schema": 1,
+  "family": "pkau_host_cd_resume_observable",
+  "scope": "Synthetic finite CD state: six 32-bit cells, 72-byte registry prefix and IAT cells patched to recording hooks. Every direct game/CRT/API callee is intercepted with seeded return values; the transcript records ordered callee identity, stack arguments and SHA-256 snapshots of all declared regions. MCI strings are treated as opaque pointer arguments; no OS/CRT code or process is executed.",
+  "functions": [
+    "exe.host_cd_resume_9f60"
+  ],
+  "regions": [
+    {
+      "name": "audio_cells_6",
+      "size": 24,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x56e61c"
+    },
+    {
+      "name": "registry_72",
+      "size": 72,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x79e858"
+    },
+    {
+      "name": "reset_cell",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "rva": "0x51c46c"
+    },
+    {
+      "name": "original_cd_literals",
+      "rva": "0x373a8",
+      "size": 80,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x373a8"
+      },
+      "writable": false
+    },
+    {
+      "name": "iat_mci",
+      "rva": "0x7a5b14",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "00000150"
+      },
+      "writable": true
+    },
+    {
+      "name": "iat_time",
+      "rva": "0x7a5b24",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "20000150"
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_exe_96e61c": 9889308,
+    "_g_exe_96e620": 9889312,
+    "_g_exe_96e624": 9889316,
+    "_g_exe_96e628": 9889320,
+    "_g_exe_96e62c": 9889324,
+    "_g_exe_96e630": 9889328,
+    "_g_registry_config": 12183640,
+    "_g_exe_91c46c": 9553004,
+    "??_C@_0BL@LBPN@play?5cdaudio?5from?5?$CFd?5to?5?$CFd?$AA@": 4420520,
+    "??_C@_0BN@BPNP@set?5cdaudio?5time?5format?5tmsf?$AA@": 4420548,
+    "__imp__mciSendStringA@16": 12213012,
+    "__imp__timeGetTime@0": 12213028
+  },
+  "stubs": {
+    "cleanup_native_9e10": {
+      "rva": "0x9e10",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_cleanup_native_9e10"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "audio_cells_6",
+        "registry_72",
+        "reset_cell",
+        "original_cd_literals",
+        "iat_mci",
+        "iat_time"
+      ],
+      "observe_sha256": true
+    },
+    "cleanup_native_9c30": {
+      "rva": "0x9c30",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_cleanup_native_9c30"
+      ],
+      "default": {
+        "eax": 1
+      },
+      "observe": [
+        "audio_cells_6",
+        "registry_72",
+        "reset_cell",
+        "original_cd_literals",
+        "iat_mci",
+        "iat_time"
+      ],
+      "observe_sha256": true
+    },
+    "mciSendStringA": {
+      "va": 1342242816,
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 16,
+      "symbols": [],
+      "default": {
+        "eax": 0
+      },
+      "cstring_args": {
+        "0": 256
+      },
+      "observe": [
+        "audio_cells_6",
+        "registry_72",
+        "reset_cell",
+        "original_cd_literals",
+        "iat_mci",
+        "iat_time"
+      ],
+      "observe_sha256": true
+    },
+    "timeGetTime": {
+      "va": 1342242848,
+      "args": [],
+      "pop": 0,
+      "symbols": [],
+      "default": {
+        "eax": 123456
+      },
+      "observe": [
+        "audio_cells_6",
+        "registry_72",
+        "reset_cell",
+        "original_cd_literals",
+        "iat_mci",
+        "iat_time"
+      ],
+      "observe_sha256": true
+    },
+    "sprintf": {
+      "rva": "0x10f40",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_sprintf"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "stack_scratch": {
+        "0": 256
+      },
+      "cstring_args": {
+        "1": 128
+      },
+      "sprintf_decimal_pair": true,
+      "observe": [
+        "audio_cells_6",
+        "registry_72",
+        "reset_cell",
+        "original_cd_literals",
+        "iat_mci",
+        "iat_time"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "resume_00000000",
+      "entry": "exe.host_cd_resume_9f60",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "audio_cells_6": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            263430
+          ],
+          [
+            8,
+            "u32",
+            123
+          ],
+          [
+            12,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "registry_72": [
+          [
+            13,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "resume_00000001",
+      "entry": "exe.host_cd_resume_9f60",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "audio_cells_6": [
+          [
+            0,
+            "u32",
+            1
+          ],
+          [
+            4,
+            "u32",
+            263430
+          ],
+          [
+            8,
+            "u32",
+            123
+          ],
+          [
+            12,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "registry_72": [
+          [
+            13,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "resume_00010203",
+      "entry": "exe.host_cd_resume_9f60",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "audio_cells_6": [
+          [
+            0,
+            "u32",
+            66051
+          ],
+          [
+            4,
+            "u32",
+            263430
+          ],
+          [
+            8,
+            "u32",
+            123
+          ],
+          [
+            12,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "registry_72": [
+          [
+            13,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "resume_ffffffff",
+      "entry": "exe.host_cd_resume_9f60",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "audio_cells_6": [
+          [
+            0,
+            "u32",
+            4294967295
+          ],
+          [
+            4,
+            "u32",
+            263430
+          ],
+          [
+            8,
+            "u32",
+            123
+          ],
+          [
+            12,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "registry_72": [
+          [
+            13,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "elapsed_zero_and_time_hook",
+      "entry": "exe.host_cd_resume_9f60",
+      "args": [],
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "audio_cells_6": [
+          [
+            0,
+            "u32",
+            66051
+          ],
+          [
+            4,
+            "u32",
+            263430
+          ],
+          [
+            8,
+            "u32",
+            1000
+          ],
+          [
+            12,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "registry_72": [
+          [
+            13,
+            "u8",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "eef80fd58cb07fa859801a266478341c0bac0a8754480cc0ced10116fe94d2d0",
+    "recovery_id": "exe.host_cd_resume_9f60",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "41e76ea303aeea0760ab5611f6036f4228c6bb649fe1fea2429f935bcc47b664",
+    "prototype": {
+      "id": "exe.host_cd_resume_9f60",
+      "status": "RECONSTRUCTED",
+      "source": "src/pc/host_cd_resume.c",
+      "symbol": "_host_cd_resume_9f60",
+      "target": "work/discs/pc_install/HERCULES.EXE",
+      "rva": "0x9f60",
+      "size": 336,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl host_cd_resume_9f60(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_exe_96e62c",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e61c",
+        "offset": 24,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_registry_config",
+        "offset": 38,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_cleanup_native_9c30",
+        "offset": 50,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "__imp__mciSendStringA@16",
+        "offset": 64,
+        "type": 6,
+        "class": "callee"
+      },
+      {
+        "symbol": "??_C@_0BN@BPNP@set?5cdaudio?5time?5format?5tmsf?$AA@",
+        "offset": 75,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e628",
+        "offset": 82,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "__imp__timeGetTime@0",
+        "offset": 92,
+        "type": 6,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_exe_96e624",
+        "offset": 98,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e61c",
+        "offset": 104,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e620",
+        "offset": 139,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "??_C@_0BL@LBPN@play?5cdaudio?5from?5?$CFd?5to?5?$CFd?$AA@",
+        "offset": 232,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_sprintf",
+        "offset": 238,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_exe_96e62c",
+        "offset": 264,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e628",
+        "offset": 269,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "__imp__timeGetTime@0",
+        "offset": 279,
+        "type": 6,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_exe_96e628",
+        "offset": 285,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e624",
+        "offset": 291,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e628",
+        "offset": 299,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_exe_96e624",
+        "offset": 311,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/pc/host_cd_resume.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\work\\pkau\\fixture_specs\\build\\b0d0176272c30af6.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_cd_resume.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.14098480000393465,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pkau\\wt\\src\\pc\\host_cd_resume.c": "41e76ea303aeea0760ab5611f6036f4228c6bb649fe1fea2429f935bcc47b664",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windows.h": "1de22ddc1b079d330a8f5b02338a5ad5681b060cf3ac86f984a243ff2bdd9303",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winresrc.h": "11b7cb81346fdb5868a17e28e6d478a33e63a0e30cab57b9fb0fdf7b77620cdf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dlgs.h": "574abaa60ee96ca80c660badf12201a26d705f0aa0d2fd8461b3dfb2f3a64c44",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winver.h": "3300c37a50556184b9350efed0340bd745543c90e5b4eb732b545c0e5ffbd9ab",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\excpt.h": "f55feba8c0b082fd6fcb4b0c4994f45524663268201caacdd6debe7a11c57f40",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdarg.h": "0b757d642e8c3825d898f8856c810c3d5b30709a28b76fb0f832f3c71b9b7a35",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windef.h": "766cb00a0cfef84ae773f88426b3daf2be078651e3edb7f1e9c37a0ccdc55cd6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnt.h": "1dd56925da5382831a1cc2ce3dd35421608f495d5e17600ed49a723a265f6ea2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ctype.h": "0e78f9365bbefc267bc828eb62a284b9e264242735e1f8d62978a1d41a8aabf6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack4.h": "e7fe25e42321b87ddac3f409523d363179b9d48841c013924a06df1f7dbfe416",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\poppack.h": "2285f7d4b158ae700dd5c2840fea412613238e7b90384ef8853bd5350e417e67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack2.h": "e9bab3bee620c8af1adf83c49eb75910bb3cdd2a049123a13e6a60f5296ee921",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winbase.h": "343f4e188107520e0e215bcb074c95924a999d0debf36ecd5a74fbedc43c9e2f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winerror.h": "c0c74a389028deb19cb407b2159bee4fc1c789f25f8bf212b46ee15083f119ce",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wingdi.h": "23f25eec95cf776f75add1c694f0cb920e8e54dd9bf26320755e864ac76f0554",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack1.h": "28725bcd47f82df5b75ee8e8057cbbb9818386533f12ad538d8fbe0c1bc00953",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winuser.h": "df89c70f2c4392643f25d8b7e70d19b2052041d3bf4e2cb08f671ee6483a20ea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnls.h": "7fff71440b5eb8bc49ee2fef8586d815159c4f0632b513d7b3b9ef9d02012249",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincon.h": "e5f81f33185cade977c962bb25f46255dc71a51352a1cde230025f2cfdb3af8f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winreg.h": "0737d6be515977cf2e3574e9071b8f2f1d6e7bd835db538ab91d5ee4ca758f1d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnetwk.h": "3ec8a55f41ea158638963d32fafdd068688e53083686416c3e106ea82bfe4cea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cderr.h": "da0d72c38f6268810b94f721845fb745979f290b2813e40796b7ea8f76fff2b0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dde.h": "ef0fa2aa9775651ba62e96ea1ebdad1f038b0c220d5a2faa3fabe2bfd0f99758",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ddeml.h": "87280ef211e489bb59249143d61953843aa7b733a3f524b8face8731d59c0c75",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\lzexpand.h": "a425be116f26a76708161a4ce687ab3cd3d4aa60efae9cb818f5498a60b9c452",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mmsystem.h": "3ba7c98ffc53b070a60d3ea18fb3b0cdb4c0ceb1743fad6239d6dda9cb8c09f0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\nb30.h": "ea9df4be61e7a50a2aae841d5da8344d45692c5a39bb0b327858509fb762fe72",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpc.h": "3d7e3afb3600d79164e3a63d7192ac70750e40d1cda11b8759d46e27a7cf03b4",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdce.h": "8c23d02c36ae0e5a91996d8ffc1530ac0fc07c24f638d5349bbd8c7325049775",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdcep.h": "05de5cf218e56e213ea9658341eaf60e393954309a880b05ac69ed4366ed7ac2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsi.h": "b9fb67d0f6b53dd16a262ded2d5099ef07465c9db8450b9ebfdc6d4a5ea4a8bf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnterr.h": "380678ead8758442cc7ad69e99c8b0fb887af547a7e522ee89afa28390cabdfa",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\shellapi.h": "494520fe788d0538cb27158d2dad7f6a5366852ad86f840643a8dc702f146e31",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winperf.h": "cd783635384bc6c59a79c17b1ff3c4045a2103fb827158d809f8a32c6dc3de15",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock2.h": "4865b037234d0852380d27f192cbf8cf731fba8b61af81812945e84ff092a2cb",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mswsock.h": "c34752d2456927fb4079f65b7c2268a0664b7fab0f15427cb27a33b2a92403bd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock.h": "4f74706eb39d851b15bfb2d05b473e9ec1f3ca331ac917e686081ad0d2fbbb11",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincrypt.h": "169cafded4dd1da79b1b86eaee91d73fb8ed3b4a35a83ba75304015bee48c38d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\commdlg.h": "b7a108e6a73169d950e27f5e6cf66c673f52ec4b22088c8072fa3d88f962ec3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winspool.h": "9b94359ceaf4fa70e634e688c19345b5648dff46a9fba26380648a52fa961f71",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\prsht.h": "21989b733a0ea8e0f74e95865239ebb349084608902aabf7bf7b13cd6d060bcd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole.h": "a3a8c2c7fe2913fa103b09c6ede7b31dec9443c15e4662ddd2db617c75986071",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole2.h": "a22c4339e6e64a90e7ef75fcdbacc752c59852e11bc15649cae3cdf5813d55ae",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack8.h": "52d62aa2959c87054194387de0e84f223fa88e8b4092e28f312f7e636dfc8658",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objbase.h": "17bb4450555c046ad995c8af7d921296b510cf30f916f56f23c232b800b6c418",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcndr.h": "a2af090d449fe24f8218367e79630e803fcbaf992a432c98483cf4bf291a671f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsip.h": "389e9ab616c887452ad891a7efea363a9f15c4bfe37b56c7ffa791bc83455972",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wtypes.h": "b78d73651e374bdb981ce3be29d255b9733165c8ea88234a36d68849357f6b7f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\unknwn.h": "c8aa825b43be35df38faea40dd4c6eda2874fbd50dd3af62ebf2896ecbe92ca1",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objidl.h": "dbfb3320d07a3944de5769fd8efba3b31e3e160921c35e2661889dfbff81226f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cguid.h": "8febc26d3a317c29a53e1da0a7e9af9bf1e44c6e91b695970c8e860e90e08669",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleauto.h": "a34e06ca11208ed48bf83e3631a2901772088687d21bb949c9d41623d5ba5271",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oaidl.h": "7907293e23cab3f5f6993eb2f206d57692811b2da99eae9d180fe7a367d1ee73",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleidl.h": "06d9e9bd79bd50902d56ced82d6dc310f3478e4d98f77cb0a98026e27d998f3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsvc.h": "fef31bda20de40b9f769317ede721d0f3b897ebce4d9c1617d04c6617bd7fd42",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mcx.h": "10e6cd5919883ed49ba3ea3fcf792b8c521cb9b2c9c80e2bcb6d7b04131927ac",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\imm.h": "d024b7cd9fd5db3fd5dbcf1431e0eb3744c1710409a790c40e6c44c4f1d83e5a",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdio.h": "b8347d1031e2425177c047a69121adffa39d41932c38c95a45b71c1c59378652"
+      },
+      "stdout": "host_cd_resume.c\r\n",
+      "stderr": "",
+      "object_sha256": "1d4e851b86f9a6f17e7e4ea2b0a2f9aae8698fe15929f7fe739d38586912adef",
+      "object_path": "work\\pkau\\fixture_specs\\build\\b0d0176272c30af6.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695020,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_96e62c",
+        "region": "global_g_exe_96e62c",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_9e10",
+            "symbol": "_g_exe_96e62c"
+          },
+          {
+            "owner": "exe.cleanup_native_9d60",
+            "symbol": "_g_exe_96e62c"
+          },
+          {
+            "owner": "exe.host_cd_unpause_9db0",
+            "symbol": "_g_exe_96e62c"
+          },
+          {
+            "owner": "exe.host_cd_startup_a0b0",
+            "symbol": "_g_exe_96e62c"
+          },
+          {
+            "owner": "exe.host_cd_interval_9cd0",
+            "symbol": "_g_exe_96e62c"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e62c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_9e10",
+                "symbol": "_g_exe_96e62c"
+              },
+              {
+                "owner": "exe.cleanup_native_9d60",
+                "symbol": "_g_exe_96e62c"
+              },
+              {
+                "owner": "exe.host_cd_unpause_9db0",
+                "symbol": "_g_exe_96e62c"
+              },
+              {
+                "owner": "exe.host_cd_startup_a0b0",
+                "symbol": "_g_exe_96e62c"
+              },
+              {
+                "owner": "exe.host_cd_interval_9cd0",
+                "symbol": "_g_exe_96e62c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 7989336,
+        "size": 72,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_registry_config",
+        "region": "global_g_registry_config",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_4b00",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.cleanup_native_4cc0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.cleanup_native_4da0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_packed_code_04bc0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_input_joystick",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_input_keyboard",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_platform_sync_5a50",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_keyboard_init_9030",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_keyboard_ok_9230",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_joystick_init_8550",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_joystick_ok_87c0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.restart_selector_4b50",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_sound_init_102d0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_sound_ok_103f0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_game_init_6210",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.options_game_ok_6390",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_sound_resume_10030",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_audio_poll",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_04b10",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_0f940",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_0fbf0",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_05450",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.restart_init_f100",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_input_mapping_build",
+            "symbol": "_g_registry_config"
+          },
+          {
+            "owner": "exe.host_config_defaults",
+            "symbol": "_g_registry_config"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x79e858",
+            "size": 72,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_4b00",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.cleanup_native_4cc0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.cleanup_native_4da0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_packed_code_04bc0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_input_joystick",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_input_keyboard",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_platform_sync_5a50",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_keyboard_init_9030",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_keyboard_ok_9230",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_joystick_init_8550",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_joystick_ok_87c0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.restart_selector_4b50",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_sound_init_102d0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_sound_ok_103f0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_game_init_6210",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.options_game_ok_6390",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_sound_resume_10030",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_audio_poll",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_04b10",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_0f940",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_0fbf0",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_05450",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.restart_init_f100",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_input_mapping_build",
+                "symbol": "_g_registry_config"
+              },
+              {
+                "owner": "exe.host_config_defaults",
+                "symbol": "_g_registry_config"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695016,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_96e628",
+        "region": "global_g_exe_96e628",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_9e10",
+            "symbol": "_g_exe_96e628"
+          },
+          {
+            "owner": "exe.cleanup_native_9d60",
+            "symbol": "_g_exe_96e628"
+          },
+          {
+            "owner": "exe.host_cd_unpause_9db0",
+            "symbol": "_g_exe_96e628"
+          },
+          {
+            "owner": "exe.host_cd_startup_a0b0",
+            "symbol": "_g_exe_96e628"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e628",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_9e10",
+                "symbol": "_g_exe_96e628"
+              },
+              {
+                "owner": "exe.cleanup_native_9d60",
+                "symbol": "_g_exe_96e628"
+              },
+              {
+                "owner": "exe.host_cd_unpause_9db0",
+                "symbol": "_g_exe_96e628"
+              },
+              {
+                "owner": "exe.host_cd_startup_a0b0",
+                "symbol": "_g_exe_96e628"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695012,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_96e624",
+        "region": "global_g_exe_96e624",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_9e10",
+            "symbol": "_g_exe_96e624"
+          },
+          {
+            "owner": "exe.host_cd_unpause_9db0",
+            "symbol": "_g_exe_96e624"
+          },
+          {
+            "owner": "exe.host_cd_startup_a0b0",
+            "symbol": "_g_exe_96e624"
+          },
+          {
+            "owner": "exe.host_cd_interval_9cd0",
+            "symbol": "_g_exe_96e624"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e624",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_9e10",
+                "symbol": "_g_exe_96e624"
+              },
+              {
+                "owner": "exe.host_cd_unpause_9db0",
+                "symbol": "_g_exe_96e624"
+              },
+              {
+                "owner": "exe.host_cd_startup_a0b0",
+                "symbol": "_g_exe_96e624"
+              },
+              {
+                "owner": "exe.host_cd_interval_9cd0",
+                "symbol": "_g_exe_96e624"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "HERCULES.EXE",
+        "rva": 5695008,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_exe_96e620",
+        "region": "global_g_exe_96e620",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "exe.cleanup_native_9e10",
+            "symbol": "_g_exe_96e620"
+          },
+          {
+            "owner": "exe.host_cd_startup_a0b0",
+            "symbol": "_g_exe_96e620"
+          },
+          {
+            "owner": "exe.host_cd_interval_9cd0",
+            "symbol": "_g_exe_96e620"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "HERCULES.EXE",
+            "rva": "0x56e620",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "exe.cleanup_native_9e10",
+                "symbol": "_g_exe_96e620"
+              },
+              {
+                "owner": "exe.host_cd_startup_a0b0",
+                "symbol": "_g_exe_96e620"
+              },
+              {
+                "owner": "exe.host_cd_interval_9cd0",
+                "symbol": "_g_exe_96e620"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+      "config/pc/sources.json": "6ac10fb910e9e2c054110e139dc1639fa004114aa9efa933d6dc60a50b8b807d"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "cleanup_native_9c30",
+        "callee": "cleanup_native_9c30",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "seed": 509583745,
+        "source": "extern int __cdecl cleanup_native_9c30(void)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 320,
+      "udt_layouts": 33,
+      "type_stream_sha256": "bd538bd9075da76f2bd412c13f2d988fdba0a37d08b6439cc5657fbdf238f3aa"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {
+        "_g_exe_96e62c": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_g_exe_96e628": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_g_exe_96e624": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_g_exe_96e620": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3591325000161305,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}
