@@ -30,7 +30,7 @@ import match  # noqa: E402
 from env import ROOT  # noqa: E402
 
 OUT = ROOT / 'work' / 'a4'
-MODULES = ('TITLE.DLL', 'ENG1.DLL', 'ENG3.DLL')
+MODULES = ('HERCULES.EXE', 'TITLE.DLL', 'ENG1.DLL', 'ENG3.DLL')
 SCHEMA = 'hercules.group-linked.v1'
 REVIEWED_IMPORT_ALIASES = {}
 _IMPORT_LIBRARY_CACHE = {}
@@ -237,7 +237,7 @@ def verify_certificate_dag(certificates, current_fingerprint, verify_one=None):
 
 
 class _CompileRoot:
-    """Keep the existing VC5 compiler's disposable objects below work/a4."""
+    """Keep the existing VC5 compiler's disposable objects below the receipt directory."""
     def __init__(self, repository, scratch):
         self.repository = repository
         self.scratch = scratch
@@ -260,8 +260,8 @@ def gather_fresh(output_dir, jobs=4):
     compiler_dir = output_dir / 'compiler'
     if compiler_dir.exists():
         import shutil
-        if not compiler_dir.resolve().is_relative_to((ROOT / 'work' / 'a4').resolve()):
-            raise Refusal('compiler scratch escaped work/a4')
+        if not compiler_dir.resolve().is_relative_to((ROOT / 'work').resolve()):
+            raise Refusal('compiler scratch escaped work/')
         shutil.rmtree(compiler_dir)
     compiler_dir.mkdir(parents=True, exist_ok=True)
     units, unit_lock, call_lock = {}, threading.Lock(), threading.Lock()
@@ -316,6 +316,7 @@ def accepted_function_anchors(evidence, ledger, strict_verified_ids=(), consiste
     consistency_result = consistency_result or {}
     blocked = set(consistency_result.get('accepted_failing', ())) | set(
         consistency_result.get('accepted_disagreement', ()))
+    blocked.update(evidence.scope.get('independence_failed_rows', {}))
     found = defaultdict(list)
     for key, entries in evidence.functions.items():
         if key in evidence.anchor_conflicts:
@@ -341,6 +342,7 @@ def accepted_anchor_closure(evidence, ledger, strict_verified_ids, consistency_r
     by_id = {row['id']: row for row in ledger}
     blocked_ids = set(consistency_result.get('accepted_failing', ())) | set(
         consistency_result.get('accepted_disagreement', ()))
+    blocked_ids.update(evidence.scope.get('independence_failed_rows', {}))
     verified = set(strict_verified_ids)
     anchors = accepted_function_anchors(evidence, ledger, verified, consistency_result)
     failures = {}
@@ -349,7 +351,10 @@ def accepted_anchor_closure(evidence, ledger, strict_verified_ids, consistency_r
                     by_id[rid]['status'] in c.ACCEPTED | {'LINKED_MATCH'}]
         if not accepted or key in anchors:
             continue
-        if any(rid in blocked_ids for rid in accepted):
+        independent_errors = evidence.scope.get('independence_failed_rows', {})
+        if any(rid in independent_errors for rid in accepted):
+            reason = next(independent_errors[rid] for rid in accepted if rid in independent_errors)
+        elif any(rid in blocked_ids for rid in accepted):
             reason = 'accepted row failed fresh consistency evaluation'
         elif any(rid not in verified for rid in accepted):
             reason = 'accepted row was not freshly strict-verified'
@@ -357,6 +362,107 @@ def accepted_anchor_closure(evidence, ledger, strict_verified_ids, consistency_r
             reason = 'accepted row is not instruction-equal in this collection'
         failures[key] = reason
     return anchors, failures
+
+
+def prune_dependent_binding_anchors(evidence, ledger, units):
+    """Keep native witnesses outside every selected pending extent, not just its old caller.
+
+    Existing acceptance is unchanged. GROUP_LINKED cannot borrow an accepted
+    binding whose identity depends on a caller selected for this proof run.
+    """
+    selected = [row for row in ledger if row['status'] not in c.ACCEPTED | {'LINKED_MATCH'}]
+    votes, bad_rows = defaultdict(list), {}
+    snapshot = match.ReferenceSnapshot(_original_evidence_root())
+
+    def key_for(row, name):
+        unit = units.get((row['source'], tuple(row['flags'])))
+        symbol = unit.unique(name) if unit is not None else None
+        return c.key_of(Path(row['target']).name, row['source'], row['flags'], symbol) if symbol else None
+
+    def overlap(row, spans):
+        for at, size in spans:
+            if type(at) is not int or type(size) is not int or at < 0 or size <= 0:
+                return 'unsupported native identity extent'
+            for other in selected:
+                if Path(other['target']).name != Path(row['target']).name:
+                    continue
+                start = int(other['rva'], 0)
+                if at < start + other['size'] and start < at + size:
+                    return 'native identity witness overlaps selected caller ' + other['id']
+        return None
+
+    with _group_linked_sdk_key_paths():
+        for row in ledger:
+            if row['status'] != 'FUNCTION_MATCH_RELOCATED':
+                continue
+            binding, _, _ = match.reference_inputs(row['proof']['bindings_path'], row, snapshot=snapshot)
+            for name, record in binding.get('symbols', {}).items():
+                if record.get('kind') not in ('data', 'bss'):
+                    continue
+                key, spans, reason = key_for(row, name), [], None
+                try:
+                    if record.get('data_profile') == 'file-data-owner-v1':
+                        from file_data_owner import anchor_spans
+                        spans.extend(anchor_spans(record))
+                        if record['file_data'].get('extent_claim') != 'exact':
+                            reason = 'accepted data record proves only a minimum native extent'
+                    if record.get('kind') == 'bss' or 'identity' in record:
+                        identity = record['identity']
+                        spans.append((identity['rva'], identity['size']))
+                    if 'fixed_disp32' in record:
+                        boundary = record['fixed_disp32']['boundary']
+                        spans.append((boundary['rva'], boundary['size']))
+                    reason = reason or overlap(row, spans)
+                except (KeyError, TypeError, ValueError):
+                    reason = 'unsupported native identity provenance'
+                if key is not None:
+                    votes[key].append(dict(row=row['id'], reason=reason, spans=spans))
+                if reason:
+                    bad_rows[row['id']] = reason + ': ' + name
+            for callback in binding.get('indirect_calls', []):
+                if callback.get('profile') in ('fixed-slot-v1', 'opaque-indirect-call-v1', 'opaque-tail-jump-v1'):
+                    continue  # These have separate reviewed fixed-base inventories, not rooted witnesses.
+                from callback_transfer import identity_span
+                reason = overlap(row, [identity_span(callback)])
+                if reason:
+                    bad_rows[row['id']] = reason + ': callback identity'
+    snapshot.assert_unchanged()
+    rejected = {}
+    for key, records in votes.items():
+        if key not in evidence.anchors or any(record['reason'] is None for record in records):
+            continue
+        anchor = evidence.anchors.pop(key)
+        reason = records[0]['reason']
+        rejected[key_text(key)] = dict(reason=reason, records=records)
+        evidence.anchor_conflicts[key] = dict(reason=reason, category='independence', records=records)
+        evidence.opaque_pins.append(((key[0], 'excluded GROUP_LINKED witness', key_text(key)),
+                                     anchor['rva'], anchor['size']))
+    # Invalidate accepted implementation anchors through both calls and data
+    # pointer payloads. An old accepted status is never an independence waiver.
+    accepted_ids = {row['id'] for row in ledger if row['status'] in c.ACCEPTED | {'LINKED_MATCH'}}
+    while True:
+        added = {}
+        for rid in sorted(accepted_ids - bad_rows.keys()):
+            todo = [ref['key'] for ref in evidence.rows.get(rid, {}).get('refs', [])]
+            seen = set()
+            while todo:
+                key = todo.pop()
+                if key in seen:
+                    continue
+                seen.add(key)
+                if key_text(key) in rejected:
+                    added[rid] = 'depends on excluded data identity: ' + key_text(key)
+                    break
+                if any(target in bad_rows for _, target, _ in evidence.functions.get(key, [])):
+                    added[rid] = 'depends on non-independent accepted function: ' + key_text(key)
+                    break
+                for definition in evidence.definitions.get(key, []):
+                    todo.extend(ref['key'] for ref in definition.get('refs') or [])
+        if not added:
+            break
+        bad_rows.update(added)
+    evidence.scope['excluded_binding_anchors'] = rejected
+    evidence.scope['independence_failed_rows'] = bad_rows
 
 
 def required_accepted_anchor_rows(evidence, ledger):
@@ -384,6 +490,9 @@ def required_accepted_anchor_rows(evidence, ledger):
                 elif not ref.get('function') and not ref.get('name', '').startswith('__imp_'):
                     data_todo.append(ref['key'])
     accepted = {row['id']: row for row in match.accepted_rows(ledger)}
+    for row in ledger:
+        if row['status'] == 'LINKED_MATCH':
+            accepted.setdefault(row['id'], row)  # Keep a freshly verifiable retained RAW alternative.
     required = set()
     for key in referenced:
         for _, rid, _ in evidence.functions.get(key, ()):
@@ -421,6 +530,39 @@ def verify_accepted_anchor_rows(rows):
         return verified, calls['count'], failures
     finally:
         match.subprocess.run = original_run
+
+
+def verify_linked_anchor_rows(rows, output_dir):
+    """Use the existing fresh natural-link verifier, never a binding-name shortcut."""
+    import linked
+    rows = [row for row in rows if row['status'] == 'LINKED_MATCH']
+    verified, failures, reports = set(), {}, {}
+    calls = 0
+    original_run = match.subprocess.run
+
+    def count_run(command, *args, **kwargs):
+        nonlocal calls
+        if Path(command[0]).name.casefold() == 'cl.exe':
+            calls += 1
+        return original_run(command, *args, **kwargs)
+
+    match.subprocess.run = count_run
+    try:
+        for module in sorted({Path(row['target']).name for row in rows}):
+            members = [row for row in rows if Path(row['target']).name == module]
+            build_dir = output_dir / 'linked-anchors' / Path(module).stem.lower()
+            try:
+                linked.verify(module, strict_provenance=True, out=build_dir,
+                              original_root=_original_evidence_root())
+                report = json.loads((build_dir / 'report.json').read_bytes())
+                verified.update(row['id'] for row in members)
+                reports[module] = report
+            except (SystemExit, OSError, ValueError) as error:
+                failures.update((row['id'], 'fresh LINKED_MATCH verification failed: ' + str(error))
+                                for row in members)
+    finally:
+        match.subprocess.run = original_run
+    return verified, calls, failures, reports
 
 
 def _row_status(evidence, rid, ledger_by_id):
@@ -817,7 +959,8 @@ def _resolve_function(key, module, group_rows, evidence, accepted_functions, gro
     anchor = _function_implementation_anchor(key, accepted_functions, evidence, group_anchors)
     if anchor and anchor.get('kind') == 'function':
         aliases = [other for other, value in {**accepted_functions, **group_anchors}.items()
-                   if other != key and value.get('kind') == 'function' and value.get('rva') == anchor['rva']]
+                   if other != key and other[0] == key[0]
+                   and value.get('kind') == 'function' and value.get('rva') == anchor['rva']]
         if aliases:
             raise Refusal('unreviewed function alias at ' + hex(anchor['rva']))
         return anchor
@@ -909,14 +1052,15 @@ def _solve_data_contribution_bases(definition_keys, evidence, group_anchors):
     resolved = {}
     for key, (definition, anchor) in definitions_by_key.items():
         contribution, offset = definition['contribution'], definition['offset']
-        if contribution not in bases:
+        # Candidate COFF offsets do not establish original contribution ownership.
+        # Even a pinned sibling plus equal bytes/zeros cannot identify this symbol
+        # or prove its native extent. Every key needs its own accepted record.
+        if anchor is None:
             raise Refusal('group data has no independently accepted exact extent: ' + key_text(key))
         rva = bases[contribution] + offset
         if anchor is not None and anchor['rva'] != rva:
             raise Refusal('inconsistent COFF data contribution base: ' + key_text(key))
-        resolved[key] = (dict(anchor) if anchor is not None else
-                         dict(rva=rva, size=definition['size'], kind='data', alias_of=None,
-                              authority='derived from independently anchored COFF contribution'))
+        resolved[key] = dict(anchor)
         resolved[key]['rva'] = rva
         resolved[key]['size'] = definition['size']
         resolved[key]['kind'] = 'data'
@@ -1259,6 +1403,10 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
                                         group_anchors, decoder, contribution_anchors))
     pred = sorted(set(predecessor_certificates))
     proof = dict(schema=SCHEMA, group_id=group['group_id'], module=group['module'],
+                 reference_inventory_scope=(
+                     'candidate COFF inventory corroborated by native HIGHLOW fields'
+                     if evidence.images[group['module']].relocated else
+                     'conditional on candidate COFF inventory; fixed-base native image has no fixups'),
                  members=[dict(id=rid, rva=int(by_id[rid]['rva'], 16), size=by_id[rid]['size'],
                                symbol=by_id[rid]['symbol'], key=key_text(evidence.rows[rid]['own']))
                           for rid in sorted(group['members'])],
@@ -1274,6 +1422,15 @@ def _input_snapshot(ledger_bytes, ledger, units=None):
     """Validate and hash every input used by collection, replay, and strict anchors."""
     profiles, objects = {}, {}
     profile_set = {(row['source'], tuple(row['flags'])) for row in ledger}
+    linked_plans, linked_profiles = {}, set()
+    import linked
+    for module in sorted({Path(row['target']).name for row in ledger if row['status'] == 'LINKED_MATCH'}):
+        path = linked.plan_path(module)
+        plan, raw = linked.load_plan(module, path)
+        linked_plans[path.relative_to(ROOT).as_posix()] = digest(raw)
+        linked_profiles.update((obj['source'], tuple(obj.get('flags') or ['/O2']))
+                               for obj in plan['objects'])
+    profile_set.update(linked_profiles)
     try:
         profile_set.update((source, tuple(flags)) for _, source, flags, _ in c.data_units(ledger))
     except (OSError, ValueError, KeyError) as error:
@@ -1288,7 +1445,7 @@ def _input_snapshot(ledger_bytes, ledger, units=None):
                 for path, value in context.items()}
         except (OSError, ValueError, RuntimeError) as error:
             unit = unit_map.get((source, flags))
-            if isinstance(unit, c.Unit):
+            if isinstance(unit, c.Unit) or (source, flags) in linked_profiles:
                 raise Refusal('successful compiler profile inputs are not completely pinned: ' +
                               source + ': ' + str(error))
             profiles[profile_key] = dict(source_sha256=file_hash(ROOT / source),
@@ -1347,6 +1504,7 @@ def _input_snapshot(ledger_bytes, ledger, units=None):
 
     toolchain_id = match.verify_toolchain(match.DEFAULT_TOOLCHAIN)
     snapshot = dict(schema=SCHEMA, recovery_sha256=digest(ledger_bytes), profiles=profiles,
+                    linked_plans=linked_plans,
                     fresh_object_sha256=objects, reference_evidence=reference_files,
                     modules={path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path): sha
                              for path, sha in targets.items()},
@@ -1450,8 +1608,8 @@ def _independently_verify_old(cert, valid, groups_by_id, evidence, ledger, units
 
 def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     started = time.perf_counter()
-    if not output_dir.resolve().is_relative_to((ROOT / 'work' / 'a4').resolve()):
-        raise Refusal('GROUP_LINKED receipts and certificates must stay under work/a4')
+    if not output_dir.resolve().is_relative_to((ROOT / 'work').resolve()):
+        raise Refusal('GROUP_LINKED receipts and certificates must stay under work/')
     output_dir.mkdir(parents=True, exist_ok=True)
     cert_dir = output_dir / 'certificates'
     cert_dir.mkdir(parents=True, exist_ok=True)
@@ -1460,6 +1618,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     ledger = json.loads(ledger_bytes)['functions']
     pre_collection_snapshot = _input_snapshot(ledger_bytes, ledger)
     evidence, units, compiler_calls, compiler_calls_by_profile = gather_fresh(output_dir, jobs)
+    prune_dependent_binding_anchors(evidence, ledger, units)
     collection_compiler_calls = compiler_calls
     if ledger_path.read_bytes() != ledger_bytes:
         raise Refusal('recovery.json changed during fresh collection')
@@ -1473,7 +1632,11 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     groups_by_id = {group['group_id']: group for group in groups}
     strict_anchor_rows = required_accepted_anchor_rows(evidence, ledger)
     strict_verified_ids, strict_compiler_calls, strict_verification_errors = verify_accepted_anchor_rows(
-        strict_anchor_rows)
+        [row for row in strict_anchor_rows if row['status'] != 'LINKED_MATCH'])
+    linked_verified_ids, linked_compiler_calls, linked_errors, linked_reports = verify_linked_anchor_rows(
+        strict_anchor_rows, output_dir)
+    strict_verified_ids.update(linked_verified_ids)
+    strict_verification_errors.update(linked_errors)
     accepted_functions, accepted_anchor_failures = accepted_anchor_closure(
         evidence, ledger, strict_verified_ids, consistency_result)
     if strict_verification_errors:
@@ -1482,7 +1645,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                       if rid in strict_verification_errors]
             if failed and key not in accepted_functions:
                 accepted_anchor_failures[key] = 'strict re-verification failed: ' + failed[0]
-    compiler_calls += strict_compiler_calls
+    compiler_calls += strict_compiler_calls + linked_compiler_calls
 
     loaded_certificates = _load_certificates(cert_dir)
     if all_mode:
@@ -1685,6 +1848,8 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                    strict_anchor_rows=len(strict_anchor_rows),
                    strict_anchor_rows_verified=len(strict_verified_ids),
                    strict_anchor_compiler_calls=strict_compiler_calls,
+                   linked_anchor_compiler_calls=linked_compiler_calls,
+                   linked_anchor_reports=linked_reports,
                    strict_anchor_verification_errors=strict_verification_errors,
                    pre_collection_snapshot_sha256=pre_collection_snapshot['input_fingerprint'],
                    runtime_seconds=round(runtime_seconds, 3),
@@ -1736,6 +1901,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     # Compiler outputs are disposable; their exact object identities are pinned above.
     import shutil
     shutil.rmtree(output_dir / 'compiler', ignore_errors=True)
+    shutil.rmtree(output_dir / 'linked-anchors', ignore_errors=True)
     return receipt
 
 

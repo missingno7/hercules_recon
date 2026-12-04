@@ -179,13 +179,19 @@ void __cdecl host_file_progress(void)
 unsigned long __cdecl resource_file_length(const char *prefix, const char *suffix)
 {
     unsigned long length;
+    int opened;
     sprintf(g_resource_filename, g_resource_filename_format, prefix, suffix);
-    g_host_engine_interface.context_004->virtual_handle_0b8 = virtual_file_open(g_resource_filename, 0, 0);
+    /* Native 40f6 calls open before 40fb reloads the context owner. Keep
+     * that order explicit: open can replace context_004 on either compiler. */
+    opened = virtual_file_open(g_resource_filename, 0, 0);
+    g_host_engine_interface.context_004->virtual_handle_0b8 = opened;
     while (g_host_engine_interface.context_004->virtual_handle_0b8 != -1) {
         length = (unsigned long)virtual_file_seek(g_host_engine_interface.context_004->virtual_handle_0b8, 0L, 2);
         if (virtual_file_close(g_host_engine_interface.context_004->virtual_handle_0b8) == 0)
             goto done;
-        g_host_engine_interface.context_004->virtual_handle_0b8 = virtual_file_open(g_resource_filename, 0, 0);
+        /* Native 414b/4150 repeats the call-then-owner-reload sequence. */
+        opened = virtual_file_open(g_resource_filename, 0, 0);
+        g_host_engine_interface.context_004->virtual_handle_0b8 = opened;
     }
     return 0;
 done:

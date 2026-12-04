@@ -1,0 +1,5774 @@
+{
+  "scope": "Finite PC resource comparisons; original x86 interpreted, no game/OS execution.\n\nExternal services are explicit models. Source COFF references receive ordinary\nrelocations into the native data coordinate system. Full writable module data\nand synthetic buffers are compared at calls and return; stack layout is ignored.\n",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "script_sha256": "2732efee1818f885a9bc7b067f90fff781f6b5333802c6e51049b693f19eab4e",
+  "source_sha256": {
+    "src/shared/resource_provider.c": "43c5915d28dd3fef7b3cf9e86ec6e74c6fe687c231ddf91e3bb8199a494091e7",
+    "src/eng1/resource_link_initialization.c": "ebe1c300b97da822672404d442669dd4bbdb9484155fa5a29f94420e85bd0f1c",
+    "src/eng1/resource_completion.c": "429b34583786945f614e057513a255683fd87e58ee880d4430f206a5dd8726c1",
+    "src/shared/resource_rebind.c": "e73a47a21c170154619d1d72d7fac8a41bfa864bc33bd4bcca2b4fffeec6ee8c"
+  },
+  "modern_toolchain": {
+    "kind": "modern-msvc-x86",
+    "version": "19.44.35225.0",
+    "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+    "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+    "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+    "tools_sha256": {
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+      "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+    },
+    "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+  },
+  "modern_inputs": {
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\shared\\resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92",
+    "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\stddef.h": "3f1f7eeefad270928749c89a2a2094ccc3f38829b1d8c197f6ce7483ead2284c",
+    "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime.h": "a2fe9117dc2640e243f91fa94e1d05fc35083218c2a67a446db9e34cece779b5",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\sal.h": "cda06459ca38681800ce5e98703c66534c74a803aa652bd4bc2b3407dd45ed46",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\concurrencysal.h": "1ea9a2e32a6ff298ad7904610cc71028caa9b172399a579ca90a120d1b1aec12",
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vadefs.h": "200b49c2efd26bc7a92e9dfa3b847cc612b237dff5c7291d9f901d39b4a5e52e",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\shared\\resource_provider.c": "43c5915d28dd3fef7b3cf9e86ec6e74c6fe687c231ddf91e3bb8199a494091e7",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\eng1\\resource_link_initialization.c": "ebe1c300b97da822672404d442669dd4bbdb9484155fa5a29f94420e85bd0f1c",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\eng1\\data_layouts.h": "310fe04a43cd1a73589d5b7bdb3058b3a16bdbbd1f9465b87ee768326f3671d3",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\eng1\\resource_runtime_data.h": "037cde5643ee13367217a408c09ece4a90e346592bc08454165f5d763bd6719e",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\eng1\\group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\eng1\\resource_completion.c": "429b34583786945f614e057513a255683fd87e58ee880d4430f206a5dd8726c1",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk19\\wt\\src\\shared\\resource_rebind.c": "e73a47a21c170154619d1d72d7fac8a41bfa864bc33bd4bcca2b4fffeec6ee8c"
+  },
+  "cases": [
+    {
+      "case": {
+        "kind": "links",
+        "name": "all256_0",
+        "seed": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "186bd37684742dc14e7296f02a79422958dbf7c8ec3d832a1121c0e794773a6b",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "186bd37684742dc14e7296f02a79422958dbf7c8ec3d832a1121c0e794773a6b",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "186bd37684742dc14e7296f02a79422958dbf7c8ec3d832a1121c0e794773a6b",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "links",
+        "name": "all256_165",
+        "seed": 165
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "896453ab67c91926085fd3306177e21ba91229b8d519df96c81bce349a02d0c5",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "896453ab67c91926085fd3306177e21ba91229b8d519df96c81bce349a02d0c5",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "896453ab67c91926085fd3306177e21ba91229b8d519df96c81bce349a02d0c5",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "upload",
+        "name": "root_reload_False",
+        "move_root": false,
+        "args": [
+          2882400001
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c7f0",
+            "args": [
+              1627398420
+            ],
+            "effect": {
+              "rectangle": "0000000000030002",
+              "texels": 1627398420
+            },
+            "result": 1
+          },
+          {
+            "rva": "0x2c7f0",
+            "args": [
+              1627398684
+            ],
+            "effect": {
+              "rectangle": "0003000100010001",
+              "texels": 1627398684
+            },
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+            "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+          },
+          {
+            "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+            "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+          }
+        ],
+        "memory_sha256": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+        "result": 1120
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398420
+                ],
+                "effect": {
+                  "rectangle": "0000000000030002",
+                  "texels": 1627398420
+                },
+                "result": 1
+              },
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398684
+                ],
+                "effect": {
+                  "rectangle": "0003000100010001",
+                  "texels": 1627398684
+                },
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+              },
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+              }
+            ],
+            "memory_sha256": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+            "result": 1120
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398420
+                ],
+                "effect": {
+                  "rectangle": "0000000000030002",
+                  "texels": 1627398420
+                },
+                "result": 1
+              },
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398684
+                ],
+                "effect": {
+                  "rectangle": "0003000100010001",
+                  "texels": 1627398684
+                },
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+              },
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329"
+              }
+            ],
+            "memory_sha256": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+            "result": 1120
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "upload",
+        "name": "root_reload_True",
+        "move_root": true,
+        "args": [
+          2882400001
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c7f0",
+            "args": [
+              1627398420
+            ],
+            "effect": {
+              "rectangle": "0000000000030002",
+              "texels": 1627398420
+            },
+            "result": 1
+          },
+          {
+            "rva": "0x2c7f0",
+            "args": [
+              1627398684
+            ],
+            "effect": {
+              "rectangle": "0003000100010001",
+              "texels": 1627398684
+            },
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+            "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+          },
+          {
+            "before": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+            "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+          }
+        ],
+        "memory_sha256": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+        "result": 864
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398420
+                ],
+                "effect": {
+                  "rectangle": "0000000000030002",
+                  "texels": 1627398420
+                },
+                "result": 1
+              },
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398684
+                ],
+                "effect": {
+                  "rectangle": "0003000100010001",
+                  "texels": 1627398684
+                },
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+              },
+              {
+                "before": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+                "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+              }
+            ],
+            "memory_sha256": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+            "result": 864
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398420
+                ],
+                "effect": {
+                  "rectangle": "0000000000030002",
+                  "texels": 1627398420
+                },
+                "result": 1
+              },
+              {
+                "rva": "0x2c7f0",
+                "args": [
+                  1627398684
+                ],
+                "effect": {
+                  "rectangle": "0003000100010001",
+                  "texels": 1627398684
+                },
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "7c0d400e7246e8b997afcee3e1ac0b1e5e0a6c1484b721af7ea72f1b31255329",
+                "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+              },
+              {
+                "before": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+                "after": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2"
+              }
+            ],
+            "memory_sha256": "50700b412c3664eb88db463af13f77a45249c81f118cf3762202da30b080c9a2",
+            "result": 864
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_0",
+        "count": 0,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "47739979c75f0355713a4f649a312e2f5481cb7f891f614d61ba2bca9dcd5643",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "47739979c75f0355713a4f649a312e2f5481cb7f891f614d61ba2bca9dcd5643",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "47739979c75f0355713a4f649a312e2f5481cb7f891f614d61ba2bca9dcd5643",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_1",
+        "count": 1,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "8e268bc88aeb3bac700b582c0e4bdffb9aef00f0a577bd8552027f6c23da23fc",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "8e268bc88aeb3bac700b582c0e4bdffb9aef00f0a577bd8552027f6c23da23fc",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "8e268bc88aeb3bac700b582c0e4bdffb9aef00f0a577bd8552027f6c23da23fc",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_3",
+        "count": 3,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "9f6a73c7afb8729e5e5e869fe5a5f36c169c8929e173c1775beb67bafd105505",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "9f6a73c7afb8729e5e5e869fe5a5f36c169c8929e173c1775beb67bafd105505",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "9f6a73c7afb8729e5e5e869fe5a5f36c169c8929e173c1775beb67bafd105505",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_15",
+        "count": 15,
+        "width": -2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "806efadeb3e31a308cbc63215d726761a3b4cb45ab0a5d8b9e9826f347679996",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "806efadeb3e31a308cbc63215d726761a3b4cb45ab0a5d8b9e9826f347679996",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "806efadeb3e31a308cbc63215d726761a3b4cb45ab0a5d8b9e9826f347679996",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_16",
+        "count": 16,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "60bd1aba3be6857e40ab6674a0f4b300ba84ef2650282685973a94da9330590a",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "60bd1aba3be6857e40ab6674a0f4b300ba84ef2650282685973a94da9330590a",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "60bd1aba3be6857e40ab6674a0f4b300ba84ef2650282685973a94da9330590a",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_127",
+        "count": 127,
+        "width": 2
+      },
+      "in_qualified_domain": false,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "de899ae132815cc0e6f6aa72ddb04638d767f821254527a948f5253051475b36",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": false,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "4cc82d32ec5714c5628c87cc1ff78fe685a223b6e09b24814d8ea57b2f79ede5",
+            "result": null
+          },
+          "first_memory_difference": {
+            "address": "0x10070e4d",
+            "native": 120,
+            "source": 113,
+            "differing_bytes": 219
+          }
+        },
+        "modern-msvc": {
+          "equal": false,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "2f4b8651d4a0a393769bc9647b1d9a36580330ca9b16255afa7aae78950d9719",
+            "result": null
+          },
+          "first_memory_difference": {
+            "address": "0x10070e4a",
+            "native": 0,
+            "source": 32,
+            "differing_bytes": 222
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_128",
+        "count": 128,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "bb028d64e74b6f7115bb94ac9b3b4e6b44ac9dbe55004273da17dbacc244d1dc",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "bb028d64e74b6f7115bb94ac9b3b4e6b44ac9dbe55004273da17dbacc244d1dc",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "bb028d64e74b6f7115bb94ac9b3b4e6b44ac9dbe55004273da17dbacc244d1dc",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "rows",
+        "name": "count_255",
+        "count": 255,
+        "width": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "75b2bddc74e2ad723da72e0920aeec5680de8ef21ef106e35cc3b7e815ec965a",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "75b2bddc74e2ad723da72e0920aeec5680de8ef21ef106e35cc3b7e815ec965a",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "75b2bddc74e2ad723da72e0920aeec5680de8ef21ef106e35cc3b7e815ec965a",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_0",
+        "count": 0,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "476cf9d93528ebabcad41a58edb6eb572c9c6af3736f7872c759ef6bbbda2d4a",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "476cf9d93528ebabcad41a58edb6eb572c9c6af3736f7872c759ef6bbbda2d4a",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "476cf9d93528ebabcad41a58edb6eb572c9c6af3736f7872c759ef6bbbda2d4a",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_1",
+        "count": 1,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "bed00224a296d53cedd87c7c79b3aa94cec0cb32366c84bf569cfe22d825e0fa",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "bed00224a296d53cedd87c7c79b3aa94cec0cb32366c84bf569cfe22d825e0fa",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "bed00224a296d53cedd87c7c79b3aa94cec0cb32366c84bf569cfe22d825e0fa",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_3",
+        "count": 3,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "ff3695933b0568c9a12544b91625902bbd81e9206e455a4f9718fe2ac9313631",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "ff3695933b0568c9a12544b91625902bbd81e9206e455a4f9718fe2ac9313631",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "ff3695933b0568c9a12544b91625902bbd81e9206e455a4f9718fe2ac9313631",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_15",
+        "count": 15,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "f0d9a15c75e847d08fa9f7baae9bebfcb2437a08a54ab1ba788c6fd442f721b7",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "f0d9a15c75e847d08fa9f7baae9bebfcb2437a08a54ab1ba788c6fd442f721b7",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "f0d9a15c75e847d08fa9f7baae9bebfcb2437a08a54ab1ba788c6fd442f721b7",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_16",
+        "count": 16,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "b96e0290877e0e28e3e2d9e694ded24d9bce20c08fff3f1db864b916e50ee7f7",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "b96e0290877e0e28e3e2d9e694ded24d9bce20c08fff3f1db864b916e50ee7f7",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "b96e0290877e0e28e3e2d9e694ded24d9bce20c08fff3f1db864b916e50ee7f7",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_128",
+        "count": 128,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "09b4137aabdfe73dba90b1e112b7e4010a859db09e5bc8fa15788d49bc6ff31f",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "09b4137aabdfe73dba90b1e112b7e4010a859db09e5bc8fa15788d49bc6ff31f",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "09b4137aabdfe73dba90b1e112b7e4010a859db09e5bc8fa15788d49bc6ff31f",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_255",
+        "count": 255,
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "06d058a356902270241304bd2afb5044e3fda37710d7eac555598b6e67b3112d",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "06d058a356902270241304bd2afb5044e3fda37710d7eac555598b6e67b3112d",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "06d058a356902270241304bd2afb5044e3fda37710d7eac555598b6e67b3112d",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "reject",
+        "args": [
+          2
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "dd5019e4d9ac19c7930eb6ed98c409c1c5d72e5538d899326388f1302f33eb18",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "dd5019e4d9ac19c7930eb6ed98c409c1c5d72e5538d899326388f1302f33eb18",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "dd5019e4d9ac19c7930eb6ed98c409c1c5d72e5538d899326388f1302f33eb18",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "select",
+        "name": "count_alias",
+        "alias": "count",
+        "args": [
+          0
+        ]
+      },
+      "in_qualified_domain": false,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "3bf5c22cd1da92d753935edf7fd48c079da63d904dda3ae78ebf2cb73d62fdfe",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "3bf5c22cd1da92d753935edf7fd48c079da63d904dda3ae78ebf2cb73d62fdfe",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "3bf5c22cd1da92d753935edf7fd48c079da63d904dda3ae78ebf2cb73d62fdfe",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "blob",
+        "name": "groups_0",
+        "count": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "9190ce8409e60576f7112b1c037f775df8c67bc7fd82920c5759c07c204abd74",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "9190ce8409e60576f7112b1c037f775df8c67bc7fd82920c5759c07c204abd74",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "9190ce8409e60576f7112b1c037f775df8c67bc7fd82920c5759c07c204abd74",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "blob",
+        "name": "groups_1",
+        "count": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "2295e6d4bc38ad143d0a189bde1febdb9739c2ab6e996f6a05d50c54c09edef8",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "2295e6d4bc38ad143d0a189bde1febdb9739c2ab6e996f6a05d50c54c09edef8",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "2295e6d4bc38ad143d0a189bde1febdb9739c2ab6e996f6a05d50c54c09edef8",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "blob",
+        "name": "groups_3",
+        "count": 3
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "596dfc1fdd5c3a73462e3829e203d5aea4e9a15a9b75058ba4c8335437090886",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "596dfc1fdd5c3a73462e3829e203d5aea4e9a15a9b75058ba4c8335437090886",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "596dfc1fdd5c3a73462e3829e203d5aea4e9a15a9b75058ba4c8335437090886",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "blob",
+        "name": "groups_4",
+        "count": 4
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "2f67e3e40139a31f938ed3ab95d87cb201eaed4eb5d7f2c625f28044dc148d65",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "2f67e3e40139a31f938ed3ab95d87cb201eaed4eb5d7f2c625f28044dc148d65",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "2f67e3e40139a31f938ed3ab95d87cb201eaed4eb5d7f2c625f28044dc148d65",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode0_fail0",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c390",
+            "args": [
+              1627392000,
+              268753172,
+              1627422732,
+              4660
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x3810",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+          },
+          {
+            "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+          },
+          {
+            "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+          }
+        ],
+        "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c390",
+                "args": [
+                  1627392000,
+                  268753172,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x3810",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              }
+            ],
+            "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c390",
+                "args": [
+                  1627392000,
+                  268753172,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x3810",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              }
+            ],
+            "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode0_fail1",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c390",
+            "args": [
+              1627392000,
+              268753172,
+              1627422732,
+              4660
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x3810",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+          },
+          {
+            "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+          },
+          {
+            "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+          }
+        ],
+        "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c390",
+                "args": [
+                  1627392000,
+                  268753172,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x3810",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              }
+            ],
+            "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c390",
+                "args": [
+                  1627392000,
+                  268753172,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x3810",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              },
+              {
+                "before": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+                "after": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3"
+              }
+            ],
+            "memory_sha256": "e05200ad544d760a6c3f9a04891e5d3464f8ec5d426df883a1cecd4ff8e93dc3",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode0_fail2",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          }
+        ],
+        "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              }
+            ],
+            "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              }
+            ],
+            "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode1_fail0",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              1627392000,
+              268753172,
+              0,
+              1627422732,
+              4660
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+          },
+          {
+            "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+          }
+        ],
+        "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+        "result": 4294967295
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  1627392000,
+                  268753172,
+                  0,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+                "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+              }
+            ],
+            "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "result": 4294967295
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  1627392000,
+                  268753172,
+                  0,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+                "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+              }
+            ],
+            "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "result": 4294967295
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode1_fail1",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              1627392000,
+              268753172,
+              0,
+              1627422732,
+              4660
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+          },
+          {
+            "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+          }
+        ],
+        "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+        "result": 4294967295
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  1627392000,
+                  268753172,
+                  0,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+                "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+              }
+            ],
+            "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "result": 4294967295
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  1627392000,
+                  268753172,
+                  0,
+                  1627422732,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "bed2047b8c98e80713afb7fccf5fe8a43b2de8d93275890afcb5b5dd4e07a133"
+              },
+              {
+                "before": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+                "after": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30"
+              }
+            ],
+            "memory_sha256": "550a7fbe8a8fc0ea5bf68a1857e035fa4e50f4f8e23532ec2bdf599093fa2e30",
+            "result": 4294967295
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "mode1_fail2",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          },
+          {
+            "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+          }
+        ],
+        "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              }
+            ],
+            "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              },
+              {
+                "before": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+                "after": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce"
+              }
+            ],
+            "memory_sha256": "4647043bbe360132b35c105a8e21ea34fbade64383446d00d3904b515638d5ce",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "bad_id",
+        "args": [
+          81,
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x1000",
+            "args": [
+              268753188,
+              81
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+          }
+        ],
+        "memory_sha256": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x1000",
+                "args": [
+                  268753188,
+                  81
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              }
+            ],
+            "memory_sha256": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x1000",
+                "args": [
+                  268753188,
+                  81
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3"
+              }
+            ],
+            "memory_sha256": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "resident",
+        "args": [
+          0,
+          0
+        ],
+        "state": 3
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "47cbeb82c2b8748d5c9d7e1fcafd10cf43733f789d74ebfce81f49eb62c24b02",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "47cbeb82c2b8748d5c9d7e1fcafd10cf43733f789d74ebfce81f49eb62c24b02",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "47cbeb82c2b8748d5c9d7e1fcafd10cf43733f789d74ebfce81f49eb62c24b02",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "context_busy",
+        "args": [
+          0,
+          0
+        ],
+        "busy": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "7bf4200094a8921fce2ca786b1e7b8e4e9681582d945531b630c4e85443e0782",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "7bf4200094a8921fce2ca786b1e7b8e4e9681582d945531b630c4e85443e0782",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "7bf4200094a8921fce2ca786b1e7b8e4e9681582d945531b630c4e85443e0782",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "provider",
+        "name": "move_active",
+        "args": [
+          0,
+          1
+        ],
+        "move_active": true
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2f0",
+            "args": [
+              1627392000,
+              268753172
+            ],
+            "effect": {},
+            "result": 4660
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268816108,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              268819816,
+              268753172,
+              0,
+              12,
+              4660
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+            "after": "a549aee98b808484bb967252bcd3b470cf43ad9bc7b42ca919e990bbe6aa1dc6"
+          },
+          {
+            "before": "09de7c7dcc083a96f275e77346016b69c69095c3c68447ba1468ccfcc0459973",
+            "after": "f4e44ed28ba6e4dc6e4dfe209b2ea275566e626200df49e19eba51b5d6b9e7e1"
+          },
+          {
+            "before": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+            "after": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90"
+          }
+        ],
+        "memory_sha256": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+        "result": 4294967295
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268819816,
+                  268753172,
+                  0,
+                  12,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "a549aee98b808484bb967252bcd3b470cf43ad9bc7b42ca919e990bbe6aa1dc6"
+              },
+              {
+                "before": "09de7c7dcc083a96f275e77346016b69c69095c3c68447ba1468ccfcc0459973",
+                "after": "f4e44ed28ba6e4dc6e4dfe209b2ea275566e626200df49e19eba51b5d6b9e7e1"
+              },
+              {
+                "before": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+                "after": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90"
+              }
+            ],
+            "memory_sha256": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+            "result": 4294967295
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2f0",
+                "args": [
+                  1627392000,
+                  268753172
+                ],
+                "effect": {},
+                "result": 4660
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268816108,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268819816,
+                  268753172,
+                  0,
+                  12,
+                  4660
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "0dde980f423471a9f2badb6ca91c8e8a741aee8f95f0e1f8897695daec8c53a3",
+                "after": "a549aee98b808484bb967252bcd3b470cf43ad9bc7b42ca919e990bbe6aa1dc6"
+              },
+              {
+                "before": "09de7c7dcc083a96f275e77346016b69c69095c3c68447ba1468ccfcc0459973",
+                "after": "f4e44ed28ba6e4dc6e4dfe209b2ea275566e626200df49e19eba51b5d6b9e7e1"
+              },
+              {
+                "before": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+                "after": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90"
+              }
+            ],
+            "memory_sha256": "86bb13be767208815fa8abb993ceee17b4efaca7e8ba7eecf96b81df9ae0bd90",
+            "result": 4294967295
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode0_fail0",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c400",
+            "args": [
+              268806180,
+              268798568
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c4f0",
+            "args": [
+              18
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c480",
+            "args": [
+              1627422720,
+              2
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c280",
+            "args": [],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x1fb90",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          }
+        ],
+        "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c400",
+                "args": [
+                  268806180,
+                  268798568
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c4f0",
+                "args": [
+                  18
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c480",
+                "args": [
+                  1627422720,
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c280",
+                "args": [],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x1fb90",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              }
+            ],
+            "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c400",
+                "args": [
+                  268806180,
+                  268798568
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c4f0",
+                "args": [
+                  18
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c480",
+                "args": [
+                  1627422720,
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c280",
+                "args": [],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x1fb90",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              }
+            ],
+            "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode0_fail1",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c400",
+            "args": [
+              268806180,
+              268798568
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c4f0",
+            "args": [
+              18
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c480",
+            "args": [
+              1627422720,
+              2
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c280",
+            "args": [],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x1fb90",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          }
+        ],
+        "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c400",
+                "args": [
+                  268806180,
+                  268798568
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c4f0",
+                "args": [
+                  18
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c480",
+                "args": [
+                  1627422720,
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c280",
+                "args": [],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x1fb90",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              }
+            ],
+            "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c400",
+                "args": [
+                  268806180,
+                  268798568
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c4f0",
+                "args": [
+                  18
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c480",
+                "args": [
+                  1627422720,
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c280",
+                "args": [],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x1fb90",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              }
+            ],
+            "memory_sha256": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode0_fail2",
+        "args": [
+          0,
+          0
+        ],
+        "allocation_failures": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          }
+        ],
+        "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              }
+            ],
+            "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              }
+            ],
+            "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode1_fail0",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 0
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              268806180,
+              268798568,
+              18,
+              1627422720,
+              4096
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+          }
+        ],
+        "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4096
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+                "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+              }
+            ],
+            "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4096
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+                "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+              }
+            ],
+            "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode1_fail1",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              268806180,
+              268798568,
+              18,
+              1627422720,
+              4096
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+          },
+          {
+            "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+          }
+        ],
+        "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4096
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+                "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+              }
+            ],
+            "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4096
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "6e7d09f9ca1dc7563504e83269df65d83401d0fe55ac34cd2af9871ee128ed14"
+              },
+              {
+                "before": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+                "after": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910"
+              }
+            ],
+            "memory_sha256": "4d7b1610b721f72d42a3c586ce975d50bdf65ccb8ef09f860c9bfd1f2fc1b910",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "mode1_fail2",
+        "args": [
+          0,
+          1
+        ],
+        "allocation_failures": 2
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          },
+          {
+            "rva": "0x1f6a0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              8192,
+              32
+            ],
+            "effect": {},
+            "result": 0
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+          },
+          {
+            "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          },
+          {
+            "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+          }
+        ],
+        "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              }
+            ],
+            "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              },
+              {
+                "rva": "0x1f6a0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  8192,
+                  32
+                ],
+                "effect": {},
+                "result": 0
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269"
+              },
+              {
+                "before": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              },
+              {
+                "before": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+                "after": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec"
+              }
+            ],
+            "memory_sha256": "5cbedf7bb22c2d85e24f43e37551ff0560469631b392655aeea929b404a054ec",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "signed_size",
+        "args": [
+          0,
+          1
+        ],
+        "size": 65535
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c3c0",
+            "args": [
+              268901952,
+              2048,
+              32
+            ],
+            "effect": {},
+            "result": 1627422720
+          },
+          {
+            "rva": "0x2c230",
+            "args": [
+              268806180,
+              268798568,
+              18,
+              1627422720,
+              4294965248
+            ],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+            "after": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe"
+          },
+          {
+            "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+            "after": "5f547ac0cfafd613379c757b4f999ce430c6b69d1af3661cad25d01299e0df0e"
+          },
+          {
+            "before": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+            "after": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3"
+          }
+        ],
+        "memory_sha256": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+        "result": 1
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  2048,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4294965248
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+                "after": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe"
+              },
+              {
+                "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+                "after": "5f547ac0cfafd613379c757b4f999ce430c6b69d1af3661cad25d01299e0df0e"
+              },
+              {
+                "before": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+                "after": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3"
+              }
+            ],
+            "memory_sha256": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+            "result": 1
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c3c0",
+                "args": [
+                  268901952,
+                  2048,
+                  32
+                ],
+                "effect": {},
+                "result": 1627422720
+              },
+              {
+                "rva": "0x2c230",
+                "args": [
+                  268806180,
+                  268798568,
+                  18,
+                  1627422720,
+                  4294965248
+                ],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+                "after": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe"
+              },
+              {
+                "before": "c2cfb7841d12545ec40800489d1a3a0ea3a90dc5dbc5792b4555bc3f6f61dcbe",
+                "after": "5f547ac0cfafd613379c757b4f999ce430c6b69d1af3661cad25d01299e0df0e"
+              },
+              {
+                "before": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+                "after": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3"
+              }
+            ],
+            "memory_sha256": "1237ba7ceb28ff8e63c83290d9b4a9a7034a7479ad368c03a144468df5f017d3",
+            "result": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "loader",
+        "name": "reject",
+        "args": [
+          4,
+          0
+        ]
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [],
+        "boundaries": [],
+        "memory_sha256": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+        "result": 0
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "result": 0
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [],
+            "boundaries": [],
+            "memory_sha256": "95abebf35f1b27ae21ac7b261c348204213ef0e8c5ae7ecb406e69467402d269",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "complete",
+        "name": "no_transition"
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x208f0",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+            "after": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388"
+          }
+        ],
+        "memory_sha256": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+                "after": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388"
+              }
+            ],
+            "memory_sha256": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+                "after": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388"
+              }
+            ],
+            "memory_sha256": "93f1017e0768691ae7755d4647d203dce86f1ef9ca9d8653af593cc909ac4388",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "complete",
+        "name": "transition",
+        "transition": 1
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x20830",
+            "args": [
+              1
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x20830",
+            "args": [
+              1
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414576
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414624
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414912
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414960
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627415008
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x208f0",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+            "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+          },
+          {
+            "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+            "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+          }
+        ],
+        "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414576
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414624
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414912
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414960
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627415008
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+              },
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+                "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+              }
+            ],
+            "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414576
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414624
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414912
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414960
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627415008
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+              },
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+                "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+              }
+            ],
+            "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "kind": "complete",
+        "name": "selector_reload",
+        "transition": 1,
+        "mutate_selector": true
+      },
+      "in_qualified_domain": true,
+      "native": {
+        "events": [
+          {
+            "rva": "0x20830",
+            "args": [
+              1
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x20830",
+            "args": [
+              2
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414528
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414576
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414624
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              0
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414912
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627414960
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x2c2d0",
+            "args": [
+              1627415008
+            ],
+            "effect": {},
+            "result": 1
+          },
+          {
+            "rva": "0x208f0",
+            "args": [],
+            "effect": {},
+            "result": 1
+          }
+        ],
+        "boundaries": [
+          {
+            "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+            "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+          },
+          {
+            "before": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82",
+            "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+            "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+          },
+          {
+            "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+          }
+        ],
+        "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+        "result": null
+      },
+      "compilers": {
+        "vc5": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x20830",
+                "args": [
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414576
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414624
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414912
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414960
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627415008
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+              },
+              {
+                "before": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82",
+                "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+                "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+              }
+            ],
+            "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "result": null
+          }
+        },
+        "modern-msvc": {
+          "equal": true,
+          "source": {
+            "events": [
+              {
+                "rva": "0x20830",
+                "args": [
+                  1
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x20830",
+                "args": [
+                  2
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414528
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414576
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414624
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  0
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414912
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627414960
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x2c2d0",
+                "args": [
+                  1627415008
+                ],
+                "effect": {},
+                "result": 1
+              },
+              {
+                "rva": "0x208f0",
+                "args": [],
+                "effect": {},
+                "result": 1
+              }
+            ],
+            "boundaries": [
+              {
+                "before": "672b2e5b99b45e46d8ca7395f1d3325112359f10de7e12e05fadd25b8201bc42",
+                "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+              },
+              {
+                "before": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82",
+                "after": "454d7e41f7fae50dc8bbfd9fb561dee09ed267ecd140fd887ebd09900ed2ba82"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32",
+                "after": "3c66f2bdc0cb86eaedd90828133390e92dab4f90babbf0ff49fec6ddd0940f32"
+              },
+              {
+                "before": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+                "after": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523"
+              }
+            ],
+            "memory_sha256": "5847ea6d82de2f665e8bc38e2f2b30688947561e412c22fa7644b9ec17235523",
+            "result": null
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Modern /GS- isolates source behavior from compiler security-cookie runtime; no production security setting is changed.",
+    "Synthetic pointee backing and native data address mapping do not establish C allocation ownership or maximum capacities.",
+    "External service models compare call arguments and complete module/data state; do not establish nested dependency completeness."
+  ]
+}

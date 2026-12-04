@@ -183,11 +183,17 @@ void __cdecl dispatch_local_1fb90(void)
 
         g_frame_transition_flag_5ce48 = 0xffU;
         for (category = 0; category < 4; ++category) {
+            /* Native 1fc06 reloads the transition byte for each category;
+             * 1fc18 tests row_index in category zero, then 1fc20 loads the
+             * current category slot. A null current slot is still freed. */
+            if (category == (int)(signed char)g_frame_transition_flag_5ce48)
+                continue;
             for (row_index = 0; row_index < 8; ++row_index) {
                 slot_index = row_index + category * 8;
-                slot = g_allocated_row_slots_71e40[slot_index];
-                if (slot != 0)
+                if (g_allocated_row_slots_71e40[row_index] != 0) {
+                    slot = g_allocated_row_slots_71e40[slot_index];
                     title_0c330(slot);
+                }
             }
         }
     }
@@ -243,8 +249,9 @@ unsigned long __cdecl dispatch_local_1fc90(unsigned long byte_count)
     texels = field + ((relative >> 2) * 4UL);
     title_0c890(rectangle, texels);
 
-    field += 4;
+    /* Native 1fcfd reads [ESI+4] while ESI still denotes root+0x18. */
     relative = *(u32 *)(field + 4);
+    field += 4;
     root = g_resource_root;
     return (unsigned long)field + relative - (unsigned long)root;
 }
