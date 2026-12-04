@@ -463,6 +463,7 @@ def apply(plan_path, before_path, original_root, directory):
                 row['flags'] = list(revision['after'])
                 affected.append(row['id'])
             proof = row['proof']
+            prior_context = copy.deepcopy(proof.get('context_sha256', {}))
             if row['id'] in renames.definitions:
                 row.setdefault('symbol_history', []).append(dict(review=renames.review[0], before=row['symbol']))
                 row['symbol'] = renames.definitions[row['id']]
@@ -517,8 +518,13 @@ def apply(plan_path, before_path, original_root, directory):
             # Legacy default still refuses whole-unit changes. The opt-in gate
             # checks complete old/new inventories and all accepted contributions.
             if proof.get('unit_inventory_sha256') and changed & set(proof.get('context_sha256', {})):
-                if row['source'] not in inventory_refresh or changed & set(proof['context_sha256']) != {row['source']}:
+                if row['source'] not in inventory_refresh:
                     raise ValueError('Whole-unit change needs a separately reviewed inventory proof')
+                touched = changed & set(proof['context_sha256'])
+                if touched != {row['source']}:
+                    from unit_refresh import reviewed_context_changes
+                    reviewed_context_changes(row['source'], touched, prior_context,
+                                             candidate_hashes, inventory_refresh[row['source']], ROOT)
         # A unit may be both a revised owner (manifest pins, binding_rename) and an accepted caller unit (source
         # and context pins, above): check that every pin of it was written once, by its one writer.
         check_owner_pins(old_rows, renames, lambda path: renames.binding_document(path) or docs.get(path, {}))

@@ -251,16 +251,18 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
     targets = {}
     for row_id, item in sorted(bindings.items()):
         row = rows.get(row_id)
-        if (not isinstance(item, dict) or set(item) - {'bindings_path', 'bindings_sha256', 'renames', 'rebinds'} or
+        if (not isinstance(item, dict) or set(item) - {'bindings_path', 'bindings_sha256', 'renames', 'rebinds', 'members'} or
                 not isinstance(item.get('renames', {}), dict) or not isinstance(item.get('rebinds', {}), dict) or
-                not (item.get('renames') or item.get('rebinds'))):
+                not isinstance(item.get('members', {}), dict) or
+                not (item.get('renames') or item.get('rebinds') or item.get('members'))):
             raise ValueError('Invalid binding rename: ' + row_id)
         binding = _accepted_binding(row, documents, item.get('bindings_path'), item.get('bindings_sha256'))
-        if row['source'] not in changed_sources:
+        if row['source'] not in changed_sources and not item.get('members'):
             raise ValueError('A re-issued caller must be in a changed source: ' + row_id)
         symbols = binding.get('symbols', {})
-        if set(item.get('renames', {})) & set(item.get('rebinds', {})):
-            raise ValueError('A name is either renamed or rebound: ' + row_id)
+        categories = [set(item.get(k, {})) for k in ('renames', 'rebinds', 'members')]
+        if any(a & b for i, a in enumerate(categories) for b in categories[i + 1:]):
+            raise ValueError('A name is renamed, rebound or migrated to a member exactly once: ' + row_id)
         derived = copy.deepcopy(binding)
         changes, renamed = {}, {}
         names = targets.setdefault(row['target'], dict(plan.callee_names.get(row['target'], {})))
@@ -292,6 +294,24 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 raise ValueError('The rebind owner record is not an accepted record of the same module: ' + old)
             renamed[spec['symbol']], delta = _rebound_record(record, template, row, old)
             changes[old] = (spec['symbol'], delta)
+        for old, spec in item.get('members', {}).items():
+            original = symbols.get(old)
+            if (not isinstance(original, dict) or original.get('kind') != 'bss' or
+                    'owner_storage' in original or 'source_alias' in original or 'alias_profile' in original or
+                    not isinstance(spec, dict) or set(spec) != {'symbol', 'owner_symbol', 'member'} or
+                    not _identifier(spec['symbol']) or not _identifier(spec['owner_symbol'])):
+                raise ValueError('Invalid reviewed complete-owner member migration: ' + old)
+            source = original.get('owner', {}).get('source')
+            if source not in changed_sources or row_id not in revisions.get(source, {}).get('rows', {}):
+                raise ValueError('Member migration requires its exact reviewed owner revision: ' + old)
+            from member_storage import profile as member_profile, PROFILE as MEMBER_PROFILE
+            record = copy.deepcopy(original)
+            record['owner']['symbol'] = spec['owner_symbol']
+            record['owner_storage'] = MEMBER_PROFILE
+            record['member'] = copy.deepcopy(spec['member'])
+            member_profile(record, spec['symbol'])
+            renamed[spec['symbol']] = record
+            changes[old] = (spec['symbol'], 0)
         for old, (new, _) in changes.items():
             if old not in labels:
                 if names.get(old, new) != new:
@@ -311,7 +331,17 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
         taken = {old: restored['symbols'].pop(new) for old, (new, _) in changes.items()}  # simultaneous: labels may permute
         for old, (new, delta) in changes.items():
             record = taken[old]
-            if delta or old in item.get('rebinds', {}):
+            if old in item.get('members', {}):
+                # The member constructor above changed only these exact fields;
+                # all native identities, uses, widths and access profiles remain verbatim.
+                expected = copy.deepcopy(symbols[old])
+                expected['owner']['symbol'] = item['members'][old]['owner_symbol']
+                expected['owner_storage'] = 'complete-owner-member-v1'
+                expected['member'] = copy.deepcopy(item['members'][old]['member'])
+                if record != expected:
+                    raise ValueError('Member migration changed an unreviewed field: ' + old)
+                record = copy.deepcopy(symbols[old])
+            elif delta or old in item.get('rebinds', {}):
                 record = copy.deepcopy(symbols[old]) if _undo_rebind(record, symbols[old], delta) else None
             restored['symbols'][old] = record
         if restored != binding:

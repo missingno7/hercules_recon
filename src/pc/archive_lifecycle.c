@@ -1,15 +1,8 @@
 #include <stdio.h>
-#include <string.h>
 
-typedef struct ArchiveDirectoryEntry {
-    unsigned long key;
-    unsigned long offset;
-    unsigned long length;
-} ArchiveDirectoryEntry;
-
-/* Observed leading views only; these declarations do not prove full capacity. */
-extern ArchiveDirectoryEntry g_archive_directory[];
-extern int g_archive_logical_positions[];
+#define HERC_COMPLETE_OWNER_DECLARATIONS_ONLY 1
+#include "archive_array_prefixes.c"
+#undef HERC_COMPLETE_OWNER_DECLARATIONS_ONLY
 extern FILE *g_archive_stream;
 extern unsigned long g_archive_directory_count;
 
@@ -23,13 +16,18 @@ extern void __cdecl archive_fatal(const char *message);
 
 void __cdecl archive_initialize(void)
 {
-    ArchiveDirectoryEntry *entry;
+    ArchiveOwnerDirectoryEntry *entry;
     unsigned long next_key;
     int outer;
     int inner;
+    unsigned long clear_index;
+    unsigned long next_offset;
 
-    memset(g_archive_directory, 0, 0x3000UL);
-    memset(g_archive_logical_positions, 0xff, 0x1000UL);
+    /* Original5035/5049 REP STOSD domains, without separate allocations. */
+    for (clear_index = 0; clear_index < 3072UL; ++clear_index)
+        g_archive_array_state_5177d0.dwords[clear_index] = 0;
+    for (clear_index = 3072UL; clear_index < 4096UL; ++clear_index)
+        g_archive_array_state_5177d0.dwords[clear_index] = 0xffffffffUL;
 
     g_archive_stream = fopen(g_archive_filename, g_archive_read_mode);
     if (g_archive_stream == NULL)
@@ -42,7 +40,12 @@ void __cdecl archive_initialize(void)
     if (g_archive_directory[0].key != 0UL) {
         entry = g_archive_directory;
         while (entry < g_archive_directory + 1024) {
-            next_key = (entry + 1)->key;
+            /* Native50b3 reads entry+0xc, including directory[1024]'s
+             * address (the first logical position). Form the read within
+             * the complete owner, not through a one-past row pointer. */
+            next_offset = (unsigned long)((unsigned char *)entry -
+                g_archive_array_state_5177d0.bytes) + 12UL;
+            next_key = g_archive_array_state_5177d0.dwords[next_offset >> 2];
             ++entry;
             ++g_archive_directory_count;
             if (next_key == 0UL)

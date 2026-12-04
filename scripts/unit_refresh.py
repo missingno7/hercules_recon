@@ -437,3 +437,27 @@ def declared_added_functions(declaration):
     if isinstance(declaration, dict) and declaration.get('profile') == 'reviewed-unit-delta-v3':
         return list(declaration.get('added_functions', []))
     return []
+
+
+def reviewed_context_changes(source, touched, before, candidates, declaration, root):
+    """Opt-in header context of a full unit refresh, with explicit before/after pins.
+
+    This does not bypass check_delta: refresh still recompiles and compares every
+    section, symbol, auxiliary and contribution. The old source-only path remains
+    unchanged. Context changes require a separate exact hash inventory in the
+    same independently pinned unit review.
+    """
+    path = (root / declaration['review']).resolve()
+    if not path.is_relative_to((root / 'evidence').resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != declaration['review_sha256']:
+        raise ValueError('Unit context review must be hash-pinned durable evidence')
+    review = load_json(path.read_bytes())
+    changes = review.get('units', {}).get(source, {}).get('context_changes')
+    headers = set(touched) - {source}
+    if not headers or not isinstance(changes, dict) or set(changes) != headers:
+        raise ValueError('Unit context review must name every changed header exactly')
+    for name in headers:
+        header = (root / name).resolve()
+        if (not header.is_relative_to((root / 'src').resolve()) or header.suffix not in ('.h', '.inc') or
+                changes[name] != {'before': before[name], 'after': candidates[name]}):
+            raise ValueError('Unit context review has an invalid header or before/after pin: ' + name)
+    return changes

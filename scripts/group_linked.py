@@ -1518,10 +1518,15 @@ def _input_snapshot(ledger_bytes, ledger, units=None):
 
 def _original_evidence_root():
     """Find the canonical checkout that owns worktree-routed original assets."""
+    def owns_assets(candidate):
+        assets = candidate / 'assets'
+        # A worktree junction routes to the canonical evidence owner; selecting
+        # that junction as the owner would fail evidence_keys' link confinement.
+        return assets.is_dir() and assets.resolve() == assets.absolute()
     for candidate in ROOT.parents:
-        if candidate != ROOT and (candidate / 'recovery.json').is_file() and (candidate / 'assets').is_dir():
+        if candidate != ROOT and (candidate / 'recovery.json').is_file() and owns_assets(candidate):
             return candidate
-    if (ROOT / 'assets').is_dir():
+    if owns_assets(ROOT):
         return ROOT
     raise Refusal('canonical original-evidence root is unavailable')
 

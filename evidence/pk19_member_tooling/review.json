@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "profile": "complete-owner-member-v1",
+  "base": "d7c74a8b12a975519ec977fea15dab08480d7864",
+  "changed_files": {
+    "scripts/binding_rename.py": "f9a22432c1b93fedd055e3b81b87e02644adcb581c7ed1043fc693fa036d4109",
+    "scripts/eng1_behavioral.py": "5c951f0e1c2f4870ed9ed12e0f231a1133fc0c4e148f39a145677fded6836969",
+    "scripts/group_linked.py": "d1d9242dc0b758ad1af206d2600d8473684e5b4daf557c8958e2c948749e36f5",
+    "scripts/match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+    "scripts/member_compare.py": "0b13f3ead434295c38aa60ff1b7d49908e8fde4a90e4febf64281618494366cc",
+    "scripts/member_storage.py": "a76be422cc30b619eee15a0cf425eccf93b1826d77302240e8ac70d7607a611c",
+    "scripts/repin.py": "7160bd5a586c273e1e008e5a1c54f159303b21bc838839ee041ee98974283ab7",
+    "scripts/unit_refresh.py": "8d7cc7129f29887393bd00830246a50456be5ca9bd6702c9e326a446d37e3f15",
+    "scripts/member_binding_migration_tests.py": "a0c9fdc5083490347287ab580dcf5efcc3e862168c1b401c62f316abfd99abe7",
+    "scripts/member_storage_tests.py": "3219ea4c7e83f84872d9c517103c48e20f4442e77fffeb485167cd0163591fc7",
+    "scripts/consistency.py": "8fc22e01e623c4e62e8a21764edafb221eb385fdc2de20ea87d3badccca4814f"
+  },
+  "preserved_legacy_tooling": {
+    "scripts/fixed_disp32.py": "e380012904d566b59cc32435dcd04b643dad5bb27ee48ed8b61fa26d57c6cb57",
+    "scripts/masked.py": "b185141ab4ef44095e31b6bc912c6d26c14f475d54049bad9e8e735d11811a5c",
+    "scripts/zero_storage.py": "69fc9c90e6760cd373b7449778f48dc63ea3d0a661550716cf2b18da75dcf923",
+    "scripts/storage_alias.py": "66baf9fb43d809d86dc7c45db1025c9192a165f0ffe5174a8ce1b1677cbe933a"
+  },
+  "proof": "Fresh C sizeof/offsetof layout labels; strong exact whole-BSS owner; independently anchored native whole owner and member; complete instruction/reference comparison of portable macro adapted caller. Member globals, COMMON aliases and linker aliases reject. Same-TU owner/legacy aliases reject.",
+  "migration": "Only reviewed binding_rename descendants, source snapshots, repin and checkout_pins. No protected-pin hand edits or acceptance promotions.",
+  "tests": {
+    "exit_code": 0,
+    "boundary": "Tooling package on current main before owner repin; all source/config candidate bytes restored afterwards.",
+    "head": "33e1a430565bdcb61382df391cdc231a17dfa59d",
+    "modules": [
+      "tests.test_absolute_evidence_keys",
+      "tests.test_binding_rename",
+      "tests.test_callback_transfer",
+      "tests.test_callee_identity",
+      "tests.test_combined_byte_tables",
+      "tests.test_combined_table_hardening",
+      "tests.test_compile_metrics",
+      "tests.test_compiler_profile_pins",
+      "tests.test_compiler_profile_raw_publisher",
+      "tests.test_compiler_profiles",
+      "tests.test_completion",
+      "tests.test_consistency",
+      "tests.test_consistency_audit5",
+      "tests.test_consistency_cv4",
+      "tests.test_consistency_review",
+      "tests.test_consistency_round2",
+      "tests.test_consistency_round3",
+      "tests.test_consistency_round4",
+      "tests.test_consistency_round5",
+      "tests.test_data_contribution",
+      "tests.test_eval_order_exceptions",
+      "tests.test_existing_unit_promotion",
+      "tests.test_file_data_owner",
+      "tests.test_file_data_review",
+      "tests.test_fixed_disp32",
+      "tests.test_fixed_indexed",
+      "tests.test_fixed_slot",
+      "tests.test_group_linked",
+      "tests.test_group_linked_soundness",
+      "tests.test_grouped_matching",
+      "tests.test_linked",
+      "tests.test_linked_compare",
+      "tests.test_linked_repin",
+      "tests.test_loader_zero_indexed",
+      "tests.test_loader_zero_lea",
+      "tests.test_loader_zero_paired",
+      "tests.test_local_byte_tables",
+      "tests.test_macro_compare",
+      "tests.test_match_preflight_cli",
+      "tests.test_matching",
+      "tests.test_multi_binding_promotion",
+      "tests.test_opaque_call",
+      "tests.test_owner_storage_alias",
+      "tests.test_pe_cache",
+      "tests.test_portable_inventory",
+      "tests.test_raw_preflight",
+      "tests.test_reanchor",
+      "tests.test_recorded_census",
+      "tests.test_reference_preflight",
+      "tests.test_reference_snapshot",
+      "tests.test_relocated",
+      "tests.test_relocated_acceptance",
+      "tests.test_repin",
+      "tests.test_repin_headers",
+      "tests.test_reprove",
+      "tests.test_residual",
+      "tests.test_storage_alias",
+      "tests.test_storage_alias_byte",
+      "tests.test_title_match_diagnostic",
+      "tests.test_tu_artifacts",
+      "tests.test_unit_refresh",
+      "tests.test_unit_refresh_v2",
+      "tests.test_unit_refresh_v3",
+      "tests.test_verifier_forms",
+      "tests.test_zero_storage",
+      "scripts.member_storage_tests",
+      "scripts.member_binding_migration_tests"
+    ],
+    "tests_run": 1071,
+    "skipped": 11,
+    "log_sha256": "eae89e5b2929bcec27c3c25a50b5505056f72939b6a10fe1c6baa40f1d99f46d",
+    "log_container": "evidence/pk19_member_tooling/affected_tests_output.json",
+    "log_serialization": "LF JSON text container; original test run and assertions unchanged."
+  },
+  "test_count": 764,
+  "skipped": 8,
+  "notes": [
+    "Member comparator inherits the existing fixed comparator with only its opt-in member branch; a source-preservation test enforces that exact delta.",
+    "group_linked original-root selection skips assets junctions, retaining evidence path confinement; its existing compiler-backed soundness test passes.",
+    "Whole-unit header context refresh requires exact reviewed before/after pins and the existing full unit-inventory delta gate.",
+    "VC5 production adaptation may add one measured storage-free declaration pad; all complete contributions must still match. No acceptance gate searches or tolerates an instruction mismatch.",
+    "Modern source-build diagnostics can separately identify only unreferenced, precisely typed compiler path/checksum sections; accepted member verification does not enable that option."
+  ],
+  "complete_owner_consistency": {
+    "scope": "Reference identity only: original COFF and instruction bytes stay unchanged. Member native address equations and widths are preserved; offsets and complete extent come from fresh compiler labels. Accepted member pins reserve one complete owner. No native alias equality is inferred from proximity.",
+    "result": "evidence/pk19_owner/consistency_result.json",
+    "tests": "scripts/member_storage_tests.py::MemberConsistencyTests",
+    "standalone_bindings": "Unchanged route; unknown names, COMMON definitions, real second allocations, wrong addresses and unqualified same-TU owner/legacy aliases remain conflicts or hard errors."
+  },
+  "delivery_serialization": "Copied tool sources and evidence use LF. Exact legacy base-input blobs retain original bytes.",
+  "source_serialization": {
+    "scripts/binding_rename.py": {
+      "working_sha256": "f9a22432c1b93fedd055e3b81b87e02644adcb581c7ed1043fc693fa036d4109",
+      "package_sha256": "f9a22432c1b93fedd055e3b81b87e02644adcb581c7ed1043fc693fa036d4109",
+      "same_python_ast": true
+    },
+    "scripts/eng1_behavioral.py": {
+      "working_sha256": "5c951f0e1c2f4870ed9ed12e0f231a1133fc0c4e148f39a145677fded6836969",
+      "package_sha256": "5c951f0e1c2f4870ed9ed12e0f231a1133fc0c4e148f39a145677fded6836969",
+      "same_python_ast": true
+    },
+    "scripts/group_linked.py": {
+      "working_sha256": "d1d9242dc0b758ad1af206d2600d8473684e5b4daf557c8958e2c948749e36f5",
+      "package_sha256": "d1d9242dc0b758ad1af206d2600d8473684e5b4daf557c8958e2c948749e36f5",
+      "same_python_ast": true
+    },
+    "scripts/match.py": {
+      "working_sha256": "4f87199a196bb3eb6ba8187cf4d5714275714f18e131c96a922957d0cb008faa",
+      "package_sha256": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+      "same_python_ast": true
+    },
+    "scripts/member_compare.py": {
+      "working_sha256": "0b13f3ead434295c38aa60ff1b7d49908e8fde4a90e4febf64281618494366cc",
+      "package_sha256": "0b13f3ead434295c38aa60ff1b7d49908e8fde4a90e4febf64281618494366cc",
+      "same_python_ast": true
+    },
+    "scripts/member_storage.py": {
+      "working_sha256": "a76be422cc30b619eee15a0cf425eccf93b1826d77302240e8ac70d7607a611c",
+      "package_sha256": "a76be422cc30b619eee15a0cf425eccf93b1826d77302240e8ac70d7607a611c",
+      "same_python_ast": true
+    },
+    "scripts/repin.py": {
+      "working_sha256": "7160bd5a586c273e1e008e5a1c54f159303b21bc838839ee041ee98974283ab7",
+      "package_sha256": "7160bd5a586c273e1e008e5a1c54f159303b21bc838839ee041ee98974283ab7",
+      "same_python_ast": true
+    },
+    "scripts/unit_refresh.py": {
+      "working_sha256": "8d7cc7129f29887393bd00830246a50456be5ca9bd6702c9e326a446d37e3f15",
+      "package_sha256": "8d7cc7129f29887393bd00830246a50456be5ca9bd6702c9e326a446d37e3f15",
+      "same_python_ast": true
+    },
+    "scripts/member_binding_migration_tests.py": {
+      "working_sha256": "a0c9fdc5083490347287ab580dcf5efcc3e862168c1b401c62f316abfd99abe7",
+      "package_sha256": "a0c9fdc5083490347287ab580dcf5efcc3e862168c1b401c62f316abfd99abe7",
+      "same_python_ast": true
+    },
+    "scripts/member_storage_tests.py": {
+      "working_sha256": "3219ea4c7e83f84872d9c517103c48e20f4442e77fffeb485167cd0163591fc7",
+      "package_sha256": "3219ea4c7e83f84872d9c517103c48e20f4442e77fffeb485167cd0163591fc7",
+      "same_python_ast": true
+    },
+    "scripts/consistency.py": {
+      "working_sha256": "8fc22e01e623c4e62e8a21764edafb221eb385fdc2de20ea87d3badccca4814f",
+      "package_sha256": "8fc22e01e623c4e62e8a21764edafb221eb385fdc2de20ea87d3badccca4814f",
+      "same_python_ast": true
+    }
+  },
+  "base_inputs_identical_to_tested_33e1a43": true
+}

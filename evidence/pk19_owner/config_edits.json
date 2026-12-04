@@ -1,0 +1,116 @@
+[
+  {
+    "file": "config/eng1/sources.json",
+    "selector": "0x20670",
+    "before": {
+      "rva": "0x20670",
+      "symbol": "_resource_rebuild_blob",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "plausible_unverified",
+      "evidence": "evidence/resource_rebind_region.json",
+      "contract": "Three bounded custom blob and row setup/rebuild routines from ENG1; actual source translation unit and original declarations remain unproved.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    },
+    "after": {
+      "rva": "0x20670",
+      "symbol": "_resource_rebuild_blob",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "behaviorally_validated_limited",
+      "evidence": "evidence/pk19_owner/review.json",
+      "contract": "One380-byte resource-state allocation; native owner/count/offset reloads. Dual-compiler finite domains, including the frozen count127 and selector20 alias cases, are in evidence/pk19_owner/review.json. Access outside70d5c..70ed8 remains an explicit incomplete-data boundary.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    }
+  },
+  {
+    "file": "config/eng1/sources.json",
+    "selector": "0x20830",
+    "before": {
+      "rva": "0x20830",
+      "symbol": "_resource_select_group",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "plausible_unverified",
+      "evidence": "evidence/resource_rebind_region.json",
+      "contract": "Three bounded custom blob and row setup/rebuild routines from ENG1; actual source translation unit and original declarations remain unproved.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    },
+    "after": {
+      "rva": "0x20830",
+      "symbol": "_resource_select_group",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "behaviorally_validated_limited",
+      "evidence": "evidence/pk19_owner/review.json",
+      "contract": "One380-byte resource-state allocation; native owner/count/offset reloads. Dual-compiler finite domains, including the frozen count127 and selector20 alias cases, are in evidence/pk19_owner/review.json. Access outside70d5c..70ed8 remains an explicit incomplete-data boundary.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    }
+  },
+  {
+    "file": "config/eng1/sources.json",
+    "selector": "0x208f0",
+    "before": {
+      "rva": "0x208f0",
+      "symbol": "_resource_rebuild_group_rows",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "plausible_unverified",
+      "evidence": "evidence/resource_rebind_region.json",
+      "contract": "Three bounded custom blob and row setup/rebuild routines from ENG1; actual source translation unit and original declarations remain unproved.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    },
+    "after": {
+      "rva": "0x208f0",
+      "symbol": "_resource_rebuild_group_rows",
+      "source": "src/shared/resource_rebind.c",
+      "implementation_status": "behaviorally_validated_limited",
+      "evidence": "evidence/pk19_owner/review.json",
+      "contract": "One380-byte resource-state allocation; native owner/count/offset reloads. Dual-compiler finite domains, including the frozen count127 and selector20 alias cases, are in evidence/pk19_owner/review.json. Access outside70d5c..70ed8 remains an explicit incomplete-data boundary.",
+      "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+    }
+  },
+  {
+    "file": "config/eng1/incomplete.json",
+    "operation": "append",
+    "after": {
+      "module": "ENG1.DLL",
+      "rva": "0x20670",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_rebuild_blob",
+      "kind": "incomplete_data_read",
+      "condition": "Root group-pointer publication outside the complete70d5c..70ed8 allocation.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+    }
+  },
+  {
+    "file": "config/eng1/incomplete.json",
+    "operation": "append",
+    "after": {
+      "module": "ENG1.DLL",
+      "rva": "0x20830",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_select_group",
+      "kind": "incomplete_data_read",
+      "condition": "Signed selector or cumulative WORD index computes an access outside the complete70d5c..70ed8 allocation.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+    }
+  },
+  {
+    "file": "config/eng1/incomplete.json",
+    "operation": "append",
+    "after": {
+      "module": "ENG1.DLL",
+      "rva": "0x208f0",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_rebuild_group_rows",
+      "kind": "incomplete_data_read",
+      "condition": "Live count continues beyond the proven complete70d5c..70ed8 allocation before an offset/pointer access.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+    }
+  }
+]

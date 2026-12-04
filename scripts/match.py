@@ -382,6 +382,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         raise ValueError('Relocation candidates must be included in verification')
     groups, targets, references, evidence_inputs = {}, {}, {}, {}
     storage_profiles, storage_evidence, alias_records = {}, {}, {}
+    member_records = {}
     reference_snapshot = ReferenceSnapshot(original_root, historical_evidence)
     for row in rows:
         source, target = (ROOT / row['source']).resolve(), ((original_root or ROOT) / row['target']).resolve()
@@ -410,18 +411,35 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                     file_data_review(record, name, row, rows,
                                      set(pending))
                 if record.get('kind') == 'bss':
-                    if 'alias_profile' in record:
+                    if record.get('owner_storage') == 'complete-owner-member-v1':
+                        from member_storage import owner_wrapper, profile as member_profile
+                        member_profile(record, name)
+                        storage_profiles[(row['id'], name)] = owner_wrapper(record, name, ROOT)
+                        storage_evidence[row['id']] = observed
+                        member_records[(row['id'], name)] = record
+                    elif 'alias_profile' in record:
                         from storage_alias_byte import owner_profile
                     else:
                         from zero_storage import owner_profile
-                    storage_profiles[(row['id'], name)] = owner_profile(record, name, ROOT)
-                    storage_evidence[row['id']] = observed
-                    if record['owner']['symbol'] != name:
+                    if (row['id'], name) not in member_records:
+                        storage_profiles[(row['id'], name)] = owner_profile(record, name, ROOT)
+                        storage_evidence[row['id']] = observed
+                    if (row['id'], name) not in member_records and record['owner']['symbol'] != name:
                         if 'alias_profile' in record:
                             from storage_alias_byte import alias_profile
                         else:
                             from storage_alias import alias_profile
                         alias_records[(row['id'], name)] = alias_profile(record, name, ROOT)
+                    if (row['id'], name) in member_records:
+                        anchor = record['member']['identity']
+                        if not isinstance(anchor, dict):
+                            raise ValueError('Invalid complete-owner identity anchor')
+                        at, length = anchor.get('rva'), anchor.get('size')
+                        if type(at) is int and type(length) is int and any(
+                                other['id'] in pending and ((original_root or ROOT) / other['target']).resolve() == target and
+                                at < int(other['rva'], 0) + other['size'] and int(other['rva'], 0) < at + length
+                                for other in rows):
+                            raise ValueError('Complete-owner identity overlaps a selected caller')
                     identity = record.get('identity', {})
                     if not isinstance(identity, dict):
                         raise ValueError('Invalid loader-zero identity anchor')
@@ -494,6 +512,16 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         if not owner_alias:
             caller_alias_profiles[row_id] = profile
         alias_profiles[(row_id, name)] = profile
+    for (row_id, name), record in member_records.items():
+        if name == record['owner']['symbol']:
+            continue
+        from member_storage import caller_wrapper
+        row = row_by_id[row_id]
+        source = (ROOT / row['source']).resolve()
+        wrapper = caller_wrapper(source, record, name, ROOT)
+        key = (wrapper, (*row['flags'], '/I' + str(source.parent), '/WX'))
+        alias_profiles[(row_id, name)] = key
+        alias_origins[(row_id, name)] = (source, tuple(row['flags']))
     alias_contexts = {key: compile_inputs(*key, toolchain) for key in dict.fromkeys(alias_profiles.values())}
     for (row_id, name), key in alias_profiles.items():
         row = row_by_id[row_id]
@@ -505,7 +533,8 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
             if original_context.get(path) != expected and storage_evidence[row_id].get(path) != expected:
                 raise ValueError('Compiler-renaming inputs must be independently pinned: ' + str(path))
     for (row_id, name), key in storage_profiles.items():
-        if any(storage_evidence[row_id].get(path) != expected for path, expected in owner_contexts[key].items()):
+        if any(storage_evidence[row_id].get(path) != expected for path, expected in owner_contexts[key].items()
+               if not ((row_id, name) in member_records and path == key[0])):
             label = ('File data owner' if references[row_id][0]['symbols'][name].get('data_profile') ==
                      'file-data-owner-v1' else 'Loader-zero owner')
             raise ValueError(label + ' source/include context must be independently pinned: ' + name)
@@ -583,18 +612,22 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                     table.get('profile') == 'coff-local-byte-table-v1' for table in tables)
                 hub = any(record.get('anchor_profile') in ('fixed-i386-disp32-v1', 'fixed-i386-moffs32-v1', 'fixed-i386-regimm-v1')
                           or 'access_profile' in record or 'alias_profile' in record
+                          or record.get('owner_storage') == 'complete-owner-member-v1'
                           or record.get('data_profile') == 'file-data-owner-v1'
                           for record in binding.get('symbols', {}).values())
                 hub = hub or any(isinstance(call, dict) and call.get('profile') in ('opaque-indirect-call-v1', 'opaque-tail-jump-v1')
                                  for call in binding.get('indirect_calls', []))
-                if hub:
+                if any(record.get('owner_storage') == 'complete-owner-member-v1'
+                       for record in binding.get('symbols', {}).values()):
+                    from member_compare import relocated_compare
+                elif hub:
                     from fixed_disp32 import relocated_compare
                 elif byte_tables or any(record.get('kind') == 'local' and record.get('role') == 'table'
                                         for record in binding.get('symbols', {}).values()):
                     from local_byte_tables import relocated_compare
                 owners = {name: compiled[key][0] for (row_id, name), key in storage_profiles.items() if row_id == row['id']}
                 aliases = {name: compiled[alias_profiles[(row['id'], name)]][0]
-                           for row_id, name in alias_records if row_id == row['id']}
+                           for row_id, name in alias_profiles if row_id == row['id']}
                 result = relocated_compare(obj, row['symbol'], (original_root or ROOT) / row['target'],
                                            int(row['rva'], 0), row['size'], binding, storage_owners=owners,
                                            storage_aliases=aliases)
@@ -607,6 +640,11 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                         command=compiled[storage_profiles[(row['id'], name)]][1],
                         compile_inputs={str(p): h for p, h in owner_contexts[storage_profiles[(row['id'], name)]].items()})
                         for name, owner in owners.items()}
+                for name, owner_object in owners.items():
+                    record = binding.get('symbols', {}).get(name, {})
+                    if record.get('owner_storage') == 'complete-owner-member-v1':
+                        from member_storage import layout
+                        result['storage_objects'][name]['member_layout'] = layout(owner_object, record, name, ROOT)
                 if aliases:
                     result['storage_alias_objects'] = {name: dict(object=str(adapted.resolve()), object_sha256=objects[adapted],
                         command=compiled[alias_profiles[(row['id'], name)]][1],

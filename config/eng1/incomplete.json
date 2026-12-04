@@ -1289,6 +1289,42 @@
       "original_context": "Native reads owner from g_kind_info[profile], adds record_offset, then accesses WORD +0x0c; it has no native range check.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before any unowned owner-row read; no guessed rows.",
       "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json"
+    },
+    {
+      "module": "ENG1.DLL",
+      "rva": "0x20670",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_rebuild_blob",
+      "kind": "incomplete_data_read",
+      "condition": "Root group-pointer publication outside the complete70d5c..70ed8 allocation.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+    },
+    {
+      "module": "ENG1.DLL",
+      "rva": "0x20830",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_select_group",
+      "kind": "incomplete_data_read",
+      "condition": "Signed selector or cumulative WORD index computes an access outside the complete70d5c..70ed8 allocation.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+    },
+    {
+      "module": "ENG1.DLL",
+      "rva": "0x208f0",
+      "source": "src/shared/resource_rebind.c",
+      "function": "resource_rebuild_group_rows",
+      "kind": "incomplete_data_read",
+      "condition": "Live count continues beyond the proven complete70d5c..70ed8 allocation before an offset/pointer access.",
+      "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
+      "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
+      "evidence": "evidence/pk19_owner/review.json",
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
     }
   ],
   "bounded_source_adoption": {

@@ -84,48 +84,9 @@ unsigned char *g_header_pointer_70d4c;
 unsigned char *g_header_pointer_70d50;
 unsigned char *g_header_pointer_70d54;
 unsigned char *g_header_pointer_70d58;
-unsigned char *g_root_group_rows_70d5c[4];
-unsigned char *g_header_pointer_70d6c;
-
-/* Native selector reset loops clear exactly fifteen dwords and fifteen words. */
-unsigned long g_reset_dwords_70d70[15];
-unsigned short g_group_reset_count_70dac;
-unsigned short g_reset_words_70dae[15];
-
-/*
- * The row builder addresses sixteen pointer slots and two sixteen-word offset
- * lanes. Its signed row count is not clamped, so these are supported prefixes
- * only. The cumulative-word table and following six-byte bounds records are a
- * single observed contiguous prefix through 0x70ecb; no maximum row/group
- * count is established.
- */
-unsigned char *g_rebuilt_row_pointers_70dcc[16];
-unsigned short g_rebuilt_row_offsets_70e0c[32];
-/*
- * The traversal reads one cumulative WORD per row at 0x70e4c. The same
- * adjacent allocation contains 16 observed six-byte bounds records beginning
- * at 0x70e6c. Native reset/camera writers use WORD offsets +0 and +2; +4 has
- * no established meaning. A signed runtime group count controls the writers,
- * so these are observed prefixes rather than proven maximum capacities.
- * Keep the contiguous cells in one storage owner; consumers should name
- * `g_resource_group_state_70e4c.cumulative_by_row` and `.bounds_by_row`.
- */
-ResourceGroupState g_resource_group_state_70e4c;
-
-/* Four independently addressed loader-zero bytes at 0x70ecc..0x70ecf. */
-unsigned char g_clear_byte_70ecc;
-signed char g_header_byte_70ecd;
-signed char g_group_count_70ece;
-signed char g_group_flag_70ecf;
-
-/* Four independently addressed loader-zero bytes at 0x70ed0..0x70ed3. */
-signed char g_root_count_70ed0;
-signed char g_root_count_70ed1;
-signed char g_root_count_70ed2;
-signed char g_root_count_70ed3;
-
-/* ENG1 RVA 0x70ed4; movable root allocation owner, loader-zero initially. */
-unsigned char *g_resource_root;
+/* One allocation, with every field/width checked in resource_runtime_data.h.
+ * Zero initialization comes from the original PE loader-zero interval. */
+ResourceRebindState g_resource_rebind_state_70d5c = {0};
 
 /*
  * Independent row-allocation owner slots at ENG1 RVA 0x71e40. The explicit

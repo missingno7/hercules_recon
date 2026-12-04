@@ -1033,7 +1033,7 @@ def evaluate(evidence):
                 symbols=len(occurrences), content=len(content))
 
 
-def binding_records(ledger):
+def binding_records(ledger, member_layouts=None):
     """(row, module, name, entry) of every accepted RELOCATED binding record, hash-checked."""
     cache = {}
     for row in ledger:
@@ -1050,18 +1050,32 @@ def binding_records(ledger):
         for name, record in binding['symbols'].items():
             if record['kind'] not in ('data', 'bss', 'function'):
                 continue
+            if record.get('owner_storage') == 'complete-owner-member-v1':
+                # A member is an address within one freshly compiled allocation,
+                # never a second storage reservation or a stand-alone global.
+                from member_storage import profile
+                owner, member = profile(record, name)
+                key = (owner['source'], tuple(owner['flags']), owner['symbol'])
+                layout = (member_layouts or {}).get(key)
+                field = layout and layout['members'].get(member['path'])
+                if (not layout or layout['owner_size'] != member['owner_size'] or
+                        field != {'offset': member['offset'], 'size': record['size']}):
+                    raise ValueError('Accepted member lacks its exact fresh owner layout: ' + name)
+                yield row, module, name, dict(rva=member['owner_rva'], size=layout['owner_size'],
+                                              kind='data', alias_owner=None, scope_name=owner['symbol'])
+                continue
             kind = 'function' if record['kind'] == 'function' else 'data'
             owner = record.get('owner') if 'source_alias' in record else None
             yield row, module, name, dict(rva=record['rva'], size=record.get('size', 0) if kind == 'data' else 0,
                                           kind=kind, alias_owner=owner)
 
 
-def accepted_anchors(ledger, scope, owner_scope=None):
+def accepted_anchors(ledger, scope, owner_scope=None, member_layouts=None):
     """Resolve symbolic pins and keep physical reservations for unresolved or conflicting records."""
     records, aliases = collections.defaultdict(list), collections.defaultdict(set)
     unresolved, reservations = [], set()
-    for row, module, name, entry in binding_records(ledger):
-        key = scope(row, name)
+    for row, module, name, entry in binding_records(ledger, member_layouts):
+        key = scope(row, entry.get('scope_name', name))
         base, size, kind = entry['rva'], entry['size'], entry['kind']
         if key is None:
             unresolved.append((row['id'], name))
@@ -1141,6 +1155,78 @@ def data_units(ledger):
     return sorted((m, s, f, o) for (m, s, f), o in out.items())
 
 
+class MemberQualificationError(Exception):
+    """An invalid member identity must stop collection, never omit a unit."""
+
+
+def member_interfaces(ledger):
+    """Only accepted members authorize a complete owner, with independent native identity."""
+    from member_storage import profile, PROFILE, build_interfaces
+    sources, cache, identities = {}, {}, {}
+    for row in ledger:
+        if row['status'] != 'FUNCTION_MATCH_RELOCATED':
+            continue
+        path = row['proof']['bindings_path']
+        if path not in cache:
+            cache[path] = json.loads((ROOT / path).read_bytes())
+        for name, record in cache[path]['functions'][row['id']]['symbols'].items():
+            if record.get('owner_storage') == PROFILE:
+                owner, member = profile(record, name)
+                flags = tuple(owner['flags'])
+                if owner['source'] in sources and sources[owner['source']] != flags:
+                    raise ValueError('Member owner has conflicting compile profiles')
+                sources[owner['source']] = flags
+                key = (Path(row['target']).name, owner['source'], flags, owner['symbol'])
+                native = member['owner_rva'], member['owner_size']
+                if key in identities and identities[key] != native:
+                    raise ValueError('Accepted members disagree on complete native owner')
+                identities[key] = native
+    interfaces = build_interfaces(sources, ROOT, compile_source)
+    for interface in interfaces:
+        profile_key = (interface['source'].relative_to(ROOT).as_posix(), interface['flags'], interface['symbol'])
+        interface['native'] = {module: native for (module, *key), native in identities.items()
+                               if tuple(key) == profile_key}
+        if any(size != interface['layout']['owner_size'] for _, size in interface['native'].values()):
+            raise ValueError('Accepted member owner size differs from fresh complete allocation')
+    return interfaces
+
+
+def bind_member_references(found, unit, interfaces, module):
+    """Re-express existing instruction equations relative to a complete physical owner.
+
+    This is reference identity only, not a source rewrite or an optimizer alias
+    claim. Raw caller instructions, accesses, offsets and native destinations are
+    unchanged. Only undefined external member names exposed by the exact header
+    macros may participate; an independent definition/COMMON remains independent.
+    """
+    receipts = []
+    for interface in interfaces:
+        if module not in interface['native']:
+            continue
+        owner = interface['symbol']; members = interface['layout']['members']
+        legacy = {'_' + name: path for name, path in interface['macros'].items()}
+        refs = [ref for ref in found.get('refs', ()) if ref['name'] in legacy]
+        if not refs:
+            continue
+        if unit.unique(owner) is not None:
+            raise MemberQualificationError('Same-TU legacy/owner identity requires qualification')
+        for ref in refs:
+            symbol = unit.unique(ref['name'])
+            if (not symbol or symbol['storage'] != EXTERNAL or symbol['section'] or symbol['value'] or
+                    symbol['type'] & 0x20 or ref['key'] != (module, ref['name'])):
+                continue  # A real second allocation is never converted into a member.
+            name = ref['name']; path = legacy[name]; field = members[path]
+            offset = field['offset']; destination = (ref['base'] + ref['addend']) & 0xffffffff
+            ref.update(name=owner, key=(module, owner), base=ref['base']-offset, addend=ref['addend']+offset)
+            if (ref['base'] + ref['addend']) & 0xffffffff != destination:
+                raise MemberQualificationError('Member binding changed native destination')
+            receipts.append(dict(name=name, owner=owner, member=path, offset=offset, size=field['size'],
+                                 native_destination=destination, native_owner=interface['native'][module][0]))
+    if receipts:
+        found['member_bindings'] = receipts
+    return {r['owner']: (module, r['owner']) for r in receipts}
+
+
 def gather(jobs=8, modules=None):
     """Fresh compilation of every recorded source profile and data unit; returns Evidence."""
     import capstone
@@ -1154,6 +1240,8 @@ def gather(jobs=8, modules=None):
         groups[r['source'], tuple(r['flags'])].append(r)
         evidence.starts[Path(r['target']).name, int(r['rva'], 16)] = r['id']
     owners = data_units(ledger)
+    interfaces = member_interfaces(ledger)
+    member_layouts = {(i['source'].relative_to(ROOT).as_posix(), i['flags'], i['symbol']): i['layout'] for i in interfaces}
     linkage = {}      # row id -> {name: key} in that row's own compiled unit
     profiles = dict.fromkeys([*groups, *((source, flags) for _, source, flags, _ in owners)])
 
@@ -1177,10 +1265,12 @@ def gather(jobs=8, modules=None):
         for r in members:
             module = Path(r['target']).name
             found = collect_row(r, unit, images[module], decoder)
+            member_names = bind_member_references(found, unit, interfaces, module)
             symbol = unit.unique(r['symbol'])
             own = key_of(module, source, flags, symbol) if symbol else (module, r['symbol'])
             names = {name: key_of(module, source, flags, found_[0])
                      for name, found_ in unit.by_name.items() if len(found_) == 1}
+            names.update(member_names)
             out.append((r, found, own, names))
         return out, definitions, None
 
@@ -1234,8 +1324,10 @@ def gather(jobs=8, modules=None):
         return owner_linkage.get((module, owner['source'], tuple(owner['flags'])), {}).get(owner['symbol'])
 
     evidence.anchors, evidence.anchor_conflicts, unresolved, evidence.opaque_pins = accepted_anchors(
-        ledger, lambda row, name: linkage.get(row['id'], {}).get(name), owner_scope)
-    evidence.scope = dict(compile_failures=sorted(failed),
+        ledger, lambda row, name: linkage.get(row['id'], {}).get(name), owner_scope, member_layouts)
+    evidence.scope = dict(complete_owner_members={r: row['member_bindings'] for r, row in evidence.rows.items() if row.get('member_bindings')},
+                          complete_owner_layouts=[dict(source=i['source'].relative_to(ROOT).as_posix(), layout=i['layout']) for i in interfaces],
+                          compile_failures=sorted(failed),
                           debug_failures=[dict(source=source, flags=flags, reason=unit.debug_error)
                                           for (source, flags), unit in sorted(compiled.items())
                                           if isinstance(unit, Unit) and unit.debug_error],

@@ -1,54 +1,42 @@
 #include "engine_interface.h"
-
+#include "../eng1/resource_runtime_data.h"
+#include "../eng1/incomplete.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned long u32;
-
-extern u8 *g_resource_root;
-extern u8 g_root_count_70ed0;
-extern u8 g_root_count_70ed1;
-extern u8 g_root_count_70ed2;
-extern u8 g_root_count_70ed3;
-
-extern u8 g_packed_byte_70cf0;
-extern u8 g_packed_byte_70cf1;
-extern u8 g_packed_byte_70cf2;
-extern u8 g_active_category_70cfe;
-extern u8 g_mode_table_value_70d00;
-extern u8 g_active_row_70d01;
-extern u16 g_selected_width_70d12;
-extern s16 g_element_width_70d14;
-
-extern u8 *g_header_pointer_70d28;
-extern u8 *g_header_pointer_70d2c;
-extern u8 *g_header_pointer_70d30;
-extern u8 *g_header_pointer_70d34;
-extern u8 *g_header_pointer_70d38;
-extern u8 *g_header_pointer_70d3c;
-extern u8 *g_header_pointer_70d40;
-extern u8 *g_header_pointer_70d44;
-extern u8 *g_header_pointer_70d4c;
-extern u8 *g_header_pointer_70d50;
-extern u8 *g_header_pointer_70d54;
-extern u8 *g_header_pointer_70d58;
-extern u8 *g_header_pointer_70d6c;
-extern u8 *g_header_pointer_70d48;
-
-extern u8 g_clear_byte_70ecc;
-extern u8 g_header_byte_70ecd;
-extern u8 g_group_count_70ece;
-extern u8 g_group_flag_70ecf;
-extern u8 *g_root_group_rows_70d5c[];
-extern u16 g_group_reset_count_70dac;
-extern u32 g_reset_dwords_70d70[];
-extern u16 g_reset_words_70dae[];
-extern u16 g_group_cumulative_70e4c[];
-extern u8 *g_rebuilt_row_pointers_70dcc[];
-extern u16 g_rebuilt_row_offsets_70e0c[];
-extern u8 *g_allocated_row_slots_71e40[];
 extern u8 g_mode_lookup_5df0b[];
+
+/* Offsets are bytes from the complete 70d5c object. The three union arrays
+ * share that allocation and retain the original BYTE/WORD/DWORD widths.
+ * A diagnostic boundary is not a native clamp or a capacity claim. */
+static void rebind_range(u32 offset, u32 width, u32 entry)
+{
+    if (offset > (u32)sizeof(ResourceRebindState) - width)
+        eng1_incomplete_behavior(entry,
+            "resource state access leaves the proven 70d5c..70ed8 object");
+}
+static u32 rebind_dword(u32 offset, u32 entry)
+{
+    rebind_range(offset, 4, entry);
+    return g_resource_rebind_state_70d5c.dwords[offset >> 2];
+}
+static u16 rebind_word(u32 offset, u32 entry)
+{
+    rebind_range(offset, 2, entry);
+    return g_resource_rebind_state_70d5c.words[offset >> 1];
+}
+static void rebind_store_dword(u32 offset, u32 value, u32 entry)
+{
+    rebind_range(offset, 4, entry);
+    g_resource_rebind_state_70d5c.dwords[offset >> 2] = value;
+}
+static void rebind_store_word(u32 offset, u16 value, u32 entry)
+{
+    rebind_range(offset, 2, entry);
+    g_resource_rebind_state_70d5c.words[offset >> 1] = value;
+}
 
 void __cdecl resource_select_group(int selector);
 
@@ -101,7 +89,8 @@ void __cdecl resource_rebuild_blob(void)
     cursor += 4;
 
     for (i = 0; i < (int)word_08; ++i) {
-        g_root_group_rows_70d5c[i] = RELATIVE_FIELD(cursor);
+        rebind_store_dword((u32)i * 4UL,
+            (u32)RELATIVE_FIELD(cursor), 0x20670UL);
         cursor += 4;
     }
 
@@ -131,6 +120,7 @@ void __cdecl resource_select_group(int selector)
     int count;
     int i;
     u8 *row;
+    u8 *relative_row;
     s16 relative_end;
     u32 total;
     u8 group_count;
@@ -139,7 +129,7 @@ void __cdecl resource_select_group(int selector)
     if (selector > count)
         return;
 
-    row = g_root_group_rows_70d5c[selector];
+    row = (u8 *)rebind_dword((u32)selector * 4UL, 0x20830UL);
     group_count = row[0];
     g_group_count_70ece = group_count;
     g_group_flag_70ecf = row[2];
@@ -147,13 +137,18 @@ void __cdecl resource_select_group(int selector)
     g_element_width_70d14 = (s16)*(u16 *)(row + 6);
     g_group_reset_count_70dac = 0;
 
-    relative_end = *(s16 *)(row + 0x0a);
-    g_header_pointer_70d6c = row + 0x0a + relative_end;
+    /* Native 2087d reloads this pointer after the reset-count store. */
+    relative_row = (u8 *)rebind_dword((u32)selector * 4UL, 0x20830UL);
+    relative_end = *(s16 *)(relative_row + 0x0a);
+    g_header_pointer_70d6c = relative_row + 0x0a + relative_end;
 
     total = 0;
     for (i = 0; i < (int)(s8)group_count; ++i) {
         total += *(u32 *)(row + 0x0c + i * 4);
-        g_group_cumulative_70e4c[i] = (u16)total;
+        rebind_store_word(0xf0UL + (u32)i * 2UL,
+                          (u16)total, 0x20830UL);
+        /* Native 208aa reloads the BYTE after the overlapping WORD store. */
+        group_count = g_group_count_70ece;
     }
 
     g_header_pointer_70d48 = row + (int)(s8)group_count * 4 + 0x0c;
@@ -168,7 +163,7 @@ void __cdecl resource_rebuild_group_rows(void)
     int category;
     int row_number;
     int count;
-    int column_step;
+    u32 column_step;
     int i;
     u16 base_offset;
     s16 width;
@@ -183,13 +178,22 @@ void __cdecl resource_rebuild_group_rows(void)
     if (count <= 0)
         return;
 
-    column_step = (count + 2) & ~1;
-    width = g_element_width_70d14;
-    for (i = 0; i < count; ++i) {
+    column_step = ((u32)count + 2UL) & ~1UL;
+    i = 0;
+    do {
         row_offset = *(s16 *)(block + 2 + i * 2);
-        g_rebuilt_row_offsets_70e0c[i] = (u16)row_offset;
-        g_rebuilt_row_offsets_70e0c[16 + i] = base_offset;
-        g_rebuilt_row_pointers_70dcc[i] = block + column_step * 2;
-        column_step += (long)width * (long)row_offset * 2L;
-    }
+        rebind_store_word(0xb0UL + (u32)i * 2UL,
+                          (u16)row_offset, 0x208f0UL);
+        rebind_store_word(0xd0UL + (u32)i * 2UL,
+                          base_offset, 0x208f0UL);
+        rebind_store_dword(0x70UL + (u32)i * 4UL,
+                          (u32)block + column_step * 2UL, 0x208f0UL);
+        /* Native 20956/2095d reload width and stored offset after pointer
+         * publication: row32's pointer aliases its own offset WORD. */
+        width = g_element_width_70d14;
+        row_offset = (s16)rebind_word(0xb0UL + (u32)i * 2UL, 0x208f0UL);
+        column_step += (u32)(long)width * (u32)(long)row_offset * 2UL;
+        ++i;
+        /* Native 2096d reloads count; row64 can replace that BYTE. */
+    } while (i < (int)(s8)g_group_count_70ece);
 }

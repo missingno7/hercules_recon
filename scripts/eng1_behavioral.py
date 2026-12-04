@@ -88,6 +88,8 @@ def build(output, include_incomplete=False, original_root=None):
     extensions = config.get('unit_extensions', {})
     omissions = config.get('omit_functions', {})
     aliases = config.get('symbol_aliases', {})
+    from member_storage import build_interfaces, compile_member_input
+    member_interfaces = build_interfaces(graph, ROOT, compile_source)
     for source, flags in graph.items():
         compiler_input, compile_flags = ROOT / source, list(flags)
         compile_flags += ['/D' + old + '=' + binding['provider'] for old, binding in aliases.items()]
@@ -116,6 +118,9 @@ def build(output, include_incomplete=False, original_root=None):
                     contexts[str(path.relative_to(ROOT))] = digest(path.read_bytes())
         try:
             obj, command = compile_source(compiler_input, compile_flags)
+            obj, member_command, member_checks = compile_member_input(
+                compiler_input, compile_flags, obj, member_interfaces, ROOT, compile_source)
+            command = member_command or command
         except RuntimeError as error:
             report.update(compile_failure=dict(source=source, error=str(error)), link_exit_code=None)
             (output / 'report.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
@@ -123,7 +128,7 @@ def build(output, include_incomplete=False, original_root=None):
         coff = COFF(obj)
         objects.append(obj)
         compiled.append(dict(source=source, command=command, object_sha256=digest(obj.read_bytes()),
-                             compiler_input_sha256=digest(compiler_input.read_bytes()),
+                             compiler_input_sha256=digest(compiler_input.read_bytes()), member_views=member_checks,
                              adaptations=adaptations.get(source, []), extensions=extensions.get(source, []),
                              omitted_duplicate_functions=omissions.get(source, []), symbol_aliases=aliases))
         for symbol in coff.symbols.values():
