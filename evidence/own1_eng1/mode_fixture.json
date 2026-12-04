@@ -1,0 +1,850 @@
+{
+  "schema": 1,
+  "family": "own1_mode",
+  "functions": [
+    "eng1.19160"
+  ],
+  "scope": "12 synthetic cases native19160: WORD residency !=3/==3, full WORD state store, image pointer choice, live actor-root reload after modeled resource_reset and context-root reload after modeled dispatch. Payloads referenced by address only; their real execution excluded.",
+  "regions": [
+    {
+      "name": "actor_a",
+      "va": "0x50000000",
+      "size": 104,
+      "initial": {
+        "fill": 165
+      }
+    },
+    {
+      "name": "actor_b",
+      "va": "0x50010000",
+      "size": 104,
+      "initial": {
+        "fill": 90
+      }
+    },
+    {
+      "name": "context_a",
+      "va": "0x50020000",
+      "size": 3,
+      "initial": {
+        "hex": "102030"
+      }
+    },
+    {
+      "name": "context_b",
+      "va": "0x50030000",
+      "size": 3,
+      "initial": {
+        "hex": "405060"
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "resources",
+      "rva": "0x5cee0",
+      "type": "u32",
+      "count": 30,
+      "symbols": [
+        "_g_actor_resources"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "pool",
+      "rva": "0x72860",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_normal_actor_pool"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "mode",
+      "rva": "0x72108",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72108"
+      ],
+      "initial": {
+        "fill": 165
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "interface",
+      "rva": "0x70f20",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "frame",
+      "rva": "0x70c54",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_frame_global_70c54"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "image_a",
+      "rva": "0x54b50",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_image_54b50"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    },
+    {
+      "name": "image_b",
+      "rva": "0x54c30",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_image_54c30"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Finite native19160 observed storage prefix; no allocation or complete owner claim."
+    }
+  ],
+  "recording_hooks": {
+    "reset": {
+      "rva": "0x3520",
+      "symbols": [
+        "_resource_reset"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [],
+      "domain": "call1916c cdecl argument5; real resource behaviour excluded."
+    },
+    "dispatch": {
+      "rva": "0x15d00",
+      "symbols": [
+        "_dispatch_local_15d00"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [],
+      "domain": "call191b7 no physical args; model changes interface context pointer. Real scripting excluded."
+    }
+  },
+  "cases": [
+    {
+      "name": "residency0-mode0-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency0-mode0-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency0-modeffff-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency0-modeffff-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency3-mode0-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            3
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency3-mode0-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            3
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency3-modeffff-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            3
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residency3-modeffff-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            3
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residencyffff-mode0-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            65535
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "residencyffff-mode0-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            65535
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "residencyffff-modeffff-reload0",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            65535
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "residencyffff-modeffff-reload1",
+      "entry": "eng1.19160",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "resources": [
+          [
+            116,
+            "u16",
+            65535
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "interface": [
+          [
+            4,
+            "u32",
+            1342308352
+          ]
+        ],
+        "mode": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4660,
+            "writes": [
+              [
+                268898084,
+                0,
+                "u32",
+                1342373888
+              ]
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "instruction_limit": 300
+}

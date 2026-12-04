@@ -1,0 +1,1864 @@
+{
+  "schema": 1,
+  "family": "own1_startup",
+  "functions": [
+    "eng1.dispatch_local_16790"
+  ],
+  "scope": "36 cases through all native16790 branches, including noncanonical nonzero DWORD flags and actor-root mutation at each modeled boundary; validates root reload after dispatch16812 before stores+4c/+96.",
+  "regions": [
+    {
+      "name": "actor_a",
+      "va": "0x50000000",
+      "size": 152,
+      "initial": {
+        "fill": 165
+      }
+    },
+    {
+      "name": "actor_b",
+      "va": "0x50010000",
+      "size": 152,
+      "initial": {
+        "fill": 90
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "stop",
+      "rva": "0x72110",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72110"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "phase",
+      "rva": "0x72170",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72170"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "alternate",
+      "rva": "0x7201c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_setup_dword_7201c"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "mode",
+      "rva": "0x72108",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72108"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "pool",
+      "rva": "0x72860",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_normal_actor_pool"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "program_a",
+      "rva": "0x537e0",
+      "type": "u8",
+      "count": 65,
+      "symbols": [
+        "_g_eng1_simulation_lookup_owner_537e0"
+      ],
+      "initial": {
+        "fill": 165
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    },
+    {
+      "name": "program_b",
+      "rva": "0x54558",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_setup_program_54558"
+      ],
+      "initial": {
+        "fill": 165
+      },
+      "domain": "Synthetic native16790 observed cell/pointer prefix; no complete-owner or payload execution claim."
+    }
+  ],
+  "recording_hooks": {
+    "mode19": {
+      "rva": "0x19160",
+      "symbols": [
+        "_eng1_19160"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [],
+      "domain": "Native16790 direct no-argument cdecl transfer; real callee implementation excluded."
+    },
+    "mode18": {
+      "rva": "0x18f60",
+      "symbols": [
+        "_eng1_18f60"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [],
+      "domain": "Native16790 direct no-argument cdecl transfer; real callee implementation excluded."
+    },
+    "dispatch": {
+      "rva": "0x15d00",
+      "symbols": [
+        "_eng1_native_code_target_0015d00"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [],
+      "domain": "Native16790 direct no-argument cdecl transfer; real callee implementation excluded."
+    }
+  },
+  "cases": [
+    {
+      "name": "phase0-stop0-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop0-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop0-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop0-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop1-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode18": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop1-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode18": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop1-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop1-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop80000000-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode18": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop80000000-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode18": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop80000000-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase0-stop80000000-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "dispatch": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop0-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop0-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop0-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop0-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop1-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop1-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop1-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop1-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop80000000-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop80000000-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop80000000-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase1-stop80000000-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop0-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop0-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop0-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop0-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop1-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop1-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop1-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop1-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop80000000-alt0-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop80000000-alt0-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop80000000-alt4-swap0",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase80000000-stop80000000-alt4-swap1",
+      "entry": "eng1.dispatch_local_16790",
+      "args": [],
+      "returns": [],
+      "writes": {
+        "phase": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "stop": [
+          [
+            0,
+            "u32",
+            2147483648
+          ]
+        ],
+        "alternate": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ]
+      },
+      "responses": {
+        "mode19": [
+          {
+            "eax": 4951,
+            "writes": [
+              [
+                268904544,
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "instruction_limit": 250
+}

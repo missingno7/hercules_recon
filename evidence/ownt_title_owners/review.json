@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "lane": "ownt",
+  "base": {
+    "head": "6292df7910068b3d91d6b5de24a6a6e6ae0583d5",
+    "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90"
+  },
+  "owners": {
+    "TITLE:29128": {
+      "state": "PROVISIONAL",
+      "source": "src/title/r01000.c",
+      "observed": "Empty NUL-terminated path prefix at 29128; 40 pushed-address references and one data pointer at 26110. Four examined initial bytes are zero.",
+      "extent": "At least the first NUL byte is consumed. Original allocation extent, padding and adjacency cannot be recovered uniquely. Fresh char[1]/char[4] control preserves every function byte and relocation; BSS sizes 57/60 differ.",
+      "member_binding": "Not eligible: complete-owner-member-v1 requires a proven complete owner_size and independent native owner identity. No aggregate or invented field published."
+    },
+    "TITLE:29f98": {
+      "state": "PROVISIONAL",
+      "source": "src/title/title_proc.cpp",
+      "observed": "19 direct DWORD reads, all zero/nonzero tests; three immediate uses are pool-end comparisons at 5dcd/5edf/5f54. No population write or pointer escape in the audited relocation references.",
+      "extent": "Four bytes are observed by accesses; original signedness, declaration and enclosing ownership remain unproved. Pool at 29e18 is independently bounded to 16 records of stride 24, ending at 29f98.",
+      "census_correction": [
+        "title.05db0",
+        "title.05e90",
+        "title.05f10"
+      ],
+      "census_correction_reason": "These three functions use the numeric address as a one-past pool bound; they do not read g_29f98.",
+      "member_binding": "Not eligible: no independent complete owner identity or field layout. Existing scalar source retained without granting acceptance."
+    }
+  },
+  "classes": {
+    "VERIFIED_BEHAVIOURAL": 17
+  },
+  "final_cases_both_compilers": 270,
+  "final_fixture_compiler_calls": 30,
+  "total_lane_compiler_calls": 85,
+  "compiler_accounting": {
+    "initial_two_unit_diagnostics": 2,
+    "first_scheduler_replay": 4,
+    "first_sprite_replay": 2,
+    "manual_modern_COFF_inspection": 2,
+    "retained_scheduler_and_sprite_replays": 6,
+    "twelve_handler_diagnostic_compiles": 12,
+    "sequence1_fixture_repair_replays": 4,
+    "nine_sequence_initial_replays": 18,
+    "first_menu_replay_and_password_early_binding_failure": 2,
+    "password_missing_memset_replay": 2,
+    "password_successful_repair_replay": 2,
+    "final_twelve_handler_replays": 24,
+    "array_extent_control": 1,
+    "final_menu_variant_and_password_scope_replays": 4
+  },
+  "production_changes": [],
+  "recovery_changes": [],
+  "fresh_protection": "protection.json",
+  "consistency": "consistency.json",
+  "first_blocker": "No observed extent-bearing access distinguishes the empty prefix allocation at TITLE:29128; no independent population/aggregate witness establishes TITLE:29f98 owner.",
+  "limitations": [
+    "Behavioral classes are finite, isolated function-boundary results; they do not establish owner identity, strict/relocated matching, dynamic engine implementations, full game behavior or transitive completeness.",
+    "Host files were parsed read-only; no original host startup or OS module execution occurred.",
+    "Rehearsal clone/batch run omitted; no optional multi-GB scratch tree created. Package preflight is required separately.",
+    "No production member binding or binding_rename/repin is attempted without an evidenced complete layout."
+  ]
+}
