@@ -153,6 +153,8 @@ def identities(root, image):
     config = json.loads((root / f'config/{module}/sources.json').read_bytes())
     state = json.loads((root / 'recovery.json').read_bytes())
     symbols, sizes, evidence, code = {}, {}, {}, defaultdict(list)
+    indexed_entries = {number(row['rva']) for row in state['functions'] + config.get('functions', [])
+                       if not row.get('target') or Path(row['target']).name.upper() == module.upper()+'.DLL'}
 
     def add(name, rva, origin, size=None):
         name, rva = decorated(name), number(rva)
@@ -173,8 +175,14 @@ def identities(root, image):
     # a shifted member view or a consumer rather than a symbol's address.
     supplement = root / f'config/{module}/section_image.json'
     if supplement.is_file():
-        for field in json.loads(supplement.read_bytes()).get('data_symbols', []):
+        supplements = json.loads(supplement.read_bytes())
+        for field in supplements.get('data_symbols', []):
             add(field['symbol'], field['rva'], field['evidence'], field.get('size'))
+        for field in supplements.get('code_symbols', []):
+            rva, cell = number(field['rva']), number(field['original_pointer_cell'])
+            if rva not in indexed_entries or not image.code(rva) or image.relocations.get(cell) != rva:
+                raise ValueError('Supplemental code identity needs its original HIGHLOW pointer cell')
+            code[rva].append(decorated(field['symbol']))
     for row in state['functions'] + config.get('functions', []):
         if row.get('target') and Path(row['target']).name.upper() != module.upper()+'.DLL':
             continue
@@ -587,6 +595,25 @@ def bind(root, output, objects, archive=None, librarian=None, original_root=None
     # compiled allocation below before accepting any binding. This is data-byte
     # bridge evidence, never function-reference or semantic-ownership acceptance.
     parsed = [(path, read_coff(path)) for path in objects]
+    supplement = root / f'config/{module}/section_image.json'
+    code_symbols = json.loads(supplement.read_bytes()).get('code_symbols', []) if supplement.is_file() else []
+    for field in code_symbols:
+        cell, name = number(field['original_pointer_cell']), decorated(field['symbol'])
+        witnesses = set()
+        for path, coff in parsed:
+            for sym in coff.symbols.values():
+                if sym['name'] not in symbols or sym['section'] <= 0 or sym['storage'] not in (2, 3):
+                    continue
+                sec = coff.sections[sym['section']-1]
+                offset = cell - symbols[sym['name']] + sym['value']
+                size = defined_size(coff, sym, sizes.get(sym['name']))
+                if not sym['value'] <= offset <= sym['value'] + size - 4:
+                    continue
+                if any(rel['offset'] == offset and rel['type'] == 6 and rel['symbol'] == name
+                       for rel in sec['relocations']) and struct.unpack_from('<I', sec['data'], offset)[0] == 0:
+                    witnesses.add((str(path), sym['section'], offset))
+        if len(witnesses) != 1:
+            raise ValueError(f'Supplemental code identity needs one compiled initializer witness: {name}')
     for _ in range(len(objects)+1):
         added = False
         for path, coff in parsed:

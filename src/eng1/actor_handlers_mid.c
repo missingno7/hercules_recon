@@ -356,10 +356,14 @@ static void require_cluster_group_index(long index, unsigned long owner_rva)
             "cluster-group index is outside the eight evidenced records");
 }
 
-void __cdecl eng1_native_code_target_021f60(long unused_argument0,
-                                             long unused_argument1,
-                                             ClusterActor *p)
+/* Native 0x21f7f reads argument 1: five pushes plus the two sound-call
+ * arguments still on the stack make [esp+0x20] the entry [esp+4].
+ * The callback at 0x59fb0 receives one actor pointer. */
+void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
 {
+    /* Keep two inert locals: measured VC5 symbol bookkeeping preserves the
+     * accepted same-unit contributions when the two erroneous parameters go. */
+    long unused_argument0=0,unused_argument1=0;
     long scroll;
     long group_index;
     ClusterActor **group,**cursor;
