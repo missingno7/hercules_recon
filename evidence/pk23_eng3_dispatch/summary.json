@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "function_ids": [
+    "eng3.dispatch_primary",
+    "eng3.dispatch_secondary"
+  ],
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "source": "src/eng3/counted_dispatch.c",
+  "source_sha256": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74",
+  "codegen_protection": {
+    "pre_relocation_masked_hash": "5f70c7e509219b902fde53901f975fbe3831621327c127621c7ff5a13bb1fef2",
+    "relocation_offsets": [
+      1,
+      19,
+      43,
+      48
+    ],
+    "post_relocation_original_hashes": {
+      "eng3.dispatch_primary": "78fc84cbd5dc63955c220911a81251050baac6ad9942ff6fbf29357664a758db",
+      "eng3.dispatch_secondary": "04c94e32e79b5052fe3b58a2476f46df29daf213e2e8b4f27072cc2dc2891bdd"
+    },
+    "source_unchanged_from_main": true
+  },
+  "fixtures": [
+    {
+      "function_id": "eng3.dispatch_primary",
+      "fixture": "primary/fixture.json",
+      "fixture_sha256": "3bee0f4ffc11c5261ef122251c8c5180c2b744910e4c9d928fee16b79dc16675",
+      "contract": "primary/contract.json",
+      "contract_sha256": "1d572d03ab6a07606d9a17e843ad399deccfb41c3dc31e1fa9655319ccaca79b",
+      "dual_receipt": "primary/dual.json",
+      "dual_receipt_sha256": "28454e26bc8c5745ab55f29c3acb19b6078f5dfbf1386ff714ac432a8147ac37",
+      "summary": {
+        "passed": 10,
+        "cases_run": 10,
+        "compiler_calls": 2,
+        "compilers": {
+          "vc5": {
+            "passed": 5,
+            "cases_run": 5
+          },
+          "modern-msvc": {
+            "passed": 5,
+            "cases_run": 5
+          }
+        }
+      }
+    },
+    {
+      "function_id": "eng3.dispatch_secondary",
+      "fixture": "secondary/fixture.json",
+      "fixture_sha256": "f7d53ce86fbaa84398ea9de8a4756471e4dd0659ca63c4633c0c012bc1f47161",
+      "contract": "secondary/contract.json",
+      "contract_sha256": "badad2b87323ad6f58e58c3c5513c37cef2a1a5076a4df2369d365bf2eb6c38d",
+      "dual_receipt": "secondary/dual.json",
+      "dual_receipt_sha256": "9f4707be3fd1b28b655a5166bc44eafff3e6c5ed447ba1ff92fe097ba94bb17a",
+      "summary": {
+        "passed": 10,
+        "cases_run": 10,
+        "compiler_calls": 2,
+        "compilers": {
+          "vc5": {
+            "passed": 5,
+            "cases_run": 5
+          },
+          "modern-msvc": {
+            "passed": 5,
+            "cases_run": 5
+          }
+        }
+      }
+    }
+  ],
+  "tested_domain": [
+    "zero count",
+    "one callback",
+    "two callbacks forward",
+    "two callbacks reversed",
+    "negative signed count (0xffffffff)"
+  ],
+  "observations": "Ordered callback target and (context, actor) arguments, declared memory at callback boundaries, final memory, and cdecl return/stack state. Recording hooks observe callback calls only.",
+  "limits": "Synthetic two-entry vectors/table/actors; no production capacity/storage or universal-domain claim."
+}

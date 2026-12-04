@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "family": "eng3_rng_01010",
+  "scope": "Finite caller-domain comparison for the wrapping 32-bit recurrence. The two state cells and initializer come from the original PE evidence; limit is restricted to the documented nonzero caller domain. This is not storage ownership, universal equivalence, or a full runtime claim. A fixture-only source override externalizes only the two file-static state declarations so both compiler objects bind the same original-address cells; it does not alter the recurrence body.",
+  "functions": [
+    "eng3.01010"
+  ],
+  "regions": [
+    {
+      "name": "rng_state_33070",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "7b000000"
+      },
+      "writes": [],
+      "rva": "0x33070"
+    },
+    {
+      "name": "rng_state_33074",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "c8010000"
+      },
+      "writes": [],
+      "rva": "0x33074"
+    }
+  ],
+  "bindings": {
+    "_eng3_rng_state_33070": "$rng_state_33070",
+    "_eng3_rng_state_33074": "$rng_state_33074"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "rng_state_33070",
+        "type": "u32",
+        "count": 1,
+        "rva": "0x33070",
+        "initial": {
+          "hex": "7b000000"
+        },
+        "symbols": [
+          "_eng3_rng_state_33070"
+        ],
+        "domain": "Original DWORD at ENG3 RVA 0x33070; file-backed initial value 123."
+      },
+      {
+        "name": "rng_state_33074",
+        "type": "u32",
+        "count": 1,
+        "rva": "0x33074",
+        "initial": {
+          "hex": "c8010000"
+        },
+        "symbols": [
+          "_eng3_rng_state_33074"
+        ],
+        "domain": "Original DWORD at ENG3 RVA 0x33074; file-backed initial value 456."
+      }
+    ],
+    "source_override": {
+      "path": "work/cmp1_lane_23/fixtures/eng3_rng_fixture_source.c",
+      "purpose": "Expose the two evidence-backed state cells to the fixture-only providers for both compilers. Function body and nonzero caller domain are unchanged; private initialization is supplied from original PE bytes 123 and 456."
+    }
+  },
+  "cases": [
+    {
+      "name": "boundary-p0-a0-00000001",
+      "entry": "eng3.01010",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": 1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-00000002",
+      "entry": "eng3.01010",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": 2
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-fffffffe",
+      "entry": "eng3.01010",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": 4294967294
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-ffffffff",
+      "entry": "eng3.01010",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": 4294967295
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng3.01010",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {},
+      "generate": {
+        "arg_0": {
+          "min": 1,
+          "max": 4294967295
+        }
+      },
+      "seed": 691991,
+      "count": 64,
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {}
+    }
+  ],
+  "unknown_contract": []
+}

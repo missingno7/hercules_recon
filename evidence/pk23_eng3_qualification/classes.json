@@ -1,0 +1,2647 @@
+{
+  "schema": 1,
+  "lane": "cmp1-23",
+  "packet": "cmp1-23",
+  "base_head": "75c4b3a0670feaa4aa2a94062e51f61ada720896",
+  "source_tree_equal_to_main": true,
+  "function_count": 58,
+  "class_counts": {
+    "PROVISIONAL": 54,
+    "VERIFIED_BEHAVIOURAL": 4
+  },
+  "family_counts": {
+    "collision / actor-state update": 2,
+    "actor behavior / combat selection": 1,
+    "forest actor initialization": 1,
+    "scripting / command table": 2,
+    "collision / spatial bounds": 1,
+    "actor lifecycle / attachments": 1,
+    "collision / spatial response": 3,
+    "animation / frame state": 1,
+    "animation / parent-follow": 1,
+    "animation interpreter": 3,
+    "actor state / animation initialization": 1,
+    "actor attachment initialization": 1,
+    "animation / attachment update": 1,
+    "effect actor initialization": 1,
+    "collision / particle spawn": 1,
+    "animation / program selection": 1,
+    "collision / actor removal": 1,
+    "combat / hit response": 1,
+    "actor lifecycle / state update": 9,
+    "actor behavior / animation control": 2,
+    "actor effect initialization": 1,
+    "rendering / palette conversion": 1,
+    "input / cursor path": 2,
+    "vortex / effect actor update": 1,
+    "animation / effect lifetime": 1,
+    "random-state service": 1,
+    "actor-vector callback dispatch": 2,
+    "resource handling / actor-resource initialization": 1,
+    "rendering / animated actor resource": 1,
+    "rendering / primitive depth ordering": 1,
+    "rendering / background animation": 1,
+    "rendering / scrolling cell copy": 1,
+    "resource handling / animation database decode": 1,
+    "resource handling / asynchronous load": 1,
+    "frame rendering / resource dispatch": 1,
+    "pending-action group lifecycle": 1,
+    "actor lifecycle / child update": 1,
+    "actor lifecycle / state arithmetic": 1,
+    "actor lifecycle / child spawn": 1,
+    "combat / collision response": 1,
+    "resource failure / error disposition callback": 1
+  },
+  "rows": [
+    {
+      "id": "eng1.native_code_target_0010f0",
+      "rva": "0x10f0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is branch-target only at 0x116. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "collision / actor-state update",
+      "family_basis": "Source dispatches spatial query and changes actor state/frame by contact masks.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/eng1_default_callbacks.c",
+      "native_size": 544,
+      "diagnostic": {
+        "source": "src/eng1/eng1_default_callbacks.c",
+        "source_sha256": "f8a56574cc1628bffc6add145b71a9e73763fd0c6a75ab5000fe9f077665ce7f",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 544,
+        "native_size": 544,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 544,
+              "instructions": 183,
+              "total_bytes": 544,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 544,
+              "instructions": 182,
+              "total_bytes": 544,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "branch-target only",
+            "compiled_instruction": "jne 0x12b",
+            "compiled_offset": "0x116",
+            "moved": false,
+            "native_instruction": "jne 0x121b",
+            "native_offset": "0x116"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0013c0",
+      "rva": "0x13c0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is branch-target only at 0x116. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "collision / actor-state update",
+      "family_basis": "Related movement/contact update with a distinct native transition constant.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/eng1_default_callbacks.c",
+      "native_size": 544,
+      "diagnostic": {
+        "source": "src/eng1/eng1_default_callbacks.c",
+        "source_sha256": "f8a56574cc1628bffc6add145b71a9e73763fd0c6a75ab5000fe9f077665ce7f",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 528,
+        "native_size": 544,
+        "dominant_class": "identical",
+        "family": "extent",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 528,
+              "instructions": 177,
+              "total_bytes": 528,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 544,
+              "instructions": 192,
+              "total_bytes": 544,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "branch-target only",
+            "compiled_instruction": "jne 0x12b",
+            "compiled_offset": "0x116",
+            "moved": false,
+            "native_instruction": "jne 0x14eb",
+            "native_offset": "0x116"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0015e0",
+      "rva": "0x15e0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0xd. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor behavior / combat selection",
+      "family_basis": "Source uses target distance, collision mask, linked-actor count and RNG to select action frames.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/eng1_default_callbacks.c",
+      "native_size": 816,
+      "diagnostic": {
+        "source": "src/eng1/eng1_default_callbacks.c",
+        "source_sha256": "f8a56574cc1628bffc6add145b71a9e73763fd0c6a75ab5000fe9f077665ce7f",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 816,
+        "native_size": 816,
+        "dominant_class": "identical",
+        "family": "scheduling",
+        "obligation": {
+          "basis": "same decoded instruction multiset in a different order",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 816,
+              "instructions": 340,
+              "total_bytes": 816,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 816,
+              "instructions": 340,
+              "total_bytes": 816,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "xor edx, edx",
+            "compiled_offset": "0xd",
+            "moved": false,
+            "native_instruction": "mov edx, dword ptr [ecx]",
+            "native_offset": "0xd"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "order",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.eng1_call_26040",
+      "rva": "0x26040",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0x32. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "forest actor initialization",
+      "family_basis": "Owned source builds forest placement/root records and invokes allocation and actor initialization.",
+      "family_confidence": "medium",
+      "implementation": "partial",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_pipeline_255f0.cpp",
+      "native_size": 608,
+      "diagnostic": {
+        "source": "src/eng1/actor_pipeline_255f0.cpp",
+        "source_sha256": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 608,
+        "native_size": 608,
+        "dominant_class": "identical",
+        "family": "scheduling",
+        "obligation": {
+          "basis": "same decoded instruction multiset in a different order",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 608,
+              "instructions": 199,
+              "total_bytes": 608,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 608,
+              "instructions": 199,
+              "total_bytes": 608,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "movsx dx, byte ptr [0]",
+            "compiled_offset": "0x32",
+            "moved": false,
+            "native_instruction": "movsx cx, byte ptr [0x10070ed0]",
+            "native_offset": "0x32"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "order",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.initialize_command_table",
+      "rva": "0x28300",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0x6. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "scripting / command table",
+      "family_basis": "Owned source initializes callback slots via the title allocator.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/command_table.c",
+      "native_size": 96,
+      "diagnostic": {
+        "source": "src/eng1/command_table.c",
+        "source_sha256": "15d958bbb0bf8a7110cf7670903c832ed1b5e262c45c26911195a0f5b65d7c7b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 96,
+        "native_size": 96,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 45,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 44,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "mov esi, dword ptr [esp + 0xc]",
+            "compiled_offset": "0x6",
+            "moved": false,
+            "native_instruction": "mov ebp, dword ptr [esp + 0x14]",
+            "native_offset": "0x6"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.allocate_command",
+      "rva": "0x28360",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "scripting / command table",
+      "family_basis": "Source searches the command table for matching opcode and a free slot.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/command_table.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng1/command_table.c",
+        "source_sha256": "15d958bbb0bf8a7110cf7670903c832ed1b5e262c45c26911195a0f5b65d7c7b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 34,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 34,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov eax, 0",
+            "compiled_offset": "0x8",
+            "moved": false,
+            "native_instruction": "mov eax, 0x10071320",
+            "native_offset": "0x8"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG1:2a880",
+      "rva": "0x2a880",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/eng1_actor_bounds_2a880.json",
+      "blocker": "Fresh contribution is 528 bytes vs 208 native bytes, with 451 post-mask residual bytes and 9 binding conflicts. Current VC5 fixture passes 3 native cases plus 8 source spies; modern dual replay and wider alias/boundary effects are missing. No behavioral counterexample is established.",
+      "proposed_family": "collision / spatial bounds",
+      "family_basis": "Native entry calls extent producer 0x30e40 and writes six WORD bounds; bounded evidence records ABI and aliases.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_bounds_2a880.c",
+      "native_size": 208,
+      "diagnostic": null
+    },
+    {
+      "id": "eng1.native_code_target_0407b0",
+      "rva": "0x407b0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / attachments",
+      "family_basis": "Owned handler branch invokes create-command and attachment services.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 256,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 256,
+        "native_size": 256,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 256,
+              "instructions": 67,
+              "total_bytes": 256,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 256,
+              "instructions": 67,
+              "total_bytes": 256,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x1b",
+            "compiled_offset": "0x16",
+            "moved": false,
+            "native_instruction": "call 0x2c460",
+            "native_offset": "0x16"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0408b0",
+      "rva": "0x408b0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "collision / spatial response",
+      "family_basis": "Existing source/evidence places damped contact motion and spatial dispatch/removal on this path.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 160,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 160,
+        "native_size": 160,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 160,
+              "instructions": 55,
+              "total_bytes": 160,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 160,
+              "instructions": 55,
+              "total_bytes": 160,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0xb",
+            "compiled_offset": "0x6",
+            "moved": false,
+            "native_instruction": "call 0x2bc50",
+            "native_offset": "0x6"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040950",
+      "rva": "0x40950",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation / frame state",
+      "family_basis": "Existing source/evidence resets frame state.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 48,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 48,
+        "native_size": 48,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 22,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 22,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x20",
+            "compiled_offset": "0x1b",
+            "moved": false,
+            "native_instruction": "call 0x29260",
+            "native_offset": "0x1b"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040980",
+      "rva": "0x40980",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation / parent-follow",
+      "family_basis": "Handler combines parent-follow behavior and word-stream interpretation.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 48,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 48,
+        "native_size": 48,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 27,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 27,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x1d",
+            "compiled_offset": "0x18",
+            "moved": false,
+            "native_instruction": "call 0x28820",
+            "native_offset": "0x18"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0409b0",
+      "rva": "0x409b0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation interpreter",
+      "family_basis": "Owned callback neighbour invokes animation instruction interpretation.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 80,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 80,
+        "native_size": 80,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 80,
+              "instructions": 35,
+              "total_bytes": 80,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 80,
+              "instructions": 35,
+              "total_bytes": 80,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x20",
+            "compiled_offset": "0x1b",
+            "moved": false,
+            "native_instruction": "call 0x2a290",
+            "native_offset": "0x1b"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040a00",
+      "rva": "0x40a00",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation interpreter",
+      "family_basis": "Owned callback neighbour invokes animation instruction interpretation.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 48,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 48,
+        "native_size": 48,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 17,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 48,
+              "instructions": 17,
+              "total_bytes": 48,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x11",
+            "compiled_offset": "0xc",
+            "moved": false,
+            "native_instruction": "call 0x2a290",
+            "native_offset": "0xc"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040a30",
+      "rva": "0x40a30",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation interpreter",
+      "family_basis": "Source selects status-gated setup or triple-stream interpretation.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 32,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 32,
+        "native_size": 32,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 32,
+              "instructions": 13,
+              "total_bytes": 32,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 32,
+              "instructions": 13,
+              "total_bytes": 32,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x10",
+            "compiled_offset": "0xb",
+            "moved": false,
+            "native_instruction": "call 0x2a290",
+            "native_offset": "0xb"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040a50",
+      "rva": "0x40a50",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is unaligned at 0x5. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor state / animation initialization",
+      "family_basis": "Source writes render flags and mode-derived step/magnitude fields.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/state_initializer_40a50.c",
+      "native_size": 96,
+      "diagnostic": {
+        "source": "src/eng1/state_initializer_40a50.c",
+        "source_sha256": "93ca6cca42f48cf3c67a7cd18a1c4d79267b201151fe6a8a477520490d6aed00",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 96,
+        "native_size": 96,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 39,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 36,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "unaligned",
+            "compiled_instruction": null,
+            "compiled_offset": null,
+            "moved": false,
+            "native_instruction": "mov esi, 0x100",
+            "native_offset": "0x5"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040b00",
+      "rva": "0x40b00",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is immediate only at 0xa. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor attachment initialization",
+      "family_basis": "Source sets actor mode/render/state fields and attaches the native entry table.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "scheduling",
+        "obligation": {
+          "basis": "same decoded instruction multiset in a different order",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 24,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 24,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "immediate only",
+            "compiled_instruction": "mov ecx, dword ptr [eax + 0x50]",
+            "compiled_offset": "0xa",
+            "moved": false,
+            "native_instruction": "mov ecx, dword ptr [eax + 0x54]",
+            "native_offset": "0xa"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "order",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040b40",
+      "rva": "0x40b40",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation / attachment update",
+      "family_basis": "Source updates attachment frame/angles from context tick and advances actor motion fields.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 96,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 96,
+        "native_size": 96,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 43,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 96,
+              "instructions": 43,
+              "total_bytes": 96,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov eax, dword ptr [4]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov eax, dword ptr [0x10070f24]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040ba0",
+      "rva": "0x40ba0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "effect actor initialization",
+      "family_basis": "Source seeds effect fields from dispatcher and RNG before setting state.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 112,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 112,
+        "native_size": 112,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 112,
+              "instructions": 29,
+              "total_bytes": 112,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 112,
+              "instructions": 29,
+              "total_bytes": 112,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x25",
+            "compiled_offset": "0x20",
+            "moved": false,
+            "native_instruction": "call 0x2c470",
+            "native_offset": "0x20"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040c10",
+      "rva": "0x40c10",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is branch-target only at 0x28. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "collision / particle spawn",
+      "family_basis": "Source gates on damped contact, spawns random-count children, then hides/resets actor.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 128,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 128,
+        "native_size": 128,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 128,
+              "instructions": 50,
+              "total_bytes": 128,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 128,
+              "instructions": 47,
+              "total_bytes": 128,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "branch-target only",
+            "compiled_instruction": "jle 0x72",
+            "compiled_offset": "0x28",
+            "moved": false,
+            "native_instruction": "jle 0x40c7e",
+            "native_offset": "0x28"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040c90",
+      "rva": "0x40c90",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "animation / program selection",
+      "family_basis": "Source randomizes effect parameters, chooses word-stream program, and interprets it.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 336,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 336,
+        "native_size": 336,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 336,
+              "instructions": 87,
+              "total_bytes": 336,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 336,
+              "instructions": 87,
+              "total_bytes": 336,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 8",
+            "compiled_offset": "0x3",
+            "moved": false,
+            "native_instruction": "call 0x2c460",
+            "native_offset": "0x3"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040de0",
+      "rva": "0x40de0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "collision / actor removal",
+      "family_basis": "Source runs word-stream behavior then removes on contact/overlap.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 31,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 31,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0xb",
+            "compiled_offset": "0x6",
+            "moved": false,
+            "native_instruction": "call 0x28820",
+            "native_offset": "0x6"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_040e50",
+      "rva": "0x40e50",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is unaligned at 0x77. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "combat / hit response",
+      "family_basis": "Source checks collision, selects hit frame, emits sound and creates a child/effect.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 432,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 384,
+        "native_size": 432,
+        "dominant_class": "identical",
+        "family": "extent",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 384,
+              "instructions": 124,
+              "total_bytes": 384,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 432,
+              "instructions": 143,
+              "total_bytes": 432,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "unaligned",
+            "compiled_instruction": null,
+            "compiled_offset": null,
+            "moved": false,
+            "native_instruction": "xor ecx, ecx",
+            "native_offset": "0x77"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.41820",
+      "rva": "0x41820",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned high actor-handler unit; adjacent state transitions support the family pending row trace.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 128,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 128,
+        "native_size": 128,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 128,
+              "instructions": 48,
+              "total_bytes": 128,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 128,
+              "instructions": 48,
+              "total_bytes": 128,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x13",
+            "compiled_offset": "0xe",
+            "moved": false,
+            "native_instruction": "call 0x26640",
+            "native_offset": "0xe"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG1:418a0",
+      "rva": "0x418a0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or exact source-to-native row binding and no dual observable-effect fixture. First bind the native extent and call/data effects to this candidate source.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Contiguous high actor-handler region is the only family lead; recovery identity is absent.",
+      "family_confidence": "low",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 432,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG1:41a50",
+      "rva": "0x41a50",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or exact source-to-native row binding and no dual observable-effect fixture. First bind the native extent and call/data effects to this candidate source.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Contiguous high actor-handler region is the only family lead; recovery identity is absent.",
+      "family_confidence": "low",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 128,
+      "diagnostic": null
+    },
+    {
+      "id": "eng1.42020",
+      "rva": "0x42020",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned actor-handler function manipulates actor fields and state.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 112,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 112,
+        "native_size": 112,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 112,
+              "instructions": 37,
+              "total_bytes": 112,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 112,
+              "instructions": 37,
+              "total_bytes": 112,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov word ptr [0], ax",
+            "compiled_offset": "0x2a",
+            "moved": false,
+            "native_instruction": "mov word ptr [0x10070000], ax",
+            "native_offset": "0x2a"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.42390",
+      "rva": "0x42390",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned actor-handler implementation is actor-bound; exact row effect fixture is absent.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 432,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 432,
+        "native_size": 432,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 432,
+              "instructions": 117,
+              "total_bytes": 432,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 432,
+              "instructions": 117,
+              "total_bytes": 432,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "movsx eax, word ptr [6]",
+            "compiled_offset": "0x20",
+            "moved": false,
+            "native_instruction": "movsx eax, word ptr [0x10065b9e]",
+            "native_offset": "0x20"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG1:43440",
+      "rva": "0x43440",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or exact source-to-native row binding and no dual observable-effect fixture. First bind the native extent and call/data effects to this candidate source.",
+      "proposed_family": "actor behavior / animation control",
+      "family_basis": "Owned source function exists at this RVA in actor_handlers_high.c; family is a provisional code-role proposal.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 1808,
+      "diagnostic": null
+    },
+    {
+      "id": "eng1.43ff0",
+      "rva": "0x43ff0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned actor-handler unit; row-specific call/memory trace is not yet available.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 224,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 224,
+        "native_size": 224,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 224,
+              "instructions": 77,
+              "total_bytes": 224,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 224,
+              "instructions": 77,
+              "total_bytes": 224,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov edi, 4",
+            "compiled_offset": "0x19",
+            "moved": false,
+            "native_instruction": "mov edi, 0x10068974",
+            "native_offset": "0x19"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0445a0",
+      "rva": "0x445a0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor effect initialization",
+      "family_basis": "Owned source initializes a random-direction effect actor and spawns child/effect records.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 304,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 304,
+        "native_size": 304,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 304,
+              "instructions": 87,
+              "total_bytes": 304,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 304,
+              "instructions": 87,
+              "total_bytes": 304,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0x20",
+            "compiled_offset": "0x1b",
+            "moved": false,
+            "native_instruction": "call 0x2c460",
+            "native_offset": "0x1b"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.446d0",
+      "rva": "0x446d0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0x6. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "rendering / palette conversion",
+      "family_basis": "Owned function converts 32 RGB triplets to 16-bit palette words.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 80,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 80,
+        "native_size": 80,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 80,
+              "instructions": 43,
+              "total_bytes": 80,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 80,
+              "instructions": 42,
+              "total_bytes": 80,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "mov ebp, 0x20",
+            "compiled_offset": "0xc",
+            "moved": false,
+            "native_instruction": "mov edi, 0x10070248",
+            "native_offset": "0x6"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.44720",
+      "rva": "0x44720",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "input / cursor path",
+      "family_basis": "Owned cursor unit builds a fixed 20-point path at the preceding native entry.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/cursor_init.c",
+      "native_size": 32,
+      "diagnostic": {
+        "source": "src/eng1/cursor_init.c",
+        "source_sha256": "c97cd98144d53e5e9ed8c8dcb8b0ea93d25eb6b7a13db71ff967a46aa097aeb1",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 32,
+        "native_size": 32,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 32,
+              "instructions": 16,
+              "total_bytes": 32,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 32,
+              "instructions": 16,
+              "total_bytes": 32,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "push 0",
+            "compiled_offset": "0x2",
+            "moved": false,
+            "native_instruction": "push 0x100701b8",
+            "native_offset": "0x2"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG1:447c0",
+      "rva": "0x447c0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or exact source-to-native row binding and no dual observable-effect fixture. First bind the native extent and call/data effects to this candidate source.",
+      "proposed_family": "vortex / effect actor update",
+      "family_basis": "State-cell comments and related initializer identify a vortex/effect role, but no exact body is assigned.",
+      "family_confidence": "low",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": null,
+      "native_size": 1984,
+      "diagnostic": null
+    },
+    {
+      "id": "eng1.44f80",
+      "rva": "0x44f80",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned actor-handler neighbourhood; row-level domain and effect trace remain open.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 144,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 144,
+        "native_size": 144,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 144,
+              "instructions": 49,
+              "total_bytes": 144,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 144,
+              "instructions": 49,
+              "total_bytes": 144,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov eax, dword ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov eax, dword ptr [0x1007018c]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.45010",
+      "rva": "0x45010",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0x81. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "input / cursor path",
+      "family_basis": "Owned source builds a cubic cursor path using forward differences.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/cursor_init.c",
+      "native_size": 1904,
+      "diagnostic": {
+        "source": "src/eng1/cursor_init.c",
+        "source_sha256": "c97cd98144d53e5e9ed8c8dcb8b0ea93d25eb6b7a13db71ff967a46aa097aeb1",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 1904,
+        "native_size": 1904,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 1904,
+              "instructions": 656,
+              "total_bytes": 1904,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 1904,
+              "instructions": 661,
+              "total_bytes": 1904,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "lea eax, [edi + 1]",
+            "compiled_offset": "0x7f",
+            "moved": false,
+            "native_instruction": "lea edx, [eax + 2]",
+            "native_offset": "0x81"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.45780",
+      "rva": "0x45780",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "collision / spatial response",
+      "family_basis": "Actor-handler source family and existing native contacts indicate spatial interaction; row fixture remains open.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 432,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 432,
+        "native_size": 432,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 432,
+              "instructions": 135,
+              "total_bytes": 432,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 432,
+              "instructions": 135,
+              "total_bytes": 432,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov ecx, dword ptr [0]",
+            "compiled_offset": "0x1",
+            "moved": false,
+            "native_instruction": "mov ecx, dword ptr [0x100701a0]",
+            "native_offset": "0x1"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.45bf0",
+      "rva": "0x45bf0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0xb8. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "collision / spatial response",
+      "family_basis": "Actor-handler source family and existing native contacts indicate spatial interaction; row fixture remains open.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 208,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 208,
+        "native_size": 208,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 208,
+              "instructions": 86,
+              "total_bytes": 208,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 208,
+              "instructions": 86,
+              "total_bytes": 208,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "add byte ptr [eax], al",
+            "compiled_offset": "0xbc",
+            "moved": false,
+            "native_instruction": "imul ebx, dword ptr [esp + eax + 0x10], 0x79",
+            "native_offset": "0xb8"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.45ef0",
+      "rva": "0x45ef0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor behavior / animation control",
+      "family_basis": "Owned actor-handler code; native calls and field order need row-specific replay.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 544,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 544,
+        "native_size": 544,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 544,
+              "instructions": 185,
+              "total_bytes": 544,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 544,
+              "instructions": 185,
+              "total_bytes": 544,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov al, byte ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov al, byte ptr [0x1007028c]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_0461f0",
+      "rva": "0x461f0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is identical at 0x21. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "animation / effect lifetime",
+      "family_basis": "Owned source advances an effect sprite/tick and releases it on lifetime/setup conditions.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "scheduling",
+        "obligation": {
+          "basis": "same decoded instruction multiset in a different order",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 21,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 21,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "identical",
+            "compiled_instruction": "mov word ptr [eax + 0x30], 2",
+            "compiled_offset": "0x28",
+            "moved": true,
+            "native_instruction": "mov word ptr [eax + 0x30], 2",
+            "native_offset": "0x21"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "order",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_046230",
+      "rva": "0x46230",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is unaligned at 0x9d. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned high actor-handler unit; row-specific boundary/call trace remains open.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 240,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 240,
+        "native_size": 240,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 240,
+              "instructions": 77,
+              "total_bytes": 240,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 240,
+              "instructions": 75,
+              "total_bytes": 240,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "unaligned",
+            "compiled_instruction": null,
+            "compiled_offset": null,
+            "moved": false,
+            "native_instruction": "mov dword ptr [esi + 8], eax",
+            "native_offset": "0x9d"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng1.native_code_target_046320",
+      "rva": "0x46320",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is branch-target only at 0x122. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor lifecycle / state update",
+      "family_basis": "Owned high actor-handler unit; row-specific boundary/call trace remains open.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng1/actor_handlers_high.c",
+      "native_size": 448,
+      "diagnostic": {
+        "source": "src/eng1/actor_handlers_high.c",
+        "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "compiled_size": 448,
+        "native_size": 448,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 448,
+              "instructions": 165,
+              "total_bytes": 448,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 448,
+              "instructions": 164,
+              "total_bytes": 448,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "branch-target only",
+            "compiled_instruction": "je 0x13a",
+            "compiled_offset": "0x128",
+            "moved": false,
+            "native_instruction": "je 0x46478",
+            "native_offset": "0x122"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.01010",
+      "rva": "0x1010",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/eng3_rng_01010.json",
+      "blocker": "Finite recurrence domain only; broader multi-call state/ownership remains open.",
+      "proposed_family": "random-state service",
+      "family_basis": "Source recurrence uses original-address state cells; dual fixture verifies the declared domain.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/rng_state_01010.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng3/rng_state_01010.c",
+        "source_sha256": "e3e1633cc100be5f547db0d1e50f4e50a5af23783669d8173dea40d6fe12c006",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "unaligned",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 29,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 22,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "mov ecx, dword ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov edx, dword ptr [0x10033074]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.dispatch_primary",
+      "rva": "0x13a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/eng3_dispatch_pair.json",
+      "blocker": "Five synthetic-vector cases only; production storage/capacity remains open.",
+      "proposed_family": "actor-vector callback dispatch",
+      "family_basis": "Source traverses the primary count-prefixed actor vector and invokes indexed callback entries.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng3/counted_dispatch.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng3/counted_dispatch.c",
+        "source_sha256": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 26,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 26,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov eax, dword ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov eax, dword ptr [0x10040fa0]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.dispatch_secondary",
+      "rva": "0x13e0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/eng3_dispatch_pair.json",
+      "blocker": "Five synthetic-vector cases only; production storage/capacity remains open.",
+      "proposed_family": "actor-vector callback dispatch",
+      "family_basis": "Source traverses the secondary count-prefixed actor vector and invokes indexed callback entries.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng3/counted_dispatch.c",
+      "native_size": 64,
+      "diagnostic": {
+        "source": "src/eng3/counted_dispatch.c",
+        "source_sha256": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 64,
+        "native_size": 64,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 26,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 64,
+              "instructions": 26,
+              "total_bytes": 64,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov eax, dword ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov eax, dword ptr [0x10040e40]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG3:078f0",
+      "rva": "0x78f0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "resource handling / actor-resource initialization",
+      "family_basis": "Source copies descriptor fields, allocates resource/primitive storage, and initializes indexed actor entries.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 672,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:07b90",
+      "rva": "0x7b90",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "rendering / animated actor resource",
+      "family_basis": "Source applies screen gates, submits actor resource commands, and updates animated strips.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 384,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:07d10",
+      "rva": "0x7d10",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "rendering / primitive depth ordering",
+      "family_basis": "Source transforms primitive coordinates and inserts each primitive into a depth-linked chain.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 240,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:08050",
+      "rva": "0x8050",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "rendering / background animation",
+      "family_basis": "Source walks frame resource records and submits tick-selected image rectangles.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 208,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:08120",
+      "rva": "0x8120",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "rendering / scrolling cell copy",
+      "family_basis": "Source wraps cell offsets and submits up to four clipped rectangle copies.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 432,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:08340",
+      "rva": "0x8340",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "resource handling / animation database decode",
+      "family_basis": "Source initializes records and expands packed frame data into native resource references.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 368,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:08610",
+      "rva": "0x8610",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "resource handling / asynchronous load",
+      "family_basis": "Source allocates cache storage and starts or completes file reads with status callbacks.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 528,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:08b20",
+      "rva": "0x8b20",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/row_status.json",
+      "blocker": "No recovery identity or dual observable-effect fixture for the resource/render callbacks. First close native extent/provider and indirect-call role; PE image availability is not data ownership.",
+      "proposed_family": "frame rendering / resource dispatch",
+      "family_basis": "Source resets frame lists, updates actor/resource lists and routes callbacks/render calls.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/guarded_entries_078f0_08b20.c",
+      "native_size": 384,
+      "diagnostic": null
+    },
+    {
+      "id": "ENG3:0dc20",
+      "rva": "0xdc20",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "work/campaign_s/pk23/evidence/eng3_dc20_reuse.json",
+      "blocker": "Reused current 93-case dual fixture only; stated domain and ownership limits remain.",
+      "proposed_family": "pending-action group lifecycle",
+      "family_basis": "Existing source/evidence identifies pending group dispatch, actor state/effect calls and release.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/pending_group_dc20.c",
+      "native_size": 1024,
+      "diagnostic": null
+    },
+    {
+      "id": "eng3.eng3_12820",
+      "rva": "0x12820",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is different mnemonic/opcode at 0x1fa. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor lifecycle / child update",
+      "family_basis": "Owned actor handler computes actor-relative state, collisions, and child/group actions.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/handlers_121c0.c",
+      "native_size": 640,
+      "diagnostic": {
+        "source": "src/eng3/handlers_121c0.c",
+        "source_sha256": "224f362703e3495d2f143cd860e4e6f24cbab3fd54637792ee7a657a092584bb",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 640,
+        "native_size": 640,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 640,
+              "instructions": 178,
+              "total_bytes": 640,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 640,
+              "instructions": 178,
+              "total_bytes": 640,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "different mnemonic/opcode",
+            "compiled_instruction": "mov ecx, dword ptr [esp + 0x28]",
+            "compiled_offset": "0x1fa",
+            "moved": false,
+            "native_instruction": "mov eax, dword ptr [esp + 0x1c]",
+            "native_offset": "0x1fa"
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.eng3_130e0",
+      "rva": "0x130e0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Fresh VC5 comparison routes to body_residue_review; first residue is unaligned at 0x24f. No behavioral counterexample is established; compare ordered calls/arguments and boundary/final memory under VC5 and modern MSVC, then separate stack/register-only codegen from semantic effects.",
+      "proposed_family": "actor lifecycle / state arithmetic",
+      "family_basis": "Owned handler adds actor state/position fields with native narrow/full-width semantics.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": "src/eng3/handlers_121c0.c",
+      "native_size": 592,
+      "diagnostic": {
+        "source": "src/eng3/handlers_121c0.c",
+        "source_sha256": "224f362703e3495d2f143cd860e4e6f24cbab3fd54637792ee7a657a092584bb",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 592,
+        "native_size": 592,
+        "dominant_class": "identical",
+        "family": "real logic",
+        "obligation": {
+          "basis": "mixed, branch-target, extent, or undecoded residue",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 592,
+              "instructions": 186,
+              "total_bytes": 592,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 592,
+              "instructions": 185,
+              "total_bytes": 592,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "unaligned",
+            "compiled_instruction": "nop",
+            "compiled_offset": "0x24f",
+            "moved": false,
+            "native_instruction": null,
+            "native_offset": null
+          },
+          "helper_evidence": [],
+          "instruction_equal": false,
+          "kind": "unknown",
+          "route": "body_residue_review",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.13860",
+      "rva": "0x13860",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "actor lifecycle / child spawn",
+      "family_basis": "Owned handler initializes/spawns child actors.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng3/handlers_121c0.c",
+      "native_size": 480,
+      "diagnostic": {
+        "source": "src/eng3/handlers_121c0.c",
+        "source_sha256": "224f362703e3495d2f143cd860e4e6f24cbab3fd54637792ee7a657a092584bb",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 480,
+        "native_size": 480,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 480,
+              "instructions": 159,
+              "total_bytes": 480,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 480,
+              "instructions": 159,
+              "total_bytes": 480,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "call 0xd",
+            "compiled_offset": "0x8",
+            "moved": false,
+            "native_instruction": "call 0x8120",
+            "native_offset": "0x8"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "eng3.29ea0",
+      "rva": "0x29ea0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/diagnostics/all_recognized_funcdiff.json",
+      "blocker": "Normalized instructions agree, but relocation/reference identities and caller/provider effects are open; create a dual observable-effect fixture and resolve exact references.",
+      "proposed_family": "combat / collision response",
+      "family_basis": "Owned 28ae0 unit uses collision/proximity, sound and actor/pending-action updates.",
+      "family_confidence": "medium",
+      "implementation": "complete",
+      "work_kind": "protected instruction-equal proof / reference / domain closure",
+      "source_path": "src/eng3/handlers_28ae0.c",
+      "native_size": 416,
+      "diagnostic": {
+        "source": "src/eng3/handlers_28ae0.c",
+        "source_sha256": "58f9954dc66c9ab5a917d737b2b929486f63a6fb503bb4a6e5b7bd6b4ae8fd76",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "compiled_size": 416,
+        "native_size": 416,
+        "dominant_class": "identical",
+        "family": "reference-only",
+        "obligation": {
+          "basis": "decoded instructions equal; relocation/reference binding remains",
+          "decode_coverage": {
+            "compiled": {
+              "complete": true,
+              "decoded_bytes": 416,
+              "instructions": 130,
+              "total_bytes": 416,
+              "undecoded_bytes": 0
+            },
+            "native": {
+              "complete": true,
+              "decoded_bytes": 416,
+              "instructions": 130,
+              "total_bytes": 416,
+              "undecoded_bytes": 0
+            }
+          },
+          "first_divergence": {
+            "class": "relocation-operand only",
+            "compiled_instruction": "mov ecx, dword ptr [0]",
+            "compiled_offset": "0x0",
+            "moved": false,
+            "native_instruction": "mov ecx, dword ptr [0x10041d54]",
+            "native_offset": "0x0"
+          },
+          "helper_evidence": [],
+          "instruction_equal": true,
+          "kind": "reference-only",
+          "route": "reference_work",
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "id": "ENG3:2dcc0",
+      "rva": "0x2dcc0",
+      "class": "PROVISIONAL",
+      "evidence_path": "work/campaign_s/pk23/source_unit_proposal.json",
+      "blocker": "Need the table consumer/owner, exact function extent and function-pointer ABI/return contract from original-backed callers. The 64-byte packet crosses into 0x2dcd0 and is not the function extent.",
+      "proposed_family": "resource failure / error disposition callback",
+      "family_basis": "Static entry forwards a fixed code to 0x2a530 and has six image pointer-cell references; owner/extent unresolved.",
+      "family_confidence": "low",
+      "implementation": "guard",
+      "work_kind": "source reconstruction or finite/formal domain qualification",
+      "source_path": null,
+      "native_size": 0,
+      "diagnostic": null
+    }
+  ]
+}

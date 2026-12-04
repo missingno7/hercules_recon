@@ -1,0 +1,105 @@
+{
+  "family": "eng3_dispatch_primary",
+  "scope": "Finite two-entry count-prefixed dispatch: compare ordered indirect callback targets and (context, actor) arguments, full declared memory at callback boundaries, final memory and cdecl ABI. Vector and callback-table words are fixture-only synthetic inputs; they do not assert production storage extents or runtime contents. Callback targets are original ENG3 entry RVAs intercepted by recording hooks.",
+  "evidence": [
+    "evidence/eng3_counted_dispatch.json"
+  ],
+  "objects": {
+    "0": {
+      "type": "DispatchActor",
+      "name": "context"
+    }
+  },
+  "data_providers": [
+    {
+      "name": "vector_primary",
+      "type": "u32",
+      "count": 4,
+      "rva": "0x40fa0",
+      "initial": {
+        "hex": "020000000000005198000051cccccccc"
+      },
+      "symbols": [
+        "_g_actor_vector_primary"
+      ],
+      "domain": "Fixture-only count=2 vector with two synthetic actor pointers; does not claim production capacity."
+    },
+    {
+      "name": "callback_table",
+      "type": "u32",
+      "count": 2,
+      "rva": "0x33078",
+      "initial": {
+        "hex": "90210110b0210110"
+      },
+      "symbols": [
+        "_g_actor_callbacks"
+      ],
+      "domain": "Fixture-only two-slot callback table targeting original ENG3 entries 0x12190 and 0x121b0; does not claim production table contents or capacity."
+    }
+  ],
+  "regions": [
+    {
+      "name": "actors",
+      "va": "0x51000000",
+      "size": 304,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          151,
+          "u8",
+          0
+        ],
+        [
+          303,
+          "u8",
+          1
+        ]
+      ]
+    }
+  ],
+  "recording_hooks": {
+    "callback_zero": {
+      "rva": "0x12190",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "domain": "Synthetic dispatch input selects original entry RVA 0x12190; record only the target call and its cdecl arguments.",
+      "default": {
+        "eax": 0
+      }
+    },
+    "callback_one": {
+      "rva": "0x121b0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "domain": "Synthetic dispatch input selects original entry RVA 0x121b0; record only the target call and its cdecl arguments.",
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "prototype": {
+    "name": "dispatch_primary",
+    "declaration": "void dispatch_primary(DispatchActor *context)",
+    "return_type": "void",
+    "calling_convention": "cdecl",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "context",
+        "type": "DispatchActor *",
+        "base_type": "DispatchActor",
+        "pointer_depth": 1,
+        "kind": "pointer"
+      }
+    ]
+  }
+}

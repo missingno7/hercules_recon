@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "function_id": "eng3.01010",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "source": "src/eng3/rng_state_01010.c",
+  "source_sha256": "e3e1633cc100be5f547db0d1e50f4e50a5af23783669d8173dea40d6fe12c006",
+  "fixture": "fixture.json",
+  "fixture_sha256": "40eb66c34a6f1108316696ba7c4542a228b8a2d3a670c895132f1ebd8c668873",
+  "contract": "contract.json",
+  "contract_sha256": "7898014f8520861a90928b463f1bb62cbfa3718aec21e6ea26270c98d5f8bcc5",
+  "fixture_only_source_override": "fixture_source.c",
+  "override_sha256": "2816e39eebc27b67ac3bed99ff84be32fd138f9c22668fc8da299bf92b8079b0",
+  "override_scope": "Only two static state declarations become extern for fixture binding to original-address cells; recurrence body unchanged; not production ownership.",
+  "dual_receipt": "dual.json",
+  "dual_receipt_sha256": "5ab13a78b76abce8593e976b638be13e04538bbf676596afde9e4b2e680e365f",
+  "dual_summary": {
+    "passed": 136,
+    "cases_run": 136,
+    "compiler_calls": 2,
+    "compilers": {
+      "vc5": {
+        "passed": 68,
+        "cases_run": 68
+      },
+      "modern-msvc": {
+        "passed": 68,
+        "cases_run": 68
+      }
+    }
+  },
+  "tested_domain": {
+    "state_cells": [
+      {
+        "rva": "0x33070",
+        "initial_u32": 123
+      },
+      {
+        "rva": "0x33074",
+        "initial_u32": 456
+      }
+    ],
+    "limit": "1..0xffffffff; zero excluded because the original unsigned DIV faults",
+    "cases_per_compiler": 68,
+    "observations": "Return and final memory from separately initialized single-call cases."
+  },
+  "limits": "Finite caller domain only; not global state ownership, multi-call sequence, or a universal RNG contract."
+}

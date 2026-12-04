@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "family": "eng3_dispatch_primary",
+  "scope": "Finite two-entry count-prefixed dispatch: compare ordered indirect callback targets and (context, actor) arguments, full declared memory at callback boundaries, final memory and cdecl ABI. Vector and callback-table words are fixture-only synthetic inputs; they do not assert production storage extents or runtime contents. Callback targets are original ENG3 entry RVAs intercepted by recording hooks. Cases include signed nonpositive counts, one selected callback, two callbacks in forward order, and the same two actors with callback indices swapped. The recorded boundary transcript observes target and argument order.",
+  "functions": [
+    "eng3.dispatch_primary"
+  ],
+  "regions": [
+    {
+      "name": "actors",
+      "va": "0x51000000",
+      "size": 304,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          151,
+          "u8",
+          0
+        ],
+        [
+          303,
+          "u8",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "vector_primary",
+      "size": 16,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "020000000000005198000051cccccccc"
+      },
+      "writes": [],
+      "rva": "0x40fa0"
+    },
+    {
+      "name": "callback_table",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "90210110b0210110"
+      },
+      "writes": [],
+      "rva": "0x33078"
+    },
+    {
+      "name": "context",
+      "va": "0x50030000",
+      "size": 152,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e2f4281cd5c63ca4a0ad7767bb6d9bd2a5c5e1bba7624194eefdff3a8e64a5607cd0f9f510bf7ef7942cb81b513fd434d12697a319b8f27b361db91ad9d87ee85e900f8eb3a0b458c76f32d7c24c82753ec77cf5f0d4802dce7a6218abfe033b153ef617166ac4a3208c160850a3a4305089059b8a6f03562bc142596c1c887877a14930e7a3330152b611cc77a5c2d025fd027946b076e3"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_actor_vector_primary": "$vector_primary",
+    "_g_actor_callbacks": "$callback_table"
+  },
+  "stubs": {
+    "callback_zero": {
+      "rva": "0x12190",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "actors",
+        "vector_primary",
+        "callback_table"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "callback_one": {
+      "rva": "0x121b0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "actors",
+        "vector_primary",
+        "callback_table"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "vector_primary",
+        "type": "u32",
+        "count": 4,
+        "rva": "0x40fa0",
+        "initial": {
+          "hex": "020000000000005198000051cccccccc"
+        },
+        "symbols": [
+          "_g_actor_vector_primary"
+        ],
+        "domain": "Fixture-only count=2 vector with two synthetic actor pointers; does not claim production capacity."
+      },
+      {
+        "name": "callback_table",
+        "type": "u32",
+        "count": 2,
+        "rva": "0x33078",
+        "initial": {
+          "hex": "90210110b0210110"
+        },
+        "symbols": [
+          "_g_actor_callbacks"
+        ],
+        "domain": "Fixture-only two-slot callback table targeting original ENG3 entries 0x12190 and 0x121b0; does not claim production table contents or capacity."
+      }
+    ],
+    "recording_hooks": {
+      "callback_zero": {
+        "rva": "0x12190",
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "domain": "Synthetic dispatch input selects original entry RVA 0x12190; record only the target call and its cdecl arguments.",
+        "default": {
+          "eax": 0
+        }
+      },
+      "callback_one": {
+        "rva": "0x121b0",
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "domain": "Synthetic dispatch input selects original entry RVA 0x121b0; record only the target call and its cdecl arguments.",
+        "default": {
+          "eax": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "entry": "eng3.dispatch_primary",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$context"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "zero-count",
+      "writes": {
+        "vector_primary": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            1358954496
+          ],
+          [
+            8,
+            "u32",
+            1358954648
+          ]
+        ],
+        "actors": [
+          [
+            151,
+            "u8",
+            0
+          ],
+          [
+            303,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng3.dispatch_primary",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$context"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "one-entry-callback-one",
+      "writes": {
+        "vector_primary": [
+          [
+            0,
+            "u32",
+            1
+          ],
+          [
+            4,
+            "u32",
+            1358954496
+          ],
+          [
+            8,
+            "u32",
+            1358954648
+          ]
+        ],
+        "actors": [
+          [
+            151,
+            "u8",
+            1
+          ],
+          [
+            303,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng3.dispatch_primary",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$context"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "two-entry-forward",
+      "writes": {
+        "vector_primary": [
+          [
+            0,
+            "u32",
+            2
+          ],
+          [
+            4,
+            "u32",
+            1358954496
+          ],
+          [
+            8,
+            "u32",
+            1358954648
+          ]
+        ],
+        "actors": [
+          [
+            151,
+            "u8",
+            0
+          ],
+          [
+            303,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng3.dispatch_primary",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$context"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "two-entry-reverse",
+      "writes": {
+        "vector_primary": [
+          [
+            0,
+            "u32",
+            2
+          ],
+          [
+            4,
+            "u32",
+            1358954496
+          ],
+          [
+            8,
+            "u32",
+            1358954648
+          ]
+        ],
+        "actors": [
+          [
+            151,
+            "u8",
+            1
+          ],
+          [
+            303,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng3.dispatch_primary",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$context"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "negative-count",
+      "writes": {
+        "vector_primary": [
+          [
+            0,
+            "u32",
+            4294967295
+          ],
+          [
+            4,
+            "u32",
+            1358954496
+          ],
+          [
+            8,
+            "u32",
+            1358954648
+          ]
+        ],
+        "actors": [
+          [
+            151,
+            "u8",
+            0
+          ],
+          [
+            303,
+            "u8",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.dispatch_primary",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74",
+    "prototype": {
+      "id": "eng3.dispatch_primary",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng3/counted_dispatch.c",
+      "symbol": "_dispatch_primary",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x13a0",
+      "size": 64,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void dispatch_primary(DispatchActor *context)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "context",
+          "type": "DispatchActor *",
+          "base_type": "DispatchActor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "DispatchActor",
+            "name": "context",
+            "shape": {
+              "type": "DispatchActor",
+              "declared_size": 152,
+              "accesses": [],
+              "prefix": 0,
+              "size": 152,
+              "basis": [
+                "source/header type"
+              ]
+            },
+            "size": 152,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "context": [
+          {
+            "name": "callback_index_097",
+            "offset": 151,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_actor_vector_primary",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_actor_vector_primary",
+        "offset": 19,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_actor_callbacks",
+        "offset": 43,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_actor_vector_primary",
+        "offset": 48,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/counted_dispatch.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk23\\wt\\work\\cmp1_lane_23\\fixtures\\build\\11ec92d59474f291.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk23\\wt\\src\\eng3\\counted_dispatch.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.11884170002304018,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk23\\wt\\src\\eng3\\counted_dispatch.c": "0e2fee2c8743fa64732af03b99c62f61d86c10cc0b422ef2349d7aff2d55ea74"
+      },
+      "stdout": "counted_dispatch.c\r\n",
+      "stderr": "",
+      "object_sha256": "85e9efeb7258c1e7eb2e29a6140a365f66c72b6fb9128e3aa448c213be3638f5",
+      "object_path": "work\\cmp1_lane_23\\fixtures\\build\\11ec92d59474f291.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_actor_vector_primary",
+        "source": "explicit_contract",
+        "evidence": [
+          "evidence/eng3_counted_dispatch.json"
+        ]
+      },
+      {
+        "symbol": "_g_actor_callbacks",
+        "source": "explicit_contract",
+        "evidence": [
+          "evidence/eng3_counted_dispatch.json"
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "e56539b0917d85cbb658d551d61d149aeedd49a9ac805f3217d5692db7f8faf1",
+      "config/eng3/sources.json": "9047146296bbe3db15a3a8e1ca5189f1787810f1aea2055547d4cc2a1a78725e"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 12,
+      "udt_layouts": 1,
+      "type_stream_sha256": "2782291288a155a61bc2a1fc62232d4b936924238e7317bf20b9d1a3b45d7868"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "DispatchActor",
+          "declared_size": 152,
+          "accesses": [],
+          "prefix": 0,
+          "size": 152,
+          "basis": [
+            "source/header type"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3545293000061065,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "evidence/eng3_counted_dispatch.json"
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "base": "16598691c7ba01a6293b3e8793298bc31bd6f400",
+  "target": "assets/pc/HERCULES/ENG3.DLL",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "rva": "0xdc20",
+  "source": "src/eng3/pending_group_dc20.c",
+  "source_sha256": "c744043ada16cf6c8b601f74aa9ca0fe2bffd7b08761d7cbc24ab76dd7b95686",
+  "classification": "VERIFIED_BEHAVIOURAL",
+  "classification_counts": {
+    "STRICT": 0,
+    "VERIFIED_BEHAVIOURAL": 1,
+    "PROVISIONAL": 0,
+    "DISCREPANT": 0,
+    "UNSUPPORTED": 0
+  },
+  "boundary": "RET0xe018 plus seven NOPs to0xe01f; full1024-byte native extent.",
+  "byte_diagnostic": {
+    "native_size": 1024,
+    "compiled_size": 1024,
+    "family": "scheduling",
+    "classes": {
+      "different mnemonic/opcode": 2,
+      "identical": 237,
+      "immediate only": 2,
+      "register only": 12,
+      "relocation-operand only": 25
+    },
+    "scope": "Fresh VC5/O2 funcdiff --frame --full; no strict acceptance. PUSH0x4002 is scheduled across the RNG calls; full caller stack arguments and observable effects are equal. A1 versus8B global loads and register substitutions are not logic changes."
+  },
+  "fixture": "evidence/e3g_dc20_fixture.json",
+  "fixture_sha256": "f0ba2f12a7ae02617cea8f7de6abe0127d9589271bbef30cbf868cd3edf76abc",
+  "observability": "Ordered external call targets/arguments, complete declared memory SHA256 at every external call boundary, final memory and nonvolatile/cdecl ABI. No raw intra-function store-order comparison. Vector scratch is an output parameter; compiler GS check is scaffolding.",
+  "verification": {
+    "vc5": {
+      "cases": 93,
+      "passed": 93,
+      "receipt": "inputs/receipts/vc5.json",
+      "receipt_sha256": "57ce94988b9abeca85a53fd1da890813d4bf6962e069d4dd232020dd0e870098",
+      "compiler": "msvc5_rtm"
+    },
+    "modern-msvc": {
+      "cases": 93,
+      "passed": 93,
+      "receipt": "inputs/receipts/modern-msvc.json",
+      "receipt_sha256": "609a66ef918bc79060503e7c9d9d16b6a1665b28f76a3da808487cc2906182d3",
+      "compiler": {
+        "kind": "modern-msvc-x86",
+        "version": "19.44.35225.0",
+        "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+        "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+        "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+        "tools_sha256": {
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+        },
+        "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+      }
+    }
+  },
+  "review": [
+    "Count-prefixed pointer tail uses explicit4-byte offsets; captured group pointer, signed count reload and one-based fourth-member gates. No dynamic capacity inferred.",
+    "The host sine pointer is read through the copied interface at0x407b4, not defined or initialized by this unit. Original signedWORD lookup, multiply48, SAR12 and WORD assignment precede the sound gates.",
+    "After callbacks, reload angle/cc for the second sound gate; preserve clear-before6096/6097 versus clear-after6098/6099.",
+    "Fall delta is added at0xdd7b, unlike the mirrored0xe2f0 neighbour. SignedDWORD velocity comparison/increment, lowWORD arithmetic and helper-result state20 are retained.",
+    "Both direct vector calls retain argument order(child,live_focus,output). Exact signed collision thresholds, profile/mode gates, focus reload and post-call child reads are preserved.",
+    "Native0xdede..0xdf02 orders Z RNG, liveZ read, Y RNG, liveY andX reads, then actor creation. Explicit temporaries reproduce that order under both compilers.",
+    "Indirect callbacks are original table reads: host+0xb0 after kind creation and middle-actions+0x10 after each successful middle creation. No target value or implementation is invented.",
+    "Eight original burst attempts, per-success init and third RNG, signedSAR1 and quadrant colours; untouched padding remains untouched. Cleanup always checks(owner,0x100), then releases the captured group and removes owner.",
+    "Original handler pointer at0x364e0 is a void one-actor NAS callback; original callers consume no declared return. See focused native caller windows in delivery."
+  ],
+  "runtime": [
+    {
+      "level": 2,
+      "ticks": 3000,
+      "exit": "0x00000000",
+      "stop": null,
+      "reference": "D:\\Prog\\hercules_recon\\work\\campaign_s\\hand2\\wt\\work\\hand2\\level2\\tick_hashes1.json",
+      "reference_sha256": "1ee331f94d1a61002cc50a0c1dd211be92c9006de8dc3b19913275cc6b005b28",
+      "reference_ticks": 1851,
+      "compared": 1851,
+      "first_mismatch": null,
+      "full_reference_tape_equal": false,
+      "texture_first_difference": 1701,
+      "source_modules_verified": true
+    },
+    {
+      "level": 8,
+      "ticks": 3000,
+      "exit": "0x00000000",
+      "stop": null,
+      "reference": "D:\\Prog\\hercules_recon\\work\\campaign_s\\hand2\\wt\\work\\hand2\\level8\\tick_hashes1.json",
+      "reference_sha256": "ef833b379b19650b102c6dcc61935681501b9497717543a209221d5cc793e3b9",
+      "reference_ticks": 3000,
+      "compared": 3000,
+      "first_mismatch": null,
+      "full_reference_tape_equal": true,
+      "texture_first_difference": 1809,
+      "source_modules_verified": true
+    },
+    {
+      "level": 10,
+      "ticks": 3000,
+      "exit": "0x00000000",
+      "stop": null,
+      "reference": "D:\\Prog\\hercules_recon\\work\\campaign_s\\hand2\\wt\\work\\hand2\\level10\\tick_hashes1.json",
+      "reference_sha256": "5e81d9dd3009944a2442709e23c1604132a0c05929e38a6f540d24a3fbdb9e08",
+      "reference_ticks": 3000,
+      "compared": 3000,
+      "first_mismatch": null,
+      "full_reference_tape_equal": true,
+      "texture_first_difference": 1740,
+      "source_modules_verified": true
+    }
+  ],
+  "limits": "Finite synthetic domains and explicit service responses verify caller effects, not callee semantics or production resource extents. Runtime uses source-built modules only. No original-game A/B certificate or acceptance row is claimed.",
+  "workspace": {
+    "step0": "Blocked in the registered worktree by index.lock permissions outside writable root. All28 prior delivered files are byte-identical to main; actual checkout command was attempted and failed. All new code/testing uses the same existing scratch clone checked out at current main.",
+    "registered_head": "ac0978965293c92e9dd2cf9372992f6f79de2790",
+    "tested_head": "16598691c7ba01a6293b3e8793298bc31bd6f400"
+  },
+  "texture_note": "Whole-map FNV differs from hand2 while complete state tapes and all available sampled frame hashes match. Prior e3g/hand2 resource-tail diagnosis is retained; this run does not repeat the byte-level observer. No clearing was added."
+}
