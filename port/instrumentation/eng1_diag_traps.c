@@ -30,6 +30,10 @@ static const struct Gap {
 #define GAP_COUNT 0U
 #define eng1_gap_data_begin ((unsigned char *)0)
 #define eng1_gap_data_end ((unsigned char *)0)
+#elif defined(HERCULES_ENG1_GAPS_EMPTY)
+/* The audited link resolved every symbol; eng1_gaps.inc holds only the sentinel row. */
+#define GAP_COUNT 0U
+extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];
 #else
 #define GAP_COUNT (sizeof(gaps) / sizeof(*gaps))
 extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];

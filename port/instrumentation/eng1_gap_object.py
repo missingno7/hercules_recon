@@ -79,6 +79,8 @@ def link_names(log):
             raise ValueError(f"unsupported linker spelling {name!r}")
         names.add(name)
     counts = re.findall(r"LNK1120: (\d+) unresolved externals?", text)
+    if not names and not counts and "error LNK" not in text and re.search(r"link_audit\.vcxproj -> .*\.dll", text):
+        return []  # the audited link succeeded: no unresolved symbol remains
     if not counts or len(names) != int(counts[-1]) or "error LNK2005" in text:
         raise ValueError("expected one complete, duplicate-free diagnostic link failure")
     return sorted(names)
@@ -132,6 +134,8 @@ def main(args):
     asm = args.output / "eng1_gaps.s"
     asm.write_text("\n".join(code + data) + "\n", encoding="ascii")
     subprocess.run([args.assembler, "--32", "-o", args.output / "eng1_gaps.obj", asm], check=True)
+    if not c_rows:  # C needs a nonempty initializer; the macro makes GAP_COUNT exclude the sentinel
+        c_rows = ["#define HERCULES_ENG1_GAPS_EMPTY 1", "{NULL, 0, false}"]
     (args.output / "eng1_gaps.inc").write_text("\n".join(c_rows) + "\n", encoding="ascii")
     (args.output / "eng1_gap_inventory.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="ascii")
 
