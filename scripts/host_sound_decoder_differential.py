@@ -10,10 +10,15 @@ import sys
 from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'scripts/match.py').is_file())
+from legacy_replay import add_compiler_arguments, dispatch_both, ReplayToolchain
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_sound_decoder_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
+add_compiler_arguments(parser)
 args = parser.parse_args()
+replay_status = dispatch_both(args, 'sound_decoder_differential.json')
+if replay_status is not None:
+    raise SystemExit(replay_status)
 OUT = args.output.resolve()
 assert OUT.is_relative_to((ROOT/'work').resolve())
 OUT.mkdir(parents=True,exist_ok=True)
@@ -25,6 +30,8 @@ from coff import COFF
 import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+compiler = ReplayToolchain(args.compiler, OUT/'compiler')
+compile_source = compiler.compile_source
 
 ORACLE = args.native_exe.resolve()
 SOURCE = ROOT/'src/pc/host_sound_decoder.c'
@@ -56,13 +63,10 @@ __declspec(dllexport) void anchor(void) { host_sound_decode_2410(0,0,0,0); }
         receipts.append(dict(source=str(p),source_sha256=sha(p),command=command,
                              object=str(obj),object_sha256=sha(obj)))
     dll, mp = OUT/'fixture.dll', OUT/'fixture.map'
-    command = [str(DEFAULT_TOOLCHAIN/'bin/link.exe'), '/nologo', '/DLL', '/NOENTRY',
+    command = [str(compiler.linker), '/nologo', '/DLL', '/NOENTRY',
                '/NODEFAULTLIB', '/INCREMENTAL:NO', '/OPT:REF', '/OPT:NOICF',
                '/OUT:'+str(dll), '/MAP:'+str(mp), *map(str,objects)]
-    env = os.environ.copy()
-    for k in ['CL','_CL_','LINK','_LINK_']:
-        env.pop(k,None)
-    env['PATH'] = str(DEFAULT_TOOLCHAIN/'bin')+os.pathsep+env.get('PATH','')
+    env = compiler.environment()
     process = subprocess.run(command,env=env,capture_output=True,text=True)
     (OUT/'link.log').write_bytes((process.stdout+process.stderr).encode())
     assert process.returncode == 0, process.stdout+process.stderr
@@ -87,7 +91,7 @@ __declspec(dllexport) void anchor(void) { host_sound_decode_2410(0,0,0,0); }
     assert pins=={p:sha(Path(p)) for p in pins}
     return dict(inputs=pins,compiles=receipts,dll=str(dll),dll_sha256=sha(dll),
                 map_sha256=sha(mp),link_command=command,symbols=symbols,
-                raw=raw,diagnostic=diagnostic,data=data)
+                raw=raw,diagnostic=diagnostic,data=data,toolchain=compiler.receipt())
 
 
 def execute(kind,build,scenario):

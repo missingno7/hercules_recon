@@ -467,3 +467,89 @@ the accepted workflow. Preserve every earlier raw match in the relevant
 regression gate.
 
 See [matching proof rules](matching.md) and the repository [contract](../AGENTS.md).
+
+## Finite fixture scaffolding and compiler replay
+
+Start with a falsifiable observation (return, write, or ordered external call),
+then declare its finite domain. `scripts/fixture_gen.py --contract` and
+`scripts/differential.py` share the same schema-1 expansion. For example, a
+contract may contain:
+
+```json
+{
+  "data_providers": [{
+    "name": "configuration_prefix", "rva": "0x71370",
+    "type": "u32", "count": 4,
+    "symbols": ["_g_configuration_dword_71370"],
+    "initial": {"seed": 19},
+    "domain": "four synthetic writable DWORD cells; no capacity claim"
+  }],
+  "recording_hooks": {
+    "external_allocate": {
+      "rva": "0x1234", "symbols": ["_external_allocate"],
+      "args": ["u32", "u32"], "pop": 0,
+      "domain": "one modeled allocation result; independent callee excluded",
+      "seeded_returns": {
+        "seed": 23, "type": "u32", "count": 1,
+        "choices": [0, 1342181376]
+      }
+    }
+  }
+}
+```
+
+The callee RVA above is illustrative: replace it with independently verified
+native call-target evidence and specify the observed ABI/cleanup. Hooks record
+ordered target/arguments and before/after SHA-256 digests of all declared regions
+by default. Use `observe` to restrict the boundary domain. `responses` (including
+register outputs and writes) can replace `seeded_returns`. Returns are finite
+and exhaustible; there is no implicit successful fallback. Pointer returns must
+name declared writable backing; an integer seed does not establish a pointer
+contract. Unresolved ABI, pointer shapes and aliases remain explicit obligations.
+
+Data providers expand to ordinary writable regions and exact COFF bindings.
+`type` is `u8`, `u16`, or `u32`; `count` defines only the tested prefix. `initial`
+accepts deterministic `seed`, explicit `hex`/`fill`, or `pe_rva` for bytes from the
+hash-verified original section image (including mapped zero-fill). `writes` uses
+existing `[offset, type, value]` entries. Bind aliases to an existing region with
+`bindings` rather than overlapping providers. Native RVAs and seeded domains
+are fixture scaffolding, never recovered data ownership, identity or capacity.
+Both declarations and the resolved regions/hashes appear in receipts.
+
+```powershell
+python scripts/fixture_gen.py <recovery-id> --contract work/lane/contract.json --output work/lane/fixture.json
+python scripts/differential.py <family-or-id> work/lane/fixture.json --compiler both --original-root D:/Prog/hercules_recon --output work/lane/both.json
+```
+
+`both` freshly compiles unchanged canonical source with the row's recorded VC5
+recipe, then pinned x86 MSVC 19.44.35225.0, sequentially, and independently
+compares each with the original under Unicorn. It retains both results and
+failed compiler attempts. Modern fixtures add `/GS-` and
+`/D_NO_CRT_STDIO_INLINE`; production settings are untouched. Worktrees whose
+assets are junctions should pass the actual original root explicitly.
+
+Migrated legacy runners expose `--compiler vc5|modern|both` and keep their
+existing scenarios/observations. The shared `scripts/legacy_replay.py` supplies
+compiler/linker selection, isolated outputs, input pins and a combined receipt;
+raw matching diagnostics remain VC5-only diagnostics. For example:
+
+```powershell
+python scripts/host_sound_decoder_differential.py --compiler both --output work/lane/decoder
+python scripts/actor_pool_allocators_replay.py --compiler both --pool normal --max-cases 12 --output work/lane/allocator
+```
+
+The original allocator/factory differential scripts are hash-pinned independent
+reference evidence for accepted rows. Keep their bytes intact and use
+`actor_pool_allocators_replay.py` / `coordinate_factories_replay.py` for current
+fixtures. These companions consume the same shared helper and game source.
+
+Legacy runners must opt into that helper; do not assume every old runner is
+migrated. In particular, native-DLL runners still require the original host
+execution gate and must not be used by unattended packet lanes. The archive
+provider lookup accepts the retained historical `calibration/archive_storage.c`
+evidence key without rewriting evidence.
+
+Before packaging, run every test module importing or naming each changed script
+and each changed `tests/test_*.py`, as selected by
+`work/campaign_s/affected_tests.py`. Keep finite receipts and commands with the
+handoff; differential equality does not change `recovery.json` acceptance.

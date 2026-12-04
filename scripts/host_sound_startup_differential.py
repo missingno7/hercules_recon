@@ -11,10 +11,14 @@ from decimal import Decimal,localcontext
 from pathlib import Path
 
 ROOT=next(p for p in Path(__file__).resolve().parents if (p/'scripts/match.py').is_file())
+from legacy_replay import add_compiler_arguments, dispatch_both, ReplayToolchain
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_sound_startup_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
+add_compiler_arguments(parser)
 args=parser.parse_args()
+replay_status=dispatch_both(args,'sound_startup_differential.json')
+if replay_status is not None:raise SystemExit(replay_status)
 OUT=args.output.resolve()
 assert OUT.is_relative_to((ROOT/'work').resolve())
 OUT.mkdir(parents=True,exist_ok=True)
@@ -26,6 +30,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+compiler=ReplayToolchain(args.compiler,OUT/'compiler');compile_source=compiler.compile_source
 
 ORACLE=args.native_exe.resolve()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -107,12 +112,10 @@ __declspec(dllexport) void anchor(void) { host_service_fdf0(); host_sound_primar
                     assert sym['name']not in definitions
                     definitions[sym['name']]=(obj,co.function(sym['name'])['size'])
     dll,mp=OUT/'fixture.dll',OUT/'fixture.map'
-    command=[str(DEFAULT_TOOLCHAIN/'bin/link.exe'),'/nologo','/DLL','/NOENTRY',
+    command=[str(compiler.linker),'/nologo','/DLL','/NOENTRY',
              '/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:REF','/OPT:NOICF',
              '/OUT:'+str(dll),'/MAP:'+str(mp),*map(str,objects),*map(str,libraries)]
-    env=os.environ.copy()
-    for key in ['CL','_CL_','LINK','_LINK_']:env.pop(key,None)
-    env['PATH']=str(DEFAULT_TOOLCHAIN/'bin')+os.pathsep+env.get('PATH','')
+    env=compiler.environment()
     process=subprocess.run(command,env=env,capture_output=True,text=True)
     (OUT/'link.log').write_bytes((process.stdout+process.stderr).encode());assert process.returncode==0,process.stdout+process.stderr
     regex=re.compile(r'^\s*[\da-fA-F]{4}:[\da-fA-F]{8}\s+(\S+)\s+([\da-fA-F]{8})')
@@ -135,7 +138,7 @@ __declspec(dllexport) void anchor(void) { host_service_fdf0(); host_sound_primar
         assert rva>=sec.VirtualAddress+sec.SizeOfRawData and value==bytes(width),role
         data.append(dict(role=role,symbol=name,rva=hex(rva),bytes=width,provider=str(provider),kind=kind,native_virtual_zero=True))
     assert pins=={p:sha(Path(p))for p in pins}
-    return dict(inputs=pins,compiles=compiles,measurements=measurements,data=data,symbols=symbols,
+    return dict(inputs=pins,toolchain=compiler.receipt(),compiles=compiles,measurements=measurements,data=data,symbols=symbols,
                 dll=str(dll),dll_sha256=sha(dll),map_sha256=sha(mp),link_command=command,
                 conversion=dict(member=602,member_sha256=sha(memberpath),bytes=39,raw_native_equal=True,
                                 raw_linked_equal=True,code_sha256=hashlib.sha256(code['data']).hexdigest()))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from hashlib import file_digest as stream_digest
 import json
@@ -23,6 +24,7 @@ ORACLE_UTILS = ROOT / "renderer_contract/tests"
 UNICORN_DEPS = Path(r"C:\tools\hercules\renderer-oracle-python")
 sys.path[:0] = [str(ROOT / "scripts"), str(ORACLE_UTILS), str(UNICORN_DEPS)]
 from coff import COFF
+from fixture_scaffolding import expand as expand_scaffolding
 from match import DEFAULT_TOOLCHAIN, compile_inputs, digest, verify_toolchain
 from oracle_common import verify_runtime, write_receipt
 from pe import PE
@@ -40,6 +42,13 @@ ENTRY_REGS = {**NONVOLATILE, "eax": 0, "ecx": 0, "edx": 0, "eflags": 0x202}
 WIDTHS = {"u8": 1, "u16": 2, "u32": 4}
 MAX_REGION_BYTES = 1 << 20
 MAX_OBSERVED_BYTES = 4 << 20
+COMPILE_ATTEMPTS = ContextVar("fixture_compile_attempts", default=None)
+
+
+def note_compile(command):
+    attempts = COMPILE_ATTEMPTS.get()
+    if attempts is not None:
+        attempts.append({"command": command})
 
 
 def require(condition, message):
@@ -102,7 +111,8 @@ def modern_toolchain(pins):
 def modern_object(source, canonical, obj, pins):
     # Match the port/audit /O2 language and include context; never inherit CL/_CL_.
     vc = MODERN_CL.parents[3]
-    flags = ["/nologo", "/c", "/O2", "/Gy", "/TP" if canonical.suffix == ".cpp" else "/TC"]
+    flags = ["/nologo", "/c", "/O2", "/Gy", "/GS-", "/D_NO_CRT_STDIO_INLINE",
+             "/TP" if canonical.suffix == ".cpp" else "/TC"]
     if canonical.suffix == ".cpp":
         flags.append("/std:c++17")
     if canonical.is_relative_to(ROOT / "src/title"):
@@ -114,6 +124,7 @@ def modern_object(source, canonical, obj, pins):
         flags.append("/I" + str(directory))
     deps = obj.with_suffix(".deps.json")
     command = [str(MODERN_CL), *flags, "/sourceDependencies", str(deps), "/Fo" + str(obj), str(source)]
+    note_compile(command)
     env = os.environ.copy()
     for name in ("CL", "_CL_", "INCLUDE", "LIB"):
         env.pop(name, None)
@@ -462,6 +473,7 @@ def compile_object(source, flags, obj, toolchain_id):
                INCLUDE=str(toolchain / "include"), LIB=str(toolchain / "lib"))
     command = [str(toolchain / "bin/cl.exe"), "/nologo", "/c", "/Gy", *flags,
                "/Fo" + str(obj), str(source)]
+    note_compile(command)
     start = datetime.now(timezone.utc)
     tick = time.perf_counter()
     result = None
@@ -754,6 +766,8 @@ def execute(image, base, native, code, entries, helpers, stubs, regions, initial
             observed_arguments[index] = {"stack_scratch_bytes": extent}
             scratch_addresses.append({"call_index": len(trace), "argument": index, "va": pointer, "size": extent})
         record = {"callee": name, "stubbed": synthetic, "arguments": observed_arguments}
+        if "recording_target" in policy:
+            record["target"] = policy["recording_target"]
         # Declared input scratch is caller-visible data. Output-only scratch
         # has no defined incoming contents and remains covered by responses.
         inputs = policy.get("stack_scratch_inputs", [])
@@ -931,9 +945,33 @@ def first_difference(original, candidate, left, right, regions):
 
 
 def run(selector, fixture, scratch, original_root, compiler="vc5", override_items=()):
+    if compiler == "both":
+        reports = {}
+        for mode in ("vc5", "modern-msvc"):
+            child = scratch / mode
+            child.mkdir(parents=True, exist_ok=True)
+            attempts = []
+            token = COMPILE_ATTEMPTS.set(attempts)
+            try:
+                reports[mode] = run(selector, fixture, child, original_root, mode, override_items)
+            except (ValueError, KeyError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+                reports[mode] = {"error": str(error), "first_divergence": {"kind": "build_or_fixture_error"},
+                                 "passed": 0, "cases_run": 0}
+            finally:
+                COMPILE_ATTEMPTS.reset(token)
+            reports[mode]["compile_attempts"] = attempts
+            reports[mode]["compiler_calls"] = len(attempts)
+        return {"schema": 1, "kind": "dual_compiler_bounded_function_differential",
+                "selector": selector, "compilers": reports,
+                "compiler_calls": sum(r.get("compiler_calls", 0) for r in reports.values()),
+                "passed": sum(r["passed"] for r in reports.values()),
+                "cases_run": sum(r["cases_run"] for r in reports.values()),
+                "first_divergence": next(({"compiler": mode, **r["first_divergence"]}
+                                          for mode, r in reports.items() if r["first_divergence"]), None),
+                "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only."}
     recovery = ROOT / "recovery.json"
     recovery_bytes, fixture_bytes = recovery.read_bytes(), fixture.read_bytes()
-    spec = json.loads(fixture_bytes)
+    spec = expand_scaffolding(json.loads(fixture_bytes))
     require(spec["schema"] == 1, "Unsupported fixture schema")
     ids = list(spec["functions"])
     require(ids and len(ids) == len(set(ids)) <= 64, "Fixture needs 1..64 distinct function IDs")
@@ -960,7 +998,7 @@ def run(selector, fixture, scratch, original_root, compiler="vc5", override_item
         entries[row["id"]] = (pe.image_base + rva, size)
     runtime = verify_runtime(ux, UNICORN_DEPS)
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=10).strip()
-    support = ["scripts/coff.py", "scripts/env.py", "scripts/match.py", "scripts/pe.py",
+    support = ["scripts/coff.py", "scripts/env.py", "scripts/match.py", "scripts/pe.py", "scripts/fixture_scaffolding.py",
                "renderer_contract/tests/oracle_common.py", "toolchains/manifest.json"]
     pins = {ROOT / path: file_digest(ROOT / path) for path in support}
     pins.update({recovery: digest(recovery_bytes), fixture: digest(fixture_bytes),
@@ -979,12 +1017,16 @@ def run(selector, fixture, scratch, original_root, compiler="vc5", override_item
         require(any(inside(address, 1, r["va"], r["size"]) for r in regions.values()),
                 f"{symbol}: data binding is outside declared regions")
     for name, policy in spec.get("stubs", {}).items():
+        if policy.get("recording_observe_all"):
+            policy["observe"] = list(regions)
         if compiler == "modern-msvc" and policy.get("compiler_runtime") == "msvc_memset":
             require(file_digest(MSVC_MEMSET_CONTRACT) == MSVC_MEMSET_CONTRACT_SHA256,
                     "Installed i386 CRT memset contract changed")
             pins[MSVC_MEMSET_CONTRACT] = MSVC_MEMSET_CONTRACT_SHA256
         require(("va" in policy) != ("rva" in policy), f"{name}: specify one stub address")
         address = pe.image_base + integer(policy["rva"]) if "rva" in policy else integer(policy["va"])
+        if name in spec.get("fixture_scaffolding", {}).get("recording_hooks", {}):
+            policy["recording_target"] = address
         require(0 < address < 0xffffffff and address not in stubs
                 and not inside(address, 1, STACK, STACK_SIZE), f"{name}: invalid stub address")
         require(not any(inside(address, 1, r["va"], r["size"]) for r in regions.values()),
@@ -1115,6 +1157,7 @@ def run(selector, fixture, scratch, original_root, compiler="vc5", override_item
         "regions": {name: {k: v for k, v in row.items() if k != "data"} for name, row in regions.items()},
         "entry_defaults": {"registers": ENTRY_REGS, "stack_va": STACK, "stack_size": STACK_SIZE,
                            "esp": SP, "return_sentinel": STOP, "stack_fill": 0},
+        "fixture_scaffolding": spec.get("fixture_scaffolding", {}),
         "bindings": bindings, "stubs": {name: policy | {"resolved_va": va}
                                          for va, (name, policy) in stubs.items()}, "trace_helpers": helpers,
         "constants": constants, "random_cases": spec.get("random_cases", []), "instruction_limit": limit,
@@ -1130,7 +1173,7 @@ def main():
     parser.add_argument("fixture", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="JSON receipt under work/")
     parser.add_argument("--original-root", type=Path, default=ROOT)
-    parser.add_argument("--compiler", choices=("vc5", "modern-msvc", "modern-mingw"), default="vc5")
+    parser.add_argument("--compiler", choices=("vc5", "modern-msvc", "modern-mingw", "both"), default="vc5")
     parser.add_argument("--source-override", action="append", default=[], metavar="CANONICAL=WORK_FILE",
                         help="Compile a work/ unit in the canonical include context; both inputs are pinned")
     args = parser.parse_args()

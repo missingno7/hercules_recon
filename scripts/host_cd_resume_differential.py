@@ -10,10 +10,16 @@ from pe import PE
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from legacy_replay import add_compiler_arguments, dispatch_both, ReplayToolchain
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_cd_resume_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
-args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
+add_compiler_arguments(parser)
+args=parser.parse_args()
+replay_status=dispatch_both(args,'host_cd_resume_differential.json')
+if replay_status is not None:raise SystemExit(replay_status)
+OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
+compiler=ReplayToolchain(args.compiler,OUT/'compiler');compile_source=compiler.compile_source
 SOURCE=ROOT/'src/pc/host_cd_resume.c';ORACLE=args.native_exe.resolve()
 ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
@@ -74,10 +80,8 @@ __declspec(dllexport) void __cdecl timer_fixture_anchor(void) { host_timing_serv
         for s in co.symbols.values():
             if s['storage']==2 and s['section']>0 and s['type']&0x20:
                 assert s['name']not in defs;defs[s['name']]=(obj,co.function(s['name'])['size'])
-    dll=OUT/'fixture.dll';mp=OUT/'fixture.map';env=os.environ.copy()
-    for k in ['CL','_CL_','LINK','_LINK_']:env.pop(k,None)
-    env['PATH']=str(DEFAULT_TOOLCHAIN/'bin')+os.pathsep+env.get('PATH','')
-    cmd=[str(DEFAULT_TOOLCHAIN/'bin/link.exe'),'/nologo','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:REF','/OPT:NOICF','/OUT:'+str(dll),'/MAP:'+str(mp),*map(str,objects),*map(str,libraries)]
+    dll=OUT/'fixture.dll';mp=OUT/'fixture.map';env=compiler.environment()
+    cmd=[str(compiler.linker),'/nologo','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:REF','/OPT:NOICF','/OUT:'+str(dll),'/MAP:'+str(mp),*map(str,objects),*map(str,libraries)]
     p=subprocess.run(cmd,cwd=OUT,env=env,capture_output=True,text=True);(OUT/'link.log').write_bytes((p.stdout+p.stderr).encode())
     if p.returncode:
         (OUT/'failed_link.json').write_bytes((json.dumps(dict(inputs=pins,compiles=compiles,command=cmd,returncode=p.returncode,output=p.stdout+p.stderr),indent=2)+'\n').encode())
@@ -85,7 +89,7 @@ __declspec(dllexport) void __cdecl timer_fixture_anchor(void) { host_timing_serv
     symbols=maps(mp);comparisons=[]
     for role,(symbol,rva,width)in PROFILE.items():
         obj,size=defs[symbol];raw=compare(obj,symbol,ORACLE,rva,width);diagnostic=masked_compare(obj,symbol,ORACLE,rva,width)
-        if role not in ['play','resume']:assert diagnostic['masked_equal']
+        if args.compiler=='vc5' and role not in ['play','resume']:assert diagnostic['masked_equal']
         comparisons.append(dict(role=role,symbol=symbol,source_size=size,native_size=width,raw=raw,diagnostic=diagnostic))
     needed=[r[0]for r in PROFILE.values()]+CELLS+['_g_registry_config','_g_exe_91c46c','_sprintf','__stricmp'];assert all(s in symbols for s in needed)
     native=pefile.PE(str(ORACLE));data=[]
@@ -105,7 +109,7 @@ __declspec(dllexport) void __cdecl timer_fixture_anchor(void) { host_timing_serv
         else:assert actual==native.get_data(rva,width);backing='initialized'
         data.append(dict(symbol=symbol,owner=str(Path(receipt['source']).relative_to(ROOT)),rva=hex(rva),bytes=width,coff_kind=kind,native_backing=backing))
     assert pins=={p:sha(Path(p))for p in pins}
-    return dict(inputs=pins,toolchain=tool,compiles=compiles,link_command=cmd,dll=str(dll),dll_sha256=sha(dll),map_sha256=sha(mp),symbols=symbols,comparisons=comparisons,data=data,crt_contracts=contracts)
+    return dict(inputs=pins,toolchain=compiler.receipt(),historical_toolchain=tool,compiles=compiles,link_command=cmd,dll=str(dll),dll_sha256=sha(dll),map_sha256=sha(mp),symbols=symbols,comparisons=comparisons,data=data,crt_contracts=contracts)
 
 class Protocol:
     """Scripted OS/CRT effects shared by emulator and independent state reference."""

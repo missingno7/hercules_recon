@@ -28,6 +28,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "recovery.json")
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from coff import COFF
+from fixture_scaffolding import expand as expand_scaffolding
 from cv4_sizes import C11 as CV_C11, data_sizes as cv_data_sizes, numeric as cv_numeric
 from cv4_sizes import records as cv_records, type_sizes as cv_type_sizes
 from env import ROOT as SCRIPT_ROOT
@@ -1475,9 +1476,13 @@ def _contract_stub(contract: dict, symbol: str):
     if symbol in stubs:
         return symbol, copy.deepcopy(stubs[symbol])
     bare = symbol.lstrip("_")
-    for key, policy in stubs.items():
-        if key.lstrip("_") == bare:
-            return key, copy.deepcopy(policy)
+    matches = [(key, policy) for key, policy in stubs.items()
+               if key.lstrip("_") == bare or symbol in policy.get("symbols", [])]
+    if len(matches) > 1:
+        raise FixtureError(f"Ambiguous fixture callee binding: {symbol}")
+    if matches:
+        key, policy = matches[0]
+        return key, copy.deepcopy(policy)
     return None, None
 
 
@@ -2146,7 +2151,7 @@ def generate_fixture(recovery_id: str, contract: dict | None = None, *, random_c
                     seed: int = 0xA8F17, compile_relocations: bool = True,
                     scratch: Path | None = None, rows: list[dict] | None = None) -> dict:
     """Create a schema-1 fixture plus explicit unknown_contract obligations."""
-    contract = copy.deepcopy(contract or {})
+    contract = expand_scaffolding(contract or {})
     all_rows = rows if rows is not None else _read_recovery()
     row = _find_row(recovery_id, all_rows)
     source = (ROOT / row["source"]).resolve()
@@ -2305,6 +2310,7 @@ def generate_fixture(recovery_id: str, contract: dict | None = None, *, random_c
             "Results do not prove universal equivalence or source identity.",
         ),
         "functions": [recovery_id], "regions": regions, "bindings": bindings, "stubs": stubs,
+        "fixture_scaffolding": copy.deepcopy(contract.get("fixture_scaffolding", {})),
         "cases": cases, "random_cases": random_groups, "unknown_contract": unknown,
         "_fixture_gen": {
             "generator": "scripts/fixture_gen.py", "generator_sha256": digest(Path(__file__).read_bytes()),

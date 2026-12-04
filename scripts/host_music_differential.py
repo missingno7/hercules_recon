@@ -64,7 +64,7 @@ def build(source,data,out):
  paths=verify_data(args.paths_source.resolve(),args.paths_definition.resolve(),ORACLE,out/'paths');watched.update(Path(p)for p in paths['inputs'])
  watched.update([ARCHIVE,Path(archive_pipeline.__file__),ROOT/'evidence/archive_storage_closure_2026_10_11.json'])
  for p in files:watched.update(context_files(p))
- for name in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py']:watched.add(ROOT/'scripts'/name)
+ for name in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','legacy_replay.py']:watched.add(ROOT/'scripts'/name)
  pins={str(p):sha(p)for p in watched};compiles=[];coffs=[];measurements=[];native=PE(ORACLE)
  for p in files:
   obj,cmd=compile_source(p,['/O2']);coffs.append(COFF(obj));compiles.append(dict(source=str(p),source_sha256=sha(p),object=str(obj),object_sha256=sha(obj),command=cmd))
