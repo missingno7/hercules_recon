@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "family": "host_pad_shim",
+  "scope": "Host pad input shim 0x41a0 on synthetic 16-byte receive packets and shared context prefixes. The two already-matched RNG routines act as controls with real paired execution: state DWORDs, nonzero bounded draws, and the zero-bound bypass. No device, imported service or native initialization is used.",
+  "functions": [
+    "exe.host_041a0",
+    "exe.host_04260",
+    "exe.host_04280"
+  ],
+  "regions": [
+    {
+      "name": "interface_prefix",
+      "rva": "0x361b8",
+      "size": 8,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x361b8"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          "$context_head"
+        ]
+      ]
+    },
+    {
+      "name": "context_head",
+      "va": "0x61001000",
+      "size": 72,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": []
+    },
+    {
+      "name": "rng",
+      "va": "0x61001048",
+      "size": 8,
+      "kind": "rng",
+      "writable": true,
+      "initial": {
+        "hex": "7b000000c8010000"
+      },
+      "writes": [],
+      "trace_writes": true
+    },
+    {
+      "name": "context_tail",
+      "va": "0x61001050",
+      "size": 48,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": []
+    },
+    {
+      "name": "pad_packet",
+      "rva": "0x7a2a40",
+      "size": 16,
+      "kind": "buffer",
+      "writable": false,
+      "initial": {
+        "fill": "0xa5"
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_host_engine_interface": "$interface_prefix",
+    "_g_host_setup_input_buffer1_7a2a40": "$pad_packet"
+  },
+  "trace_helpers": {
+    "exe.host_04280": {
+      "args": [],
+      "observe": [
+        "rng"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "valid_first_press",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 0,
+        "type": 65,
+        "packet": 65407,
+        "previous": 0
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "held_and_new",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 0,
+        "type": 79,
+        "packet": 65295,
+        "previous": 128
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "all_released",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 0,
+        "type": 64,
+        "packet": 65535,
+        "previous": 65535
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unplugged_before_type",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 255,
+        "type": 48,
+        "packet": 0,
+        "previous": 65535
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "wrong_type",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 0,
+        "type": 81,
+        "packet": 0,
+        "previous": 42405
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "valid_all_pressed",
+      "entry": "exe.host_041a0",
+      "vars": {
+        "status": 3,
+        "type": 64,
+        "packet": 0,
+        "previous": 0
+      },
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "range_zero",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 123,
+        "rng_b": 456,
+        "range": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "range_one",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 123,
+        "rng_b": 456,
+        "range": 1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "no_carry",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 123,
+        "rng_b": 456,
+        "range": 7
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "at_ffff",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 65534,
+        "rng_b": 1,
+        "range": 65536
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cross_ffff",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 65535,
+        "rng_b": 1,
+        "range": 65537
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "wrap_dword",
+      "entry": "exe.host_04260",
+      "vars": {
+        "rng_a": 4294967295,
+        "rng_b": 1,
+        "range": 4294967295
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "generator_carry",
+      "entry": "exe.host_04280",
+      "vars": {
+        "rng_a": 65534,
+        "rng_b": 5
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "pad_packets",
+      "entry": "exe.host_041a0",
+      "vars": {},
+      "writes": {
+        "pad_packet": [
+          [
+            0,
+            "u8",
+            "$status"
+          ],
+          [
+            1,
+            "u8",
+            "$type"
+          ],
+          [
+            2,
+            "u16",
+            "$packet"
+          ]
+        ],
+        "context_tail": [
+          [
+            12,
+            "u16",
+            "$previous"
+          ]
+        ]
+      },
+      "seed": 16800,
+      "count": 24,
+      "generate": {
+        "status": {
+          "choices": [
+            0,
+            1,
+            254,
+            255
+          ]
+        },
+        "type": {
+          "choices": [
+            0,
+            48,
+            64,
+            65,
+            79,
+            80,
+            255
+          ]
+        },
+        "packet": {
+          "min": 0,
+          "max": 65535
+        },
+        "previous": {
+          "min": 0,
+          "max": 65535
+        }
+      }
+    },
+    {
+      "name": "rng_valid_state",
+      "entry": "exe.host_04260",
+      "vars": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "args": [
+        "$range"
+      ],
+      "writes": {
+        "rng": [
+          [
+            0,
+            "u32",
+            "$rng_a"
+          ],
+          [
+            4,
+            "u32",
+            "$rng_b"
+          ]
+        ]
+      },
+      "seed": 16992,
+      "count": 20,
+      "generate": {
+        "rng_a": {
+          "min": 0,
+          "max": 65535
+        },
+        "rng_b": {
+          "min": 0,
+          "max": 65535
+        },
+        "range": {
+          "choices": [
+            0,
+            1,
+            2,
+            7,
+            255,
+            65535,
+            65536,
+            4294967295
+          ]
+        }
+      }
+    }
+  ]
+}

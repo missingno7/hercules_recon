@@ -1,0 +1,26 @@
+{
+  "scope": "Fixture-only synthetic global prefixes at the named original ENG1 RVAs; no recovered data ownership or capacity claim. Test RGB base channels 0..255 and signed rate inputs -128..128 with the original 16-bit level initialized to 0x0080. The recording hook models only the observed call boundary at original RVA 0x5e00.",
+  "evidence": [
+    "src/eng1/sprite_unit_03cd0.c:1504-1591 declares and uses the named state and output table; original function row eng1.eng1_color_grid_update_5a60 is RVA 0x5a60.",
+    "ENG1.DLL original code at RVA 0x5e00 is the call target for eng1_frame_color_write_5e00; its x86 entry is intercepted as a fixture boundary."
+  ],
+  "domains": {
+    "r0": {"choices": [0, 1, 127, 254, 255]},
+    "g0": {"choices": [0, 1, 127, 254, 255]},
+    "b0": {"choices": [0, 1, 127, 254, 255]},
+    "rr": {"choices": [-128, -1, 0, 1, 64, 127, 128]},
+    "rg": {"choices": [-128, -1, 0, 1, 64, 127, 128]},
+    "rb": {"choices": [-128, -1, 0, 1, 64, 127, 128]}
+  },
+  "data_providers": [
+    {"name": "frame_level", "rva": "0x6ee84", "type": "u16", "count": 1, "symbols": ["_g_frame_word_6ee84"], "initial": {"hex": "8000"}, "domain": "one synthetic 16-bit fade level at the original zero-fill RVA; no production ownership claim"},
+    {"name": "rgb_control", "rva": "0x70cf0", "type": "u8", "count": 4, "symbols": ["_g_packed_byte_70cf0"], "initial": {"hex": "80402000"}, "domain": "four synthetic Eng1Rgb bytes at the original zero-fill RVA; no production ownership claim"},
+    {"name": "last_color", "rva": "0x70cf4", "type": "u32", "count": 1, "symbols": ["_g_frame_global_70cf4"], "initial": {"hex": "00000000"}, "domain": "one synthetic cached color DWORD; no production ownership claim"},
+    {"name": "packed_rates", "rva": "0x70cf8", "type": "u32", "count": 1, "symbols": ["_g_frame_global_70cf8"], "initial": {"hex": "00000000"}, "domain": "one synthetic packed rate DWORD; no production ownership claim"},
+    {"name": "average_color", "rva": "0x70cfc", "type": "u8", "count": 1, "symbols": ["_g_frame_global_70cfc"], "initial": {"hex": "00"}, "domain": "one synthetic average color byte; no production ownership claim"},
+    {"name": "mesh_color_table", "rva": "0x6f4e8", "type": "u32", "count": 512, "symbols": ["_g_mesh_colors_6f4e8"], "initial": {"seed": 23}, "domain": "512 synthetic output DWORDs matching the source access shape; no recovered capacity claim"}
+  ],
+  "recording_hooks": {
+    "_eng1_frame_color_write_5e00": {"rva": "0x5e00", "symbols": ["_eng1_frame_color_write_5e00"], "args": ["u32"], "pop": 0, "responses": [{"eax": 0}], "default": {"eax": 0}, "domain": "one observed cdecl level argument at the original code entry; the callee body is excluded"}
+  }
+}

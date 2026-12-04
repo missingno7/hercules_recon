@@ -24,7 +24,8 @@ ORACLE_UTILS = ROOT / "renderer_contract/tests"
 UNICORN_DEPS = Path(r"C:\tools\hercules\renderer-oracle-python")
 sys.path[:0] = [str(ROOT / "scripts"), str(ORACLE_UTILS), str(UNICORN_DEPS)]
 from coff import COFF
-from fixture_scaffolding import expand as expand_scaffolding
+from fixture_scaffolding import (MAX_PRINTF_FORMAT, MAX_PRINTF_STRING,
+                                 capture_cdecl_variadic, expand as expand_scaffolding)
 from match import DEFAULT_TOOLCHAIN, compile_inputs, digest, verify_toolchain
 from oracle_common import verify_runtime, write_receipt
 from pe import PE
@@ -333,7 +334,9 @@ def relocate_contributions(rows, objects, functions, symbols, compiler, address)
     while cursor < len(pending):
         obj, index, entry = pending[cursor]
         section = obj.sections[index - 1]
-        code.readonly[f"object{list(objects.values()).index(obj)}:{section['name']}"] = (entry, relocate(obj, section, entry))
+        object_index = list(objects.values()).index(obj)
+        code.readonly[f"object{object_index}:section{index}:{section['name']}"] = (
+            entry, relocate(obj, section, entry))
         cursor += 1
     require(sum(len(data) for _, data in code.readonly.values()) <= MAX_REGION_BYTES,
             "Compiler read-only section closure exceeds 1 MiB")
@@ -706,6 +709,37 @@ def execute(image, base, native, code, entries, helpers, stubs, regions, initial
         region = regions[name]
         return read(region["va"], region["size"])
 
+    def read_fixture_string(address, precision=None, purpose="string"):
+        """Read a bounded NUL-terminated string from declared fixture memory."""
+        if precision is not None and precision == 0:
+            return b""
+        spans = [(region["va"], region["va"] + region["size"])
+                 for region in regions.values()]
+        spans.append((STACK, STACK + STACK_SIZE))
+        if native:
+            spans.append((base, base + len(image)))
+        else:
+            for _name, (start, payload) in [
+                    *getattr(code, "mapped_code", code).items(),
+                    *getattr(code, "readonly", {}).items()]:
+                spans.append((start, start + len(payload)))
+        end = next((stop for start, stop in spans if start <= address < stop), None)
+        if end is None:
+            raise OutsideFixture("string_outside_fixture", purpose=purpose, address=address)
+        limit = min(MAX_PRINTF_FORMAT if purpose == "format" else MAX_PRINTF_STRING,
+                    end - address)
+        if precision is not None:
+            limit = min(limit, precision)
+        payload = read(address, limit)
+        terminator = payload.find(b"\0")
+        if terminator >= 0:
+            return payload[:terminator + 1]
+        if precision is not None and len(payload) == precision:
+            return payload
+        limit_name = "format" if purpose == "format" else "%s argument"
+        raise OutsideFixture("unterminated_string_argument", purpose=limit_name,
+                             address=address, limit=limit)
+
     def access_allowed(address, size, writable):
         function_code_read = not writable and any(
             inside(address, size, start, extent) for start, extent in valid_code)
@@ -753,6 +787,25 @@ def execute(image, base, native, code, entries, helpers, stubs, regions, initial
             else:
                 arguments.append(reg(arg))
         observed_arguments = list(arguments)
+        variadic_record = None
+        if policy.get("kind") == "cdecl_variadic":
+            format_index = policy["format_arg"]
+            format_bytes = read_fixture_string(arguments[format_index], purpose="format")
+            first_variadic = esp + stack_offset
+
+            def read_variadic_stack(address, size):
+                if not inside(address, size, STACK, STACK_SIZE):
+                    raise OutsideFixture("call_frame_outside_stack", stub=name)
+                return read(address, size)
+
+            captured = capture_cdecl_variadic(
+                format_bytes, first_variadic, read_variadic_stack,
+                lambda address, precision=None: read_fixture_string(
+                    address, precision=precision, purpose="%s"))
+            observed_arguments[format_index] = {"format_bytes": captured["format_bytes"]}
+            variadic_record = captured
+            observation_budget.consume(32 + len(format_bytes) + captured["stack_bytes"]
+                                       + captured["string_bytes"])
         scratch_ranges = []
         for key, extent in policy.get("stack_scratch", {}).items():
             index, extent = int(key), integer(extent)
@@ -766,6 +819,9 @@ def execute(image, base, native, code, entries, helpers, stubs, regions, initial
             observed_arguments[index] = {"stack_scratch_bytes": extent}
             scratch_addresses.append({"call_index": len(trace), "argument": index, "va": pointer, "size": extent})
         record = {"callee": name, "stubbed": synthetic, "arguments": observed_arguments}
+        if variadic_record is not None:
+            record.update({key: variadic_record[key] for key in
+                           ("format_bytes", "variadic_arguments", "variadic_argument_count")})
         if "recording_target" in policy:
             record["target"] = policy["recording_target"]
         # Declared input scratch is caller-visible data. Output-only scratch
@@ -1040,6 +1096,15 @@ def run(selector, fixture, scratch, original_root, compiler="vc5", override_item
     for name, policy in [*stubs.values(), *helpers.items()]:
         require(all(arg in WIDTHS or arg in ("ecx", "edx") for arg in policy["args"]),
                 f"{name}: invalid argument signature")
+        kind = policy.get("kind")
+        require(kind in (None, "cdecl_variadic"), f"{name}: unsupported recording hook kind {kind!r}")
+        if kind == "cdecl_variadic":
+            require(policy["args"] and all(arg in WIDTHS for arg in policy["args"])
+                    and type(policy.get("format_arg")) is int
+                    and 0 <= policy["format_arg"] < len(policy["args"])
+                    and policy["args"][policy["format_arg"]] == "u32"
+                    and integer(policy.get("pop", 0)) == 0,
+                    f"{name}: invalid cdecl variadic signature")
         require(set(policy.get("observe", [])) <= regions.keys(), f"{name}: unknown observed region")
         require(integer(policy.get("pop", 0)) in (0, 4 * sum(a in WIDTHS for a in policy["args"])),
                 f"{name}: invalid stack cleanup")

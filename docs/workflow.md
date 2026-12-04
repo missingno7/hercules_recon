@@ -507,6 +507,17 @@ and exhaustible; there is no implicit successful fallback. Pointer returns must
 name declared writable backing; an integer seed does not establish a pointer
 contract. Unresolved ABI, pointer shapes and aliases remain explicit obligations.
 
+For a cdecl variadic boundary such as the game's `dbg_printf`, declare
+`"kind": "cdecl_variadic"`, keep fixed stack arguments in `args`, set
+`format_arg` to the fixed argument index containing the `u32` format pointer,
+and set `pop` to zero. The recorder reads the NUL-terminated format at that call
+boundary, captures promoted arguments in stack order and their widths, and
+captures NUL-terminated `%s` bytes. The fixed format argument is represented by
+its bytes so compiler-specific literal addresses do not create false transcript
+differences. Escaped `%%` consumes no argument. Integer, pointer, character,
+string and floating conversions use their x86 promoted widths; unsupported
+conversions and dynamic `*` widths fail explicitly.
+
 Data providers expand to ordinary writable regions and exact COFF bindings.
 `type` is `u8`, `u16`, or `u32`; `count` defines only the tested prefix. `initial`
 accepts deterministic `seed`, explicit `hex`/`fill`, or `pe_rva` for bytes from the
