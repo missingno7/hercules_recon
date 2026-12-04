@@ -145,11 +145,11 @@
       "source": "src/eng1/read_guard.c"
     },
     {
-      "condition": "Read outside measured program_read_limits for g_eng1_finite_pair_0591f0",
-      "evidence": "evidence/eng1_runtime_read_limits.json",
+      "condition": "Read past the original-backed 38-pair stream at g_eng1_finite_pair_0591f0; its native -12,0 terminal is at 0x59284.",
+      "evidence": "evidence/dx1_eng1_data_extents_2026_12_04.json",
       "kind": "incomplete_data_continuation",
       "module": "ENG1.DLL",
-      "original_context": "Known native first-terminal scan crosses a separate initialized pointer table; later cursor capacity is not proven.",
+      "original_context": "The first terminal ends at 0x59284; a separate stream begins at 0x59288. Reads beyond the measured 152-byte span are not established.",
       "reporting": "eng1_incomplete_behavior; actual source-pointer guard.",
       "rva": "0x591f0",
       "source": "src/eng1/read_guard.c"

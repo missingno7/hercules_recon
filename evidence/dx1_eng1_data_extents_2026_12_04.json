@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "target": "assets/pc/HERCULES/ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "scope": "Measured ENG1 source read extents from the verified PE. Data ownership remains provisional unless an existing owner is explicitly cited.",
+  "stream_0591f0": {
+    "rva": "0x591f0",
+    "size": 152,
+    "end_exclusive": "0x59288",
+    "record_size": 4,
+    "record_count": 38,
+    "terminal_rva": "0x59284",
+    "terminal_words": [
+      65524,
+      0
+    ],
+    "tail_bytes_from_verified_pe": {
+      "rva": "0x591f0",
+      "size": 152,
+      "sha256": "8ba7f8232c416f5b24502e5fb438fd3f55156d96cef44150afc93bf9497259fc",
+      "bytes": "41000200400002003f0002003e0002003d0002003e0002003f0002003e0002003d0002003e0002003f0002004000020041000200f5ff02001a0002001b0002001c0002001d0002001e0002001f0002002000020021000200220002002300020024000200250002002600020027000200f5ff030028000500290002002a0002003d0002003e0002003f0002004000020041000200f4ff0000",
+      "dwords_le": [
+        131137,
+        131136,
+        131135,
+        131134,
+        131133,
+        131134,
+        131135,
+        131134,
+        131133,
+        131134,
+        131135,
+        131136,
+        131137,
+        196597,
+        131098,
+        131099,
+        131100,
+        131101,
+        131102,
+        131103,
+        131104,
+        131105,
+        131106,
+        131107,
+        131108,
+        131109,
+        131110,
+        131111,
+        262133,
+        327720,
+        131113,
+        131114,
+        131133,
+        131134,
+        131135,
+        131136,
+        131137,
+        65524
+      ]
+    },
+    "native_reads": [
+      {
+        "instruction_rva": "0x28405",
+        "bytes": "668b3c81",
+        "operands": "mov di, word ptr [ecx + eax*4]",
+        "record_rva": "0x591f4",
+        "record_words": [
+          64,
+          2
+        ]
+      },
+      {
+        "interpreter_rva": "0x283e0",
+        "record_stride": 4,
+        "terminal_rva": "0x59284",
+        "terminal_behavior": "Native -12 dispatches to 0x28500, calls the frame selector with the record operand, sets the result flag, and resumes dispatch on the selected frame. It does not consume another record from this stream. -11 records at 0x59224 and 0x59260 invoke callbacks and continue."
+      }
+    ],
+    "boundary": "The first terminal at 0x59284 ends this 38-pair stream. The next stream pointer begins at 0x59288. The 152-byte source extent is sufficient for the native reads through the terminal; later reads from this start are not established.",
+    "source_view": {
+      "source": "src/eng1/finite_frame_prefixes.c",
+      "header": "src/eng1/finite_frame_prefixes.h",
+      "guard": "src/eng1/read_guard.c",
+      "ownership": "provisional measured stream extent; original C aggregate ownership is not established",
+      "header_compatibility": "finite_frame_prefixes.h remains byte-identical to its accepted reference context; its one-record declaration is only the existing prefix view. The complete 38-pair definition and verified extent are in finite_frame_prefixes.c."
+    }
+  },
+  "cluster_index8_read": {
+    "rva": "0x6fdec",
+    "size": 4,
+    "initial_bytes": "00000000",
+    "section": ".data",
+    "file_backed": false,
+    "virtual_section": {
+      "rva": "0x4d000",
+      "virtual_size": "0x27658",
+      "raw_size": "0x21800",
+      "raw_end_exclusive": "0x6e800",
+      "virtual_end_exclusive": "0x74658"
+    },
+    "existing_owners": [
+      {
+        "symbol": "_g_cluster_groups_6fd00",
+        "rva": "0x6fd00",
+        "size": 224
+      },
+      {
+        "symbol": "_g_cluster_bosses_6fde8",
+        "rva": "0x6fde8",
+        "size": 4
+      },
+      {
+        "symbol": "_g_cluster_left_6fdf0",
+        "rva": "0x6fdf0",
+        "size": 12
+      }
+    ],
+    "native_read": {
+      "function_rva": "0x22440",
+      "instruction_rva": "0x22a87",
+      "instruction_bytes": "8b04950cfd0610",
+      "effective_address": "0x6fd00 + signed_index*28 + 0x0c",
+      "observed_index": 8,
+      "field_view": "one top-pointer DWORD at 0x6fdec"
+    },
+    "table_extent_evidence": {
+      "symbol_size": 224,
+      "record_stride": 28,
+      "record_count": 8,
+      "existing_evidence": "evidence/lv1_runtime_cells_2026_12_02.json",
+      "native_initializer": "0x23040 advances the table base by 0x1c and exits when the eighth record has been initialized; see instructions 0x230a8..0x230bc."
+    },
+    "source_view": {
+      "source": "src/eng1/cluster_read_pointer_6fdec.c",
+      "symbol": "g_cluster_read_pointer_6fdec",
+      "ownership": "provisional loader-zero cell, not a ninth ClusterGroup",
+      "guard_policy": "Permit only the observed index-8 top-pointer read in 0x22440. Other index-8 fields and indices above 8 remain guarded before access."
+    }
+  },
+  "native_dword_7029c": {
+    "rva": "0x7029c",
+    "size": 4,
+    "initial_bytes": "00000000",
+    "section": ".data",
+    "file_backed": false,
+    "native_references": [
+      {
+        "instruction_rva": "0x45c29",
+        "bytes": "8b0d9c020710",
+        "operation": "read DWORD"
+      },
+      {
+        "instruction_rva": "0x45c41",
+        "bytes": "a39c020710",
+        "operation": "write DWORD"
+      }
+    ],
+    "neighbor": {
+      "symbol": "_g_eng1_native_state_70298",
+      "rva": "0x70298",
+      "size": 4
+    },
+    "source_view": {
+      "source": "src/eng1/loader_zero_dword_7029c.c",
+      "symbol": "g_eng1_native_dword_7029c",
+      "ownership": "provisional independent loader-zero DWORD"
+    }
+  },
+  "control_actor_70eec": {
+    "rva": "0x70eec",
+    "size": 4,
+    "owner": {
+      "symbol": "g_eng1_actor_control_state_70ed8",
+      "rva": "0x70ed8",
+      "size": 56
+    },
+    "owner_byte_offset": 20,
+    "owner_view": "dwords[5]",
+    "source_alias_evidence": "evidence/ov1_n1_shared_atlas_views.json",
+    "initializer_evidence": "evidence/eng1_actor_initializer_2cc50.json",
+    "source_views": [
+      "src/eng1/player_scene_3a040.c",
+      "src/eng1/control_unit_2c030.c"
+    ]
+  },
+  "compiler_steering": {
+    "source": "src/eng1/actor_handlers_mid.c",
+    "change": "The existing 0x22440 definition is placed after the existing 0x21650 contribution in this candidate compiler unit. Its source logic and call order are unchanged except for the index-8 guard allowance at the measured 0x6fdec read.",
+    "reason": "The VC5 /O2 unit emitted an 80-byte 0x21650 contribution while the edited 0x22440 body preceded it; with 0x22440 placed after it, the 0x21650 contribution is 96 bytes and instruction-equal to the protected target.",
+    "verification": "scripts/funcdiff.py eng1.21650: compiled_size=96, native_size=96, instruction_equal=true. The complete package repin gate remains required."
+  }
+}

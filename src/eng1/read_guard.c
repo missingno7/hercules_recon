@@ -78,7 +78,7 @@ static const Eng1ProgramLimit g_program_limits[] = {
     { ENG1_SOURCE_OWNER(g_eng1_provisional_pair_063ce4, 0U), 0x63ce4UL, 4U },
     { ENG1_SOURCE_OWNER(g_eng1_provisional_pair_063ce8, 0U), 0x63ce8UL, 4U },
     { ENG1_SOURCE_OWNER(g_eng1_provisional_pair_063cec, 0U), 0x63cecUL, 4U },
-    { ENG1_SOURCE_OWNER(g_eng1_finite_pair_0591f0, 0U), 0x591f0UL, 4U },
+    { ENG1_SOURCE_OWNER(g_eng1_finite_pair_0591f0, 0U), 0x591f0UL, 152U },
     { ENG1_SOURCE_OWNER(g_eng1_finite_pair_059228, 0U), 0x59228UL, 4U },
     { ENG1_SOURCE_OWNER(g_eng1_finite_pair_059288, 0U), 0x59288UL, 4U },
     { ENG1_SOURCE_OWNER(g_eng1_finite_pair_0592a8, 0U), 0x592a8UL, 4U },

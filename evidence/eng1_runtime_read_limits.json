@@ -232,16 +232,16 @@
       "provider_symbol": "g_eng1_finite_pair_0591f0",
       "owner_byte_addend": 0,
       "canonical_pointer_expression": "(const unsigned char *)g_eng1_finite_pair_0591f0 + 0",
-      "proven_bytes": 4,
+      "proven_bytes": 152,
       "record_capacity": {
-        "pair_stride4": 1,
-        "WORD_stride2": 2
+        "pair_stride4": 38,
+        "WORD_stride2": 76
       },
       "required_read_sites": [
         "pair interpreter283e0 opcode/operand record",
         "WORD interpreter28820 opcode, operand, and default duration reads"
       ],
-      "fault_reason": "Known native first-terminal scan crosses a separate initialized pointer table; later cursor capacity is not proven."
+      "fault_reason": "The verified PE stream reaches its first native -12,0 terminal at RVA 0x59284 after 38 pairs; the next distinct stream begins at 0x59288. Reads beyond this 152-byte span are not established."
     },
     {
       "original_rva": "0x59228",

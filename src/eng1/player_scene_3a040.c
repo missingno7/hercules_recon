@@ -1670,7 +1670,8 @@ extern unsigned short g_frame_global_73480;
 extern unsigned long g_frame_global_73488;
 extern unsigned short g_eng1_control_70ee6;
 #include "actor_control_state.h"
-extern Actor *g_eng1_control_actor_70eec;
+#define g_eng1_control_actor_70eec \
+    (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])
 extern unsigned short g_eng1_control_70efc;
 extern unsigned short g_eng1_control_70efe;
 extern unsigned short g_eng1_control_70f0c;

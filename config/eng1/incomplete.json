@@ -40,8 +40,8 @@
       "condition": "Only before the native phase lookup for an in-range kind-0x2d actor: signed q->index < 0 or >= 8.",
       "original_context": "Native 0x2206b scales the signed actor index into g_cluster_groups_6fd00. Eight records are source-owned at 0x6fd00; the valid index extent beyond 0..7 is not proven.",
       "runtime_report": "The source guard calls eng1_incomplete_behavior(0x21f60, reason) before the out-of-prefix group-phase read.",
-      "evidence": "Native 0x21f60 reads p from [esp+0x20] after five saved registers (cdecl argument 3); 0x2206b..0x2207e reads the signed kind-0x2d actor index without a native range check. See work/m1/audit_21f60.md.",
-      "verification": "Callback ABI corrected to two leading 32-bit cdecl arguments and the actor pointer as argument 3. Invalid indexed reads remain fail-before-read; no range is guessed."
+      "evidence": "Native 0x21f60 reads its sole actor-pointer argument p from [esp+0x20] after five saved-register pushes; 0x2206b..0x2207e reads the signed kind-0x2d actor index without a native range check. See work/m1/audit_21f60.md.",
+      "verification": "Callback ABI is one actor pointer. Invalid indexed reads remain fail-before-read; no range is guessed."
     },
     {
       "module": "ENG1.DLL",
@@ -49,11 +49,11 @@
       "source": "src/eng1/actor_handlers_mid.c",
       "function": "eng1_22440",
       "kind": "incomplete_data_read",
-      "condition": "Before each native group-record read through q->index or s->index (and the post-call state index): signed index < 0 or >= 8.",
-      "original_context": "The callers pass group positions 2 and 5, while this function also indexes g_cluster_groups_6fd00 through actor and state indices. Eight source-owned records begin at 0x6fd00; larger valid index extent is not established.",
-      "runtime_report": "The source guard calls eng1_incomplete_behavior(0x22440, reason) before any out-of-prefix group-record read.",
-      "evidence": "Native 0x22440 has unchecked signed record reads, and 0x225cc..0x225f4 calls the Y random step before the X random step. See work/m1/audit_22440.md.",
-      "verification": "Y-then-X source calls now follow native order. Invalid record indices remain fail-before-read; no clamp or guessed range is introduced."
+      "condition": "Before every group-record read/write outside records 0..7, and before any index-8 field except the measured q->index top-pointer read at RVA 0x6fdec: signed index < 0 or > 8.",
+      "original_context": "The original group owner is 224 bytes (eight 28-byte records). The L7 path reaches index 8 at native 0x22a79..0x22a87, reading the separate zero-fill DWORD at 0x6fdec; no ninth record or higher reachable index is established.",
+      "runtime_report": "The one index-8 top-pointer read uses the provisional loader-zero cell at 0x6fdec. All other out-of-table reads remain fail-before-read; higher indices remain guarded.",
+      "evidence": "evidence/dx1_eng1_data_extents_2026_12_04.json; original 224-byte owner evidence in evidence/lv1_runtime_cells_2026_12_02.json; native random call order at 0x225cc..0x225f4. See work/m1/audit_22440.md.",
+      "verification": "Only the measured index-8 top-pointer read is admitted. Eight-record extent remains 224 bytes; wider capacity and semantic ownership remain provisional. Y-then-X source calls follow native order."
     },
     {
       "module": "ENG1.DLL",

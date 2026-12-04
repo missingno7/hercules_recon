@@ -610,6 +610,8 @@ void eng1_native_code_target_02d320(Actor *actor)
 }
 
 #include "actor_control_state.h"
+#define g_eng1_control_actor_70eec \
+    (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])
 /* Only the following helpers migrate to the canonical owner; no new alias layer. */
 int eng1_native_dep_002d3f0(Actor *actor, int selector)
 {

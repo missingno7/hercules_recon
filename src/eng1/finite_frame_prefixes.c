@@ -1,5 +1,5 @@
 /* Initialized finite frame slots and opcode prefixes, from actual callback consumers. */
-#include "finite_frame_prefixes.h"
+#include "frame_programs.h"
 
 /* RVA 0x4f6f0: 4-byte command records through first native terminal. */
 Eng1CommandPair g_eng1_finite_pair_04f6f0[2] = {
@@ -198,9 +198,46 @@ Eng1CommandPair g_eng1_finite_pair_0591a8[18] = {
     { -1, 0 },
 };
 
-/* RVA 0x591f0: 4-byte command records through first native terminal. */
-Eng1CommandPair g_eng1_finite_pair_0591f0[1] = {
-    { 65, 2 },
+/* RVA 0x591f0: verified 38-record stream through native -12,0 terminal. */
+Eng1CommandPair g_eng1_finite_pair_0591f0[38] = {
+    { 65, 2 }, /* RVA 0x591f0 */
+    { 64, 2 }, /* RVA 0x591f4 */
+    { 63, 2 }, /* RVA 0x591f8 */
+    { 62, 2 }, /* RVA 0x591fc */
+    { 61, 2 }, /* RVA 0x59200 */
+    { 62, 2 }, /* RVA 0x59204 */
+    { 63, 2 }, /* RVA 0x59208 */
+    { 62, 2 }, /* RVA 0x5920c */
+    { 61, 2 }, /* RVA 0x59210 */
+    { 62, 2 }, /* RVA 0x59214 */
+    { 63, 2 }, /* RVA 0x59218 */
+    { 64, 2 }, /* RVA 0x5921c */
+    { 65, 2 }, /* RVA 0x59220 */
+    { -11, 2 }, /* RVA 0x59224 */
+    { 26, 2 }, /* RVA 0x59228 */
+    { 27, 2 }, /* RVA 0x5922c */
+    { 28, 2 }, /* RVA 0x59230 */
+    { 29, 2 }, /* RVA 0x59234 */
+    { 30, 2 }, /* RVA 0x59238 */
+    { 31, 2 }, /* RVA 0x5923c */
+    { 32, 2 }, /* RVA 0x59240 */
+    { 33, 2 }, /* RVA 0x59244 */
+    { 34, 2 }, /* RVA 0x59248 */
+    { 35, 2 }, /* RVA 0x5924c */
+    { 36, 2 }, /* RVA 0x59250 */
+    { 37, 2 }, /* RVA 0x59254 */
+    { 38, 2 }, /* RVA 0x59258 */
+    { 39, 2 }, /* RVA 0x5925c */
+    { -11, 3 }, /* RVA 0x59260 */
+    { 40, 5 }, /* RVA 0x59264 */
+    { 41, 2 }, /* RVA 0x59268 */
+    { 42, 2 }, /* RVA 0x5926c */
+    { 61, 2 }, /* RVA 0x59270 */
+    { 62, 2 }, /* RVA 0x59274 */
+    { 63, 2 }, /* RVA 0x59278 */
+    { 64, 2 }, /* RVA 0x5927c */
+    { 65, 2 }, /* RVA 0x59280 */
+    { -12, 0 }, /* RVA 0x59284 */
 };
 
 /* RVA 0x59228: 4-byte command records through first native terminal. */
