@@ -1,0 +1,70 @@
+{
+  "family": "eng3_water_sound_transition_16af0",
+  "scope": "Finite generated Actor byte-domain for eng3.16af0, with its EngineInterface context seeded to level 2 and its play_sound service isolated at the original call target. The test records the ordered two-u32 call transcript, all declared memory at each call boundary and final writable memory. Actor/global bytes are synthetic fixture inputs; sound service effects and engine startup are excluded.",
+  "evidence": [
+    {
+      "path": "src/eng3/handlers_16240.cpp",
+      "rva": "0x16af0",
+      "claim": "source body, Actor offsets and play_sound declaration"
+    },
+    {
+      "path": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x16b76",
+      "claim": "original CALL target 0xbc47, repeated call sites in this body"
+    },
+    {
+      "path": "recovery.json",
+      "claim": "pinned ENG3 image and 0x16af0 target extent"
+    }
+  ],
+  "regions": [
+    {
+      "name": "engine_interface_fixture",
+      "rva": "0x407a0",
+      "size": 20,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          4,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "engine_context_fixture",
+      "va": "0x50010000",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "hex": "02000000"
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$engine_interface_fixture"
+  },
+  "stubs": {
+    "play_sound": {
+      "rva": "0xbc47",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "family": "eng3_map_profile_1b650",
+  "scope": "Finite synthetic map-header and two-record profile for eng3_1b650. The source layout at ENG3 RVA 0x40650 supplies the 0x20 table_70 pointer offset and signed groups_185 byte. The fixture injects one group and a two-record table, then observes the return and seven output shorts for clamped, interior, endpoint and out-of-range positions. Synthetic map bytes do not establish map ownership, runtime capacity or game-level data contents.",
+  "functions": [
+    "eng3.eng3_1b650"
+  ],
+  "regions": [
+    {
+      "name": "map_header",
+      "size": 315,
+      "kind": "global",
+      "initial": {
+        "hex": "000000000000000000000000000000000000000000000000000000000000000000000150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000"
+      },
+      "writable": true,
+      "rva": "0x40650"
+    },
+    {
+      "name": "profile_table",
+      "va": "0x50010000",
+      "size": 72,
+      "kind": "buffer",
+      "initial": {
+        "hex": "0400000002000000000064006e00780082008c0096000000000000000000000000000000000000000a00c800d200dc00e600f000fa00000000000000000000000000000000000000"
+      },
+      "writable": false
+    },
+    {
+      "name": "output",
+      "va": "0x50020000",
+      "size": 14,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x50030000",
+      "size": 14,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e2f4281cd5c63ca4a0ad7767bb6d"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_eng3_map_40650": "$map_header"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "negative-position-clamps",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": -1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "first-record",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "interior-position",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 5
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "second-record-endpoint",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 10
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "id-equals-group-count",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 1,
+        "arg_2": 1,
+        "arg_3": 5
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.eng3_1b650",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+    "prototype": {
+      "id": "eng3.eng3_1b650",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng3/handlers_16240.cpp",
+      "symbol": "_eng3_1b650",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x1b650",
+      "size": 416,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int eng3_1b650(short *out, int id, int mode, long pos)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "out",
+          "type": "short *",
+          "base_type": "short",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        },
+        {
+          "index": 1,
+          "name": "id",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 2,
+          "name": "mode",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 3,
+          "name": "pos",
+          "type": "long",
+          "base_type": "long",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_1": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "arg_2": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "arg_3": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "long"
+        }
+      },
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "element_type": "short",
+            "shape": {
+              "type": "short",
+              "declared_size": 2,
+              "accesses": [
+                {
+                  "offset": 0,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xbb",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xdc",
+                  "indexed": false
+                },
+                {
+                  "offset": 2,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x118",
+                  "indexed": false
+                },
+                {
+                  "offset": 6,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x11c",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x146",
+                  "indexed": false
+                },
+                {
+                  "offset": 10,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x16a",
+                  "indexed": false
+                },
+                {
+                  "offset": 12,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x188",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 14,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 14,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": []
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng3_map_40650",
+        "offset": 3,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_map_40650",
+        "offset": 34,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/handlers_16240.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.14613559999270365,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+      },
+      "stdout": "handlers_16240.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "d66245f912fdb8c30649d850a434f9c1b50034fc01aba777412e9c05efc0c4d5",
+      "object_path": "work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_eng3_map_40650",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1b650",
+            "claim": "function operations and Eng3Map source layout: table_70 at +0x20, groups_185 at +0x185"
+          },
+          {
+            "path": "assets/pc/HERCULES/ENG3.DLL",
+            "rva": "0x1b650",
+            "claim": "original function body and absolute/global references"
+          },
+          {
+            "path": "recovery.json",
+            "claim": "pinned ENG3 image and function target extent"
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng3/sources.json": "9047146296bbe3db15a3a8e1ca5189f1787810f1aea2055547d4cc2a1a78725e"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 174,
+      "udt_layouts": 26,
+      "type_stream_sha256": "42022ede1be637cbf4bef353b47e1a9c64424a17b5e68e433600a1005c88c022"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "short",
+          "declared_size": 2,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xbb",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xdc",
+              "indexed": false
+            },
+            {
+              "offset": 2,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x118",
+              "indexed": false
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x11c",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x146",
+              "indexed": false
+            },
+            {
+              "offset": 10,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x16a",
+              "indexed": false
+            },
+            {
+              "offset": 12,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x188",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 14,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3935874999733642,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      {
+        "path": "src/eng3/handlers_16240.cpp",
+        "rva": "0x1b650",
+        "claim": "function operations and Eng3Map source layout: table_70 at +0x20, groups_185 at +0x185"
+      },
+      {
+        "path": "assets/pc/HERCULES/ENG3.DLL",
+        "rva": "0x1b650",
+        "claim": "original function body and absolute/global references"
+      },
+      {
+        "path": "recovery.json",
+        "claim": "pinned ENG3 image and function target extent"
+      }
+    ]
+  }
+}

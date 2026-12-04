@@ -1,0 +1,23 @@
+{
+  "family": "eng3_sample_mean_smoothing_1c5c0",
+  "scope": "Finite synthetic input prefixes for eng3_1c5c0. Source declares two short arrays by exact native symbol address (0x41380 and 0x40f20) but does not state their capacities. Each case initializes only the count and sample elements it reads, plus the two scalar starting values. The test compares return behavior and final memory; no sample-array ownership or runtime capacity is claimed.",
+  "evidence": [
+    {"path":"src/eng3/handlers_16240.cpp","rva":"0x1c5c0","claim":"mean loops read a count word followed by exactly the count short samples"},
+    {"path":"src/eng3/handlers_16240.cpp","rva":"0x41380","claim":"source declaration for g_eng3_41380 as a short array"},
+    {"path":"src/eng3/handlers_16240.cpp","rva":"0x40f20","claim":"source declaration for g_eng3_40f20 as a short array"},
+    {"path":"recovery.json","rva":"0x41380","claim":"pinned native address identity for g_eng3_41380"},
+    {"path":"recovery.json","rva":"0x40f20","claim":"pinned native address identity for g_eng3_40f20"}
+  ],
+  "regions": [
+    {"name":"x_samples","rva":"0x41380","size":6,"kind":"global","initial":{"fill":0},"writable":false},
+    {"name":"y_samples","rva":"0x40f20","size":6,"kind":"global","initial":{"fill":0},"writable":false},
+    {"name":"x_value","rva":"0x40648","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"y_value","rva":"0x40610","size":4,"kind":"global","initial":{"fill":0},"writable":true}
+  ],
+  "bindings": {
+    "_g_eng3_41380":"$x_samples",
+    "_g_eng3_40f20":"$y_samples",
+    "_g_eng3_40648":"$x_value",
+    "_g_eng3_40610":"$y_value"
+  }
+}

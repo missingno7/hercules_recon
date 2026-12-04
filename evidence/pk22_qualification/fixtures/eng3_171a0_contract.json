@@ -1,0 +1,137 @@
+{
+  "family": "eng3_hud_init_171a0",
+  "scope": "Finite synthetic domain: one no-argument initialization call with nonzero deterministic bytes in each original-address writable global touched by ENG3 0x171a0. Exact region addresses and extents follow source declarations and address-bound symbol identities; seeded bytes expose omitted stores and verify the six-long zero range. Compare final declared global memory and return. This is not a native data owner or capacity claim.",
+  "evidence": [
+    {
+      "path": "src/eng3/handlers_16240.cpp",
+      "rva": "0x171a0",
+      "claim": "source declarations/types and initializer effects"
+    },
+    {
+      "path": "src/eng3/startup_hud_storage.c",
+      "claim": "six-long startup tracking array at 0x41d20"
+    },
+    {
+      "path": "src/eng3/hud_fade_data.c",
+      "claim": "four-byte timer at 0x38140"
+    },
+    {
+      "path": "recovery.json",
+      "claim": "ENG3 target image hash, function RVA/extent"
+    }
+  ],
+  "regions": [
+    {
+      "name": "hud",
+      "rva": "0x40110",
+      "size": 12,
+      "kind": "global",
+      "initial": {
+        "hex": "5b813b602bd5acb2734147b4"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41c70",
+      "rva": "0x41c70",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "b881"
+      },
+      "writable": true
+    },
+    {
+      "name": "startup_track",
+      "rva": "0x41d20",
+      "size": 24,
+      "kind": "global",
+      "initial": {
+        "hex": "3cb1bee5d878f2f077cc4a04fa2953bcb760048e4d4cdb6a"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41cfc",
+      "rva": "0x41cfc",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "5494"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41c6e",
+      "rva": "0x41c6e",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "a272"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41cfe",
+      "rva": "0x41cfe",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "b710"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41c6c",
+      "rva": "0x41c6c",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "2e86"
+      },
+      "writable": true
+    },
+    {
+      "name": "timer_41d00",
+      "rva": "0x41d00",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "5973"
+      },
+      "writable": true
+    },
+    {
+      "name": "timer_38140",
+      "rva": "0x38140",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "f77977ef"
+      },
+      "writable": true
+    },
+    {
+      "name": "cursor_41c72",
+      "rva": "0x41c72",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "hex": "ca92"
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_hud_40110": "$hud",
+    "_g_eng3_41c70": "$cursor_41c70",
+    "_g_eng3_41d20": "$startup_track",
+    "_g_eng3_41cfc": "$cursor_41cfc",
+    "_g_eng3_41c6e": "$cursor_41c6e",
+    "_g_eng3_41cfe": "$cursor_41cfe",
+    "_g_eng3_41c6c": "$cursor_41c6c",
+    "_g_eng3_41d00": "$timer_41d00",
+    "_g_eng3_38140": "$timer_38140",
+    "_g_eng3_41c72": "$cursor_41c72"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "family": "eng3_map_profile_1b650",
+  "scope": "Finite synthetic map-header and two-record profile for eng3_1b650. The source layout at ENG3 RVA 0x40650 supplies the 0x20 table_70 pointer offset and signed groups_185 byte at RVA 0x40785 (offset +0x135). The fixture injects one group and a two-record table, then observes the return and seven output shorts for clamped, interior, endpoint and out-of-range positions. Synthetic map bytes do not establish map ownership, runtime capacity or game-level data contents.",
+  "evidence": [
+    {
+      "path": "src/eng3/handlers_16240.cpp",
+      "rva": "0x1b650",
+      "claim": "function operations and Eng3Map source layout: table_70 at +0x20; groups_185 is at RVA 0x40785, offset +0x135 from 0x40650"
+    },
+    {
+      "path": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x1b650",
+      "claim": "original function body and absolute/global references"
+    },
+    {
+      "path": "recovery.json",
+      "claim": "pinned ENG3 image and function target extent"
+    }
+  ],
+  "regions": [
+    {
+      "name": "map_header",
+      "size": 315,
+      "kind": "global",
+      "initial": {
+        "hex": "000000000000000000000000000000000000000000000000000000000000000000000150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000"
+      },
+      "writable": true,
+      "rva": "0x40650"
+    },
+    {
+      "name": "profile_table",
+      "va": "0x50010000",
+      "size": 72,
+      "kind": "buffer",
+      "initial": {
+        "hex": "0400000002000000000064006e00780082008c0096000000000000000000000000000000000000000a00c800d200dc00e600f000fa00000000000000000000000000000000000000"
+      },
+      "writable": false
+    },
+    {
+      "name": "output",
+      "va": "0x50020000",
+      "size": 14,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_map_40650": "$map_header"
+  },
+  "cases": [
+    {
+      "name": "negative-position-clamps",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": -1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "first-record",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "interior-position",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 5
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "second-record-endpoint",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 0,
+        "arg_2": 1,
+        "arg_3": 10
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "id-equals-group-count",
+      "entry": "eng3.eng3_1b650",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3"
+      ],
+      "vars": {
+        "arg_0": "$output",
+        "arg_1": 1,
+        "arg_2": 1,
+        "arg_3": 5
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ]
+}

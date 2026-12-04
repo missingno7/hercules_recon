@@ -1,0 +1,601 @@
+{
+  "schema": 1,
+  "family": "eng3_sample_mean_smoothing_1c5c0",
+  "scope": "Finite synthetic input prefixes for eng3_1c5c0. Source declares two short arrays by exact native symbol address (0x41380 and 0x40f20) but does not state their capacities. Each case initializes only the count and sample elements it reads, plus the two scalar starting values. The test compares return behavior and final memory; no sample-array ownership or runtime capacity is claimed.",
+  "functions": [
+    "eng3.1c5c0"
+  ],
+  "regions": [
+    {
+      "name": "x_samples",
+      "rva": "0x41380",
+      "size": 6,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": false
+    },
+    {
+      "name": "y_samples",
+      "rva": "0x40f20",
+      "size": 6,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": false
+    },
+    {
+      "name": "x_value",
+      "rva": "0x40648",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "y_value",
+      "rva": "0x40610",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_41380": "$x_samples",
+    "_g_eng3_40f20": "$y_samples",
+    "_g_eng3_40648": "$x_value",
+    "_g_eng3_40610": "$y_value"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "empty-sample-prefixes",
+      "entry": "eng3.1c5c0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "x_samples": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "y_samples": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "x_value": [
+          [
+            0,
+            "u16",
+            120
+          ]
+        ],
+        "y_value": [
+          [
+            0,
+            "u16",
+            2040
+          ]
+        ]
+      }
+    },
+    {
+      "name": "single-sample-crossing-wrap",
+      "entry": "eng3.1c5c0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "x_samples": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            101
+          ]
+        ],
+        "y_samples": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            4090
+          ]
+        ],
+        "x_value": [
+          [
+            0,
+            "u16",
+            110
+          ]
+        ],
+        "y_value": [
+          [
+            0,
+            "u16",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "two-sample-means",
+      "entry": "eng3.1c5c0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "x_samples": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            101
+          ],
+          [
+            4,
+            "u16",
+            103
+          ]
+        ],
+        "y_samples": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            4090
+          ],
+          [
+            4,
+            "u16",
+            10
+          ]
+        ],
+        "x_value": [
+          [
+            0,
+            "u16",
+            102
+          ]
+        ],
+        "y_value": [
+          [
+            0,
+            "u16",
+            2042
+          ]
+        ]
+      }
+    },
+    {
+      "name": "negative-short-difference",
+      "entry": "eng3.1c5c0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "x_samples": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            150
+          ]
+        ],
+        "y_samples": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            200
+          ]
+        ],
+        "x_value": [
+          [
+            0,
+            "u16",
+            100
+          ]
+        ],
+        "y_value": [
+          [
+            0,
+            "u16",
+            100
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.1c5c0",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+    "prototype": {
+      "id": "eng3.1c5c0",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng3/handlers_16240.cpp",
+      "symbol": "_eng3_1c5c0",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x1c5c0",
+      "size": 352,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng3_1c5c0(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng3_41380",
+        "offset": 3,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_41380",
+        "offset": 26,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 52,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 104,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 122,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 129,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 140,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "offset": 151,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40f20",
+        "offset": 158,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40f20",
+        "offset": 171,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 201,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 286,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 294,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 311,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 318,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 330,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "offset": 341,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/handlers_16240.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.17835800000466406,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+      },
+      "stdout": "handlers_16240.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "81dbfcc2ab3ea26a0469994f678e34e5393421b8e07c1c1000286b3c076b2cee",
+      "object_path": "work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_eng3_41380",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1c5c0",
+            "claim": "mean loops read a count word followed by exactly the count short samples"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x41380",
+            "claim": "source declaration for g_eng3_41380 as a short array"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x40f20",
+            "claim": "source declaration for g_eng3_40f20 as a short array"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x41380",
+            "claim": "pinned native address identity for g_eng3_41380"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x40f20",
+            "claim": "pinned native address identity for g_eng3_40f20"
+          }
+        ]
+      },
+      {
+        "symbol": "_g_eng3_40f20",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1c5c0",
+            "claim": "mean loops read a count word followed by exactly the count short samples"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x41380",
+            "claim": "source declaration for g_eng3_41380 as a short array"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x40f20",
+            "claim": "source declaration for g_eng3_40f20 as a short array"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x41380",
+            "claim": "pinned native address identity for g_eng3_41380"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x40f20",
+            "claim": "pinned native address identity for g_eng3_40f20"
+          }
+        ]
+      },
+      {
+        "symbol": "_g_eng3_40648",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1c5c0",
+            "claim": "mean loops read a count word followed by exactly the count short samples"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x41380",
+            "claim": "source declaration for g_eng3_41380 as a short array"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x40f20",
+            "claim": "source declaration for g_eng3_40f20 as a short array"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x41380",
+            "claim": "pinned native address identity for g_eng3_41380"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x40f20",
+            "claim": "pinned native address identity for g_eng3_40f20"
+          }
+        ]
+      },
+      {
+        "symbol": "_g_eng3_40610",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1c5c0",
+            "claim": "mean loops read a count word followed by exactly the count short samples"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x41380",
+            "claim": "source declaration for g_eng3_41380 as a short array"
+          },
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x40f20",
+            "claim": "source declaration for g_eng3_40f20 as a short array"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x41380",
+            "claim": "pinned native address identity for g_eng3_41380"
+          },
+          {
+            "path": "recovery.json",
+            "rva": "0x40f20",
+            "claim": "pinned native address identity for g_eng3_40f20"
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng3/sources.json": "9047146296bbe3db15a3a8e1ca5189f1787810f1aea2055547d4cc2a1a78725e"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 174,
+      "udt_layouts": 26,
+      "type_stream_sha256": "42022ede1be637cbf4bef353b47e1a9c64424a17b5e68e433600a1005c88c022"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.5427034000167623,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      {
+        "path": "src/eng3/handlers_16240.cpp",
+        "rva": "0x1c5c0",
+        "claim": "mean loops read a count word followed by exactly the count short samples"
+      },
+      {
+        "path": "src/eng3/handlers_16240.cpp",
+        "rva": "0x41380",
+        "claim": "source declaration for g_eng3_41380 as a short array"
+      },
+      {
+        "path": "src/eng3/handlers_16240.cpp",
+        "rva": "0x40f20",
+        "claim": "source declaration for g_eng3_40f20 as a short array"
+      },
+      {
+        "path": "recovery.json",
+        "rva": "0x41380",
+        "claim": "pinned native address identity for g_eng3_41380"
+      },
+      {
+        "path": "recovery.json",
+        "rva": "0x40f20",
+        "claim": "pinned native address identity for g_eng3_40f20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "base_revision": "0e27bb150a4662ea59419d936c0e82860dce2a4f",
+  "compile_errors": {},
+  "compiler_calls": 1,
+  "compiler_calls_scope": "fresh uncached TU baseline; invocation calls are in .run.json",
+  "diagnostic_only": true,
+  "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+  "rows": [
+    {
+      "classes": {
+        "identical": 36,
+        "relocation-operand only": 5
+      },
+      "compiled_instruction_count": 41,
+      "compiled_relocations": [
+        {
+          "offset": 7,
+          "symbol": "_pending_action_group_count",
+          "type": 6
+        },
+        {
+          "offset": 14,
+          "symbol": "_pending_action_group_table",
+          "type": 6
+        },
+        {
+          "offset": 24,
+          "symbol": "_pending_action_group_limit",
+          "type": 6
+        },
+        {
+          "offset": 34,
+          "symbol": "_title_0c450",
+          "type": 20
+        },
+        {
+          "offset": 62,
+          "symbol": "_pending_action_group_count",
+          "type": 6
+        }
+      ],
+      "compiled_size": 96,
+      "dominant_class": "identical",
+      "family": "reference-only",
+      "first_real_difference": null,
+      "id": "eng1.initialize_pending_action_groups",
+      "moved_pair_count": 0,
+      "native_instruction_count": 41,
+      "native_size": 96,
+      "object_sha256": "76b35c44ce9f6c72949cef7f145c3c94e6aad07f091e9b0cf1b8b8e706c426e3",
+      "obligation": {
+        "basis": "decoded instructions equal; relocation/reference binding remains",
+        "decode_coverage": {
+          "compiled": {
+            "complete": true,
+            "decoded_bytes": 96,
+            "instructions": 41,
+            "total_bytes": 96,
+            "undecoded_bytes": 0
+          },
+          "native": {
+            "complete": true,
+            "decoded_bytes": 96,
+            "instructions": 41,
+            "total_bytes": 96,
+            "undecoded_bytes": 0
+          }
+        },
+        "first_divergence": {
+          "class": "relocation-operand only",
+          "compiled_instruction": "cmp word ptr [0], di",
+          "compiled_offset": "0x4",
+          "moved": false,
+          "native_instruction": "cmp word ptr [0x10071380], di",
+          "native_offset": "0x4"
+        },
+        "helper_evidence": [],
+        "instruction_equal": true,
+        "kind": "reference-only",
+        "route": "reference_work",
+        "schema_version": 1
+      },
+      "permutation_only": false,
+      "preprocessed_input_identity": "f6603cb3f8476455734fea7639a11ce8dcf3f5ef76b2b9900636831d0e4ea26e",
+      "real_difference_count": 0,
+      "register_map": {},
+      "register_map_consistent": true,
+      "relocation_count": 5,
+      "reordered": false,
+      "rva": "0x2af80",
+      "same_instruction_multiset": true,
+      "size_equal": true,
+      "source": "src/shared/registry_allocation.c",
+      "source_sha256": "73369969166f79ce524c6222911f9c5de170c67e30b4c56e16af0d710b4f17c3",
+      "stack_slot_map": {},
+      "status": "CODEGEN_SIMILAR",
+      "symbol": "_initialize_pending_action_groups",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_listing": [
+        {
+          "bytes": "56",
+          "instruction": "push esi",
+          "offset": "0x0"
+        },
+        {
+          "bytes": "57",
+          "instruction": "push edi",
+          "offset": "0x1"
+        },
+        {
+          "bytes": "33ff",
+          "instruction": "xor edi, edi",
+          "offset": "0x2"
+        },
+        {
+          "bytes": "66393d80130710",
+          "instruction": "cmp word ptr [0x10071380], di",
+          "offset": "0x4"
+        },
+        {
+          "bytes": "7646",
+          "instruction": "jbe 0x2afd3",
+          "offset": "0xb"
+        },
+        {
+          "bytes": "bee0130710",
+          "instruction": "mov esi, 0x100713e0",
+          "offset": "0xd"
+        },
+        {
+          "bytes": "33c0",
+          "instruction": "xor eax, eax",
+          "offset": "0x12"
+        },
+        {
+          "bytes": "6a00",
+          "instruction": "push 0",
+          "offset": "0x14"
+        },
+        {
+          "bytes": "66a194130710",
+          "instruction": "mov ax, word ptr [0x10071394]",
+          "offset": "0x16"
+        },
+        {
+          "bytes": "c1e002",
+          "instruction": "shl eax, 2",
+          "offset": "0x1c"
+        },
+        {
+          "bytes": "50",
+          "instruction": "push eax",
+          "offset": "0x1f"
+        },
+        {
+          "bytes": "56",
+          "instruction": "push esi",
+          "offset": "0x20"
+        },
+        {
+          "bytes": "e81a140000",
+          "instruction": "call 0x2c3c0",
+          "offset": "0x21"
+        },
+        {
+          "bytes": "83c40c",
+          "instruction": "add esp, 0xc",
+          "offset": "0x26"
+        },
+        {
+          "bytes": "85c0",
+          "instruction": "test eax, eax",
+          "offset": "0x29"
+        },
+        {
+          "bytes": "7421",
+          "instruction": "je 0x2afce",
+          "offset": "0x2b"
+        },
+        {
+          "bytes": "8b0e",
+          "instruction": "mov ecx, dword ptr [esi]",
+          "offset": "0x2d"
+        },
+        {
+          "bytes": "33d2",
+          "instruction": "xor edx, edx",
+          "offset": "0x2f"
+        },
+        {
+          "bytes": "47",
+          "instruction": "inc edi",
+          "offset": "0x31"
+        },
+        {
+          "bytes": "83c604",
+          "instruction": "add esi, 4",
+          "offset": "0x32"
+        },
+        {
+          "bytes": "c701ffffffff",
+          "instruction": "mov dword ptr [ecx], 0xffffffff",
+          "offset": "0x35"
+        },
+        {
+          "bytes": "668b1580130710",
+          "instruction": "mov dx, word ptr [0x10071380]",
+          "offset": "0x3b"
+        },
+        {
+          "bytes": "3bfa",
+          "instruction": "cmp edi, edx",
+          "offset": "0x42"
+        },
+        {
+          "bytes": "7ccc",
+          "instruction": "jl 0x2af92",
+          "offset": "0x44"
+        },
+        {
+          "bytes": "b801000000",
+          "instruction": "mov eax, 1",
+          "offset": "0x46"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x4b"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x4c"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x4d"
+        },
+        {
+          "bytes": "33c0",
+          "instruction": "xor eax, eax",
+          "offset": "0x4e"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x50"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x51"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x52"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x53"
+        },
+        {
+          "bytes": "b801000000",
+          "instruction": "mov eax, 1",
+          "offset": "0x54"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x59"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x5a"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5b"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5c"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5d"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5e"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5f"
+        }
+      ],
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "tu_artifact_key": "3745358c1c01c9c661d64feb38623bbc7403f8110136379fc6cae61ce7fd40d8"
+    },
+    {
+      "classes": {
+        "identical": 36,
+        "relocation-operand only": 5
+      },
+      "compiled_instruction_count": 41,
+      "compiled_relocations": [
+        {
+          "offset": 7,
+          "symbol": "_pending_action_group_count",
+          "type": 6
+        },
+        {
+          "offset": 14,
+          "symbol": "_pending_action_group_table",
+          "type": 6
+        },
+        {
+          "offset": 24,
+          "symbol": "_pending_action_group_limit",
+          "type": 6
+        },
+        {
+          "offset": 34,
+          "symbol": "_title_0c450",
+          "type": 20
+        },
+        {
+          "offset": 62,
+          "symbol": "_pending_action_group_count",
+          "type": 6
+        }
+      ],
+      "compiled_size": 96,
+      "dominant_class": "identical",
+      "family": "reference-only",
+      "first_real_difference": null,
+      "id": "eng3.shared_1f360",
+      "moved_pair_count": 0,
+      "native_instruction_count": 41,
+      "native_size": 96,
+      "object_sha256": "76b35c44ce9f6c72949cef7f145c3c94e6aad07f091e9b0cf1b8b8e706c426e3",
+      "obligation": {
+        "basis": "decoded instructions equal; relocation/reference binding remains",
+        "decode_coverage": {
+          "compiled": {
+            "complete": true,
+            "decoded_bytes": 96,
+            "instructions": 41,
+            "total_bytes": 96,
+            "undecoded_bytes": 0
+          },
+          "native": {
+            "complete": true,
+            "decoded_bytes": 96,
+            "instructions": 41,
+            "total_bytes": 96,
+            "undecoded_bytes": 0
+          }
+        },
+        "first_divergence": {
+          "class": "relocation-operand only",
+          "compiled_instruction": "cmp word ptr [0], di",
+          "compiled_offset": "0x4",
+          "moved": false,
+          "native_instruction": "cmp word ptr [0x10040b9c], di",
+          "native_offset": "0x4"
+        },
+        "helper_evidence": [],
+        "instruction_equal": true,
+        "kind": "reference-only",
+        "route": "reference_work",
+        "schema_version": 1
+      },
+      "permutation_only": false,
+      "preprocessed_input_identity": "f6603cb3f8476455734fea7639a11ce8dcf3f5ef76b2b9900636831d0e4ea26e",
+      "real_difference_count": 0,
+      "register_map": {},
+      "register_map_consistent": true,
+      "relocation_count": 5,
+      "reordered": false,
+      "rva": "0x1f360",
+      "same_instruction_multiset": true,
+      "size_equal": true,
+      "source": "src/shared/registry_allocation.c",
+      "source_sha256": "73369969166f79ce524c6222911f9c5de170c67e30b4c56e16af0d710b4f17c3",
+      "stack_slot_map": {},
+      "status": "CODEGEN_SIMILAR",
+      "symbol": "_initialize_pending_action_groups",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_listing": [
+        {
+          "bytes": "56",
+          "instruction": "push esi",
+          "offset": "0x0"
+        },
+        {
+          "bytes": "57",
+          "instruction": "push edi",
+          "offset": "0x1"
+        },
+        {
+          "bytes": "33ff",
+          "instruction": "xor edi, edi",
+          "offset": "0x2"
+        },
+        {
+          "bytes": "66393d9c0b0410",
+          "instruction": "cmp word ptr [0x10040b9c], di",
+          "offset": "0x4"
+        },
+        {
+          "bytes": "7646",
+          "instruction": "jbe 0x1f3b3",
+          "offset": "0xb"
+        },
+        {
+          "bytes": "bee00b0410",
+          "instruction": "mov esi, 0x10040be0",
+          "offset": "0xd"
+        },
+        {
+          "bytes": "33c0",
+          "instruction": "xor eax, eax",
+          "offset": "0x12"
+        },
+        {
+          "bytes": "6a00",
+          "instruction": "push 0",
+          "offset": "0x14"
+        },
+        {
+          "bytes": "66a1b00b0410",
+          "instruction": "mov ax, word ptr [0x10040bb0]",
+          "offset": "0x16"
+        },
+        {
+          "bytes": "c1e002",
+          "instruction": "shl eax, 2",
+          "offset": "0x1c"
+        },
+        {
+          "bytes": "50",
+          "instruction": "push eax",
+          "offset": "0x1f"
+        },
+        {
+          "bytes": "56",
+          "instruction": "push esi",
+          "offset": "0x20"
+        },
+        {
+          "bytes": "e8ca060000",
+          "instruction": "call 0x1fa50",
+          "offset": "0x21"
+        },
+        {
+          "bytes": "83c40c",
+          "instruction": "add esp, 0xc",
+          "offset": "0x26"
+        },
+        {
+          "bytes": "85c0",
+          "instruction": "test eax, eax",
+          "offset": "0x29"
+        },
+        {
+          "bytes": "7421",
+          "instruction": "je 0x1f3ae",
+          "offset": "0x2b"
+        },
+        {
+          "bytes": "8b0e",
+          "instruction": "mov ecx, dword ptr [esi]",
+          "offset": "0x2d"
+        },
+        {
+          "bytes": "33d2",
+          "instruction": "xor edx, edx",
+          "offset": "0x2f"
+        },
+        {
+          "bytes": "47",
+          "instruction": "inc edi",
+          "offset": "0x31"
+        },
+        {
+          "bytes": "83c604",
+          "instruction": "add esi, 4",
+          "offset": "0x32"
+        },
+        {
+          "bytes": "c701ffffffff",
+          "instruction": "mov dword ptr [ecx], 0xffffffff",
+          "offset": "0x35"
+        },
+        {
+          "bytes": "668b159c0b0410",
+          "instruction": "mov dx, word ptr [0x10040b9c]",
+          "offset": "0x3b"
+        },
+        {
+          "bytes": "3bfa",
+          "instruction": "cmp edi, edx",
+          "offset": "0x42"
+        },
+        {
+          "bytes": "7ccc",
+          "instruction": "jl 0x1f372",
+          "offset": "0x44"
+        },
+        {
+          "bytes": "b801000000",
+          "instruction": "mov eax, 1",
+          "offset": "0x46"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x4b"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x4c"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x4d"
+        },
+        {
+          "bytes": "33c0",
+          "instruction": "xor eax, eax",
+          "offset": "0x4e"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x50"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x51"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x52"
+        },
+        {
+          "bytes": "5f",
+          "instruction": "pop edi",
+          "offset": "0x53"
+        },
+        {
+          "bytes": "b801000000",
+          "instruction": "mov eax, 1",
+          "offset": "0x54"
+        },
+        {
+          "bytes": "5e",
+          "instruction": "pop esi",
+          "offset": "0x59"
+        },
+        {
+          "bytes": "c3",
+          "instruction": "ret",
+          "offset": "0x5a"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5b"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5c"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5d"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5e"
+        },
+        {
+          "bytes": "90",
+          "instruction": "nop",
+          "offset": "0x5f"
+        }
+      ],
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "tu_artifact_key": "3745358c1c01c9c661d64feb38623bbc7403f8110136379fc6cae61ce7fd40d8"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "compiler_calls": 1,
+    "dominant_classes": {
+      "identical": 2
+    },
+    "families": {
+      "allocator-only": 0,
+      "extent": 0,
+      "real logic": 0,
+      "reference-only": 2,
+      "scheduling": 0
+    },
+    "group_count": 1,
+    "permutation_only_count": 0,
+    "register_map_inconsistent_count": 0,
+    "row_count": 2
+  }
+}

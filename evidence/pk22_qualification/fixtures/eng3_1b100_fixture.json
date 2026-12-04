@@ -1,0 +1,645 @@
+{
+  "schema": 1,
+  "family": "eng3_grid_profile_1b100",
+  "scope": "Finite signed-byte input domain for type values 0..4, fx in {0,32,63}, and fz=0. The grid scale table is read from the exact 80-byte original-backed static table at ENG3 RVA 0x39a68; the signed-byte input buffer covers exactly the highest byte read by these type/fx cases. Compare 16-bit return values and writable memory. No game startup, map capacity or table ownership claim.",
+  "functions": [
+    "eng3.eng3_1b100"
+  ],
+  "regions": [
+    {
+      "name": "grid_scale_table",
+      "rva": "0x39a68",
+      "size": 80,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x39a68"
+      },
+      "writable": false
+    },
+    {
+      "name": "shape_program",
+      "va": "0x50010000",
+      "size": 18,
+      "kind": "buffer",
+      "initial": {
+        "hex": "962fb43eaff32ec0e6534add1f19fdba4503"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_eng3_grid_39a68": "$grid_scale_table"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "type0-negative-high-bit-sentinel",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            128
+          ],
+          [
+            2,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type0-high-value-direct-return",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            127
+          ],
+          [
+            2,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type0-interpolation-fx0",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            32
+          ],
+          [
+            2,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type0-interpolation-fx32",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 32,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            32
+          ],
+          [
+            2,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type0-interpolation-fx63",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 63,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            32
+          ],
+          [
+            2,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type1-table-step-fx63",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 63,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            1
+          ],
+          [
+            2,
+            "u8",
+            32
+          ],
+          [
+            3,
+            "u8",
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "name": "type4-table-step-fx63",
+      "entry": "eng3.eng3_1b100",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 63,
+        "arg_1": 0,
+        "arg_2": "$shape_program"
+      },
+      "returns": [
+        "eax:u16"
+      ],
+      "pop": 0,
+      "writes": {
+        "shape_program": [
+          [
+            0,
+            "u8",
+            4
+          ],
+          [
+            16,
+            "u8",
+            32
+          ],
+          [
+            17,
+            "u8",
+            63
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.eng3_1b100",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+    "prototype": {
+      "id": "eng3.eng3_1b100",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng3/handlers_16240.cpp",
+      "symbol": "_eng3_1b100",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x1b100",
+      "size": 480,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "short eng3_1b100(long fx, long fz, signed char *p)",
+      "return_type": "short",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "fx",
+          "type": "long",
+          "base_type": "long",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 1,
+          "name": "fz",
+          "type": "long",
+          "base_type": "long",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 2,
+          "name": "p",
+          "type": "signed char *",
+          "base_type": "signed char",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_0": {
+          "kind": "scalar",
+          "choices": [
+            0,
+            32,
+            63
+          ],
+          "min": 0,
+          "max": 63,
+          "declared_type": "long",
+          "contract": true
+        },
+        "arg_1": {
+          "kind": "scalar",
+          "choices": [
+            0
+          ],
+          "min": 0,
+          "max": 0,
+          "declared_type": "long",
+          "contract": true
+        }
+      },
+      "pointers": [
+        {
+          "index": 2,
+          "object": {
+            "name": "shape_program",
+            "element_type": "signed char",
+            "count": 18,
+            "shape": {
+              "type": "signed char",
+              "declared_size": 1,
+              "accesses": [
+                {
+                  "offset": 0,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x7",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x10",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x33",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 1,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 1,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "shape_program": []
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 53,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 94,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 129,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 180,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 215,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 252,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 265,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 280,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 335,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 352,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 425,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "offset": 454,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/handlers_16240.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.1327494999859482,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk22\\wt\\src\\eng3\\handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+      },
+      "stdout": "handlers_16240.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "8c6093bd30269f0b22c643172751b48fcb3cd0a3a4efc0b97f6aa4aafcfd85d0",
+      "object_path": "work\\cmp1_lane_22\\build\\4d471c75bdd42293.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_eng3_grid_39a68",
+        "source": "explicit_contract",
+        "evidence": [
+          {
+            "path": "src/eng3/handlers_16240.cpp",
+            "rva": "0x1b100",
+            "claim": "source branch logic and signed-byte input access"
+          },
+          {
+            "path": "src/eng3/camera_lookup_data_399f0.c",
+            "rva": "0x39a68",
+            "claim": "five 16-byte Eng3GridScale entries and initializer"
+          },
+          {
+            "path": "assets/pc/HERCULES/ENG3.DLL",
+            "rva": "0x39a68",
+            "claim": "80 original bytes independently match the source initializer"
+          },
+          {
+            "path": "recovery.json",
+            "claim": "pinned ENG3 image and function target extent"
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng3/sources.json": "9047146296bbe3db15a3a8e1ca5189f1787810f1aea2055547d4cc2a1a78725e"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 174,
+      "udt_layouts": 26,
+      "type_stream_sha256": "42022ede1be637cbf4bef353b47e1a9c64424a17b5e68e433600a1005c88c022"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "2": {
+          "type": "signed char",
+          "declared_size": 1,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x7",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x10",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x33",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 1,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3527634999481961,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      {
+        "path": "src/eng3/handlers_16240.cpp",
+        "rva": "0x1b100",
+        "claim": "source branch logic and signed-byte input access"
+      },
+      {
+        "path": "src/eng3/camera_lookup_data_399f0.c",
+        "rva": "0x39a68",
+        "claim": "five 16-byte Eng3GridScale entries and initializer"
+      },
+      {
+        "path": "assets/pc/HERCULES/ENG3.DLL",
+        "rva": "0x39a68",
+        "claim": "80 original bytes independently match the source initializer"
+      },
+      {
+        "path": "recovery.json",
+        "claim": "pinned ENG3 image and function target extent"
+      }
+    ]
+  }
+}

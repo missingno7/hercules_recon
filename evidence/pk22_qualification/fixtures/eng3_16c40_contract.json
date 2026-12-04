@@ -1,0 +1,310 @@
+{
+  "family": "eng3_background_composition_16c40",
+  "scope": "Finite synthetic domain for the original ENG3 backdrop composition: compare all renderer-service call targets, ordered 32-bit arguments, declared memory at each call boundary and final global/buffer memory under inactive/active and x-coordinate wrap cases. Exact global RVAs and accessed sizes follow original absolute operands at 0x16c41..0x16e8b; frame and primitive providers cover only the fields used here. Callee renderer effects, runtime allocation and engine startup are excluded. This does not claim storage ownership or production buffer capacity.",
+  "evidence": [
+    {
+      "path": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x16c40",
+      "claim": "target body, absolute data operands and CALL targets at 0x16d2e/0x16d49/0x16d74"
+    },
+    {
+      "path": "src/eng3/handlers_16240.cpp",
+      "rva": "0x16c40",
+      "claim": "source operations, struct offsets and callee declarations"
+    },
+    {
+      "path": "recovery.json",
+      "claim": "pinned ENG3 image and exact target extent"
+    }
+  ],
+  "regions": [
+    {
+      "name": "g405b0",
+      "rva": "0x405b0",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "camera_y",
+      "rva": "0x405e4",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "camera_z",
+      "rva": "0x405e8",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "unknown40580",
+      "rva": "0x40580",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "center_y",
+      "rva": "0x40620",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "condition",
+      "rva": "0x3fb8c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "stripe_y",
+      "rva": "0x38520",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "stripe_height",
+      "rva": "0x3fb88",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "frame_current",
+      "rva": "0x41448",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "frame_other",
+      "rva": "0x4144c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342243072
+        ]
+      ]
+    },
+    {
+      "name": "prim_current",
+      "rva": "0x43164",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "frame_prefix",
+      "va": "0x50010000",
+      "size": 152,
+      "kind": "buffer",
+      "initial": {
+        "hex": "a85ed25e4fe9b48076b0be47c6b040e8d644e3308c9c0ce02003aa86c5eb8709307c3da9018c51fdae8b717d7df3eea20819db1cb9d1f33f99239702c1b028031bc2b27226c57e883d121450f0dea474ac2551d699810d7e0580105836a2ae1f1d3f6d29aa1d53eaf9d7c6c67856400dfd0e4ccc74b3e945f800020a83e7c65c29da4927d7abbcc445750008222211114444333366665555"
+      },
+      "writable": true
+    },
+    {
+      "name": "primitive_prefix",
+      "va": "0x50020000",
+      "size": 64,
+      "kind": "buffer",
+      "initial": {
+        "hex": "fc721fd013185f0498d0d525ff91e3de1a98f921b2db8a01ded8f028fe51f16aed57a21e40f75f451237e8085ef24a3c2de85f98fd94f24754565e48112ab0a0"
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_405b0": "$g405b0",
+    "_g_camera_y_70ca4": "$camera_y",
+    "_g_eng3_camera_z_405e8": "$camera_z",
+    "_g_eng3_unknown_40580": "$unknown40580",
+    "_g_eng3_center_y_40620": "$center_y",
+    "_g_eng3_unknown_3fb8c": "$condition",
+    "_g_eng3_unknown_38520": "$stripe_y",
+    "_g_eng3_unknown_3fb88": "$stripe_height",
+    "_g_eng3_frame_41448": "$frame_current",
+    "_g_eng3_frame_4144c": "$frame_other",
+    "_g_eng3_prim_43164": "$prim_current"
+  },
+  "stubs": {
+    "dispatch_engine_2c960": {
+      "rva": "0x1ff80",
+      "symbols": [
+        "_dispatch_engine_2c960"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "g405b0",
+        "camera_y",
+        "camera_z",
+        "unknown40580",
+        "center_y",
+        "condition",
+        "stripe_y",
+        "stripe_height",
+        "frame_current",
+        "frame_other",
+        "prim_current",
+        "frame_prefix",
+        "primitive_prefix",
+        "global_g_eng3_rect_35110",
+        "global_g_eng3_rect_35118"
+      ]
+    },
+    "title_0c650": {
+      "rva": "0x1fbd0",
+      "symbols": [
+        "_title_0c650"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "g405b0",
+        "camera_y",
+        "camera_z",
+        "unknown40580",
+        "center_y",
+        "condition",
+        "stripe_y",
+        "stripe_height",
+        "frame_current",
+        "frame_other",
+        "prim_current",
+        "frame_prefix",
+        "primitive_prefix",
+        "global_g_eng3_rect_35110",
+        "global_g_eng3_rect_35118"
+      ]
+    },
+    "eng3_072a0": {
+      "rva": "0x72a0",
+      "symbols": [
+        "_eng3_072a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "g405b0",
+        "camera_y",
+        "camera_z",
+        "unknown40580",
+        "center_y",
+        "condition",
+        "stripe_y",
+        "stripe_height",
+        "frame_current",
+        "frame_other",
+        "prim_current",
+        "frame_prefix",
+        "primitive_prefix",
+        "global_g_eng3_rect_35110",
+        "global_g_eng3_rect_35118"
+      ]
+    }
+  }
+}

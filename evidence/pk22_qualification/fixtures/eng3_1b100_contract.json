@@ -1,0 +1,61 @@
+{
+  "family": "eng3_grid_profile_1b100",
+  "scope": "Finite signed-byte input domain for type values 0..4, fx in {0,32,63}, and fz=0. The grid scale table is read from the exact 80-byte original-backed static table at ENG3 RVA 0x39a68; the signed-byte input buffer covers exactly the highest byte read by these type/fx cases. Compare 16-bit return values and writable memory. No game startup, map capacity or table ownership claim.",
+  "evidence": [
+    {
+      "path": "src/eng3/handlers_16240.cpp",
+      "rva": "0x1b100",
+      "claim": "source branch logic and signed-byte input access"
+    },
+    {
+      "path": "src/eng3/camera_lookup_data_399f0.c",
+      "rva": "0x39a68",
+      "claim": "five 16-byte Eng3GridScale entries and initializer"
+    },
+    {
+      "path": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x39a68",
+      "claim": "80 original bytes independently match the source initializer"
+    },
+    {
+      "path": "recovery.json",
+      "claim": "pinned ENG3 image and function target extent"
+    }
+  ],
+  "regions": [
+    {
+      "name": "grid_scale_table",
+      "rva": "0x39a68",
+      "size": 80,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x39a68"
+      },
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "_g_eng3_grid_39a68": "$grid_scale_table"
+  },
+  "objects": {
+    "2": {
+      "name": "shape_program",
+      "element_type": "signed char",
+      "count": 18
+    }
+  },
+  "domains": {
+    "0": {
+      "choices": [
+        0,
+        32,
+        63
+      ]
+    },
+    "1": {
+      "choices": [
+        0
+      ]
+    }
+  }
+}
