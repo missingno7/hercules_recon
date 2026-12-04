@@ -1,0 +1,34 @@
+{
+  "schema": "pk10.compiler_call_ledger.v1",
+  "count_unit": "actual compiler (cl.exe) invocations; linker attempts excluded",
+  "before_rehearsal_total": 51,
+  "groups": [
+    {
+      "group": "fresh VC5 funcdiff source-unit diagnostics",
+      "calls": 6,
+      "successful": 6,
+      "notes": "One fresh compile per owned source unit."
+    },
+    {
+      "group": "retained final dual-compiler fixtures",
+      "calls": 28,
+      "successful": 28,
+      "notes": "grid 8; spatial 4; boundary 4; decoder 8; collision 4."
+    },
+    {
+      "group": "discarded/retried fixture attempts",
+      "calls": 14,
+      "successful": 12,
+      "notes": "grid pre-link attempt 4; spatial --help duplicate-definition attempt 2 and initial modern transcript attempt 2; boundary pre-fix run 4; collision helper compile failure 2 (one successful source compile, one failed helper compile)."
+    },
+    {
+      "group": "fresh VC5 leaf comparisons for unledgered ENG1 rows",
+      "calls": 3,
+      "successful": 3,
+      "notes": "One per 200e0, 20990, 20b50."
+    }
+  ],
+  "rehearsal_calls": null,
+  "total_including_rehearsal": null,
+  "basis": "Attempt counts from retained compile_attempts.json, fixture aggregate compiler_calls, funcdiff run receipts, and recorded failed exploratory runs."
+}

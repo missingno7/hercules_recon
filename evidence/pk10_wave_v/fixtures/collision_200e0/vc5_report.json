@@ -1,0 +1,1586 @@
+{
+  "compiler": "vc5",
+  "all_equal": true,
+  "case_count": 27,
+  "scope": "24 finite original/source Unicorn comparisons: helper EAX false/truthy values, six signed separation planes, six touching planes, x-delta thresholds ±2049/±2048/±2047, signed WORD extremes, modeled helper arguments and stack-local output bytes at call boundaries, final area memory, actor memory, EAX, ESP and callee-saved registers. The actor-bounds producer is modeled identically; no actor extent or resource behavior claim.",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source_sha256": "fc25944cf4ff551952d5b9eca0a720fbed165f27236b54f40dd80a49e31cb6a3",
+  "build": {
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-y1zkpcsh\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\collision_query.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-5vkhx_ac\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\actor_bounds_service.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+        "/NOLOGO",
+        "/DLL",
+        "/NOENTRY",
+        "/NODEFAULTLIB",
+        "/INCREMENTAL:NO",
+        "/OPT:NOREF",
+        "/BASE:0x45000000",
+        "/OUT:D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\fixture.dll",
+        "/MAP:D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\fixture.map",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-y1zkpcsh\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-5vkhx_ac\\candidate.obj"
+      ]
+    ],
+    "objects": [
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\collision_query.c",
+        "sha256": "ed7ab0bb8554679e8bb54d42ec69490256b8e96b6ad838b13dee655f0e900ec8"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\actor_bounds_service.c",
+        "sha256": "de5b339207ace0e0e8cc0431910bf9f2927a5745f6e8619242a3e2f907e653a4"
+      }
+    ],
+    "image_sha256": "5277e66150443efbdac585522b344f9f7406e71b058304fdeb74814dbaabc31d"
+  },
+  "compile_replay": {
+    "kind": "vc5",
+    "identity": "msvc5_rtm",
+    "compiler": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+    "compiler_sha256": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+    "linker": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+    "linker_sha256": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1",
+    "inputs": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\scripts\\legacy_replay.py": "c8c2208829b8344a14a763b14d83f8c6773ae618954d63123681f565557db7cf",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\collision_query.c": "fc25944cf4ff551952d5b9eca0a720fbed165f27236b54f40dd80a49e31cb6a3",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\actor_bounds_2a880.h": "b136bd16d35b8e18f686dd5cf69b0971968f2c58b79018505b9e2fb23daefce1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_2a170.h": "30eb882e358f93159d9729d9e48e2bac0ce746cd1406332891eac060ab45cc8b",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\actor_bounds_service.c": "44e5f3ab8341de16aacf55f305aa8b0923df7f5cd8493779942b4e03d628c62e"
+    },
+    "compiler_calls": 2,
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-y1zkpcsh\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\collision_query.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\compile-5vkhx_ac\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\collision_200e0\\vc5\\actor_bounds_service.c"
+      ]
+    ],
+    "matching_acceptance": false
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "helper-zero",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          100,
+          -100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "helper_result": 0
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "result": 0
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "fully-touching",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-actor-y-below-area",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          -1,
+          0,
+          10,
+          -1,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000ffff00000a00ffff0a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-actor-z-below-area",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          -1,
+          10,
+          10,
+          -1
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "00000000ffff0a000a00ffff",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-area-x-below-actor",
+        "area": [
+          0,
+          0,
+          0,
+          0,
+          10,
+          10
+        ],
+        "bounds": [
+          1,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              0,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0100000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          0,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-area-z-below-actor",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          0
+        ],
+        "bounds": [
+          0,
+          0,
+          1,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              0
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000001000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          0
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-area-y-below-actor",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          10
+        ],
+        "bounds": [
+          0,
+          1,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              0,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000010000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "gap-actor-x-below-area",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          -1,
+          0,
+          0,
+          -1,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "ffff00000000ffff0a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "actor-y-touch",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a0000000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "actor-z-touch",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          0
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000000",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "area-x-touch",
+        "area": [
+          0,
+          0,
+          0,
+          0,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              0,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          0,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "area-z-touch",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          0
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              0
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          0
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "area-y-touch",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              0,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "actor-x-touch",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          0,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "00000000000000000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta--2049",
+        "area": [
+          -2049,
+          0,
+          0,
+          -2039,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              -2049,
+              0,
+              0,
+              -2039,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -2049,
+          0,
+          0,
+          -2039,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta--2048",
+        "area": [
+          -2048,
+          0,
+          0,
+          -2038,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              -2048,
+              0,
+              0,
+              -2038,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -2048,
+          0,
+          0,
+          -2038,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta--2047",
+        "area": [
+          -2047,
+          0,
+          0,
+          -2037,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              -2047,
+              0,
+              0,
+              -2037,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -2047,
+          0,
+          0,
+          -2037,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta-2047",
+        "area": [
+          2047,
+          0,
+          0,
+          2057,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              2047,
+              0,
+              0,
+              2057,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          2047,
+          0,
+          0,
+          2057,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta-2048",
+        "area": [
+          2048,
+          0,
+          0,
+          2058,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              2048,
+              0,
+              0,
+              2058,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          2048,
+          0,
+          0,
+          2058,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "x-delta-2049",
+        "area": [
+          2049,
+          0,
+          0,
+          2059,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 0,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              2049,
+              0,
+              0,
+              2059,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -2047,
+          0,
+          0,
+          -2037,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "signed-min-area",
+        "area": [
+          -32768,
+          -32768,
+          -32768,
+          -32760,
+          32767,
+          32767
+        ],
+        "bounds": [
+          -32768,
+          -32768,
+          -32768,
+          32767,
+          32767,
+          32767
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              -32768,
+              -32768,
+              -32768,
+              -32760,
+              32767,
+              32767
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "008000800080ff7fff7fff7f",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -32768,
+          -32768,
+          -32768,
+          -32760,
+          32767,
+          32767
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "signed-max-area",
+        "area": [
+          32760,
+          -32768,
+          -32768,
+          32767,
+          32767,
+          32767
+        ],
+        "bounds": [
+          32760,
+          -32768,
+          -32768,
+          32767,
+          32767,
+          32767
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              32760,
+              -32768,
+              -32768,
+              32767,
+              32767,
+              32767
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "f87f00800080ff7fff7fff7f",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          32760,
+          -32768,
+          -32768,
+          32767,
+          32767,
+          32767
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "signed-min-actor",
+        "area": [
+          -32768,
+          0,
+          0,
+          -32760,
+          10,
+          10
+        ],
+        "bounds": [
+          -32768,
+          0,
+          0,
+          -32760,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              -32768,
+              0,
+              0,
+              -32760,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "00800000000008800a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          -32768,
+          0,
+          0,
+          -32760,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "signed-mixed-touch",
+        "area": [
+          32767,
+          -32768,
+          1,
+          32767,
+          32767,
+          20
+        ],
+        "bounds": [
+          32767,
+          -32768,
+          1,
+          32767,
+          32767,
+          20
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              32767,
+              -32768,
+              1,
+              32767,
+              32767,
+              20
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "ff7f00800100ff7fff7f1400",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          32767,
+          -32768,
+          1,
+          32767,
+          32767,
+          20
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "helper-truthy-00000001",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 1
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 1
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "helper-truthy-00000002",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 2
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 2
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    },
+    {
+      "case": {
+        "name": "helper-truthy-80000000",
+        "area": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "bounds": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "helper_result": 2147483648
+      },
+      "result": {
+        "result": 1,
+        "events": [
+          {
+            "target": "actor_bounds_2a880",
+            "arguments": [
+              1627390464,
+              "stack-local",
+              0
+            ],
+            "area_at_call": [
+              0,
+              0,
+              0,
+              10,
+              10,
+              10
+            ],
+            "output_before": "c7c7c7c7c7c7c7c7c7c7c7c7",
+            "output_after": "0000000000000a000a000a00",
+            "result": 2147483648
+          }
+        ],
+        "area_after": [
+          0,
+          0,
+          0,
+          10,
+          10,
+          10
+        ],
+        "actor_after": "000000000000000000000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1556 @@
+{
+  "compiler": "vc5",
+  "all_equal": true,
+  "case_count": 15,
+  "scope": "Fifteen caller-shaped original/source Unicorn comparisons: tag-zero and tag-one scalar branches, 0x16 bilinear branch, 64/65/127 sentinels, signed negative sample, shared coefficient-owner mutation/restoration, result, external call boundary (none), coefficient/program read transcript, stack, callee-saved registers and final sequence memory. Source-only wrap plus two measured-owner fail guards are separate.",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source_sha256": {
+    "src\\eng1\\query_20990.c": "75458c849fc3bf850487af6f9fb23ba10191026e47bfd24f09bd7a49c76b8227",
+    "src\\eng1\\grid_query_data.c": "841bb6c71cafb23a995421bb4f6a5560e486b61d377d33bd9fed81780b6be5b7",
+    "src\\eng1\\payload_dispatch_data.c": "72c031fb55841dec4c33eb17a57f9c04a761fc66f79b423e418ee5eb7a312056"
+  },
+  "providers": {
+    "coefficient_prefix_rva": "0x5e0d0",
+    "coefficient_prefix_size": 104,
+    "sequence_alias_rva": "0x5e138",
+    "sequence_alias_size": 112,
+    "prefix_sha256": "5117def35fe664ea3e5f48c16c36a6e08704421264f643e6ecbca2531f3024db",
+    "sequence_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2"
+  },
+  "build": {
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-jqxwlq96\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_20990.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-cxc7y_k7\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\grid_query_data.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-467sb68p\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\payload_dispatch_data.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-kk2f0vuu\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\incomplete_hook.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+        "/NOLOGO",
+        "/DLL",
+        "/NOENTRY",
+        "/NODEFAULTLIB",
+        "/INCREMENTAL:NO",
+        "/OPT:NOREF",
+        "/BASE:0x45000000",
+        "/OUT:D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\fixture.dll",
+        "/MAP:D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\fixture.map",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-jqxwlq96\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-cxc7y_k7\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-467sb68p\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-kk2f0vuu\\candidate.obj"
+      ]
+    ],
+    "objects": [
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_20990.c",
+        "sha256": "d8b5894c4a4bac45df8110e781ab9a94150202574397d309c4ee208ec527d4c6"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\grid_query_data.c",
+        "sha256": "61203fcc861b1a61cfc797458df530cbe2a276fa63f738ded32b400bd7a3d115"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\payload_dispatch_data.c",
+        "sha256": "2443db78479159ecc5cc90ae3693743f53919c994a319ba13d5fc034435951ba"
+      },
+      {
+        "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\incomplete_hook.c",
+        "sha256": "8b226bf7cba507e78756b84febe86da16f31eeec286bf47d1d6bebfd152b5186"
+      }
+    ],
+    "image_sha256": "0ca33ed0d77a76c5bcde8e903ea160d5720b5064a1a3e7a044fbb145a2061802"
+  },
+  "compile_replay": {
+    "kind": "vc5",
+    "identity": "msvc5_rtm",
+    "compiler": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+    "compiler_sha256": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+    "linker": "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe",
+    "linker_sha256": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1",
+    "inputs": {
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\scripts\\legacy_replay.py": "c8c2208829b8344a14a763b14d83f8c6773ae618954d63123681f565557db7cf",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe": "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb",
+      "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\link.exe": "279544809e6353c8e622eb88aea94e86b0258f3c4b8a976373bf4d68a41b63e1",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_20990.c": "75458c849fc3bf850487af6f9fb23ba10191026e47bfd24f09bd7a49c76b8227",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_20990.h": "c3687aea684cbcf9ed174f8109266a2b80aec0020ccb0ffa048448c84ebf67c6",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\incomplete.h": "5adc2faffd4bd9b11c6c2c4eddb7032d952006c0fe9954523441f1e459942a57",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\grid_query_data.c": "841bb6c71cafb23a995421bb4f6a5560e486b61d377d33bd9fed81780b6be5b7",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\grid_query_20d30.h": "7438e69f3aac21e14c1bee23245236141472885325adc5638ac05989586a7cc0",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\payload_dispatch_data.c": "72c031fb55841dec4c33eb17a57f9c04a761fc66f79b423e418ee5eb7a312056",
+      "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\incomplete_hook.c": "f6c4ab1db4c550938c9d5e664337853615ab0dea69105871558437134f742e4e"
+    },
+    "compiler_calls": 4,
+    "commands": [
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-jqxwlq96\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\query_20990.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-cxc7y_k7\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\grid_query_data.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-467sb68p\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\src\\eng1\\payload_dispatch_data.c"
+      ],
+      [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\compile-kk2f0vuu\\candidate.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk10\\wt\\work\\pk10\\query_20990\\vc5\\incomplete_hook.c"
+      ]
+    ],
+    "matching_acceptance": false
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "tag-0-scalar",
+        "x": 32,
+        "y": 0,
+        "program": "000a1e0000000000",
+        "expected": 40
+      },
+      "native": {
+        "result": 40,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "0a"
+          ],
+          [
+            "program",
+            2,
+            1,
+            "1e"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 40,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "0a"
+          ],
+          [
+            "program",
+            2,
+            1,
+            "1e"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-0-negative-sample",
+        "x": 32,
+        "y": 0,
+        "program": "00ff1e0000000000",
+        "expected": 4294967295
+      },
+      "native": {
+        "result": 4294967295,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "ff"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 4294967295,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "ff"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-0-sentinel-64",
+        "x": 32,
+        "y": 0,
+        "program": "00401e0000000000",
+        "expected": 0
+      },
+      "native": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-0-sentinel-65",
+        "x": 32,
+        "y": 0,
+        "program": "00411e0000000000",
+        "expected": 2
+      },
+      "native": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-0-sentinel-127",
+        "x": 32,
+        "y": 0,
+        "program": "007f1e0000000000",
+        "expected": 126
+      },
+      "native": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "00"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-1-row",
+        "x": 16,
+        "y": 0,
+        "program": "0104140000000000",
+        "expected": 24
+      },
+      "native": {
+        "result": 24,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "04"
+          ],
+          [
+            "program",
+            2,
+            1,
+            "14"
+          ],
+          [
+            "prefix",
+            20,
+            4,
+            "1f000000"
+          ],
+          [
+            "prefix",
+            24,
+            4,
+            "08000000"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 24,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "04"
+          ],
+          [
+            "program",
+            2,
+            1,
+            "14"
+          ],
+          [
+            "prefix",
+            20,
+            4,
+            "1f000000"
+          ],
+          [
+            "prefix",
+            24,
+            4,
+            "08000000"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-1-sentinel-64",
+        "x": 0,
+        "y": 0,
+        "program": "0140140000000000",
+        "expected": 0
+      },
+      "native": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-1-sentinel-65",
+        "x": 0,
+        "y": 0,
+        "program": "0141140000000000",
+        "expected": 2
+      },
+      "native": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-1-sentinel-127",
+        "x": 0,
+        "y": 0,
+        "program": "017f140000000000",
+        "expected": 126
+      },
+      "native": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "01"
+          ],
+          [
+            "prefix",
+            16,
+            4,
+            "08000000"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-sentinel-64",
+        "x": 0,
+        "y": 0,
+        "program": "1640000000000000000000000000000000000000000000000000000000000000",
+        "expected": 0
+      },
+      "native": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 0,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "40"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-sentinel-65",
+        "x": 0,
+        "y": 0,
+        "program": "1641000000000000000000000000000000000000000000000000000000000000",
+        "expected": 2
+      },
+      "native": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 2,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "41"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-sentinel-127",
+        "x": 0,
+        "y": 0,
+        "program": "167f000000000000000000000000000000000000000000000000000000000000",
+        "expected": 126
+      },
+      "native": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 126,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "14151620"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "7f"
+          ]
+        ],
+        "sequence_after_sha256": "b04cb8822d733eee691188918a6d2bad000d2062b511c95a61a3960b549e0ef2",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-bilinear",
+        "x": 2,
+        "y": 16,
+        "program": "1600000a1400001e283200000000000000000000000000000000000000000000",
+        "expected": 32,
+        "sequence_mutations": {
+          "0": 16,
+          "4": 3
+        }
+      },
+      "native": {
+        "result": 32,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "03000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "10000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            7,
+            1,
+            "1e"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "9061240d8ae42a610463abc714d32b0c71d9af6e2cc4d2e9ed8a71b53a73855f",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 32,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "03000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "10000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            7,
+            1,
+            "1e"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "9061240d8ae42a610463abc714d32b0c71d9af6e2cc4d2e9ed8a71b53a73855f",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-live-lane-2-update",
+        "x": 2,
+        "y": 16,
+        "program": "1600000a1400001e283200000000000000000000000000000000000000000000",
+        "expected": 30,
+        "sequence_mutations": {
+          "0": 0,
+          "4": 3
+        }
+      },
+      "native": {
+        "result": 30,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "03000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "00000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            7,
+            1,
+            "1e"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "871a30f05e99b22020e0032359e39ae4e7fb7b6e62874e943db0b1061656f99e",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 30,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "03000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "00000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            7,
+            1,
+            "1e"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "871a30f05e99b22020e0032359e39ae4e7fb7b6e62874e943db0b1061656f99e",
+        "sequence_unchanged": true
+      }
+    },
+    {
+      "case": {
+        "name": "tag-16-live-lane-3-stride-update",
+        "x": 2,
+        "y": 16,
+        "program": "1600000a1400001e283200000000000000000000000000000000000000000000",
+        "expected": 37,
+        "sequence_mutations": {
+          "0": 16,
+          "4": 4
+        }
+      },
+      "native": {
+        "result": 37,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "04000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "10000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "program",
+            9,
+            1,
+            "32"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "168c1e03a24cc1290757d84086eef1fff47233f988e9bc80097c0e261f4e3013",
+        "sequence_unchanged": true
+      },
+      "source": {
+        "result": 37,
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "16"
+          ],
+          [
+            "prefix",
+            96,
+            4,
+            "03010000"
+          ],
+          [
+            "prefix",
+            0,
+            4,
+            "04000000"
+          ],
+          [
+            "sequence",
+            4,
+            4,
+            "04000000"
+          ],
+          [
+            "program",
+            3,
+            1,
+            "0a"
+          ],
+          [
+            "prefix",
+            100,
+            4,
+            "02000000"
+          ],
+          [
+            "sequence",
+            0,
+            4,
+            "10000000"
+          ],
+          [
+            "program",
+            4,
+            1,
+            "14"
+          ],
+          [
+            "program",
+            8,
+            1,
+            "28"
+          ],
+          [
+            "program",
+            9,
+            1,
+            "32"
+          ],
+          [
+            "prefix",
+            4,
+            4,
+            "3f000000"
+          ],
+          [
+            "prefix",
+            8,
+            4,
+            "04000000"
+          ]
+        ],
+        "sequence_after_sha256": "168c1e03a24cc1290757d84086eef1fff47233f988e9bc80097c0e261f4e3013",
+        "sequence_unchanged": true
+      }
+    }
+  ],
+  "source_only": {
+    "wrap_control": {
+      "result": 2,
+      "reads": [
+        [
+          "program",
+          0,
+          1,
+          "01"
+        ],
+        [
+          "prefix",
+          16,
+          4,
+          "08000000"
+        ],
+        [
+          "program",
+          0,
+          1,
+          "01"
+        ],
+        [
+          "program",
+          1,
+          1,
+          "01"
+        ],
+        [
+          "prefix",
+          20,
+          4,
+          "1f000000"
+        ],
+        [
+          "prefix",
+          24,
+          4,
+          "08000000"
+        ]
+      ]
+    },
+    "owner_guards": [
+      {
+        "name": "negative-tag-owner-guard",
+        "guard_rva": "0x5e1c0",
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "ff"
+          ]
+        ]
+      },
+      {
+        "name": "index-13-lane-guard",
+        "guard_rva": "0x5e1a8",
+        "reads": [
+          [
+            "program",
+            0,
+            1,
+            "0d"
+          ],
+          [
+            "sequence",
+            104,
+            4,
+            "76060504"
+          ],
+          [
+            "program",
+            1,
+            1,
+            "02"
+          ],
+          [
+            "program",
+            2,
+            1,
+            "03"
+          ],
+          [
+            "sequence",
+            108,
+            4,
+            "03020100"
+          ]
+        ]
+      }
+    ]
+  }
+}

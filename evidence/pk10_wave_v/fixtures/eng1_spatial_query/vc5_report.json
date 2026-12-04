@@ -1,0 +1,243 @@
+{
+  "scope": "Finite original/source query-family comparison under Unicorn; actor_bounds_2a880 is a shared fixture service model; no game execution.",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source_sha256": "4e8555018694420b0acd4223588d9a59235e4c001e9fa543ca97f04538187cd6",
+  "candidate_sha256": "fb4bd8fc0930682b5122d0aa4c0c496111ad1c54265970b3d45c136565bccb72",
+  "fixture_sha256": "1193d0eb6ce70ef3d851689c408fab56e7f737ab419b3d7a36757f0ef46c5ed6",
+  "fixture_image_sha256": "df69d6de422eb00dbf6e23242f2ddc89c5500c7979c82babcd031ac783fa59e4",
+  "cases": 18,
+  "all_equal": true,
+  "per_function_masked": {
+    "eng1_1a9b0": {
+      "masked_equal": true,
+      "compiled_size": 48,
+      "target_size": 48,
+      "differing_bytes": 0,
+      "mismatch_regions": [],
+      "symbols": {
+        "_eng1_1a9e0": "0x1a9e0",
+        "_eng1_1ab00": "0x1ab00",
+        "_g_engine_interface": "0x70f20"
+      },
+      "conflicts": [],
+      "unsupported": [],
+      "relocations": 3
+    },
+    "eng1_1a9e0": {
+      "masked_equal": false,
+      "compiled_size": 256,
+      "target_size": 288,
+      "differing_bytes": 268,
+      "mismatch_regions": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          21
+        ],
+        [
+          23,
+          33
+        ],
+        [
+          34,
+          102
+        ],
+        [
+          109,
+          110
+        ],
+        [
+          111,
+          132
+        ],
+        [
+          133,
+          216
+        ],
+        [
+          220,
+          288
+        ]
+      ],
+      "symbols": {
+        "_g_71ee0": "0x10244483",
+        "_g_eng1_setup_pointer_72020": "0xf720200d"
+      },
+      "conflicts": [
+        {
+          "symbol": "_g_eng1_setup_pointer_72020",
+          "offset": 216,
+          "implied": "0x3c8b1a74",
+          "previous": "0xf720200d"
+        },
+        {
+          "reason": "absolute relocation offsets differ from target base relocations",
+          "compiled": [
+            1,
+            102,
+            216
+          ],
+          "target": [
+            2,
+            55,
+            246
+          ]
+        }
+      ],
+      "unsupported": [],
+      "relocations": 3
+    },
+    "eng1_1ab00": {
+      "masked_equal": false,
+      "compiled_size": 80,
+      "target_size": 80,
+      "differing_bytes": 53,
+      "mismatch_regions": [
+        [
+          13,
+          30
+        ],
+        [
+          34,
+          56
+        ],
+        [
+          60,
+          74
+        ]
+      ],
+      "symbols": {
+        "_actor_bounds_2a880": "0x74c2302e",
+        "_bounds_overlap": "0x226345",
+        "_g_eng1_setup_pointer_72018": "0x72018"
+      },
+      "conflicts": [],
+      "unsupported": [],
+      "relocations": 3
+    },
+    "eng1_26de0": {
+      "masked_equal": false,
+      "compiled_size": 224,
+      "target_size": 176,
+      "differing_bytes": 156,
+      "mismatch_regions": [
+        [
+          28,
+          40
+        ],
+        [
+          44,
+          56
+        ],
+        [
+          60,
+          66
+        ],
+        [
+          70,
+          92
+        ],
+        [
+          96,
+          104
+        ],
+        [
+          108,
+          110
+        ],
+        [
+          114,
+          140
+        ],
+        [
+          144,
+          163
+        ],
+        [
+          167,
+          176
+        ],
+        [
+          180,
+          181
+        ],
+        [
+          185,
+          224
+        ]
+      ],
+      "symbols": {
+        "_actor_bounds_2a880": "0x2a880",
+        "_eng1_1a9b0": "0x8507328f",
+        "_g_actor_pipeline_storage_71440": "0xf0bf2bbe",
+        "_g_pipeline_word_6fec4": "0xfcc4835b",
+        "_point_in_box_2a810": "0xc0877f04"
+      },
+      "conflicts": [
+        {
+          "symbol": "_g_actor_pipeline_storage_71440",
+          "offset": 66,
+          "implied": "0x7d04c2bf",
+          "previous": "0xf0bf2bbe"
+        },
+        {
+          "symbol": "_g_actor_pipeline_storage_71440",
+          "offset": 104,
+          "implied": "0x7366d0b8",
+          "previous": "0xf0bf2bbe"
+        },
+        {
+          "symbol": "_g_actor_pipeline_storage_71440",
+          "offset": 110,
+          "implied": "0xf010023e",
+          "previous": "0xf0bf2bbe"
+        },
+        {
+          "symbol": "_point_in_box_2a810",
+          "offset": 140,
+          "implied": "0x5f026e70",
+          "previous": "0xc0877f04"
+        },
+        {
+          "symbol": "_g_actor_pipeline_storage_71440",
+          "offset": 176,
+          "reason": "relocation outside target extent"
+        },
+        {
+          "symbol": "_bounds_overlap",
+          "offset": 181,
+          "reason": "relocation outside target extent"
+        },
+        {
+          "reason": "absolute relocation offsets differ from target base relocations",
+          "compiled": [
+            56,
+            66,
+            104,
+            110,
+            163,
+            176
+          ],
+          "target": [
+            48,
+            59,
+            100,
+            109,
+            122
+          ]
+        }
+      ],
+      "unsupported": [],
+      "relocations": 11
+    }
+  },
+  "toolchain": "pinned msvc5_rtm /O2; two CL invocations",
+  "limitations": [
+    "The actor-bounds producer is modeled identically at the service boundary; the comparison does not prove its semantics.",
+    "Cases populate at most two rows in synthetic g_71ee0 fixture memory; its buffer span claims no production owner, capacity, or out-of-prefix behavior.",
+    "Incoming cdecl argument words may be reused as scratch; return address, ESP/callee-saved registers, and post-argument caller guards are checked. Query/worklist/pipeline state, service-call order and observed non-stack writes are compared."
+  ]
+}
