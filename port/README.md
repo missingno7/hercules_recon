@@ -5,8 +5,9 @@ The optional `HERCULES_BUILD_GAME_SMOKE=ON` exposes `hercules_game_smoke`
 retain their source guards and exact-RVA fail traps. It builds TITLE from the
 canonical library and reuses the bridged engine diagnostics. The host's private
 `smoke/<configuration>/` directory contains `title.dll`, `eng1.dll`, `eng3.dll`
-and SDL3. Configure with the existing ENG1 diagnostic's fresh duplicate-free
-`HERCULES_ENG1_GAP_LINK_LOG` receipt. Build with at most two compiler jobs.
+and SDL3. Configure with `HERCULES_BUILD_GAME_SMOKE=ON` and set
+`HERCULES_ENG1_GAP_LINK_LOG` to the raw audit log path. The checkpoint command
+refreshes that log before building. Use at most two compiler jobs.
 
 The smoke target compiles the canonical select, dispatch, switch and resolver.
 Only its Win32 load/unload leaves are port adapters: they restrict basenames,
@@ -20,7 +21,7 @@ another level through TITLE. A tick target counts completed engine dispatches
 across entries; a dispatch switching back to TITLE is recorded separately.
 
 ```powershell
-cmake --build <build> --config RelWithDebInfo --target hercules_game_smoke --parallel 2
+cmake --build <build> --config RelWithDebInfo --target hercules_game_smoke --parallel 1
 python -B port/instrumentation/capture_eng1_init.py <build>/smoke/RelWithDebInfo/hercules_game_smoke.exe --assets assets/pc/HERCULES --game-smoke --output work/hand2/smoke_summary.json
 ```
 
@@ -33,6 +34,48 @@ SDL window and script; headless mode uses the existing logical clock. Optional
 `--reference-eng1` and `--reference-eng3` directories compare each available
 `<route>/tick_hashes.json` tape, reporting the exact common prefix and first
 difference. Hash agreement proves that finite state projection only.
+
+`--input-tape` selects one reusable gameplay tape: `walk-right`, `walk-left`,
+`jumps`, `attacks`, or `mixed`. The files in
+`port/instrumentation/game_smoke_tapes/` use a compact periodic format: a
+`period N` line followed by nonoverlapping, 1-based inclusive tick ranges and
+button names; gaps are neutral. Buttons name the original default controls
+from EXE RVA `0x36158`: arrows plus Z (Jump), X (Sword), C (Punch), D (Power
+Punch), and S (Weapon). The host emits key down/up events for state changes.
+`startup_probe.c` sends those events through the same SDL queue used by the
+TITLE walk; `window_video.c` turns them into virtual-key samples;
+`compat/host_units.py` routes `GetAsyncKeyState` to `window_virtual_key`;
+`src/pc/host_input.c` performs the `host_input_keyboard_7f30` / `8040` input
+collection, and the canonical warm-delivery path sends the resulting packet.
+The tape starts only after an engine is active and does not write engine state.
+
+With `--input-tape`, the runner executes every route idle once and checks its
+tick-tape SHA-256 against `port/instrumentation/game_smoke_baseline.json`, then
+runs the selected tape twice on Training and every password route. The summary records
+`input_tape`, reached ticks, first stop, state/frame determinism, and the idle
+comparison. Stops are recorded without failing the checkpoint. A baseline
+mismatch or differing state/frame tape exits with status 2. PNG contact sheets
+are written to `--sheets-dir` (default: `sheets/` beside the summary), one per
+route. They use the classic indexed frame and RGB palette records, sampling
+every 250 ticks and the last good frame. A route with no captured renderer
+frame gets an explicitly empty sheet (`contact_sheet_frames: 0`).
+
+Configure the build once with the game smoke option and an audit log path, for
+example from `port/`:
+
+```powershell
+cmake --preset msvc-x86 -DHERCULES_BUILD_GAME_SMOKE=ON -DHERCULES_ENG1_GAP_LINK_LOG=../work/sit1/eng1-gap-link.log
+```
+
+After source landings, run the checkpoint from the repository root. It refreshes
+the raw ENG1 link audit, builds the smoke host, then performs idle regression and
+the two mixed-tape runs. Build failure, an idle-baseline mismatch, or
+nondeterminism exits nonzero; gameplay stops remain report data. The summary
+and contact sheets go under `work/sit1/`.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File port/instrumentation/run_game_smoke_checkpoint.ps1 -BuildDirectory <build> -Assets assets/pc/HERCULES
+```
 
 The Windows x86 host links the canonical 36-unit TITLE static library and calls
 `title_0c1f0`, the historical `PC_DLLEngineMain` implementation. It publishes

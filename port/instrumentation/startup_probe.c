@@ -268,6 +268,184 @@ void probe_eng1_training_controls(unsigned long tick)
         ++cursor;
     }
 }
+
+#ifdef HERCULES_GAME_SMOKE
+typedef struct GameInputTapeRun {
+    unsigned long first, last, buttons;
+} GameInputTapeRun;
+
+static const struct {
+    const char *name;
+    SDL_Scancode key;
+    unsigned long bit;
+} game_input_controls[] = {
+    {"RIGHT", SDL_SCANCODE_RIGHT, 1UL << 0},
+    {"LEFT", SDL_SCANCODE_LEFT, 1UL << 1},
+    {"UP", SDL_SCANCODE_UP, 1UL << 2},
+    {"DOWN", SDL_SCANCODE_DOWN, 1UL << 3},
+    {"JUMP", SDL_SCANCODE_Z, 1UL << 4},
+    {"SWORD", SDL_SCANCODE_X, 1UL << 5},
+    {"PUNCH", SDL_SCANCODE_C, 1UL << 6},
+    {"POWER_PUNCH", SDL_SCANCODE_D, 1UL << 7},
+    {"WEAPON", SDL_SCANCODE_S, 1UL << 8},
+};
+
+static GameInputTapeRun game_input_tape_runs[256];
+static size_t game_input_tape_run_count;
+static unsigned long game_input_tape_period, game_input_tape_previous;
+static bool game_input_tape_loaded;
+
+static char *game_input_tape_field(char **cursor)
+{
+    char *start;
+    while (**cursor == ' ' || **cursor == '\t' || **cursor == '\r' || **cursor == '\n')
+        ++*cursor;
+    if (**cursor == 0 || **cursor == '#')
+        return NULL;
+    start = *cursor;
+    while (**cursor && **cursor != ' ' && **cursor != '\t' && **cursor != '\r' &&
+           **cursor != '\n' && **cursor != '#')
+        ++*cursor;
+    if (**cursor == '#')
+        **cursor = 0;
+    else if (**cursor)
+        *(*cursor)++ = 0;
+    return start;
+}
+
+static bool game_input_tape_number(const char *text, unsigned long *value)
+{
+    char *end;
+    unsigned long number = strtoul(text, &end, 10);
+    if (end == text || *end != 0 || number == 0 || number > 9600)
+        return false;
+    *value = number;
+    return true;
+}
+
+static bool game_input_tape_buttons(char *text, unsigned long *buttons)
+{
+    char *cursor = text;
+    unsigned long result = 0;
+    if (strcmp(text, "-") == 0) {
+        *buttons = 0;
+        return true;
+    }
+    while (*cursor) {
+        char *end = strchr(cursor, '+');
+        size_t length = end ? (size_t)(end - cursor) : strlen(cursor);
+        size_t i;
+        bool found = false;
+        if (length == 0 || length >= 32)
+            return false;
+        for (i = 0; i < sizeof(game_input_controls) / sizeof(game_input_controls[0]); ++i) {
+            if (strlen(game_input_controls[i].name) == length &&
+                memcmp(cursor, game_input_controls[i].name, length) == 0) {
+                if (result & game_input_controls[i].bit)
+                    return false;
+                result |= game_input_controls[i].bit;
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+            return false;
+        if (!end)
+            break;
+        cursor = end + 1;
+    }
+    *buttons = result;
+    return true;
+}
+
+bool probe_game_input_tape_load(const char *path)
+{
+    FILE *input = fopen(path, "rb");
+    char line[256];
+    unsigned long prior_end = 0;
+    unsigned long line_number = 0;
+    if (!input) {
+        fprintf(stderr, "Game smoke input tape: cannot open %s\n", path);
+        return false;
+    }
+    game_input_tape_run_count = 0;
+    game_input_tape_period = 0;
+    game_input_tape_previous = 0;
+    while (fgets(line, sizeof(line), input)) {
+        char *cursor = line;
+        char *first, *second, *third, *extra;
+        unsigned long start, last, buttons;
+        ++line_number;
+        first = game_input_tape_field(&cursor);
+        if (!first)
+            continue;
+        second = game_input_tape_field(&cursor);
+        third = game_input_tape_field(&cursor);
+        extra = game_input_tape_field(&cursor);
+        if (!second || extra) {
+            fprintf(stderr, "Game smoke input tape: malformed line %lu\n", line_number);
+            fclose(input);
+            return false;
+        }
+        if (strcmp(first, "period") == 0) {
+            if (third || game_input_tape_period || game_input_tape_run_count ||
+                !game_input_tape_number(second, &game_input_tape_period)) {
+                fprintf(stderr, "Game smoke input tape: invalid period on line %lu\n", line_number);
+                fclose(input);
+                return false;
+            }
+            continue;
+        }
+        if (!game_input_tape_period || !third || game_input_tape_run_count ==
+                sizeof(game_input_tape_runs) / sizeof(game_input_tape_runs[0]) ||
+            !game_input_tape_number(first, &start) || !game_input_tape_number(second, &last) ||
+            !game_input_tape_buttons(third, &buttons) || start <= prior_end || last < start ||
+            last > game_input_tape_period) {
+            fprintf(stderr, "Game smoke input tape: invalid run on line %lu\n", line_number);
+            fclose(input);
+            return false;
+        }
+        game_input_tape_runs[game_input_tape_run_count].first = start;
+        game_input_tape_runs[game_input_tape_run_count].last = last;
+        game_input_tape_runs[game_input_tape_run_count].buttons = buttons;
+        ++game_input_tape_run_count;
+        prior_end = last;
+    }
+    fclose(input);
+    if (!game_input_tape_period) {
+        fprintf(stderr, "Game smoke input tape: missing period directive\n");
+        return false;
+    }
+    game_input_tape_loaded = true;
+    printf("{\"game_input_tape_loaded\":true,\"period\":%lu,\"runs\":%u}\n",
+           game_input_tape_period, (unsigned int)game_input_tape_run_count);
+    return true;
+}
+
+void probe_game_input_tape_tick(unsigned long tick)
+{
+    unsigned long local_tick, buttons = 0;
+    size_t i;
+    if (!game_input_tape_loaded || tick == 0)
+        return;
+    local_tick = (tick - 1) % game_input_tape_period + 1;
+    for (i = 0; i < game_input_tape_run_count; ++i) {
+        const GameInputTapeRun *run = &game_input_tape_runs[i];
+        if (local_tick < run->first)
+            break;
+        if (local_tick <= run->last) {
+            buttons = run->buttons;
+            break;
+        }
+    }
+    for (i = 0; i < sizeof(game_input_controls) / sizeof(game_input_controls[0]); ++i) {
+        unsigned long bit = game_input_controls[i].bit;
+        if ((buttons ^ game_input_tape_previous) & bit)
+            push_key(game_input_controls[i].key, (buttons & bit) != 0);
+    }
+    game_input_tape_previous = buttons;
+}
+#endif
 #endif
 
 void probe_report_input(unsigned long mask)

@@ -36,6 +36,8 @@ bool probe_menu_interactive(void);
 void probe_reset_title_walk(void);
 void probe_walk_controls(int password_level);
 bool probe_passwords_visible(void);
+bool probe_game_input_tape_load(const char *path);
+void probe_game_input_tape_tick(unsigned long tick);
 void probe_report_window(const char *boundary);
 void probe_report_engine(const char *site, const char *path, const char *suffix);
 int probe_renderer_fixture(void);

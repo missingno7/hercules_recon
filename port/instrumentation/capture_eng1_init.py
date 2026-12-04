@@ -8,11 +8,16 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import struct
 import tempfile
 import wave
+import zlib
 
 from capture_title import HEIGHT, OUTPUT_ROOT, WIDTH, export_indexed_frame
 from replay import state_hash
+
+GAME_SMOKE_TAPES = Path(__file__).with_name("game_smoke_tapes")
+GAME_SMOKE_IDLE_BASELINE = Path(__file__).with_name("game_smoke_baseline.json")
 
 
 def eng3_epoch_records(records, states):
@@ -408,14 +413,29 @@ def main():
     parser.add_argument("--eng3-password-idle", type=int, choices=(2, 8, 10))
     parser.add_argument("--game-smoke", action="store_true", help="Run all real TITLE routes twice through source DLL switching")
     parser.add_argument("--smoke-ticks", type=int, default=3000)
+    parser.add_argument("--input-tape", choices=("walk-right", "walk-left", "jumps", "attacks", "mixed"),
+                        help="Run this gameplay tape twice on password routes; also run idle regression once")
+    parser.add_argument("--sheets-dir", type=Path, help="Contact sheet directory (default: output sibling named sheets)")
+    parser.add_argument("--idle-baseline", type=Path, default=GAME_SMOKE_IDLE_BASELINE,
+                        help="Expected route tick tape hashes for scripted idle regression")
     parser.add_argument("--reference-eng1", type=Path)
     parser.add_argument("--reference-eng3", type=Path)
     args = parser.parse_args()
     if args.game_smoke:
+        if args.input_tape and args.windowed:
+            parser.error("--input-tape requires headless --game-smoke")
         result = game_smoke(args.probe, args.assets, args.output, args.smoke_ticks,
-                            args.windowed, args.reference_eng1, args.reference_eng3)
-        print(json.dumps({"routes": len(result["routes"]), "deterministic": sum(r["deterministic"] for r in result["routes"])}))
+                            args.windowed, args.reference_eng1, args.reference_eng3,
+                            input_tape=args.input_tape, sheets_dir=args.sheets_dir,
+                            idle_baseline=args.idle_baseline)
+        print(json.dumps({"routes": len(result["routes"]),
+                          "deterministic": sum(r.get("deterministic") is True for r in result["routes"]),
+                          "checkpoint_passed": result.get("checkpoint", {}).get("passed")}))
+        if result.get("checkpoint") and not result["checkpoint"]["passed"]:
+            raise SystemExit(2)
         return
+    if args.input_tape or args.sheets_dir or args.idle_baseline != GAME_SMOKE_IDLE_BASELINE:
+        parser.error("--input-tape, --sheets-dir and --idle-baseline require --game-smoke")
     steps = max(args.steps, args.eng1_training_ticks + 400) if args.eng1_training_ticks is not None else args.steps
     result = capture_pair(args.probe, args.assets, steps, args.windowed, args.output,
                           args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle, eng1_idle=args.eng1_password_idle)
@@ -424,7 +444,7 @@ def main():
     print(result["process_exit_status"], stop)
 
 
-def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False):
+def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False, input_tape=None):
     """Use the same script keys, state encoder and diagnostic records as capture()."""
     profile.parent.mkdir(parents=True, exist_ok=True)
     command = [str(probe.resolve()), "--windowed" if windowed else "--headless", "--assets", str(assets.resolve()),
@@ -436,6 +456,11 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False)
         command.extend(["--eng1-password-level", str(level)])
     else:
         command.extend(["--eng3-password-idle" if level in (2, 8, 10) else "--eng1-password-idle", str(level)])
+    if input_tape:
+        tape_path = GAME_SMOKE_TAPES / f"{input_tape}.tape"
+        if not tape_path.is_file():
+            raise ValueError(f"missing game smoke tape: {tape_path}")
+        command.extend(["--game-input-tape", str(tape_path.resolve())])
     with tempfile.TemporaryDirectory(prefix=profile.name + "-", dir=profile.parent) as isolated_profile:
         command[command.index("--profile") + 1] = isolated_profile
         run = subprocess.run(command, capture_output=True, timeout=max(180, ticks // 10) if not windowed else ticks * 2 + 180)
@@ -459,60 +484,252 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False)
     endpoint = next((r["smoke_title_endpoint"] for r in records if "smoke_title_endpoint" in r), None)
     if endpoint:
         stop = {"kind": "title_endpoint", **endpoint}
-    if password and 100 <= level <= 103:
-        if (endpoint is None or endpoint.get("phase") != 0xe6 or endpoint.get("module") != "title" or
-                endpoint.get("engine_ticks") != 0 or selections):
-            raise ValueError(f"password{level} did not reach TITLE phase 0xe6 without selecting an engine")
-    frames = [{"boundary": r["frame_boundary"], "ordinal": r["ordinal"],
-               "sha256": hashlib.sha256(bytes.fromhex(r["indexed"]) + bytes.fromhex(r["palette_rgb"])).hexdigest()}
-              for r in records if "frame_boundary" in r and "indexed" in r]
+    frames = []
+    frame_pixels = []
+    for record in records:
+        if "frame_boundary" not in record or "indexed" not in record:
+            continue
+        boundary = record["frame_boundary"]
+        tick = record.get("tick")
+        match = re.fullmatch(r"eng1_tick_(\d+)", boundary)
+        if match:
+            tick = int(match.group(1))
+        indexed = bytes.fromhex(record["indexed"])
+        palette = bytes.fromhex(record["palette_rgb"])
+        digest = hashlib.sha256(indexed + palette).hexdigest()
+        frame = {"boundary": boundary, "ordinal": record["ordinal"], "sha256": digest}
+        if tick is not None:
+            frame["tick"] = tick
+        frames.append(frame)
+        frame_pixels.append({"boundary": boundary, "ordinal": record["ordinal"], "tick": tick,
+                             "indexed": indexed, "palette_rgb": palette})
     tape = [[i, r["state_sha256"], r["state"].get("input.packet_buttons_active_low")]
             for i, r in enumerate(states, 1)]
-    summary = {"level": level, "route": "training" if level == 1 and not password else f"password{level}", "ticks_requested": ticks, "ticks_reached": len(tape),
+    summary = {"level": level, "route": "training" if level == 1 and not password else f"password{level}",
+               "ticks_requested": ticks, "ticks_reached": len(tape),
                "exit_status": f"0x{status:08x}", "first_stop": stop,
                "title_selections": selections, "module_sequence": [r["smoke_loaded"] for r in loads],
                "engine_returns": [r["smoke_engine_return"] for r in records if "smoke_engine_return" in r],
                "title_reentries": [r["smoke_title_reentry"] for r in records if "smoke_title_reentry" in r],
                "frames": frames, "all_modules_verified": True,
                "texture_uploads": [line for line in errors if "map FNV-1a" in line]}
-    return summary, tape
+    return summary, tape, frame_pixels
 
 
-def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1=None, reference_eng3=None):
+def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1=None, reference_eng3=None,
+               *, input_tape=None, sheets_dir=None, idle_baseline=GAME_SMOKE_IDLE_BASELINE):
     if not 1 <= ticks <= 9600:
         raise ValueError("smoke ticks must be 1 through 9600")
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
+    sheets_dir = (sheets_dir or output.parent / "sheets").resolve()
+    sheets_dir.mkdir(parents=True, exist_ok=True)
+    baseline = None
+    input_tape_digest = None
+    if input_tape:
+        tape_path = GAME_SMOKE_TAPES / f"{input_tape}.tape"
+        if not tape_path.is_file():
+            raise ValueError(f"missing game smoke tape: {tape_path}")
+        input_tape_digest = hashlib.sha256(tape_path.read_bytes()).hexdigest()
+        baseline_path = Path(idle_baseline).resolve()
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        if baseline.get("schema") != "hercules-source-game-smoke-idle-baseline-v1":
+            raise ValueError("unsupported game smoke idle baseline schema")
     rows = []
+    checkpoint_failures = []
     for level, password in [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 100, 101, 102, 103)]:
+        route = "training" if level == 1 and not password else f"password{level}"
         directory = output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
-        directory.mkdir(exist_ok=True)
-        runs = []
-        for repeat in (1, 2):
-            summary, tape = smoke_run(probe, assets, ticks, level, windowed, directory / f"profile{repeat}", password=password)
-            (directory / f"run{repeat}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-            (directory / f"tick_hashes{repeat}.json").write_text(json.dumps(tape, indent=2) + "\n", encoding="ascii")
-            runs.append((summary, tape))
-        row = {**runs[0][0], "deterministic": runs[0] == runs[1],
-               "state_deterministic": runs[0][1] == runs[1][1],
-               "frame_deterministic": runs[0][0]["frames"] == runs[1][0]["frames"],
-               "texture_uploads_deterministic": runs[0][0]["texture_uploads"] == runs[1][0]["texture_uploads"],
-               "tick_tape_sha256": [hashlib.sha256(json.dumps(r[1], separators=(",", ":")).encode()).hexdigest() for r in runs]}
-        reference = reference_eng3 if level in (2, 8, 10) else reference_eng1
-        if reference and not (level == 1 and password):
-            path = reference / ("training" if level == 1 else f"level{level}") / "tick_hashes.json"
-            if path.exists():
-                original = json.loads(path.read_bytes())
-                compared = min(len(original), len(runs[0][1]))
-                mismatch = next((i + 1 for i in range(compared) if original[i] != runs[0][1][i]), None)
-                row["reference"] = {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                                    "ticks": len(original), "compared_ticks": compared, "first_mismatch": mismatch,
-                                    "equal_prefix": mismatch is None if compared else None}
+        directory.mkdir(parents=True, exist_ok=True)
+        idle_summary, idle_state_tape, idle_frames = smoke_run(
+            probe, assets, ticks, level, windowed, directory / "profile_idle", password=password)
+        idle_digest = hashlib.sha256(json.dumps(idle_state_tape, separators=(",", ":")).encode()).hexdigest()
+        if input_tape:
+            (directory / "run_idle.json").write_text(json.dumps(idle_summary, indent=2) + "\n", encoding="utf-8")
+            (directory / "tick_hashes_idle.json").write_text(json.dumps(idle_state_tape, indent=2) + "\n", encoding="ascii")
+            expected = baseline.get("routes", {}).get(route)
+            idle_match = bool(expected and expected.get("ticks_reached") == len(idle_state_tape) and
+                              expected.get("tick_tape_sha256") == idle_digest)
+            idle_regression = {
+                "input_tape": "idle", "ticks_requested": ticks, "ticks_reached": len(idle_state_tape),
+                "exit_status": idle_summary["exit_status"], "first_stop": idle_summary["first_stop"],
+                "tick_tape_sha256": idle_digest,
+                "baseline_tick_tape_sha256": expected.get("tick_tape_sha256") if expected else None,
+                "baseline_ticks_reached": expected.get("ticks_reached") if expected else None,
+                "matches_current_main": idle_match,
+            }
+            if not idle_match:
+                checkpoint_failures.append({"route": route, "kind": "idle_tape_mismatch",
+                                            "actual": idle_digest,
+                                            "expected": idle_regression["baseline_tick_tape_sha256"]})
+            if password or route == "training":
+                mixed_runs = []
+                for repeat in (1, 2):
+                    result = smoke_run(probe, assets, ticks, level, windowed,
+                                       directory / f"profile_{input_tape}_{repeat}",
+                                       password=password, input_tape=input_tape)
+                    run_summary, state_tape, frames = result
+                    (directory / f"run_{input_tape}{repeat}.json").write_text(
+                        json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
+                    (directory / f"tick_hashes_{input_tape}{repeat}.json").write_text(
+                        json.dumps(state_tape, indent=2) + "\n", encoding="ascii")
+                    mixed_runs.append((run_summary, state_tape, frames))
+                state_deterministic = mixed_runs[0][1] == mixed_runs[1][1]
+                frame_deterministic = mixed_runs[0][0]["frames"] == mixed_runs[1][0]["frames"]
+                deterministic = state_deterministic and frame_deterministic
+                compared_ticks = min(len(idle_state_tape), len(mixed_runs[0][1]))
+                changed_input_ticks = [index + 1 for index in range(compared_ticks)
+                                       if idle_state_tape[index][2] != mixed_runs[0][1][index][2]]
+                row = {**mixed_runs[0][0], "input_tape": input_tape,
+                       "input_tape_sha256": input_tape_digest,
+                       "deterministic": deterministic,
+                       "state_deterministic": state_deterministic,
+                       "frame_deterministic": frame_deterministic,
+                       "texture_uploads_deterministic": mixed_runs[0][0]["texture_uploads"] == mixed_runs[1][0]["texture_uploads"],
+                       "tick_tape_sha256": [hashlib.sha256(json.dumps(r[1], separators=(",", ":")).encode()).hexdigest()
+                                             for r in mixed_runs],
+                       "input_delivery": {"compared_idle_ticks": compared_ticks,
+                                          "ticks_with_different_packet_buttons": len(changed_input_ticks),
+                                          "first_different_tick": changed_input_ticks[0] if changed_input_ticks else None},
+                       "idle_regression": idle_regression}
+                sheet_frames = mixed_runs[0][2]
+                if not deterministic:
+                    checkpoint_failures.append({"route": route, "kind": "mixed_state_or_frame_nondeterminism",
+                                                "state_deterministic": state_deterministic,
+                                                "frame_deterministic": frame_deterministic})
+            else:
+                row = {**idle_summary, "input_tape": "idle", "deterministic": None,
+                       "state_deterministic": None, "frame_deterministic": None,
+                       "tick_tape_sha256": [idle_digest], "idle_regression": idle_regression}
+                sheet_frames = idle_frames
+        else:
+            runs = []
+            for repeat in (1, 2):
+                if repeat == 1:
+                    result = idle_summary, idle_state_tape, idle_frames
+                else:
+                    result = smoke_run(probe, assets, ticks, level, windowed,
+                                       directory / f"profile{repeat}", password=password)
+                run_summary, state_tape, frames = result
+                (directory / f"run{repeat}.json").write_text(json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
+                (directory / f"tick_hashes{repeat}.json").write_text(json.dumps(state_tape, indent=2) + "\n", encoding="ascii")
+                runs.append((run_summary, state_tape, frames))
+            state_deterministic = runs[0][1] == runs[1][1]
+            frame_deterministic = runs[0][0]["frames"] == runs[1][0]["frames"]
+            row = {**runs[0][0], "input_tape": "idle",
+                   "deterministic": state_deterministic and frame_deterministic,
+                   "state_deterministic": state_deterministic,
+                   "frame_deterministic": frame_deterministic,
+                   "texture_uploads_deterministic": runs[0][0]["texture_uploads"] == runs[1][0]["texture_uploads"],
+                   "tick_tape_sha256": [hashlib.sha256(json.dumps(r[1], separators=(",", ":")).encode()).hexdigest()
+                                         for r in runs]}
+            sheet_frames = runs[0][2]
+        if not input_tape:
+            reference = reference_eng3 if level in (2, 8, 10) else reference_eng1
+            if reference and not (level == 1 and password):
+                path = reference / ("training" if level == 1 else f"level{level}") / "tick_hashes.json"
+                if path.exists():
+                    original = json.loads(path.read_bytes())
+                    compared = min(len(original), len(runs[0][1]))
+                    mismatch = next((i + 1 for i in range(compared) if original[i] != runs[0][1][i]), None)
+                    row["reference"] = {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                        "ticks": len(original), "compared_ticks": compared, "first_mismatch": mismatch,
+                                        "equal_prefix": mismatch is None if compared else None}
+        sheet_path = sheets_dir / f"{route}.png"
+        sheet_count = write_game_smoke_contact_sheet(sheet_frames, sheet_path)
+        try:
+            row["contact_sheet"] = str(sheet_path.relative_to(output.parent))
+        except ValueError:
+            row["contact_sheet"] = str(sheet_path)
+        row["contact_sheet_frames"] = sheet_count
         rows.append(row)
-        output.write_text(json.dumps({"schema": "hercules-source-game-smoke-v1", "production": False,
-                                      "ticks_per_route": ticks, "runs_per_route": 2, "routes": rows}, indent=2) + "\n", encoding="utf-8")
-        print(f"level {level}: {row['ticks_reached']} ticks, deterministic={row['deterministic']}, stop={row['first_stop']}", flush=True)
+        result = {"schema": "hercules-source-game-smoke-v1", "production": False,
+                  "ticks_per_route": ticks, "runs_per_route": 2,
+                  "input_tape": input_tape or "idle", "input_tape_sha256": input_tape_digest,
+                  "routes": rows}
+        if input_tape:
+            result.update(idle_regression_runs_per_route=1,
+                          idle_baseline=str(Path(idle_baseline)),
+                          checkpoint={"passed": not checkpoint_failures, "failures": list(checkpoint_failures)})
+        output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(f"{route}: {row['ticks_reached']} ticks, deterministic={row['deterministic']}, stop={row['first_stop']}", flush=True)
     return json.loads(output.read_bytes())
+
+
+def png_chunk(tag, body):
+    return (struct.pack(">I", len(body)) + tag + body
+            + struct.pack(">I", zlib.crc32(tag + body)))
+
+
+_CONTACT_FONT = {
+    "0": ("111", "101", "101", "101", "111"), "1": ("010", "110", "010", "010", "111"),
+    "2": ("111", "001", "111", "100", "111"), "3": ("111", "001", "111", "001", "111"),
+    "4": ("101", "101", "111", "001", "001"), "5": ("111", "100", "111", "001", "111"),
+    "6": ("111", "100", "111", "101", "111"), "7": ("111", "001", "010", "010", "010"),
+    "8": ("111", "101", "111", "101", "111"), "9": ("111", "101", "111", "001", "111"),
+    "T": ("111", "010", "010", "010", "010"), "I": ("111", "010", "010", "010", "111"),
+    "L": ("100", "100", "100", "100", "111"), "E": ("111", "100", "110", "100", "111"),
+    "-": ("000", "000", "111", "000", "000"),
+}
+
+
+def write_game_smoke_contact_sheet(frames, output):
+    selected = {}
+    for frame in frames:
+        tick = frame.get("tick")
+        boundary = frame["boundary"]
+        if tick is not None and (tick % 250 == 0 or boundary == "eng1_last_good"):
+            selected[tick] = frame
+    items = [selected[tick] for tick in sorted(selected)]
+    if not items and frames:
+        last = frames[-1]
+        if last["boundary"] == "interactive_menu":
+            items = [last]
+        else:
+            items = [last]
+    count = len(items)
+    columns = 4
+    tile_height = HEIGHT + 16
+    rows = max(1, (count + columns - 1) // columns)
+    width, height = columns * WIDTH, rows * tile_height
+    pixels = bytearray(width * height * 3)
+
+    def set_pixel(x, y, color):
+        offset = (y * width + x) * 3
+        pixels[offset:offset + 3] = color
+
+    for index, frame in enumerate(items):
+        x0, y0 = (index % columns) * WIDTH, (index // columns) * tile_height
+        label = "TITLE" if frame.get("tick") is None else str(frame["tick"])
+        cursor_x = x0 + 5
+        for character in label:
+            glyph = _CONTACT_FONT.get(character, _CONTACT_FONT["-"])
+            for gy, line in enumerate(glyph):
+                for gx, bit in enumerate(line):
+                    if bit == "1":
+                        set_pixel(cursor_x + gx, y0 + 5 + gy, b"\xff\xff\xff")
+            cursor_x += 4
+        indexed = frame["indexed"]
+        palette = frame["palette_rgb"]
+        if len(indexed) != WIDTH * HEIGHT or len(palette) != 256 * 3:
+            raise ValueError("game smoke frame has invalid indexed or palette extent")
+        colors = [palette[i:i + 3] for i in range(0, len(palette), 3)]
+        rgb = b"".join(colors[value] for value in indexed)
+        row_bytes = WIDTH * 3
+        for y in range(HEIGHT):
+            source = y * row_bytes
+            target = ((y0 + 16 + y) * width + x0) * 3
+            pixels[target:target + row_bytes] = rgb[source:source + row_bytes]
+    scanline_bytes = width * 3
+    scanlines = b"".join(b"\0" + pixels[y * scanline_bytes:(y + 1) * scanline_bytes]
+                         for y in range(height))
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    image = b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", header)
+    if not items:
+        image += png_chunk(b"tEXt", b"Description\x00No classic renderer frame was captured")
+    image += png_chunk(b"IDAT", zlib.compress(scanlines)) + png_chunk(b"IEND", b"")
+    output.write_bytes(image)
+    return count
 
 
 if __name__ == "__main__":

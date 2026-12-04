@@ -265,7 +265,11 @@ static bool training_checkpoint(unsigned long tick)
 #ifndef HERCULES_GAME_SMOKE
         eng3_password_idle ||
 #endif
-        tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
+        tick == 30 || tick == 60 || tick == 120 || tick == 300 ||
+#ifdef HERCULES_GAME_SMOKE
+        tick % 250 == 0 ||
+#endif
+        tick == eng1_training_ticks ||
            eng1_extra_checkpoints[tick];
 }
 
@@ -282,6 +286,9 @@ static bool present_oracle_frame(const unsigned char *pixels, const unsigned cha
 }
 #endif
 static bool script_exit;
+#ifdef HERCULES_GAME_SMOKE
+static bool game_input_tape;
+#endif
 #define BOOT_TRACE(...) fprintf(stderr, __VA_ARGS__)
 #define REPORT_STATE(boundary) probe_report_state(context, g_host_setup_input_buffer1_7a2a40, boundary)
 #else
@@ -757,18 +764,20 @@ void __cdecl host_engine_resolve(void)
         if (eng1_password_idle) {
             if (!eng1)
                 stop_host("ENG1 password idle", "TITLE selected a different engine", 1);
-            printf("{\"eng1_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"neutral\"}}\n",
+            printf("{\"eng1_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"%s\"}}\n",
                    (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
-                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc]);
+                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc],
+                   game_input_tape ? "scripted" : "neutral");
         }
         if (eng3_password_idle) {
             if (!eng3)
                 stop_host("ENG3 password idle", "TITLE selected a different engine", 1);
             /* Observe only: u0cc90.c:252 selects password difficulty;
              * u06bb0.cpp:1004-1011 and r16110.c:331 select/copy lives. */
-            printf("{\"eng3_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"neutral\"}}\n",
+            printf("{\"eng3_password_idle\":{\"level\":%u,\"difficulty\":%u,\"initial_lives\":%u,\"lives\":%u,\"input\":\"%s\"}}\n",
                    (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
-                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc]);
+                   (unsigned int)context->unknown_000[0xb], (unsigned int)context->unknown_000[0xc],
+                   game_input_tape ? "scripted" : "neutral");
         }
         if (title_advance_from_forest &&
             (!title_forest_completion_staged || !eng1 || context->unknown_000[0] != 5))
@@ -1109,6 +1118,11 @@ void __cdecl native_scheduled_dispatch(void)
         if (!engine_active && title_advance_from_forest && !title_forest_completion_staged)
             title_forest_completion_staged = probe_stage_forest_completion(context);
         if (engine_active && eng1_training_ticks) {
+#ifdef HERCULES_GAME_SMOKE
+            if (game_input_tape)
+                probe_game_input_tape_tick(eng1_training_tick + 1);
+            else
+#endif
             if (eng1_sweep_seed)
                 probe_eng1_seeded_controls(eng1_training_tick + 1, eng1_sweep_seed);
             else if (!eng1_training_idle && !oracle_tape)
@@ -1179,8 +1193,21 @@ void __cdecl native_scheduled_dispatch(void)
                 probe_report_eng3_tick_state(context);
             else
                 probe_report_eng1_frame_state(context, true);
+#ifdef HERCULES_GAME_SMOKE
+            if (cpu_video_frames() > eng1_frame_watermark) {
+                probe_remember_eng1_frame(tick);
+            }
+#else
             if ((eng1_sweep_seed || eng1_password_idle) && cpu_video_frames() > eng1_frame_watermark) {
                 probe_remember_eng1_frame(tick);
+#endif
+#ifdef HERCULES_GAME_SMOKE
+            if (!flags && training_checkpoint(tick) && cpu_video_frames()) {
+                char boundary[32];
+                SDL_snprintf(boundary, sizeof(boundary), "eng1_tick_%lu", tick);
+                probe_report_frame(boundary);
+            }
+#else
             } else if (!eng1_sweep_seed && !eng1_password_idle && !oracle_tape && training_checkpoint(tick)) {
                 if (flags) {
                     printf("{\"eng1_checkpoint_suppressed\":%lu}\n", tick);
@@ -1194,6 +1221,7 @@ void __cdecl native_scheduled_dispatch(void)
                         probe_report_presented(boundary);
                 }
             }
+#endif
             if (tick == eng1_training_ticks) {
                 if (eng1_capture_pcm) {
                     native_clock_advance_fixture(33);
@@ -1273,6 +1301,12 @@ int main(int argc, char **argv)
             script_exit = true;
         } else if (strcmp(argv[arg], "--script-walk") == 0) {
             script_walk = true;
+#ifdef HERCULES_GAME_SMOKE
+        } else if (strcmp(argv[arg], "--game-input-tape") == 0 && arg + 1 < argc && !game_input_tape) {
+            if (!probe_game_input_tape_load(argv[++arg]))
+                stop_host("game input tape", "invalid tape file", 1);
+            game_input_tape = true;
+#endif
 #ifdef HERCULES_TRACE_ENG1
         } else if (strcmp(argv[arg], "--eng1-pcm") == 0) {
             eng1_capture_pcm = true;
@@ -1364,6 +1398,10 @@ int main(int argc, char **argv)
     if (script_exit || script_walk)
         window_video_use_fixture_keys();
 #ifdef HERCULES_TRACE_ENG1
+#ifdef HERCULES_GAME_SMOKE
+    if (game_input_tape && (!script_walk || windowed || !eng1_training_ticks || eng1_sweep_seed || oracle_tape))
+        stop_host("game input tape", "requires scripted headless gameplay with a finite tick target", 1);
+#endif
     if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
         stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
