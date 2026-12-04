@@ -1,0 +1,59 @@
+{
+  "family": "pk15_eng1_mode_query_188a0",
+  "scope": "One finite 0x188a0 call case with simulation state WORD 0. The fixed frame-owner position selects the positive X offset; dispatch_local_30010 is recorded with four arguments and returns 0, so eng1_18900 is unreachable. The callee bodies are excluded.",
+  "evidence": [
+    "Current source: src/eng1/mode_handlers_16840.cpp eng1_188a0.",
+    "Direct targets: dispatch_local_30010 at ENG1+0x30010; eng1_18900 at ENG1+0x18900.",
+    "Simulation mode is a WORD at RVA 0x72108 in the owned source."
+  ],
+  "data_providers": [
+    {
+      "name": "simulation_mode_word",
+      "rva": "0x72108",
+      "type": "u16",
+      "count": 1,
+      "initial": {
+        "hex": "0000"
+      },
+      "symbols": [
+        "_eng1_sim_state_72108"
+      ],
+      "domain": "One fixture WORD set to 0 so the direct query branch is selected."
+    }
+  ],
+  "recording_hooks": {
+    "dispatch_local_30010": {
+      "rva": "0x30010",
+      "symbols": [
+        "_dispatch_local_30010"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records the four query arguments and modeled false response; query implementation excluded."
+    },
+    "eng1_18900": {
+      "rva": "0x18900",
+      "symbols": [
+        "_eng1_18900"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Unreachable for false query response; fail-visible boundary only."
+    }
+  }
+}

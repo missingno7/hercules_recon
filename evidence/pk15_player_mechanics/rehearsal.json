@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "lane": "cmp1-15",
+  "base_head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+  "package": "work/cmp1-15/package/package.json",
+  "scratch_clone": "work/cmp1-15/scratch",
+  "status": "BLOCKED_BEFORE_BATCH_REHEARSAL",
+  "attempts": [
+    {
+      "command": "git clone --shared --branch main --single-branch D:/Prog/hercules_recon work/cmp1-15/scratch",
+      "exit_code": 1,
+      "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+    },
+    {
+      "command": "git clone --no-local --branch main --single-branch D:/Prog/hercules_recon work/cmp1-15/scratch",
+      "exit_code": 1,
+      "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+    }
+  ],
+  "scratch_created": false,
+  "batch_command": "D:/Prog/hercules_recon/work/velocity_q/batch.py --dry-run --rebase",
+  "batch_command_run": false,
+  "gates": {
+    "strict": "NOT_RUN",
+    "masked_peers": "NOT_RUN",
+    "linked": "NOT_RUN",
+    "consistency": "NOT_RUN",
+    "working_pins": "NOT_RUN",
+    "checkout_pins_autocrlf_false": "NOT_RUN",
+    "checkout_pins_autocrlf_true": "NOT_RUN"
+  },
+  "compiler_calls_during_rehearsal": 0,
+  "integrator_follow_up": {
+    "date": "2026-12-04",
+    "package_base_head": "6211f6b26a5288efe7a5c39ce88ade37bcb7e9b2",
+    "package_recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+    "schema_correction": {
+      "selected_rows": "changed from list to object/map",
+      "expected_rows": "changed from list to object/map",
+      "base_inputs": "object/map",
+      "inputs": "object/map",
+      "preimages": "object/map"
+    },
+    "clone_attempts_after_rebase": [
+      {
+        "command": "git clone --shared --branch main --single-branch 'D:\\\\Prog\\\\hercules_recon' <scratch>",
+        "exit_code": 1,
+        "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+      },
+      {
+        "command": "git clone --shared --branch main --single-branch 'file:///D:/Prog/hercules_recon' <scratch>",
+        "exit_code": 1,
+        "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+      },
+      {
+        "command": "git clone --shared --branch main --single-branch ../../../../ <scratch>",
+        "exit_code": 1,
+        "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+      },
+      {
+        "command": "git clone --shared --branch main --single-branch . <scratch>",
+        "exit_code": 1,
+        "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+      },
+      {
+        "command": "git clone --local --shared --branch main --single-branch . <scratch>",
+        "exit_code": 1,
+        "error": "C:\\Program Files\\Git\\usr\\bin\\sh.exe: *** fatal error - CreateFileMapping S-1-5-21-1778915457-167112746-2267945750-1001.1, Win32 error 5. Terminating. fatal: Could not read from remote repository."
+      }
+    ],
+    "scratch_created": false,
+    "pkglib_preflight": {
+      "status": "passed",
+      "head": "6211f6b26a5288efe7a5c39ce88ade37bcb7e9b2",
+      "copy_count": 51,
+      "expected_rows": 0,
+      "rebase_drift": 0,
+      "main_target_entries": 0,
+      "note": "Read-only package preflight; full batch CLI gates were not run."
+    },
+    "batch_command_run": false,
+    "gates": {
+      "strict": "NOT_RUN",
+      "masked_peers": "NOT_RUN",
+      "linked": "NOT_RUN",
+      "consistency": "NOT_RUN",
+      "working_pins": "NOT_RUN",
+      "checkout_pins_autocrlf_false": "NOT_RUN",
+      "checkout_pins_autocrlf_true": "NOT_RUN"
+    }
+  }
+}

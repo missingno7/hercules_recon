@@ -1,0 +1,58 @@
+{
+  "family": "pk15_eng1_lift_initializer_14790",
+  "scope": "One finite 0x14790 initializer invocation with a synthetic Actor and the first LiftRow (10 original bytes at RVA 0x52e70). Recording hooks capture the direct helper calls at 0x2a950 and 0x2a290; their bodies are excluded. This checks the selected initializer writes, the single table entry read, call ordering/arguments, and final memory only; no table capacity, helper semantics, or production ownership claim.",
+  "evidence": [
+    "Current body and LiftRow access: src/eng1/pickup_lift_unit_12620.c eng1_native_code_target_014790.",
+    "Function target ENG1.DLL+0x14790, 192 bytes; native helper call targets 0x2a950 and 0x2a290."
+  ],
+  "data_providers": [
+    {
+      "name": "lift_row_zero",
+      "rva": "0x52e70",
+      "type": "u16",
+      "count": 5,
+      "initial": {
+        "pe_rva": "0x52e70"
+      },
+      "symbols": [
+        "_g_lift_rows_52e70"
+      ],
+      "domain": "Exactly the original 10-byte first LiftRow used by this invocation; no capacity or ownership claim."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_2a950": {
+      "rva": "0x2a950",
+      "symbols": [
+        "_eng1_2a950"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One observed call with arguments (Actor*, frame 0); helper effects are excluded."
+    },
+    "eng1_native_code_target_002a290": {
+      "rva": "0x2a290",
+      "symbols": [
+        "_eng1_native_code_target_002a290"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One observed direct call with the Actor pointer; helper effects are excluded."
+    }
+  }
+}

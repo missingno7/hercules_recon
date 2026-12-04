@@ -1,0 +1,128 @@
+{
+  "family": "pk15_eng1_lift_controller_13d70",
+  "scope": "One original-backed lift transition: delay=1, configured lift row 0x2f selects delay 2 then delay 3; both sides record damping results 1 then 0, sound request, final actor/global state and later query call. The tested lift-row prefix copies 5 bytes from the original PE data at RVA 0x52c08; this is fixture input only, not size/capacity or ownership evidence.",
+  "evidence": [
+    "original ENG1.DLL+0x13d70 native calls: 0x2a290, 0x2bc50, 0x6da0, 0x14d80, 0x20000, 0x27410; direct call offsets from fresh disassembly in work/cmp1-15/funcdiff_pickup.json",
+    "src/eng1/pickup_lift_unit_12620.c declarations: Actor, LiftRow, g_lift_rows_52c08, g_eng1_setup_word_6ef98; current source hash is recorded by fixture_gen"
+  ],
+  "data_providers": [
+    {
+      "name": "lift_row_prefix",
+      "rva": "0x52c08",
+      "type": "u16",
+      "count": 5,
+      "initial": {
+        "pe_rva": "0x52c08"
+      },
+      "symbols": [
+        "_g_lift_rows_52c08"
+      ],
+      "domain": "exact first 10 bytes (one LiftRow) copied from the original PE for this one selected transition; no capacity or ownership claim"
+    }
+  ],
+  "recording_hooks": {
+    "eng1_native_code_target_002a290": {
+      "rva": "0x2a290",
+      "symbols": [
+        "_eng1_native_code_target_002a290"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13d89/0x13dbc; modeled return only; selected test case avoids this path."
+    },
+    "damped_contact_motion": {
+      "rva": "0x2bc50",
+      "symbols": [
+        "_damped_contact_motion"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Two direct calls in the delay-3 lift transition; finite return sequence selects the sound path then the landing continuation."
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13e10; records sound ID and actor pointer; callee behavior excluded."
+    },
+    "eng1_14d80": {
+      "rva": "0x14d80",
+      "symbols": [
+        "_eng1_14d80"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct in-module query boundary; only this call result is modeled for the target function fixture."
+    },
+    "eng1_20000": {
+      "rva": "0x20000",
+      "symbols": [
+        "_eng1_20000"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13ef6; not reached in the selected delay-3 case; modeled trap boundary only."
+    },
+    "eng1_27410": {
+      "rva": "0x27410",
+      "symbols": [
+        "_eng1_27410"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13eff; not reached in the selected delay-3 case; modeled trap boundary only."
+    }
+  }
+}

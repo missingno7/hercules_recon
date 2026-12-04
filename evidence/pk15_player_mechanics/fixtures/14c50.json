@@ -1,0 +1,1602 @@
+{
+  "schema": 1,
+  "family": "pk15_eng1_lift_initializer_14c50",
+  "scope": "One finite 0x14c50 initializer invocation on a synthetic Actor with explicit preexisting flags and render_flags. The observed helper call at 0x2a950 is recorded with its argument values; helper effects are excluded. This does not claim helper semantics or a wider actor domain.",
+  "functions": [
+    "eng1.native_code_target_014c50"
+  ],
+  "regions": [
+    {
+      "name": "object_0_0",
+      "va": "0x50000000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "c73ab0d98445afb9ed6e30eeb8a4296841edc7c63d2e16c46b0a66b455843976ec1b7d699b675ce3fc4eba00522d00fa55f5bf053f85fa01c8c16155c9bb35333b94754e1d8f3809a5d93ebda2915f510bc277e9b4699b17efa74e87e0a17de3308d1a334263c24835d36e47171fd5bce202c3806fe4de145160dc0161412a303746ebb8b17c52cb54a8d14b7fcbcd7047b5d0ed6dc9059d3b6ad7dfb067e27fbd838c0d5229dd36c156230b4b07628cce7aa20c4f3ba18285c0bab8ea27bc0ab5a9b8d7c03f1165a76edb3b66541ac69ef16622c05ec6fc7c3412e02e72233d262bd57404dc1a9f7abf48aedda94bc35d6c37a04a4b616bd93e7ac087920cd0c594176ceaa1da5ca1b0c38f7953dde0404387dd4fc01cbe69756b1ef14ec353773761e339d513b46875cf275ca727fcab3643ac"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          100,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "eng1_2a950": {
+      "rva": "0x2a950",
+      "symbols": [
+        "_eng1_2a950"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "recording_hooks": {
+      "eng1_2a950": {
+        "rva": "0x2a950",
+        "symbols": [
+          "_eng1_2a950"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 0
+          }
+        ],
+        "domain": "One call with (synthetic Actor*, frame 0) recorded; helper behavior excluded."
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "lift-initializer-original-caller",
+      "entry": "eng1.native_code_target_014c50",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            80,
+            "u32",
+            1
+          ],
+          [
+            84,
+            "u32",
+            48
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.native_code_target_014c50",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "056c3d10869a82372e40881d6d273547784c501c8cec191fc33748b31c2a517f",
+    "prototype": {
+      "id": "eng1.native_code_target_014c50",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/pickup_lift_unit_12620.c",
+      "symbol": "_eng1_native_code_target_014c50",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x14c50",
+      "size": 160,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_native_code_target_014c50(Actor *o)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "o",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "shape": {
+              "type": "Actor",
+              "declared_size": 308,
+              "accesses": [
+                {
+                  "offset": 84,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xc",
+                  "indexed": false
+                },
+                {
+                  "offset": 80,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xf",
+                  "indexed": false
+                },
+                {
+                  "offset": 52,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x12",
+                  "indexed": false
+                },
+                {
+                  "offset": 286,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x16",
+                  "indexed": false
+                },
+                {
+                  "offset": 84,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x2c",
+                  "indexed": false
+                },
+                {
+                  "offset": 80,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x2f",
+                  "indexed": false
+                },
+                {
+                  "offset": 216,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x32",
+                  "indexed": false
+                },
+                {
+                  "offset": 42,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x3c",
+                  "indexed": false
+                },
+                {
+                  "offset": 236,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x42",
+                  "indexed": false
+                },
+                {
+                  "offset": 237,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x49",
+                  "indexed": false
+                },
+                {
+                  "offset": 150,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x50",
+                  "indexed": false
+                },
+                {
+                  "offset": 149,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x56",
+                  "indexed": false
+                },
+                {
+                  "offset": 188,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x5c",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x66",
+                  "indexed": false
+                },
+                {
+                  "offset": 196,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x70",
+                  "indexed": false
+                },
+                {
+                  "offset": 58,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x7a",
+                  "indexed": false
+                },
+                {
+                  "offset": 154,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x88",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 308,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 308,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "screen_x",
+            "offset": 12,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "screen_y",
+            "offset": 14,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "screen_z",
+            "offset": 16,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "clut_01c",
+            "offset": 28,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[0]",
+            "offset": 29,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[1]",
+            "offset": 30,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "status_01f",
+            "offset": 31,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_020",
+            "offset": 32,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "counter_021",
+            "offset": 33,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_024",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "control_025",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_026",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_028[0]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_028[1]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_02c[0]",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_02c[1]",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "kind",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_030",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_032",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "sprite",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "entry_count",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "profile",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_03c[0]",
+            "offset": 60,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_03c[1]",
+            "offset": 61,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_03e",
+            "offset": 62,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_04a",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "parameter",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "record_offset",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_068[0]",
+            "offset": 104,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[1]",
+            "offset": 105,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[2]",
+            "offset": 106,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[3]",
+            "offset": 107,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[4]",
+            "offset": 108,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[5]",
+            "offset": 109,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[6]",
+            "offset": 110,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[7]",
+            "offset": 111,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_70",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_72",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_74",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "direction_x",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "direction_y",
+            "offset": 149,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "direction_z",
+            "offset": 150,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_097",
+            "offset": 151,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_098",
+            "offset": 152,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "delay",
+            "offset": 154,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "saved_x",
+            "offset": 156,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_y",
+            "offset": 160,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_z",
+            "offset": 164,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_velocity",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_target",
+            "offset": 172,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_rate",
+            "offset": 176,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_unknown",
+            "offset": 180,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_velocity",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_target",
+            "offset": 188,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_rate",
+            "offset": 192,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_unknown",
+            "offset": 196,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_velocity",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_target",
+            "offset": 204,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_rate",
+            "offset": 208,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_unknown",
+            "offset": 212,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_0d8",
+            "offset": 216,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_0dc",
+            "offset": 220,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "limit_0e0",
+            "offset": 224,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_0e4[0]",
+            "offset": 228,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[1]",
+            "offset": 229,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[2]",
+            "offset": 230,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[3]",
+            "offset": 231,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[4]",
+            "offset": 232,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[5]",
+            "offset": 233,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[6]",
+            "offset": 234,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0e4[7]",
+            "offset": 235,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "lifetime",
+            "offset": 236,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0ed",
+            "offset": 237,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "hits",
+            "offset": 238,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_11e",
+            "offset": 286,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_eng1_2a950",
+        "offset": 128,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/pickup_lift_unit_12620.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\work\\cmp1-15\\fixturegen\\build\\ec130a63caabea6a.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\pickup_lift_unit_12620.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.17615329998079687,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\pickup_lift_unit_12620.c": "056c3d10869a82372e40881d6d273547784c501c8cec191fc33748b31c2a517f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windows.h": "1de22ddc1b079d330a8f5b02338a5ad5681b060cf3ac86f984a243ff2bdd9303",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winresrc.h": "11b7cb81346fdb5868a17e28e6d478a33e63a0e30cab57b9fb0fdf7b77620cdf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dlgs.h": "574abaa60ee96ca80c660badf12201a26d705f0aa0d2fd8461b3dfb2f3a64c44",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winver.h": "3300c37a50556184b9350efed0340bd745543c90e5b4eb732b545c0e5ffbd9ab",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\excpt.h": "f55feba8c0b082fd6fcb4b0c4994f45524663268201caacdd6debe7a11c57f40",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdarg.h": "0b757d642e8c3825d898f8856c810c3d5b30709a28b76fb0f832f3c71b9b7a35",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\windef.h": "766cb00a0cfef84ae773f88426b3daf2be078651e3edb7f1e9c37a0ccdc55cd6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnt.h": "1dd56925da5382831a1cc2ce3dd35421608f495d5e17600ed49a723a265f6ea2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ctype.h": "0e78f9365bbefc267bc828eb62a284b9e264242735e1f8d62978a1d41a8aabf6",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack4.h": "e7fe25e42321b87ddac3f409523d363179b9d48841c013924a06df1f7dbfe416",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\poppack.h": "2285f7d4b158ae700dd5c2840fea412613238e7b90384ef8853bd5350e417e67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack2.h": "e9bab3bee620c8af1adf83c49eb75910bb3cdd2a049123a13e6a60f5296ee921",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winbase.h": "343f4e188107520e0e215bcb074c95924a999d0debf36ecd5a74fbedc43c9e2f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winerror.h": "c0c74a389028deb19cb407b2159bee4fc1c789f25f8bf212b46ee15083f119ce",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wingdi.h": "23f25eec95cf776f75add1c694f0cb920e8e54dd9bf26320755e864ac76f0554",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack1.h": "28725bcd47f82df5b75ee8e8057cbbb9818386533f12ad538d8fbe0c1bc00953",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winuser.h": "df89c70f2c4392643f25d8b7e70d19b2052041d3bf4e2cb08f671ee6483a20ea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnls.h": "7fff71440b5eb8bc49ee2fef8586d815159c4f0632b513d7b3b9ef9d02012249",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincon.h": "e5f81f33185cade977c962bb25f46255dc71a51352a1cde230025f2cfdb3af8f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winreg.h": "0737d6be515977cf2e3574e9071b8f2f1d6e7bd835db538ab91d5ee4ca758f1d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winnetwk.h": "3ec8a55f41ea158638963d32fafdd068688e53083686416c3e106ea82bfe4cea",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cderr.h": "da0d72c38f6268810b94f721845fb745979f290b2813e40796b7ea8f76fff2b0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\dde.h": "ef0fa2aa9775651ba62e96ea1ebdad1f038b0c220d5a2faa3fabe2bfd0f99758",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ddeml.h": "87280ef211e489bb59249143d61953843aa7b733a3f524b8face8731d59c0c75",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\lzexpand.h": "a425be116f26a76708161a4ce687ab3cd3d4aa60efae9cb818f5498a60b9c452",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mmsystem.h": "3ba7c98ffc53b070a60d3ea18fb3b0cdb4c0ceb1743fad6239d6dda9cb8c09f0",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\nb30.h": "ea9df4be61e7a50a2aae841d5da8344d45692c5a39bb0b327858509fb762fe72",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpc.h": "3d7e3afb3600d79164e3a63d7192ac70750e40d1cda11b8759d46e27a7cf03b4",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdce.h": "8c23d02c36ae0e5a91996d8ffc1530ac0fc07c24f638d5349bbd8c7325049775",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcdcep.h": "05de5cf218e56e213ea9658341eaf60e393954309a880b05ac69ed4366ed7ac2",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsi.h": "b9fb67d0f6b53dd16a262ded2d5099ef07465c9db8450b9ebfdc6d4a5ea4a8bf",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnterr.h": "380678ead8758442cc7ad69e99c8b0fb887af547a7e522ee89afa28390cabdfa",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\shellapi.h": "494520fe788d0538cb27158d2dad7f6a5366852ad86f840643a8dc702f146e31",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winperf.h": "cd783635384bc6c59a79c17b1ff3c4045a2103fb827158d809f8a32c6dc3de15",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock2.h": "4865b037234d0852380d27f192cbf8cf731fba8b61af81812945e84ff092a2cb",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mswsock.h": "c34752d2456927fb4079f65b7c2268a0664b7fab0f15427cb27a33b2a92403bd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsock.h": "4f74706eb39d851b15bfb2d05b473e9ec1f3ca331ac917e686081ad0d2fbbb11",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wincrypt.h": "169cafded4dd1da79b1b86eaee91d73fb8ed3b4a35a83ba75304015bee48c38d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\commdlg.h": "b7a108e6a73169d950e27f5e6cf66c673f52ec4b22088c8072fa3d88f962ec3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winspool.h": "9b94359ceaf4fa70e634e688c19345b5648dff46a9fba26380648a52fa961f71",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\prsht.h": "21989b733a0ea8e0f74e95865239ebb349084608902aabf7bf7b13cd6d060bcd",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole.h": "a3a8c2c7fe2913fa103b09c6ede7b31dec9443c15e4662ddd2db617c75986071",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\ole2.h": "a22c4339e6e64a90e7ef75fcdbacc752c59852e11bc15649cae3cdf5813d55ae",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\pshpack8.h": "52d62aa2959c87054194387de0e84f223fa88e8b4092e28f312f7e636dfc8658",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objbase.h": "17bb4450555c046ad995c8af7d921296b510cf30f916f56f23c232b800b6c418",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcndr.h": "a2af090d449fe24f8218367e79630e803fcbaf992a432c98483cf4bf291a671f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\rpcnsip.h": "389e9ab616c887452ad891a7efea363a9f15c4bfe37b56c7ffa791bc83455972",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\wtypes.h": "b78d73651e374bdb981ce3be29d255b9733165c8ea88234a36d68849357f6b7f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\unknwn.h": "c8aa825b43be35df38faea40dd4c6eda2874fbd50dd3af62ebf2896ecbe92ca1",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\objidl.h": "dbfb3320d07a3944de5769fd8efba3b31e3e160921c35e2661889dfbff81226f",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\cguid.h": "8febc26d3a317c29a53e1da0a7e9af9bf1e44c6e91b695970c8e860e90e08669",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleauto.h": "a34e06ca11208ed48bf83e3631a2901772088687d21bb949c9d41623d5ba5271",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oaidl.h": "7907293e23cab3f5f6993eb2f206d57692811b2da99eae9d180fe7a367d1ee73",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\oleidl.h": "06d9e9bd79bd50902d56ced82d6dc310f3478e4d98f77cb0a98026e27d998f3d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\winsvc.h": "fef31bda20de40b9f769317ede721d0f3b897ebce4d9c1617d04c6617bd7fd42",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\mcx.h": "10e6cd5919883ed49ba3ea3fcf792b8c521cb9b2c9c80e2bcb6d7b04131927ac",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\imm.h": "d024b7cd9fd5db3fd5dbcf1431e0eb3744c1710409a790c40e6c44c4f1d83e5a",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\simulation_data_owners.h": "6cc13910543b28720087b3e05e2fd0c43073d9e89d7e73598a38701f3717921d",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "pickup_lift_unit_12620.c\r\n",
+      "stderr": "",
+      "object_sha256": "626701df2595b95ae972b1a0ce5eeb4caa39ab4e4bc881cda057f13c1bbaeb17",
+      "object_path": "work\\cmp1-15\\fixturegen\\build\\ec130a63caabea6a.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 400,
+      "udt_layouts": 45,
+      "type_stream_sha256": "c775d383a1c41adb0f3fa872b1308240e984f86c1fedebb5acb6d37fc9d94e16"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 84,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xc",
+              "indexed": false
+            },
+            {
+              "offset": 80,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xf",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x12",
+              "indexed": false
+            },
+            {
+              "offset": 286,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x16",
+              "indexed": false
+            },
+            {
+              "offset": 84,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x2c",
+              "indexed": false
+            },
+            {
+              "offset": 80,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x2f",
+              "indexed": false
+            },
+            {
+              "offset": 216,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x32",
+              "indexed": false
+            },
+            {
+              "offset": 42,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x3c",
+              "indexed": false
+            },
+            {
+              "offset": 236,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x42",
+              "indexed": false
+            },
+            {
+              "offset": 237,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x49",
+              "indexed": false
+            },
+            {
+              "offset": 150,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x50",
+              "indexed": false
+            },
+            {
+              "offset": 149,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x56",
+              "indexed": false
+            },
+            {
+              "offset": 188,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x5c",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x66",
+              "indexed": false
+            },
+            {
+              "offset": 196,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x70",
+              "indexed": false
+            },
+            {
+              "offset": 58,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x7a",
+              "indexed": false
+            },
+            {
+              "offset": 154,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x88",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.7531282000127248,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "Current source: src/eng1/pickup_lift_unit_12620.c eng1_native_code_target_014c50.",
+      "Direct helper target is ENG1.DLL+0x2a950; the source declaration takes Actor* and frame."
+    ],
+    "scope_reduction": "Single reproducible case; flags/render_flags initial words are explicit."
+  }
+}

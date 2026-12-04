@@ -1,0 +1,23 @@
+{
+  "family": "pk15_eng1_player_wave_39ff0",
+  "scope": "One finite 0x39ff0 call with the original first 17 sine-table WORDs (34 bytes at RVA 0x5a848), enough for wave counter 1 indices 8 and 16. The synthetic Actor starts with fixed y and scale; the fixture makes no claim about table capacity or production ownership.",
+  "evidence": [
+    "Current source: src/eng1/player_unit_36030.c eng1_39ff0 increments g_player_wave_6ffe8 and uses masked indices 8/16 for this case.",
+    "Original PE provider is limited to the exact first 34 bytes required by wave counter 1."
+  ],
+  "data_providers": [
+    {
+      "name": "sine_prefix_17_words",
+      "rva": "0x5a848",
+      "type": "u16",
+      "count": 17,
+      "initial": {
+        "pe_rva": "0x5a848"
+      },
+      "symbols": [
+        "_g_sine_table_5a848"
+      ],
+      "domain": "Exactly original sine-table WORDs 0..16 (34 bytes), sufficient for the two indices reached when wave advances 0 to 1; no capacity or owner claim."
+    }
+  ]
+}

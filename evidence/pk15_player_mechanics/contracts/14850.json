@@ -1,0 +1,141 @@
+{
+  "family": "pk15_eng1_lift_controller_14850",
+  "scope": "One finite 0x14850 transition with delay 1 and setup WORD 0x2f, entering delay 2 then 3. The first 10-byte original LiftRow at RVA 0x52e70 backs the selected angle_y use; the WORD at setup cell 0x6ef9c is only an unselected source branch binding. Damping responses 1 then 0 record sound and continuation ordering. No capacity, owner, or callee semantic claim.",
+  "evidence": [
+    "Current source body: src/eng1/pickup_lift_unit_12620.c eng1_native_code_target_014850.",
+    "Native call targets use the same direct identities recorded for 0x13d70 in work/cmp1-15/funcdiff_pickup.json."
+  ],
+  "data_providers": [
+    {
+      "name": "lift_row_zero_52e70",
+      "rva": "0x52e70",
+      "type": "u16",
+      "count": 5,
+      "initial": {
+        "pe_rva": "0x52e70"
+      },
+      "symbols": [
+        "_g_lift_rows_52e70"
+      ],
+      "domain": "Exactly the original 10-byte first LiftRow used by selected transition; no capacity or ownership claim."
+    },
+    {
+      "name": "setup_cell_word",
+      "rva": "0x6ef9c",
+      "type": "u16",
+      "count": 1,
+      "initial": {
+        "pe_rva": "0x6ef9c"
+      },
+      "symbols": [
+        "_g_eng1_setup_cell_6ef9c"
+      ],
+      "domain": "One original WORD for the unselected positioning branch and link resolution; not read in this test."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_native_code_target_002a290": {
+      "rva": "0x2a290",
+      "symbols": [
+        "_eng1_native_code_target_002a290"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13d89/0x13dbc; modeled return only; selected test case avoids this path."
+    },
+    "damped_contact_motion": {
+      "rva": "0x2bc50",
+      "symbols": [
+        "_damped_contact_motion"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Two direct calls in the delay-3 lift transition; finite return sequence selects the sound path then the landing continuation."
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records sound request ID 0x4151 and Actor* for the selected sound path; callee behavior excluded."
+    },
+    "eng1_14d80": {
+      "rva": "0x14d80",
+      "symbols": [
+        "_eng1_14d80"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct in-module query boundary; only this call result is modeled for the target function fixture."
+    },
+    "eng1_20000": {
+      "rva": "0x20000",
+      "symbols": [
+        "_eng1_20000"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13ef6; not reached in the selected delay-3 case; modeled trap boundary only."
+    },
+    "eng1_27410": {
+      "rva": "0x27410",
+      "symbols": [
+        "_eng1_27410"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call at ENG1 0x13eff; not reached in the selected delay-3 case; modeled trap boundary only."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "family": "pk15_eng1_lift_collision_query_14d80",
+  "scope": "One finite query case for eng1.14d80. The synthetic Actor uses x=0x10000, y=0x20000, z=0x30000, direction_x=0; query arguments (dx=0x4000, dy=-0x2000, mode=1) produce tile coordinates (1,1,3,0). The recorded grid_query_20d30 hook returns tile 0, and a one-WORD fixture-only configuration table contains bit 1. This covers one direct call and its final EAX result only; no table capacity, grid implementation, or full collision domain is claimed.",
+  "evidence": [
+    "Current source body: src/eng1/pickup_lift_unit_12620.c eng1_14d80 calls grid_query_20d30((p->x+dx)>>16,(p->y+dy)>>16,p->z>>16,0), then reads g_configuration_dword_713bc[tile] & mode.",
+    "Fresh function comparison work/cmp1-15/funcdiff_pickup.json provides native target listing; call target is ENG1.DLL+0x20d30."
+  ],
+  "recording_hooks": {
+    "grid_query_20d30": {
+      "rva": "0x20d30",
+      "symbols": [
+        "_grid_query_20d30"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One fixed grid query response, tile 0, with its four arguments and declared region hashes recorded."
+    }
+  }
+}

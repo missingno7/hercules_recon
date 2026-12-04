@@ -1,0 +1,27 @@
+{
+  "family": "pk15_eng1_resource_cancel_mask_12910",
+  "scope": "One finite mask case, mask=1. The source clears the corresponding setup byte bit and calls resource_cancel once with value_view[0] from the original 336-byte SimulationLookup owner region at RVA 0x537e0. Other loop positions are masked off. The hook records one call at native RVA 0x3870; callee behavior is excluded.",
+  "evidence": [
+    "Current source: src/eng1/pickup_lift_unit_12620.c eng1_resource_cancel_mask_12910.",
+    "resource_cancel target RVA 0x3870 is recorded in recovery.json link_symbols for this protected row.",
+    "The 336-byte SimulationLookup owner at RVA 0x537e0 is generated from its linked owner extent; only the selected first value_view cell is observed."
+  ],
+  "recording_hooks": {
+    "resource_cancel": {
+      "rva": "0x3870",
+      "symbols": [
+        "_resource_cancel"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One resource ID argument recorded at the native call boundary; callee body excluded."
+    }
+  }
+}

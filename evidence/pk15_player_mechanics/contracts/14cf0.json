@@ -1,0 +1,41 @@
+{
+  "family": "pk15_eng1_lift_table_position_14cf0",
+  "scope": "One finite 0x14cf0 delay-1 table relocation: setup WORD 1 selects LiftRow 1, and the function updates only actor x/y plus render flags from that row and the frame-owner coordinates. The fixture provider copies two LiftRows (20 original bytes) from RVA 0x52c08; no table capacity or ownership claim.",
+  "evidence": [
+    "Current source body eng1_native_code_target_014cf0 and LiftRow layout are in src/eng1/pickup_lift_unit_12620.c.",
+    "The selected source branch is `delay == 1 && g_eng1_setup_word_6ef98 != 0`; native target extent is ENG1.DLL+0x14cf0/144 bytes from recovery.json."
+  ],
+  "data_providers": [
+    {
+      "name": "lift_rows_two_record_prefix",
+      "rva": "0x52c08",
+      "type": "u16",
+      "count": 10,
+      "initial": {
+        "pe_rva": "0x52c08"
+      },
+      "symbols": [
+        "_g_lift_rows_52c08"
+      ],
+      "domain": "Two original PE LiftRows (20 bytes), exactly enough for this fixture?s row-1 access; no capacity or production owner claim."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_native_code_target_002a290": {
+      "rva": "0x2a290",
+      "symbols": [
+        "_eng1_native_code_target_002a290"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Direct call is not reached for this selected delay-1/setup-word-1 case; hook supplies an explicit fail-visible boundary if it is unexpectedly reached."
+    }
+  }
+}

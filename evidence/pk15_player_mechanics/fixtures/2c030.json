@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "family": "eng1_2c030",
+  "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+  "functions": [
+    "eng1.2c030"
+  ],
+  "regions": [],
+  "bindings": {},
+  "stubs": {},
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "signed-weight-a-greater-than-b",
+      "entry": "eng1.2c030",
+      "args": [
+        12,
+        8
+      ],
+      "vars": {
+        "arg_0": 12,
+        "arg_1": 8
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.2c030",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "059a145c97e283d11f72cdab75adf0ce4d77e4b0c1ee561f0e50271a02754f7d",
+    "prototype": {
+      "id": "eng1.2c030",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/control_unit_2c030.c",
+      "symbol": "_eng1_2c030",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x2c030",
+      "size": 48,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int eng1_2c030(int a, int b)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "a",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 1,
+          "name": "b",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_0": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "arg_1": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        }
+      },
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [],
+    "build": {
+      "source": "src/eng1/control_unit_2c030.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\work\\cmp1-15\\fixturegen\\build\\05cbb6c04afbdb20.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\control_unit_2c030.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.1120424999971874,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\control_unit_2c030.c": "059a145c97e283d11f72cdab75adf0ce4d77e4b0c1ee561f0e50271a02754f7d",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\actor_control_state.h": "98a60b9fa15d9e5ae7955c4971068bc3f1f346b820eba384e23e0d444f5ddcf9"
+      },
+      "stdout": "control_unit_2c030.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\control_unit_2c030.c(188) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\control_unit_2c030.c(188) : warning C4761: integral size mismatch in argument; conversion supplied\r\n",
+      "stderr": "",
+      "object_sha256": "3158d0bf861e5b8b5872dcfc2baa9bbc9ce7e3ecf307489a89b8fb58e3bb7e77",
+      "object_path": "work\\cmp1-15\\fixturegen\\build\\05cbb6c04afbdb20.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 119,
+      "udt_layouts": 10,
+      "type_stream_sha256": "690a5f31d8b51882402b0fda4a183de31c37e6c9341b01efe7d60769df4b560c"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.5876246999832802,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [],
+    "scope_reduction": "Single reproducible case with positive values a>b selecting the first arithmetic branch."
+  }
+}

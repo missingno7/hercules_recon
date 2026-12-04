@@ -1,0 +1,30 @@
+{
+  "family": "pk15_eng1_spawn_at_group_129e0",
+  "scope": "One finite eng1.129e0 wrapper case with fixed coordinates, kind and argument. The function stores the fifth argument in global cell RVA 0x72198, then records one call to spawn_at_group at native RVA 0x300c0. The hook returns null, so no spawned Actor body or allocation semantics are claimed.",
+  "evidence": [
+    "Current source: src/eng1/pickup_lift_unit_12620.c eng1_129e0.",
+    "Native call target 0x300c0 is specified by the source symbol spawn_at_group_300c0 and recovery data identity."
+  ],
+  "recording_hooks": {
+    "spawn_at_group_300c0": {
+      "rva": "0x300c0",
+      "symbols": [
+        "_spawn_at_group_300c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One fixed spawn request and null response; allocation and Actor initialization are excluded."
+    }
+  }
+}

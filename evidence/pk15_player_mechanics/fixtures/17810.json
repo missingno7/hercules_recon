@@ -1,0 +1,1622 @@
+{
+  "schema": 1,
+  "family": "pk15_eng1_mode_17810_empty_actor_pipeline",
+  "scope": "One finite actor-mode empty-pipeline path for eng1.eng1_17810: the synthetic native actor pointer is valid, actor_bounds_2a880 is recorded with its 24-byte local Bounds output pointer and returns 1, then the fixture-only zero DWORD at actor-pipeline offset 0x5e0 causes the loop to be skipped and the function returns 0. No actor pool capacity or production data ownership is claimed.",
+  "functions": [
+    "eng1.eng1_17810"
+  ],
+  "regions": [
+    {
+      "name": "synthetic_native_actor",
+      "va": "0x50000000",
+      "size": 308,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pipeline_count_prefix",
+      "size": 1508,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x71440"
+    },
+    {
+      "name": "image_pointer_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x54810"
+      },
+      "writes": [],
+      "rva": "0x54810"
+    },
+    {
+      "name": "simulation_state_word",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72108"
+      },
+      "writes": [],
+      "rva": "0x72108"
+    },
+    {
+      "name": "native_pointer_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000050"
+      },
+      "writes": [],
+      "rva": "0x7217c"
+    },
+    {
+      "name": "global_g_frame_owner_72860",
+      "rva": "0x72860",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342570496
+        ]
+      ]
+    },
+    {
+      "name": "target_g_frame_owner_72860",
+      "va": "0x50060000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e6033af04907a4b50920d501d9493cdf10a9ce12b7d58a36b8a15843f9437dcd1554776d8e3d0268eff25d07532ee061f88d70b8e5461325e1a24c9a085bc8e3a714412e34eda6566344921e7db4b9ef5ad9fb57bf4ea9390f0bfdd3683c2435685d8464071d2d915bdbc825fc3db0aacfb86e703a15a2185eb99eac45c6c7cdc99eb784f7b8bb1d4441d0c3f851d213c21f51565702b23554d2d997a6b2f7281c5ca9d907400c5fc9445787618f862587bcb9826936c5d3548a636abbdf014d28851d9724e63e7466a57931a1438ee2df0bcc199b586aa5a17550957259b2f14c23d3064df55ccf498c5b66b1390c2639665056c693404d0df6900e2ebcfe6dad73bf50e0eeccb011f7a062d3b1030180c4d390bfabfd52d7e04af9a61038683706ba4d1bc084a0200aa9a417771f0a398f12b8"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          100,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_actor_pipeline_storage_71440": "$pipeline_count_prefix",
+    "_g_eng1_image_54810": "$image_pointer_cell",
+    "_eng1_sim_state_72108": "$simulation_state_word",
+    "_g_native_pointer_7217c": "$native_pointer_cell",
+    "_g_frame_owner_72860": "$global_g_frame_owner_72860"
+  },
+  "stubs": {
+    "actor_bounds_2a880": {
+      "rva": "0x2a880",
+      "symbols": [
+        "_actor_bounds_2a880"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 1
+        }
+      ],
+      "stack_scratch": {
+        "1": 24
+      },
+      "observe": [
+        "synthetic_native_actor",
+        "pipeline_count_prefix",
+        "image_pointer_cell",
+        "simulation_state_word",
+        "native_pointer_cell"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "point_in_box_2a810": {
+      "rva": "0x2a810",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_point_in_box_2a810"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 2564407330
+        },
+        {
+          "eax": 1407275193
+        },
+        {
+          "eax": 2975845115
+        },
+        {
+          "eax": 2421828345
+        },
+        {
+          "eax": 4158569617
+        },
+        {
+          "eax": 780263373
+        },
+        {
+          "eax": 904039214
+        },
+        {
+          "eax": 185850432
+        },
+        {
+          "eax": 427415972
+        },
+        {
+          "eax": 2621010653
+        },
+        {
+          "eax": 3498492998
+        },
+        {
+          "eax": 743183759
+        },
+        {
+          "eax": 1640441732
+        },
+        {
+          "eax": 713527600
+        },
+        {
+          "eax": 2104112968
+        },
+        {
+          "eax": 2128886572
+        },
+        {
+          "eax": 1814666350
+        },
+        {
+          "eax": 455330682
+        },
+        {
+          "eax": 892021578
+        },
+        {
+          "eax": 1850331949
+        },
+        {
+          "eax": 3695805390
+        },
+        {
+          "eax": 3699866903
+        },
+        {
+          "eax": 244047323
+        },
+        {
+          "eax": 4287937475
+        },
+        {
+          "eax": 3836122266
+        },
+        {
+          "eax": 2201518488
+        },
+        {
+          "eax": 4167757223
+        },
+        {
+          "eax": 1097202453
+        },
+        {
+          "eax": 3788868631
+        },
+        {
+          "eax": 3342628462
+        },
+        {
+          "eax": 2342286377
+        },
+        {
+          "eax": 1419259204
+        }
+      ],
+      "default": {
+        "eax": 1419259204
+      }
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "pipeline_count_prefix",
+        "rva": "0x71440",
+        "type": "u32",
+        "count": 377,
+        "initial": {
+          "fill": 0
+        },
+        "symbols": [
+          "_g_actor_pipeline_storage_71440"
+        ],
+        "domain": "Fixture-only zero prefix through byte offset 0x5e3 inclusive; the target reads a zero DWORD at offset 0x5e0, so no loop entry is reached. No storage capacity or production data claim."
+      },
+      {
+        "name": "image_pointer_cell",
+        "rva": "0x54810",
+        "type": "u32",
+        "count": 1,
+        "initial": {
+          "pe_rva": "0x54810"
+        },
+        "symbols": [
+          "_g_eng1_image_54810"
+        ],
+        "domain": "One original PE DWORD at the image pointer cell, provided for address resolution only; this path does not dereference it."
+      },
+      {
+        "name": "simulation_state_word",
+        "rva": "0x72108",
+        "type": "u16",
+        "count": 1,
+        "initial": {
+          "pe_rva": "0x72108"
+        },
+        "symbols": [
+          "_eng1_sim_state_72108"
+        ],
+        "domain": "One original 16-bit simulation-state cell at RVA 0x72108; this fixture returns before the target store."
+      },
+      {
+        "name": "native_pointer_cell",
+        "rva": "0x7217c",
+        "type": "u32",
+        "count": 1,
+        "initial": {
+          "hex": "00000050"
+        },
+        "symbols": [
+          "_g_native_pointer_7217c"
+        ],
+        "domain": "One fixture pointer cell set to the declared synthetic Actor region at VA 0x50000000; no production pointer state claim."
+      }
+    ],
+    "recording_hooks": {
+      "actor_bounds_2a880": {
+        "rva": "0x2a880",
+        "symbols": [
+          "_actor_bounds_2a880"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 1
+          }
+        ],
+        "domain": "One modeled bounds-success return with call arguments recorded; the second argument is declared as a 24-byte output scratch region. The target case has zero pipeline count, so output bounds are not read.",
+        "stack_scratch": {
+          "1": 24
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "bounds-success-empty-pipeline",
+      "entry": "eng1.eng1_17810",
+      "args": [],
+      "vars": {},
+      "writes": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.eng1_17810",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "165a0f88f74eaeb4dc0befee8fe7c3f9f203ed7ab37268ff24854bff063d92dd",
+    "prototype": {
+      "id": "eng1.eng1_17810",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/mode_handlers_16840.cpp",
+      "symbol": "_eng1_17810",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x17810",
+      "size": 224,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int eng1_17810(void)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_native_pointer_7217c",
+        "offset": 2,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_actor_bounds_2a880",
+        "offset": 21,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_actor_pipeline_storage_71440",
+        "offset": 37,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_actor_pipeline_storage_71440",
+        "offset": 52,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_point_in_box_2a810",
+        "offset": 75,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_actor_pipeline_storage_71440",
+        "offset": 87,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 110,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 122,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 137,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 144,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_image_54810",
+        "offset": 158,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 164,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 176,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_owner_72860",
+        "offset": 186,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/mode_handlers_16840.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\work\\cmp1-15\\fixturegen\\build\\423e8fc66dadbf0d.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\mode_handlers_16840.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07547229999909177,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\mode_handlers_16840.cpp": "165a0f88f74eaeb4dc0befee8fe7c3f9f203ed7ab37268ff24854bff063d92dd",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk15\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "mode_handlers_16840.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "36c763191a601778bb021e602bd4e368aafee13b598f18c1221f408492f0aa86",
+      "object_path": "work\\cmp1-15\\fixturegen\\build\\423e8fc66dadbf0d.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_actor_pipeline_storage_71440",
+        "source": "explicit_contract",
+        "evidence": [
+          "Original ENG1.DLL+0x17810 call target 0x2a880 and source reads g_actor_pipeline_storage_71440 at offset 0x5e0; see fresh region decode / source body in work/cmp1-15/funcdiff_modes.json and src/eng1/mode_handlers_16840.cpp.",
+          "Original direct call identity for actor_bounds_2a880 is RVA 0x2a880; the call receives native pointer, local Bounds output pointer and mode 3."
+        ]
+      },
+      {
+        "symbol": "_g_eng1_image_54810",
+        "source": "explicit_contract",
+        "evidence": [
+          "Original ENG1.DLL+0x17810 call target 0x2a880 and source reads g_actor_pipeline_storage_71440 at offset 0x5e0; see fresh region decode / source body in work/cmp1-15/funcdiff_modes.json and src/eng1/mode_handlers_16840.cpp.",
+          "Original direct call identity for actor_bounds_2a880 is RVA 0x2a880; the call receives native pointer, local Bounds output pointer and mode 3."
+        ]
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "source": "explicit_contract",
+        "evidence": [
+          "Original ENG1.DLL+0x17810 call target 0x2a880 and source reads g_actor_pipeline_storage_71440 at offset 0x5e0; see fresh region decode / source body in work/cmp1-15/funcdiff_modes.json and src/eng1/mode_handlers_16840.cpp.",
+          "Original direct call identity for actor_bounds_2a880 is RVA 0x2a880; the call receives native pointer, local Bounds output pointer and mode 3."
+        ]
+      },
+      {
+        "symbol": "_g_native_pointer_7217c",
+        "source": "explicit_contract",
+        "evidence": [
+          "Original ENG1.DLL+0x17810 call target 0x2a880 and source reads g_actor_pipeline_storage_71440 at offset 0x5e0; see fresh region decode / source body in work/cmp1-15/funcdiff_modes.json and src/eng1/mode_handlers_16840.cpp.",
+          "Original direct call identity for actor_bounds_2a880 is RVA 0x2a880; the call receives native pointer, local Bounds output pointer and mode 3."
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 469088,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_frame_owner_72860",
+        "region": "global_g_frame_owner_72860",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.dispatch_local_1f0f0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.36ce0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37230",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.372b0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37300",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37390",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37400",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37770",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.377f0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37f80",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.389c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.38b30",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.39460",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.39530",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.398b0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.399c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.39a70",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.39b60",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_012b00",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_013d70",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_0142d0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3a550",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3ac80",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3aef0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3af20",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3b730",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3b7f0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3b8b0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3ba00",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3bc20",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3c4d0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3c510",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3c5c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16840",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16990",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16a60",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16b40",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16cf0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16da0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16e30",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16e70",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16f40",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17000",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17060",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.170c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17130",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17340",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.174e0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.177a0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.178f0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17a50",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17a90",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17ae0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17ba0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17c30",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17c70",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17cd0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17d00",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17d60",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.18240",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.18770",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.18830",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.eng1_17290",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.eng1_17810",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_021400",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_023120",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37080",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.374c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.379e0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.37e30",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.39090",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_014e10",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_023a50",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.16c40",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17400",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17eb0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.182c0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.18550",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.188a0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.17ff0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.176e0",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_0021050",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_0021210",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_021320",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.native_code_target_023460",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.22280",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3a420",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3b530",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3b640",
+            "symbol": "_g_frame_owner_72860"
+          },
+          {
+            "owner": "eng1.3c170",
+            "symbol": "_g_frame_owner_72860"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72860",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.dispatch_local_1f0f0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.36ce0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37230",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.372b0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37300",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37390",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37400",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37770",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.377f0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37f80",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.389c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.38b30",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.39460",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.39530",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.398b0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.399c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.39a70",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.39b60",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_012b00",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_013d70",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_0142d0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3a550",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3ac80",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3aef0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3af20",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3b730",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3b7f0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3b8b0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3ba00",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3bc20",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3c4d0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3c510",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3c5c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16840",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16990",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16a60",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16b40",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16cf0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16da0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16e30",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16e70",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16f40",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17000",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17060",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.170c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17130",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17340",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.174e0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.177a0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.178f0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17a50",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17a90",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17ae0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17ba0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17c30",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17c70",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17cd0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17d00",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17d60",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.18240",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.18770",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.18830",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.eng1_17290",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.eng1_17810",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_021400",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_023120",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37080",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.374c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.379e0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.37e30",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.39090",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_014e10",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_023b30",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_023a50",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.16c40",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17400",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17eb0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.182c0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.18550",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.188a0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.eng1_171b0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.17ff0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.176e0",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_0021050",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_0021210",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_021320",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.native_code_target_023460",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.22280",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3a420",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3b530",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3b640",
+                "symbol": "_g_frame_owner_72860"
+              },
+              {
+                "owner": "eng1.3c170",
+                "symbol": "_g_frame_owner_72860"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "point_in_box_2a810",
+        "callee": "point_in_box_2a810",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -1730559966,
+          1407275193,
+          -1319122181,
+          -1873138951,
+          -136397679,
+          780263373,
+          904039214,
+          185850432,
+          427415972,
+          -1673956643,
+          -796474298,
+          743183759,
+          1640441732,
+          713527600,
+          2104112968,
+          2128886572,
+          1814666350,
+          455330682,
+          892021578,
+          1850331949,
+          -599161906,
+          -595100393,
+          244047323,
+          -7029821,
+          -458845030,
+          -2093448808,
+          -127210073,
+          1097202453,
+          -506098665,
+          -952338834,
+          -1952680919,
+          1419259204
+        ],
+        "seed": 2927774458,
+        "source": "extern int point_in_box_2a810(long, long, long, Bounds3D *)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 75,
+      "udt_layouts": 8,
+      "type_stream_sha256": "bde2790b0350b6802f907064a54e83a246ea42c1733e3280dc124a34082c37f7"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {
+        "_g_frame_owner_72860": {
+          "type": "Actor",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 148,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x72",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x7c",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x8c",
+              "indexed": false
+            },
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x9e",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xaa",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xbb",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xc5",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_frame_owner_72860",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_frame_owner_72860",
+          "parent_region": "global_g_frame_owner_72860"
+        }
+      },
+      "direct_globals": {
+        "_g_frame_owner_72860": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_frame_owner_72860": {
+        "type": "Actor",
+        "shape": {
+          "type": "Actor",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 148,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x72",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x7c",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x8c",
+              "indexed": false
+            },
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x9e",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xaa",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xbb",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0xc5",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_frame_owner_72860",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_frame_owner_72860",
+          "parent_region": "global_g_frame_owner_72860"
+        },
+        "pointer_offset": 0,
+        "size": 308
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.4457896999665536,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "Original ENG1.DLL+0x17810 call target 0x2a880 and source reads g_actor_pipeline_storage_71440 at offset 0x5e0; see fresh region decode / source body in work/cmp1-15/funcdiff_modes.json and src/eng1/mode_handlers_16840.cpp.",
+      "Original direct call identity for actor_bounds_2a880 is RVA 0x2a880; the call receives native pointer, local Bounds output pointer and mode 3."
+    ]
+  }
+}
