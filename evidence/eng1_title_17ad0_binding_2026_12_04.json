@@ -1,0 +1,89 @@
+{
+  "schema": "eng1-native-call-binding/v1",
+  "module": "ENG1.DLL",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "callee": {
+    "rva": "0x300c0",
+    "existing_provider": "src/eng1/spawn_services.c:spawn_at_group_300c0",
+    "source_status": "behaviorally_validated_limited",
+    "ownership": "provisional",
+    "original_entry_bytes": "56 8b 74 24 14 f7 c6 00 60 00 00",
+    "abi": {
+      "architecture": "x86",
+      "calling_convention": "cdecl",
+      "argument_slots": 5,
+      "caller_cleanup_bytes": 20,
+      "return": "created actor pointer in EAX on the returned allocation paths",
+      "observed_argument_use": "The callee tests selector bits 0x6000 and 0x4000 and indexes with low 12 bits; the fifth slot is unused. It returns with plain RET and the callers remove all 20 argument bytes."
+    }
+  },
+  "compile_rename": {
+    "form": "#define title_17ad0 spawn_at_group_300c0",
+    "configured_by": "config/eng1/sources.json:symbol_aliases; ENG1 sources are compiled with the generated aliases.h forced include",
+    "source_callers": [
+      "src/eng1/scene_state_1abf0.c",
+      "src/eng1/effect_handlers.c",
+      "src/eng1/eng1_default_callbacks.c",
+      "src/eng1/actor_unit_282e0.cpp"
+    ],
+    "link_symbol": "_spawn_at_group_300c0",
+    "provider_binding": "The existing ENG1 source provider at RVA 0x300c0; no alternate-name linker directive. ENG3 aliases remain untouched."
+  },
+  "callsites": [
+    {
+      "source": "src/eng1/scene_state_1abf0.c:94",
+      "caller_rva": "0x1abf0",
+      "call_rva": "0x1abfa",
+      "call_bytes": "e8 c1 54 01 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/scene_state_1abf0.c:127",
+      "caller_rva": "0x1ac10",
+      "call_rva": "0x1accc",
+      "call_bytes": "e8 ef 53 01 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/scene_state_1abf0.c:128",
+      "caller_rva": "0x1ac10",
+      "call_rva": "0x1ace5",
+      "call_bytes": "e8 d6 53 01 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/eng1_default_callbacks.c:557",
+      "caller_rva": "0x1910",
+      "call_rva": "0x1c34",
+      "call_bytes": "e8 87 e4 02 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/effect_handlers.c:385",
+      "caller_rva": "0x1c4d0",
+      "call_rva": "0x1c527",
+      "call_bytes": "e8 94 3b 01 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/actor_unit_282e0.cpp:247",
+      "caller_rva": "0x283e0",
+      "call_rva": "0x2847e",
+      "call_bytes": "e8 3d 7c 00 00",
+      "rel32_target_rva": "0x300c0"
+    },
+    {
+      "source": "src/eng1/actor_unit_282e0.cpp:403",
+      "caller_rva": "0x28820",
+      "call_rva": "0x288b1",
+      "call_bytes": "e8 0a 78 00 00",
+      "rel32_target_rva": "0x300c0"
+    }
+  ],
+  "verification": {
+    "method": "PE section RVA mapping and x86 disassembly of original ENG1.DLL rel32 CALL instructions; each listed target is computed from call-end plus signed displacement.",
+    "limits": [
+      "This binds the listed callers to the measured ENG1 entry and existing limited provider; it does not establish original source spelling, full provider equivalence, or permanent ownership."
+    ]
+  }
+}
