@@ -1,0 +1,93 @@
+{
+  "family": "pk12_eng1_simulation_root",
+  "scope": "Six source/native cases for ENG1 0x156a0. Compares its state-cell and context mutations, ordered calls to independently identified 0x15780 then 0x12620, memory snapshots at both call boundaries, final declared regions and return/stack state. The callees are intercepted identically on both sides; their implementations are outside this fixture domain.",
+  "data_providers": [
+    {
+      "name": "engine_interface",
+      "rva": "0x70f20",
+      "type": "u8",
+      "count": 1000,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1342504960
+        ]
+      ],
+      "domain": "Exact 1000-byte EngineInterface object from its native 0x70f20 owner; context pointer is redirected to an 0x80-byte fixture buffer."
+    },
+    {
+      "name": "sim_state_72108",
+      "rva": "0x72108",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72108"
+      ],
+      "initial": {
+        "pe_rva": "0x72108"
+      },
+      "domain": "One native WORD cell read by 0x156a0; no surrounding capacity claim."
+    }
+  ],
+  "regions": [
+    {
+      "name": "context",
+      "va": "0x50050000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "recording_hooks": {
+    "step_15780": {
+      "rva": "0x15780",
+      "symbols": [
+        "_eng1_native_code_target_0015780"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "context",
+        "sim_state_72108",
+        "global_eng1_sim_state_72110",
+        "global_eng1_sim_state_72170",
+        "global_eng1_sim_state_6feb4",
+        "target_g_normal_actor_pool"
+      ],
+      "domain": "Native target RVA and no-argument cdecl ABI from the live recovery row plus canonical source declaration; intercepts body, records pre/post declared-region hashes."
+    },
+    "advance_12620": {
+      "rva": "0x12620",
+      "symbols": [
+        "_dispatch_local_12620"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "context",
+        "sim_state_72108",
+        "global_eng1_sim_state_72110",
+        "global_eng1_sim_state_72170",
+        "global_eng1_sim_state_6feb4",
+        "target_g_normal_actor_pool"
+      ],
+      "domain": "Native target RVA and no-argument cdecl ABI from the live recovery row plus canonical source declaration; intercepts body, records pre/post declared-region hashes."
+    }
+  }
+}

@@ -1,0 +1,4867 @@
+{
+  "schema": 1,
+  "family": "pk12_eng3_track_range_zero_rows",
+  "scope": "Finite entry/control-state comparison of ENG3 0x204c0 with layer 0, force set, count zero, and one-byte entry header. Compares its visit.layer write, range.first/end writes, return and final memory. Zero row count prevents nested layer/cell/lane access; no rendering, layer capacity, or array allocation claim. The VC5 and modern executions also record fixture hooks for matrix wrappers; they are outside the executed zero-row path.",
+  "functions": [
+    "eng3.eng3_204c0"
+  ],
+  "regions": [
+    {
+      "name": "range_record",
+      "va": "0x50010000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "ranges_pointer",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x4078c"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ],
+      "rva": "0x4078c"
+    },
+    {
+      "name": "layers_pointer",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40674"
+      },
+      "writes": [],
+      "rva": "0x40674"
+    },
+    {
+      "name": "lane_rows_prefix",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40704"
+      },
+      "writes": [],
+      "rva": "0x40704"
+    },
+    {
+      "name": "lane_columns_prefix",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40744"
+      },
+      "writes": [],
+      "rva": "0x40744"
+    },
+    {
+      "name": "cells_pointer_prefix",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40540"
+      },
+      "writes": [],
+      "rva": "0x40540"
+    },
+    {
+      "name": "interface_prefix",
+      "size": 1000,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x407a0"
+      },
+      "writes": [],
+      "rva": "0x407a0"
+    },
+    {
+      "name": "lanes_pointer_prefix",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40684"
+      },
+      "writes": [],
+      "rva": "0x40684"
+    },
+    {
+      "name": "height_word",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x40640"
+      },
+      "writes": [],
+      "rva": "0x40640"
+    },
+    {
+      "name": "scale_prefix",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x39518"
+      },
+      "writes": [],
+      "rva": "0x39518"
+    },
+    {
+      "name": "global_g_eng3_layer_40638",
+      "rva": "0x40638",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "object_0_0_field_8",
+      "va": "0x500c0000",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "hex": "dd2c1c927e52d6d93cedd6010c21c14c"
+      },
+      "writes": []
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x500b0000",
+      "size": 112,
+      "kind": "buffer",
+      "initial": {
+        "hex": "95e29a3c2f6e756e28c90b8e9d7cb709d9880a7b1a641e9d6c16f362a9fc344fd41d5f881d37dc9e8cbe75728fa389af05f15e67f61785251459d218023e753e6e39e45858735e996ab6fb147edc1aa446d3ad4ecc44dd8c23ce6f85f41493b59058e8f087c228c746264227182e7326"
+      },
+      "writes": [
+        [
+          8,
+          "u32",
+          0
+        ],
+        [
+          8,
+          "u32",
+          1342963712
+        ]
+      ]
+    },
+    {
+      "name": "object_0_1",
+      "va": "0x500d0000",
+      "size": 3,
+      "kind": "buffer",
+      "initial": {
+        "hex": "1ccf3c"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_eng3_ranges_4078c": "$ranges_pointer",
+    "_g_eng3_layers_40674": "$layers_pointer",
+    "_g_eng3_lane_rows_40704": "$lane_rows_prefix",
+    "_g_eng3_lane_columns_40744": "$lane_columns_prefix",
+    "_g_eng3_cells_40540": "$cells_pointer_prefix",
+    "_g_engine_interface": "$interface_prefix",
+    "_g_eng3_lanes_40684": "$lanes_pointer_prefix",
+    "_g_eng3_height_40640": "$height_word",
+    "_g_eng3_scale_39518": "$scale_prefix",
+    "_g_eng3_layer_40638": "$global_g_eng3_layer_40638"
+  },
+  "stubs": {
+    "matrix_prepare": {
+      "rva": "0x1ff40",
+      "symbols": [
+        "_eng3_slot_290"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_scale": {
+      "rva": "0x1ff60",
+      "symbols": [
+        "_eng3_slot_294"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_apply_left": {
+      "rva": "0x1fd20",
+      "symbols": [
+        "_eng3_slot_1b0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_apply_right": {
+      "rva": "0x1fd30",
+      "symbols": [
+        "_eng3_slot_1b4"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "observe_sha256": true
+    },
+    "eng3_21200": {
+      "rva": "0x21200",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_eng3_21200"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 3213557039
+        },
+        {
+          "eax": 1281643851
+        },
+        {
+          "eax": 2475209705
+        },
+        {
+          "eax": 3931771554
+        },
+        {
+          "eax": 9577102
+        },
+        {
+          "eax": 191605410
+        },
+        {
+          "eax": 3994556859
+        },
+        {
+          "eax": 792984202
+        },
+        {
+          "eax": 1464150910
+        },
+        {
+          "eax": 3426205504
+        },
+        {
+          "eax": 3525195367
+        },
+        {
+          "eax": 3650042702
+        },
+        {
+          "eax": 1559752812
+        },
+        {
+          "eax": 3318624924
+        },
+        {
+          "eax": 2183881123
+        },
+        {
+          "eax": 1232503425
+        },
+        {
+          "eax": 2634809918
+        },
+        {
+          "eax": 2537240713
+        },
+        {
+          "eax": 253109307
+        },
+        {
+          "eax": 1837092251
+        },
+        {
+          "eax": 1597382336
+        },
+        {
+          "eax": 3651538164
+        },
+        {
+          "eax": 3290087732
+        },
+        {
+          "eax": 3555499053
+        },
+        {
+          "eax": 3251164710
+        },
+        {
+          "eax": 788427665
+        },
+        {
+          "eax": 1537217769
+        },
+        {
+          "eax": 1706424155
+        },
+        {
+          "eax": 4090796979
+        },
+        {
+          "eax": 3719438041
+        },
+        {
+          "eax": 2402696240
+        },
+        {
+          "eax": 663465124
+        }
+      ],
+      "default": {
+        "eax": 663465124
+      }
+    },
+    "eng3_20b60": {
+      "rva": "0x20b60",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_eng3_20b60"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 2119795228
+        },
+        {
+          "eax": 1271214793
+        },
+        {
+          "eax": 347245684
+        },
+        {
+          "eax": 3975690135
+        },
+        {
+          "eax": 57597877
+        },
+        {
+          "eax": 1050596273
+        },
+        {
+          "eax": 3806620463
+        },
+        {
+          "eax": 1074942483
+        },
+        {
+          "eax": 2569112722
+        },
+        {
+          "eax": 1048821541
+        },
+        {
+          "eax": 3865896278
+        },
+        {
+          "eax": 992401321
+        },
+        {
+          "eax": 380519831
+        },
+        {
+          "eax": 3375338494
+        },
+        {
+          "eax": 19559479
+        },
+        {
+          "eax": 603684099
+        },
+        {
+          "eax": 3271188724
+        },
+        {
+          "eax": 236044648
+        },
+        {
+          "eax": 3512382464
+        },
+        {
+          "eax": 907088973
+        },
+        {
+          "eax": 2096659716
+        },
+        {
+          "eax": 1595608693
+        },
+        {
+          "eax": 2338938734
+        },
+        {
+          "eax": 1972080278
+        },
+        {
+          "eax": 2478365745
+        },
+        {
+          "eax": 4246046911
+        },
+        {
+          "eax": 1012181895
+        },
+        {
+          "eax": 1784326246
+        },
+        {
+          "eax": 755097076
+        },
+        {
+          "eax": 1091994386
+        },
+        {
+          "eax": 1594449934
+        },
+        {
+          "eax": 2808520392
+        }
+      ],
+      "default": {
+        "eax": 2808520392
+      }
+    },
+    "eng3_206f0": {
+      "rva": "0x206f0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_eng3_206f0"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 1674301132
+        },
+        {
+          "eax": 3482731794
+        },
+        {
+          "eax": 455060809
+        },
+        {
+          "eax": 3038894142
+        },
+        {
+          "eax": 3943154613
+        },
+        {
+          "eax": 3640160619
+        },
+        {
+          "eax": 3188360578
+        },
+        {
+          "eax": 1811786747
+        },
+        {
+          "eax": 1769496172
+        },
+        {
+          "eax": 1618367344
+        },
+        {
+          "eax": 1016513273
+        },
+        {
+          "eax": 644553792
+        },
+        {
+          "eax": 3225869710
+        },
+        {
+          "eax": 317666520
+        },
+        {
+          "eax": 2567461449
+        },
+        {
+          "eax": 1153782464
+        },
+        {
+          "eax": 2396275603
+        },
+        {
+          "eax": 2937713509
+        },
+        {
+          "eax": 4226548946
+        },
+        {
+          "eax": 3841377403
+        },
+        {
+          "eax": 46256394
+        },
+        {
+          "eax": 66361593
+        },
+        {
+          "eax": 1148355004
+        },
+        {
+          "eax": 1373389493
+        },
+        {
+          "eax": 3092381611
+        },
+        {
+          "eax": 314493002
+        },
+        {
+          "eax": 1933756659
+        },
+        {
+          "eax": 3233891238
+        },
+        {
+          "eax": 4227666443
+        },
+        {
+          "eax": 375775104
+        },
+        {
+          "eax": 1150824726
+        },
+        {
+          "eax": 3719646385
+        }
+      ],
+      "default": {
+        "eax": 3719646385
+      }
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "ranges_pointer",
+        "rva": "0x4078c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_ranges_4078c"
+        ],
+        "initial": {
+          "pe_rva": "0x4078c"
+        },
+        "writes": [
+          [
+            0,
+            "u32",
+            1342242816
+          ]
+        ],
+        "domain": "One native pointer cell at 0x4078c; test redirects it to one synthetic 12-byte Eng3Range record."
+      },
+      {
+        "name": "layers_pointer",
+        "rva": "0x40674",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_layers_40674"
+        ],
+        "initial": {
+          "pe_rva": "0x40674"
+        },
+        "domain": "One native pointer cell; force=1 keeps its target unreferenced in this fixture."
+      },
+      {
+        "name": "lane_rows_prefix",
+        "rva": "0x40704",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_lane_rows_40704"
+        ],
+        "initial": {
+          "pe_rva": "0x40704"
+        },
+        "domain": "One native WORD prefix; zero-row fixture does not index this table."
+      },
+      {
+        "name": "lane_columns_prefix",
+        "rva": "0x40744",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_lane_columns_40744"
+        ],
+        "initial": {
+          "pe_rva": "0x40744"
+        },
+        "domain": "One native WORD prefix; zero-row fixture does not index this table."
+      },
+      {
+        "name": "cells_pointer_prefix",
+        "rva": "0x40540",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_cells_40540"
+        ],
+        "initial": {
+          "pe_rva": "0x40540"
+        },
+        "domain": "One native pointer-cell prefix; zero-row fixture does not index this table."
+      },
+      {
+        "name": "interface_prefix",
+        "rva": "0x407a0",
+        "type": "u8",
+        "count": 1000,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x407a0"
+        },
+        "domain": "Exact 1000-byte Eng3Interface owner from the source layout and adjacent native owner boundary; only present to bind code references, not read on the zero-row path."
+      },
+      {
+        "name": "lanes_pointer_prefix",
+        "rva": "0x40684",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_lanes_40684"
+        ],
+        "initial": {
+          "pe_rva": "0x40684"
+        },
+        "domain": "One native pointer-cell prefix; zero-row fixture does not index this table."
+      },
+      {
+        "name": "height_word",
+        "rva": "0x40640",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_height_40640"
+        ],
+        "initial": {
+          "pe_rva": "0x40640"
+        },
+        "domain": "One native WORD at 0x40640 referenced by the possible inlined 0x20b60 body; unreachable when count is zero."
+      },
+      {
+        "name": "scale_prefix",
+        "rva": "0x39518",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng3_scale_39518"
+        ],
+        "initial": {
+          "pe_rva": "0x39518"
+        },
+        "domain": "One native DWORD prefix referenced by the possible inlined 0x20b60 body; no scale-table capacity claim and unreachable at count zero."
+      }
+    ],
+    "recording_hooks": {
+      "matrix_prepare": {
+        "rva": "0x1ff40",
+        "symbols": [
+          "_eng3_slot_290"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "range_record",
+          "ranges_pointer",
+          "interface_prefix",
+          "object_0_0",
+          "object_0_1"
+        ],
+        "domain": "Native wrapper target at RVA 0x1ff40, two cdecl pointer arguments from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+      },
+      "matrix_scale": {
+        "rva": "0x1ff60",
+        "symbols": [
+          "_eng3_slot_294"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "range_record",
+          "ranges_pointer",
+          "interface_prefix",
+          "object_0_0",
+          "object_0_1"
+        ],
+        "domain": "Native wrapper target at RVA 0x1ff60, two cdecl pointer arguments from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+      },
+      "matrix_apply_left": {
+        "rva": "0x1fd20",
+        "symbols": [
+          "_eng3_slot_1b0"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "range_record",
+          "ranges_pointer",
+          "interface_prefix",
+          "object_0_0",
+          "object_0_1"
+        ],
+        "domain": "Native wrapper target at RVA 0x1fd20, one cdecl pointer argument from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+      },
+      "matrix_apply_right": {
+        "rva": "0x1fd30",
+        "symbols": [
+          "_eng3_slot_1b4"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "range_record",
+          "ranges_pointer",
+          "interface_prefix",
+          "object_0_0",
+          "object_0_1"
+        ],
+        "domain": "Native wrapper target at RVA 0x1fd30, one cdecl pointer argument from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "boundary-p0-a2-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a3-ffffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": -1,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a3-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a3-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 1,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a4-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a5-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-80000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-80000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-ffffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-7ffffffe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-column-7fffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-80000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-80000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-ffffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-7ffffffe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lateral-7fffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            24,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-80000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-80000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-ffffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-7ffffffe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-row-7fffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            28,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-packed-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            32,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-packed-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            32,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-packed-fffffffe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            32,
+            "u32",
+            4294967294
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-packed-ffffffff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            32,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-curve-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            37,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-curve-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            37,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-curve-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            37,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-curve-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            37,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-layer-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            41,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-layer-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            41,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-layer-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            41,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-layer-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            41,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lane-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lane-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lane-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-lane-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-side-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            43,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-side-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            43,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-side-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            43,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-side-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            43,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-stop-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            45,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-stop-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            45,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-stop-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            45,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-stop-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            45,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0_field_8-curve-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0_field_8": [
+          [
+            14,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0_field_8-curve-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0_field_8": [
+          [
+            14,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0_field_8-curve-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0_field_8": [
+          [
+            14,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0_field_8-curve-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_0_field_8": [
+          [
+            14,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_-1-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_-1-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_-1-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            0,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_-1-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            0,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_0-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            1,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_0-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            1,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_0-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            1,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_0-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            1,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_1-00000000",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            2,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_1-00000001",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            2,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_1-000000fe",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            2,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_1-at_1-000000ff",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_2": 0,
+        "arg_3": 0,
+        "arg_4": 0,
+        "arg_5": 1,
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "writes": {
+        "object_0_1": [
+          [
+            2,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng3.eng3_204c0",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2",
+        "$arg_3",
+        "$arg_4",
+        "$arg_5"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": 1343029249
+      },
+      "generate": {
+        "arg_2": {
+          "choices": [
+            0
+          ]
+        },
+        "arg_3": {
+          "choices": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "arg_4": {
+          "choices": [
+            0
+          ]
+        },
+        "arg_5": {
+          "choices": [
+            1
+          ]
+        },
+        "field_0_object_0_0_0": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_1": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_2": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_3": {
+          "min": 0,
+          "max": 4294967295
+        },
+        "field_0_object_0_0_4": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_0_5": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_0_6": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_0_7": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_0_8": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_0_field_8_0": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_1_0": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_1_1": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_object_0_1_2": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "object_0_0": [
+          [
+            20,
+            "u32",
+            "$field_0_object_0_0_0"
+          ],
+          [
+            24,
+            "u32",
+            "$field_0_object_0_0_1"
+          ],
+          [
+            28,
+            "u32",
+            "$field_0_object_0_0_2"
+          ],
+          [
+            32,
+            "u32",
+            "$field_0_object_0_0_3"
+          ],
+          [
+            37,
+            "u8",
+            "$field_0_object_0_0_4"
+          ],
+          [
+            41,
+            "u8",
+            "$field_0_object_0_0_5"
+          ],
+          [
+            42,
+            "u8",
+            "$field_0_object_0_0_6"
+          ],
+          [
+            43,
+            "u8",
+            "$field_0_object_0_0_7"
+          ],
+          [
+            45,
+            "u8",
+            "$field_0_object_0_0_8"
+          ]
+        ],
+        "object_0_0_field_8": [
+          [
+            14,
+            "u8",
+            "$field_0_object_0_0_field_8_0"
+          ]
+        ],
+        "object_0_1": [
+          [
+            0,
+            "u8",
+            "$field_0_object_0_1_0"
+          ],
+          [
+            1,
+            "u8",
+            "$field_0_object_0_1_1"
+          ],
+          [
+            2,
+            "u8",
+            "$field_0_object_0_1_2"
+          ]
+        ]
+      }
+    }
+  ],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.eng3_204c0",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+    "prototype": {
+      "id": "eng3.eng3_204c0",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng3/track_unit_20010.cpp",
+      "symbol": "_eng3_204c0",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x204c0",
+      "size": 560,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng3_204c0(Eng3Visit *visit, unsigned char *entries, int layer, int start, int count, int force)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "visit",
+          "type": "Eng3Visit *",
+          "base_type": "Eng3Visit",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        },
+        {
+          "index": 1,
+          "name": "entries",
+          "type": "unsigned char *",
+          "base_type": "unsigned char",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        },
+        {
+          "index": 2,
+          "name": "layer",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 3,
+          "name": "start",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 4,
+          "name": "count",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 5,
+          "name": "force",
+          "type": "int",
+          "base_type": "int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_2": {
+          "kind": "scalar",
+          "choices": [
+            0
+          ],
+          "min": 0,
+          "max": 0,
+          "declared_type": "int",
+          "contract": true
+        },
+        "arg_3": {
+          "kind": "scalar",
+          "choices": [
+            -1,
+            0,
+            1
+          ],
+          "min": -1,
+          "max": 1,
+          "declared_type": "int",
+          "contract": true
+        },
+        "arg_4": {
+          "kind": "scalar",
+          "choices": [
+            0
+          ],
+          "min": 0,
+          "max": 0,
+          "declared_type": "int",
+          "contract": true
+        },
+        "arg_5": {
+          "kind": "scalar",
+          "choices": [
+            1
+          ],
+          "min": 1,
+          "max": 1,
+          "declared_type": "int",
+          "contract": true
+        }
+      },
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Eng3Visit",
+            "shape": {
+              "type": "Eng3Visit",
+              "declared_size": 112,
+              "accesses": [
+                {
+                  "offset": 41,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x46",
+                  "indexed": false
+                },
+                {
+                  "offset": 28,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x80",
+                  "indexed": false
+                },
+                {
+                  "offset": 28,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xa3",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xba",
+                  "indexed": false
+                },
+                {
+                  "offset": 28,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xe2",
+                  "indexed": false
+                },
+                {
+                  "offset": 24,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x108",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x10b",
+                  "indexed": false
+                },
+                {
+                  "offset": 42,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x10e",
+                  "indexed": false
+                },
+                {
+                  "offset": 37,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x116",
+                  "indexed": false
+                },
+                {
+                  "offset": 45,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x13f",
+                  "indexed": false
+                },
+                {
+                  "offset": 43,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x146",
+                  "indexed": false
+                },
+                {
+                  "offset": 108,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x150",
+                  "indexed": false
+                },
+                {
+                  "offset": 20,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x15c",
+                  "indexed": false
+                },
+                {
+                  "offset": 32,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x16e",
+                  "indexed": false
+                },
+                {
+                  "offset": 45,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x181",
+                  "indexed": false
+                },
+                {
+                  "offset": 45,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x19e",
+                  "indexed": false
+                },
+                {
+                  "offset": 43,
+                  "width": 1,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x1a2",
+                  "indexed": false
+                },
+                {
+                  "offset": 108,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x1ab",
+                  "indexed": false
+                },
+                {
+                  "offset": 20,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x1b6",
+                  "indexed": false
+                },
+                {
+                  "offset": 32,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x1c8",
+                  "indexed": false
+                },
+                {
+                  "offset": 45,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x1d7",
+                  "indexed": false
+                },
+                {
+                  "offset": 28,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x20d",
+                  "indexed": false
+                },
+                {
+                  "offset": 28,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x217",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 112,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ],
+              "children": [
+                {
+                  "field_offset": 8,
+                  "type": "Eng3Cell",
+                  "declared_size": 16,
+                  "accesses": [
+                    {
+                      "offset": 14,
+                      "width": 1,
+                      "read": true,
+                      "write": false,
+                      "instruction": "0x113",
+                      "indexed": false
+                    }
+                  ],
+                  "prefix": 0,
+                  "size": 16,
+                  "basis": [
+                    "source/header pointer member",
+                    "original decoded memory operands"
+                  ]
+                }
+              ]
+            },
+            "size": 112,
+            "pointer_offset": 0
+          }
+        },
+        {
+          "index": 1,
+          "object": {
+            "element_type": "unsigned char",
+            "shape": {
+              "type": "unsigned char",
+              "declared_size": 1,
+              "accesses": [
+                {
+                  "offset": -1,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x49",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x91",
+                  "indexed": false
+                },
+                {
+                  "offset": 1,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xd4",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xde",
+                  "indexed": false
+                }
+              ],
+              "prefix": 1,
+              "size": 3,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 3,
+            "pointer_offset": 1
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "unknown_00[0]",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[1]",
+            "offset": 1,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[2]",
+            "offset": 2,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[3]",
+            "offset": 3,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[4]",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[5]",
+            "offset": 5,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[6]",
+            "offset": 6,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[7]",
+            "offset": 7,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[0]",
+            "offset": 12,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[1]",
+            "offset": 13,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[2]",
+            "offset": 14,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[3]",
+            "offset": 15,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "depth",
+            "offset": 16,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_12",
+            "offset": 18,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "column",
+            "offset": 20,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "lateral",
+            "offset": 24,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "row",
+            "offset": 28,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "packed",
+            "offset": 32,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "winding",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "curve",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "shift",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "limit",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "layer",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "lane",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "side",
+            "offset": 43,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "stop",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "start",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_32[0]",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[1]",
+            "offset": 51,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[2]",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[3]",
+            "offset": 53,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[4]",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[5]",
+            "offset": 55,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "tick",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_3c[0]",
+            "offset": 60,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[1]",
+            "offset": 61,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[2]",
+            "offset": 62,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[3]",
+            "offset": 63,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[4]",
+            "offset": 64,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[5]",
+            "offset": 65,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[6]",
+            "offset": 66,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[7]",
+            "offset": 67,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle",
+            "offset": 68,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "pivot",
+            "offset": 72,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          }
+        ],
+        "arg_1": []
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng3_layer_40638",
+        "offset": 3,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_layers_40674",
+        "offset": 36,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_ranges_4078c",
+        "offset": 78,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_ranges_4078c",
+        "offset": 112,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_lane_rows_40704",
+        "offset": 152,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_lane_columns_40744",
+        "offset": 159,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_cells_40540",
+        "offset": 182,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 241,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_ranges_4078c",
+        "offset": 247,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng3_21200",
+        "offset": 289,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_eng3_20b60",
+        "offset": 296,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_eng3_lanes_40684",
+        "offset": 306,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng3_206f0",
+        "offset": 370,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_eng3_206f0",
+        "offset": 460,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/track_unit_20010.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\work\\cmp1-12\\build\\acf943a2632322ea.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng3\\track_unit_20010.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.37854250002419576,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng3\\track_unit_20010.cpp": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6"
+      },
+      "stdout": "track_unit_20010.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "0fbc1ab488237d4ecc228a9397a13b018fb3e4d9739c5a6392d3a5a1f48e2940",
+      "object_path": "work\\cmp1-12\\build\\acf943a2632322ea.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_eng3_ranges_4078c",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_layers_40674",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_lane_rows_40704",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_lane_columns_40744",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_cells_40540",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_lanes_40684",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_height_40640",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "symbol": "_g_eng3_scale_39518",
+        "source": "explicit_contract",
+        "evidence": [
+          "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+          "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+          "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+        ]
+      },
+      {
+        "module": "ENG3.DLL",
+        "rva": 263736,
+        "size": 1,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_eng3_layer_40638",
+        "region": "global_g_eng3_layer_40638",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng3.remove_actor",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.remove_actor_variant",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.release_actor",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.22620",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.eng3_204c0",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.eng3_222c0",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.174e0",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.1a180",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.1a330",
+            "symbol": "_g_eng3_layer_40638"
+          },
+          {
+            "owner": "eng3.1c720",
+            "symbol": "_g_eng3_layer_40638"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG3.DLL",
+            "rva": "0x40638",
+            "size": 1,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng3.remove_actor",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.remove_actor_variant",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.release_actor",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.22620",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.eng3_204c0",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.eng3_222c0",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.174e0",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.1a180",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.1a330",
+                "symbol": "_g_eng3_layer_40638"
+              },
+              {
+                "owner": "eng3.1c720",
+                "symbol": "_g_eng3_layer_40638"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng3/sources.json": "9047146296bbe3db15a3a8e1ca5189f1787810f1aea2055547d4cc2a1a78725e"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "eng3_21200",
+        "callee": "eng3_21200",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -1081410257,
+          1281643851,
+          -1819757591,
+          -363195742,
+          9577102,
+          191605410,
+          -300410437,
+          792984202,
+          1464150910,
+          -868761792,
+          -769771929,
+          -644924594,
+          1559752812,
+          -976342372,
+          -2111086173,
+          1232503425,
+          -1660157378,
+          -1757726583,
+          253109307,
+          1837092251,
+          1597382336,
+          -643429132,
+          -1004879564,
+          -739468243,
+          -1043802586,
+          788427665,
+          1537217769,
+          1706424155,
+          -204170317,
+          -575529255,
+          -1892271056,
+          663465124
+        ],
+        "seed": 2626134183,
+        "source": "int eng3_21200(Eng3Visit *visit)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "eng3_20b60",
+        "callee": "eng3_20b60",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          2119795228,
+          1271214793,
+          347245684,
+          -319277161,
+          57597877,
+          1050596273,
+          -488346833,
+          1074942483,
+          -1725854574,
+          1048821541,
+          -429071018,
+          992401321,
+          380519831,
+          -919628802,
+          19559479,
+          603684099,
+          -1023778572,
+          236044648,
+          -782584832,
+          907088973,
+          2096659716,
+          1595608693,
+          -1956028562,
+          1972080278,
+          -1816601551,
+          -48920385,
+          1012181895,
+          1784326246,
+          755097076,
+          1091994386,
+          1594449934,
+          -1486446904
+        ],
+        "seed": 824401106,
+        "source": "int eng3_20b60(Eng3Visit *visit)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "eng3_206f0",
+        "callee": "eng3_206f0",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          1674301132,
+          -812235502,
+          455060809,
+          -1256073154,
+          -351812683,
+          -654806677,
+          -1106606718,
+          1811786747,
+          1769496172,
+          1618367344,
+          1016513273,
+          644553792,
+          -1069097586,
+          317666520,
+          -1727505847,
+          1153782464,
+          -1898691693,
+          -1357253787,
+          -68418350,
+          -453589893,
+          46256394,
+          66361593,
+          1148355004,
+          1373389493,
+          -1202585685,
+          314493002,
+          1933756659,
+          -1061076058,
+          -67300853,
+          375775104,
+          1150824726,
+          -575320911
+        ],
+        "seed": 1405549656,
+        "source": "int eng3_206f0(Eng3Visit *visit, int lane)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 139,
+      "udt_layouts": 14,
+      "type_stream_sha256": "564941c0449547485582ec64c3f6a241d9796e841f3512593f10b5db411a1711"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Eng3Visit",
+          "declared_size": 112,
+          "accesses": [
+            {
+              "offset": 41,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x46",
+              "indexed": false
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x80",
+              "indexed": false
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xa3",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xba",
+              "indexed": false
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe2",
+              "indexed": false
+            },
+            {
+              "offset": 24,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x108",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x10b",
+              "indexed": false
+            },
+            {
+              "offset": 42,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x10e",
+              "indexed": false
+            },
+            {
+              "offset": 37,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x116",
+              "indexed": false
+            },
+            {
+              "offset": 45,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x13f",
+              "indexed": false
+            },
+            {
+              "offset": 43,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x146",
+              "indexed": false
+            },
+            {
+              "offset": 108,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x150",
+              "indexed": false
+            },
+            {
+              "offset": 20,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x15c",
+              "indexed": false
+            },
+            {
+              "offset": 32,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x16e",
+              "indexed": false
+            },
+            {
+              "offset": 45,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x181",
+              "indexed": false
+            },
+            {
+              "offset": 45,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x19e",
+              "indexed": false
+            },
+            {
+              "offset": 43,
+              "width": 1,
+              "read": false,
+              "write": true,
+              "instruction": "0x1a2",
+              "indexed": false
+            },
+            {
+              "offset": 108,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x1ab",
+              "indexed": false
+            },
+            {
+              "offset": 20,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x1b6",
+              "indexed": false
+            },
+            {
+              "offset": 32,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x1c8",
+              "indexed": false
+            },
+            {
+              "offset": 45,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1d7",
+              "indexed": false
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x20d",
+              "indexed": false
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x217",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 112,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ],
+          "children": [
+            {
+              "field_offset": 8,
+              "type": "Eng3Cell",
+              "declared_size": 16,
+              "accesses": [
+                {
+                  "offset": 14,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x113",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 16,
+              "basis": [
+                "source/header pointer member",
+                "original decoded memory operands"
+              ]
+            }
+          ]
+        },
+        "1": {
+          "type": "unsigned char",
+          "declared_size": 1,
+          "accesses": [
+            {
+              "offset": -1,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x49",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x91",
+              "indexed": false
+            },
+            {
+              "offset": 1,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0xd4",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0xde",
+              "indexed": false
+            }
+          ],
+          "prefix": 1,
+          "size": 3,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {
+        "_g_eng3_layer_40638": [
+          {
+            "offset": 0,
+            "width": 1,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [
+        {
+          "key": [
+            "('arg', 0, 8)",
+            "14"
+          ],
+          "accesses": [
+            {
+              "offset": 14,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x113",
+              "indexed": false
+            }
+          ]
+        }
+      ],
+      "alias_patterns": [
+        [
+          0,
+          1
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 1.1997740999795496,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+      "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+      "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+    ]
+  }
+}

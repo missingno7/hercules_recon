@@ -1,0 +1,259 @@
+{
+  "family": "pk12_eng3_track_range_zero_rows",
+  "scope": "Finite entry/control-state comparison of ENG3 0x204c0 with layer 0, force set, count zero, and one-byte entry header. Compares its visit.layer write, range.first/end writes, return and final memory. Zero row count prevents nested layer/cell/lane access; no rendering, layer capacity, or array allocation claim. The VC5 and modern executions also record fixture hooks for matrix wrappers; they are outside the executed zero-row path.",
+  "domains": {
+    "2": {
+      "choices": [
+        0
+      ]
+    },
+    "3": {
+      "choices": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "4": {
+      "choices": [
+        0
+      ]
+    },
+    "5": {
+      "choices": [
+        1
+      ]
+    }
+  },
+  "data_providers": [
+    {
+      "name": "ranges_pointer",
+      "rva": "0x4078c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_ranges_4078c"
+      ],
+      "initial": {
+        "pe_rva": "0x4078c"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ],
+      "domain": "One native pointer cell at 0x4078c; test redirects it to one synthetic 12-byte Eng3Range record."
+    },
+    {
+      "name": "layers_pointer",
+      "rva": "0x40674",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_layers_40674"
+      ],
+      "initial": {
+        "pe_rva": "0x40674"
+      },
+      "domain": "One native pointer cell; force=1 keeps its target unreferenced in this fixture."
+    },
+    {
+      "name": "lane_rows_prefix",
+      "rva": "0x40704",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_lane_rows_40704"
+      ],
+      "initial": {
+        "pe_rva": "0x40704"
+      },
+      "domain": "One native WORD prefix; zero-row fixture does not index this table."
+    },
+    {
+      "name": "lane_columns_prefix",
+      "rva": "0x40744",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_lane_columns_40744"
+      ],
+      "initial": {
+        "pe_rva": "0x40744"
+      },
+      "domain": "One native WORD prefix; zero-row fixture does not index this table."
+    },
+    {
+      "name": "cells_pointer_prefix",
+      "rva": "0x40540",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_cells_40540"
+      ],
+      "initial": {
+        "pe_rva": "0x40540"
+      },
+      "domain": "One native pointer-cell prefix; zero-row fixture does not index this table."
+    },
+    {
+      "name": "interface_prefix",
+      "rva": "0x407a0",
+      "type": "u8",
+      "count": 1000,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x407a0"
+      },
+      "domain": "Exact 1000-byte Eng3Interface owner from the source layout and adjacent native owner boundary; only present to bind code references, not read on the zero-row path."
+    },
+    {
+      "name": "lanes_pointer_prefix",
+      "rva": "0x40684",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_lanes_40684"
+      ],
+      "initial": {
+        "pe_rva": "0x40684"
+      },
+      "domain": "One native pointer-cell prefix; zero-row fixture does not index this table."
+    },
+    {
+      "name": "height_word",
+      "rva": "0x40640",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_height_40640"
+      ],
+      "initial": {
+        "pe_rva": "0x40640"
+      },
+      "domain": "One native WORD at 0x40640 referenced by the possible inlined 0x20b60 body; unreachable when count is zero."
+    },
+    {
+      "name": "scale_prefix",
+      "rva": "0x39518",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng3_scale_39518"
+      ],
+      "initial": {
+        "pe_rva": "0x39518"
+      },
+      "domain": "One native DWORD prefix referenced by the possible inlined 0x20b60 body; no scale-table capacity claim and unreachable at count zero."
+    }
+  ],
+  "regions": [
+    {
+      "name": "range_record",
+      "va": "0x50010000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "evidence": [
+    "Native row 0x204c0; source Eng3Range layout declares tick/first/end as three 32-bit cells; function source reads one header byte before its row loop and does not dereference entries when count is zero.",
+    "Rows eng3.eng3_20b60 link symbols independently name _g_eng3_height_40640 at 0x40640 and _g_eng3_scale_39518 at 0x39518; the zero-count domain does not execute this inlined path.",
+    "Wrapper RVAs 0x1fd20, 0x1fd30, 0x1ff40, 0x1ff60 and their arities are independently listed in eng3.eng3_20b60 link_symbols and source declarations."
+  ],
+  "recording_hooks": {
+    "matrix_prepare": {
+      "rva": "0x1ff40",
+      "symbols": [
+        "_eng3_slot_290"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "domain": "Native wrapper target at RVA 0x1ff40, two cdecl pointer arguments from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+    },
+    "matrix_scale": {
+      "rva": "0x1ff60",
+      "symbols": [
+        "_eng3_slot_294"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "domain": "Native wrapper target at RVA 0x1ff60, two cdecl pointer arguments from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+    },
+    "matrix_apply_left": {
+      "rva": "0x1fd20",
+      "symbols": [
+        "_eng3_slot_1b0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "domain": "Native wrapper target at RVA 0x1fd20, one cdecl pointer argument from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+    },
+    "matrix_apply_right": {
+      "rva": "0x1fd30",
+      "symbols": [
+        "_eng3_slot_1b4"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "range_record",
+        "ranges_pointer",
+        "interface_prefix",
+        "object_0_0",
+        "object_0_1"
+      ],
+      "domain": "Native wrapper target at RVA 0x1fd30, one cdecl pointer argument from src/eng3/track_unit_20010.cpp and eng3.eng3_20b60 link_symbols."
+    }
+  }
+}

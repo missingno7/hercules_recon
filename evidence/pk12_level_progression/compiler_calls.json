@@ -1,0 +1,51 @@
+{
+  "schema": "cmp1.packet.compiler_calls.v1",
+  "packet": "cmp1-12",
+  "base_head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+  "total_compiler_calls": 39,
+  "groups": {
+    "funcdiff": {
+      "calls": 5,
+      "units": [
+        "level_actors_083e0",
+        "pickup_lift_unit_12620",
+        "simulation_iteration",
+        "status_panel_32b10",
+        "track_unit_20010"
+      ]
+    },
+    "fixture_gen": {
+      "calls": 18,
+      "by_function": {
+        "eng1.native_code_target_00bc50": 1,
+        "eng1.dispatch_local_12620": 1,
+        "eng1.dispatch_local_156a0": 2,
+        "eng1.native_code_target_0015780": 1,
+        "eng1.dispatch_local_32bd0": 1,
+        "eng3.eng3_20b60": 1,
+        "eng3.20c50": 3,
+        "eng3.20ed0": 1,
+        "eng3.eng3_21200": 1,
+        "eng3.eng3_21a10": 1,
+        "eng1.083e0": 2,
+        "eng3.eng3_204c0": 3
+      }
+    },
+    "differential": {
+      "calls": 16,
+      "attempts": {
+        "083e0": 2,
+        "156a0": 2,
+        "204c0": 6,
+        "20c50": 6
+      },
+      "successful_final_reports": {
+        "083e0": 2,
+        "156a0": 2,
+        "204c0": 2,
+        "20c50": 2
+      }
+    }
+  },
+  "note": "One compiler call is one freshly built contribution. Differential attempts compile VC5 and modern MSVC; earlier fixture refinements and harness-only retries are counted even when their final output was overwritten."
+}

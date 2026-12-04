@@ -1,0 +1,177 @@
+{
+  "schema": "cmp1.packet.classes.v1",
+  "packet": "cmp1-12",
+  "base_head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+  "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+  "source_sha256": {
+    "src/eng3/track_unit_20010.cpp": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+    "src/eng1/level_actors_083e0.cpp": "345859c97875809cef7ea55a12a609c26f8fd0d4d0683d701e799f29efdcf718",
+    "src/eng1/cold_start_32bd0.c": "ba5e2abfe43699a00a7b59132ec773d420b8a3cbd64f79b9aa7c444118a138b4",
+    "src/eng1/simulation_iteration.c": "9e11831e5b49dde8ec553c108fc1d2ef52666a6c84480d8a037cf6ca176a9c81",
+    "src/eng1/camera_smoothing_26730.c": "8dd1dfcf2ba1b327628ffa7c3667a3c382f0673896e49316083899583b8d7a83",
+    "src/eng1/startup_frame_helpers.c": "511765bc75835f89123b2f14476725d6ef4ece64ac5cee701a1a2d7f192d84aa",
+    "src/eng3/placements_1c010.c": "66a82f6b00fc6800a4822865eaf827d0a27ad10d57c2ef29ccba6a982ccce418",
+    "src/eng1/simulation_dependency.c": "be9e2690b9a833e94b8c2010ba40be15a22b0ae3db34f2302e7e1c22cdef1b10"
+  },
+  "original_eng1_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "original_eng3_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "fixture_summary": "evidence/pk12_level_progression/findings.md",
+  "fixture_provenance": {
+    "observed_head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+    "observed_recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+    "source_sha256": {
+      "src/eng3/track_unit_20010.cpp": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+      "src/eng1/level_actors_083e0.cpp": "345859c97875809cef7ea55a12a609c26f8fd0d4d0683d701e799f29efdcf718",
+      "src/eng1/cold_start_32bd0.c": "ba5e2abfe43699a00a7b59132ec773d420b8a3cbd64f79b9aa7c444118a138b4",
+      "src/eng1/simulation_iteration.c": "9e11831e5b49dde8ec553c108fc1d2ef52666a6c84480d8a037cf6ca176a9c81",
+      "src/eng1/camera_smoothing_26730.c": "8dd1dfcf2ba1b327628ffa7c3667a3c382f0673896e49316083899583b8d7a83",
+      "src/eng1/startup_frame_helpers.c": "511765bc75835f89123b2f14476725d6ef4ece64ac5cee701a1a2d7f192d84aa",
+      "src/eng3/placements_1c010.c": "66a82f6b00fc6800a4822865eaf827d0a27ad10d57c2ef29ccba6a982ccce418",
+      "src/eng1/simulation_dependency.c": "be9e2690b9a833e94b8c2010ba40be15a22b0ae3db34f2302e7e1c22cdef1b10"
+    },
+    "target_sha256": {
+      "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    "toolchain_manifest_sha256": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+    "fixture_generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "fixture_scaffolding_sha256": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+    "differential_harness_sha256": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+    "funcdiff_harness_sha256": "3b330bdb69d47ba63fcafe58ec1edf8966185a63ccbf43c02bb2afb0223856e0"
+  },
+  "classes": [
+    {
+      "id": "eng1.083e0",
+      "rva": "0x83e0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk12_level_progression/differential_083e0.json",
+      "blocker": null
+    },
+    {
+      "id": "eng1.native_code_target_00bc50",
+      "rva": "0xbc50",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "Bounded generator reports 109 unresolved obligations (77 callee contracts, 21 global bindings, six return-sequence contracts, four pointer graphs, one pointer extent); no sound transcript/data contract was completed for this 2768-byte body."
+    },
+    {
+      "id": "eng1.dispatch_local_12620",
+      "rva": "0x12620",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "The live config omits the recovery row's pickup_lift_unit_12620.c provider and selects simulation_dependency.c; fixture_gen only compiles the stale recovery provider, whose generated fixture has ten unresolved obligations."
+    },
+    {
+      "id": "eng1.dispatch_local_156a0",
+      "rva": "0x156a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk12_level_progression/differential_156a0.json",
+      "blocker": null
+    },
+    {
+      "id": "eng1.native_code_target_0015780",
+      "rva": "0x15780",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No discrepancy established. The generated fixture has twenty unresolved data/call obligations (14 global bindings, four void return sequences, two callee contracts); exact extents and call responses are still needed."
+    },
+    {
+      "id": "ENG1:1f6f0",
+      "rva": "0x1f6f0",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    },
+    {
+      "id": "ENG1:1f750",
+      "rva": "0x1f750",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    },
+    {
+      "id": "ENG1:1f870",
+      "rva": "0x1f870",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    },
+    {
+      "id": "ENG1:26730",
+      "rva": "0x26730",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row, so the bounded fixture tools cannot select it. Keep the existing guards for unsupported list extents, partial overlap, and equal-color stack-dependent behavior."
+    },
+    {
+      "id": "eng1.dispatch_local_32bd0",
+      "rva": "0x32bd0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "Partial active source remains guarded at coordinate row >= 192. Live config selects cold_start_32bd0.c while recovery points to status_panel_32b10.c; the stale-provider fixture has 19 unresolved obligations, so no current-provider dual fixture is available."
+    },
+    {
+      "id": "ENG3:1c010",
+      "rva": "0x1c010",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    },
+    {
+      "id": "ENG3:20190",
+      "rva": "0x20190",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    },
+    {
+      "id": "eng3.eng3_204c0",
+      "rva": "0x204c0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk12_level_progression/differential_204c0.json",
+      "blocker": null
+    },
+    {
+      "id": "eng3.eng3_20b60",
+      "rva": "0x20b60",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "The generator reports eight unresolved obligations, including an untyped pointer graph at visit offset 0x5c and four uncontracted matrix wrappers; the current source/header shape cannot be modeled soundly from available evidence."
+    },
+    {
+      "id": "eng3.20c50",
+      "rva": "0x20c50",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk12_level_progression/differential_20c50.json",
+      "blocker": null
+    },
+    {
+      "id": "eng3.20ed0",
+      "rva": "0x20ed0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No discrepancy established. The generated fixture has ten unresolved obligations, including shade/color extents, pointer bounds/shape, and four void wrapper response contracts."
+    },
+    {
+      "id": "eng3.eng3_21200",
+      "rva": "0x21200",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No discrepancy established. The generated fixture has nine unresolved obligations: engine-interface/cell/height/scale extents, four wrapper ABIs/responses, and a pointer-graph warning."
+    },
+    {
+      "id": "eng3.eng3_21a10",
+      "rva": "0x21a10",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No discrepancy established. The generated fixture has eleven unresolved obligations, including shade/color/interface extents, nested pointer bounds/shape, and wrapper contracts."
+    },
+    {
+      "id": "ENG3:22070",
+      "rva": "0x22070",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/pk12_level_progression/fixture_obligations.json",
+      "blocker": "No matching current recovery.json row; fixture_gen/differential require an exact recovery ID. Recovery state is integrator-owned."
+    }
+  ]
+}

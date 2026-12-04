@@ -1,0 +1,2384 @@
+{
+  "schema": 1,
+  "family": "pk12_eng1_simulation_root",
+  "scope": "Six source/native cases for ENG1 0x156a0. Compares its state-cell and context mutations, ordered calls to independently identified 0x15780 then 0x12620, memory snapshots at both call boundaries, final declared regions and return/stack state. The callees are intercepted identically on both sides; their implementations are outside this fixture domain.",
+  "functions": [
+    "eng1.dispatch_local_156a0"
+  ],
+  "regions": [
+    {
+      "name": "context",
+      "va": "0x50050000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "engine_interface",
+      "size": 1000,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1342504960
+        ]
+      ],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "sim_state_72108",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72108"
+      },
+      "writes": [],
+      "rva": "0x72108"
+    },
+    {
+      "name": "global_eng1_sim_state_72110",
+      "rva": "0x72110",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_eng1_sim_state_72170",
+      "rva": "0x72170",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_eng1_sim_state_6feb4",
+      "rva": "0x6feb4",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_normal_actor_pool",
+      "rva": "0x72860",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342636032
+        ]
+      ]
+    },
+    {
+      "name": "target_g_normal_actor_pool",
+      "va": "0x50070000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "hex": "740d40c8e8c9187505cb9d64"
+      },
+      "writes": []
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$engine_interface",
+    "_eng1_sim_state_72108": "$sim_state_72108",
+    "_eng1_sim_state_72110": "$global_eng1_sim_state_72110",
+    "_eng1_sim_state_72170": "$global_eng1_sim_state_72170",
+    "_eng1_sim_state_6feb4": "$global_eng1_sim_state_6feb4",
+    "_g_normal_actor_pool": "$global_g_normal_actor_pool"
+  },
+  "stubs": {
+    "step_15780": {
+      "rva": "0x15780",
+      "symbols": [
+        "_eng1_native_code_target_0015780"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "engine_interface",
+        "context",
+        "sim_state_72108",
+        "global_eng1_sim_state_72110",
+        "global_eng1_sim_state_72170",
+        "global_eng1_sim_state_6feb4",
+        "global_g_normal_actor_pool",
+        "target_g_normal_actor_pool"
+      ],
+      "observe_sha256": true
+    },
+    "advance_12620": {
+      "rva": "0x12620",
+      "symbols": [
+        "_dispatch_local_12620"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "engine_interface",
+        "context",
+        "sim_state_72108",
+        "global_eng1_sim_state_72110",
+        "global_eng1_sim_state_72170",
+        "global_eng1_sim_state_6feb4",
+        "global_g_normal_actor_pool",
+        "target_g_normal_actor_pool"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "engine_interface",
+        "rva": "0x70f20",
+        "type": "u8",
+        "count": 1000,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x70f20"
+        },
+        "writes": [
+          [
+            4,
+            "u32",
+            1342504960
+          ]
+        ],
+        "domain": "Exact 1000-byte EngineInterface object from its native 0x70f20 owner; context pointer is redirected to an 0x80-byte fixture buffer."
+      },
+      {
+        "name": "sim_state_72108",
+        "rva": "0x72108",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_eng1_sim_state_72108"
+        ],
+        "initial": {
+          "pe_rva": "0x72108"
+        },
+        "domain": "One native WORD cell read by 0x156a0; no surrounding capacity claim."
+      }
+    ],
+    "recording_hooks": {
+      "step_15780": {
+        "rva": "0x15780",
+        "symbols": [
+          "_eng1_native_code_target_0015780"
+        ],
+        "args": [],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "context",
+          "sim_state_72108",
+          "global_eng1_sim_state_72110",
+          "global_eng1_sim_state_72170",
+          "global_eng1_sim_state_6feb4",
+          "target_g_normal_actor_pool"
+        ],
+        "domain": "Native target RVA and no-argument cdecl ABI from the live recovery row plus canonical source declaration; intercepts body, records pre/post declared-region hashes."
+      },
+      "advance_12620": {
+        "rva": "0x12620",
+        "symbols": [
+          "_dispatch_local_12620"
+        ],
+        "args": [],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "observe": [
+          "context",
+          "sim_state_72108",
+          "global_eng1_sim_state_72110",
+          "global_eng1_sim_state_72170",
+          "global_eng1_sim_state_6feb4",
+          "target_g_normal_actor_pool"
+        ],
+        "domain": "Native target RVA and no-argument cdecl ABI from the live recovery row plus canonical source declaration; intercepts body, records pre/post declared-region hashes."
+      }
+    },
+    "scenario_domain": {
+      "case_count": 12,
+      "context_offsets": {
+        "flags": "0x30:u32",
+        "control": "0x0c:u8",
+        "option": "0x10:u8",
+        "held": "0x5c:u16",
+        "unknown_64": "0x64:u16"
+      },
+      "state_cells": {
+        "transition": "0x72108:u16",
+        "state_72110": "0x72110:u32",
+        "state_72170": "0x72170:u32",
+        "state_6feb4": "0x6feb4:u16"
+      },
+      "actor_z": "normal actor fixture prefix +8:u32; synthetic 12-byte backing only",
+      "independent_helpers": "0x15780 then 0x12620 intercepted identically on both sides; no callee implementation claim",
+      "observable": "ordered call targets, no arguments, region digests at call boundaries, final declared region bytes, EAX and ESP"
+    }
+  },
+  "cases": [
+    {
+      "name": "zero_inputs",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            0
+          ],
+          [
+            100,
+            "u16",
+            0
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "startup_400",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            16384
+          ],
+          [
+            100,
+            "u16",
+            1024
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "option_set",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            16384
+          ],
+          [
+            100,
+            "u16",
+            256
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "option_preserved",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            16384
+          ],
+          [
+            100,
+            "u16",
+            256
+          ],
+          [
+            16,
+            "u8",
+            7
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "option_end_wins",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            16384
+          ],
+          [
+            100,
+            "u16",
+            768
+          ],
+          [
+            16,
+            "u8",
+            1
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "transition_set",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            8192
+          ],
+          [
+            100,
+            "u16",
+            2048
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "transition_state_19_suppressed",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            8192
+          ],
+          [
+            100,
+            "u16",
+            2048
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            0
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            25
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "actor_step_high_boundary",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            32768
+          ],
+          [
+            100,
+            "u16",
+            0
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            40960
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            8388607
+          ]
+        ]
+      }
+    },
+    {
+      "name": "actor_step_sign_boundary",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            32768
+          ],
+          [
+            100,
+            "u16",
+            0
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            40960
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            2139095039
+          ]
+        ]
+      }
+    },
+    {
+      "name": "actor_step_negative_wrap",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            32768
+          ],
+          [
+            100,
+            "u16",
+            0
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            40960
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            4286578687
+          ]
+        ]
+      }
+    },
+    {
+      "name": "actor_chord_incomplete",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            32768
+          ],
+          [
+            100,
+            "u16",
+            0
+          ],
+          [
+            16,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            8192
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            2139095039
+          ]
+        ]
+      }
+    },
+    {
+      "name": "combined_transitions_and_actor",
+      "entry": "eng1.dispatch_local_156a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "context": [
+          [
+            48,
+            "u32",
+            57344
+          ],
+          [
+            100,
+            "u16",
+            3840
+          ],
+          [
+            16,
+            "u8",
+            3
+          ],
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            92,
+            "u16",
+            40960
+          ]
+        ],
+        "sim_state_72108": [
+          [
+            0,
+            "u16",
+            24
+          ]
+        ],
+        "global_eng1_sim_state_72110": [
+          [
+            0,
+            "u32",
+            85
+          ]
+        ],
+        "global_eng1_sim_state_72170": [
+          [
+            0,
+            "u32",
+            102
+          ]
+        ],
+        "global_eng1_sim_state_6feb4": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u32",
+            2139095039
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.dispatch_local_156a0",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "9e11831e5b49dde8ec553c108fc1d2ef52666a6c84480d8a037cf6ca176a9c81",
+    "prototype": {
+      "id": "eng1.dispatch_local_156a0",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/simulation_iteration.c",
+      "symbol": "_dispatch_local_156a0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x156a0",
+      "size": 224,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl dispatch_local_156a0(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72110",
+        "offset": 28,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72110",
+        "offset": 45,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 53,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 67,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 86,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72110",
+        "offset": 92,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 101,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 114,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72170",
+        "offset": 131,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_native_code_target_0015780",
+        "offset": 136,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 141,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_6feb4",
+        "offset": 148,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 181,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_dispatch_local_12620",
+        "offset": 204,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/simulation_iteration.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\work\\cmp1-12\\build\\cd1ffe310534f28f.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\simulation_iteration.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.09697989997221157,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\simulation_iteration.c": "9e11831e5b49dde8ec553c108fc1d2ef52666a6c84480d8a037cf6ca176a9c81",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\setup_shared_state.h": "8f0b50908434a003c4c4ca8e1a63c13cfed2adfbdeb57a1a83f825d808aebd38",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\resource_runtime_data.h": "037cde5643ee13367217a408c09ece4a90e346592bc08454165f5d763bd6719e",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\shared\\resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\actor_control_cells.h": "b367659f10059f662f45acddd904ce50b19dc09d97ce3b495d7c6b5c1ecf2e6f",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk12\\wt\\src\\eng1\\setup_hit_result_alias.h": "31b7499042ef8fe85aee6785c0e2639cf7d6f805e28dafee84a7114e0d0b7c38"
+      },
+      "stdout": "simulation_iteration.c\r\n",
+      "stderr": "",
+      "object_sha256": "9cc84fe42a20a17b53819cab81973d3c4cc10552e6368f9d41ce2a62b985563e",
+      "object_path": "work\\cmp1-12\\build\\cd1ffe310534f28f.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 467216,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_eng1_sim_state_72110",
+        "region": "global_eng1_sim_state_72110",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.eng1_native_code_target_02cd30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.35590",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.12ef0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.3f1c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16840",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16b40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16da0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16f40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.177a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.178f0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41ad0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001910",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.43b50",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001d6c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_021810",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37080",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.374c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.379e0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37e30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41b70",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.17400",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_3ff30",
+            "symbol": "_eng1_sim_state_72110"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72110",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.eng1_native_code_target_02cd30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.35590",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.12ef0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.3f1c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16840",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16b40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16da0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16f40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.177a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.178f0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41ad0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001910",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.43b50",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001d6c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_021810",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37080",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.374c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.379e0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37e30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_023b30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41b70",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.17400",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_171b0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_3ff30",
+                "symbol": "_eng1_sim_state_72110"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 467312,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_eng1_sim_state_72170",
+        "region": "global_eng1_sim_state_72170",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.16840",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.16b40",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.16da0",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.16f40",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.177a0",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.19240",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_013880",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_eng1_sim_state_72170"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_72170"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72170",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.16840",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.16b40",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.16da0",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.16f40",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.177a0",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.19240",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_013880",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_eng1_sim_state_72170"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_eng1_sim_state_72170"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 458420,
+        "size": 2,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_eng1_sim_state_6feb4",
+        "region": "global_eng1_sim_state_6feb4",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.native_code_target_00266a0",
+            "symbol": "_eng1_sim_state_6feb4"
+          },
+          {
+            "owner": "eng1.native_code_target_0018ed0",
+            "symbol": "_eng1_sim_state_6feb4"
+          },
+          {
+            "owner": "eng1.native_code_target_0019140",
+            "symbol": "_eng1_sim_state_6feb4"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_6feb4"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x6feb4",
+            "size": 2,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.native_code_target_00266a0",
+                "symbol": "_eng1_sim_state_6feb4"
+              },
+              {
+                "owner": "eng1.native_code_target_0018ed0",
+                "symbol": "_eng1_sim_state_6feb4"
+              },
+              {
+                "owner": "eng1.native_code_target_0019140",
+                "symbol": "_eng1_sim_state_6feb4"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_eng1_sim_state_6feb4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 469088,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_normal_actor_pool",
+        "region": "global_g_normal_actor_pool",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.dispatch_local_15670",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_19440",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.reset_normal_actor_pool",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.call_01e50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_256e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_00c940",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.084d0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0086f0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0092c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_009a20",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.09ec0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0a2c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00a490",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00a910",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0af20",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00b3f0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0bb90",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00bc50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0c730",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c780",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c8c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00cc30",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0d560",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0dd10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0018a10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0018ed0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0019140",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00191e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19a10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19aa0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.allocate_normal_actor",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.initialize_normal_pool",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_01a2b0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_01a390",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.1aba0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19d70",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18b10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18bb0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19650",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.197b0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19820",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19890",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19900",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0044120",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001c660",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.43b50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.43ea0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.1ab50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.tick_flicker",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001b9a0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001cf10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.45780",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0445a0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c7e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19160",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18f60",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_258e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_g_normal_actor_pool"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72860",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.dispatch_local_15670",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_19440",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.reset_normal_actor_pool",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.call_01e50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_256e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_00c940",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.084d0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0086f0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0092c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_009a20",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.09ec0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0a2c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00a490",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00a910",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0af20",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00b3f0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0bb90",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00bc50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0c730",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c780",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c8c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00cc30",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0d560",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0dd10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0018a10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0018ed0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0019140",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00191e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19a10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19aa0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.allocate_normal_actor",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.initialize_normal_pool",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_01a2b0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_01a390",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.1aba0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19d70",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18b10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18bb0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19650",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.197b0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19820",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19890",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19900",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0044120",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001c660",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.43b50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.43ea0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.1ab50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.tick_flicker",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001b9a0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001cf10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.45780",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.45ef0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0445a0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c7e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19160",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18f60",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_258e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_25d00",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_g_normal_actor_pool"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 111,
+      "udt_layouts": 3,
+      "type_stream_sha256": "82fcc27993024e9d52fac38b5563b372d1782864879606b1129dec043220cd28"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {
+        "_g_normal_actor_pool": {
+          "type": "void",
+          "declared_size": 0,
+          "accesses": [
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xb9",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xc8",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 12,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_normal_actor_pool",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_normal_actor_pool",
+          "parent_region": "global_g_normal_actor_pool"
+        }
+      },
+      "direct_globals": {
+        "_eng1_sim_state_72110": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_eng1_sim_state_72170": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_eng1_sim_state_6feb4": [
+          {
+            "offset": 0,
+            "width": 2,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_g_normal_actor_pool": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_normal_actor_pool": {
+        "type": "void",
+        "shape": {
+          "type": "void",
+          "declared_size": 0,
+          "accesses": [
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xb9",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xc8",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 12,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_normal_actor_pool",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_normal_actor_pool",
+          "parent_region": "global_g_normal_actor_pool"
+        },
+        "pointer_offset": 0,
+        "size": 12
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.516920099966228,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

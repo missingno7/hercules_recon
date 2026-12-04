@@ -1,0 +1,46 @@
+{
+  "family": "pk12_eng1_actor_worklist_search",
+  "scope": "Finite bounded comparison of ENG1 0x83e0 over one caller Actor and a fixture-only one-member worklist prefix. The tested global prefix is exactly two DWORDs: count plus one pointer; it establishes no production array capacity. Cases compare first matching pointer or null return across the original and both compiled candidates.",
+  "data_providers": [
+    {
+      "name": "actor_worklist",
+      "rva": "0x71760",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_actor_worklist_71760"
+      ],
+      "initial": {
+        "pe_rva": "0x71760"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1
+        ],
+        [
+          4,
+          "u32",
+          1342242816
+        ]
+      ],
+      "domain": "Original function reference resolves the list symbol at RVA 0x71760. Fixture-only two-DWORD prefix for zero or one entry; no allocation or capacity claim."
+    }
+  ],
+  "regions": [
+    {
+      "name": "candidate_actor",
+      "va": "0x50010000",
+      "size": 280,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    }
+  ],
+  "evidence": [
+    "Original row ENG1 RVA 0x83e0; source-level indexed access to g_actor_worklist_71760; Actor layout in src/eng1/level_actors_083e0.cpp."
+  ]
+}
