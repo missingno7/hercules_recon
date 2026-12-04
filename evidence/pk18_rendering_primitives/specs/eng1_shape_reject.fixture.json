@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "family": "pk18_eng1_shape_dispatch_reject",
+  "scope": "Finite replay of ENG1 0x313e0 domain rejection for invalid object type and shape index. The shape-table and renderer paths are not reached; this fixture makes no claim about accepted shapes.",
+  "functions": [
+    "eng1.313e0"
+  ],
+  "map_only": [
+    "eng1.313e0",
+    "_eng1_313e0"
+  ],
+  "regions": [
+    {
+      "name": "object",
+      "va": "0x50010000",
+      "size": 160,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "shape_count",
+      "rva": "0x70ecd",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "header_pointer",
+      "rva": "0x70d2c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [0, "u32", 1342308352]
+      ]
+    },
+    {
+      "name": "header_buffer",
+      "va": "0x50020000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_focal",
+      "rva": "0x70ce4",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_header_byte_70ecd": "$shape_count",
+    "_g_header_pointer_70d2c": "$header_pointer",
+    "_g_camera_focal_70ce4": "$camera_focal"
+  },
+  "stubs": {
+    "unreached_title_shape_test": {
+      "va": "0x71000000",
+      "symbols": ["_title_19570"],
+      "args": ["u32", "u32"],
+      "default": {}
+    },
+    "unreached_eng1_32810": {
+      "va": "0x71000100",
+      "symbols": ["_eng1_32810"],
+      "args": ["u32", "u32"],
+      "default": {}
+    },
+    "unreached_eng1_311a0": {
+      "va": "0x71000200",
+      "symbols": ["_eng1_311a0"],
+      "args": ["u32"],
+      "default": {}
+    },
+    "unreached_eng1_31540": {
+      "va": "0x71000300",
+      "symbols": ["_eng1_31540"],
+      "args": ["u32", "u32", "u32"],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "zero-object-type-rejected",
+      "entry": "eng1.313e0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 0],
+          [52, "u16", 0]
+        ]
+      }
+    },
+    {
+      "name": "object-type-above-0x440-rejected",
+      "entry": "eng1.313e0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 1089],
+          [52, "u16", 0]
+        ]
+      }
+    },
+    {
+      "name": "shape-index-above-zero-count-rejected",
+      "entry": "eng1.313e0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 1],
+          [52, "u16", 1]
+        ]
+      }
+    }
+  ]
+}

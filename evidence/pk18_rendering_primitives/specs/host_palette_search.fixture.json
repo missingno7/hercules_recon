@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "family": "pk18_host_palette_search",
+  "scope": "Finite replay of the protected host palette nearest-color search with a synthetic 256-entry LOGPALETTE and its original pointer cell at RVA 0x96e3f8. The palette contents are fixture-only and do not claim installed palette ownership.",
+  "functions": [
+    "exe.host_palette_search_6850"
+  ],
+  "map_only": [
+    "exe.host_palette_search_6850",
+    "_graphics_native_06850"
+  ],
+  "regions": [
+    {
+      "name": "palette_pointer",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ],
+      "va": "0x96e3f8"
+    },
+    {
+      "name": "palette",
+      "va": "0x50010000",
+      "size": 1028,
+      "kind": "buffer",
+      "initial": {
+        "fill": 255
+      },
+      "writes": [
+        [
+          3,
+          "u8",
+          0
+        ],
+        [
+          4,
+          "u8",
+          255
+        ],
+        [
+          5,
+          "u8",
+          255
+        ],
+        [
+          6,
+          "u8",
+          255
+        ],
+        [
+          7,
+          "u8",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_exe_96e3f8": "$palette_pointer"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "exact-color-at-later-entry",
+      "entry": "exe.host_palette_search_6850",
+      "args": [
+        7,
+        8,
+        9
+      ],
+      "returns": [
+        "eax:u8"
+      ],
+      "writes": {
+        "palette": [
+          [
+            24,
+            "u8",
+            7
+          ],
+          [
+            25,
+            "u8",
+            8
+          ],
+          [
+            26,
+            "u8",
+            9
+          ],
+          [
+            27,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "equal-distance-prefers-first-index",
+      "entry": "exe.host_palette_search_6850",
+      "args": [
+        11,
+        20,
+        30
+      ],
+      "returns": [
+        "eax:u8"
+      ],
+      "writes": {
+        "palette": [
+          [
+            8,
+            "u8",
+            10
+          ],
+          [
+            9,
+            "u8",
+            20
+          ],
+          [
+            10,
+            "u8",
+            30
+          ],
+          [
+            11,
+            "u8",
+            0
+          ],
+          [
+            12,
+            "u8",
+            12
+          ],
+          [
+            13,
+            "u8",
+            20
+          ],
+          [
+            14,
+            "u8",
+            30
+          ],
+          [
+            15,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nearest-at-channel-origin",
+      "entry": "exe.host_palette_search_6850",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "returns": [
+        "eax:u8"
+      ],
+      "writes": {
+        "palette": [
+          [
+            4,
+            "u8",
+            1
+          ],
+          [
+            5,
+            "u8",
+            1
+          ],
+          [
+            6,
+            "u8",
+            1
+          ],
+          [
+            7,
+            "u8",
+            0
+          ],
+          [
+            8,
+            "u8",
+            2
+          ],
+          [
+            9,
+            "u8",
+            0
+          ],
+          [
+            10,
+            "u8",
+            0
+          ],
+          [
+            11,
+            "u8",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

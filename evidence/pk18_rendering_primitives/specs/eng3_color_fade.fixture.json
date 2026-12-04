@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "family": "pk18_eng3_color_fade",
+  "scope": "Finite replay of ENG3 0xaaa0 fade-table/color state and 0xad60 two-buffer clear writes; all global bytes map to observed RVAs, while the 0x20a4-byte frame is synthetic bounded fixture backing. No production allocation or table-capacity claim.",
+  "functions": [],
+  "unindexed_functions": [
+    {
+      "id": "ENG3:0aaa0",
+      "rva": "0xaaa0",
+      "size": 528,
+      "source": "src/eng3/color_fade_targets.c",
+      "symbol": "_eng3_0aaa0",
+      "flags": [
+        "/O2"
+      ],
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    },
+    {
+      "id": "ENG3:0ad60",
+      "rva": "0xad60",
+      "size": 160,
+      "source": "src/eng3/color_fade_targets.c",
+      "symbol": "_eng3_0ad60",
+      "flags": [
+        "/O2"
+      ],
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    }
+  ],
+  "regions": [
+    {
+      "name": "level",
+      "rva": "0x3fa44",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "gains",
+      "rva": "0x40628",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "delta",
+      "rva": "0x4062c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "packed",
+      "rva": "0x40630",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "ambient",
+      "rva": "0x40634",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "table",
+      "rva": "0x41460",
+      "size": 2048,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame_pointer",
+      "rva": "0x4144c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "level_color",
+      "rva": "0x431d0",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "levels_other",
+      "rva": "0x39870",
+      "size": 384,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "prims_pointer",
+      "rva": "0x405c4",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "prim_pointer",
+      "rva": "0x43164",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame_other_pointer",
+      "rva": "0x41448",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame",
+      "va": "0x50010000",
+      "size": 8356,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_eng3_3fa44": "$level",
+    "_g_eng3_40628": "$gains",
+    "_g_eng3_4062c": "$delta",
+    "_g_eng3_colour_40630": "$packed",
+    "_g_eng3_ambient_40634": "$ambient",
+    "_g_eng3_colors_41460": "$table",
+    "_g_eng3_frame_4144c": "$frame_pointer",
+    "_g_eng3_431d0": "$level_color",
+    "_g_eng3_levels_39870": "$levels_other",
+    "_g_eng3_prims_405c4": "$prims_pointer",
+    "_g_eng3_prim_43164": "$prim_pointer",
+    "_g_eng3_frame_41448": "$frame_other_pointer"
+  },
+  "stubs": {
+    "unreached_title_clear": {
+      "va": "0x71000000",
+      "symbols": [
+        "_title_0c690"
+      ],
+      "args": [],
+      "observe": [],
+      "default": {},
+      "reason": "This source unit has an unrelated external title service; the selected fade entries do not reach it."
+    }
+  },
+  "cases": [
+    {
+      "name": "zero-rates-build-ramps-and-clear",
+      "entry": "ENG3:0aaa0",
+      "args": [
+        12,
+        34,
+        56,
+        0,
+        0,
+        0
+      ],
+      "writes": {
+        "level": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "gains": [
+          [
+            0,
+            "u32",
+            4227327
+          ]
+        ],
+        "packed": [
+          [
+            0,
+            "u32",
+            4294967295
+          ]
+        ],
+        "level_color": [
+          [
+            0,
+            "u32",
+            5649426
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mixed-signed-rates",
+      "entry": "ENG3:0aaa0",
+      "args": [
+        10,
+        240,
+        250,
+        100,
+        -100,
+        50
+      ],
+      "writes": {
+        "level": [
+          [
+            0,
+            "u16",
+            2
+          ]
+        ],
+        "gains": [
+          [
+            0,
+            "u32",
+            4227327
+          ]
+        ],
+        "packed": [
+          [
+            0,
+            "u32",
+            4294967295
+          ]
+        ],
+        "level_color": [
+          [
+            0,
+            "u32",
+            66051
+          ]
+        ]
+      }
+    },
+    {
+      "name": "equal-packed-color-skips-ramp-and-clear",
+      "entry": "ENG3:0aaa0",
+      "args": [
+        12,
+        34,
+        56,
+        0,
+        0,
+        0
+      ],
+      "writes": {
+        "level": [
+          [
+            0,
+            "u16",
+            1
+          ]
+        ],
+        "gains": [
+          [
+            0,
+            "u32",
+            4227327
+          ]
+        ],
+        "packed": [
+          [
+            0,
+            "u32",
+            3678732
+          ]
+        ],
+        "level_color": [
+          [
+            0,
+            "u32",
+            11259375
+          ]
+        ],
+        "table": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "direct-two-buffer-clear",
+      "entry": "ENG3:0ad60",
+      "args": [
+        123
+      ],
+      "writes": {
+        "level_color": [
+          [
+            0,
+            "u32",
+            7886388
+          ]
+        ]
+      }
+    }
+  ]
+}

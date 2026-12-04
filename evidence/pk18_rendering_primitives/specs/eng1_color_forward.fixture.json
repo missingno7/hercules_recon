@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "family": "pk18_eng1_color_forward",
+  "scope": "Finite replay of ENG1 0x5a30 channel-byte stores and signed WORD forwarding to original 0x5e00 under Unicorn. Channel cells and WORD are mapped at observed RVAs; renderer callee effects are an explicit recording hook and are outside the claim.",
+  "functions": [
+    "eng1.color_rgb_forward_5a30"
+  ],
+  "regions": [
+    {
+      "name": "frame_word",
+      "rva": "0x6ee84",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_x",
+      "rva": "0x70ca0",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_y",
+      "rva": "0x70ca4",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame_base_pointer",
+      "rva": "0x71ec8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "red_byte",
+      "rva": "0x734f0",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "green_byte",
+      "rva": "0x734f1",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "blue_byte",
+      "rva": "0x734f2",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_frame_word_6ee84": "$frame_word",
+    "_g_frame_global_734f0": "$red_byte",
+    "_g_frame_global_734f1": "$green_byte",
+    "_g_frame_global_734f2": "$blue_byte",
+    "_g_camera_x_70ca0": "$camera_x",
+    "_g_camera_y_70ca4": "$camera_y",
+    "_g_dispatch_frame_base_71ec8": "$frame_base_pointer"
+  },
+  "stubs": {
+    "candidate_frame_color_writer": {
+      "va": "0x71000000",
+      "symbols": [
+        "_eng1_frame_color_write_5e00"
+      ],
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "frame_word",
+        "red_byte",
+        "green_byte",
+        "blue_byte"
+      ],
+      "default": {},
+      "callee_name": "eng1_frame_color_write_5e00"
+    },
+    "native_frame_color_writer": {
+      "rva": "0x5e00",
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "frame_word",
+        "red_byte",
+        "green_byte",
+        "blue_byte"
+      ],
+      "default": {},
+      "callee_name": "eng1_frame_color_write_5e00"
+    },
+    "unreached_tile_writer": {
+      "va": "0x71001000",
+      "symbols": [
+        "_eng1_tile_draw_2ff0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "stack_scratch": {
+        "0": 8
+      },
+      "stack_scratch_inputs": [
+        0
+      ],
+      "observe": [
+        "camera_x",
+        "camera_y"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "negative-word-and-byte-truncation",
+      "entry": "eng1.color_rgb_forward_5a30",
+      "args": [
+        291,
+        -1,
+        444
+      ],
+      "writes": {
+        "frame_word": [
+          [
+            0,
+            "u16",
+            65413
+          ]
+        ]
+      }
+    },
+    {
+      "name": "maximum-positive-word",
+      "entry": "eng1.color_rgb_forward_5a30",
+      "args": [
+        0,
+        256,
+        255
+      ],
+      "writes": {
+        "frame_word": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ]
+      }
+    },
+    {
+      "name": "positive-high-bit-neighbor",
+      "entry": "eng1.color_rgb_forward_5a30",
+      "args": [
+        255,
+        128,
+        127
+      ],
+      "writes": {
+        "frame_word": [
+          [
+            0,
+            "u16",
+            128
+          ]
+        ]
+      }
+    }
+  ]
+}

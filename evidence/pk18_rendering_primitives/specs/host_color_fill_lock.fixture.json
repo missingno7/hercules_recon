@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "family": "pk18_host_color_fill_lock",
+  "scope": "Finite replay of the protected host color fill nonzero-lock early-return path. Global cells and the 16-byte observed cache prefix use their original EXE virtual addresses; pixels, palette search, COM Blt, and normal fill paths are outside the tested domain.",
+  "functions": [
+    "exe.host_color_fill_6ee0"
+  ],
+  "map_only": [
+    "exe.host_color_fill_6ee0",
+    "_graphics_native_06ee0",
+    "_graphics_native_06850"
+  ],
+  "regions": [
+    {
+      "name": "locked",
+      "va": "0xba01f0",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "fullscreen",
+      "va": "0xba020c",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pixels_pointer",
+      "va": "0x96e3d8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "render_pointer",
+      "va": "0xba0210",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pitch",
+      "va": "0xba0214",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "surface_pointer",
+      "va": "0x96e3ec",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "dirty",
+      "va": "0x43a590",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "palette_pointer",
+      "va": "0x96e3f8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "cache",
+      "va": "0x96e418",
+      "size": 16,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_exe_ba01f0": "$locked",
+    "_g_fatal_suppress_dialog": "$fullscreen",
+    "_g_exe_96e3d8": "$pixels_pointer",
+    "_g_exe_ba0210": "$render_pointer",
+    "_g_exe_ba0214": "$pitch",
+    "_g_exe_96e3ec": "$surface_pointer",
+    "_g_exe_43a590": "$dirty",
+    "_g_exe_96e3f8": "$palette_pointer",
+    "_g_host_color_cache_56e418": "$cache"
+  },
+  "stubs": {
+    "unreached_compiler_memset": {
+      "va": "0x71000000",
+      "symbols": [
+        "_memset"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "compiler_runtime": "msvc_memset"
+    }
+  },
+  "cases": [
+    {
+      "name": "locked-byte-one-returns-before-color-side-effects",
+      "entry": "exe.host_color_fill_6ee0",
+      "args": [
+        19,
+        83,
+        147
+      ],
+      "writes": {
+        "locked": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ],
+        "dirty": [
+          [
+            0,
+            "u8",
+            90
+          ]
+        ],
+        "cache": [
+          [
+            0,
+            "u8",
+            1
+          ],
+          [
+            4,
+            "u8",
+            2
+          ],
+          [
+            8,
+            "u8",
+            3
+          ],
+          [
+            12,
+            "u8",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "locked-high-bit-returns-before-color-side-effects",
+      "entry": "exe.host_color_fill_6ee0",
+      "args": [
+        255,
+        0,
+        255
+      ],
+      "writes": {
+        "locked": [
+          [
+            0,
+            "u8",
+            128
+          ]
+        ],
+        "dirty": [
+          [
+            0,
+            "u8",
+            165
+          ]
+        ],
+        "cache": [
+          [
+            0,
+            "u8",
+            17
+          ],
+          [
+            4,
+            "u8",
+            34
+          ],
+          [
+            8,
+            "u8",
+            51
+          ],
+          [
+            12,
+            "u8",
+            68
+          ]
+        ]
+      }
+    }
+  ]
+}

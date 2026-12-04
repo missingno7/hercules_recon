@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "family": "pk18_eng1_mesh_2ff50",
+  "scope": "Finite replay of ENG1 0x2ff50 pipeline range updates and one indirect dispatch. Global cells are mapped at observed RVAs; table/object records and callback target are bounded synthetic fixture data, with callback effects recorded only.",
+  "functions": [
+    "eng1.2ff50"
+  ],
+  "map_only": [
+    "eng1.2ff50",
+    "_eng1_2ff50"
+  ],
+  "regions": [
+    {
+      "name": "table_pointer",
+      "rva": "0x713bc",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "object_pointer",
+      "rva": "0x7217c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "pipeline_low",
+      "rva": "0x71c5c",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pipeline_high",
+      "rva": "0x71bc4",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pipeline_count",
+      "rva": "0x71840",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "command_table",
+      "va": "0x50010000",
+      "size": 8,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "native_object",
+      "va": "0x50020000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          8,
+          "u32",
+          305397760
+        ]
+      ]
+    },
+    {
+      "name": "handlers_pointer",
+      "rva": "0x713c0",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342373888
+        ]
+      ]
+    },
+    {
+      "name": "command_handlers",
+      "va": "0x50030000",
+      "size": 512,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_configuration_dword_713bc": "$table_pointer",
+    "_g_configuration_dword_713c0": "$handlers_pointer",
+    "_g_native_pointer_7217c": "$object_pointer",
+    "_g_pipeline_word_71c5c": "$pipeline_low",
+    "_g_pipeline_word_71bc4": "$pipeline_high",
+    "_g_pipeline_dword_71840": "$pipeline_count"
+  },
+  "stubs": {
+    "recorded_mesh_command": {
+      "va": "0x71000000",
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "command_table",
+        "native_object",
+        "pipeline_low",
+        "pipeline_high",
+        "pipeline_count"
+      ],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "no-range-flags",
+      "entry": "eng1.2ff50",
+      "args": [
+        0
+      ],
+      "writes": {
+        "command_table": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_low": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ],
+        "pipeline_high": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_count": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first-range-only",
+      "entry": "eng1.2ff50",
+      "args": [
+        0
+      ],
+      "writes": {
+        "command_table": [
+          [
+            0,
+            "u16",
+            16
+          ]
+        ],
+        "pipeline_low": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ],
+        "pipeline_high": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_count": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "name": "second-range-only",
+      "entry": "eng1.2ff50",
+      "args": [
+        0
+      ],
+      "writes": {
+        "command_table": [
+          [
+            0,
+            "u16",
+            32
+          ]
+        ],
+        "pipeline_low": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ],
+        "pipeline_high": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_count": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "name": "both-ranges",
+      "entry": "eng1.2ff50",
+      "args": [
+        0
+      ],
+      "writes": {
+        "command_table": [
+          [
+            0,
+            "u16",
+            48
+          ]
+        ],
+        "pipeline_low": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ],
+        "pipeline_high": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_count": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "name": "high-bit-indirect-dispatch",
+      "entry": "eng1.2ff50",
+      "args": [
+        0
+      ],
+      "writes": {
+        "command_table": [
+          [
+            0,
+            "u16",
+            37127
+          ]
+        ],
+        "pipeline_low": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ],
+        "pipeline_high": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "pipeline_count": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ],
+        "command_handlers": [
+          [
+            68,
+            "u32",
+            1895825408
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "family": "pk18_eng3_stream_pairs",
+  "scope": "Finite one-command replay of ENG3 0x243d0 copying two indexed TitlePair8 records into the engine render buffer. Source pairs and output buffer are synthetic fixture values; no production table ownership or capacity claim.",
+  "functions": [
+    "eng3.243d0"
+  ],
+  "map_only": [
+    "eng3.243d0",
+    "_eng3_243d0"
+  ],
+  "regions": [
+    {
+      "name": "stream_object",
+      "va": "0x50010000",
+      "size": 96,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [92, "u32", 1342308352]
+      ]
+    },
+    {
+      "name": "commands",
+      "va": "0x50020000",
+      "size": 8,
+      "kind": "buffer",
+      "initial": {
+        "hex": "0200010100000000"
+      }
+    },
+    {
+      "name": "source_pairs",
+      "rva": "0x40120",
+      "size": 16,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "0b00000016000000210000002c000000"
+      }
+    },
+    {
+      "name": "engine_interface",
+      "rva": "0x407a0",
+      "size": 20,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [16, "u32", 1342373888]
+      ]
+    },
+    {
+      "name": "render_data",
+      "va": "0x50030000",
+      "size": 64,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_2b720": "$source_pairs",
+    "_g_engine_interface": "$engine_interface"
+  },
+  "cases": [
+    {
+      "name": "two-pair-indexed-copy",
+      "entry": "eng3.243d0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "render_data": [
+          [16, "u32", 33],
+          [20, "u32", 44],
+          [24, "u32", 11],
+          [28, "u32", 22]
+        ]
+      }
+    }
+  ]
+}

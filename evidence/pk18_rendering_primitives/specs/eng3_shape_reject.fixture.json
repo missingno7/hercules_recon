@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "family": "pk18_eng3_shape_dispatch_reject",
+  "scope": "Finite replay of ENG3 0x23d90 domain rejection for invalid object type and shape index. The shape-table and renderer paths are not reached; this fixture makes no claim about accepted shapes.",
+  "functions": [
+    "eng3.23d90"
+  ],
+  "map_only": [
+    "eng3.23d90",
+    "_eng3_23d90"
+  ],
+  "regions": [
+    {
+      "name": "object",
+      "va": "0x50010000",
+      "size": 160,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "shape_count",
+      "rva": "0x40788",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "shape_table",
+      "rva": "0x40654",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "focal",
+      "rva": "0x40624",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_eng3_shape_count_40788": "$shape_count",
+    "_g_eng3_shape_table_40654": "$shape_table",
+    "_g_eng3_focal_40624": "$focal"
+  },
+  "stubs": {
+    "unreached_title_shape_test": {
+      "va": "0x71000000",
+      "symbols": ["_title_19570"],
+      "args": ["u32", "u32"],
+      "default": {}
+    },
+    "unreached_eng3_24f50": {
+      "va": "0x71000100",
+      "symbols": ["_eng3_24f50"],
+      "args": ["u32", "u32"],
+      "default": {}
+    },
+    "unreached_eng3_23ef0": {
+      "va": "0x71000200",
+      "symbols": ["_eng3_23ef0"],
+      "args": ["u32", "u32", "u32"],
+      "default": {}
+    },
+    "unreached_eng3_23b00": {
+      "va": "0x71000300",
+      "symbols": ["_eng3_23b00"],
+      "args": ["u32"],
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "zero-object-type-rejected",
+      "entry": "eng3.23d90",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 0],
+          [52, "u16", 0]
+        ]
+      }
+    },
+    {
+      "name": "object-type-above-0x680-rejected",
+      "entry": "eng3.23d90",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 1665],
+          [52, "u16", 0]
+        ]
+      }
+    },
+    {
+      "name": "shape-index-above-zero-count-rejected",
+      "entry": "eng3.23d90",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "object": [
+          [16, "u16", 1],
+          [52, "u16", 1]
+        ]
+      }
+    }
+  ]
+}
