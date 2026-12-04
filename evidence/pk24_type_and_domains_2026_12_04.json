@@ -1,0 +1,5783 @@
+{
+  "schema": "pk24_type_and_finite_domains.v1",
+  "scope": "Original-backed pointer declaration repair plus finite behavioral evidence; no new function matching acceptance.",
+  "base": "cda91116d2c1a2ecfb1a0274587a2732800a8502",
+  "original_execution": false,
+  "header_before_sha256": "5759b1c273b4fedc9dae652797c7fb7b92cb6fc39ef9476fd8f62ae43a57d240",
+  "header_after_sha256": "d3d7278888f0387a1531e42652d94340fd890f5cdc05051424bdbecf71acd261",
+  "original_evidence": {
+    "evidence/actor_pool_layout.json": "13e4b6ea5c268ee49daba9e678d2edd5e8b97fe7c0dac820311996b996e6bd36",
+    "evidence/actor_pool_reset_region.json": "0e7dee4128d0a061b335d94c67b73d006f93c0600c395d37acff4c18c2ae7de6",
+    "evidence/actor_continuation_region.json": "28411947c6c8fe797a4b00dee9651dd1141b2da1c8812c97ef02ef5a7b38ed0f",
+    "evidence/actor_factories_region.json": "562f8cf3ef093bb18a2373c27016ae2794f7cf06332c050f6f3f3cf8b226c8db"
+  },
+  "type_finding": "# pk24 ? pk04: ENG1 normal pool identity (early finding)\n\nBase cda91116d2c1a2ecfb1a0274587a2732800a8502. Original ENG1 SHA-256 01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757.\n\nThe pointer slot at RVA 0x72860 is one DWORD, not separate frame-owner and pool objects. Existing evidence/actor_pool_layout.json records allocation at 0x1f112 into that slot, count at 0x713b4, stride 0x134; evidence/actor_pool_reset_region.json and actor_continuation_region.json independently bind pool/consumer references. This supports pointer identity and the 0x134 private view; it does not recover an original C typedef.\n\nCurrent selected /Dg_frame_owner_72860=g_normal_actor_pool merges cluster_view.h:51 (ClusterActor*) with actor_region.h:210 (Actor*) in cluster_storage.c. The latter header and the cluster header are both included there. The storage provider remains src/eng1/actor_storage.c (void*), not cluster_storage.c.\n\nProposed minimal fix: at the existing selection-alias boundary, declare the selected symbol as Actor* (opaque declaration shared with actor_region.h) and access it through an explicit ClusterActor* cast. Retain the unselected historical external spelling for the recorded raw recipe. This changes neither storage nor pointer arithmetic: cluster indexing must stay 0x134, not sizeof the smaller Actor prefix in actor_handlers_mid.c. Fresh byte-protection and the census ENG1 audit will follow.\n\nFor pk04: do not merge struct Actor and struct ClusterActor based only on equal prefix fields. They are recovered field views. A future module-wide canonical opaque pointer declaration can replace the remaining per-TU void*/NormalPoolSlot*/NStype* views; this lane does not own those source files.\n\nVerified: 65/65 raw-recipe protected contributions unchanged in both bytes and relocations; full selected source audit compiled all 404 units, preserved 80/80 strict checks, reached link with 8 unresolved functions and 100 unresolved data symbols; no duplicate providers. No config edits. Link response-file/relative-object-path adaptation was required for Windows command length; no linker flags or object selection changed.\n",
+  "eng1_audit": {
+    "scope": "Fresh full ENG1 source-only no-image audit; one compiler pass, link resumed with response file and shorter relative object paths after Win32 command-line/export-spawn limits. No original execution.",
+    "compiler_calls": 404,
+    "link_exit_code": 25,
+    "unresolved_functions": 8,
+    "unresolved_data": 100,
+    "function_symbols": [
+      "_eng1_native_code_target_003f60",
+      "_eng1_native_code_target_01fea0",
+      "_eng1_native_code_target_01ff50",
+      "_eng1_native_code_target_021710",
+      "_eng1_native_code_target_021940",
+      "_eng1_native_code_target_021980",
+      "_eng1_native_code_target_0303d0",
+      "_eng1_native_code_target_04ad20"
+    ],
+    "data_symbols": [
+      "_eng1_frame_target_0533c8",
+      "_eng1_frame_target_053600",
+      "_g_55c28",
+      "_g_561f0",
+      "_g_56208",
+      "_g_56220",
+      "_g_56240",
+      "_g_56258",
+      "_g_56270",
+      "_g_56288",
+      "_g_562a0",
+      "_g_57b18",
+      "_g_5a848",
+      "_g_6f188",
+      "_g_6f380",
+      "_g_6f3d4",
+      "_g_6f3d8",
+      "_g_6f46c",
+      "_g_6f470",
+      "_g_6f484",
+      "_g_6f488",
+      "_g_6f48c",
+      "_g_6f490",
+      "_g_6ffbc",
+      "_g_70840",
+      "_g_72868",
+      "_g_actor_scripts_4f378",
+      "_g_actor_worklist_717c0",
+      "_g_bob_steps_4fc18",
+      "_g_boss_71e28",
+      "_g_boss_drop_count_6ffe4",
+      "_g_boss_script_index_71e24",
+      "_g_burst_records_63c80",
+      "_g_burst_sound_rows_66738",
+      "_g_cluster_choice_6fe18",
+      "_g_cluster_last_6fe54",
+      "_g_cluster_last_6fe58",
+      "_g_cluster_sounds_6fe50",
+      "_g_cluster_timer_6fe2c",
+      "_g_debris_sounds_5febc",
+      "_g_debris_sprites_601ac",
+      "_g_demo_index",
+      "_g_demo_masks",
+      "_g_demo_paths",
+      "_g_demo_words",
+      "_g_effect_rect_4d7f0",
+      "_g_effect_sequence_6ee68",
+      "_g_eng1_alpha_552a8",
+      "_g_eng1_attachments_66a20",
+      "_g_eng1_byte_719de",
+      "_g_eng1_control_70efc",
+      "_g_eng1_control_70f04",
+      "_g_eng1_cursor_721ac",
+      "_g_eng1_dword_6ef0c",
+      "_g_eng1_dword_721b0",
+      "_g_eng1_fragments_68970",
+      "_g_eng1_image_53b00",
+      "_g_eng1_image_54850",
+      "_g_eng1_image_54890",
+      "_g_eng1_image_54da0",
+      "_g_eng1_pairs_55240",
+      "_g_eng1_path_70018",
+      "_g_eng1_program_670a8",
+      "_g_eng1_program_670c0",
+      "_g_eng1_program_pair_53c40",
+      "_g_eng1_resource_owner_04fec0",
+      "_g_eng1_row1_remaining_frames_066f78",
+      "_g_eng1_setup_dword_6ef64",
+      "_g_eng1_setup_dword_72160",
+      "_g_eng1_setup_dword_7218c",
+      "_g_eng1_setup_word_6ef9c",
+      "_g_eng1_spawn_kinds_66e88",
+      "_g_eng1_spawn_records_52100",
+      "_g_eng1_word_6ffdc",
+      "_g_eng1_word_70000",
+      "_g_eng1_word_70ef0",
+      "_g_eng1_words_52790",
+      "_g_level6_color_mode0_56048",
+      "_g_level6_color_mode1_560e0",
+      "_g_level6_color_mode2_56168",
+      "_g_level_files_516a0",
+      "_g_level_images_5e678",
+      "_g_level_noise_5ef88",
+      "_g_level_sound_words_60268",
+      "_g_lift_follow_x_6ef48",
+      "_g_lift_follow_y_6ef4c",
+      "_g_lift_follow_y_target_6ef44",
+      "_g_lift_follow_z_6ef54",
+      "_g_lift_rows_52e70",
+      "_g_lift_rows_530d8",
+      "_g_lift_sound_6ef60",
+      "_g_music_file_51690",
+      "_g_player_wave_6ffe8",
+      "_g_script_651f8",
+      "_g_script_652e8",
+      "_g_sfx_bank_51694",
+      "_g_sfx_file_51698",
+      "_g_slots_5cef0",
+      "_g_switch_masks_70008",
+      "_g_switch_sound_rows_66ea0"
+    ],
+    "duplicate_providers": {},
+    "strict_rows_checked": 80,
+    "strict_passed": 80,
+    "selection_edits": []
+  },
+  "protected_header_consumers": [
+    {
+      "id": "eng1.overlap_wrapped_bounds",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.set_wide_scale",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.reset_placement",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.signed_step",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.set_flags_two",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.show_sprite_82",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.show_sprite_7a",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.reset_render_parameter",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.attach_entries",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.wrapped_ratio",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.26cd0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.26de0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.26e90",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.26d50",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.26f20",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022b90",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022d20",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023660",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023680",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0237d0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.212d0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.21630",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.21650",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.20250",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0213c0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.21590",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.22fe0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023340",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0236e0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023840",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_021400",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0220c0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.22400",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022d60",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022da0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022dd0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023120",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.23390",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0021050",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_0021210",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_021320",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.22190",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_022c20",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.23040",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023460",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.22280",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24120",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.241f0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24270",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.244d0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24680",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.246c0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24980",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24b60",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24c60",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24f50",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.25190",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.253d0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.25580",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.255c0",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023b30",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.native_code_target_023a50",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24090",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24320",
+      "bytes_equal": true,
+      "relocations_equal": true
+    },
+    {
+      "id": "eng1.24780",
+      "bytes_equal": true,
+      "relocations_equal": true
+    }
+  ],
+  "classifications": [
+    {
+      "id": "ENG1:20d30",
+      "rva": "0x20d30",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG1_20d30.json",
+      "blocker": "Grid row/group pointer bounds and callback mutation contract remain undeclared; instruction differences include opcode and register choices."
+    },
+    {
+      "id": "ENG1:21f60",
+      "rva": "0x21f60",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG1_21f60.json",
+      "blocker": "The group scan reaches retained index guards; complete native actor-pool/group alias and capacity domain is missing. Sound callback may reload actor state."
+    },
+    {
+      "id": "ENG1:22440",
+      "rva": "0x22440",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG1_22440.json",
+      "blocker": "Grouped record extent and q->index domain remain unproved (including the index-8 path); keep all internal guards. Need mutable sound/spawn callback and actor-list fixtures."
+    },
+    {
+      "id": "eng1.frame_configuration_280f0",
+      "rva": "0x280f0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng1.frame_configuration_280f0.json",
+      "blocker": "Configuration rows/selector domain and shared aggregate interior pointers need a reviewed original data binding and fixture; current extent/control-flow residue remains unqualified."
+    },
+    {
+      "id": "ENG1:2aea0",
+      "rva": "0x2aea0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence": "work/pk24/fixtures/nearest-vc5.json",
+      "blocker": null,
+      "domain": "Finite captured signed count, zero-to-eight live pointers, signed WORD delta extremes, first-on-tie and point/actor aliasing. Return, ABI, final point/actor/worklist bytes compared. Synthetic slots establish no production capacity.",
+      "modern_evidence": "work/pk24/fixtures/nearest-modern-msvc.json"
+    },
+    {
+      "id": "ENG1:33420",
+      "rva": "0x33420",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG1_33420.json",
+      "blocker": "Need reviewed indirect host callback mutation/return policy and frame/packet alias graph before qualifying the command writer."
+    },
+    {
+      "id": "eng1.eng1_33830",
+      "rva": "0x33830",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng1.eng1_33830.json",
+      "blocker": "Need signed-pair interpreter and 29c20 call-boundary mutation/return contracts; branch residue not yet qualified."
+    },
+    {
+      "id": "eng1.eng1_33990",
+      "rva": "0x33990",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng1.eng1_33990.json",
+      "blocker": "Nested sprite/record pointer graph and indexed buffer bound missing; ordered callbacks may mutate fields used after return."
+    },
+    {
+      "id": "eng1.eng1_35d70",
+      "rva": "0x35d70",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng1.eng1_35d70.json",
+      "blocker": "Need nested actor/record pointer extent and interpreter/sound mutations; the same-size register residue alone cannot establish equivalence."
+    },
+    {
+      "id": "ENG1:49c80",
+      "rva": "0x49c80",
+      "class": "UNSUPPORTED",
+      "evidence": "work/pk24/diagnostics/summary.json",
+      "blocker": "Packet has no reviewed callable extent or owned source provider. Native entry prefix is readable, but library/TU attribution must precede any new implementation."
+    },
+    {
+      "id": "eng3.01190",
+      "rva": "0x1190",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.01190.json",
+      "blocker": "Need group index/capacity and actor alias contract; native/candidate use 12/8-byte local frames, with matching six-byte vector use but no qualified boundary fixture."
+    },
+    {
+      "id": "eng3.01260",
+      "rva": "0x1260",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.01260.json",
+      "blocker": "Need vec_diff_fixed_1420 out-buffer/call-boundary contract and alias fixtures; 12/8-byte local-frame difference is not a proved gameplay discrepancy."
+    },
+    {
+      "id": "eng3.01300",
+      "rva": "0x1300",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.01300.json",
+      "blocker": "Need vec_diff_fixed_1420 out-buffer/call-boundary contract and alias fixtures; 12/8-byte local-frame difference is not a proved gameplay discrepancy."
+    },
+    {
+      "id": "eng3.eng3_05b40",
+      "rva": "0x5b40",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.eng3_05b40.json",
+      "blocker": "Need kind-info/actor pointer ownership, RNG and ordered callback mutation fixtures; extent/codegen residue remains unqualified."
+    },
+    {
+      "id": "eng3.066c0",
+      "rva": "0x66c0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.066c0.json",
+      "blocker": "Need context/table data binding, angle arithmetic domain and o/c alias fixture. Local indexed offset records do not imply a production buffer capacity."
+    },
+    {
+      "id": "eng3.06ca0",
+      "rva": "0x6ca0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.06ca0.json",
+      "blocker": "Need mode/actor nested pointer and sound/collision callback mutations; control-flow residue remains unqualified."
+    },
+    {
+      "id": "eng3.071a0",
+      "rva": "0x71a0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/eng3.071a0.json",
+      "blocker": "Need camera/context storage bindings and ordered 72a0 callback effects despite the small instruction residue."
+    },
+    {
+      "id": "ENG3:07ee0",
+      "rva": "0x7ee0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence": "work/pk24/fixtures/native_small-vc5.json",
+      "blocker": null,
+      "domain": "Finite scalar wrapped coordinate cases, 20 ordered resource callbacks (including aliased list pointers), and the complete 256-cell initializer loop with unrelated fields prefilled. All declared memory is observed at external boundaries and final return. No intra-function store order comparison.",
+      "modern_evidence": "work/pk24/fixtures/native_small-modern-msvc.json"
+    },
+    {
+      "id": "ENG3:082d0",
+      "rva": "0x82d0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_082d0.json",
+      "blocker": "Need allocation/free callback effects on live pointer and signed-byte count, including negative count and pointer reload cases; no arbitrary allocation success model."
+    },
+    {
+      "id": "ENG3:084b0",
+      "rva": "0x84b0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence": "work/pk24/fixtures/native_small-vc5.json",
+      "blocker": null,
+      "domain": "Finite scalar wrapped coordinate cases, 20 ordered resource callbacks (including aliased list pointers), and the complete 256-cell initializer loop with unrelated fields prefilled. All declared memory is observed at external boundaries and final return. No intra-function store order comparison.",
+      "modern_evidence": "work/pk24/fixtures/native_small-modern-msvc.json"
+    },
+    {
+      "id": "ENG3:08540",
+      "rva": "0x8540",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_08540.json",
+      "blocker": "Need context and resource-record bindings plus scan-index entry domain; full selected record ownership is missing."
+    },
+    {
+      "id": "ENG3:085a0",
+      "rva": "0x85a0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_085a0.json",
+      "blocker": "Need resource-record extent and title_04f00 live mutation policy; the state reload after callbacks needs an original-backed fixture."
+    },
+    {
+      "id": "ENG3:089e0",
+      "rva": "0x89e0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_089e0.json",
+      "blocker": "Need sentinel-list lengths/alias domain, resource-record ownership and unload callback mutations; compiler helper boundaries differ."
+    },
+    {
+      "id": "ENG3:08a80",
+      "rva": "0x8a80",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence": "work/pk24/fixtures/native_small-vc5.json",
+      "blocker": null,
+      "domain": "Finite scalar wrapped coordinate cases, 20 ordered resource callbacks (including aliased list pointers), and the complete 256-cell initializer loop with unrelated fields prefilled. All declared memory is observed at external boundaries and final return. No intra-function store order comparison.",
+      "modern_evidence": "work/pk24/fixtures/native_small-modern-msvc.json"
+    },
+    {
+      "id": "ENG3:0a700",
+      "rva": "0xa700",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_0a700.json",
+      "blocker": "Need frame/primitive/level data bindings and title_0c690 mutation policy. Relocation-only equality alone grants no reference or runtime acceptance."
+    },
+    {
+      "id": "ENG3:1c9f0",
+      "rva": "0x1c9f0",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_1c9f0.json",
+      "blocker": "Need resource record/kind table pointer extents and constructor mutation/return model; local volatile views are inherited, not newly introduced."
+    },
+    {
+      "id": "ENG3:1d050",
+      "rva": "0x1d050",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_1d050.json",
+      "blocker": "Need kind-info/table owner and allocator/initializer/callback mutations; local volatile views are inherited, not newly introduced."
+    },
+    {
+      "id": "ENG3:1d570",
+      "rva": "0x1d570",
+      "class": "PROVISIONAL",
+      "evidence": "work/pk24/diagnostics/ENG3_1d570.json",
+      "blocker": "Need alternate initializer and kind-info/table owner extents and callback effects; local volatile views are inherited, not newly introduced."
+    },
+    {
+      "id": "ENG3:1db50",
+      "rva": "0x1db50",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence": "work/pk24/fixtures/kind_dispatch-vc5.json",
+      "blocker": null,
+      "domain": "Finite bit-11 branch, low-byte argument and irrelevant high-bit variants; ordered callback transcript and ABI.",
+      "modern_evidence": "work/pk24/fixtures/kind_dispatch-modern-msvc.json"
+    },
+    {
+      "id": "ENG3:310b0",
+      "rva": "0x310b0",
+      "class": "UNSUPPORTED",
+      "evidence": "work/pk24/diagnostics/summary.json",
+      "blocker": "Packet has no reviewed callable extent or owned source provider. Native entry prefix is readable, but library/TU attribution must precede any new implementation."
+    }
+  ],
+  "diagnostic_summary": [
+    {
+      "id": "ENG1:49c80",
+      "rva": "0x49c80",
+      "error": "No reviewed callable extent or owned source provider in packet",
+      "native_prefix_sha256": "be262bcc1019a0c7e25204fe189e69ee20332c1f3a3e2bcf19b4f15268b4fd88",
+      "native_prefix_hex": "6a02e859cbffff83c404c39090909090a19806071085c074148b4c240451ffd083c40485c07406b801000000c333c0c3568b7424085783cffff6460c40740cc7"
+    },
+    {
+      "id": "ENG3:310b0",
+      "rva": "0x310b0",
+      "error": "No reviewed callable extent or owned source provider in packet",
+      "native_prefix_sha256": "2fb5cbff6f24b7655b4ee7aa3e7b19a6222a4a63d42decf9acf2466b32ae4e58",
+      "native_prefix_hex": "33c0c390909090909090909090909090558bec5633c050505050505050508b550c2e8bc08a020ac07407420fab0424ebf38b750883c9ff90418a060ac0740746"
+    },
+    {
+      "id": "ENG1:20d30",
+      "source": "src/eng1/actor_handlers_mid.c",
+      "rva": "0x20d30",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 8,
+        "identical": 90,
+        "register only": 32,
+        "relocation-operand only": 6
+      },
+      "real_difference_count": 8,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x2f",
+        "compiled_offset": "0x2f",
+        "native_instruction": "movsx eax, byte ptr [0x10070ece]",
+        "compiled_instruction": "movsx ecx, byte ptr [0]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 368,
+        "compiled_size": 368,
+        "target_sha256": "308d7d6e8573bfa540de21ad0dc940b2dc433850eeb3bbb3a47bdcf078df6221",
+        "compiled_sha256": "8b9366859652148638b51239d2d0fabddffc0be8f916bca3ccb9dff31f7f3999",
+        "different_bytes": 96,
+        "mismatch_regions": [
+          [
+            1,
+            5
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            49,
+            55
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            63,
+            69
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            75,
+            76
+          ],
+          [
+            79,
+            80
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            89,
+            90
+          ],
+          [
+            93,
+            99
+          ],
+          [
+            110,
+            111
+          ],
+          [
+            116,
+            122
+          ],
+          [
+            124,
+            125
+          ],
+          [
+            130,
+            131
+          ],
+          [
+            132,
+            133
+          ],
+          [
+            136,
+            137
+          ],
+          [
+            152,
+            153
+          ],
+          [
+            154,
+            160
+          ],
+          [
+            161,
+            162
+          ],
+          [
+            164,
+            165
+          ],
+          [
+            182,
+            187
+          ],
+          [
+            189,
+            190
+          ],
+          [
+            193,
+            194
+          ],
+          [
+            239,
+            240
+          ],
+          [
+            246,
+            250
+          ],
+          [
+            252,
+            253
+          ],
+          [
+            267,
+            268
+          ],
+          [
+            269,
+            270
+          ],
+          [
+            272,
+            273
+          ],
+          [
+            275,
+            280
+          ],
+          [
+            282,
+            283
+          ],
+          [
+            284,
+            285
+          ],
+          [
+            286,
+            287
+          ],
+          [
+            289,
+            290
+          ],
+          [
+            293,
+            298
+          ],
+          [
+            299,
+            300
+          ],
+          [
+            314,
+            318
+          ],
+          [
+            333,
+            337
+          ],
+          [
+            343,
+            347
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 1,
+            "symbol": "_g_active_row_70d01",
+            "type": 6
+          },
+          {
+            "offset": 50,
+            "symbol": "_g_group_count_70ece",
+            "type": 6
+          },
+          {
+            "offset": 65,
+            "symbol": "_g_rebuilt_row_offsets_70e0c",
+            "type": 6
+          },
+          {
+            "offset": 95,
+            "symbol": "_g_rebuilt_row_offsets_70e0c",
+            "type": 6
+          },
+          {
+            "offset": 116,
+            "symbol": "_g_element_width_70d14",
+            "type": 6
+          },
+          {
+            "offset": 156,
+            "symbol": "_g_rebuilt_row_pointers_70dcc",
+            "type": 6
+          },
+          {
+            "offset": 183,
+            "symbol": "_g_header_pointer_70d40",
+            "type": 6
+          },
+          {
+            "offset": 246,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          },
+          {
+            "offset": 276,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          },
+          {
+            "offset": 294,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          },
+          {
+            "offset": 314,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          },
+          {
+            "offset": 333,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          },
+          {
+            "offset": 343,
+            "symbol": "_g_grid_query_coefficients_5e0d0",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          1,
+          50,
+          65,
+          95,
+          116,
+          156,
+          183,
+          246,
+          276,
+          294,
+          314,
+          333,
+          343
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-i_wcm0n1\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG1_20d30.json"
+    },
+    {
+      "id": "ENG1:21f60",
+      "source": "src/eng1/actor_handlers_mid.c",
+      "rva": "0x21f60",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 18,
+        "identical": 36,
+        "immediate only": 3,
+        "register only": 35,
+        "relocation-operand only": 10,
+        "stack-offset only": 4,
+        "unaligned": 13
+      },
+      "real_difference_count": 34,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "immediate only",
+        "native_offset": "0x5",
+        "compiled_offset": "0xa",
+        "native_instruction": "push 0",
+        "compiled_instruction": "push 0x1c7",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 352,
+        "compiled_size": 384,
+        "target_sha256": "277bc6ba10853dc421772474f422a75dfc395dd79bf4d3cc461c423991de8dc0",
+        "compiled_sha256": "dc7a6fdf92bcf09515055f23042b7dd480e868f43fa1c11f9137eec3617805fc",
+        "different_bytes": 368,
+        "mismatch_regions": [
+          [
+            0,
+            35
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            49,
+            61
+          ],
+          [
+            62,
+            67
+          ],
+          [
+            68,
+            86
+          ],
+          [
+            87,
+            100
+          ],
+          [
+            101,
+            140
+          ],
+          [
+            141,
+            208
+          ],
+          [
+            209,
+            242
+          ],
+          [
+            243,
+            250
+          ],
+          [
+            251,
+            259
+          ],
+          [
+            261,
+            263
+          ],
+          [
+            264,
+            304
+          ],
+          [
+            305,
+            384
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 16,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 26,
+            "symbol": "_g_camera_x_70ca0",
+            "type": 6
+          },
+          {
+            "offset": 31,
+            "symbol": "_g_camera_offset_70cc4",
+            "type": 6
+          },
+          {
+            "offset": 47,
+            "symbol": "_g_cluster_actor_6fe3c",
+            "type": 6
+          },
+          {
+            "offset": 53,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 118,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 124,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 174,
+            "symbol": "_g_cluster_left_6fdf0",
+            "type": 6
+          },
+          {
+            "offset": 182,
+            "symbol": "_g_cluster_left_6fdf0",
+            "type": 6
+          },
+          {
+            "offset": 187,
+            "symbol": "_g_cluster_right_6fdfc",
+            "type": 6
+          },
+          {
+            "offset": 195,
+            "symbol": "_g_cluster_left_6fdf0",
+            "type": 6
+          },
+          {
+            "offset": 201,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 207,
+            "symbol": "_g_cluster_right_6fdfc",
+            "type": 6
+          },
+          {
+            "offset": 215,
+            "symbol": "_g_cluster_right_6fdfc",
+            "type": 6
+          },
+          {
+            "offset": 231,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 287,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 304,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 313,
+            "symbol": "_g_cluster_count_6fe20",
+            "type": 6
+          },
+          {
+            "offset": 327,
+            "symbol": "_g_eng1_setup_dword_72014",
+            "type": 6
+          },
+          {
+            "offset": 360,
+            "symbol": "_eng1_22280",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          19,
+          25,
+          50,
+          56,
+          123,
+          173,
+          178,
+          183,
+          189,
+          194,
+          202,
+          208,
+          218,
+          281,
+          290,
+          304
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-i_wcm0n1\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG1_21f60.json"
+    },
+    {
+      "id": "ENG1:22440",
+      "source": "src/eng1/actor_handlers_mid.c",
+      "rva": "0x22440",
+      "family": "extent",
+      "classes": {
+        "branch-target only": 4,
+        "different mnemonic/opcode": 31,
+        "identical": 276,
+        "immediate only": 7,
+        "register only": 127,
+        "relocation-operand only": 63,
+        "unaligned": 108
+      },
+      "real_difference_count": 150,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0xd",
+        "compiled_offset": "0xd",
+        "native_instruction": "mov ebx, dword ptr [esp + 0x10]",
+        "compiled_instruction": "push ebp",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 1824,
+        "compiled_size": 2160,
+        "target_sha256": "18fb54d23108c81a9ae2566b9a86d300afe0243d797179c02fabe6f2269ef7a0",
+        "compiled_sha256": "eb112b2ba4f897f3db53bd4959c73b247091ef7fc6e636f0362bc8992bfaa403",
+        "different_bytes": 1999,
+        "mismatch_regions": [
+          [
+            2,
+            6
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            13,
+            27
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            33,
+            41
+          ],
+          [
+            46,
+            48
+          ],
+          [
+            53,
+            54
+          ],
+          [
+            60,
+            62
+          ],
+          [
+            65,
+            66
+          ],
+          [
+            68,
+            69
+          ],
+          [
+            70,
+            78
+          ],
+          [
+            79,
+            156
+          ],
+          [
+            157,
+            201
+          ],
+          [
+            202,
+            235
+          ],
+          [
+            236,
+            297
+          ],
+          [
+            299,
+            315
+          ],
+          [
+            316,
+            351
+          ],
+          [
+            352,
+            367
+          ],
+          [
+            368,
+            436
+          ],
+          [
+            438,
+            440
+          ],
+          [
+            450,
+            455
+          ],
+          [
+            457,
+            458
+          ],
+          [
+            474,
+            476
+          ],
+          [
+            479,
+            480
+          ],
+          [
+            481,
+            497
+          ],
+          [
+            498,
+            514
+          ],
+          [
+            516,
+            572
+          ],
+          [
+            574,
+            616
+          ],
+          [
+            617,
+            683
+          ],
+          [
+            684,
+            696
+          ],
+          [
+            697,
+            698
+          ],
+          [
+            699,
+            750
+          ],
+          [
+            752,
+            753
+          ],
+          [
+            754,
+            778
+          ],
+          [
+            779,
+            818
+          ],
+          [
+            819,
+            823
+          ],
+          [
+            824,
+            829
+          ],
+          [
+            830,
+            844
+          ],
+          [
+            845,
+            857
+          ],
+          [
+            858,
+            861
+          ],
+          [
+            862,
+            882
+          ],
+          [
+            883,
+            906
+          ],
+          [
+            908,
+            919
+          ],
+          [
+            920,
+            951
+          ],
+          [
+            953,
+            979
+          ],
+          [
+            981,
+            993
+          ],
+          [
+            994,
+            1011
+          ],
+          [
+            1014,
+            1024
+          ],
+          [
+            1025,
+            1050
+          ],
+          [
+            1051,
+            1053
+          ],
+          [
+            1054,
+            1058
+          ],
+          [
+            1060,
+            1061
+          ],
+          [
+            1062,
+            1077
+          ],
+          [
+            1079,
+            1101
+          ],
+          [
+            1102,
+            1115
+          ],
+          [
+            1116,
+            1139
+          ],
+          [
+            1140,
+            1143
+          ],
+          [
+            1144,
+            1190
+          ],
+          [
+            1193,
+            1228
+          ],
+          [
+            1230,
+            1240
+          ],
+          [
+            1242,
+            1278
+          ],
+          [
+            1279,
+            1316
+          ],
+          [
+            1317,
+            1335
+          ],
+          [
+            1337,
+            1348
+          ],
+          [
+            1349,
+            1368
+          ],
+          [
+            1369,
+            1374
+          ],
+          [
+            1375,
+            1395
+          ],
+          [
+            1396,
+            1444
+          ],
+          [
+            1446,
+            1486
+          ],
+          [
+            1487,
+            1493
+          ],
+          [
+            1495,
+            1498
+          ],
+          [
+            1500,
+            1505
+          ],
+          [
+            1508,
+            1522
+          ],
+          [
+            1523,
+            1525
+          ],
+          [
+            1528,
+            1532
+          ],
+          [
+            1533,
+            1549
+          ],
+          [
+            1550,
+            1573
+          ],
+          [
+            1575,
+            1628
+          ],
+          [
+            1629,
+            1636
+          ],
+          [
+            1637,
+            1658
+          ],
+          [
+            1660,
+            1702
+          ],
+          [
+            1704,
+            1741
+          ],
+          [
+            1742,
+            1766
+          ],
+          [
+            1767,
+            1772
+          ],
+          [
+            1773,
+            1783
+          ],
+          [
+            1784,
+            2160
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 2,
+            "symbol": "_g_cluster_actor_6fe3c",
+            "type": 6
+          },
+          {
+            "offset": 8,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 94,
+            "symbol": "_signed_step",
+            "type": 20
+          },
+          {
+            "offset": 123,
+            "symbol": "_signed_step",
+            "type": 20
+          },
+          {
+            "offset": 140,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 160,
+            "symbol": "_signed_step",
+            "type": 20
+          },
+          {
+            "offset": 220,
+            "symbol": "_g_cluster_tick_6fe30",
+            "type": 6
+          },
+          {
+            "offset": 246,
+            "symbol": "_spawn_kind",
+            "type": 20
+          },
+          {
+            "offset": 259,
+            "symbol": "_g_configuration_dword_7139c",
+            "type": 6
+          },
+          {
+            "offset": 274,
+            "symbol": "_g_cluster_timer_6fe2c",
+            "type": 6
+          },
+          {
+            "offset": 300,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 315,
+            "symbol": "_RemoveFxIdLinks_7f8e",
+            "type": 20
+          },
+          {
+            "offset": 325,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 351,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 360,
+            "symbol": "_g_cluster_hit_6fe10",
+            "type": 6
+          },
+          {
+            "offset": 386,
+            "symbol": "_g_cluster_tick_6fe30",
+            "type": 6
+          },
+          {
+            "offset": 397,
+            "symbol": "_eng1_21630",
+            "type": 20
+          },
+          {
+            "offset": 409,
+            "symbol": "_eng1_21630",
+            "type": 20
+          },
+          {
+            "offset": 438,
+            "symbol": "_spawn_kind",
+            "type": 20
+          },
+          {
+            "offset": 451,
+            "symbol": "_g_configuration_dword_7139c",
+            "type": 6
+          },
+          {
+            "offset": 494,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 514,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 534,
+            "symbol": "_RemoveFxIdLinks_7f8e",
+            "type": 20
+          },
+          {
+            "offset": 551,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 571,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 577,
+            "symbol": "_RemoveFxLinks_7ef6",
+            "type": 20
+          },
+          {
+            "offset": 594,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 621,
+            "symbol": "_eng1_22fe0",
+            "type": 20
+          },
+          {
+            "offset": 646,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 655,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 680,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 695,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 722,
+            "symbol": "_eng1_22fe0",
+            "type": 20
+          },
+          {
+            "offset": 747,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 756,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 781,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 796,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 823,
+            "symbol": "_eng1_22fe0",
+            "type": 20
+          },
+          {
+            "offset": 848,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 857,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 882,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 897,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 924,
+            "symbol": "_eng1_22fe0",
+            "type": 20
+          },
+          {
+            "offset": 949,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 958,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 979,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 990,
+            "symbol": "_remove_actor",
+            "type": 20
+          },
+          {
+            "offset": 1011,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1020,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 1042,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1058,
+            "symbol": "_eng1_131c0",
+            "type": 20
+          },
+          {
+            "offset": 1075,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1095,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1101,
+            "symbol": "_eng1_32130",
+            "type": 20
+          },
+          {
+            "offset": 1118,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1143,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1159,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1179,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1190,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 1225,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 1238,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 1407,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1428,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1464,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1485,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1496,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 1571,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1592,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1622,
+            "symbol": "_g_cluster_timer_6fe2c",
+            "type": 6
+          },
+          {
+            "offset": 1636,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1657,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1663,
+            "symbol": "_RemoveFxLinks_7ef6",
+            "type": 20
+          },
+          {
+            "offset": 1677,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 1682,
+            "symbol": "_g_cluster_once_6fe14",
+            "type": 6
+          },
+          {
+            "offset": 1697,
+            "symbol": "_g_cluster_once_6fe14",
+            "type": 6
+          },
+          {
+            "offset": 1706,
+            "symbol": "_title_0c4d0",
+            "type": 20
+          },
+          {
+            "offset": 1715,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 1738,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 1768,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 1787,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 1890,
+            "symbol": "_RemoveFxIdLinks_7f8e",
+            "type": 20
+          },
+          {
+            "offset": 1922,
+            "symbol": "_require_cluster_group_index",
+            "type": 20
+          },
+          {
+            "offset": 1943,
+            "symbol": "_g_cluster_groups_6fd00",
+            "type": 6
+          },
+          {
+            "offset": 1949,
+            "symbol": "_RemoveFxLinks_7ef6",
+            "type": 20
+          },
+          {
+            "offset": 1966,
+            "symbol": "_eng1_native_code_target_00266a0",
+            "type": 20
+          },
+          {
+            "offset": 1976,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 1994,
+            "symbol": "_LinkedSoundFx_6da0",
+            "type": 20
+          },
+          {
+            "offset": 2009,
+            "symbol": "_g_frame_owner_72860",
+            "type": 6
+          },
+          {
+            "offset": 2027,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 2077,
+            "symbol": "_RemoveFxIdLinks_7f8e",
+            "type": 20
+          },
+          {
+            "offset": 2092,
+            "symbol": "_g_cluster_tick_6fe30",
+            "type": 6
+          },
+          {
+            "offset": 2122,
+            "symbol": "_spawn_kind",
+            "type": 20
+          },
+          {
+            "offset": 2135,
+            "symbol": "_g_configuration_dword_7139c",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          2,
+          8,
+          141,
+          222,
+          261,
+          276,
+          362,
+          388,
+          451,
+          497,
+          537,
+          590,
+          607,
+          657,
+          674,
+          724,
+          741,
+          792,
+          809,
+          836,
+          857,
+          893,
+          919,
+          943,
+          989,
+          1002,
+          1181,
+          1220,
+          1304,
+          1329,
+          1351,
+          1376,
+          1391,
+          1409,
+          1436,
+          1466,
+          1482,
+          1610,
+          1676,
+          1694,
+          1759,
+          1802
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-i_wcm0n1\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG1_22440.json"
+    },
+    {
+      "id": "eng1.frame_configuration_280f0",
+      "source": "src/shared/frame_configuration.c",
+      "rva": "0x280f0",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 41,
+        "identical": 10,
+        "immediate only": 5,
+        "register only": 9,
+        "relocation-operand only": 7,
+        "unaligned": 20
+      },
+      "real_difference_count": 66,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x0",
+        "compiled_offset": "0x0",
+        "native_instruction": "mov eax, dword ptr [0x10068af0]",
+        "compiled_instruction": "mov ax, word ptr [0]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 416,
+        "compiled_size": 352,
+        "target_sha256": "a151f3196e1813aea80fcd7dc6a4b203845db44186f02bddde506424027dc2c7",
+        "compiled_sha256": "ab648d6f900713085f4d2b5ba706b3f906d573f528f1aab2b16d31f5f2f0ebb2",
+        "different_bytes": 407,
+        "mismatch_regions": [
+          [
+            0,
+            98
+          ],
+          [
+            99,
+            175
+          ],
+          [
+            176,
+            178
+          ],
+          [
+            179,
+            181
+          ],
+          [
+            182,
+            203
+          ],
+          [
+            204,
+            248
+          ],
+          [
+            249,
+            251
+          ],
+          [
+            253,
+            315
+          ],
+          [
+            316,
+            416
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 2,
+            "symbol": "_g_configuration_rows_68af0",
+            "type": 6
+          },
+          {
+            "offset": 15,
+            "symbol": "_g_actor_pipeline_storage_71440",
+            "type": 6
+          },
+          {
+            "offset": 23,
+            "symbol": "_g_engine_interface",
+            "type": 6
+          },
+          {
+            "offset": 37,
+            "symbol": "_g_configuration_rows_68af0",
+            "type": 6
+          },
+          {
+            "offset": 68,
+            "symbol": "_g_configuration_rows_68af0",
+            "type": 6
+          },
+          {
+            "offset": 75,
+            "symbol": "_g_configuration_rows_68af0",
+            "type": 6
+          },
+          {
+            "offset": 82,
+            "symbol": "_g_configuration_word_713b4",
+            "type": 6
+          },
+          {
+            "offset": 105,
+            "symbol": "_g_configuration_word_713ba",
+            "type": 6
+          },
+          {
+            "offset": 116,
+            "symbol": "_g_configuration_word_71378",
+            "type": 6
+          },
+          {
+            "offset": 123,
+            "symbol": "_g_configuration_word_713c4",
+            "type": 6
+          },
+          {
+            "offset": 134,
+            "symbol": "_g_configuration_word_71432",
+            "type": 6
+          },
+          {
+            "offset": 141,
+            "symbol": "_g_configuration_word_713aa",
+            "type": 6
+          },
+          {
+            "offset": 148,
+            "symbol": "_g_configuration_word_713b8",
+            "type": 6
+          },
+          {
+            "offset": 163,
+            "symbol": "_g_configuration_word_7138c",
+            "type": 6
+          },
+          {
+            "offset": 170,
+            "symbol": "_g_configuration_word_71430",
+            "type": 6
+          },
+          {
+            "offset": 181,
+            "symbol": "_g_configuration_word_71394",
+            "type": 6
+          },
+          {
+            "offset": 191,
+            "symbol": "_g_configuration_word_713a8",
+            "type": 6
+          },
+          {
+            "offset": 198,
+            "symbol": "_g_configuration_word_71308",
+            "type": 6
+          },
+          {
+            "offset": 209,
+            "symbol": "_g_configuration_word_713a0",
+            "type": 6
+          },
+          {
+            "offset": 216,
+            "symbol": "_g_configuration_word_713ac",
+            "type": 6
+          },
+          {
+            "offset": 226,
+            "symbol": "_g_configuration_dword_71388",
+            "type": 6
+          },
+          {
+            "offset": 236,
+            "symbol": "_g_configuration_word_713b6",
+            "type": 6
+          },
+          {
+            "offset": 243,
+            "symbol": "_g_configuration_word_71374",
+            "type": 6
+          },
+          {
+            "offset": 254,
+            "symbol": "_g_configuration_word_71380",
+            "type": 6
+          },
+          {
+            "offset": 263,
+            "symbol": "_g_configuration_dword_71370",
+            "type": 6
+          },
+          {
+            "offset": 272,
+            "symbol": "_g_configuration_dword_71390",
+            "type": 6
+          },
+          {
+            "offset": 281,
+            "symbol": "_g_configuration_dword_7137c",
+            "type": 6
+          },
+          {
+            "offset": 290,
+            "symbol": "_g_configuration_dword_713a4",
+            "type": 6
+          },
+          {
+            "offset": 299,
+            "symbol": "_g_configuration_dword_7139c",
+            "type": 6
+          },
+          {
+            "offset": 308,
+            "symbol": "_g_configuration_dword_713b0",
+            "type": 6
+          },
+          {
+            "offset": 317,
+            "symbol": "_g_configuration_dword_71384",
+            "type": 6
+          },
+          {
+            "offset": 326,
+            "symbol": "_g_configuration_dword_713c0",
+            "type": 6
+          },
+          {
+            "offset": 335,
+            "symbol": "_g_configuration_dword_71398",
+            "type": 6
+          },
+          {
+            "offset": 341,
+            "symbol": "_g_configuration_dword_713bc",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          1,
+          17,
+          25,
+          34,
+          66,
+          73,
+          80,
+          87,
+          94,
+          101,
+          108,
+          115,
+          122,
+          129,
+          135,
+          142,
+          149,
+          156,
+          162,
+          168,
+          174,
+          181,
+          187,
+          193,
+          199,
+          205,
+          215,
+          221,
+          227,
+          233,
+          240,
+          247,
+          254,
+          261,
+          271,
+          277,
+          283,
+          289,
+          296,
+          303,
+          310,
+          317,
+          324,
+          331,
+          338,
+          345,
+          351,
+          357,
+          363,
+          369,
+          377,
+          385,
+          392,
+          399,
+          405
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-g72g1dtx\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng1.frame_configuration_280f0.json"
+    },
+    {
+      "id": "ENG1:2aea0",
+      "source": "src/eng1/nearest_actor_2aea0.c",
+      "rva": "0x2aea0",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 3,
+        "identical": 65,
+        "immediate only": 1,
+        "register only": 7,
+        "relocation-operand only": 1,
+        "stack-offset only": 1,
+        "unaligned": 20
+      },
+      "real_difference_count": 24,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x18",
+        "compiled_offset": "0x1e",
+        "native_instruction": "mov ecx, dword ptr [0x10071580]",
+        "compiled_instruction": "mov dword ptr [esp + 0x14], esi",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 224,
+        "compiled_size": 224,
+        "target_sha256": "95b3b7ec7479cb473438ba6b90b870fe47dfb085de437ae8528fe69d03a0bc48",
+        "compiled_sha256": "58ce014a34737ad6fd74cf6651680e474c6ba90d56fbc90cfb6a06a53b458194",
+        "different_bytes": 196,
+        "mismatch_regions": [
+          [
+            8,
+            12
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            25,
+            45
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            49,
+            71
+          ],
+          [
+            74,
+            75
+          ],
+          [
+            78,
+            79
+          ],
+          [
+            82,
+            113
+          ],
+          [
+            114,
+            121
+          ],
+          [
+            122,
+            169
+          ],
+          [
+            171,
+            173
+          ],
+          [
+            174,
+            224
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 10,
+            "symbol": "_g_actor_pipeline_storage_71440",
+            "type": 6
+          },
+          {
+            "offset": 67,
+            "symbol": "_g_actor_pipeline_storage_71440",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          26,
+          63
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-irredc5d\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG1_2aea0.json"
+    },
+    {
+      "id": "ENG1:33420",
+      "source": "src/eng1/draw_commands.c",
+      "rva": "0x33420",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 1,
+        "different mnemonic/opcode": 38,
+        "identical": 37,
+        "immediate only": 2,
+        "register only": 23,
+        "relocation-operand only": 8,
+        "stack-offset only": 9,
+        "unaligned": 99
+      },
+      "real_difference_count": 140,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x1",
+        "compiled_offset": "0x0",
+        "native_instruction": "mov cl, byte ptr [0x10070834]",
+        "compiled_instruction": "mov al, byte ptr [0x14]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 512,
+        "compiled_size": 512,
+        "target_sha256": "df374f25035151b088569d611766fa5e6cec4d908c694a5dfaffc96aaff62a11",
+        "compiled_sha256": "1c33fa9f5c44fb04a68d1f96501ddc93ae73448ceea64db93b1754f88f842246",
+        "different_bytes": 488,
+        "mismatch_regions": [
+          [
+            0,
+            51
+          ],
+          [
+            52,
+            80
+          ],
+          [
+            83,
+            154
+          ],
+          [
+            156,
+            213
+          ],
+          [
+            214,
+            215
+          ],
+          [
+            216,
+            232
+          ],
+          [
+            235,
+            236
+          ],
+          [
+            237,
+            238
+          ],
+          [
+            239,
+            309
+          ],
+          [
+            311,
+            333
+          ],
+          [
+            335,
+            390
+          ],
+          [
+            391,
+            429
+          ],
+          [
+            430,
+            460
+          ],
+          [
+            461,
+            476
+          ],
+          [
+            478,
+            510
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 1,
+            "symbol": "_g_cold_start_state_bytes_70820",
+            "type": 6
+          },
+          {
+            "offset": 63,
+            "symbol": "_dispatch_local_33620",
+            "type": 20
+          },
+          {
+            "offset": 79,
+            "symbol": "_g_frame_color_state_prefix_6ffc8",
+            "type": 6
+          },
+          {
+            "offset": 84,
+            "symbol": "_read_u16",
+            "type": 20
+          },
+          {
+            "offset": 154,
+            "symbol": "_dispatch_local_33620",
+            "type": 20
+          },
+          {
+            "offset": 200,
+            "symbol": "_pack_coordinate",
+            "type": 20
+          },
+          {
+            "offset": 226,
+            "symbol": "_pack_coordinate",
+            "type": 20
+          },
+          {
+            "offset": 250,
+            "symbol": "_pack_coordinate",
+            "type": 20
+          },
+          {
+            "offset": 264,
+            "symbol": "_pack_coordinate",
+            "type": 20
+          },
+          {
+            "offset": 328,
+            "symbol": "_g_frame_global_73484",
+            "type": 6
+          },
+          {
+            "offset": 337,
+            "symbol": "_call_pack_callback",
+            "type": 20
+          },
+          {
+            "offset": 378,
+            "symbol": "_g_frame_color_state_prefix_6ffc8",
+            "type": 6
+          },
+          {
+            "offset": 384,
+            "symbol": "_read_u32",
+            "type": 20
+          },
+          {
+            "offset": 448,
+            "symbol": "_append_blend_record",
+            "type": 20
+          },
+          {
+            "offset": 457,
+            "symbol": "_link_record",
+            "type": 20
+          },
+          {
+            "offset": 475,
+            "symbol": "_call_pack_callback",
+            "type": 20
+          },
+          {
+            "offset": 488,
+            "symbol": "_g_frame_color_state_prefix_6ffc8",
+            "type": 6
+          },
+          {
+            "offset": 498,
+            "symbol": "_g_frame_global_73484",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          3,
+          14,
+          27,
+          314,
+          431,
+          452,
+          484,
+          496
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-bcipqs_8\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG1_33420.json"
+    },
+    {
+      "id": "eng1.eng1_33830",
+      "source": "src/eng1/status_panel_32b10.c",
+      "rva": "0x33830",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 2,
+        "different mnemonic/opcode": 1,
+        "identical": 50,
+        "immediate only": 1,
+        "register only": 19,
+        "relocation-operand only": 9,
+        "unaligned": 1
+      },
+      "real_difference_count": 5,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "branch-target only",
+        "native_offset": "0x14",
+        "compiled_offset": "0x14",
+        "native_instruction": "jmp 0x338d1",
+        "compiled_instruction": "jmp 0xa1",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 224,
+        "compiled_size": 224,
+        "target_sha256": "f6f91bcdc2ec555a9c28c114587b864fea21e01e6250429975155653021e2307",
+        "compiled_sha256": "1b40d76c15321a7e3c28adb76d419d054b4681f3b25bb0dd46b6b1d179235b41",
+        "different_bytes": 106,
+        "mismatch_regions": [
+          [
+            13,
+            17
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            44,
+            48
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            65,
+            66
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            74,
+            76
+          ],
+          [
+            77,
+            92
+          ],
+          [
+            93,
+            100
+          ],
+          [
+            105,
+            107
+          ],
+          [
+            108,
+            112
+          ],
+          [
+            114,
+            118
+          ],
+          [
+            154,
+            158
+          ],
+          [
+            161,
+            170
+          ],
+          [
+            172,
+            181
+          ],
+          [
+            182,
+            210
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 13,
+            "symbol": "_eng1_native_code_target_002a290",
+            "type": 20
+          },
+          {
+            "offset": 26,
+            "symbol": "_eng1_interpret_signed_pairs",
+            "type": 20
+          },
+          {
+            "offset": 35,
+            "symbol": "_apply_frame_motion_2d",
+            "type": 20
+          },
+          {
+            "offset": 44,
+            "symbol": "_eng1_29c20",
+            "type": 20
+          },
+          {
+            "offset": 108,
+            "symbol": "_dispatch_local_2a170",
+            "type": 20
+          },
+          {
+            "offset": 114,
+            "symbol": "_g_configuration_dword_713bc",
+            "type": 6
+          },
+          {
+            "offset": 154,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 188,
+            "symbol": "_eng1_2a9e0",
+            "type": 20
+          },
+          {
+            "offset": 201,
+            "symbol": "_remove_actor",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          114
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-rvoaq141\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng1.eng1_33830.json"
+    },
+    {
+      "id": "eng1.eng1_33990",
+      "source": "src/eng1/status_panel_32b10.c",
+      "rva": "0x33990",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 7,
+        "different mnemonic/opcode": 3,
+        "identical": 213,
+        "immediate only": 1,
+        "register only": 1,
+        "relocation-operand only": 33,
+        "unaligned": 13
+      },
+      "real_difference_count": 24,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "branch-target only",
+        "native_offset": "0x58",
+        "compiled_offset": "0x58",
+        "native_instruction": "ja 0x33c6a",
+        "compiled_instruction": "ja 0x2da",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 816,
+        "compiled_size": 816,
+        "target_sha256": "3f14067888ba39b3063632254ed8b3c25b4ccc094d58717d810d88a3e5e021b6",
+        "compiled_sha256": "ee95e3c528141857290bdf87a1c58a9d7a483f8fe76d96ca8d156afdf391dcc7",
+        "different_bytes": 161,
+        "mismatch_regions": [
+          [
+            15,
+            19
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            55,
+            59
+          ],
+          [
+            97,
+            101
+          ],
+          [
+            127,
+            131
+          ],
+          [
+            137,
+            141
+          ],
+          [
+            220,
+            224
+          ],
+          [
+            234,
+            238
+          ],
+          [
+            283,
+            287
+          ],
+          [
+            294,
+            298
+          ],
+          [
+            303,
+            307
+          ],
+          [
+            371,
+            375
+          ],
+          [
+            416,
+            420
+          ],
+          [
+            426,
+            430
+          ],
+          [
+            450,
+            454
+          ],
+          [
+            548,
+            552
+          ],
+          [
+            554,
+            558
+          ],
+          [
+            632,
+            636
+          ],
+          [
+            692,
+            696
+          ],
+          [
+            706,
+            710
+          ],
+          [
+            730,
+            750
+          ],
+          [
+            751,
+            808
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 15,
+            "symbol": "_eng1_native_code_target_002a290",
+            "type": 20
+          },
+          {
+            "offset": 27,
+            "symbol": "_eng1_interpret_signed_pairs",
+            "type": 20
+          },
+          {
+            "offset": 36,
+            "symbol": "_apply_frame_motion_2d",
+            "type": 20
+          },
+          {
+            "offset": 55,
+            "symbol": "_g_native_pointer_7217c",
+            "type": 6
+          },
+          {
+            "offset": 97,
+            "symbol": "$L1220",
+            "type": 6
+          },
+          {
+            "offset": 127,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 137,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 220,
+            "symbol": "_spawn_at_group_300c0",
+            "type": 20
+          },
+          {
+            "offset": 234,
+            "symbol": "_action_spawn_27d40",
+            "type": 20
+          },
+          {
+            "offset": 283,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 294,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 303,
+            "symbol": "_eng1_interpret_signed_pairs",
+            "type": 20
+          },
+          {
+            "offset": 371,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 416,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 426,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 450,
+            "symbol": "_eng1_29c20",
+            "type": 20
+          },
+          {
+            "offset": 548,
+            "symbol": "_dispatch_local_2a170",
+            "type": 20
+          },
+          {
+            "offset": 554,
+            "symbol": "_g_configuration_dword_713bc",
+            "type": 6
+          },
+          {
+            "offset": 632,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 692,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 706,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 756,
+            "symbol": "_eng1_2a9e0",
+            "type": 20
+          },
+          {
+            "offset": 769,
+            "symbol": "_remove_actor",
+            "type": 20
+          },
+          {
+            "offset": 780,
+            "symbol": "$L515",
+            "type": 6
+          },
+          {
+            "offset": 784,
+            "symbol": "$L515",
+            "type": 6
+          },
+          {
+            "offset": 788,
+            "symbol": "$L512",
+            "type": 6
+          },
+          {
+            "offset": 792,
+            "symbol": "$L528",
+            "type": 6
+          },
+          {
+            "offset": 796,
+            "symbol": "$L512",
+            "type": 6
+          },
+          {
+            "offset": 800,
+            "symbol": "$L532",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          55,
+          97,
+          554,
+          784,
+          788,
+          792,
+          796,
+          800,
+          804
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-rvoaq141\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng1.eng1_33990.json"
+    },
+    {
+      "id": "eng1.eng1_35d70",
+      "source": "src/eng1/status_panel_32b10.c",
+      "rva": "0x35d70",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 1,
+        "identical": 142,
+        "register only": 10,
+        "relocation-operand only": 14
+      },
+      "real_difference_count": 1,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x214",
+        "compiled_offset": "0x214",
+        "native_instruction": "mov ecx, dword ptr [0x1007217c]",
+        "compiled_instruction": "mov edx, dword ptr [0]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 576,
+        "compiled_size": 576,
+        "target_sha256": "3633a12ed152465e1e92159c5a98f7bb442dd70080def32c50abbdba32129f1b",
+        "compiled_sha256": "9814438e648396c94196ac1d0f5814a674fae29d38dfc316b644b4066819c30a",
+        "different_bytes": 71,
+        "mismatch_regions": [
+          [
+            46,
+            50
+          ],
+          [
+            55,
+            59
+          ],
+          [
+            70,
+            74
+          ],
+          [
+            139,
+            143
+          ],
+          [
+            181,
+            185
+          ],
+          [
+            255,
+            259
+          ],
+          [
+            297,
+            301
+          ],
+          [
+            341,
+            345
+          ],
+          [
+            365,
+            366
+          ],
+          [
+            380,
+            381
+          ],
+          [
+            382,
+            383
+          ],
+          [
+            389,
+            390
+          ],
+          [
+            404,
+            405
+          ],
+          [
+            406,
+            410
+          ],
+          [
+            452,
+            456
+          ],
+          [
+            487,
+            491
+          ],
+          [
+            518,
+            519
+          ],
+          [
+            520,
+            521
+          ],
+          [
+            522,
+            523
+          ],
+          [
+            525,
+            529
+          ],
+          [
+            533,
+            538
+          ],
+          [
+            540,
+            541
+          ],
+          [
+            545,
+            546
+          ],
+          [
+            547,
+            551
+          ],
+          [
+            563,
+            567
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 46,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 55,
+            "symbol": "_eng1_interpret_signed_pairs",
+            "type": 20
+          },
+          {
+            "offset": 70,
+            "symbol": "_apply_frame_motion_3d",
+            "type": 20
+          },
+          {
+            "offset": 139,
+            "symbol": "_g_level_toggle_70802",
+            "type": 6
+          },
+          {
+            "offset": 181,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 255,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 297,
+            "symbol": "_RemoveFxLinks_7ef6",
+            "type": 20
+          },
+          {
+            "offset": 341,
+            "symbol": "_g_level_toggle_70802",
+            "type": 6
+          },
+          {
+            "offset": 406,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 452,
+            "symbol": "_RemoveFxLinks_7ef6",
+            "type": 20
+          },
+          {
+            "offset": 487,
+            "symbol": "_g_level_toggle_70802",
+            "type": 6
+          },
+          {
+            "offset": 525,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 534,
+            "symbol": "_g_native_pointer_7217c",
+            "type": 6
+          },
+          {
+            "offset": 547,
+            "symbol": "_eng1_2a710",
+            "type": 20
+          },
+          {
+            "offset": 563,
+            "symbol": "_eng1_native_code_target_00266a0",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          139,
+          341,
+          487,
+          534
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-rvoaq141\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng1.eng1_35d70.json"
+    },
+    {
+      "id": "eng3.01190",
+      "source": "src/eng3/actor_handlers.c",
+      "rva": "0x1190",
+      "family": "scheduling",
+      "classes": {
+        "identical": 60,
+        "immediate only": 2,
+        "relocation-operand only": 1,
+        "stack-offset only": 8
+      },
+      "real_difference_count": 2,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "immediate only",
+        "native_offset": "0xa",
+        "compiled_offset": "0xa",
+        "native_instruction": "sub esp, 0xc",
+        "compiled_instruction": "sub esp, 8",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 208,
+        "compiled_size": 208,
+        "target_sha256": "cd5927eb0f768ef108cb3c3a9d7ba0a931ace1ac130d8575d5d1ea50f1878d79",
+        "compiled_sha256": "77aa2493f1a18abd55a035acebadf094ad78634b553cd1e753548b1e72c1bac5",
+        "different_bytes": 21,
+        "mismatch_regions": [
+          [
+            12,
+            13
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            33,
+            43
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            66,
+            68
+          ],
+          [
+            95,
+            96
+          ],
+          [
+            176,
+            177
+          ],
+          [
+            184,
+            185
+          ],
+          [
+            199,
+            200
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 66,
+            "symbol": "_vec_diff_fixed_1420",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-x_t6y6he\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.01190.json"
+    },
+    {
+      "id": "eng3.01260",
+      "source": "src/eng3/actor_handlers.c",
+      "rva": "0x1260",
+      "family": "real logic",
+      "classes": {
+        "identical": 41,
+        "immediate only": 3,
+        "relocation-operand only": 1,
+        "stack-offset only": 2
+      },
+      "real_difference_count": 3,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "immediate only",
+        "native_offset": "0x0",
+        "compiled_offset": "0x0",
+        "native_instruction": "sub esp, 0xc",
+        "compiled_instruction": "sub esp, 8",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 160,
+        "compiled_size": 160,
+        "target_sha256": "327db1b63593c104fa4cd1ffcdec5084f07fcb8dd8856177b1d97a3d71a6e266",
+        "compiled_sha256": "e2adc2641569a906769458f8749215b7269bfa706e7ac70e7510e96fbc358e2c",
+        "different_bytes": 7,
+        "mismatch_regions": [
+          [
+            2,
+            3
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            111,
+            112
+          ],
+          [
+            155,
+            156
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 21,
+            "symbol": "_vec_diff_fixed_1420",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-x_t6y6he\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.01260.json"
+    },
+    {
+      "id": "eng3.01300",
+      "source": "src/eng3/actor_handlers.c",
+      "rva": "0x1300",
+      "family": "real logic",
+      "classes": {
+        "identical": 41,
+        "immediate only": 3,
+        "relocation-operand only": 1,
+        "stack-offset only": 2
+      },
+      "real_difference_count": 3,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "immediate only",
+        "native_offset": "0x0",
+        "compiled_offset": "0x0",
+        "native_instruction": "sub esp, 0xc",
+        "compiled_instruction": "sub esp, 8",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 160,
+        "compiled_size": 160,
+        "target_sha256": "c215d585ee2de145766ecd06e042c97f3ff8357adeb8b2abe9a3e6d35026a72d",
+        "compiled_sha256": "064bfe6b85ee4545ec22aa44d00b8d7a45e666a840eb815582dc94e8ee1bedc1",
+        "different_bytes": 7,
+        "mismatch_regions": [
+          [
+            2,
+            3
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            111,
+            112
+          ],
+          [
+            155,
+            156
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 21,
+            "symbol": "_vec_diff_fixed_1420",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-x_t6y6he\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.01300.json"
+    },
+    {
+      "id": "eng3.eng3_05b40",
+      "source": "src/eng3/handlers_023a0.c",
+      "rva": "0x5b40",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 6,
+        "identical": 135,
+        "register only": 43,
+        "relocation-operand only": 25,
+        "unaligned": 8
+      },
+      "real_difference_count": 14,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x31",
+        "compiled_offset": "0x34",
+        "native_instruction": "mov edx, dword ptr [esi + 0x58]",
+        "compiled_instruction": "mov edx, dword ptr [eax + ecx + 8]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 784,
+        "compiled_size": 784,
+        "target_sha256": "638a5af79660948caac206327194f5e95e7b872a2ec1ae02fc6b8a882c731488",
+        "compiled_sha256": "a6c155e9bc7a385d76dbee9ce5764b78f298e65226eb22ffd429f94a8c5e6c6d",
+        "different_bytes": 665,
+        "mismatch_regions": [
+          [
+            2,
+            6
+          ],
+          [
+            22,
+            26
+          ],
+          [
+            35,
+            42
+          ],
+          [
+            43,
+            68
+          ],
+          [
+            71,
+            89
+          ],
+          [
+            91,
+            95
+          ],
+          [
+            98,
+            108
+          ],
+          [
+            109,
+            129
+          ],
+          [
+            131,
+            135
+          ],
+          [
+            137,
+            152
+          ],
+          [
+            154,
+            160
+          ],
+          [
+            162,
+            199
+          ],
+          [
+            200,
+            201
+          ],
+          [
+            203,
+            212
+          ],
+          [
+            213,
+            278
+          ],
+          [
+            279,
+            314
+          ],
+          [
+            315,
+            326
+          ],
+          [
+            327,
+            379
+          ],
+          [
+            380,
+            384
+          ],
+          [
+            385,
+            388
+          ],
+          [
+            389,
+            390
+          ],
+          [
+            391,
+            392
+          ],
+          [
+            393,
+            394
+          ],
+          [
+            395,
+            407
+          ],
+          [
+            408,
+            413
+          ],
+          [
+            414,
+            417
+          ],
+          [
+            420,
+            421
+          ],
+          [
+            422,
+            423
+          ],
+          [
+            424,
+            427
+          ],
+          [
+            429,
+            441
+          ],
+          [
+            442,
+            445
+          ],
+          [
+            446,
+            447
+          ],
+          [
+            448,
+            451
+          ],
+          [
+            453,
+            465
+          ],
+          [
+            466,
+            471
+          ],
+          [
+            472,
+            475
+          ],
+          [
+            478,
+            481
+          ],
+          [
+            482,
+            485
+          ],
+          [
+            488,
+            491
+          ],
+          [
+            492,
+            512
+          ],
+          [
+            514,
+            517
+          ],
+          [
+            518,
+            519
+          ],
+          [
+            520,
+            537
+          ],
+          [
+            539,
+            563
+          ],
+          [
+            564,
+            568
+          ],
+          [
+            570,
+            584
+          ],
+          [
+            585,
+            613
+          ],
+          [
+            614,
+            642
+          ],
+          [
+            643,
+            647
+          ],
+          [
+            650,
+            662
+          ],
+          [
+            663,
+            677
+          ],
+          [
+            678,
+            688
+          ],
+          [
+            689,
+            693
+          ],
+          [
+            695,
+            708
+          ],
+          [
+            709,
+            713
+          ],
+          [
+            715,
+            745
+          ],
+          [
+            747,
+            766
+          ],
+          [
+            768,
+            774
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 2,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 22,
+            "symbol": "_vec_diff_fixed_1420",
+            "type": 20
+          },
+          {
+            "offset": 48,
+            "symbol": "_g_kind_info",
+            "type": 6
+          },
+          {
+            "offset": 72,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 112,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 204,
+            "symbol": "_eng3_1b4a0",
+            "type": 20
+          },
+          {
+            "offset": 271,
+            "symbol": "_eng3_1b4a0",
+            "type": 20
+          },
+          {
+            "offset": 325,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 345,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 369,
+            "symbol": "_select_frame",
+            "type": 20
+          },
+          {
+            "offset": 392,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 426,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 450,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 517,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 537,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 544,
+            "symbol": "_eng1_2a660",
+            "type": 20
+          },
+          {
+            "offset": 557,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 568,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 584,
+            "symbol": "_g_eng3_mode_41cb4",
+            "type": 6
+          },
+          {
+            "offset": 592,
+            "symbol": "_eng3_19200",
+            "type": 20
+          },
+          {
+            "offset": 612,
+            "symbol": "_eng3_1b650",
+            "type": 20
+          },
+          {
+            "offset": 647,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 693,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 713,
+            "symbol": "_advance_vertical_motion",
+            "type": 20
+          },
+          {
+            "offset": 722,
+            "symbol": "_advance_planar_motion",
+            "type": 20
+          },
+          {
+            "offset": 731,
+            "symbol": "_eng3_1dbc0",
+            "type": 20
+          },
+          {
+            "offset": 745,
+            "symbol": "_eng3_1b920",
+            "type": 20
+          },
+          {
+            "offset": 758,
+            "symbol": "_remove_actor",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          2,
+          45,
+          540,
+          560,
+          572,
+          588
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-a0qg1p9y\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.eng3_05b40.json"
+    },
+    {
+      "id": "eng3.066c0",
+      "source": "src/eng3/handlers_023a0.c",
+      "rva": "0x66c0",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 10,
+        "identical": 37,
+        "register only": 29,
+        "stack-offset only": 1,
+        "unaligned": 17
+      },
+      "real_difference_count": 27,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x52",
+        "compiled_offset": "0x52",
+        "native_instruction": "mov dword ptr [esp + 0x30], 0xffffff80",
+        "compiled_instruction": "lea ebx, [eax - 0x400]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 272,
+        "compiled_size": 272,
+        "target_sha256": "20d7350eb9cac114cc0cbdb218af053a80d899d73bed073b2b70bb6a33c2bbe8",
+        "compiled_sha256": "ae879134cd7dc065766c03ed3c687a554db0720b940899ddb37d12adc166200b",
+        "different_bytes": 177,
+        "mismatch_regions": [
+          [
+            55,
+            60
+          ],
+          [
+            61,
+            68
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            75,
+            76
+          ],
+          [
+            82,
+            87
+          ],
+          [
+            88,
+            107
+          ],
+          [
+            108,
+            113
+          ],
+          [
+            118,
+            119
+          ],
+          [
+            120,
+            121
+          ],
+          [
+            122,
+            138
+          ],
+          [
+            139,
+            155
+          ],
+          [
+            156,
+            158
+          ],
+          [
+            160,
+            162
+          ],
+          [
+            164,
+            165
+          ],
+          [
+            168,
+            169
+          ],
+          [
+            171,
+            193
+          ],
+          [
+            194,
+            195
+          ],
+          [
+            196,
+            267
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 99,
+            "symbol": "_g_engine_interface",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          101
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-a0qg1p9y\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.066c0.json"
+    },
+    {
+      "id": "eng3.06ca0",
+      "source": "src/eng3/handlers_023a0.c",
+      "rva": "0x6ca0",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 10,
+        "different mnemonic/opcode": 25,
+        "identical": 114,
+        "immediate only": 3,
+        "register only": 25,
+        "relocation-operand only": 23,
+        "stack-offset only": 6,
+        "unaligned": 24
+      },
+      "real_difference_count": 62,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0xf",
+        "compiled_offset": "0xe",
+        "native_instruction": "mov ebp, dword ptr [esp + 0x24]",
+        "compiled_instruction": "mov ebx, dword ptr [esp + 0x20]",
+        "moved": true
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 720,
+        "compiled_size": 720,
+        "target_sha256": "5fde72f70acfcabec68884ed5ef144223de347dde24ab5ce0484d06ed512075c",
+        "compiled_sha256": "7171812d2824d59f3e380706672aba03f9d8c9ca1dddd6b84ec2733579cc4be3",
+        "different_bytes": 517,
+        "mismatch_regions": [
+          [
+            2,
+            6
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            14,
+            19
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            35,
+            36
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            41,
+            44
+          ],
+          [
+            49,
+            50
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            84,
+            85
+          ],
+          [
+            92,
+            93
+          ],
+          [
+            97,
+            98
+          ],
+          [
+            112,
+            113
+          ],
+          [
+            124,
+            125
+          ],
+          [
+            129,
+            130
+          ],
+          [
+            131,
+            132
+          ],
+          [
+            134,
+            135
+          ],
+          [
+            136,
+            137
+          ],
+          [
+            139,
+            140
+          ],
+          [
+            142,
+            143
+          ],
+          [
+            144,
+            145
+          ],
+          [
+            146,
+            147
+          ],
+          [
+            149,
+            150
+          ],
+          [
+            155,
+            156
+          ],
+          [
+            158,
+            160
+          ],
+          [
+            163,
+            167
+          ],
+          [
+            178,
+            182
+          ],
+          [
+            183,
+            184
+          ],
+          [
+            191,
+            195
+          ],
+          [
+            199,
+            202
+          ],
+          [
+            204,
+            221
+          ],
+          [
+            222,
+            274
+          ],
+          [
+            275,
+            289
+          ],
+          [
+            290,
+            292
+          ],
+          [
+            293,
+            307
+          ],
+          [
+            308,
+            368
+          ],
+          [
+            369,
+            391
+          ],
+          [
+            392,
+            412
+          ],
+          [
+            413,
+            417
+          ],
+          [
+            418,
+            438
+          ],
+          [
+            439,
+            441
+          ],
+          [
+            442,
+            444
+          ],
+          [
+            445,
+            450
+          ],
+          [
+            451,
+            479
+          ],
+          [
+            482,
+            486
+          ],
+          [
+            489,
+            491
+          ],
+          [
+            492,
+            505
+          ],
+          [
+            507,
+            512
+          ],
+          [
+            516,
+            539
+          ],
+          [
+            541,
+            546
+          ],
+          [
+            547,
+            576
+          ],
+          [
+            577,
+            584
+          ],
+          [
+            585,
+            587
+          ],
+          [
+            588,
+            589
+          ],
+          [
+            590,
+            592
+          ],
+          [
+            593,
+            594
+          ],
+          [
+            595,
+            608
+          ],
+          [
+            611,
+            638
+          ],
+          [
+            640,
+            641
+          ],
+          [
+            644,
+            668
+          ],
+          [
+            670,
+            681
+          ],
+          [
+            683,
+            703
+          ],
+          [
+            705,
+            714
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 2,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 25,
+            "symbol": "_vec_diff_fixed_1420",
+            "type": 20
+          },
+          {
+            "offset": 41,
+            "symbol": "_eng3_24870",
+            "type": 20
+          },
+          {
+            "offset": 163,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 178,
+            "symbol": "_g_focus",
+            "type": 6
+          },
+          {
+            "offset": 191,
+            "symbol": "_g_eng3_mode_41cb4",
+            "type": 6
+          },
+          {
+            "offset": 199,
+            "symbol": "_eng3_19200",
+            "type": 20
+          },
+          {
+            "offset": 204,
+            "symbol": "_g_eng3_3fb20",
+            "type": 6
+          },
+          {
+            "offset": 239,
+            "symbol": "_create_eng3_kind_actor",
+            "type": 20
+          },
+          {
+            "offset": 252,
+            "symbol": "_g_eng3_host_40bb4",
+            "type": 6
+          },
+          {
+            "offset": 274,
+            "symbol": "_play_sound",
+            "type": 20
+          },
+          {
+            "offset": 289,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 304,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 324,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 339,
+            "symbol": "_random_limit",
+            "type": 20
+          },
+          {
+            "offset": 372,
+            "symbol": "_create_eng3_middle_actor",
+            "type": 20
+          },
+          {
+            "offset": 391,
+            "symbol": "_g_eng3_middle_actions_40b98",
+            "type": 6
+          },
+          {
+            "offset": 405,
+            "symbol": "_eng3_01010",
+            "type": 20
+          },
+          {
+            "offset": 443,
+            "symbol": "_eng3_01010",
+            "type": 20
+          },
+          {
+            "offset": 494,
+            "symbol": "_eng3_01010",
+            "type": 20
+          },
+          {
+            "offset": 664,
+            "symbol": "_remove_actor",
+            "type": 20
+          },
+          {
+            "offset": 686,
+            "symbol": "_eng3_1b920",
+            "type": 20
+          },
+          {
+            "offset": 699,
+            "symbol": "_remove_actor",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          2,
+          163,
+          178,
+          191,
+          204,
+          255,
+          394
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-a0qg1p9y\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.06ca0.json"
+    },
+    {
+      "id": "eng3.071a0",
+      "source": "src/eng3/handlers_023a0.c",
+      "rva": "0x71a0",
+      "family": "scheduling",
+      "classes": {
+        "identical": 77,
+        "register only": 2,
+        "relocation-operand only": 12
+      },
+      "real_difference_count": 0,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "register only",
+        "native_offset": "0x14",
+        "compiled_offset": "0x12",
+        "native_instruction": "sar eax, 4",
+        "compiled_instruction": "sar ecx, 4",
+        "moved": true
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 256,
+        "compiled_size": 256,
+        "target_sha256": "6448ea49e114c2d7fa2ed7ad778e62992ac032fb95b939adbd1c61dadb513a5b",
+        "compiled_sha256": "4238e5a6bd7efd5ec28edcab91019a31259e030b0112b0bf8346e16a13b661ef",
+        "different_bytes": 43,
+        "mismatch_regions": [
+          [
+            2,
+            6
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            41,
+            45
+          ],
+          [
+            58,
+            62
+          ],
+          [
+            116,
+            117
+          ],
+          [
+            142,
+            143
+          ],
+          [
+            174,
+            175
+          ],
+          [
+            182,
+            186
+          ],
+          [
+            199,
+            203
+          ],
+          [
+            213,
+            217
+          ],
+          [
+            227,
+            231
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 2,
+            "symbol": "_g_eng3_camera_z_405e8",
+            "type": 6
+          },
+          {
+            "offset": 7,
+            "symbol": "_g_eng3_405b0",
+            "type": 6
+          },
+          {
+            "offset": 13,
+            "symbol": "_g_camera_y_70ca4",
+            "type": 6
+          },
+          {
+            "offset": 41,
+            "symbol": "_g_eng3_40580",
+            "type": 6
+          },
+          {
+            "offset": 58,
+            "symbol": "_g_eng3_center_y_40620",
+            "type": 6
+          },
+          {
+            "offset": 116,
+            "symbol": "_eng3_072a0",
+            "type": 20
+          },
+          {
+            "offset": 142,
+            "symbol": "_eng3_072a0",
+            "type": 20
+          },
+          {
+            "offset": 174,
+            "symbol": "_eng3_072a0",
+            "type": 20
+          },
+          {
+            "offset": 182,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          },
+          {
+            "offset": 199,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          },
+          {
+            "offset": 213,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          },
+          {
+            "offset": 227,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          2,
+          7,
+          13,
+          41,
+          58,
+          182,
+          199,
+          213,
+          227
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-a0qg1p9y\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/eng3.071a0.json"
+    },
+    {
+      "id": "ENG3:07ee0",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x7ee0",
+      "family": "extent",
+      "classes": {
+        "identical": 13,
+        "relocation-operand only": 1,
+        "unaligned": 8
+      },
+      "real_difference_count": 8,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "unaligned",
+        "native_offset": "0xf",
+        "compiled_offset": null,
+        "native_instruction": "shl ecx, 0x13",
+        "compiled_instruction": null,
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 48,
+        "compiled_size": 64,
+        "target_sha256": "b8fec4a28d18d5ba1b189a42a769cf1fdfd0d48d9c07f5cdbcc5a1e93c6d51ee",
+        "compiled_sha256": "55c2a2b118d9c72e1867f3047f139073f49668b03d8f54d8c6f024d3449a790b",
+        "different_bytes": 54,
+        "mismatch_regions": [
+          [
+            10,
+            64
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 54,
+            "symbol": "_eng3_07d10",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_07ee0.json"
+    },
+    {
+      "id": "ENG3:082d0",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x82d0",
+      "family": "real logic",
+      "classes": {
+        "different mnemonic/opcode": 5,
+        "identical": 21,
+        "register only": 7,
+        "relocation-operand only": 7,
+        "unaligned": 4
+      },
+      "real_difference_count": 9,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x15",
+        "compiled_offset": "0x15",
+        "native_instruction": "mov cl, byte ptr [0x1004078a]",
+        "compiled_instruction": "movsx ecx, byte ptr [0]",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 112,
+        "compiled_size": 112,
+        "target_sha256": "4942b4341b8d565b1f382ec1218c183547cbb799c65465fba60623454dd8edbe",
+        "compiled_sha256": "05f61001230f218d343c3e01a4ad3b44f23fc41afdd018ca8715f85149854305",
+        "different_bytes": 91,
+        "mismatch_regions": [
+          [
+            1,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            49,
+            103
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 1,
+            "symbol": "_g_eng3_cells_40584",
+            "type": 6
+          },
+          {
+            "offset": 14,
+            "symbol": "_title_0c330",
+            "type": 20
+          },
+          {
+            "offset": 24,
+            "symbol": "_g_eng3_cell_count_4078a",
+            "type": 6
+          },
+          {
+            "offset": 42,
+            "symbol": "_g_eng3_cells_40584",
+            "type": 6
+          },
+          {
+            "offset": 47,
+            "symbol": "_title_0c450",
+            "type": 20
+          },
+          {
+            "offset": 54,
+            "symbol": "_g_eng3_cell_count_4078a",
+            "type": 6
+          },
+          {
+            "offset": 69,
+            "symbol": "_g_eng3_cells_40584",
+            "type": 6
+          },
+          {
+            "offset": 81,
+            "symbol": "_g_eng3_cells_40584",
+            "type": 6
+          },
+          {
+            "offset": 93,
+            "symbol": "_g_eng3_cell_count_4078a",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          1,
+          23,
+          40,
+          51,
+          66,
+          78,
+          90
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_082d0.json"
+    },
+    {
+      "id": "ENG3:084b0",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x84b0",
+      "family": "reference-only",
+      "classes": {
+        "identical": 24,
+        "relocation-operand only": 2
+      },
+      "real_difference_count": 0,
+      "register_map_consistent": true,
+      "first_real_difference": null,
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 48,
+        "compiled_size": 48,
+        "target_sha256": "cfe676cee9860105f02fa87b21ddfea14026b5edf436e20c68f97829e1b414fe",
+        "compiled_sha256": "d9a4c356a175f1c13e8a74f4ae8c340b12ba24b42ff17fa152d973c41fb9ccc0",
+        "different_bytes": 2,
+        "mismatch_regions": [
+          [
+            16,
+            17
+          ],
+          [
+            26,
+            27
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 16,
+            "symbol": "_title_04a40",
+            "type": 20
+          },
+          {
+            "offset": 26,
+            "symbol": "_title_04a40",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_084b0.json"
+    },
+    {
+      "id": "ENG3:08540",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x8540",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 2,
+        "different mnemonic/opcode": 2,
+        "identical": 26,
+        "relocation-operand only": 5,
+        "unaligned": 3
+      },
+      "real_difference_count": 7,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "branch-target only",
+        "native_offset": "0xe",
+        "compiled_offset": "0xe",
+        "native_instruction": "jne 0x8597",
+        "compiled_instruction": "jne 0x59",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 96,
+        "compiled_size": 96,
+        "target_sha256": "dc890649e83f7addbaa2f31be36c34ac7f4088a043d3c1073bca842fb13703ba",
+        "compiled_sha256": "9f666d000c5c0012939fd2929f31c3908b71aed5febbaeef1a68590448fd6b18",
+        "different_bytes": 43,
+        "mismatch_regions": [
+          [
+            1,
+            5
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            53,
+            57
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            63,
+            91
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 1,
+            "symbol": "_g_engine_interface",
+            "type": 6
+          },
+          {
+            "offset": 27,
+            "symbol": "_g_eng3_resource_scan_index_3fa34",
+            "type": 6
+          },
+          {
+            "offset": 53,
+            "symbol": "_g_eng3_records_39548",
+            "type": 6
+          },
+          {
+            "offset": 70,
+            "symbol": "_g_eng3_resource_scan_index_3fa34",
+            "type": 6
+          },
+          {
+            "offset": 75,
+            "symbol": "_eng3_08610",
+            "type": 20
+          },
+          {
+            "offset": 85,
+            "symbol": "_g_eng3_resource_scan_index_3fa34",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          1,
+          27,
+          53,
+          66,
+          75
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_08540.json"
+    },
+    {
+      "id": "ENG3:085a0",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x85a0",
+      "family": "real logic",
+      "classes": {
+        "branch-target only": 1,
+        "different mnemonic/opcode": 4,
+        "identical": 28,
+        "register only": 3,
+        "relocation-operand only": 2,
+        "unaligned": 1
+      },
+      "real_difference_count": 6,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x8",
+        "compiled_offset": "0x8",
+        "native_instruction": "mov edi, 0x1003956c",
+        "compiled_instruction": "mov esi, 0x24",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 80,
+        "compiled_size": 80,
+        "target_sha256": "1a7898e4104c6414287e72b1a772346090255337dc03ffb9ae6cd027546435f7",
+        "compiled_sha256": "4f0d2f245394375202f4cc0aa1653c6dce1ee771331bda6d0a6db2f13d03f9c8",
+        "different_bytes": 33,
+        "mismatch_regions": [
+          [
+            8,
+            27
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            39,
+            41
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            56,
+            61
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 9,
+            "symbol": "_g_eng3_records_39548",
+            "type": 6
+          },
+          {
+            "offset": 24,
+            "symbol": "_title_04f00",
+            "type": 20
+          },
+          {
+            "offset": 39,
+            "symbol": "_title_04f00",
+            "type": 20
+          },
+          {
+            "offset": 57,
+            "symbol": "_g_eng3_records_39548",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          9,
+          57
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_085a0.json"
+    },
+    {
+      "id": "ENG3:089e0",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x89e0",
+      "family": "extent",
+      "classes": {
+        "branch-target only": 2,
+        "identical": 31,
+        "register only": 2,
+        "relocation-operand only": 4,
+        "unaligned": 39
+      },
+      "real_difference_count": 41,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "unaligned",
+        "native_offset": "0x1b",
+        "compiled_offset": null,
+        "native_instruction": "je 0x8a26",
+        "compiled_instruction": null,
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 160,
+        "compiled_size": 96,
+        "target_sha256": "3b77b50627066a0d0dc77dcb24656426d7efa9334b73e6e138abcefb846ec8c7",
+        "compiled_sha256": "bd7a05c600c714bc64ca78827568534f820b5a6fb43ba7ff5ec65acfd1f22e7c",
+        "different_bytes": 139,
+        "mismatch_regions": [
+          [
+            15,
+            19
+          ],
+          [
+            24,
+            31
+          ],
+          [
+            32,
+            160
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 15,
+            "symbol": "_g_eng3_records_39548",
+            "type": 6
+          },
+          {
+            "offset": 28,
+            "symbol": "_eng3_list_contains",
+            "type": 20
+          },
+          {
+            "offset": 42,
+            "symbol": "_eng3_list_contains",
+            "type": 20
+          },
+          {
+            "offset": 55,
+            "symbol": "_title_04ea0",
+            "type": 20
+          },
+          {
+            "offset": 68,
+            "symbol": "_g_eng3_records_39548",
+            "type": 6
+          },
+          {
+            "offset": 75,
+            "symbol": "_eng3_085a0",
+            "type": 20
+          }
+        ],
+        "target_relocations": [
+          15,
+          129
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_089e0.json"
+    },
+    {
+      "id": "ENG3:08a80",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "rva": "0x8a80",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 19,
+        "identical": 6,
+        "register only": 7,
+        "unaligned": 35
+      },
+      "real_difference_count": 54,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x2",
+        "compiled_offset": "0x2",
+        "native_instruction": "push esi",
+        "compiled_instruction": "xor edi, edi",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 160,
+        "compiled_size": 112,
+        "target_sha256": "7ab6d0baf6ac43e8603bed8fea0fc40004aa6740644faf2138efe5afa91476a7",
+        "compiled_sha256": "341f209985dbb8a072541afdf9d8b19fd03e4c9fefaf56e37cbffbda1fe50141",
+        "different_bytes": 157,
+        "mismatch_regions": [
+          [
+            0,
+            24
+          ],
+          [
+            26,
+            102
+          ],
+          [
+            103,
+            160
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 7,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          },
+          {
+            "offset": 68,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          },
+          {
+            "offset": 82,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          },
+          {
+            "offset": 88,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          },
+          {
+            "offset": 94,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          },
+          {
+            "offset": 100,
+            "symbol": "_g_eng3_sprite_cells_42560",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          5,
+          132,
+          139,
+          146,
+          153
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-3alzoxm_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_08a80.json"
+    },
+    {
+      "id": "ENG3:0a700",
+      "source": "src/eng3/frame_buffer_setup_0a700.c",
+      "rva": "0xa700",
+      "family": "reference-only",
+      "classes": {
+        "identical": 20,
+        "relocation-operand only": 10
+      },
+      "real_difference_count": 0,
+      "register_map_consistent": true,
+      "first_real_difference": null,
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 96,
+        "compiled_size": 96,
+        "target_sha256": "63065209df40722940b9c4a7c9962ddc0076fa0916d87fd68702217411a56555",
+        "compiled_sha256": "dd56ee305891835a6c04451c73b3f286028a921820b68c5d566af969f4b19ab5",
+        "different_bytes": 39,
+        "mismatch_regions": [
+          [
+            1,
+            5
+          ],
+          [
+            17,
+            20
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            41,
+            45
+          ],
+          [
+            50,
+            54
+          ],
+          [
+            59,
+            63
+          ],
+          [
+            70,
+            74
+          ],
+          [
+            77,
+            81
+          ],
+          [
+            83,
+            87
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 1,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          },
+          {
+            "offset": 17,
+            "symbol": "_title_0c690",
+            "type": 20
+          },
+          {
+            "offset": 23,
+            "symbol": "_g_eng3_frame_41448",
+            "type": 6
+          },
+          {
+            "offset": 28,
+            "symbol": "_g_eng3_frame_4144c",
+            "type": 6
+          },
+          {
+            "offset": 41,
+            "symbol": "_g_engine_interface",
+            "type": 6
+          },
+          {
+            "offset": 50,
+            "symbol": "_g_eng3_prims_405c4",
+            "type": 6
+          },
+          {
+            "offset": 59,
+            "symbol": "_g_eng3_levels_39870",
+            "type": 6
+          },
+          {
+            "offset": 70,
+            "symbol": "_g_eng3_prim_43164",
+            "type": 6
+          },
+          {
+            "offset": 77,
+            "symbol": "_g_eng3_prims_405c4",
+            "type": 6
+          },
+          {
+            "offset": 83,
+            "symbol": "_g_eng3_prim_43164",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          1,
+          23,
+          28,
+          41,
+          50,
+          59,
+          70,
+          77,
+          83
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-drcvq4e_\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_0a700.json"
+    },
+    {
+      "id": "ENG3:1c9f0",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "rva": "0x1c9f0",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 10,
+        "identical": 54,
+        "immediate only": 4,
+        "register only": 5,
+        "relocation-operand only": 8,
+        "stack-offset only": 2,
+        "unaligned": 21
+      },
+      "real_difference_count": 35,
+      "register_map_consistent": true,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x18",
+        "compiled_offset": "0x21",
+        "native_instruction": "je 0x1caf2",
+        "compiled_instruction": "jne 0x28",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 272,
+        "compiled_size": 304,
+        "target_sha256": "78e38cd0276768a48e6f85efc9916a385a7e0c642596506be2f15584a2957bf3",
+        "compiled_sha256": "99849ac6de8e3771494f03c0e041b234e51d8f5448381e638dfee36a0a879354",
+        "different_bytes": 294,
+        "mismatch_regions": [
+          [
+            1,
+            16
+          ],
+          [
+            17,
+            59
+          ],
+          [
+            60,
+            98
+          ],
+          [
+            101,
+            198
+          ],
+          [
+            199,
+            200
+          ],
+          [
+            202,
+            258
+          ],
+          [
+            259,
+            304
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 22,
+            "symbol": "_title_08900",
+            "type": 20
+          },
+          {
+            "offset": 42,
+            "symbol": "_title_08cd0",
+            "type": 20
+          },
+          {
+            "offset": 151,
+            "symbol": "_g_2bf40",
+            "type": 6
+          },
+          {
+            "offset": 176,
+            "symbol": "_g_2bf40",
+            "type": 6
+          },
+          {
+            "offset": 200,
+            "symbol": "_g_2bf40",
+            "type": 6
+          },
+          {
+            "offset": 228,
+            "symbol": "_g_2bf40",
+            "type": 6
+          },
+          {
+            "offset": 261,
+            "symbol": "_g_kind_info",
+            "type": 6
+          },
+          {
+            "offset": 275,
+            "symbol": "_g_eng3_game_40b8c",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          136,
+          163,
+          183,
+          207,
+          234,
+          248
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-88b0anjo\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_1c9f0.json"
+    },
+    {
+      "id": "ENG3:1d050",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "rva": "0x1d050",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 11,
+        "identical": 29,
+        "register only": 12,
+        "relocation-operand only": 4,
+        "stack-offset only": 2,
+        "unaligned": 21
+      },
+      "real_difference_count": 32,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x18",
+        "compiled_offset": "0x21",
+        "native_instruction": "je 0x1d10a",
+        "compiled_instruction": "jne 0x28",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 192,
+        "compiled_size": 224,
+        "target_sha256": "516ee166cc5ce0a19e5f2ccf3f803bc9f31a4af3d1a12f23b67e4febccc99c8c",
+        "compiled_sha256": "da1e356f162f8c61361367a81d470d1351159d98835726cca7dfe233e58f36a7",
+        "different_bytes": 218,
+        "mismatch_regions": [
+          [
+            1,
+            16
+          ],
+          [
+            17,
+            59
+          ],
+          [
+            60,
+            141
+          ],
+          [
+            143,
+            179
+          ],
+          [
+            180,
+            224
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 22,
+            "symbol": "_title_08d80",
+            "type": 20
+          },
+          {
+            "offset": 42,
+            "symbol": "_reset_eng3_middle_actor",
+            "type": 20
+          },
+          {
+            "offset": 151,
+            "symbol": "_g_kind_info",
+            "type": 6
+          },
+          {
+            "offset": 173,
+            "symbol": "_g_2bf48",
+            "type": 6
+          },
+          {
+            "offset": 186,
+            "symbol": "_g_2bf48",
+            "type": 6
+          },
+          {
+            "offset": 198,
+            "symbol": "_g_eng3_middle_actions_40b98",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          134,
+          149,
+          165,
+          176
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-88b0anjo\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_1d050.json"
+    },
+    {
+      "id": "ENG3:1d570",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "rva": "0x1d570",
+      "family": "extent",
+      "classes": {
+        "different mnemonic/opcode": 4,
+        "identical": 34,
+        "register only": 9,
+        "relocation-operand only": 4,
+        "stack-offset only": 2,
+        "unaligned": 13
+      },
+      "real_difference_count": 17,
+      "register_map_consistent": false,
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x18",
+        "compiled_offset": "0x21",
+        "native_instruction": "je 0x1d5ed",
+        "compiled_instruction": "jne 0x28",
+        "moved": false
+      },
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 144,
+        "compiled_size": 160,
+        "target_sha256": "5e48691a3c174ff069c0d0019bc34cd69f3b923a7668b9d91f280f71eadbc321",
+        "compiled_sha256": "f15b7015761d380a2fcf1f200c978d81b5df29df278fdda26583cecb01bc0bd4",
+        "different_bytes": 158,
+        "mismatch_regions": [
+          [
+            1,
+            16
+          ],
+          [
+            17,
+            160
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 22,
+            "symbol": "_title_091a0",
+            "type": 20
+          },
+          {
+            "offset": 42,
+            "symbol": "_initialize_alternate_actor",
+            "type": 20
+          },
+          {
+            "offset": 86,
+            "symbol": "_g_kind_info",
+            "type": 6
+          },
+          {
+            "offset": 101,
+            "symbol": "_g_2bf5c",
+            "type": 6
+          },
+          {
+            "offset": 122,
+            "symbol": "_g_2bf5c",
+            "type": 6
+          },
+          {
+            "offset": 134,
+            "symbol": "_g_eng3_host_40bb4",
+            "type": 6
+          }
+        ],
+        "target_relocations": [
+          72,
+          86,
+          103,
+          115
+        ],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-88b0anjo\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_1d570.json"
+    },
+    {
+      "id": "ENG3:1db50",
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "rva": "0x1db50",
+      "family": "reference-only",
+      "classes": {
+        "identical": 20,
+        "relocation-operand only": 2
+      },
+      "real_difference_count": 0,
+      "register_map_consistent": true,
+      "first_real_difference": null,
+      "strict_compare": {
+        "exact": false,
+        "scope": "complete relocation-free function COFF contribution",
+        "target_size": 48,
+        "compiled_size": 48,
+        "target_sha256": "e20dba10a2161d38c048699db22c9783140e817316ffe39a072f06fa197acf43",
+        "compiled_sha256": "10dde2e7557f7f9d6e06dc802677e22ca2b5ce359c620f295c712e98f9837e67",
+        "different_bytes": 8,
+        "mismatch_regions": [
+          [
+            16,
+            20
+          ],
+          [
+            31,
+            35
+          ]
+        ],
+        "relocations": [
+          {
+            "offset": 16,
+            "symbol": "_title_04ea0",
+            "type": 20
+          },
+          {
+            "offset": 31,
+            "symbol": "_title_04b50",
+            "type": 20
+          }
+        ],
+        "target_relocations": [],
+        "object": "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\build\\match\\compile-88b0anjo\\candidate.obj"
+      },
+      "evidence": "work/pk24/diagnostics/ENG3_1db50.json"
+    }
+  ],
+  "limitations": "Five finite VC5/modern domains; 23 provisional and two attribution blockers remain. One selected declaration type is repaired at the cluster alias boundary; remaining per-TU actor views are not globally unified.",
+  "finite_fixtures_sha256": {
+    "kind_dispatch-modern-msvc.json": "fc34fe4bf2bf3f4248303b7c672f408c7ff28313fb5194866af3d4979cb02a68",
+    "kind_dispatch-vc5.json": "439d305f9327d5e5660a9f303e3bc2e454c180de474364ff92d32792b4db2f8f",
+    "kind_dispatch.json": "63dd919723ee5d02999c1b78f8248b6eeb58e66047355a79891e402b46710a19",
+    "native_small-modern-msvc.json": "5433495cfcb9c5efc9b8afb2c07a7586783cfa1dd81bb756cc71bdc163efe1e6",
+    "native_small-vc5.json": "f13090a6a87f3584f0f46dc86897776174ee6070e868d2749b195c61ecbd1d27",
+    "native_small.json": "16727e6c2bae28ded405a4f0b0466477535cf796ea2125afff0be97957724fd0",
+    "nearest-modern-msvc.json": "86282d97b96d68f8c9b65f59fca3ff29df9db71266be6fc18453c8ededadbdbb",
+    "nearest-vc5.json": "45ba7b148b4c8178602e88342b6b244d11d78b324ffbbc094012a49b350d5e62",
+    "nearest.json": "1f9492e1e7517b2d5b47225bcce599754049048456d7c806a53868661298f3b0"
+  },
+  "owner_header_revision": "evidence/pk24_owner_header_review_2026_12_04.json"
+}

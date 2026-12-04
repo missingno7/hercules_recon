@@ -48,7 +48,18 @@ typedef struct ClusterGroup {
 } ClusterGroup;
 typedef struct ClusterState { long state,index; ClusterActor *target; } ClusterState;
 typedef struct ClusterCallbacks { void (*slot[160])(ClusterActor *); } ClusterCallbacks;
+/* The selected name is the normal-pool pointer cell at RVA 0x72860.
+ * actor_region.h declares that cell as Actor *. Keep ClusterActor as a
+ * consumer view: its indexed reads have the native 0x134 stride. The
+ * unselected spelling below remains the recorded historical reference name. */
+#ifdef g_frame_owner_72860
+struct Actor;
+extern struct Actor *g_normal_actor_pool;
+#undef g_frame_owner_72860
+#define g_frame_owner_72860 ((ClusterActor *)g_normal_actor_pool)
+#else
 extern ClusterActor *g_frame_owner_72860;
+#endif
 extern ClusterActor *g_cluster_actor_6fe3c,*g_cluster_origin_6fe24;
 extern ClusterGroup g_cluster_groups_6fd00[];
 extern ClusterState g_cluster_left_6fdf0,g_cluster_right_6fdfc;

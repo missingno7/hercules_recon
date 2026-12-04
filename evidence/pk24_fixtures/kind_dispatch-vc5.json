@@ -1,0 +1,7872 @@
+{
+ "schema": 1,
+ "kind": "bounded_function_differential",
+ "family": "pk24_kind_dispatch",
+ "selector": "pk24_kind_dispatch",
+ "scope": "Finite bit-11 branch, low-byte argument and irrelevant high-bit variants; ordered callback transcript and ABI.",
+ "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+ "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+ "provenance": {
+  "head": "cda91116d2c1a2ecfb1a0274587a2732800a8502",
+  "recovery_sha256": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+  "fixture_sha256": "63dd919723ee5d02999c1b78f8248b6eeb58e66047355a79891e402b46710a19",
+  "harness_sha256": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+  "target": "assets/pc/HERCULES/ENG3.DLL",
+  "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "toolchain": "msvc5_rtm",
+  "emulator": {
+   "engine": "Unicorn CPU emulator",
+   "unicorn_version": "2.1.4",
+   "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+   "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+   "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+   "dependency_origin": {
+    "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+    "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+    "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+   }
+  },
+  "python": "3.11.9",
+  "source_sha256": {
+   "src/eng3/forest_record_actions_1c9f0.c": "29cfc0f2ff435a0a294f0bb7ad52b8b447e171f7e4e9a5d90819b6d92dd4594e",
+   "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9"
+  },
+  "support_sha256": {
+   "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+   "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+   "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+   "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+   "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+   "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+  },
+  "input_sha256": {
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\recovery.json": "af044124418a1bacfc7b429018adf39f69c31d6bc4be43266414f754330dc167",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\work\\pk24\\fixtures\\kind_dispatch.json": "63dd919723ee5d02999c1b78f8248b6eeb58e66047355a79891e402b46710a19",
+   "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\scripts\\differential.py": "e52edcc4b5a49bb26ce702af5fba54db6bf8e32252e4b6f09cf12bafa228b398",
+   "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+   "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\src\\eng3\\forest_record_actions_1c9f0.c": "29cfc0f2ff435a0a294f0bb7ad52b8b447e171f7e4e9a5d90819b6d92dd4594e",
+   "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9"
+  }
+ },
+ "builds": [
+  {
+   "source": "src/eng3/forest_record_actions_1c9f0.c",
+   "compiled_source": "src/eng3/forest_record_actions_1c9f0.c",
+   "source_sha256": "29cfc0f2ff435a0a294f0bb7ad52b8b447e171f7e4e9a5d90819b6d92dd4594e",
+   "compiler": "vc5",
+   "command": [
+    "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+    "/nologo",
+    "/c",
+    "/Gy",
+    "/O2",
+    "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\src\\eng3",
+    "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\work\\pk24\\fixture-builds\\kind_dispatch-vc5\\unit-0.obj",
+    "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\src\\eng3\\forest_record_actions_1c9f0.c"
+   ],
+   "flags": [
+    "/O2",
+    "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk24\\wt\\src\\eng3"
+   ],
+   "object_sha256": "ce65dccb23b703308b1a73dd459cb6c3d1f1c6174a04413b60fb10fd802517a6"
+  }
+ ],
+ "compiler_calls": 1,
+ "compiler_readonly": {},
+ "compiler_blocked_sections": [],
+ "compiler_clones": {},
+ "compiler_unbound_externals": {},
+ "compiler_mapped_code": {},
+ "functions": [
+  {
+   "id": "ENG3:1db50",
+   "status": "RECONSTRUCTED",
+   "rva": "0x1db50",
+   "size": 48,
+   "source": "src/eng3/forest_record_actions_1c9f0.c",
+   "symbol": "_eng3_1db50",
+   "flags": [
+    "/O2"
+   ],
+   "native_extent_sha256": "e20dba10a2161d38c048699db22c9783140e817316ffe39a072f06fa197acf43",
+   "candidate_va": 1879048192,
+   "candidate_size": 48,
+   "candidate_sha256": "a0f3cd9d0c5b3190af8473dc292f9d86e260cc71ada1bebe7807c5d25a24839b"
+  }
+ ],
+ "regions": {},
+ "entry_defaults": {
+  "registers": {
+   "ebx": 305419896,
+   "esi": 591751049,
+   "edi": 878082202,
+   "ebp": 1164413355,
+   "eax": 0,
+   "ecx": 0,
+   "edx": 0,
+   "eflags": 514
+  },
+  "stack_va": 1644167168,
+  "stack_size": 65536,
+  "esp": 1644199936,
+  "return_sentinel": 1644228608,
+  "stack_fill": 0
+ },
+ "bindings": {
+  "_title_04ea0": 268470592,
+  "_title_04b50": 268469744
+ },
+ "stubs": {
+  "release": {
+   "rva": "0x8940",
+   "symbols": [
+    "_title_04ea0"
+   ],
+   "args": [
+    "u32"
+   ],
+   "observe": [],
+   "observe_sha256": true,
+   "default": {
+    "eax": 0,
+    "ecx": 2271560481,
+    "edx": 2882400001
+   },
+   "resolved_va": 268470592
+  },
+  "load": {
+   "rva": "0x85f0",
+   "symbols": [
+    "_title_04b50"
+   ],
+   "args": [
+    "u32"
+   ],
+   "observe": [],
+   "observe_sha256": true,
+   "default": {
+    "eax": 0,
+    "ecx": 2271560481,
+    "edx": 2882400001
+   },
+   "resolved_va": 268469744
+  }
+ },
+ "trace_helpers": {},
+ "constants": {},
+ "random_cases": [],
+ "instruction_limit": 50000,
+ "observation_budget_bytes_per_side": 4194304,
+ "cases_run": 76,
+ "passed": 76,
+ "first_divergence": null,
+ "cases": [
+  {
+   "case": "kind-0",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-0",
+    "entry": "ENG3:1db50",
+    "args": [
+     0
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    0
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-1",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-1",
+    "entry": "ENG3:1db50",
+    "args": [
+     1
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-2",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-2",
+    "entry": "ENG3:1db50",
+    "args": [
+     255
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    255
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-3",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-3",
+    "entry": "ENG3:1db50",
+    "args": [
+     256
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    256
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-4",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-4",
+    "entry": "ENG3:1db50",
+    "args": [
+     2047
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2047
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-5",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-5",
+    "entry": "ENG3:1db50",
+    "args": [
+     2048
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2048
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-6",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-6",
+    "entry": "ENG3:1db50",
+    "args": [
+     2049
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2049
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-7",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-7",
+    "entry": "ENG3:1db50",
+    "args": [
+     2303
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2303
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-8",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-8",
+    "entry": "ENG3:1db50",
+    "args": [
+     4095
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4095
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-9",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-9",
+    "entry": "ENG3:1db50",
+    "args": [
+     65535
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    65535
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-10",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-10",
+    "entry": "ENG3:1db50",
+    "args": [
+     2147483648
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2147483648
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       0
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-11",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-11",
+    "entry": "ENG3:1db50",
+    "args": [
+     4294967295
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4294967295
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-12",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-12",
+    "entry": "ENG3:1db50",
+    "args": [
+     4081506508
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4081506508
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       204
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       204
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-13",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-13",
+    "entry": "ENG3:1db50",
+    "args": [
+     3043171909
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3043171909
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       69
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       69
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-14",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-14",
+    "entry": "ENG3:1db50",
+    "args": [
+     3651195367
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3651195367
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       231
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       231
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-15",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-15",
+    "entry": "ENG3:1db50",
+    "args": [
+     191153217
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    191153217
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       65
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       65
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-16",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-16",
+    "entry": "ENG3:1db50",
+    "args": [
+     3696729831
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3696729831
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       231
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       231
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-17",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-17",
+    "entry": "ENG3:1db50",
+    "args": [
+     3915364026
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3915364026
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       186
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       186
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-18",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-18",
+    "entry": "ENG3:1db50",
+    "args": [
+     2388144908
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2388144908
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       12
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       12
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-19",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-19",
+    "entry": "ENG3:1db50",
+    "args": [
+     1675877432
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1675877432
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       56
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       56
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-20",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-20",
+    "entry": "ENG3:1db50",
+    "args": [
+     827628227
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    827628227
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       195
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       195
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-21",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-21",
+    "entry": "ENG3:1db50",
+    "args": [
+     707643030
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    707643030
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       150
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       150
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-22",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-22",
+    "entry": "ENG3:1db50",
+    "args": [
+     3916773708
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3916773708
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       76
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       76
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-23",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-23",
+    "entry": "ENG3:1db50",
+    "args": [
+     1926552505
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1926552505
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       185
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       185
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-24",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-24",
+    "entry": "ENG3:1db50",
+    "args": [
+     2882930167
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2882930167
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       247
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       247
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-25",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-25",
+    "entry": "ENG3:1db50",
+    "args": [
+     3551212440
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3551212440
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       152
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       152
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-26",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-26",
+    "entry": "ENG3:1db50",
+    "args": [
+     94126654
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    94126654
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       62
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       62
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-27",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-27",
+    "entry": "ENG3:1db50",
+    "args": [
+     3757644569
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3757644569
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       25
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       25
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-28",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-28",
+    "entry": "ENG3:1db50",
+    "args": [
+     302366785
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    302366785
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       65
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       65
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-29",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-29",
+    "entry": "ENG3:1db50",
+    "args": [
+     2663776753
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2663776753
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       241
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       241
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-30",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-30",
+    "entry": "ENG3:1db50",
+    "args": [
+     1838170346
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1838170346
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       234
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       234
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-31",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-31",
+    "entry": "ENG3:1db50",
+    "args": [
+     3964026428
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3964026428
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       60
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       60
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-32",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-32",
+    "entry": "ENG3:1db50",
+    "args": [
+     60263877
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    60263877
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       197
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       197
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-33",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-33",
+    "entry": "ENG3:1db50",
+    "args": [
+     1873293609
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1873293609
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       41
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       41
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-34",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-34",
+    "entry": "ENG3:1db50",
+    "args": [
+     1216744544
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1216744544
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       96
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       96
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-35",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-35",
+    "entry": "ENG3:1db50",
+    "args": [
+     1026259441
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1026259441
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       241
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       241
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-36",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-36",
+    "entry": "ENG3:1db50",
+    "args": [
+     971073732
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    971073732
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       196
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       196
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-37",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-37",
+    "entry": "ENG3:1db50",
+    "args": [
+     4043632169
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4043632169
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       41
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       41
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-38",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-38",
+    "entry": "ENG3:1db50",
+    "args": [
+     180721935
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    180721935
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       15
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       15
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-39",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-39",
+    "entry": "ENG3:1db50",
+    "args": [
+     3610798099
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3610798099
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       19
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       19
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-40",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-40",
+    "entry": "ENG3:1db50",
+    "args": [
+     1440009570
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1440009570
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       98
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       98
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-41",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-41",
+    "entry": "ENG3:1db50",
+    "args": [
+     3263952217
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3263952217
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       89
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       89
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-42",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-42",
+    "entry": "ENG3:1db50",
+    "args": [
+     3898905290
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3898905290
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       202
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       202
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-43",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-43",
+    "entry": "ENG3:1db50",
+    "args": [
+     2928405721
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2928405721
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       217
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       217
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-44",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-44",
+    "entry": "ENG3:1db50",
+    "args": [
+     583239945
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    583239945
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       9
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       9
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-45",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-45",
+    "entry": "ENG3:1db50",
+    "args": [
+     3351687325
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3351687325
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       157
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       157
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-46",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-46",
+    "entry": "ENG3:1db50",
+    "args": [
+     3991250674
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3991250674
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       242
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       242
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-47",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-47",
+    "entry": "ENG3:1db50",
+    "args": [
+     3641247253
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3641247253
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       21
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       21
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-48",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-48",
+    "entry": "ENG3:1db50",
+    "args": [
+     3094804050
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3094804050
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       82
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       82
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-49",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-49",
+    "entry": "ENG3:1db50",
+    "args": [
+     1587980651
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1587980651
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       107
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       107
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-50",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-50",
+    "entry": "ENG3:1db50",
+    "args": [
+     2640781396
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2640781396
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       84
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       84
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-51",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-51",
+    "entry": "ENG3:1db50",
+    "args": [
+     1631777766
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1631777766
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       230
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       230
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-52",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-52",
+    "entry": "ENG3:1db50",
+    "args": [
+     1168826113
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1168826113
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       1
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-53",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-53",
+    "entry": "ENG3:1db50",
+    "args": [
+     3179558398
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3179558398
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       254
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       254
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-54",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-54",
+    "entry": "ENG3:1db50",
+    "args": [
+     563494193
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    563494193
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       49
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       49
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-55",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-55",
+    "entry": "ENG3:1db50",
+    "args": [
+     4224153866
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4224153866
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       10
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       10
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-56",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-56",
+    "entry": "ENG3:1db50",
+    "args": [
+     2032227839
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2032227839
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       255
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-57",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-57",
+    "entry": "ENG3:1db50",
+    "args": [
+     4261629726
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    4261629726
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       30
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       30
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-58",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-58",
+    "entry": "ENG3:1db50",
+    "args": [
+     32029170
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    32029170
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       242
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       242
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-59",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-59",
+    "entry": "ENG3:1db50",
+    "args": [
+     803198330
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    803198330
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       122
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       122
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-60",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-60",
+    "entry": "ENG3:1db50",
+    "args": [
+     3400245826
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3400245826
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       66
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       66
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-61",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-61",
+    "entry": "ENG3:1db50",
+    "args": [
+     1386999259
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1386999259
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       219
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       219
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-62",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-62",
+    "entry": "ENG3:1db50",
+    "args": [
+     438052131
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    438052131
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       35
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       35
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-63",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-63",
+    "entry": "ENG3:1db50",
+    "args": [
+     3523197768
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3523197768
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       72
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       72
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-64",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-64",
+    "entry": "ENG3:1db50",
+    "args": [
+     545920076
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    545920076
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       76
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       76
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-65",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-65",
+    "entry": "ENG3:1db50",
+    "args": [
+     2110615376
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2110615376
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       80
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       80
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-66",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-66",
+    "entry": "ENG3:1db50",
+    "args": [
+     2749970035
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2749970035
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       115
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       115
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-67",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-67",
+    "entry": "ENG3:1db50",
+    "args": [
+     2292100846
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2292100846
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       238
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       238
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-68",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-68",
+    "entry": "ENG3:1db50",
+    "args": [
+     173273801
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    173273801
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       201
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "load",
+      "stubbed": true,
+      "arguments": [
+       201
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-69",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-69",
+    "entry": "ENG3:1db50",
+    "args": [
+     2184686971
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    2184686971
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       123
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       123
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-70",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-70",
+    "entry": "ENG3:1db50",
+    "args": [
+     3248937160
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3248937160
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       200
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       200
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-71",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-71",
+    "entry": "ENG3:1db50",
+    "args": [
+     1394691197
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1394691197
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       125
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       125
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-72",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-72",
+    "entry": "ENG3:1db50",
+    "args": [
+     1451011192
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    1451011192
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       120
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       120
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-73",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-73",
+    "entry": "ENG3:1db50",
+    "args": [
+     490065801
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    490065801
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       137
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       137
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-74",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-74",
+    "entry": "ENG3:1db50",
+    "args": [
+     265522564
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    265522564
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       132
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       132
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  },
+  {
+   "case": "kind-75",
+   "entry": "ENG3:1db50",
+   "inputs": {
+    "name": "kind-75",
+    "entry": "ENG3:1db50",
+    "args": [
+     3698183022
+    ],
+    "returns": []
+   },
+   "resolved_variables": {},
+   "stack_args": [
+    3698183022
+   ],
+   "entry_registers": {
+    "ebx": 305419896,
+    "esi": 591751049,
+    "edi": 878082202,
+    "ebp": 1164413355,
+    "eax": 0,
+    "ecx": 0,
+    "edx": 0,
+    "eflags": 514
+   },
+   "initial_sha256": {},
+   "original": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       110
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "candidate": {
+    "outcome": {
+     "kind": "returned"
+    },
+    "abi": {
+     "esp_delta": 4,
+     "nonvolatile": {
+      "ebx": 305419896,
+      "esi": 591751049,
+      "edi": 878082202,
+      "ebp": 1164413355
+     }
+    },
+    "returns": {},
+    "calls": [
+     {
+      "callee": "release",
+      "stubbed": true,
+      "arguments": [
+       110
+      ],
+      "before": {},
+      "writes": [],
+      "register_outputs": {
+       "eax": 0,
+       "ecx": 2271560481,
+       "edx": 2882400001
+      },
+      "after": {},
+      "response_index": "default"
+     }
+    ],
+    "state_transitions": [],
+    "compiler_checks": [],
+    "scratch_addresses": []
+   },
+   "first_divergence": null,
+   "memory": {}
+  }
+ ],
+ "diagnostic_config_projection": {
+  "path": "work\\pk24\\config_diagnostic_rows.json",
+  "sha256": "937f6d2e2c91de7a0bdda75dde2088d8067c69cd595e6efbb12428cea2cadf17",
+  "ids": [
+   "ENG1:20d30",
+   "ENG1:21f60",
+   "ENG1:22440",
+   "ENG1:2aea0",
+   "ENG1:33420",
+   "ENG3:07ee0",
+   "ENG3:082d0",
+   "ENG3:084b0",
+   "ENG3:08540",
+   "ENG3:085a0",
+   "ENG3:089e0",
+   "ENG3:08a80",
+   "ENG3:0a700",
+   "ENG3:1c9f0",
+   "ENG3:1d050",
+   "ENG3:1d570",
+   "ENG3:1db50"
+  ],
+  "authority": "Read-only config provider projection; recovery.json acceptance unchanged."
+ }
+}
