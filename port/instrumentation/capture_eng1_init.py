@@ -432,6 +432,8 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False)
                "--eng1-training-ticks", str(ticks)]
     if level == 1 and not password:
         command.append("--eng1-training-idle")
+    elif password and 100 <= level <= 103:
+        command.extend(["--eng1-password-level", str(level)])
     else:
         command.extend(["--eng3-password-idle" if level in (2, 8, 10) else "--eng1-password-idle", str(level)])
     with tempfile.TemporaryDirectory(prefix=profile.name + "-", dir=profile.parent) as isolated_profile:
@@ -457,6 +459,10 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False)
     endpoint = next((r["smoke_title_endpoint"] for r in records if "smoke_title_endpoint" in r), None)
     if endpoint:
         stop = {"kind": "title_endpoint", **endpoint}
+    if password and 100 <= level <= 103:
+        if (endpoint is None or endpoint.get("phase") != 0xe6 or endpoint.get("module") != "title" or
+                endpoint.get("engine_ticks") != 0 or selections):
+            raise ValueError(f"password{level} did not reach TITLE phase 0xe6 without selecting an engine")
     frames = [{"boundary": r["frame_boundary"], "ordinal": r["ordinal"],
                "sha256": hashlib.sha256(bytes.fromhex(r["indexed"]) + bytes.fromhex(r["palette_rgb"])).hexdigest()}
               for r in records if "frame_boundary" in r and "indexed" in r]
@@ -478,7 +484,7 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
-    for level, password in [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12)]:
+    for level, password in [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 100, 101, 102, 103)]:
         directory = output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
         directory.mkdir(exist_ok=True)
         runs = []

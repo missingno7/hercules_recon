@@ -1140,6 +1140,16 @@ void __cdecl native_scheduled_dispatch(void)
             dispatch_complete = true;
         }
     }
+    if (!engine_active && title_password_level >= 100 && title_password_level <= 103) {
+        long phase = probe_title_start_phase();
+        /* TITLE 0x164b0 sends special password results 100-103 through its
+         * non-level case to phase 0xe6; no engine module is selected. */
+        if (phase == 0xe6) {
+            printf("{\"smoke_title_endpoint\":{\"password_level\":%d,\"phase\":%ld,\"engine_ticks\":0,\"module\":\"title\"}}\n",
+                   title_password_level, phase);
+            dispatch_complete = true;
+        }
+    }
     if (smoke_title_pending) {
         printf("{\"smoke_title_reentry\":{\"title_entry\":%lu,\"after_engine_entry\":%lu,\"dispatch\":%lu}}\n",
                smoke_title_entries, smoke_entries, step);
@@ -1318,7 +1328,11 @@ int main(int argc, char **argv)
         } else if (strcmp(argv[arg], "--eng1-password-level") == 0 && arg + 1 < argc) {
             char *end;
             long level = strtol(argv[++arg], &end, 10);
-            if (*end || level < 2 || level > 11 || level == 4)
+            if (*end || !((level >= 2 && level <= 11 && level != 4)
+#ifdef HERCULES_GAME_SMOKE
+                          || (level >= 100 && level <= 103)
+#endif
+                          ))
                 stop_host("TITLE password level", "expected a supported password result", 1);
             title_password_level = (int)level;
         } else if (strcmp(argv[arg], "--eng1-training-ticks") == 0 && arg + 1 < argc) {
@@ -1353,7 +1367,8 @@ int main(int argc, char **argv)
     if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
         stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
-        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle && !eng1_password_idle))
+        ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle && !eng1_password_idle &&
+         !(title_password_level >= 100 && title_password_level <= 103)))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
     if (eng1_password_idle && (
 #ifndef HERCULES_GAME_SMOKE
