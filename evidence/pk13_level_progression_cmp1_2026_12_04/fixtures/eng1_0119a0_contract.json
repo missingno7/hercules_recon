@@ -1,0 +1,106 @@
+{
+  "family": "pk13_level_unit_0119a0",
+  "scope": "ENG1 0x119a0 spawn scheduler; timer expiry and count values 0/6/11/20, random record indices 0/11, exact 12-record table prefix. count_chain/random/allocation are recording hooks; their independent effects are excluded.",
+  "evidence": [
+    "ENG1 native 0x119a0 calls count_chain at 0x29450, random_limit at 0x2c460, then indexes 8-byte spawn records at RVA 0x52100 with the 0x0c draw bound and calls spawn_at_group_300c0 at 0x300c0.",
+    "The source record fields are unsigned WORD x/y/z/kind; only those twelve native records and observed call arguments are in scope."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "data_providers": [
+    {
+      "name": "spawn_records_fixture",
+      "rva": "0x52100",
+      "type": "u16",
+      "count": 48,
+      "symbols": [
+        "_g_eng1_spawn_records_52100"
+      ],
+      "initial": {
+        "pe_rva": "0x52100"
+      },
+      "domain": "Exactly the 12 records selected by random_limit(0x0c); no table capacity claim."
+    },
+    {
+      "name": "level_byte_fixture",
+      "rva": "0x719de",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_byte_719de"
+      ],
+      "initial": {
+        "pe_rva": "0x719de"
+      },
+      "writes": [
+        [
+          0,
+          "u8",
+          3
+        ]
+      ],
+      "domain": "One byte that gates this function; fixtures hold its observed branch value at 3."
+    }
+  ],
+  "recording_hooks": {
+    "count_chain": {
+      "rva": "0x29450",
+      "symbols": [
+        "_count_chain"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records the actor argument and supplies count values 0/6/11/20; chain traversal is excluded."
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 9
+        }
+      ],
+      "domain": "The fixture returns bounded record indices and one timer draw; RNG state is excluded."
+    },
+    "spawn_at_group_300c0": {
+      "rva": "0x300c0",
+      "symbols": [
+        "_spawn_at_group_300c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records the five allocation arguments; allocation and actor initialization are excluded."
+    }
+  }
+}

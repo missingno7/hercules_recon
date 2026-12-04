@@ -1,0 +1,1874 @@
+{
+  "schema": 1,
+  "family": "pk13_level_unit_12040",
+  "scope": "ENG1 0x12040 HUD/boss-bar update; fixture providers retain original native data prefixes and synthetic context. Sound is recorded at the verified ENG1 play_sound entry; no audio effects claimed.",
+  "functions": [
+    "eng1.12040"
+  ],
+  "regions": [
+    {
+      "name": "panel_context_fixture",
+      "va": "0x500a0000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "setup_timer_6ef5c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x6ef5c"
+      },
+      "writes": [],
+      "rva": "0x6ef5c"
+    },
+    {
+      "name": "setup_step_721a6",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a6"
+      },
+      "writes": [],
+      "rva": "0x721a6"
+    },
+    {
+      "name": "setup_lives_target_7219c",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7219c"
+      },
+      "writes": [],
+      "rva": "0x7219c"
+    },
+    {
+      "name": "setup_flash_dir_721a4",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a4"
+      },
+      "writes": [],
+      "rva": "0x721a4"
+    },
+    {
+      "name": "setup_weapon_index_721a2",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a2"
+      },
+      "writes": [],
+      "rva": "0x721a2"
+    },
+    {
+      "name": "setup_weapon_target_7219e",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7219e"
+      },
+      "writes": [],
+      "rva": "0x7219e"
+    },
+    {
+      "name": "setup_value_721a0",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a0"
+      },
+      "writes": [],
+      "rva": "0x721a0"
+    },
+    {
+      "name": "setup_word_6ef50",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x6ef50"
+      },
+      "writes": [],
+      "rva": "0x6ef50"
+    },
+    {
+      "name": "setup_state_72188",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72188"
+      },
+      "writes": [],
+      "rva": "0x72188"
+    },
+    {
+      "name": "setup_delay_7218c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7218c"
+      },
+      "writes": [],
+      "rva": "0x7218c"
+    },
+    {
+      "name": "sim_state_72108",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72108"
+      },
+      "writes": [],
+      "rva": "0x72108"
+    },
+    {
+      "name": "boss_threshold_72184",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72184"
+      },
+      "writes": [],
+      "rva": "0x72184"
+    },
+    {
+      "name": "setup_byte_6efb4",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x6efb4"
+      },
+      "writes": [],
+      "rva": "0x6efb4"
+    },
+    {
+      "name": "panel_state_70820",
+      "size": 28,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70820"
+      },
+      "writes": [],
+      "rva": "0x70820"
+    },
+    {
+      "name": "life_targets_55330",
+      "size": 20,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x55330"
+      },
+      "writes": [],
+      "rva": "0x55330"
+    },
+    {
+      "name": "weapon_targets_55310",
+      "size": 10,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x55310"
+      },
+      "writes": [],
+      "rva": "0x55310"
+    },
+    {
+      "name": "engine_interface_fixture",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1342832640
+        ]
+      ],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "global_eng1_sim_state_72110",
+      "rva": "0x72110",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_eng1_setup_word_72194",
+      "rva": "0x72194",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng1_setup_dword_6ef5c": "$setup_timer_6ef5c",
+    "_g_eng1_setup_word_721a6": "$setup_step_721a6",
+    "_g_eng1_setup_word_7219c": "$setup_lives_target_7219c",
+    "_g_eng1_setup_word_721a4": "$setup_flash_dir_721a4",
+    "_g_eng1_setup_word_721a2": "$setup_weapon_index_721a2",
+    "_g_eng1_setup_word_7219e": "$setup_weapon_target_7219e",
+    "_g_eng1_setup_word_721a0": "$setup_value_721a0",
+    "_g_eng1_word_6ef50": "$setup_word_6ef50",
+    "_g_eng1_setup_dword_72188": "$setup_state_72188",
+    "_g_eng1_setup_dword_7218c": "$setup_delay_7218c",
+    "_eng1_sim_state_72108": "$sim_state_72108",
+    "_g_boss_threshold_72184": "$boss_threshold_72184",
+    "_g_eng1_setup_byte_6efb4": "$setup_byte_6efb4",
+    "_g_cold_start_state_bytes_70820": "$panel_state_70820",
+    "_g_eng1_life_targets_55330": "$life_targets_55330",
+    "_g_eng1_weapon_targets_55310": "$weapon_targets_55310",
+    "_g_engine_interface": "$engine_interface_fixture",
+    "_eng1_sim_state_72110": "$global_eng1_sim_state_72110",
+    "_g_eng1_setup_word_72194": "$global_g_eng1_setup_word_72194"
+  },
+  "stubs": {
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "panel_context_fixture",
+        "setup_timer_6ef5c",
+        "setup_step_721a6",
+        "setup_lives_target_7219c",
+        "setup_flash_dir_721a4",
+        "setup_weapon_index_721a2",
+        "setup_weapon_target_7219e",
+        "setup_value_721a0",
+        "setup_word_6ef50",
+        "setup_state_72188",
+        "setup_delay_7218c",
+        "sim_state_72108",
+        "boss_threshold_72184",
+        "setup_byte_6efb4",
+        "panel_state_70820",
+        "life_targets_55330",
+        "weapon_targets_55310",
+        "engine_interface_fixture"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "setup_timer_6ef5c",
+        "rva": "0x6ef5c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_6ef5c"
+        ],
+        "initial": {
+          "pe_rva": "0x6ef5c"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_step_721a6",
+        "rva": "0x721a6",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a6"
+        ],
+        "initial": {
+          "pe_rva": "0x721a6"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_lives_target_7219c",
+        "rva": "0x7219c",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_7219c"
+        ],
+        "initial": {
+          "pe_rva": "0x7219c"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_flash_dir_721a4",
+        "rva": "0x721a4",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a4"
+        ],
+        "initial": {
+          "pe_rva": "0x721a4"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_weapon_index_721a2",
+        "rva": "0x721a2",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a2"
+        ],
+        "initial": {
+          "pe_rva": "0x721a2"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_weapon_target_7219e",
+        "rva": "0x7219e",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_7219e"
+        ],
+        "initial": {
+          "pe_rva": "0x7219e"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_value_721a0",
+        "rva": "0x721a0",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a0"
+        ],
+        "initial": {
+          "pe_rva": "0x721a0"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_word_6ef50",
+        "rva": "0x6ef50",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_word_6ef50"
+        ],
+        "initial": {
+          "pe_rva": "0x6ef50"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_state_72188",
+        "rva": "0x72188",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_72188"
+        ],
+        "initial": {
+          "pe_rva": "0x72188"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_delay_7218c",
+        "rva": "0x7218c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_7218c"
+        ],
+        "initial": {
+          "pe_rva": "0x7218c"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "sim_state_72108",
+        "rva": "0x72108",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_eng1_sim_state_72108"
+        ],
+        "initial": {
+          "pe_rva": "0x72108"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "boss_threshold_72184",
+        "rva": "0x72184",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_boss_threshold_72184"
+        ],
+        "initial": {
+          "pe_rva": "0x72184"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "setup_byte_6efb4",
+        "rva": "0x6efb4",
+        "type": "u8",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_byte_6efb4"
+        ],
+        "initial": {
+          "pe_rva": "0x6efb4"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "panel_state_70820",
+        "rva": "0x70820",
+        "type": "u8",
+        "count": 28,
+        "symbols": [
+          "_g_cold_start_state_bytes_70820"
+        ],
+        "initial": {
+          "pe_rva": "0x70820"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "life_targets_55330",
+        "rva": "0x55330",
+        "type": "u16",
+        "count": 10,
+        "symbols": [
+          "_g_eng1_life_targets_55330"
+        ],
+        "initial": {
+          "pe_rva": "0x55330"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "weapon_targets_55310",
+        "rva": "0x55310",
+        "type": "u16",
+        "count": 5,
+        "symbols": [
+          "_g_eng1_weapon_targets_55310"
+        ],
+        "initial": {
+          "pe_rva": "0x55310"
+        },
+        "domain": "Exact native cell or bounded lookup prefix used by 0x12040; fixture scope only, no ownership/capacity claim."
+      },
+      {
+        "name": "engine_interface_fixture",
+        "rva": "0x70f20",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x70f20"
+        },
+        "domain": "Eight-byte native interface cell redirected to synthetic context for this fixture only.",
+        "writes": [
+          [
+            4,
+            "u32",
+            1342832640
+          ]
+        ]
+      }
+    ],
+    "recording_hooks": {
+      "play_sound": {
+        "rva": "0x6da0",
+        "symbols": [
+          "_play_sound"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Records the original ENG1 sound call target and argument pair; audio effects are excluded.",
+        "responses": [
+          {}
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "eng1.12040",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "global_binding",
+      "subject": "$L1108",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L913",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L914",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L918",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L919",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L921",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L924",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L925",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L927",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.12040",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "ba0924d0b6b8d382968402ee20a2a208a4e4a3c9b592bd894c7522602eba469c",
+    "prototype": {
+      "id": "eng1.12040",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/level_unit_10120.c",
+      "symbol": "_eng1_12040",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x12040",
+      "size": 1456,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_12040(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 19,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 30,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_play_sound",
+        "offset": 35,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a0",
+        "offset": 45,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "offset": 51,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "offset": 84,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 103,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 112,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "offset": 119,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "offset": 126,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 136,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 152,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "offset": 163,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "offset": 172,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_life_targets_55330",
+        "offset": 182,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a0",
+        "offset": 189,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 196,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 205,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 211,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 217,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72110",
+        "offset": 253,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 272,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 281,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "offset": 315,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 323,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 331,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 341,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "offset": 375,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 381,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 392,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 402,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_weapon_targets_55310",
+        "offset": 429,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219e",
+        "offset": 436,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 449,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_play_sound",
+        "offset": 465,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 472,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 478,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "offset": 487,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219e",
+        "offset": 494,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_word_6ef50",
+        "offset": 500,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_word_6ef50",
+        "offset": 510,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 517,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "offset": 536,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 545,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 550,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 580,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 585,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 613,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 621,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "offset": 640,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 655,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 688,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 713,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_72194",
+        "offset": 719,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 731,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_72194",
+        "offset": 743,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 770,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 821,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 830,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 846,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 855,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 890,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 926,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 941,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 950,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 965,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 974,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 979,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L1108",
+        "offset": 995,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1002,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1010,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1021,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1032,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1041,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1048,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1055,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_7218c",
+        "offset": 1070,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1084,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1095,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1107,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1116,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1124,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1135,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1142,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1148,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1155,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1167,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1186,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1198,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1204,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1215,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1221,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_7218c",
+        "offset": 1231,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_7218c",
+        "offset": 1241,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1252,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1266,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1278,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1294,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1304,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1310,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1317,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1324,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1330,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1337,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1344,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1355,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1369,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1378,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1387,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "offset": 1393,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1399,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1414,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1427,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 1435,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 1442,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L913",
+        "offset": 1452,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L914",
+        "offset": 1456,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L918",
+        "offset": 1460,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L919",
+        "offset": 1464,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L921",
+        "offset": 1468,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L924",
+        "offset": 1472,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L925",
+        "offset": 1476,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L927",
+        "offset": 1480,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L914",
+        "offset": 1484,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/level_unit_10120.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\work\\pk13\\build\\ac3303c9724d1308.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.10208900005090982,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c": "ba0924d0b6b8d382968402ee20a2a208a4e4a3c9b592bd894c7522602eba469c",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "level_unit_10120.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c(291) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c(1186) : warning C4761: integral size mismatch in argument; conversion supplied\r\n",
+      "stderr": "",
+      "object_sha256": "32323bcbed32ed64b36ef5bb7fa60c483f81eeeac8602a6a651472ff6f188169",
+      "object_path": "work\\pk13\\build\\ac3303c9724d1308.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219e",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a0",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_word_6ef50",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_7218c",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_boss_threshold_72184",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_byte_6efb4",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_life_targets_55330",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_weapon_targets_55310",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 467216,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_eng1_sim_state_72110",
+        "region": "global_eng1_sim_state_72110",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.eng1_native_code_target_02cd30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.35590",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.12ef0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.3f1c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16840",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16b40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16da0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16f40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.177a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.178f0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41ad0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001910",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.43b50",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001d6c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_021810",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37080",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.374c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.379e0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37e30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41b70",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.17400",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_3ff30",
+            "symbol": "_eng1_sim_state_72110"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72110",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.eng1_native_code_target_02cd30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.35590",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.12ef0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.3f1c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16840",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16b40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16da0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16f40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.177a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.178f0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41ad0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001910",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.43b50",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001d6c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_021810",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37080",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.374c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.379e0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37e30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_023b30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41b70",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.17400",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_171b0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_3ff30",
+                "symbol": "_eng1_sim_state_72110"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 467348,
+        "size": 2,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_eng1_setup_word_72194",
+        "region": "global_g_eng1_setup_word_72194",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.17c70",
+            "symbol": "_g_eng1_setup_word_72194"
+          },
+          {
+            "owner": "eng1.19b40",
+            "symbol": "_g_eng1_setup_word_72194"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72194",
+            "size": 2,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.17c70",
+                "symbol": "_g_eng1_setup_word_72194"
+              },
+              {
+                "owner": "eng1.19b40",
+                "symbol": "_g_eng1_setup_word_72194"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "e56539b0917d85cbb658d551d61d149aeedd49a9ac805f3217d5692db7f8faf1",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 59,
+      "udt_layouts": 9,
+      "type_stream_sha256": "9b33962240edd8376dcbbeafbc32b20258a725e3f994690883e23c870a01cd1d"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {
+        "_eng1_sim_state_72110": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_g_eng1_setup_word_72194": [
+          {
+            "offset": 0,
+            "width": 2,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 2,
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.5129977000178769,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

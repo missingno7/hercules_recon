@@ -1,0 +1,69 @@
+{
+  "family": "pk13_level_unit_10a40",
+  "scope": "ENG1 0x10a40 constructor writes and home-position reload; profile 0, record offsets 0 and 12; select_frame is a recording hook with no callee state model. Fixture-only synthetic table and backing, no owner/capacity claim.",
+  "evidence": [
+    "ENG1 native 0x10a40+0x99 indexes the kind row with 8-byte stride; +0xa4/+0xac/+0xb5 reads three DWORDs at owner+record_offset.",
+    "ENG1 native 0x10a40+0xbe..0xc9 pushes frame 0x0d and actor, calls 0x292f0, then cdecl-cleans 8 bytes."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "regions": [
+    {
+      "name": "home_data",
+      "va": "0x50070000",
+      "size": 24,
+      "kind": "buffer",
+      "initial": {
+        "hex": "7856341299badcfe5713682410325476fcfcfdfe68245713"
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "kind_info_fixture",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_kind_info"
+      ],
+      "initial": {
+        "pe_rva": "0x6fee8"
+      },
+      "domain": "The native global cell at ENG1:0x6fee8 supplies one fixture-only profile-0 row, rewritten to point into 24 synthetic bytes; no owner or capacity claim.",
+      "rva": "0x6fee8",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342636032
+        ],
+        [
+          4,
+          "u32",
+          24
+        ]
+      ]
+    }
+  ],
+  "recording_hooks": {
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the original 0x10a40 call boundary; selection helper effects are excluded.",
+      "responses": [
+        {}
+      ]
+    }
+  }
+}

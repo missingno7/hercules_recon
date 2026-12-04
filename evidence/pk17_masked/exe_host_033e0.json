@@ -1,0 +1,61 @@
+{
+  "schema": "pk17.masked_observable_effects.v1",
+  "id": "exe.host_033e0",
+  "rva": "0x33e0",
+  "size": 496,
+  "class": "VERIFIED_BEHAVIOURAL",
+  "blocker": null,
+  "original": {
+    "target": "work/discs/pc_install/HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "status": "CODEGEN_SIMILAR"
+  },
+  "source": {
+    "path": "src/pc/host_movie_player_03140.cpp",
+    "sha256_at_base": "77556122072a6937b8187c9c48dbbe369e12b2fb38042782ad0ca59519fe133f",
+    "receipt_sha256": [
+      "77556122072a6937b8187c9c48dbbe369e12b2fb38042782ad0ca59519fe133f"
+    ]
+  },
+  "domain": "One bounded worker iteration with a synthetic 840-byte movie header: frames=0 causes the original worker to skip ReadFile and buffer/COM paths, set g_exe_615bc0=1, and reach SuspendThread. Stop at that scheduler boundary after recording target, handle argument, full declared writable globals/header digests, and final memory. No native OS scheduler or module startup. IAT call targets use the file-pinned raw thunk addresses stored by this packed image.",
+  "comparison": "Original instructions and freshly compiled source are interpreted in x86 Unicorn; calls are explicit recording hooks with seeded returns. Observable call transcript and boundary memory digests, writable memory and return values follow the referenced receipt. Intra-function store order is not asserted.",
+  "toolchain_results": [
+    {
+      "toolchain": "vc5",
+      "cases_run": 1,
+      "passed": 1,
+      "first_divergence": null,
+      "all_equal": true
+    },
+    {
+      "toolchain": "modern-msvc",
+      "cases_run": 1,
+      "passed": 1,
+      "first_divergence": null,
+      "all_equal": true
+    }
+  ],
+  "evidence": [
+    {
+      "input": "inputs/contrib.json",
+      "path": "evidence/pk17_masked/contrib.json",
+      "sha256": "8f396a4d6d3e5d97b504837fb0bb303ab067b1c14f5883aae28237235fc09cd1"
+    },
+    {
+      "input": "inputs/twins.json",
+      "path": "evidence/pk17_masked/twins.json",
+      "sha256": "7e23a94a330a1cb46d017df80c5e481725ee16a854ab10461ce1e600f32fe335"
+    },
+    {
+      "input": "inputs/host033e0_dual.json",
+      "path": "evidence/pk17_masked/host033e0_dual.json",
+      "sha256": "5811e373e81265e2dcdfd7acb27a7e11b6c2f1e6029620d06455eebdc5b5e96c"
+    }
+  ],
+  "protected_contribution_check": {
+    "path": "evidence/pk17_masked/contrib.json",
+    "row_count": 27,
+    "identical_count": 27,
+    "all_identical": true
+  }
+}

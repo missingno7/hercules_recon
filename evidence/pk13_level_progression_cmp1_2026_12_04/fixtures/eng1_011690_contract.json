@@ -1,0 +1,187 @@
+{
+  "family": "pk13_level_unit_011690",
+  "scope": "ENG1 0x11690 state-2 control branch; y boundary 0x900000 and collision result 0/1. All callees are recording hooks with fixed replies; the caller effects and ordered arguments are compared, independent helper behavior excluded.",
+  "evidence": [
+    "ENG1 native 0x11690+0x1c calls advance_target_motion(p,7); +0x29 calls 0x2aa30(p,0x40,0x40); source then returns through 0x27410 when collision is nonzero or p->y<0x900000.",
+    "When neither early return applies, ENG1 0x11690 calls eng1_interpret_signed_pairs at the shared tail; the tested state-2 path does not dereference the global target actor."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "data_providers": [
+    {
+      "name": "native_pointer_fixture",
+      "rva": "0x7217c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_native_pointer_7217c"
+      ],
+      "initial": {
+        "pe_rva": "0x7217c"
+      },
+      "domain": "One global pointer cell; state-2 cases do not dereference it."
+    },
+    {
+      "name": "configuration_pointer_fixture",
+      "rva": "0x713bc",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_configuration_dword_713bc"
+      ],
+      "initial": {
+        "pe_rva": "0x713bc"
+      },
+      "domain": "One global configuration pointer cell; state-2 cases do not dereference it."
+    },
+    {
+      "name": "boss_word_fixture",
+      "rva": "0x6ffdc",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_word_6ffdc"
+      ],
+      "initial": {
+        "pe_rva": "0x6ffdc"
+      },
+      "domain": "One boss-state WORD cell; state-2 cases do not read it."
+    }
+  ],
+  "recording_hooks": {
+    "advance_target_motion": {
+      "rva": "0x2b9a0",
+      "symbols": [
+        "advance_target_motion",
+        "_advance_target_motion"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records p and 7; helper result is unused in this state-2 path."
+    },
+    "eng1_native_code_target_002aa30": {
+      "rva": "0x2aa30",
+      "symbols": [
+        "_eng1_native_code_target_002aa30"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records the fixed 0x40/0x40 query; per-case reply is 0 or 1."
+    },
+    "eng1_27410": {
+      "rva": "0x27410",
+      "symbols": [
+        "_eng1_27410"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records the early removal boundary; helper effects are excluded."
+    },
+    "eng1_interpret_signed_pairs": {
+      "rva": "0x283e0",
+      "symbols": [
+        "_eng1_interpret_signed_pairs"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Records the shared tail call when no early return applies; interpreter effects are excluded."
+    },
+    "eng1_native_code_target_000ef10": {
+      "rva": "0xef10",
+      "symbols": [
+        "_eng1_native_code_target_000ef10"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Other-state path only; included to make the full relocation inventory explicit."
+    },
+    "eng1_2a710": {
+      "rva": "0x2a710",
+      "symbols": [
+        "_eng1_2a710"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Other-state path only; its return controls a separate caller branch."
+    },
+    "eng1_native_code_target_00266a0": {
+      "rva": "0x266a0",
+      "symbols": [
+        "_eng1_native_code_target_00266a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Other-state path only; helper effects are excluded."
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Other-state path only; frame-selector effects are excluded."
+    }
+  }
+}

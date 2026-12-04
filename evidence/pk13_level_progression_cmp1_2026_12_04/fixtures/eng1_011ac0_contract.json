@@ -1,0 +1,185 @@
+{
+  "family": "pk13_level_unit_011ac0",
+  "scope": "ENG1 0x11ac0 level-state branch; native actor X/Y boundaries, setup states 0/1/4, one WORD gate, and a null linked-child chain. Resource/helper bodies are recording hooks and excluded.",
+  "evidence": [
+    "ENG1 native 0x11ac0 reads the setup DWORD at 0x72188, boss WORD 0x6ffdc, native actor pointer 0x7217c and native actor x/y at offsets 0/4.",
+    "ENG1 native 0x11ac0 calls 0x27410, 0x11300, 0x27450 and 0x10a40 only from linked-child/other-state branches; those targets are recording hooks here."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "data_providers": [
+    {
+      "name": "native_actor_cell_fixture",
+      "rva": "0x7217c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_native_pointer_7217c"
+      ],
+      "initial": {
+        "pe_rva": "0x7217c"
+      },
+      "domain": "The native global pointer is redirected to one synthetic actor prefix for these fixture paths; no data owner or capacity claim.",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342767104
+        ]
+      ]
+    },
+    {
+      "name": "setup_state_fixture",
+      "rva": "0x72188",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_setup_dword_72188"
+      ],
+      "initial": {
+        "pe_rva": "0x72188"
+      },
+      "domain": "One setup-state DWORD tested at 0, 1 and 4."
+    },
+    {
+      "name": "boss_word_fixture",
+      "rva": "0x6ffdc",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_word_6ffdc"
+      ],
+      "initial": {
+        "pe_rva": "0x6ffdc"
+      },
+      "domain": "One gating WORD tested at zero."
+    },
+    {
+      "name": "native_word_fixture",
+      "rva": "0x70832",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_native_word_70832"
+      ],
+      "initial": {
+        "pe_rva": "0x70832"
+      },
+      "domain": "One gating WORD tested at zero and nonzero."
+    },
+    {
+      "name": "active_count_fixture",
+      "rva": "0x721b0",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_dword_721b0"
+      ],
+      "initial": {
+        "pe_rva": "0x721b0"
+      },
+      "domain": "One output count reset by the target."
+    },
+    {
+      "name": "kind_info_peer_prefix",
+      "rva": "0x6fee8",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_kind_info"
+      ],
+      "initial": {
+        "pe_rva": "0x6fee8"
+      },
+      "domain": "Two fixture WORDs provide only a relocation binding for the compiler unit peer eng1_10a40; this target does not read them and no owner extent/capacity is claimed."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_27410": {
+      "rva": "0x27410",
+      "symbols": [
+        "_eng1_27410"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records removal on linked children; no children are present in these cases."
+    },
+    "eng1_11300": {
+      "rva": "0x11300",
+      "symbols": [
+        "_eng1_11300"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records an update to linked children; the chain is empty in these cases."
+    },
+    "mark_actor_resource_for_release": {
+      "rva": "0x27450",
+      "symbols": [
+        "_mark_actor_resource_for_release"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records the release request from the level-state branch; resource effects are excluded."
+    },
+    "eng1_10a40": {
+      "rva": "0x10a40",
+      "symbols": [
+        "_eng1_10a40"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records other-state child initialization; no child nodes are present in these cases."
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the original 0x10a40 call boundary; selection helper effects are excluded.",
+      "responses": [
+        {}
+      ]
+    }
+  },
+  "regions": [
+    {
+      "name": "native_actor_fixture",
+      "va": "0x50090000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ]
+}

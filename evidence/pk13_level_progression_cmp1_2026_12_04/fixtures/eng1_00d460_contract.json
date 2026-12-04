@@ -1,0 +1,68 @@
+{
+  "family": "pk13_level_actors_00d460",
+  "scope": "ENG1 0x0d460 tick-change gate. Native context tick is synthetic fixture state; the helper is a recording hook with effects excluded.",
+  "data_providers": [
+    {
+      "name": "interface_cell_fixture",
+      "rva": "0x70f20",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "domain": "Exact eight-byte native interface cell redirected to synthetic context.",
+      "writes": [
+        [
+          4,
+          "u32",
+          1342832640
+        ]
+      ]
+    },
+    {
+      "name": "last_tick_fixture",
+      "rva": "0x6ef0c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_dword_6ef0c"
+      ],
+      "initial": {
+        "pe_rva": "0x6ef0c"
+      },
+      "domain": "One native DWORD updated only when context tick changes."
+    }
+  ],
+  "regions": [
+    {
+      "name": "context_fixture",
+      "va": "0x500a0000",
+      "size": 64,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "recording_hooks": {
+    "eng1_02d80": {
+      "rva": "0x2d80",
+      "symbols": [
+        "_eng1_02d80"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the original helper arguments; its tile mutation behavior is excluded.",
+      "responses": [
+        {}
+      ]
+    }
+  }
+}

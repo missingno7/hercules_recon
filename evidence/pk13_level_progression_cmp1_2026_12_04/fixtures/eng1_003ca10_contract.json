@@ -1,0 +1,39 @@
+{
+  "family": "pk13_level_forest_initializer_3ca10",
+  "scope": "One ENG1 forest initializer call: native source writes sound pointer through pipeline offset 0x2d4, invokes initialize_command_table(0x14,0x3781,0x0e), and writes the reviewed WORD cells. Pipeline provider covers only bytes through offset 0x4a1 needed by this body; no capacity or ownership claim. Callee effects are excluded.",
+  "data_providers": [
+    {
+      "name": "pipeline_prefix_fixture",
+      "rva": "0x71440",
+      "type": "u8",
+      "count": 1186,
+      "symbols": [
+        "_g_actor_pipeline_storage_71440"
+      ],
+      "initial": {
+        "pe_rva": "0x71440"
+      },
+      "domain": "Exact native byte prefix through offset 0x4a1, fixture-only, derived from this function\u2019s three observed interior cells."
+    }
+  ],
+  "recording_hooks": {
+    "initialize_command_table": {
+      "rva": "0x28300",
+      "symbols": [
+        "_initialize_command_table"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the original command-table initializer call; its independent table effects are excluded.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    }
+  }
+}

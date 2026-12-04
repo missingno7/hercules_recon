@@ -1,0 +1,86 @@
+{
+  "schema": "pk17.masked_observable_effects.v1",
+  "id": "exe.host_bitmap_copy_6530",
+  "rva": "0x6530",
+  "size": 240,
+  "class": "UNSUPPORTED",
+  "blocker": "VC5 __ftol call vs modern inline x87 conversion; seeded-hook comparison not established.",
+  "original": {
+    "target": "work/discs/pc_install/HERCULES.EXE",
+    "sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+    "status": "CODEGEN_SIMILAR"
+  },
+  "source": {
+    "path": "src/pc/host_bitmap_copy.cpp",
+    "sha256_at_base": "9349e3790e519f0024a7272ae821d897d92781ad402fbdbfddf7c5e704b55bb6",
+    "receipt_sha256": [
+      "9349e3790e519f0024a7272ae821d897d92781ad402fbdbfddf7c5e704b55bb6"
+    ]
+  },
+  "domain": "Finite arena domain (512 writable bytes, deterministic source/target seeds) over null/zero guards, one pixel, small upscale, and forward overlap. Every conversion call to the original CRT __ftol or compiler conversion helper is redirected to an explicit recorder with seeded EAX=0, and x87 ST0 is captured losslessly as 80-bit bytes via a task-local FSTP trampoline before the hook returns. Full arena bytes, call order/target/arguments, and final memory are compared under VC5 and pinned modern MSVC. Conversion runtime semantics are outside this function fixture.",
+  "comparison": "Original instructions and freshly compiled source are interpreted in x86 Unicorn; calls are explicit recording hooks with seeded returns. Observable call transcript and boundary memory digests, writable memory and return values follow the referenced receipt. Intra-function store order is not asserted.",
+  "toolchain_results": [
+    {
+      "toolchain": "vc5",
+      "cases_run": 5,
+      "passed": 5,
+      "first_divergence": null,
+      "all_equal": true
+    },
+    {
+      "toolchain": "modern-msvc",
+      "cases_run": 5,
+      "passed": 2,
+      "first_divergence": {
+        "case": "small-upscale",
+        "entry": "exe.host_bitmap_copy_6530",
+        "kind": "call",
+        "index": 0,
+        "original": {
+          "callee": "ftol",
+          "stubbed": true,
+          "arguments": [],
+          "target": "crt_float_to_integer",
+          "x87_argument_m80": "00000000000000000000",
+          "before": {
+            "arena": "ed5c3eabf1d51afaa84e73d45d986470d662fa457168e656041c57b8fe0f3e05"
+          },
+          "writes": [],
+          "register_outputs": {
+            "eax": 0
+          },
+          "after": {
+            "arena": "ed5c3eabf1d51afaa84e73d45d986470d662fa457168e656041c57b8fe0f3e05"
+          },
+          "response_index": "default"
+        },
+        "candidate": null
+      },
+      "all_equal": false
+    }
+  ],
+  "evidence": [
+    {
+      "input": "inputs/contrib.json",
+      "path": "evidence/pk17_masked/contrib.json",
+      "sha256": "8f396a4d6d3e5d97b504837fb0bb303ab067b1c14f5883aae28237235fc09cd1"
+    },
+    {
+      "input": "inputs/twins.json",
+      "path": "evidence/pk17_masked/twins.json",
+      "sha256": "7e23a94a330a1cb46d017df80c5e481725ee16a854ab10461ce1e600f32fe335"
+    },
+    {
+      "input": "inputs/bitmap_dual.json",
+      "path": "evidence/pk17_masked/bitmap_dual.json",
+      "sha256": "8e965cb102ec71112789c4d0979eccc623808db8562d21283cb2c1bc1fceb6e7"
+    }
+  ],
+  "protected_contribution_check": {
+    "path": "evidence/pk17_masked/contrib.json",
+    "row_count": 27,
+    "identical_count": 27,
+    "all_identical": true
+  },
+  "attempt_result": "The bounded receipt records 7/10 cases as matched; the VC5 helper call and modern inline x87 conversion do not establish an equivalent seeded-hook boundary. No source bytes were changed."
+}

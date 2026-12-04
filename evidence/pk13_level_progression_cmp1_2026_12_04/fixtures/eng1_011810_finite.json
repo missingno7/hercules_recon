@@ -1,0 +1,2179 @@
+{
+  "schema": 1,
+  "family": "pk13_level_unit_011810",
+  "scope": "ENG1 0x11810 proximity-to-velocity update; distances 4, 5, 9, 10 against inner=5/outer=10 and counters 0/1. measure_relative_vector is a recording hook writing only its stack output distance; 32-bit actor geometry/provider behavior and native capacities excluded.",
+  "functions": [
+    "eng1.native_code_target_011810"
+  ],
+  "regions": [
+    {
+      "name": "x_results_fixture",
+      "size": 6,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x71ca0"
+      },
+      "writes": [],
+      "rva": "0x71ca0"
+    },
+    {
+      "name": "y_results_fixture",
+      "size": 6,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x71720"
+      },
+      "writes": [],
+      "rva": "0x71720"
+    },
+    {
+      "name": "z_results_fixture",
+      "size": 6,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x71740"
+      },
+      "writes": [],
+      "rva": "0x71740"
+    },
+    {
+      "name": "frame_pointer_fixture",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x734f4"
+      },
+      "writes": [],
+      "rva": "0x734f4"
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x50040000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          100,
+          "u32",
+          0
+        ],
+        [
+          228,
+          "u32",
+          0
+        ],
+        [
+          232,
+          "u32",
+          0
+        ],
+        [
+          304,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_pipeline_word_71ca0": "$x_results_fixture",
+    "_g_pipeline_word_71720": "$y_results_fixture",
+    "_g_pipeline_word_71740": "$z_results_fixture",
+    "_g_frame_global_734f4": "$frame_pointer_fixture"
+  },
+  "stubs": {
+    "measure_relative_vector": {
+      "rva": "0x2ab30",
+      "symbols": [
+        "_measure_relative_vector"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "stack_scratch": {
+        "2": 12
+      },
+      "responses": [
+        {
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              8,
+              "u16",
+              4
+            ]
+          ]
+        }
+      ],
+      "observe": [
+        "x_results_fixture",
+        "y_results_fixture",
+        "z_results_fixture",
+        "frame_pointer_fixture"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "eng1_native_code_target_002ae50": {
+      "rva": "0x2ae50",
+      "symbols": [
+        "_eng1_native_code_target_002ae50"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "observe": [
+        "x_results_fixture",
+        "y_results_fixture",
+        "z_results_fixture",
+        "frame_pointer_fixture"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "x_results_fixture",
+        "rva": "0x71ca0",
+        "type": "u16",
+        "count": 3,
+        "symbols": [
+          "_g_pipeline_word_71ca0"
+        ],
+        "initial": {
+          "pe_rva": "0x71ca0"
+        },
+        "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+      },
+      {
+        "name": "y_results_fixture",
+        "rva": "0x71720",
+        "type": "u16",
+        "count": 3,
+        "symbols": [
+          "_g_pipeline_word_71720"
+        ],
+        "initial": {
+          "pe_rva": "0x71720"
+        },
+        "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+      },
+      {
+        "name": "z_results_fixture",
+        "rva": "0x71740",
+        "type": "u16",
+        "count": 3,
+        "symbols": [
+          "_g_pipeline_word_71740"
+        ],
+        "initial": {
+          "pe_rva": "0x71740"
+        },
+        "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+      },
+      {
+        "name": "frame_pointer_fixture",
+        "rva": "0x734f4",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_734f4"
+        ],
+        "initial": {
+          "pe_rva": "0x734f4"
+        },
+        "domain": "One native pointer cell; its synthetic pointee is passed to the distance hook but not dereferenced by this fixture."
+      }
+    ],
+    "recording_hooks": {
+      "measure_relative_vector": {
+        "rva": "0x2ab30",
+        "symbols": [
+          "_measure_relative_vector"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "stack_scratch": {
+          "2": 12
+        },
+        "responses": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u16",
+                4
+              ]
+            ]
+          }
+        ],
+        "domain": "Records the call arguments and supplies only RelativeMeasure.distance at stack output +8; relative vector math is excluded."
+      },
+      "eng1_native_code_target_002ae50": {
+        "rva": "0x2ae50",
+        "symbols": [
+          "_eng1_native_code_target_002ae50"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "domain": "Records the post-update helper call; its effects are excluded."
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "distance4-full-strength-index1",
+      "entry": "eng1.native_code_target_011810",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            136,
+            "u16",
+            5
+          ],
+          [
+            138,
+            "u16",
+            10
+          ],
+          [
+            142,
+            "u16",
+            80
+          ],
+          [
+            144,
+            "u16",
+            60
+          ],
+          [
+            146,
+            "u16",
+            100
+          ]
+        ],
+        "x_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            43690
+          ],
+          [
+            4,
+            "u16",
+            48059
+          ]
+        ],
+        "y_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            52428
+          ],
+          [
+            4,
+            "u16",
+            56797
+          ]
+        ],
+        "z_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            61166
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "measure_relative_vector": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u16",
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "distance5-partial-index2",
+      "entry": "eng1.native_code_target_011810",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            136,
+            "u16",
+            5
+          ],
+          [
+            138,
+            "u16",
+            10
+          ],
+          [
+            142,
+            "u16",
+            80
+          ],
+          [
+            144,
+            "u16",
+            60
+          ],
+          [
+            146,
+            "u16",
+            100
+          ]
+        ],
+        "x_results_fixture": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            43690
+          ],
+          [
+            4,
+            "u16",
+            48059
+          ]
+        ],
+        "y_results_fixture": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            52428
+          ],
+          [
+            4,
+            "u16",
+            56797
+          ]
+        ],
+        "z_results_fixture": [
+          [
+            0,
+            "u16",
+            1
+          ],
+          [
+            2,
+            "u16",
+            61166
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "measure_relative_vector": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u16",
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "distance9-partial-index1",
+      "entry": "eng1.native_code_target_011810",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            136,
+            "u16",
+            5
+          ],
+          [
+            138,
+            "u16",
+            10
+          ],
+          [
+            142,
+            "u16",
+            80
+          ],
+          [
+            144,
+            "u16",
+            60
+          ],
+          [
+            146,
+            "u16",
+            100
+          ]
+        ],
+        "x_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            43690
+          ],
+          [
+            4,
+            "u16",
+            48059
+          ]
+        ],
+        "y_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            52428
+          ],
+          [
+            4,
+            "u16",
+            56797
+          ]
+        ],
+        "z_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            61166
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "measure_relative_vector": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u16",
+                9
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "distance10-no-append",
+      "entry": "eng1.native_code_target_011810",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            136,
+            "u16",
+            5
+          ],
+          [
+            138,
+            "u16",
+            10
+          ],
+          [
+            142,
+            "u16",
+            80
+          ],
+          [
+            144,
+            "u16",
+            60
+          ],
+          [
+            146,
+            "u16",
+            100
+          ]
+        ],
+        "x_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            43690
+          ],
+          [
+            4,
+            "u16",
+            48059
+          ]
+        ],
+        "y_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            52428
+          ],
+          [
+            4,
+            "u16",
+            56797
+          ]
+        ],
+        "z_results_fixture": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            61166
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "measure_relative_vector": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 2
+                },
+                8,
+                "u16",
+                10
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.native_code_target_011810",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "ba0924d0b6b8d382968402ee20a2a208a4e4a3c9b592bd894c7522602eba469c",
+    "prototype": {
+      "id": "eng1.native_code_target_011810",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/level_unit_10120.c",
+      "symbol": "_eng1_native_code_target_011810",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x11810",
+      "size": 320,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_native_code_target_011810(Actor *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "size": 308,
+            "shape": {
+              "type": "Actor",
+              "declared_size": 308,
+              "accesses": [
+                {
+                  "offset": 138,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xf",
+                  "indexed": false
+                },
+                {
+                  "offset": 136,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x16",
+                  "indexed": false
+                },
+                {
+                  "offset": 146,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x1d",
+                  "indexed": false
+                },
+                {
+                  "offset": 142,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x24",
+                  "indexed": false
+                },
+                {
+                  "offset": 144,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x2b",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 308,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "clut_01c",
+            "offset": 28,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[0]",
+            "offset": 29,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[1]",
+            "offset": 30,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[2]",
+            "offset": 31,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_01d[3]",
+            "offset": 32,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "counter_021",
+            "offset": 33,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_024",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "control_025",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_026[0]",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_026[1]",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_026[2]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_026[3]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_02c[0]",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_02c[1]",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "kind",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "timer_030",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_032[0]",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_032[1]",
+            "offset": 51,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "sprite",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "entry_count",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "profile",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "parameter",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "record_offset",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_05c[0]",
+            "offset": 92,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_05c[1]",
+            "offset": 93,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_05c[2]",
+            "offset": 94,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_05c[3]",
+            "offset": 95,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[0]",
+            "offset": 104,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[1]",
+            "offset": 105,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[2]",
+            "offset": 106,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[3]",
+            "offset": 107,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[4]",
+            "offset": 108,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[5]",
+            "offset": 109,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[6]",
+            "offset": 110,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[7]",
+            "offset": 111,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_70",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "angle_72",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "direction_x",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "direction_y",
+            "offset": 149,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "direction_z",
+            "offset": 150,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_097",
+            "offset": 151,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_098[0]",
+            "offset": 152,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_098[1]",
+            "offset": 153,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_09a",
+            "offset": 154,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "saved_x",
+            "offset": 156,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_y",
+            "offset": 160,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_z",
+            "offset": 164,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_velocity",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_target",
+            "offset": 172,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_rate",
+            "offset": 176,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_x_unknown",
+            "offset": 180,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_velocity",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_target",
+            "offset": 188,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_rate",
+            "offset": 192,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_y_unknown",
+            "offset": 196,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_velocity",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_target",
+            "offset": 204,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_rate",
+            "offset": 208,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "motion_z_unknown",
+            "offset": 212,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "home_x",
+            "offset": 216,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "home_y",
+            "offset": 220,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "home_z",
+            "offset": 224,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "lifetime",
+            "offset": 236,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0ed",
+            "offset": 237,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "hits",
+            "offset": 238,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_0f0[0]",
+            "offset": 240,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0f0[1]",
+            "offset": 241,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0f0[2]",
+            "offset": 242,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0f0[3]",
+            "offset": 243,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0f4",
+            "offset": 244,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_108",
+            "offset": 264,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "unknown_10c",
+            "offset": 268,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "unknown_124",
+            "offset": 292,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_126",
+            "offset": 294,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_128[0]",
+            "offset": 296,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[1]",
+            "offset": 297,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[2]",
+            "offset": 298,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[3]",
+            "offset": 299,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[4]",
+            "offset": 300,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[5]",
+            "offset": 301,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[6]",
+            "offset": 302,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_128[7]",
+            "offset": 303,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_frame_global_734f4",
+        "offset": 55,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_measure_relative_vector",
+        "offset": 67,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 104,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 113,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 122,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 132,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 138,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 147,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 157,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 163,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 174,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_native_code_target_002ae50",
+        "offset": 179,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 199,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 214,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "offset": 229,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 243,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 252,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "offset": 260,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 275,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 287,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "offset": 297,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_native_code_target_002ae50",
+        "offset": 303,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/level_unit_10120.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\work\\pk13\\build\\ac3303c9724d1308.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.08580760000040755,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c": "ba0924d0b6b8d382968402ee20a2a208a4e4a3c9b592bd894c7522602eba469c",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "level_unit_10120.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c(291) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk13\\wt\\src\\eng1\\level_unit_10120.c(1186) : warning C4761: integral size mismatch in argument; conversion supplied\r\n",
+      "stderr": "",
+      "object_sha256": "af946f47abece2383115313120c7a96f22548ce9fcc1edb66715095c198ef6c2",
+      "object_path": "work\\pk13\\build\\ac3303c9724d1308.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_pipeline_word_71ca0",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+          "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+        ]
+      },
+      {
+        "symbol": "_g_pipeline_word_71720",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+          "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+        ]
+      },
+      {
+        "symbol": "_g_pipeline_word_71740",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+          "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+        ]
+      },
+      {
+        "symbol": "_g_frame_global_734f4",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+          "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "e56539b0917d85cbb658d551d61d149aeedd49a9ac805f3217d5692db7f8faf1",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 59,
+      "udt_layouts": 9,
+      "type_stream_sha256": "9b33962240edd8376dcbbeafbc32b20258a725e3f994690883e23c870a01cd1d"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 138,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0xf",
+              "indexed": false
+            },
+            {
+              "offset": 136,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x16",
+              "indexed": false
+            },
+            {
+              "offset": 146,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x1d",
+              "indexed": false
+            },
+            {
+              "offset": 142,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x24",
+              "indexed": false
+            },
+            {
+              "offset": 144,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x2b",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.4690712000010535,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+      "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+    ]
+  }
+}

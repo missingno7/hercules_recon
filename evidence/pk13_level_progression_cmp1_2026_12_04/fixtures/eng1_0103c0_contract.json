@@ -1,0 +1,196 @@
+{
+  "family": "pk13_level_unit_0103c0",
+  "scope": "ENG1 0x103c0 callback; finite branch context and native actor are synthetic writable objects. Calls below are recording boundaries with explicit native addresses and ABIs; helper effects excluded.",
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "regions": [
+    {
+      "name": "native_actor_fixture",
+      "va": "0x500b0000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "panel_context_fixture",
+      "va": "0x500a0000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "engine_interface_fixture",
+      "rva": "0x70f20",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "domain": "Eight-byte native interface cell redirected to synthetic context for this fixture only.",
+      "writes": [
+        [
+          4,
+          "u32",
+          1342832640
+        ]
+      ]
+    },
+    {
+      "name": "native_actor_cell_fixture",
+      "rva": "0x7217c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_native_pointer_7217c"
+      ],
+      "initial": {
+        "pe_rva": "0x7217c"
+      },
+      "domain": "One native actor pointer cell redirected to synthetic actor for this finite branch.",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342898176
+        ]
+      ]
+    },
+    {
+      "name": "boss_state_fixture",
+      "rva": "0x6ffda",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_g_boss_state_6ffda"
+      ],
+      "initial": {
+        "pe_rva": "0x6ffda"
+      },
+      "domain": "One native boss state word for the level-specific branch."
+    },
+    {
+      "name": "actor_pipeline_fixture",
+      "rva": "0x71a18",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_pipeline_dword_71a18"
+      ],
+      "initial": {
+        "pe_rva": "0x71a18"
+      },
+      "domain": "One native current actor cell observed around the callback."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_native_code_target_002ae50": {
+      "rva": "0x2ae50",
+      "symbols": [
+        "_eng1_native_code_target_002ae50"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the helper call; its effects are excluded.",
+      "responses": [
+        {}
+      ]
+    },
+    "eng1_27410": {
+      "rva": "0x27410",
+      "symbols": [
+        "_eng1_27410"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Records the level branch removal request; callee effects are excluded.",
+      "responses": [
+        {}
+      ]
+    },
+    "eng1_2a9e0": {
+      "rva": "0x2a9e0",
+      "symbols": [
+        "_eng1_2a9e0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Finite predicate response for the general branch; helper behavior excluded.",
+      "responses": [
+        {
+          "eax": 1
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 1
+        }
+      ]
+    },
+    "spawn_at_group_300c0": {
+      "rva": "0x300c0",
+      "symbols": [
+        "_spawn_at_group_300c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Spawn factory boundary; no child is returned in this domain.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Finite random response; no RNG implementation claim.",
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ]
+    }
+  }
+}

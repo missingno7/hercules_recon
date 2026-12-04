@@ -1,0 +1,114 @@
+{
+  "family": "pk13_level_unit_011810",
+  "scope": "ENG1 0x11810 proximity-to-velocity update; distances 4, 5, 9, 10 against inner=5/outer=10 and counters 0/1. measure_relative_vector is a recording hook writing only its stack output distance; 32-bit actor geometry/provider behavior and native capacities excluded.",
+  "evidence": [
+    "ENG1 native 0x11810+0x42 calls 0x2ab30 with (p, g_frame_global_734f4, stack output); +0x66..0xb2 uses the resulting WORD distance and appends three WORD results to 0x71ca0, 0x71720, 0x71740.",
+    "ENG1 native 0x11810+0xb2/+0x12e calls helper 0x2ae50 with p; the caller uses its own relative-distance domain only."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "data_providers": [
+    {
+      "name": "x_results_fixture",
+      "rva": "0x71ca0",
+      "type": "u16",
+      "count": 3,
+      "symbols": [
+        "_g_pipeline_word_71ca0"
+      ],
+      "initial": {
+        "pe_rva": "0x71ca0"
+      },
+      "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+    },
+    {
+      "name": "y_results_fixture",
+      "rva": "0x71720",
+      "type": "u16",
+      "count": 3,
+      "symbols": [
+        "_g_pipeline_word_71720"
+      ],
+      "initial": {
+        "pe_rva": "0x71720"
+      },
+      "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+    },
+    {
+      "name": "z_results_fixture",
+      "rva": "0x71740",
+      "type": "u16",
+      "count": 3,
+      "symbols": [
+        "_g_pipeline_word_71740"
+      ],
+      "initial": {
+        "pe_rva": "0x71740"
+      },
+      "domain": "Three WORD cells: count and indices 1/2 for the bounded append cases; not an owner capacity."
+    },
+    {
+      "name": "frame_pointer_fixture",
+      "rva": "0x734f4",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_frame_global_734f4"
+      ],
+      "initial": {
+        "pe_rva": "0x734f4"
+      },
+      "domain": "One native pointer cell; its synthetic pointee is passed to the distance hook but not dereferenced by this fixture."
+    }
+  ],
+  "recording_hooks": {
+    "measure_relative_vector": {
+      "rva": "0x2ab30",
+      "symbols": [
+        "_measure_relative_vector"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "stack_scratch": {
+        "2": 12
+      },
+      "responses": [
+        {
+          "writes": [
+            [
+              {
+                "arg": 2
+              },
+              8,
+              "u16",
+              4
+            ]
+          ]
+        }
+      ],
+      "domain": "Records the call arguments and supplies only RelativeMeasure.distance at stack output +8; relative vector math is excluded."
+    },
+    "eng1_native_code_target_002ae50": {
+      "rva": "0x2ae50",
+      "symbols": [
+        "_eng1_native_code_target_002ae50"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records the post-update helper call; its effects are excluded."
+    }
+  }
+}

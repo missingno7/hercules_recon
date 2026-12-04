@@ -1,0 +1,42 @@
+{
+  "family": "pk13_level_unit_011a80",
+  "scope": "ENG1 0x11a80 actor initialization; preexisting group count 0 or 1, corresponding list append slots, and cursor reset. Only a three-DWORD pipeline prefix and one cursor cell are observed; no allocation or capacity claim.",
+  "evidence": [
+    "ENG1 native 0x11a80+0x17..0x31 increments the DWORD at 0x716c0, stores the actor pointer at 0x716c0+4*count, zeros 0x721ac, and returns.",
+    "The source expresses the same count/list cell as g_actor_pipeline_storage_71440.dword_cells[0x280/4]; 0x71440+0x280=0x716c0."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "data_providers": [
+    {
+      "name": "pipeline_fixture",
+      "rva": "0x71440",
+      "type": "u32",
+      "count": 163,
+      "symbols": [
+        "_g_actor_pipeline_storage_71440"
+      ],
+      "initial": {
+        "pe_rva": "0x71440"
+      },
+      "domain": "Only the native prefix through count index 2 (0x71440..0x7170b), enough for the two tested appends; not a recovered owner extent or capacity."
+    },
+    {
+      "name": "cursor_fixture",
+      "rva": "0x721ac",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_cursor_721ac"
+      ],
+      "initial": {
+        "pe_rva": "0x721ac"
+      },
+      "domain": "The one native cursor cell this function resets; no broader owner claim."
+    }
+  ]
+}

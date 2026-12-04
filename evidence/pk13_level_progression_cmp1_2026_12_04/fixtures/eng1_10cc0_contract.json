@@ -1,0 +1,113 @@
+{
+  "family": "pk13_level_unit_10cc0",
+  "scope": "ENG1 0x10cc0 constructor; profile 0, record offsets 0/12, 32-word table prefix, cursor 0/31, random_limit responses 0/127. Both hooks record arguments; helpers are excluded. Fixture-only data prefixes, no owner/capacity claim.",
+  "evidence": [
+    "ENG1 native 0x10cc0+0xcf uses a WORD table at RVA 0x52790 indexed by g_eng1_cursor_721ac; +0xe0/+0xe9 reloads and wraps cursor to 0..31.",
+    "ENG1 native 0x10cc0+0xa5 calls random_limit at RVA 0x2c460 with limit 0x80; +0xf1 calls select_frame at RVA 0x292f0 and cdecl-cleans 8 bytes.",
+    "ENG1 native 0x10cc0+0x99 indexes the kind row with stride 8; +0xa4/+0xac/+0xb5 reads three DWORDs at owner+record_offset."
+  ],
+  "objects": {
+    "0": {
+      "type": "Actor",
+      "size": 308
+    }
+  },
+  "regions": [
+    {
+      "name": "home_data",
+      "va": "0x50070000",
+      "size": 24,
+      "kind": "buffer",
+      "initial": {
+        "hex": "7856341299badcfe5713682410325476fcfcfdfe68245713"
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "kind_info_fixture",
+      "rva": "0x6fee8",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_kind_info"
+      ],
+      "initial": {
+        "pe_rva": "0x6fee8"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342636032
+        ],
+        [
+          4,
+          "u32",
+          24
+        ]
+      ],
+      "domain": "One fixture-only profile-0 kind row at the native cell, rewritten to point into 24 synthetic bytes; no owner or capacity claim."
+    },
+    {
+      "name": "cursor_fixture",
+      "rva": "0x721ac",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_cursor_721ac"
+      ],
+      "initial": {
+        "pe_rva": "0x721ac"
+      },
+      "domain": "One native cursor cell tested at 0 and 31; this does not establish a broader owner extent."
+    },
+    {
+      "name": "word_table_fixture",
+      "rva": "0x52790",
+      "type": "u16",
+      "count": 32,
+      "symbols": [
+        "_g_eng1_words_52790"
+      ],
+      "initial": {
+        "pe_rva": "0x52790"
+      },
+      "domain": "The exact 32-word prefix selected by the native 5-bit mask; no total table capacity claim."
+    }
+  ],
+  "recording_hooks": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "One draw from limit 0x80; fixture selects 0 or 127. RNG implementation and state are excluded."
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "select_frame",
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "domain": "Records the original 0x10cc0 call boundary; selection helper effects are excluded."
+    }
+  }
+}

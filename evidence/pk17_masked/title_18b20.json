@@ -1,0 +1,56 @@
+{
+  "schema": "pk17.masked_observable_effects.v1",
+  "id": "title.18b20",
+  "rva": "0x18b20",
+  "size": 208,
+  "class": "VERIFIED_BEHAVIOURAL",
+  "blocker": null,
+  "original": {
+    "target": "assets/pc/HERCULES/TITLE.DLL",
+    "sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+    "status": "CODEGEN_SIMILAR"
+  },
+  "source": {
+    "path": "src/title/u17cb0.cpp",
+    "sha256_at_base": "24f0718161e0e687793d32041ec5c9b541820f5e45e5e58d2f4a629d0b3fb010",
+    "receipt_sha256": [
+      "24f0718161e0e687793d32041ec5c9b541820f5e45e5e58d2f4a629d0b3fb010"
+    ]
+  },
+  "domain": "Zero descriptor index branch; observes the transform hooks and return before stream, handler-table, child-list, or resource dereferences.",
+  "comparison": "Original instructions and freshly compiled source are interpreted in x86 Unicorn; calls are explicit recording hooks with seeded returns. Observable call transcript and boundary memory digests, writable memory and return values follow the referenced receipt. Intra-function store order is not asserted.",
+  "toolchain_results": [
+    {
+      "toolchains": [
+        "VC5",
+        "modern-msvc"
+      ],
+      "cases_run": 1,
+      "passed": 1,
+      "all_equal": true
+    }
+  ],
+  "evidence": [
+    {
+      "input": "inputs/contrib.json",
+      "path": "evidence/pk17_masked/contrib.json",
+      "sha256": "8f396a4d6d3e5d97b504837fb0bb303ab067b1c14f5883aae28237235fc09cd1"
+    },
+    {
+      "input": "inputs/twins.json",
+      "path": "evidence/pk17_masked/twins.json",
+      "sha256": "7e23a94a330a1cb46d017df80c5e481725ee16a854ab10461ce1e600f32fe335"
+    },
+    {
+      "input": "inputs/title18b20.json",
+      "path": "evidence/pk17_masked/title18b20.json",
+      "sha256": "9b7abc597ada0159d02335923d1489296f6b844699e51069443cd0572a1b1175"
+    }
+  ],
+  "protected_contribution_check": {
+    "path": "evidence/pk17_masked/contrib.json",
+    "row_count": 27,
+    "identical_count": 27,
+    "all_identical": true
+  }
+}

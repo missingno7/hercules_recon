@@ -1,0 +1,47 @@
+{
+  "family": "pk13_level_actors_0d0c0",
+  "scope": "ENG1 0x0d0c0 ten-spawn loop with the native-backed 70-entry debris initializer. The factory hook returns null in this finite domain, so child initialization/random calls are not exercised.",
+  "recording_hooks": {
+    "spawn_middle_277e0": {
+      "rva": "0x277e0",
+      "symbols": [
+        "_spawn_middle_277e0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u16"
+      ],
+      "pop": 0,
+      "domain": "Records the four native call arguments; null response suppresses child creation and factory effects.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "default": {
+        "eax": 0
+      }
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Explicit fallback for the excluded child-initialization path; no random calls expected when spawn returns null.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "default": {
+        "eax": 0
+      }
+    }
+  }
+}

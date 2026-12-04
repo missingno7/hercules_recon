@@ -1,0 +1,103 @@
+{
+  "family": "pk13_level_frame_02cb0",
+  "scope": "One header entry with root_count=1, relative header offset 4, frame count 1 and period 0. This exercises the indexed header walk and period-zero skip; no rectangle callback occurs.",
+  "regions": [
+    {
+      "name": "header_records_fixture",
+      "va": "0x500b0000",
+      "size": 8,
+      "kind": "buffer",
+      "initial": {
+        "hex": "0400000001000000"
+      }
+    },
+    {
+      "name": "context_fixture",
+      "va": "0x500a0000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "root_count_fixture",
+      "rva": "0x70ed1",
+      "type": "u8",
+      "count": 1,
+      "symbols": [
+        "_g_root_count_70ed1"
+      ],
+      "initial": {
+        "pe_rva": "0x70ed1"
+      },
+      "domain": "One byte root count for the single-entry fixture.",
+      "writes": [
+        [
+          0,
+          "u8",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "header_pointer_fixture",
+      "rva": "0x70d38",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_header_pointer_70d38"
+      ],
+      "initial": {
+        "pe_rva": "0x70d38"
+      },
+      "domain": "One native header-table pointer cell redirected to an eight-byte fixture table.",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342898176
+        ]
+      ]
+    },
+    {
+      "name": "engine_interface_fixture",
+      "rva": "0x70f20",
+      "type": "u32",
+      "count": 6,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "domain": "Twenty-four-byte native interface prefix with a synthetic context pointer.",
+      "writes": [
+        [
+          4,
+          "u32",
+          1342832640
+        ]
+      ]
+    }
+  ],
+  "recording_hooks": {
+    "title_0c890": {
+      "rva": "0x0c890",
+      "symbols": [
+        "_title_0c890"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Rectangle/pixel upload call boundary; not reached in period-zero case.",
+      "responses": [
+        {}
+      ]
+    }
+  }
+}
