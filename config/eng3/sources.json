@@ -224,12 +224,12 @@
     {
       "rva": "0xdc20",
       "symbol": "_eng3_dc20",
-      "source": "src/eng3/incomplete_targets.c",
-      "evidence": "Full-entry incomplete guard: native behavior reads the virtual-tail sine pointer at 0x407b4, indirect callbacks, and helpers without accepted semantic evidence.",
+      "source": "src/eng3/pending_group_dc20.c",
+      "evidence": "evidence/e3g_dc20.json: native instruction/call/reload review and observable-effect differential fixtures; no capacities or data contents inferred.",
       "flags": [
         "/O2"
       ],
-      "implementation_status": "incomplete_guard"
+      "implementation_status": "reconstructed"
     },
     {
       "rva": "0x1c010",
@@ -1501,6 +1501,14 @@
       ],
       "role": "code_unit",
       "evidence": "evidence/e3g_guarded_entries.json"
+    },
+    {
+      "source": "src/eng3/pending_group_dc20.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "evidence/e3g_dc20.json"
     }
   ],
   "build_driver": "scripts/eng3_behavioral.py",
@@ -9871,7 +9879,7 @@
     },
     {
       "rva": "0xdc20",
-      "source": "src/eng3/incomplete_targets.c",
+      "source": "src/eng3/pending_group_dc20.c",
       "symbol": "_eng3_dc20",
       "ledger_ids": []
     }
