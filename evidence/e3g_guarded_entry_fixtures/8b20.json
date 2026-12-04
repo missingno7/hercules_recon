@@ -1,0 +1,1354 @@
+{
+  "schema": 1,
+  "family": "e3g8b20",
+  "scope": "Observable caller effects: ordered external calls and arguments, complete declared memory at each call boundary, input scratch contents, final memory and returns. Intra-function store scheduling is not compared. Includes the real 0x7b90 helper as an internal composition boundary; MSVC may inline it. These cases enter its zero-count path; its remaining paths have the standalone twelve-case fixture.",
+  "functions": [
+    "eng3.08b20",
+    "eng3.07b90"
+  ],
+  "regions": [
+    {
+      "name": "globals",
+      "va": "0x10043000",
+      "size": 512,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "frame",
+      "va": "0x10041448",
+      "size": 8,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "counts",
+      "va": "0x10040bb8",
+      "size": 24,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "pool",
+      "va": "0x10042540",
+      "size": 16,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "zeros",
+      "va": "0x10040528",
+      "size": 8,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "rect",
+      "va": "0x10035110",
+      "size": 8,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "draw",
+      "va": "0x1003fa38",
+      "size": 8,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "callbacks",
+      "va": "0x10035010",
+      "size": 32,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "interface",
+      "va": "0x100407a0",
+      "size": 1000,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "context",
+      "va": "0x51000000",
+      "size": 128,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "nodes",
+      "va": "0x51001000",
+      "size": 1280,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "effect_state",
+      "va": "0x1003fa24",
+      "size": 8,
+      "trace_writes": false,
+      "writes": [
+        [
+          0,
+          "u32",
+          128
+        ]
+      ]
+    },
+    {
+      "name": "effect_rect",
+      "va": "0x10035100",
+      "size": 8,
+      "trace_writes": false
+    }
+  ],
+  "bindings": {
+    "_g_alternate_actor_pool": "0x100431c0",
+    "_g_eng3_middle_actor_pool": "0x10043174",
+    "_g_eng3_actor_42540": "0x10042540",
+    "_g_2bf6e": "0x10040bce",
+    "_g_2bf58": "0x10040bb8",
+    "_g_2bf60": "0x10040bc0",
+    "_g_e3g_40528": "0x10040528",
+    "_g_e3g_4052c": "0x1004052c",
+    "_g_eng3_42548": "0x10042548",
+    "_g_frame_resource_list_734e4": "0x100431c4",
+    "_g_frame_owner_list_73490": "0x10043170",
+    "_g_frame_actor_list_734f8": "0x100431d8",
+    "_g_eng3_frame_41448": "0x10041448",
+    "_g_eng3_frame_4144c": "0x1004144c",
+    "_g_eng3_rect_35110": "0x10035110",
+    "_g_29d90": "0x1003fa38",
+    "_g_29d94": "0x1003fa3c",
+    "_g_engine_interface": "0x100407a0",
+    "_g_frame_callbacks_4d6f8": "0x10035010",
+    "_g_eng3_4254c": "0x1004254c",
+    "_g_effect_level_6ee64": "0x1003fa24",
+    "_g_e3g_draw_count_3fa28": "0x1003fa28",
+    "_g_e3g_rect_35100": "0x10035100"
+  },
+  "stubs": {
+    "scan": {
+      "va": "0x1000a470",
+      "symbols": [
+        "_eng1_05370"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "owners": {
+      "va": "0x10023ce0",
+      "symbols": [
+        "_title_189e0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "special": {
+      "va": "0x10008da0",
+      "symbols": [
+        "_title_02dc0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "coordinate": {
+      "va": "0x10024a80",
+      "symbols": [
+        "_eng3_24a80"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "normal": {
+      "va": "0x10008ca0",
+      "symbols": [
+        "_eng3_08ca0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "callback": {
+      "va": "0x50010000",
+      "symbols": [],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "motion": {
+      "va": "0x10007e00",
+      "symbols": [
+        "_eng1_02a10"
+      ],
+      "args": [
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "prepare": {
+      "va": "0x1001fcd0",
+      "symbols": [
+        "_title_0c790"
+      ],
+      "args": [],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "render": {
+      "va": "0x10024f50",
+      "symbols": [
+        "_eng3_24f50"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    },
+    "upload": {
+      "va": "0x1001fe30",
+      "symbols": [
+        "_title_0c890"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "globals",
+        "frame",
+        "counts",
+        "pool",
+        "zeros",
+        "rect",
+        "draw",
+        "callbacks",
+        "interface",
+        "context",
+        "nodes",
+        "effect_state",
+        "effect_rect"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "blocked0-coordinate-1",
+      "entry": "eng3.08b20",
+      "args": [],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358954496
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            0
+          ]
+        ],
+        "counts": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            22,
+            "u16",
+            1
+          ]
+        ],
+        "globals": [
+          [
+            448,
+            "u32",
+            858993459
+          ],
+          [
+            372,
+            "u32",
+            572662306
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            286331153
+          ]
+        ],
+        "frame": [
+          [
+            0,
+            "u32",
+            4660
+          ],
+          [
+            4,
+            "u32",
+            22136
+          ]
+        ],
+        "callbacks": [
+          [
+            4,
+            "u32",
+            1342242816
+          ]
+        ],
+        "nodes": [
+          [
+            0,
+            "u32",
+            4294775348
+          ],
+          [
+            4,
+            "u32",
+            1450709556
+          ],
+          [
+            84,
+            "u32",
+            1073741824
+          ],
+          [
+            104,
+            "u32",
+            1358958912
+          ],
+          [
+            404,
+            "u32",
+            536870912
+          ],
+          [
+            355,
+            "u8",
+            1
+          ],
+          [
+            424,
+            "u32",
+            1358959232
+          ],
+          [
+            724,
+            "u32",
+            0
+          ],
+          [
+            744,
+            "u32",
+            -1
+          ],
+          [
+            1064,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "responses": {
+        "scan": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          }
+        ],
+        "coordinate": [
+          {
+            "eax": -1,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "blocked0-coordinate0",
+      "entry": "eng3.08b20",
+      "args": [],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358954496
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            0
+          ]
+        ],
+        "counts": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            22,
+            "u16",
+            1
+          ]
+        ],
+        "globals": [
+          [
+            448,
+            "u32",
+            858993459
+          ],
+          [
+            372,
+            "u32",
+            572662306
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            286331153
+          ]
+        ],
+        "frame": [
+          [
+            0,
+            "u32",
+            4660
+          ],
+          [
+            4,
+            "u32",
+            22136
+          ]
+        ],
+        "callbacks": [
+          [
+            4,
+            "u32",
+            1342242816
+          ]
+        ],
+        "nodes": [
+          [
+            0,
+            "u32",
+            4294775348
+          ],
+          [
+            4,
+            "u32",
+            1450709556
+          ],
+          [
+            84,
+            "u32",
+            1073741824
+          ],
+          [
+            104,
+            "u32",
+            1358958912
+          ],
+          [
+            404,
+            "u32",
+            536870912
+          ],
+          [
+            355,
+            "u8",
+            1
+          ],
+          [
+            424,
+            "u32",
+            1358959232
+          ],
+          [
+            724,
+            "u32",
+            0
+          ],
+          [
+            744,
+            "u32",
+            -1
+          ],
+          [
+            1064,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "responses": {
+        "scan": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          }
+        ],
+        "coordinate": [
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "blocked1-coordinate-1",
+      "entry": "eng3.08b20",
+      "args": [],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358954496
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            1
+          ]
+        ],
+        "counts": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            22,
+            "u16",
+            1
+          ]
+        ],
+        "globals": [
+          [
+            448,
+            "u32",
+            858993459
+          ],
+          [
+            372,
+            "u32",
+            572662306
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            286331153
+          ]
+        ],
+        "frame": [
+          [
+            0,
+            "u32",
+            4660
+          ],
+          [
+            4,
+            "u32",
+            22136
+          ]
+        ],
+        "callbacks": [
+          [
+            4,
+            "u32",
+            1342242816
+          ]
+        ],
+        "nodes": [
+          [
+            0,
+            "u32",
+            4294775348
+          ],
+          [
+            4,
+            "u32",
+            1450709556
+          ],
+          [
+            84,
+            "u32",
+            1073741824
+          ],
+          [
+            104,
+            "u32",
+            1358958912
+          ],
+          [
+            404,
+            "u32",
+            536870912
+          ],
+          [
+            355,
+            "u8",
+            1
+          ],
+          [
+            424,
+            "u32",
+            1358959232
+          ],
+          [
+            724,
+            "u32",
+            0
+          ],
+          [
+            744,
+            "u32",
+            -1
+          ],
+          [
+            1064,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "responses": {
+        "scan": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          }
+        ],
+        "coordinate": [
+          {
+            "eax": -1,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "blocked1-coordinate0",
+      "entry": "eng3.08b20",
+      "args": [],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358954496
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            1
+          ]
+        ],
+        "counts": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            22,
+            "u16",
+            1
+          ]
+        ],
+        "globals": [
+          [
+            448,
+            "u32",
+            858993459
+          ],
+          [
+            372,
+            "u32",
+            572662306
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            286331153
+          ]
+        ],
+        "frame": [
+          [
+            0,
+            "u32",
+            4660
+          ],
+          [
+            4,
+            "u32",
+            22136
+          ]
+        ],
+        "callbacks": [
+          [
+            4,
+            "u32",
+            1342242816
+          ]
+        ],
+        "nodes": [
+          [
+            0,
+            "u32",
+            4294775348
+          ],
+          [
+            4,
+            "u32",
+            1450709556
+          ],
+          [
+            84,
+            "u32",
+            1073741824
+          ],
+          [
+            104,
+            "u32",
+            1358958912
+          ],
+          [
+            404,
+            "u32",
+            536870912
+          ],
+          [
+            355,
+            "u8",
+            1
+          ],
+          [
+            424,
+            "u32",
+            1358959232
+          ],
+          [
+            724,
+            "u32",
+            0
+          ],
+          [
+            744,
+            "u32",
+            -1
+          ],
+          [
+            1064,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "responses": {
+        "scan": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          },
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "0x100431c4",
+                0,
+                "u32",
+                1358958592
+              ],
+              [
+                "0x100431d8",
+                0,
+                "u32",
+                1358959552
+              ]
+            ]
+          }
+        ],
+        "coordinate": [
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "entry": "eng3.08b20",
+      "args": [],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358954496
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            0
+          ]
+        ],
+        "counts": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            8,
+            "u16",
+            2
+          ],
+          [
+            22,
+            "u16",
+            1
+          ]
+        ],
+        "globals": [
+          [
+            448,
+            "u32",
+            858993459
+          ],
+          [
+            372,
+            "u32",
+            572662306
+          ]
+        ],
+        "pool": [
+          [
+            0,
+            "u32",
+            286331153
+          ]
+        ],
+        "frame": [
+          [
+            0,
+            "u32",
+            4660
+          ],
+          [
+            4,
+            "u32",
+            22136
+          ]
+        ],
+        "callbacks": [
+          [
+            4,
+            "u32",
+            1342242816
+          ]
+        ],
+        "nodes": [
+          [
+            0,
+            "u32",
+            4294775348
+          ],
+          [
+            4,
+            "u32",
+            1450709556
+          ],
+          [
+            84,
+            "u32",
+            1073741824
+          ],
+          [
+            104,
+            "u32",
+            1358958912
+          ],
+          [
+            404,
+            "u32",
+            536870912
+          ],
+          [
+            355,
+            "u8",
+            1
+          ],
+          [
+            424,
+            "u32",
+            1358959232
+          ],
+          [
+            724,
+            "u32",
+            0
+          ],
+          [
+            744,
+            "u32",
+            -1
+          ],
+          [
+            1064,
+            "u32",
+            -1
+          ]
+        ]
+      }
+    }
+  ],
+  "trace_helpers": {
+    "eng3.07b90": {
+      "args": [
+        "u32"
+      ],
+      "internal": true
+    }
+  }
+}

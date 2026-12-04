@@ -1,0 +1,861 @@
+{
+  "schema": 1,
+  "family": "e3g",
+  "scope": "Observable caller effects: ordered external calls and arguments, complete declared memory at each call boundary, input scratch contents, final memory and returns. Intra-function store scheduling is not compared.",
+  "functions": [
+    "eng3.08340"
+  ],
+  "regions": [
+    {
+      "name": "records",
+      "va": "0x10039548",
+      "size": 200,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "counts",
+      "va": "0x1003fa38",
+      "size": 8,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "shape",
+      "va": "0x10040788",
+      "size": 1,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "interface",
+      "va": "0x100407a0",
+      "size": 1000,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "payload",
+      "va": "0x51000000",
+      "size": 2048,
+      "initial": {
+        "fill": 165
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "scratch",
+      "va": "0x51001000",
+      "size": 16,
+      "initial": {
+        "fill": 204
+      },
+      "trace_writes": false
+    }
+  ],
+  "bindings": {
+    "_g_eng3_records_39548": "0x10039548",
+    "_g_29d90": "0x1003fa38",
+    "_g_29d94": "0x1003fa3c",
+    "_g_eng3_shape_count_40788": "0x10040788",
+    "_g_engine_interface": "0x100407a0"
+  },
+  "stubs": {
+    "release": {
+      "rva": "0x89e0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_089e0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "compact": {
+      "rva": "0x1f940",
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c310"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "cells": {
+      "rva": "0x8a80",
+      "args": [],
+      "symbols": [
+        "_eng3_08a80"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "lists": {
+      "rva": "0x84b0",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_084b0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "emit": {
+      "rva": "0x9da0",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_9da0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "finish1": {
+      "rva": "0x1fc60",
+      "args": [],
+      "symbols": [
+        "_title_0c6f0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "finish2": {
+      "rva": "0xa1d0",
+      "args": [],
+      "symbols": [
+        "_title_041d0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "finish3": {
+      "rva": "0x1fc40",
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c6d0"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    },
+    "finish4": {
+      "rva": "0x1fc70",
+      "args": [],
+      "symbols": [
+        "_title_0c700"
+      ],
+      "default": {
+        "eax": 4660,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "counts",
+        "shape",
+        "interface",
+        "payload",
+        "scratch"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {}
+    },
+    {
+      "name": "shape",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "shape": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-0-flags-0",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            0
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            8,
+            "u16",
+            0
+          ],
+          [
+            12,
+            "u32",
+            324478056
+          ],
+          [
+            16,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            12,
+            "u32",
+            324478056
+          ],
+          [
+            16,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-0-flags-64",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            0
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            8,
+            "u16",
+            0
+          ],
+          [
+            12,
+            "u32",
+            324478056
+          ],
+          [
+            16,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            12,
+            "u32",
+            324478056
+          ],
+          [
+            16,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-1-flags-0",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            1
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            12,
+            "u16",
+            1
+          ],
+          [
+            20,
+            "u32",
+            324478056
+          ],
+          [
+            24,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            16,
+            "u32",
+            128000
+          ],
+          [
+            20,
+            "u32",
+            324478056
+          ],
+          [
+            24,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-1-flags-64",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            1
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            12,
+            "u16",
+            1
+          ],
+          [
+            20,
+            "u32",
+            324478056
+          ],
+          [
+            24,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            16,
+            "u32",
+            128064
+          ],
+          [
+            20,
+            "u32",
+            324478056
+          ],
+          [
+            24,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-3-flags-0",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            3
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            20,
+            "u16",
+            3
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            24,
+            "u32",
+            125952
+          ],
+          [
+            28,
+            "u32",
+            125952
+          ],
+          [
+            32,
+            "u32",
+            125952
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "count-3-flags-64",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            1358958592
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            3
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            20,
+            "u16",
+            3
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            24,
+            "u32",
+            126016
+          ],
+          [
+            28,
+            "u32",
+            126016
+          ],
+          [
+            32,
+            "u32",
+            126016
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ]
+        ]
+      }
+    },
+    {
+      "name": "scratch-pointer-reloaded-after-first-store",
+      "entry": "eng3.08340",
+      "args": [
+        1193046,
+        7903932
+      ],
+      "writes": {
+        "interface": [
+          [
+            16,
+            "u32",
+            268699568
+          ]
+        ],
+        "records": [
+          [
+            24,
+            "u16",
+            3
+          ],
+          [
+            32,
+            "u32",
+            1358954496
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ],
+        "payload": [
+          [
+            20,
+            "u16",
+            3
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ],
+          [
+            512,
+            "u8",
+            2
+          ],
+          [
+            513,
+            "u8",
+            255
+          ],
+          [
+            24,
+            "u32",
+            126016
+          ],
+          [
+            28,
+            "u32",
+            126016
+          ],
+          [
+            32,
+            "u32",
+            126016
+          ],
+          [
+            36,
+            "u32",
+            324478056
+          ],
+          [
+            40,
+            "u32",
+            610800471
+          ],
+          [
+            36,
+            "u32",
+            1358958592
+          ]
+        ]
+      }
+    }
+  ]
+}

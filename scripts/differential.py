@@ -84,6 +84,8 @@ def repo_path(root, key):
 MODERN_CL = Path("C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x86/cl.exe")
 MODERN_SDK = Path("C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0")
 MODERN_SHA256 = "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957"
+MSVC_MEMSET_CONTRACT = MODERN_CL.parents[3] / "crt/src/i386/memset.asm"
+MSVC_MEMSET_CONTRACT_SHA256 = "cad46c05d2dc3c4e120a18f685e7821514b87c7c70b98cee118256ea564414a3"
 
 
 def modern_toolchain(pins):
@@ -752,14 +754,49 @@ def execute(image, base, native, code, entries, helpers, stubs, regions, initial
             observed_arguments[index] = {"stack_scratch_bytes": extent}
             scratch_addresses.append({"call_index": len(trace), "argument": index, "va": pointer, "size": extent})
         record = {"callee": name, "stubbed": synthetic, "arguments": observed_arguments}
+        # Declared input scratch is caller-visible data. Output-only scratch
+        # has no defined incoming contents and remains covered by responses.
+        inputs = policy.get("stack_scratch_inputs", [])
+        require(all(str(index) in policy.get("stack_scratch", {}) for index in inputs),
+                "Input scratch must have a declared stack extent")
+        if inputs:
+            record["scratch_inputs"] = {str(index): read(arguments[int(index)],
+                integer(policy["stack_scratch"][str(index)])).hex() for index in inputs}
         trace.append(record)
         return esp, arguments, record
 
     def snapshots(policy):
+        if policy.get("observe_sha256", False):
+            # Compare complete region contents at the boundary without
+            # duplicating megabytes of unchanged bytes in every call record.
+            observation_budget.consume(64 * len(policy.get("observe", [])))
+            return {name: digest(observed_region(name)) for name in policy.get("observe", [])}
         observation_budget.consume(sum(regions[name]["size"] for name in policy.get("observe", [])))
         return {name: observed_region(name).hex() for name in policy.get("observe", [])}
 
     def stub_call(name, policy):
+        if policy.get("compiler_runtime") == "msvc_memset":
+            # Compiler-emitted CRT call replacing an inline fill. This is not
+            # a gameplay service boundary. The installed i386 CRT memset.asm
+            # supplies the byte-fill / original-destination return contract.
+            require(not native and policy["symbols"] == ["_memset"]
+                    and policy["args"] == ["u32", "u32", "u32"]
+                    and not policy.get("pop", 0), "Unsupported memset boundary")
+            esp = reg("esp")
+            check_access(esp, 16, False)
+            ret, destination, fill, count = struct.unpack("<IIII", read(esp, 16))
+            require(count <= MAX_REGION_BYTES, "Compiler fill exceeds fixture budget")
+            if count:
+                check_access(destination, count, True)
+                machine.mem_write(destination, bytes([fill & 255]) * count)
+            compiler_checks.append({"check": "msvc_memset", "destination": destination,
+                                    "fill": fill & 255, "count": count})
+            set_reg("eax", destination)
+            set_reg("ecx", 0x87654321)
+            set_reg("edx", 0xabcdef01)
+            set_reg("esp", esp + 4)
+            set_reg("eip", ret)
+            return
         if policy.get("compiler_runtime") == "msvc_security_cookie":
             # /GS is enabled as in the modern port. This is compiler scaffolding,
             # not a native gameplay callee. Validate, record separately, then RET.
@@ -942,6 +979,10 @@ def run(selector, fixture, scratch, original_root, compiler="vc5", override_item
         require(any(inside(address, 1, r["va"], r["size"]) for r in regions.values()),
                 f"{symbol}: data binding is outside declared regions")
     for name, policy in spec.get("stubs", {}).items():
+        if compiler == "modern-msvc" and policy.get("compiler_runtime") == "msvc_memset":
+            require(file_digest(MSVC_MEMSET_CONTRACT) == MSVC_MEMSET_CONTRACT_SHA256,
+                    "Installed i386 CRT memset contract changed")
+            pins[MSVC_MEMSET_CONTRACT] = MSVC_MEMSET_CONTRACT_SHA256
         require(("va" in policy) != ("rva" in policy), f"{name}: specify one stub address")
         address = pe.image_base + integer(policy["rva"]) if "rva" in policy else integer(policy["va"])
         require(0 < address < 0xffffffff and address not in stubs

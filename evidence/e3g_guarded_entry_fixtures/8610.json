@@ -1,0 +1,1352 @@
+{
+  "schema": 1,
+  "family": "e3g8610",
+  "scope": "Observable caller effects: ordered external calls and arguments, complete declared memory at each call boundary, input scratch contents, final memory and returns. Intra-function store scheduling is not compared.",
+  "functions": [
+    "eng3.08610"
+  ],
+  "regions": [
+    {
+      "name": "records",
+      "va": "0x10039548",
+      "size": 200,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "selected",
+      "va": "0x10042544",
+      "size": 4,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "end_tick",
+      "va": "0x1003fa2c",
+      "size": 8,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "index",
+      "va": "0x10035108",
+      "size": 4,
+      "initial": {
+        "fill": 85
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "interface",
+      "va": "0x100407a0",
+      "size": 1000,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "context",
+      "va": "0x51002000",
+      "size": 256,
+      "initial": {
+        "fill": 0
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "buffer",
+      "va": "0x51000000",
+      "size": 1024,
+      "initial": {
+        "fill": 204
+      },
+      "trace_writes": false
+    },
+    {
+      "name": "strings",
+      "rva": "0x35224",
+      "size": 36,
+      "initial": {
+        "pe_rva": "0x35224"
+      },
+      "writable": false,
+      "trace_writes": false
+    },
+    {
+      "name": "previous_record",
+      "va": "0x10039534",
+      "size": 20,
+      "trace_writes": false
+    }
+  ],
+  "bindings": {
+    "_g_eng3_records_39548": "0x10039548",
+    "_g_2d324": "0x10042544",
+    "_g_29d98": "0x1003fa2c",
+    "_g_29d9c": "0x1003fa30",
+    "_g_22148": "0x10035108",
+    "_g_engine_interface": "0x100407a0",
+    "??_C@_0BD@LIIE@Illegal?5Dbase?5?$CFd?5?6?$AA@": "0x10035234",
+    "??_C@_0N@EINK@?2ANIMPSX?4BIN?$AA@": "0x10035224",
+    "??_C@_0BD@NHFPLAIA@Illegal?5Dbase?5?$CFd?5?6@": "0x10035234",
+    "??_C@_0N@PIKKGJNK@?2ANIMPSX?4BIN@": "0x10035224"
+  },
+  "stubs": {
+    "debug": {
+      "rva": "0x1000",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_dbg_printf"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "length": {
+      "rva": "0x1f980",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c350"
+      ],
+      "default": {
+        "eax": 100,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "allocate": {
+      "rva": "0x1fa50",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c450"
+      ],
+      "default": {
+        "eax": 1358954496,
+        "ecx": 2271560481,
+        "edx": 2882400001,
+        "writes": [
+          [
+            {
+              "arg": 0
+            },
+            0,
+            "u32",
+            1358954496
+          ]
+        ]
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "cleanup": {
+      "rva": "0x1a8f0",
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_eng3_1a8f0"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "async": {
+      "rva": "0x1f8e0",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c2a0"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "sync": {
+      "rva": "0x1fa20",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_title_0c3f0"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "complete": {
+      "rva": "0x88e0",
+      "args": [],
+      "symbols": [
+        "_title_04e40"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "failed": {
+      "rva": "0x8900",
+      "args": [],
+      "symbols": [
+        "_title_04e60"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    },
+    "release": {
+      "rva": "0x8940",
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_title_04ea0"
+      ],
+      "default": {
+        "eax": 0,
+        "ecx": 2271560481,
+        "edx": 2882400001
+      },
+      "observe": [
+        "records",
+        "selected",
+        "end_tick",
+        "index",
+        "interface",
+        "context",
+        "buffer",
+        "previous_record"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "cases": [
+    {
+      "name": "illegal",
+      "entry": "eng3.08610",
+      "args": [
+        10,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "engine-mode",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            1
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "blocked",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            1
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "resident",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-0-0",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            0
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-0-1",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            0
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-1-0",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            1
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-1-1",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            1
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-7-0",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            7
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "success-7-1",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            7
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "measure-length",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sync-success",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "sync": [
+          {
+            "eax": 1,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "retry-success",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          },
+          {
+            "eax": 1358954496,
+            "ecx": 2271560481,
+            "edx": 2882400001,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1358954496
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "failed-sync",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          },
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "failed-async",
+      "entry": "eng3.08610",
+      "args": [
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            2
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          },
+          {
+            "eax": 0,
+            "ecx": 2271560481,
+            "edx": 2882400001
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative-index-is-not-clamped",
+      "entry": "eng3.08610",
+      "args": [
+        -1,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "interface": [
+          [
+            4,
+            "u32",
+            1358962688
+          ]
+        ],
+        "context": [
+          [
+            156,
+            "u16",
+            0
+          ],
+          [
+            223,
+            "u8",
+            0
+          ],
+          [
+            56,
+            "u32",
+            1234
+          ]
+        ],
+        "records": [
+          [
+            20,
+            "u32",
+            305419896
+          ],
+          [
+            24,
+            "u16",
+            0
+          ],
+          [
+            28,
+            "u32",
+            100
+          ],
+          [
+            36,
+            "u16",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}
