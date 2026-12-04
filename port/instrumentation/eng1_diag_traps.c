@@ -36,6 +36,8 @@ extern unsigned char eng1_gap_data_begin[], eng1_gap_data_end[];
 #endif
 static HANDLE process;
 static bool symbols_ready;
+static PVOID trap_handler;
+static LPTOP_LEVEL_EXCEPTION_FILTER previous_filter;
 static Eng1StopObserver stop_observer;
 static bool reported_slots[250];
 static unsigned long slot_counts[250];
@@ -280,7 +282,6 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     uintptr_t end = (uintptr_t)eng1_gap_data_end;
     SYSTEM_INFO system;
     DWORD previous;
-    PVOID handler;
     size_t data_count = 0, i;
 
     GetSystemInfo(&system);
@@ -292,14 +293,15 @@ __declspec(dllexport) bool __cdecl eng1_diag_arm(void)
     process = GetCurrentProcess();
     SymSetOptions(SYMOPT_UNDNAME | SYMOPT_LOAD_LINES | SYMOPT_DEFERRED_LOADS | SYMOPT_FAIL_CRITICAL_ERRORS);
     symbols_ready = SymInitialize(process, ".", TRUE) != 0;
-    handler = AddVectoredExceptionHandler(1, on_data_access);
-    if (!handler)
+    trap_handler = AddVectoredExceptionHandler(1, on_data_access);
+    if (!trap_handler)
         return false;
     /* With zero data gaps the two assembly boundary labels alias. MSVC may
      * assume distinct C array declarations compare unequal, so use the actual
      * inventory count to decide whether there is a range to protect. */
     if (data_count && !VirtualProtect((void *)begin, end - begin, PAGE_NOACCESS, &previous)) {
-        RemoveVectoredExceptionHandler(handler);
+        RemoveVectoredExceptionHandler(trap_handler);
+        trap_handler = NULL;
         return false;
     }
     printf("{\"eng1_traps_armed\":{\"functions\":%u,\"data\":%u}}\n",
@@ -319,8 +321,22 @@ __declspec(dllexport) void __cdecl eng1_diag_set_stop_observer(Eng1StopObserver 
     stop_observer = observer;
     if (observer) {
         SetErrorMode(SEM_NOGPFAULTERRORBOX | SEM_FAILCRITICALERRORS);
-        SetUnhandledExceptionFilter(report_unhandled);
+        previous_filter = SetUnhandledExceptionFilter(report_unhandled);
     }
+}
+
+/* Called by the smoke loader before FreeLibrary, never from DllMain. */
+__declspec(dllexport) void __cdecl eng1_diag_disarm(void)
+{
+    if (stop_observer)
+        SetUnhandledExceptionFilter(previous_filter);
+    stop_observer = NULL;
+    if (trap_handler)
+        RemoveVectoredExceptionHandler(trap_handler);
+    trap_handler = NULL;
+    if (symbols_ready)
+        SymCleanup(process);
+    symbols_ready = false;
 }
 
 __declspec(dllexport) void __cdecl eng1_diag_log_slot(unsigned int slot, const void *return_address)

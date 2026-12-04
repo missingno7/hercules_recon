@@ -217,6 +217,18 @@ bool cpu_video_add_region(void *base, renderer_u32 length)
     return true;
 }
 
+void cpu_video_remove_region(void *base)
+{
+    size_t i;
+    for (i = 0; i < region_count; ) {
+        if (regions[i].bytes == base) {
+            memmove(regions + i, regions + i + 1, (--region_count - i) * sizeof(*regions));
+        } else {
+            ++i;
+        }
+    }
+}
+
 static int resolve_packet(void *ignored, renderer_raw32 address, renderer_u32 bytes,
                           const renderer_u8 **result)
 {

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import wave
 
 from capture_title import HEIGHT, OUTPUT_ROOT, WIDTH, export_indexed_frame
@@ -405,13 +406,107 @@ def main():
     parser.add_argument("--eng1-training-ticks", type=int)
     parser.add_argument("--eng1-password-idle", type=int, choices=(3, 5, 6, 7, 9, 11))
     parser.add_argument("--eng3-password-idle", type=int, choices=(2, 8, 10))
+    parser.add_argument("--game-smoke", action="store_true", help="Run all real TITLE routes twice through source DLL switching")
+    parser.add_argument("--smoke-ticks", type=int, default=3000)
+    parser.add_argument("--reference-eng1", type=Path)
+    parser.add_argument("--reference-eng3", type=Path)
     args = parser.parse_args()
+    if args.game_smoke:
+        result = game_smoke(args.probe, args.assets, args.output, args.smoke_ticks,
+                            args.windowed, args.reference_eng1, args.reference_eng3)
+        print(json.dumps({"routes": len(result["routes"]), "deterministic": sum(r["deterministic"] for r in result["routes"])}))
+        return
     steps = max(args.steps, args.eng1_training_ticks + 400) if args.eng1_training_ticks is not None else args.steps
     result = capture_pair(args.probe, args.assets, steps, args.windowed, args.output,
                           args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle, eng1_idle=args.eng1_password_idle)
     stop = result["missing_reaches"] or result["blocked_boundary"] or result.get("first_frame", {
         "training_ticks": result.get("training_ticks"), "tick_hashes": result.get("tick_hashes")})
     print(result["process_exit_status"], stop)
+
+
+def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False):
+    """Use the same script keys, state encoder and diagnostic records as capture()."""
+    profile.parent.mkdir(parents=True, exist_ok=True)
+    command = [str(probe.resolve()), "--windowed" if windowed else "--headless", "--assets", str(assets.resolve()),
+               "--profile", str(profile.resolve()), "--script-walk", "--steps", "10000",
+               "--eng1-training-ticks", str(ticks)]
+    if level == 1 and not password:
+        command.append("--eng1-training-idle")
+    else:
+        command.extend(["--eng3-password-idle" if level in (2, 8, 10) else "--eng1-password-idle", str(level)])
+    with tempfile.TemporaryDirectory(prefix=profile.name + "-", dir=profile.parent) as isolated_profile:
+        command[command.index("--profile") + 1] = isolated_profile
+        run = subprocess.run(command, capture_output=True, timeout=max(180, ticks // 10) if not windowed else ticks * 2 + 180)
+    records = [json.loads(line) for line in run.stdout.splitlines()]
+    states = [r for r in records if r.get("boundary") == "eng1_training_tick"]
+    for r in states:
+        if state_hash(sorted(r["state"]), r["state"]) != r["state_sha256"]:
+            raise ValueError("smoke state hash disagrees with existing encoder")
+    loads = [r for r in records if "smoke_loaded" in r]
+    if not loads or any(not r.get("source_marker_verified") or not r.get("host_directory_verified") for r in loads):
+        raise ValueError("missing smoke source-module provenance")
+    selections = [r["title_level_selection"] for r in records if "title_level_selection" in r]
+    if selections and any(s["level"] != level for s in selections):
+        raise ValueError("TITLE did not select the requested route")
+    stops = [(key, r[key]) for r in records for key in
+             ("eng1_source_guard", "eng1_missing", "eng1_process_exception") if key in r]
+    errors = run.stderr.decode("utf-8", errors="replace").splitlines()
+    status = run.returncode & 0xffffffff
+    stop = {"kind": stops[0][0], **stops[0][1]} if stops else (
+        {"kind": "runtime_stop", "message": errors[-1] if errors else "no diagnostic exception record"} if status else None)
+    endpoint = next((r["smoke_title_endpoint"] for r in records if "smoke_title_endpoint" in r), None)
+    if endpoint:
+        stop = {"kind": "title_endpoint", **endpoint}
+    frames = [{"boundary": r["frame_boundary"], "ordinal": r["ordinal"],
+               "sha256": hashlib.sha256(bytes.fromhex(r["indexed"]) + bytes.fromhex(r["palette_rgb"])).hexdigest()}
+              for r in records if "frame_boundary" in r and "indexed" in r]
+    tape = [[i, r["state_sha256"], r["state"].get("input.packet_buttons_active_low")]
+            for i, r in enumerate(states, 1)]
+    summary = {"level": level, "route": "training" if level == 1 and not password else f"password{level}", "ticks_requested": ticks, "ticks_reached": len(tape),
+               "exit_status": f"0x{status:08x}", "first_stop": stop,
+               "title_selections": selections, "module_sequence": [r["smoke_loaded"] for r in loads],
+               "engine_returns": [r["smoke_engine_return"] for r in records if "smoke_engine_return" in r],
+               "title_reentries": [r["smoke_title_reentry"] for r in records if "smoke_title_reentry" in r],
+               "frames": frames, "all_modules_verified": True,
+               "texture_uploads": [line for line in errors if "map FNV-1a" in line]}
+    return summary, tape
+
+
+def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1=None, reference_eng3=None):
+    if not 1 <= ticks <= 9600:
+        raise ValueError("smoke ticks must be 1 through 9600")
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for level, password in [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12)]:
+        directory = output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
+        directory.mkdir(exist_ok=True)
+        runs = []
+        for repeat in (1, 2):
+            summary, tape = smoke_run(probe, assets, ticks, level, windowed, directory / f"profile{repeat}", password=password)
+            (directory / f"run{repeat}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+            (directory / f"tick_hashes{repeat}.json").write_text(json.dumps(tape, indent=2) + "\n", encoding="ascii")
+            runs.append((summary, tape))
+        row = {**runs[0][0], "deterministic": runs[0] == runs[1],
+               "state_deterministic": runs[0][1] == runs[1][1],
+               "frame_deterministic": runs[0][0]["frames"] == runs[1][0]["frames"],
+               "texture_uploads_deterministic": runs[0][0]["texture_uploads"] == runs[1][0]["texture_uploads"],
+               "tick_tape_sha256": [hashlib.sha256(json.dumps(r[1], separators=(",", ":")).encode()).hexdigest() for r in runs]}
+        reference = reference_eng3 if level in (2, 8, 10) else reference_eng1
+        if reference and not (level == 1 and password):
+            path = reference / ("training" if level == 1 else f"level{level}") / "tick_hashes.json"
+            if path.exists():
+                original = json.loads(path.read_bytes())
+                compared = min(len(original), len(runs[0][1]))
+                mismatch = next((i + 1 for i in range(compared) if original[i] != runs[0][1][i]), None)
+                row["reference"] = {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                    "ticks": len(original), "compared_ticks": compared, "first_mismatch": mismatch,
+                                    "equal_prefix": mismatch is None if compared else None}
+        rows.append(row)
+        output.write_text(json.dumps({"schema": "hercules-source-game-smoke-v1", "production": False,
+                                      "ticks_per_route": ticks, "runs_per_route": 2, "routes": rows}, indent=2) + "\n", encoding="utf-8")
+        print(f"level {level}: {row['ticks_reached']} ticks, deterministic={row['deterministic']}, stop={row['first_stop']}", flush=True)
+    return json.loads(output.read_bytes())
 
 
 if __name__ == "__main__":

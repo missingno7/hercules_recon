@@ -1,7 +1,13 @@
 /* The probe uses the canonical password unit with a read-only observation
  * of its private animation state. The production library builds it directly. */
 #include "../compat/title_context.h"
+#ifdef HERCULES_SMOKE_TITLE_UNIT
+/* Use exactly the canonical library's native compatibility view, including
+ * its module-owned TITLE CRT RNG binding. The legacy static probe stays as is. */
+#include HERCULES_SMOKE_TITLE_UNIT
+#else
 #include "../../src/title/u0cc90.c"
+#endif
 #include <SDL3/SDL.h>
 
 SDL_Scancode probe_title_password_key(int level)

@@ -25,6 +25,7 @@ void probe_remember_eng1_frame(unsigned long tick);
 void probe_report_last_eng1_frame(void);
 void probe_report_audio(const void *pcm, size_t bytes);
 void probe_report_presented(const char *boundary);
+long probe_title_start_phase(void);
 void probe_push_key(SDL_Scancode key, bool down);
 #endif
 void probe_report_frame(const char *boundary);
@@ -32,6 +33,7 @@ void probe_report_input(unsigned long mask);
 void probe_report_sync(const char *prefix, const char *suffix, unsigned long requested, int result);
 unsigned long probe_script_input(void);
 bool probe_menu_interactive(void);
+void probe_reset_title_walk(void);
 void probe_walk_controls(int password_level);
 bool probe_passwords_visible(void);
 void probe_report_window(const char *boundary);

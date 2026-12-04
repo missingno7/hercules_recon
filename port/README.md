@@ -1,5 +1,39 @@
 # Native TITLE startup
 
+The optional `HERCULES_BUILD_GAME_SMOKE=ON` exposes `hercules_game_smoke`
+(`EXCLUDE_FROM_ALL`). This is a **non-production diagnostic**: both engines
+retain their source guards and exact-RVA fail traps. It builds TITLE from the
+canonical library and reuses the bridged engine diagnostics. The host's private
+`smoke/<configuration>/` directory contains `title.dll`, `eng1.dll`, `eng3.dll`
+and SDL3. Configure with the existing ENG1 diagnostic's fresh duplicate-free
+`HERCULES_ENG1_GAP_LINK_LOG` receipt. Build with at most two compiler jobs.
+
+The smoke target compiles the canonical select, dispatch, switch and resolver.
+Only its Win32 load/unload leaves are port adapters: they restrict basenames,
+preflight the source marker without executing the file, load an absolute path
+beside the host, verify the loaded path and marker, and remove exception handlers
+and packet ranges before `FreeLibrary`. An unloaded image must cease to be
+resident. No asset working-directory change or original executable is used.
+TITLE probe observations are resolved from the active TITLE DLL. Each new TITLE
+image resets the scripted menu walk, allowing real engine returns to select
+another level through TITLE. A tick target counts completed engine dispatches
+across entries; a dispatch switching back to TITLE is recorded separately.
+
+```powershell
+cmake --build <build> --config RelWithDebInfo --target hercules_game_smoke --parallel 2
+python -B port/instrumentation/capture_eng1_init.py <build>/smoke/RelWithDebInfo/hercules_game_smoke.exe --assets assets/pc/HERCULES --game-smoke --output work/hand2/smoke_summary.json
+```
+
+`--smoke-ticks` defaults to 3000. The runner enters fresh Training and all eleven password
+level results twice with neutral gameplay input, isolated profiles, per-tick hashes,
+first guard/trap/fault and TITLE re-entry records. Password result 12 selects a
+TITLE ending phase instead of an engine; the runner records that observed
+endpoint with zero engine ticks. Password 1 separately exercises Training. `--windowed` uses the existing
+SDL window and script; headless mode uses the existing logical clock. Optional
+`--reference-eng1` and `--reference-eng3` directories compare each available
+`<route>/tick_hashes.json` tape, reporting the exact common prefix and first
+difference. Hash agreement proves that finite state projection only.
+
 The Windows x86 host links the canonical 36-unit TITLE static library and calls
 `title_0c1f0`, the historical `PC_DLLEngineMain` implementation. It publishes
 the 250-DWORD cdecl host table and owns the shared context, arena, indexed

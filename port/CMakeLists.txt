@@ -25,6 +25,12 @@ if(HERCULES_BUILD_SCENE_CAPTURE AND NOT HERCULES_BUILD_ENG1_INIT_PROBE)
     message(FATAL_ERROR "Scene capture requires the optional ENG1 diagnostic target.")
 endif()
 
+option(HERCULES_BUILD_GAME_SMOKE "Enable non-production source DLL switching smoke host" OFF)
+if(HERCULES_BUILD_GAME_SMOKE)
+    set(HERCULES_BUILD_ENG1_INIT_PROBE ON)
+    set(HERCULES_BUILD_ENG3_DIAGNOSTIC ON)
+endif()
+
 find_package(SDL3 3.4.16 EXACT REQUIRED CONFIG COMPONENTS SDL3-shared)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 include(cmake/TitleSources.cmake)
@@ -240,7 +246,10 @@ function(add_title_host target)
         target_link_options(${target} PRIVATE -static-libgcc -static-libstdc++)
     endif()
     target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
-    target_link_libraries(${target} PRIVATE hercules_title hercules_title_host_services
+    if(NOT ARGV1 STREQUAL "MODULES")
+        target_link_libraries(${target} PRIVATE hercules_title)
+    endif()
+    target_link_libraries(${target} PRIVATE hercules_title_host_services
         hercules_renderer_contract SDL3::SDL3-shared winmm dsound)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -256,6 +265,7 @@ if(HERCULES_BUILD_BOOT_PROBE)
     target_link_libraries(hercules_title_probe PRIVATE bcrypt)
     target_compile_definitions(hercules_title_probe PRIVATE HERCULES_TRACE_BOOT=1)
 endif()
+
 if(HERCULES_BUILD_ENG1_INIT_PROBE)
     include(cmake/Eng1InitProbe.cmake)
     if(HERCULES_BUILD_SCENE_CAPTURE)
@@ -286,4 +296,8 @@ if(HERCULES_BUILD_ENG3_DIAGNOSTIC AND NOT HERCULES_BUILD_ENG1_INIT_PROBE)
     target_compile_definitions(hercules_eng3_probe PRIVATE HERCULES_TRACE_BOOT=1 HERCULES_TRACE_ENG1=1)
     target_link_libraries(hercules_eng3_probe PRIVATE bcrypt)
     add_dependencies(hercules_eng3_probe hercules_eng3_diagnostic)
+endif()
+
+if(HERCULES_BUILD_GAME_SMOKE)
+    include(cmake/GameSmoke.cmake)
 endif()

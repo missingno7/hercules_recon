@@ -16,6 +16,7 @@ void cpu_video_enable_event_trace(void);
 void cpu_video_trace_packets(bool enable);
 #endif
 bool cpu_video_add_region(void *base, renderer_u32 length);
+void cpu_video_remove_region(void *base);
 int cpu_video_submit(renderer_raw32 table, bool suppress);
 /* e3up/259: explicit module-specific measured decoder boundary. */
 int cpu_video_submit_slots(renderer_raw32 table, bool suppress, renderer_u32 slot_count);

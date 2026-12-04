@@ -76,8 +76,10 @@ string(REGEX REPLACE "^LIBRARY[^\n]*\n" "" exports "${exports}")
 set(probe_exports "${CMAKE_CURRENT_BINARY_DIR}/eng1-probe/exports.def")
 file(CONFIGURE OUTPUT "${probe_exports}" CONTENT "${exports}" @ONLY)
 
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/eng1-probe/link_audit.c"
+    CONTENT "typedef int Eng1LinkAuditTranslationUnit;\n")
 add_library(hercules_eng1_probe_link_audit MODULE EXCLUDE_FROM_ALL
-    "${probe_exports}")
+    "${CMAKE_CURRENT_BINARY_DIR}/eng1-probe/link_audit.c" "${probe_exports}")
 set_target_properties(hercules_eng1_probe_link_audit PROPERTIES LINKER_LANGUAGE CXX)
 target_link_libraries(hercules_eng1_probe_link_audit PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,${probe_archive}>")
 target_link_options(hercules_eng1_probe_link_audit PRIVATE /OPT:NOREF /INCREMENTAL:NO)

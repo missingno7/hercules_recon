@@ -26,6 +26,21 @@ extern void title_0f460(TitleProc *);
 extern int g_2a07c, g_2a038, g_2a068;
 extern unsigned int g_2a030;
 
+#ifdef HERCULES_GAME_SMOKE
+#include "smoke_loader.h"
+#define g_29e18 (*(TitleProc (*)[16])smoke_title_symbol("g_29e18"))
+#define g_2a07c (*(int *)smoke_title_symbol("g_2a07c"))
+#define g_2a038 (*(int *)smoke_title_symbol("g_2a038"))
+#define g_2a068 (*(int *)smoke_title_symbol("g_2a068"))
+#define g_2a030 (*(int *)smoke_title_symbol("g_2a030"))
+#define g_2bb34 (*(int *)smoke_title_symbol("g_2bb34"))
+#define g_2bb38 (*(int *)smoke_title_symbol("g_2bb38"))
+#define title_07510 ((void (*)(TitleProc *))smoke_title_symbol("title_07510"))
+#define title_0f460 ((void (*)(TitleProc *))smoke_title_symbol("title_0f460"))
+#define title_164b0 ((void (*)(TitleProc *))smoke_title_symbol("title_164b0"))
+#define probe_title_password_key ((SDL_Scancode (*)(int))smoke_title_symbol("probe_title_password_key"))
+#endif
+
 static long process_phase(void (*callback)(TitleProc *))
 {
     size_t i;
@@ -81,11 +96,19 @@ static void push_key(SDL_Scancode key, bool down)
            "\"args\":[[\"u32\",%u],[\"bool\",%s]],\"results\":[]}}\n", (unsigned int)key, down ? "true" : "false");
 }
 
+static SDL_Scancode held;
+static enum { enter_menu, choose_passwords, leave_passwords, confirm_password,
+              choose_start, wait_handoff } stage;
+void probe_reset_title_walk(void)
+{
+    if (held) push_key(held, false);
+    held = SDL_SCANCODE_UNKNOWN;
+    stage = enter_menu;
+    password_steps = 0;
+}
+
 void probe_walk_controls(int password_level)
 {
-    static SDL_Scancode held;
-    static enum { enter_menu, choose_passwords, leave_passwords, confirm_password,
-                  choose_start, wait_handoff } stage;
 
     if (process_phase(title_0f460) == 1)
         ++password_steps;
@@ -142,7 +165,14 @@ void probe_walk_controls(int password_level)
 }
 
 #ifdef HERCULES_TRACE_ENG1
+#ifndef HERCULES_GAME_SMOKE
 extern void title_164b0(TitleProc *);
+#endif
+
+long probe_title_start_phase(void)
+{
+    return process_phase(title_164b0);
+}
 
 void probe_push_key(SDL_Scancode key, bool down)
 {
@@ -307,10 +337,10 @@ static void report_module_state(const ResourceCallbackContext *context,
         {"resource.transfer_status", REPLAY_U16, context->transfer_status_0dc, NULL},
         {"rng.host.shared_first", REPLAY_U32, context->unknown_048, NULL},
         {"rng.host.shared_second", REPLAY_U32, context->unknown_04c, NULL},
-        {"title.menu.highlight", REPLAY_U32, g_2a030, NULL},
-        {"title.menu.idle_ticks", REPLAY_I32, g_2a038, NULL},
+        {"title.menu.highlight", REPLAY_U32, title ? g_2a030 : 0, NULL},
+        {"title.menu.idle_ticks", REPLAY_I32, title ? g_2a038 : 0, NULL},
         {"title.menu.phase", REPLAY_I32, title ? menu_phase() : -1, NULL},
-        {"title.menu.subphase", REPLAY_I32, g_2a07c, NULL},
+        {"title.menu.subphase", REPLAY_I32, title ? g_2a07c : 0, NULL},
     };
     enum { common_count = sizeof(common_fields) / sizeof(common_fields[0]), training_count = 9 };
     struct replay_field fields[common_count + training_count];
@@ -387,6 +417,9 @@ static void report_module_state(const ResourceCallbackContext *context,
 void probe_report_state(const ResourceCallbackContext *context,
                         const unsigned char pad[4], const char *boundary)
 {
+#ifdef HERCULES_GAME_SMOKE
+    if (!smoke_title_loaded()) return;
+#endif
     report_module_state(context, pad, boundary, "title", false);
 }
 

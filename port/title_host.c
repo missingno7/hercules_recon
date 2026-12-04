@@ -2,6 +2,11 @@
 #include <SDL3/SDL.h>
 #ifdef HERCULES_TRACE_ENG1
 #include "instrumentation/eng1_probe_driver.h"
+#ifdef HERCULES_GAME_SMOKE
+#include "instrumentation/smoke_loader.h"
+extern void smoke_canonical_resolve(void);
+extern void __cdecl host_engine_select(const char *, const char *);
+#endif
 #include "instrumentation/oracle_probe.h"
 #endif
 #include <SDL3/SDL_main.h>
@@ -256,7 +261,11 @@ static bool training_checkpoint(unsigned long tick)
     if (modern_motion_capture())
         return tick == eng1_training_ticks;
 #endif
-    return eng3_password_idle || tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
+    return
+#ifndef HERCULES_GAME_SMOKE
+        eng3_password_idle ||
+#endif
+        tick == 30 || tick == 60 || tick == 120 || tick == 300 || tick == eng1_training_ticks ||
            eng1_extra_checkpoints[tick];
 }
 
@@ -291,7 +300,11 @@ static void begin_eng3_epoch_dispatch(void)
 {
     /* Its first engine call can start inside TITLE's dispatch, so slot89
      * also arms this observer lazily. Only the headless password probe. */
-    if (!eng3_epoch_dispatch && engine_active && eng3_active &&
+    if (
+#ifdef HERCULES_GAME_SMOKE
+        false &&
+#endif
+        !eng3_epoch_dispatch && engine_active && eng3_active &&
         eng3_password_idle && !windowed && eng1_training_ticks) {
         if (!probe_eng3_epoch_begin_dispatch(context, eng1_training_tick + 1))
             stop_host("ENG3 epoch capture", probe_eng3_epoch_failure(), 1);
@@ -348,12 +361,15 @@ static int __cdecl reset_display_context(void)
     return 0;
 }
 
+#ifndef HERCULES_GAME_SMOKE
 void hercules_title_display_environment(int x, int y, int horizontal, int vertical, int mode)
 {
     /* Port compatibility call sites provide the observed EXE 0x01bd0
      * operands explicitly. Keep the copied-table boundary. */
     g_engine_interface.slot_04c(x, y, horizontal, vertical, mode);
 }
+
+#endif
 
 static int __cdecl allocate_title_block(int output, int bytes, int flags)
 {
@@ -676,9 +692,53 @@ static int __cdecl request_title_engine(const char *prefix, const char *suffix)
 #ifdef HERCULES_TRACE_BOOT
     probe_report_engine("engine.switch_request", prefix, suffix);
 #endif
+#ifdef HERCULES_GAME_SMOKE
+    if (!engine_active && prefix && suffix) {
+        const bool eng3 = strstr(prefix, "ENGINE3") != NULL || strstr(prefix, "engine3") != NULL;
+        REPORT_STATE(eng3 ? "eng3_handoff" : "eng1_handoff");
+    }
+#endif
     return host_service_4040(prefix, suffix); /* EXE 0x4040, host_engine_switch.c */
 }
 
+#ifdef HERCULES_GAME_SMOKE
+static unsigned long smoke_entries, smoke_title_entries;
+static bool smoke_title_pending;
+
+void __cdecl host_engine_resolve(void)
+{
+    bool was_engine = engine_active;
+    bool eng1 = strstr(g_host_engine_path_91bbd8, "\\eng1.dll") != NULL;
+    bool eng3 = strstr(g_host_engine_path_91bbd8, "\\eng3.dll") != NULL;
+    probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
+    if (was_engine) {
+        printf("{\"smoke_engine_return\":{\"entry\":%lu,\"completed_ticks\":%lu,\"level\":%u}}\n",
+               smoke_entries, eng1_training_tick, (unsigned int)context->unknown_000[0]);
+        report_eng1_boundary();
+    }
+    engine_active = false;
+    eng3_active = false;
+    smoke_canonical_resolve(); /* canonical 0x5c20, port-restricted Win32 leaves */
+    if (eng1 || eng3) {
+        printf("{\"title_level_selection\":{\"level\":%u,\"difficulty\":%u,\"module\":\"%s\"}}\n",
+               (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe], eng3 ? "eng3" : "eng1");
+        if (title_password_level && context->unknown_000[0] != title_password_level)
+            stop_host("TITLE password selection", "selected level disagrees with requested route", 1);
+        /* Handoff was recorded before unloading TITLE by the switch callback. */
+        if (!eng1_probe_attach(g_host_engine_module_91c468, eng3, report_eng1_boundary))
+            stop_host("smoke diagnostic attach", SDL_GetError(), 1);
+        ++smoke_entries;
+        eng1_frame_watermark = cpu_video_frames();
+        engine_active = true;
+        eng3_active = eng3;
+    } else {
+        ++smoke_title_entries;
+        smoke_title_pending = was_engine;
+        probe_reset_title_walk();
+        menu_reported = passwords_reported = false;
+    }
+}
+#else
 /* Host EngineSelect at 0x5b30 normalizes the request before resolution. */
 void __cdecl host_engine_resolve(void)
 {
@@ -762,6 +822,8 @@ void __cdecl host_engine_resolve(void)
 #endif
     stop_host("native engine resolution", g_host_engine_path_91bbd8, unsupported_service_exit);
 }
+
+#endif
 
 static void bind_opaque_slot(unsigned long *word, TitleSlot provider)
 {
@@ -1011,6 +1073,9 @@ static void close_host(void)
         cleanup_native_74c0();
         archive_shutdown();
     }
+#ifdef HERCULES_GAME_SMOKE
+    smoke_loader_shutdown();
+#endif
     SDL_Quit();
 }
 
@@ -1065,6 +1130,23 @@ void __cdecl native_scheduled_dispatch(void)
     BOOT_TRACE("TITLE host calling PC_DLLEngineMain (step %lu, flags=%u)\n", step, flags);
 #endif
     host_engine_dispatch_5ec0();
+#ifdef HERCULES_GAME_SMOKE
+    if (!engine_active && title_password_level == 12) {
+        long phase = probe_title_start_phase();
+        /* TITLE 0x164b0 case 0x29: password result 12 selects a TITLE
+         * ending process (0xcf easy / 0xfa otherwise), never an engine. */
+        if (phase == 0xcf || phase == 0xfa) {
+            printf("{\"smoke_title_endpoint\":{\"password_level\":12,\"phase\":%ld,\"engine_ticks\":0}}\n", phase);
+            dispatch_complete = true;
+        }
+    }
+    if (smoke_title_pending) {
+        printf("{\"smoke_title_reentry\":{\"title_entry\":%lu,\"after_engine_entry\":%lu,\"dispatch\":%lu}}\n",
+               smoke_title_entries, smoke_entries, step);
+        REPORT_STATE("smoke_title_reentry");
+        smoke_title_pending = false;
+    }
+#endif
 #ifdef HERCULES_SCENE_CAPTURE
     scene_capture_end(context->tick_038);
 #endif
@@ -1077,7 +1159,11 @@ void __cdecl native_scheduled_dispatch(void)
             if (eng3_epoch_dispatch) {
                 if (!probe_eng3_epoch_complete_dispatch(context))
                     stop_host("ENG3 epoch capture", probe_eng3_epoch_failure(), 1);
-            } else if (!eng1_sweep_seed && !eng1_password_idle && context->tick_038 != tick)
+            } else if (
+#ifdef HERCULES_GAME_SMOKE
+                false &&
+#endif
+                !eng1_sweep_seed && !eng1_password_idle && context->tick_038 != tick)
                 stop_host("ENG1 Training tick", "engine tick disagrees with completed dispatch count", 1);
             if (eng3_active)
                 probe_report_eng3_tick_state(context);
@@ -1188,7 +1274,11 @@ int main(int argc, char **argv)
             char *end;
             const char *number = argv[++arg];
             long level = strtol(number, &end, 10);
-            if (end == number || *end || (level != 3 && level != 5 && level != 6 && level != 7 && level != 9 && level != 11))
+            if (end == number || *end || (level != 3 && level != 5 && level != 6 && level != 7 && level != 9 && level != 11
+#ifdef HERCULES_GAME_SMOKE
+                && level != 1 && level != 12
+#endif
+                ))
                 stop_host("ENG1 password idle", "expected an ENG1 password level: 3, 5, 6, 7, 9 or 11", 1);
             eng1_password_idle = true;
             eng1_training_idle = true;
@@ -1265,12 +1355,23 @@ int main(int argc, char **argv)
     if ((eng1_sweep_seed && (!eng1_training_ticks || windowed)) ||
         ((title_password_level || title_advance_from_forest) && !eng1_sweep_seed && !eng3_password_idle && !eng1_password_idle))
         stop_host("ENG1 sweep", "requires a headless tick target and a nonzero seed", 1);
-    if (eng1_password_idle && (windowed || !eng1_training_ticks || eng1_sweep_seed || eng3_password_idle ||
+    if (eng1_password_idle && (
+#ifndef HERCULES_GAME_SMOKE
+        windowed ||
+#endif
+        !eng1_training_ticks || eng1_sweep_seed || eng3_password_idle ||
                                eng1_probe_level >= 0 || title_advance_from_forest || oracle_tape ||
                                (title_password_level != 3 && title_password_level != 5 && title_password_level != 6 &&
-                                title_password_level != 7 && title_password_level != 9 && title_password_level != 11)))
+                                title_password_level != 7 && title_password_level != 9 && title_password_level != 11
+#ifdef HERCULES_GAME_SMOKE
+                                && title_password_level != 1 && title_password_level != 12
+#endif
+                                )))
         stop_host("ENG1 password idle", "requires a headless finite tick target and the unmodified TITLE password route", 1);
     if (eng3_password_idle && ((windowed
+#ifdef HERCULES_GAME_SMOKE
+                              && false
+#endif
 #ifdef HERCULES_MODERN_RENDERER
                               && !modern_enabled()
 #endif
@@ -1351,7 +1452,11 @@ int main(int argc, char **argv)
         stop_host("host timer", "cannot request the original 1 ms timer resolution", 1);
     startup_complete = true;
     g_host_engine_source_table_cell_365a0 = &host_table;
+#ifdef HERCULES_GAME_SMOKE
+    host_engine_select("TITLE", ".DLL");
+#else
     g_host_engine_entry_91c45c = (FARPROC)title_0c1f0;
+#endif
 #ifdef HERCULES_TRACE_BOOT
     if (script_walk)
         probe_install_slot_trace(&host_table);

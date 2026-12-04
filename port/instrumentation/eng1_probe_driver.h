@@ -15,6 +15,8 @@ typedef struct Eng1TrainingState {
 
 typedef void (__cdecl *Eng1StopObserver)(void);
 FARPROC eng1_probe_load(bool eng3, Eng1StopObserver observer);
+FARPROC eng1_probe_attach(HMODULE image, bool eng3, Eng1StopObserver observer);
+void eng1_probe_detach(void);
 void eng1_probe_log_slot(unsigned int slot, const void *return_address);
 void eng1_probe_report_terminal_slot(void);
 bool eng1_probe_training_state(Eng1TrainingState *state);
