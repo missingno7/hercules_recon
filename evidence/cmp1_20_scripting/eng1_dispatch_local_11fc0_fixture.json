@@ -1,0 +1,1216 @@
+{
+  "schema": 1,
+  "family": "eng1_dispatch_local_11fc0_fixture",
+  "scope": "Finite reset fixture for ENG1.DLL RVA 0x11fc0 using original-backed data prefixes from its source and native absolute addresses. Compares ordered calls (none), call-boundary memory (none), final declared memory and return under each compiler; no complete data ownership/capacity or runtime claim.",
+  "functions": [
+    "eng1.dispatch_local_11fc0"
+  ],
+  "regions": [
+    {
+      "name": "fixture_context",
+      "va": "0x60000000",
+      "size": 64,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "fixture_context_b",
+      "va": "0x60000100",
+      "size": 64,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "interface_prefix",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1610612736
+        ]
+      ],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "cold_state_prefix",
+      "size": 28,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70820"
+      },
+      "writes": [],
+      "rva": "0x70820"
+    },
+    {
+      "name": "setup_word_7219e",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7219e"
+      },
+      "writes": [],
+      "rva": "0x7219e"
+    },
+    {
+      "name": "setup_word_7219c",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7219c"
+      },
+      "writes": [],
+      "rva": "0x7219c"
+    },
+    {
+      "name": "setup_word_721a2",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a2"
+      },
+      "writes": [],
+      "rva": "0x721a2"
+    },
+    {
+      "name": "setup_word_721a4",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a4"
+      },
+      "writes": [],
+      "rva": "0x721a4"
+    },
+    {
+      "name": "setup_word_72194",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72194"
+      },
+      "writes": [],
+      "rva": "0x72194"
+    },
+    {
+      "name": "setup_word_721a6",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a6"
+      },
+      "writes": [],
+      "rva": "0x721a6"
+    },
+    {
+      "name": "setup_word_721a0",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a0"
+      },
+      "writes": [],
+      "rva": "0x721a0"
+    },
+    {
+      "name": "setup_dword_6ef5c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x6ef5c"
+      },
+      "writes": [],
+      "rva": "0x6ef5c"
+    },
+    {
+      "name": "setup_dword_72188",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72188"
+      },
+      "writes": [],
+      "rva": "0x72188"
+    },
+    {
+      "name": "setup_clear_prefix",
+      "size": 24,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72140"
+      },
+      "writes": [],
+      "rva": "0x72140"
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$interface_prefix",
+    "_g_cold_start_state_bytes_70820": "$cold_state_prefix",
+    "_g_eng1_setup_word_7219e": "$setup_word_7219e",
+    "_g_eng1_setup_word_7219c": "$setup_word_7219c",
+    "_g_eng1_setup_word_721a2": "$setup_word_721a2",
+    "_g_eng1_setup_word_721a4": "$setup_word_721a4",
+    "_g_eng1_setup_word_72194": "$setup_word_72194",
+    "_g_eng1_setup_word_721a6": "$setup_word_721a6",
+    "_g_eng1_setup_word_721a0": "$setup_word_721a0",
+    "_g_eng1_setup_dword_6ef5c": "$setup_dword_6ef5c",
+    "_g_eng1_setup_dword_72188": "$setup_dword_72188",
+    "_g_eng1_setup_clear_72140": "$setup_clear_prefix"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {
+    "case_plan": [
+      {
+        "name": "poisoned-state-context-a",
+        "entry": "eng1.dispatch_local_11fc0",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "interface_prefix": [
+            [
+              4,
+              "u32",
+              1610612736
+            ]
+          ],
+          "fixture_context": [
+            [
+              34,
+              "u16",
+              41394
+            ]
+          ],
+          "fixture_context_b": [
+            [
+              34,
+              "u16",
+              50132
+            ]
+          ],
+          "cold_state_prefix": [
+            [
+              2,
+              "u16",
+              42330
+            ],
+            [
+              14,
+              "u16",
+              23205
+            ]
+          ],
+          "setup_word_7219e": [
+            [
+              0,
+              "u16",
+              65535
+            ]
+          ],
+          "setup_word_7219c": [
+            [
+              0,
+              "u16",
+              61453
+            ]
+          ],
+          "setup_word_721a2": [
+            [
+              0,
+              "u16",
+              4660
+            ]
+          ],
+          "setup_word_721a4": [
+            [
+              0,
+              "u16",
+              39030
+            ]
+          ],
+          "setup_word_72194": [
+            [
+              0,
+              "u16",
+              32769
+            ]
+          ],
+          "setup_word_721a6": [
+            [
+              0,
+              "u16",
+              48879
+            ]
+          ],
+          "setup_word_721a0": [
+            [
+              0,
+              "u16",
+              30292
+            ]
+          ],
+          "setup_dword_6ef5c": [
+            [
+              0,
+              "u32",
+              2779077210
+            ]
+          ],
+          "setup_dword_72188": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ],
+          "setup_clear_prefix": [
+            [
+              0,
+              "u32",
+              286331153
+            ],
+            [
+              4,
+              "u32",
+              572662306
+            ],
+            [
+              8,
+              "u32",
+              858993459
+            ],
+            [
+              12,
+              "u32",
+              1145324612
+            ],
+            [
+              16,
+              "u32",
+              1431655765
+            ],
+            [
+              20,
+              "u32",
+              1717986918
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "poisoned-state-context-b",
+        "entry": "eng1.dispatch_local_11fc0",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "interface_prefix": [
+            [
+              4,
+              "u32",
+              1610612992
+            ]
+          ],
+          "fixture_context": [
+            [
+              34,
+              "u16",
+              24175
+            ]
+          ],
+          "fixture_context_b": [
+            [
+              34,
+              "u16",
+              31371
+            ]
+          ],
+          "cold_state_prefix": [
+            [
+              2,
+              "u16",
+              42330
+            ],
+            [
+              14,
+              "u16",
+              23205
+            ]
+          ],
+          "setup_word_7219e": [
+            [
+              0,
+              "u16",
+              65535
+            ]
+          ],
+          "setup_word_7219c": [
+            [
+              0,
+              "u16",
+              61453
+            ]
+          ],
+          "setup_word_721a2": [
+            [
+              0,
+              "u16",
+              4660
+            ]
+          ],
+          "setup_word_721a4": [
+            [
+              0,
+              "u16",
+              39030
+            ]
+          ],
+          "setup_word_72194": [
+            [
+              0,
+              "u16",
+              32769
+            ]
+          ],
+          "setup_word_721a6": [
+            [
+              0,
+              "u16",
+              48879
+            ]
+          ],
+          "setup_word_721a0": [
+            [
+              0,
+              "u16",
+              30292
+            ]
+          ],
+          "setup_dword_6ef5c": [
+            [
+              0,
+              "u32",
+              2779077210
+            ]
+          ],
+          "setup_dword_72188": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ],
+          "setup_clear_prefix": [
+            [
+              0,
+              "u32",
+              286331153
+            ],
+            [
+              4,
+              "u32",
+              572662306
+            ],
+            [
+              8,
+              "u32",
+              858993459
+            ],
+            [
+              12,
+              "u32",
+              1145324612
+            ],
+            [
+              16,
+              "u32",
+              1431655765
+            ],
+            [
+              20,
+              "u32",
+              1717986918
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      }
+    ],
+    "domain_note": "Two independent context targets and nonzero preimages across every field the original writes; original PC initializer bytes remain the base state. Prefixes are access-derived finite fixture storage only.",
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "interface_prefix",
+        "rva": "0x70f20",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x70f20"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim",
+        "writes": [
+          [
+            4,
+            "u32",
+            1610612736
+          ]
+        ]
+      },
+      {
+        "name": "cold_state_prefix",
+        "rva": "0x70820",
+        "type": "u8",
+        "count": 28,
+        "symbols": [
+          "_g_cold_start_state_bytes_70820"
+        ],
+        "initial": {
+          "pe_rva": "0x70820"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_7219e",
+        "rva": "0x7219e",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_7219e"
+        ],
+        "initial": {
+          "pe_rva": "0x7219e"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_7219c",
+        "rva": "0x7219c",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_7219c"
+        ],
+        "initial": {
+          "pe_rva": "0x7219c"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_721a2",
+        "rva": "0x721a2",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a2"
+        ],
+        "initial": {
+          "pe_rva": "0x721a2"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_721a4",
+        "rva": "0x721a4",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a4"
+        ],
+        "initial": {
+          "pe_rva": "0x721a4"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_72194",
+        "rva": "0x72194",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_72194"
+        ],
+        "initial": {
+          "pe_rva": "0x72194"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_721a6",
+        "rva": "0x721a6",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a6"
+        ],
+        "initial": {
+          "pe_rva": "0x721a6"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_word_721a0",
+        "rva": "0x721a0",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_word_721a0"
+        ],
+        "initial": {
+          "pe_rva": "0x721a0"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_dword_6ef5c",
+        "rva": "0x6ef5c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_6ef5c"
+        ],
+        "initial": {
+          "pe_rva": "0x6ef5c"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_dword_72188",
+        "rva": "0x72188",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_72188"
+        ],
+        "initial": {
+          "pe_rva": "0x72188"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      },
+      {
+        "name": "setup_clear_prefix",
+        "rva": "0x72140",
+        "type": "u32",
+        "count": 6,
+        "symbols": [
+          "_g_eng1_setup_clear_72140"
+        ],
+        "initial": {
+          "pe_rva": "0x72140"
+        },
+        "domain": "fixture-only native RVA access prefix; no production data ownership or capacity claim"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "eng1.dispatch_local_11fc0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "poisoned-state-context-a",
+      "entry": "eng1.dispatch_local_11fc0",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "interface_prefix": [
+          [
+            4,
+            "u32",
+            1610612736
+          ]
+        ],
+        "fixture_context": [
+          [
+            34,
+            "u16",
+            41394
+          ]
+        ],
+        "fixture_context_b": [
+          [
+            34,
+            "u16",
+            50132
+          ]
+        ],
+        "cold_state_prefix": [
+          [
+            2,
+            "u16",
+            42330
+          ],
+          [
+            14,
+            "u16",
+            23205
+          ]
+        ],
+        "setup_word_7219e": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ],
+        "setup_word_7219c": [
+          [
+            0,
+            "u16",
+            61453
+          ]
+        ],
+        "setup_word_721a2": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "setup_word_721a4": [
+          [
+            0,
+            "u16",
+            39030
+          ]
+        ],
+        "setup_word_72194": [
+          [
+            0,
+            "u16",
+            32769
+          ]
+        ],
+        "setup_word_721a6": [
+          [
+            0,
+            "u16",
+            48879
+          ]
+        ],
+        "setup_word_721a0": [
+          [
+            0,
+            "u16",
+            30292
+          ]
+        ],
+        "setup_dword_6ef5c": [
+          [
+            0,
+            "u32",
+            2779077210
+          ]
+        ],
+        "setup_dword_72188": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ],
+        "setup_clear_prefix": [
+          [
+            0,
+            "u32",
+            286331153
+          ],
+          [
+            4,
+            "u32",
+            572662306
+          ],
+          [
+            8,
+            "u32",
+            858993459
+          ],
+          [
+            12,
+            "u32",
+            1145324612
+          ],
+          [
+            16,
+            "u32",
+            1431655765
+          ],
+          [
+            20,
+            "u32",
+            1717986918
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "poisoned-state-context-b",
+      "entry": "eng1.dispatch_local_11fc0",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "interface_prefix": [
+          [
+            4,
+            "u32",
+            1610612992
+          ]
+        ],
+        "fixture_context": [
+          [
+            34,
+            "u16",
+            24175
+          ]
+        ],
+        "fixture_context_b": [
+          [
+            34,
+            "u16",
+            31371
+          ]
+        ],
+        "cold_state_prefix": [
+          [
+            2,
+            "u16",
+            42330
+          ],
+          [
+            14,
+            "u16",
+            23205
+          ]
+        ],
+        "setup_word_7219e": [
+          [
+            0,
+            "u16",
+            65535
+          ]
+        ],
+        "setup_word_7219c": [
+          [
+            0,
+            "u16",
+            61453
+          ]
+        ],
+        "setup_word_721a2": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "setup_word_721a4": [
+          [
+            0,
+            "u16",
+            39030
+          ]
+        ],
+        "setup_word_72194": [
+          [
+            0,
+            "u16",
+            32769
+          ]
+        ],
+        "setup_word_721a6": [
+          [
+            0,
+            "u16",
+            48879
+          ]
+        ],
+        "setup_word_721a0": [
+          [
+            0,
+            "u16",
+            30292
+          ]
+        ],
+        "setup_dword_6ef5c": [
+          [
+            0,
+            "u32",
+            2779077210
+          ]
+        ],
+        "setup_dword_72188": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ],
+        "setup_clear_prefix": [
+          [
+            0,
+            "u32",
+            286331153
+          ],
+          [
+            4,
+            "u32",
+            572662306
+          ],
+          [
+            8,
+            "u32",
+            858993459
+          ],
+          [
+            12,
+            "u32",
+            1145324612
+          ],
+          [
+            16,
+            "u32",
+            1431655765
+          ],
+          [
+            20,
+            "u32",
+            1717986918
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.dispatch_local_11fc0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "931f703387a1b6c2679bd908837665da98921020cb8d61099bda24b63640221d",
+    "prototype": {
+      "id": "eng1.dispatch_local_11fc0",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/setup_leaf_dependencies.c",
+      "symbol": "_dispatch_local_11fc0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x11fc0",
+      "size": 128,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl dispatch_local_11fc0(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 2,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 13,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219e",
+        "offset": 19,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 32,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "offset": 39,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "offset": 46,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "offset": 52,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "offset": 58,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_72194",
+        "offset": 64,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "offset": 71,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a0",
+        "offset": 79,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "offset": 84,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "offset": 89,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_setup_clear_72140",
+        "offset": 104,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/setup_leaf_dependencies.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\build\\1302cab9cb0e89be.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_leaf_dependencies.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.13000850001117215,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_leaf_dependencies.c": "931f703387a1b6c2679bd908837665da98921020cb8d61099bda24b63640221d",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_shared_state.h": "8f0b50908434a003c4c4ca8e1a63c13cfed2adfbdeb57a1a83f825d808aebd38",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\resource_runtime_data.h": "037cde5643ee13367217a408c09ece4a90e346592bc08454165f5d763bd6719e",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+      },
+      "stdout": "setup_leaf_dependencies.c\r\n",
+      "stderr": "",
+      "object_sha256": "8e730e14c76d65d7055e88af4e408c2f2df61523b72665c2ed205ad30024f427",
+      "object_path": "work\\cmp1-20\\build\\1302cab9cb0e89be.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_cold_start_state_bytes_70820",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219e",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_7219c",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a2",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a4",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_72194",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a6",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_word_721a0",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_6ef5c",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      },
+      {
+        "symbol": "_g_eng1_setup_clear_72140",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+          "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+          "Original ENG1.DLL direct address operands and recovery.json entry extent"
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 93,
+      "udt_layouts": 2,
+      "type_stream_sha256": "d09d3d9d5ed6a6f5eb4e583d2a1dde13ee2cd82f1643ee227fe5012d5901f3a6"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.5151757000130601,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "src/eng1/setup_leaf_dependencies.c body for dispatch_local_11fc0",
+      "src/eng1/setup_shared_state.h exact accessed prefix declarations",
+      "Original ENG1.DLL direct address operands and recovery.json entry extent"
+    ]
+  }
+}

@@ -1,0 +1,5865 @@
+{
+  "schema": 1,
+  "family": "pk14_eng1_19290",
+  "scope": "ENG1 0x19290 player collision and boundary transition. Synthetic normal and collision actor records are rooted through the original pointer cells; image identities use one original byte at each address only for pointer comparison. Collision tests record explicit external services and exclude their independent behavior.",
+  "functions": [
+    "eng1.native_code_target_0019290"
+  ],
+  "regions": [
+    {
+      "name": "global_eng1_sim_state_72110",
+      "rva": "0x72110",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_normal_actor_pool",
+      "rva": "0x72860",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342373888
+        ]
+      ]
+    },
+    {
+      "name": "global_g_eng1_6ef70",
+      "rva": "0x6ef70",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "target_g_normal_actor_pool",
+      "va": "0x50030000",
+      "size": 268,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e2f4281cd5c63ca4a0ad7767bb6d9bd2a5c5e1bba7624194eefdff3a8e64a5607cd0f9f510bf7ef7942cb81b513fd434d12697a319b8f27b361db91ad9d87ee85e900f8eb3a0b458c76f32d7c24c82753ec77cf5f0d4802dce7a6218abfe033b153ef617166ac4a3208c160850a3a4305089059b8a6f03562bc142596c1c887877a14930e7a3330152b611cc77a5c2d025fd027946b076e33297d038c64467ee269195bd3beb97533fbe833d182fda2034298a836e386a389e856f3d800964b756c7274736eac5bf21b5b1050e3285a7479f59d0eab1140e79e099c8a90f7746ee4bbe9a5d570e232f818307f7fbd821aecbb5e3b0c7a2335d8145e2f58a3584c9ef9f3120089830f71879c9"
+      },
+      "writes": []
+    },
+    {
+      "name": "collision_actor",
+      "va": "0x50040000",
+      "size": 268,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "trace_writes": true
+    },
+    {
+      "name": "image_53e58",
+      "rva": "0x53e58",
+      "size": 1,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x53e58"
+      },
+      "writable": false
+    },
+    {
+      "name": "image_53e80",
+      "rva": "0x53e80",
+      "size": 1,
+      "kind": "resource",
+      "initial": {
+        "pe_rva": "0x53e80"
+      },
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "_eng1_sim_state_72110": "$global_eng1_sim_state_72110",
+    "_g_normal_actor_pool": "$global_g_normal_actor_pool",
+    "_g_eng1_6ef70": "$global_g_eng1_6ef70",
+    "_g_eng1_image_53e58": "$image_53e58",
+    "_g_eng1_image_53e80": "$image_53e80"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_64-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            100,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_64-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            100,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_64-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            100,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_64-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            100,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_65-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            101,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_65-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            101,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_65-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            101,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_65-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            101,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_66-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            102,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_66-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            102,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_66-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            102,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_66-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            102,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_67-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            103,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_67-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            103,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_67-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            103,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_67-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            103,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_30-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            48,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_30-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            48,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_30-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            48,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_30-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            48,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_31-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            49,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_31-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            49,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_31-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            49,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_31-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            49,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_32-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            50,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_32-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            50,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_32-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            50,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_32-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            50,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_33-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            51,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_33-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            51,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_33-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            51,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_33-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            51,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a8-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            168,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a8-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            168,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a8-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            168,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a8-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            168,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a9-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            169,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a9-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            169,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a9-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            169,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a9-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            169,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_aa-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            170,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_aa-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            170,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_aa-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            170,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_aa-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            170,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_ab-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            171,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_ab-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            171,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_ab-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            171,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_ab-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            171,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_108-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            264,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_108-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            264,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_108-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            264,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_108-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            264,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_109-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            265,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_109-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            265,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_109-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            265,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_109-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            265,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10a-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            266,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10a-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            266,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10a-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            266,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10a-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            266,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10b-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            267,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10b-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            267,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10b-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            267,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_10b-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            267,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b0-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            176,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b0-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            176,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b0-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            176,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b0-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            176,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b1-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            177,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b1-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            177,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b1-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            177,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b1-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            177,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b2-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            178,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b2-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            178,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b2-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            178,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b2-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            178,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b3-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            179,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b3-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            179,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b3-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            179,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b3-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            179,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_8-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_8-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_8-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_8-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            8,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_9-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            9,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_9-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            9,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_9-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            9,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_9-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            9,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            10,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            10,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            10,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_a-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            10,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            11,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            11,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            11,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_b-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            11,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_4-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            4,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_4-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            4,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_4-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            4,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_4-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            4,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_5-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            5,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_5-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            5,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_5-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            5,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_5-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            5,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_6-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            6,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_6-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            6,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_6-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            6,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_6-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            6,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_7-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            7,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_7-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            7,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_7-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            7,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_7-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            7,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_0-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_0-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_0-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            0,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_0-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            0,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_1-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            1,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_1-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            1,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_1-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            1,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_1-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            1,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_2-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            2,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_2-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            2,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_2-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            2,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_2-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            2,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_3-00000000",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            3,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_3-00000001",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            3,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_3-000000fe",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            3,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_normal_actor_pool-byte_3-000000ff",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            3,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng1.native_code_target_0019290",
+      "args": [],
+      "vars": {},
+      "generate": {
+        "field_0_target_g_normal_actor_pool_0": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_1": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_2": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_3": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_4": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_5": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_6": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_7": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_8": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_9": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_10": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_11": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_12": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_13": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_14": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_15": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_16": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_17": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_18": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_19": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_20": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_21": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_22": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_23": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_24": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_25": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_26": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_27": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_28": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_29": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_30": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_normal_actor_pool_31": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "target_g_normal_actor_pool": [
+          [
+            100,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_0"
+          ],
+          [
+            101,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_1"
+          ],
+          [
+            102,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_2"
+          ],
+          [
+            103,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_3"
+          ],
+          [
+            48,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_4"
+          ],
+          [
+            49,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_5"
+          ],
+          [
+            50,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_6"
+          ],
+          [
+            51,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_7"
+          ],
+          [
+            168,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_8"
+          ],
+          [
+            169,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_9"
+          ],
+          [
+            170,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_10"
+          ],
+          [
+            171,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_11"
+          ],
+          [
+            264,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_12"
+          ],
+          [
+            265,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_13"
+          ],
+          [
+            266,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_14"
+          ],
+          [
+            267,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_15"
+          ],
+          [
+            176,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_16"
+          ],
+          [
+            177,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_17"
+          ],
+          [
+            178,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_18"
+          ],
+          [
+            179,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_19"
+          ],
+          [
+            8,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_20"
+          ],
+          [
+            9,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_21"
+          ],
+          [
+            10,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_22"
+          ],
+          [
+            11,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_23"
+          ],
+          [
+            4,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_24"
+          ],
+          [
+            5,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_25"
+          ],
+          [
+            6,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_26"
+          ],
+          [
+            7,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_27"
+          ],
+          [
+            0,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_28"
+          ],
+          [
+            1,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_29"
+          ],
+          [
+            2,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_30"
+          ],
+          [
+            3,
+            "u8",
+            "$field_0_target_g_normal_actor_pool_31"
+          ]
+        ]
+      }
+    }
+  ],
+  "unknown_contract": [
+    {
+      "kind": "global_binding",
+      "subject": "_g_collision_context",
+      "reason": "Candidate evidence failed size or section agreement.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_15670",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_19440",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_02d1f0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_02d320",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.eng1_native_code_target_02cd30",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.eng1_native_dep_002d440",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.244d0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.24c60",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.24f50",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00266a0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0092c0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_009890",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_009a20",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00a490",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00a910",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00b3f0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.0bb90",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00bc50",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00d240",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00d7d0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00de50",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00fa00",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0019c20",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_01a2b0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19d70",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.197b0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19820",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19890",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19900",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19970",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.42770",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.45a80",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.45d50",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_001dbc0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.24320",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.24780",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.410e0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.41490",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_262a0",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        },
+        {
+          "symbol": "_g_collision_context",
+          "rva": "0x7217c",
+          "size": null,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_023460",
+            "symbol": "_g_collision_context"
+          },
+          "tier": 1,
+          "invalid": "identity extent is unknown"
+        }
+      ],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_eng1_sim_state_72108",
+      "reason": "Candidate evidence failed size or section agreement.",
+      "declared_sizes": [
+        2
+      ],
+      "candidate_identities": [
+        {
+          "module": "ENG1.DLL",
+          "rva": "0x72108",
+          "size": 2,
+          "section": ".data",
+          "writable": true,
+          "sources": [
+            "recovery.json.link_symbols"
+          ],
+          "evidence": [
+            {
+              "owner": "eng1.16840",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.16a60",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.16cf0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.16e70",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17000",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17060",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.170c0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17340",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.174e0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.178f0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17a50",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17ba0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17d60",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.18770",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.native_code_target_0018a10",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.native_code_target_00191e0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.19d70",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.18b10",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.18bb0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.374c0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.379e0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.native_code_target_014e10",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.16c40",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17400",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.182c0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.18550",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.188a0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.eng1_171b0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.17ff0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.176e0",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.19160",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.18f60",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.dispatch_local_16790",
+              "symbol": "_eng1_sim_state_72108"
+            },
+            {
+              "owner": "eng1.dispatch_local_156a0",
+              "symbol": "_eng1_sim_state_72108"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.16840",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.16a60",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.16cf0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.16e70",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17000",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17060",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.170c0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17340",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.174e0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.178f0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17a50",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17ba0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17d60",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.18770",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 4146618389,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.eng1_17810",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null,
+          "invalid": "extent does not occupy exactly one non-executable PE section",
+          "section_candidates": []
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0018a10",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00191e0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19d70",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.18b10",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.18bb0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.374c0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.379e0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_014e10",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.16c40",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17400",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.182c0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.18550",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.188a0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.17ff0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.176e0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.19160",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.18f60",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_eng1_sim_state_72108",
+          "rva": 467208,
+          "size": 2,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_72108"
+          },
+          "tier": 1,
+          "section_hint": null
+        }
+      ],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_eng1_image_53e80",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_eng1_image_53e58",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "eng1_19d70",
+      "declared_type": "void",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "eng1_176e0",
+      "declared_type": "void",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.native_code_target_0019290",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "343844ed56e0d7022b5398b262518030add4577a533692100603b43010d80beb",
+    "prototype": {
+      "id": "eng1.native_code_target_0019290",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/player_modes_remaining.c",
+      "symbol": "_eng1_native_code_target_0019290",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x19290",
+      "size": 352,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl eng1_native_code_target_0019290(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_eng1_19d70",
+        "offset": 2,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_collision_context",
+        "offset": 7,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_29e20",
+        "offset": 13,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_eng1_sim_state_72110",
+        "offset": 29,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_176e0",
+        "offset": 38,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_collision_context",
+        "offset": 46,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 93,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 100,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_image_53e80",
+        "offset": 109,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 116,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng1_sim_state_72108",
+        "offset": 123,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_image_53e58",
+        "offset": 132,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 138,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 151,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_dispatch_local_15d00",
+        "offset": 160,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 165,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng1_6ef70",
+        "offset": 172,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 190,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 206,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_dispatch_local_15d00",
+        "offset": 223,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 228,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_dispatch_local_30010",
+        "offset": 257,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 264,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_dispatch_local_30010",
+        "offset": 296,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 317,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_normal_actor_pool",
+        "offset": 332,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/player_modes_remaining.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\work\\pk14\\build\\b17d2c7ce4656232.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\player_modes_remaining.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07925050001358613,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\player_modes_remaining.c": "343844ed56e0d7022b5398b262518030add4577a533692100603b43010d80beb",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\setup_shared_state.h": "8f0b50908434a003c4c4ca8e1a63c13cfed2adfbdeb57a1a83f825d808aebd38",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\resource_runtime_data.h": "037cde5643ee13367217a408c09ece4a90e346592bc08454165f5d763bd6719e",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\shared\\resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc"
+      },
+      "stdout": "player_modes_remaining.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\player_modes_remaining.c(463) : warning C4098: 'eng1_19d70' : 'void' function returning a value\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\player_modes_remaining.c(484) : warning C4098: 'eng1_19d70' : 'void' function returning a value\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk14\\wt\\src\\eng1\\player_modes_remaining.c(1046) : warning C4142: benign redefinition of type\r\n",
+      "stderr": "",
+      "object_sha256": "48042bc15354633f537044961855105d25b486fdefbdf94e54904b55f4d2e93b",
+      "object_path": "work\\pk14\\build\\b17d2c7ce4656232.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "ENG1.DLL",
+        "rva": 467216,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_eng1_sim_state_72110",
+        "region": "global_eng1_sim_state_72110",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.eng1_native_code_target_02cd30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.35590",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.12ef0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.3f1c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16840",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16b40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16da0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.16f40",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.177a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.178f0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41ad0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001910",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.43b50",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_001d6c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_021810",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37080",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.374c0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.379e0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.37e30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.41b70",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.17400",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_eng1_sim_state_72110"
+          },
+          {
+            "owner": "eng1.eng1_3ff30",
+            "symbol": "_eng1_sim_state_72110"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72110",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.eng1_native_code_target_02cd30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.35590",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.12ef0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.3f1c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16840",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16b40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16da0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.16f40",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.177a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.178f0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41ad0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001910",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.43b50",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_001d6c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_021810",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37080",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.374c0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.379e0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.37e30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.native_code_target_023b30",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.41b70",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.17400",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_171b0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_eng1_sim_state_72110"
+              },
+              {
+                "owner": "eng1.eng1_3ff30",
+                "symbol": "_eng1_sim_state_72110"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 469088,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_normal_actor_pool",
+        "region": "global_g_normal_actor_pool",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.dispatch_local_15670",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_19440",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.reset_normal_actor_pool",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.call_01e50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_256e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_00c940",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.084d0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0086f0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0092c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_009a20",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.09ec0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0a2c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00a490",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00a910",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0af20",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00b3f0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0bb90",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00bc50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0c730",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c780",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c8c0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00cc30",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0d560",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.0dd10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0018a10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0018ed0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0019140",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00191e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19a10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19aa0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.allocate_normal_actor",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.initialize_normal_pool",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_01a2b0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_01a390",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.1aba0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19d70",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18b10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18bb0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19650",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.197b0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19820",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19890",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19900",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0044120",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001c660",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.43b50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.43ea0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.1ab50",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.tick_flicker",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001b9a0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_001cf10",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.45780",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_0445a0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.native_code_target_00c7e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.19160",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.18f60",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_258e0",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_16790",
+            "symbol": "_g_normal_actor_pool"
+          },
+          {
+            "owner": "eng1.dispatch_local_156a0",
+            "symbol": "_g_normal_actor_pool"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72860",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.dispatch_local_15670",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_19440",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.reset_normal_actor_pool",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.call_01e50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_256e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_00c940",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.084d0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0086f0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0092c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_009a20",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.09ec0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0a2c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00a490",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00a910",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0af20",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00b3f0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0bb90",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00bc50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0c730",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c780",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c8c0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00cc30",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0d560",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.0dd10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0018a10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0018ed0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0019140",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00191e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19a10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19aa0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.allocate_normal_actor",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.initialize_normal_pool",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_01a2b0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_01a390",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.1aba0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19d70",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18b10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18bb0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19650",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.197b0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19820",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19890",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19900",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0044120",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001c660",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.43b50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.43ea0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.1ab50",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.tick_flicker",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001b9a0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_001cf10",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.45780",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.45ef0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_0445a0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.native_code_target_00c7e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.19160",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.18f60",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_258e0",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_25d00",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_16790",
+                "symbol": "_g_normal_actor_pool"
+              },
+              {
+                "owner": "eng1.dispatch_local_156a0",
+                "symbol": "_g_normal_actor_pool"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 454512,
+        "size": 2,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_eng1_6ef70",
+        "region": "global_g_eng1_6ef70",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.17000",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.17060",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.17340",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.174e0",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.178f0",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.native_code_target_0018a10",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.17400",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.eng1_171b0",
+            "symbol": "_g_eng1_6ef70"
+          },
+          {
+            "owner": "eng1.176e0",
+            "symbol": "_g_eng1_6ef70"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x6ef70",
+            "size": 2,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.17000",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.17060",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.17340",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.174e0",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.178f0",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.native_code_target_0018a10",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.17400",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.eng1_171b0",
+                "symbol": "_g_eng1_6ef70"
+              },
+              {
+                "owner": "eng1.176e0",
+                "symbol": "_g_eng1_6ef70"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [
+      {
+        "subject": "eng1_29e20",
+        "callee": "eng1_29e20",
+        "declared_type": "int",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": true,
+          "min": -2147483648,
+          "max": 2147483647,
+          "declared_type": "int"
+        },
+        "values": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          916020727,
+          2033356072,
+          -351971730,
+          -2073972938,
+          -1472334408,
+          -2007304713,
+          -53154204,
+          -1409835019,
+          -1946818900,
+          -492765633,
+          -1747466706,
+          237686282,
+          1250193337,
+          564723536,
+          -243106432,
+          952769612,
+          -41038664,
+          -1812264620,
+          -1441488811,
+          -498897146,
+          -231814420,
+          463427068,
+          1549292844,
+          1937105638,
+          -716206087,
+          860677864,
+          1391378964,
+          -640861990,
+          730890315,
+          -647869244,
+          340043809,
+          1395499250
+        ],
+        "seed": 3603855632,
+        "source": "extern int __cdecl eng1_29e20(void *)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "dispatch_local_15d00",
+        "callee": "dispatch_local_15d00",
+        "declared_type": "unsigned long",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned long"
+        },
+        "values": [
+          0,
+          1,
+          4294967294,
+          4294967295,
+          155884482,
+          530622118,
+          264941622,
+          3340611134,
+          3359747979,
+          4257746870,
+          1625254016,
+          2585198901,
+          1727021205,
+          781513792,
+          3762090572,
+          3034816725,
+          4172519793,
+          3598103436,
+          3741156698,
+          530187069,
+          3627332724,
+          990792686,
+          4023852271,
+          925960476,
+          1755459785,
+          2717233750,
+          2793957265,
+          2513742103,
+          2070605345,
+          2255438138,
+          4019671410,
+          2872382257,
+          2879007063,
+          34807538,
+          2304273826,
+          3981266957
+        ],
+        "seed": 3544101521,
+        "source": "extern unsigned long __cdecl dispatch_local_15d00(void)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      },
+      {
+        "subject": "dispatch_local_30010",
+        "callee": "dispatch_local_30010",
+        "declared_type": "ModeDword",
+        "domain": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "ModeDword"
+        },
+        "values": [
+          0,
+          1,
+          4294967294,
+          4294967295,
+          538129284,
+          3087320816,
+          1072243128,
+          97986007,
+          2362392936,
+          2290540335,
+          3024582783,
+          3502231159,
+          1194657319,
+          4276670494,
+          1181366366,
+          2183283430,
+          718535687,
+          1798365673,
+          1320006478,
+          4192391210,
+          4047716116,
+          3723619052,
+          2426137046,
+          1180308112,
+          277935556,
+          3530300176,
+          3084476708,
+          3169310357,
+          2233895381,
+          3056735736,
+          2859626928,
+          3116643074,
+          3579521483,
+          3811633147,
+          905401591,
+          508853450
+        ],
+        "seed": 1996769204,
+        "source": "extern ModeDword __cdecl dispatch_local_30010(long, long, long, unsigned short)",
+        "flag": "assumed_type_domain",
+        "evidence": "Both Unicorn sides receive the same deterministic finite stub sequence; this is not a full behavioral contract."
+      }
+    ],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 146,
+      "udt_layouts": 8,
+      "type_stream_sha256": "0238d94c1e7f0d3f6e3c2105a4bb4163d8462d7125090c507e0282a841c24dc7"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {
+        "_g_normal_actor_pool": {
+          "type": "void",
+          "declared_size": 0,
+          "accesses": [
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x6e",
+              "indexed": false
+            },
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x85",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x95",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x9f",
+              "indexed": false
+            },
+            {
+              "offset": 168,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xb4",
+              "indexed": false
+            },
+            {
+              "offset": 264,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xc0",
+              "indexed": false
+            },
+            {
+              "offset": 176,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xcc",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe1",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe4",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe7",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x106",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x109",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x10c",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": true,
+              "instruction": "0x13a",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": true,
+              "instruction": "0x149",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 268,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_normal_actor_pool",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_normal_actor_pool",
+          "parent_region": "global_g_normal_actor_pool"
+        }
+      },
+      "direct_globals": {
+        "_eng1_sim_state_72110": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_g_normal_actor_pool": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_g_eng1_6ef70": [
+          {
+            "offset": 0,
+            "width": 2,
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_normal_actor_pool": {
+        "type": "void",
+        "shape": {
+          "type": "void",
+          "declared_size": 0,
+          "accesses": [
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x6e",
+              "indexed": false
+            },
+            {
+              "offset": 100,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x85",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x95",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x9f",
+              "indexed": false
+            },
+            {
+              "offset": 168,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xb4",
+              "indexed": false
+            },
+            {
+              "offset": 264,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xc0",
+              "indexed": false
+            },
+            {
+              "offset": 176,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xcc",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe1",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe4",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe7",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x106",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x109",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x10c",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": true,
+              "instruction": "0x13a",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": true,
+              "instruction": "0x149",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 268,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_normal_actor_pool",
+            "rva": 469088,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_normal_actor_pool",
+          "parent_region": "global_g_normal_actor_pool"
+        },
+        "pointer_offset": 0,
+        "size": 268
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.4876660000300035,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  },
+  "data_providers": [
+    {
+      "name": "collision_cell",
+      "rva": "0x7217c",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_collision_context"
+      ],
+      "initial": {
+        "seed": 19290
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342439424
+        ]
+      ],
+      "domain": "One synthetic collision-context pointer cell points to one fixture actor record; no production ownership or capacity claim."
+    },
+    {
+      "name": "simulation_state",
+      "rva": "0x72108",
+      "type": "u16",
+      "count": 1,
+      "symbols": [
+        "_eng1_sim_state_72108"
+      ],
+      "initial": {
+        "seed": 19291
+      },
+      "domain": "One synthetic simulation state cell."
+    }
+  ],
+  "recording_hooks": {
+    "eng1_19d70": {
+      "rva": "0x19d70",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_19d70"
+      ],
+      "domain": "Explicit finite service response from the generated case contract; independent callee implementation excluded.",
+      "observe": [
+        "target_g_normal_actor_pool",
+        "collision_actor",
+        "global_eng1_sim_state_72110",
+        "global_g_eng1_6ef70",
+        "simulation_state"
+      ],
+      "default": {}
+    },
+    "eng1_29e20": {
+      "rva": "0x29e20",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_eng1_29e20"
+      ],
+      "responses": [
+        {
+          "eax": 2147483648
+        },
+        {
+          "eax": 2147483649
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 2147483646
+        },
+        {
+          "eax": 2147483647
+        },
+        {
+          "eax": 916020727
+        },
+        {
+          "eax": 2033356072
+        },
+        {
+          "eax": 3942995566
+        },
+        {
+          "eax": 2220994358
+        },
+        {
+          "eax": 2822632888
+        },
+        {
+          "eax": 2287662583
+        },
+        {
+          "eax": 4241813092
+        },
+        {
+          "eax": 2885132277
+        },
+        {
+          "eax": 2348148396
+        },
+        {
+          "eax": 3802201663
+        },
+        {
+          "eax": 2547500590
+        },
+        {
+          "eax": 237686282
+        },
+        {
+          "eax": 1250193337
+        },
+        {
+          "eax": 564723536
+        },
+        {
+          "eax": 4051860864
+        },
+        {
+          "eax": 952769612
+        },
+        {
+          "eax": 4253928632
+        },
+        {
+          "eax": 2482702676
+        },
+        {
+          "eax": 2853478485
+        },
+        {
+          "eax": 3796070150
+        },
+        {
+          "eax": 4063152876
+        },
+        {
+          "eax": 463427068
+        },
+        {
+          "eax": 1549292844
+        },
+        {
+          "eax": 1937105638
+        },
+        {
+          "eax": 3578761209
+        },
+        {
+          "eax": 860677864
+        },
+        {
+          "eax": 1391378964
+        },
+        {
+          "eax": 3654105306
+        },
+        {
+          "eax": 730890315
+        },
+        {
+          "eax": 3647098052
+        },
+        {
+          "eax": 340043809
+        },
+        {
+          "eax": 1395499250
+        }
+      ],
+      "default": {
+        "eax": 1395499250
+      },
+      "domain": "Explicit finite service response from the generated case contract; independent callee implementation excluded.",
+      "observe": [
+        "target_g_normal_actor_pool",
+        "collision_actor",
+        "global_eng1_sim_state_72110",
+        "global_g_eng1_6ef70",
+        "simulation_state"
+      ]
+    },
+    "eng1_176e0": {
+      "rva": "0x176e0",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_176e0"
+      ],
+      "domain": "Explicit finite service response from the generated case contract; independent callee implementation excluded.",
+      "observe": [
+        "target_g_normal_actor_pool",
+        "collision_actor",
+        "global_eng1_sim_state_72110",
+        "global_g_eng1_6ef70",
+        "simulation_state"
+      ],
+      "default": {}
+    },
+    "dispatch_local_15d00": {
+      "rva": "0x15d00",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_dispatch_local_15d00"
+      ],
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 4294967294
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 155884482
+        },
+        {
+          "eax": 530622118
+        },
+        {
+          "eax": 264941622
+        },
+        {
+          "eax": 3340611134
+        },
+        {
+          "eax": 3359747979
+        },
+        {
+          "eax": 4257746870
+        },
+        {
+          "eax": 1625254016
+        },
+        {
+          "eax": 2585198901
+        },
+        {
+          "eax": 1727021205
+        },
+        {
+          "eax": 781513792
+        },
+        {
+          "eax": 3762090572
+        },
+        {
+          "eax": 3034816725
+        },
+        {
+          "eax": 4172519793
+        },
+        {
+          "eax": 3598103436
+        },
+        {
+          "eax": 3741156698
+        },
+        {
+          "eax": 530187069
+        },
+        {
+          "eax": 3627332724
+        },
+        {
+          "eax": 990792686
+        },
+        {
+          "eax": 4023852271
+        },
+        {
+          "eax": 925960476
+        },
+        {
+          "eax": 1755459785
+        },
+        {
+          "eax": 2717233750
+        },
+        {
+          "eax": 2793957265
+        },
+        {
+          "eax": 2513742103
+        },
+        {
+          "eax": 2070605345
+        },
+        {
+          "eax": 2255438138
+        },
+        {
+          "eax": 4019671410
+        },
+        {
+          "eax": 2872382257
+        },
+        {
+          "eax": 2879007063
+        },
+        {
+          "eax": 34807538
+        },
+        {
+          "eax": 2304273826
+        },
+        {
+          "eax": 3981266957
+        }
+      ],
+      "default": {
+        "eax": 3981266957
+      },
+      "domain": "Explicit finite service response from the generated case contract; independent callee implementation excluded.",
+      "observe": [
+        "target_g_normal_actor_pool",
+        "collision_actor",
+        "global_eng1_sim_state_72110",
+        "global_g_eng1_6ef70",
+        "simulation_state"
+      ]
+    },
+    "dispatch_local_30010": {
+      "rva": "0x30010",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_dispatch_local_30010"
+      ],
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 1
+        },
+        {
+          "eax": 4294967294
+        },
+        {
+          "eax": 4294967295
+        },
+        {
+          "eax": 538129284
+        },
+        {
+          "eax": 3087320816
+        },
+        {
+          "eax": 1072243128
+        },
+        {
+          "eax": 97986007
+        },
+        {
+          "eax": 2362392936
+        },
+        {
+          "eax": 2290540335
+        },
+        {
+          "eax": 3024582783
+        },
+        {
+          "eax": 3502231159
+        },
+        {
+          "eax": 1194657319
+        },
+        {
+          "eax": 4276670494
+        },
+        {
+          "eax": 1181366366
+        },
+        {
+          "eax": 2183283430
+        },
+        {
+          "eax": 718535687
+        },
+        {
+          "eax": 1798365673
+        },
+        {
+          "eax": 1320006478
+        },
+        {
+          "eax": 4192391210
+        },
+        {
+          "eax": 4047716116
+        },
+        {
+          "eax": 3723619052
+        },
+        {
+          "eax": 2426137046
+        },
+        {
+          "eax": 1180308112
+        },
+        {
+          "eax": 277935556
+        },
+        {
+          "eax": 3530300176
+        },
+        {
+          "eax": 3084476708
+        },
+        {
+          "eax": 3169310357
+        },
+        {
+          "eax": 2233895381
+        },
+        {
+          "eax": 3056735736
+        },
+        {
+          "eax": 2859626928
+        },
+        {
+          "eax": 3116643074
+        },
+        {
+          "eax": 3579521483
+        },
+        {
+          "eax": 3811633147
+        },
+        {
+          "eax": 905401591
+        },
+        {
+          "eax": 508853450
+        }
+      ],
+      "default": {
+        "eax": 508853450
+      },
+      "domain": "Explicit finite service response from the generated case contract; independent callee implementation excluded.",
+      "observe": [
+        "target_g_normal_actor_pool",
+        "collision_actor",
+        "global_eng1_sim_state_72110",
+        "global_g_eng1_6ef70",
+        "simulation_state"
+      ]
+    }
+  }
+}

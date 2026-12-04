@@ -1,0 +1,256 @@
+{
+  "schema": "cmp1.packet.classes.v1",
+  "packet": "cmp1-14",
+  "base_head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+  "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+  "source_sha256": {
+    "src/eng1/alternate_bootstrap_12960.c": "a88a5362f4c6aea5821072ab32e37bd94a51682470620eec825b718a106f5da3",
+    "src/eng1/pickup_lift_unit_12620.c": "056c3d10869a82372e40881d6d273547784c501c8cec191fc33748b31c2a517f",
+    "src/eng1/player_modes_remaining.c": "343844ed56e0d7022b5398b262518030add4577a533692100603b43010d80beb",
+    "src/eng1/player_scene_3a040.c": "6c90664f03af92304faba79bc9389888e8330ca37f4d70b48cbea7bfbcf98dcb",
+    "src/eng1/player_setup_continuation.c": "248ad86f5b3f25a91da4a79ebc719d9f28d496acfaa985a4917b448618e85a5d"
+  },
+  "original_eng1_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "fixture_summary": "Nine final dual-compiler receipts cover 14 rows: 721 bounded fixture instances under both VC5 RTM and pinned modern MSVC (1,442 total compiler-case executions).",
+  "classes": [
+    {
+      "id": "eng1.eng1_call_12960",
+      "rva": "0x12960",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_12960_dual.json",
+      "blocker": "One fixture instance under each compiler: eight rows addressed (2..9), synthetic seeded 8-word coordinate/sprite providers, and a recorded opaque initialize_alternate_actor boundary. No production table capacity/content or callee semantics claim."
+    },
+    {
+      "id": "eng1.dispatch_local_15d00",
+      "rva": "0x15d00",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "Existing source evidence has an 8-case VC5-only actor-order probe, but this lane did not produce the required dual-compiler observable transcript. Aggregate player_modes runner failed link (duplicate _eng1_19d70 and 32 unresolved externals). Missing isolated collision/data domain and recorded call-boundary snapshots."
+    },
+    {
+      "id": "eng1.18900",
+      "rva": "0x18900",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_18900_dual.json",
+      "blocker": "196 finite expanded cases per compiler (392 paired executions); modeled collision context and dispatcher call boundary only."
+    },
+    {
+      "id": "eng1.18c50",
+      "rva": "0x18c50",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "The default fixture generator expanded the inferred inline selector/local-label table domain to a 1,071,909,584-byte output. That file was removed. No bounded selector/table contract or dual observable transcript was captured; original inline tables at 0x18e60/0x18ea0 need a bounded domain."
+    },
+    {
+      "id": "eng1.18f60",
+      "rva": "0x18f60",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No isolated finite observable-effect contract was completed. Aggregate player_modes runner failed link (duplicate _eng1_19d70 and 32 unresolved externals); needs per-row actor-state domain and direct-call recording hooks."
+    },
+    {
+      "id": "eng1.19160",
+      "rva": "0x19160",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No isolated finite observable-effect contract was completed. Aggregate player_modes runner failed link (duplicate _eng1_19d70 and 32 unresolved externals); needs per-row state/data domain and direct-call recording hooks."
+    },
+    {
+      "id": "eng1.native_code_target_0019260",
+      "rva": "0x19260",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_19260_dual.json",
+      "blocker": "72 finite expanded cases per compiler (144 paired executions); synthetic actor pointer region and original-backed state-cell address."
+    },
+    {
+      "id": "eng1.native_code_target_0019290",
+      "rva": "0x19290",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_19290_dual.json",
+      "blocker": "160 finite expanded cases per compiler (320 paired executions); collision pointer/context plus recorded resource-call boundary."
+    },
+    {
+      "id": "eng1.native_code_target_00193f0",
+      "rva": "0x193f0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_193f0_dual.json",
+      "blocker": "48 finite expanded cases per compiler (96 paired executions); image/resource and actor-dispatch call boundaries."
+    },
+    {
+      "id": "eng1.native_code_target_0019480",
+      "rva": "0x19480",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_19480_dual.json",
+      "blocker": "81 finite expanded cases per compiler (162 paired executions); interface context, collision pointer, directional/grid hooks."
+    },
+    {
+      "id": "eng1.196f0",
+      "rva": "0x196f0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_196f0_dual.json",
+      "blocker": "84 finite expanded cases per compiler (168 paired executions); auto-generated finite domains and recorded callees."
+    },
+    {
+      "id": "eng1.19cf0",
+      "rva": "0x19cf0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/eng1_19cf0_dual.json",
+      "blocker": "48 finite expanded cases per compiler (96 paired executions); no external hooks required in this domain."
+    },
+    {
+      "id": "eng1.3a040",
+      "rva": "0x3a040",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Two state-0x2b branch cases per compiler (4 paired executions); branch callees are opaque recording hooks."
+    },
+    {
+      "id": "eng1.3a390",
+      "rva": "0x3a390",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Five finite effect-width/timer cases per compiler (10 paired executions); call transcript and call-boundary memory included."
+    },
+    {
+      "id": "eng1.3a420",
+      "rva": "0x3a420",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Two finite effect descriptor/direction cases per compiler (4 paired executions); renderer-facing service behavior excluded behind hook."
+    },
+    {
+      "id": "eng1.3a4a0",
+      "rva": "0x3a4a0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "The function emits dbg_printf varargs. Shared capture does not support dbg_printf varargs yet (wave W blocker); call transcript cannot be compared completely."
+    },
+    {
+      "id": "eng1.3a610",
+      "rva": "0x3a610",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3adc0",
+      "rva": "0x3adc0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3b530",
+      "rva": "0x3b530",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3b640",
+      "rva": "0x3b640",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3b9d0",
+      "rva": "0x3b9d0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Four script-table index cases per compiler (8 paired executions), indices 0..3 at original table RVA 0x64d28."
+    },
+    {
+      "id": "eng1.3c170",
+      "rva": "0x3c170",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Eight start-index/spawn-response cases per compiler (16 paired executions), context indices 0..3 and null/non-null spawn response."
+    },
+    {
+      "id": "eng1.3c600",
+      "rva": "0x3c600",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No finite renderer-command fixture was completed; needs graphics command/state providers and an ordered renderer recording boundary before effects can be compared."
+    },
+    {
+      "id": "eng1.3ca50",
+      "rva": "0x3ca50",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk14_player_mechanics/player_scene_core_dual.json",
+      "blocker": "Ten control-word cases per compiler (20 paired executions): 0, 0x0b..0x12, and 0xffff."
+    },
+    {
+      "id": "eng1.3cb90",
+      "rva": "0x3cb90",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3cf90",
+      "rva": "0x3cf90",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3d440",
+      "rva": "0x3d440",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3d930",
+      "rva": "0x3d930",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3dcd0",
+      "rva": "0x3dcd0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3f620",
+      "rva": "0x3f620",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.3f720",
+      "rva": "0x3f720",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.eng1_3ff30",
+      "rva": "0x3ff30",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "No row-specific finite actor-state/data domains and ordered direct-callee recording-hook coverage were completed; the scene-core fixture names only its six explicitly listed entries."
+    },
+    {
+      "id": "eng1.eng1_405e0",
+      "rva": "0x405e0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk14_player_mechanics/provisional_findings.json",
+      "blocker": "Fresh funcdiff was diagnostic only; no dual observable-effect fixture was completed. Missing finite actor-worklist/pointer domain and recorded measure_relative_vector/select_frame call boundaries."
+    }
+  ],
+  "class_counts": {
+    "STRICT": 0,
+    "VERIFIED_BEHAVIOURAL": 14,
+    "PROVISIONAL": 19,
+    "DISCREPANT": 0,
+    "UNSUPPORTED": 0
+  },
+  "ledger_rows_read_only": true
+}

@@ -1,0 +1,1865 @@
+{
+  "schema": 1,
+  "family": "eng1_20030_bounds_caller",
+  "scope": "Finite caller-only fixture for ENG1.DLL RVA 0x20030. A recording hook intercepts the original direct call to 0x2a880, records three cdecl arguments and the 12-byte output scratch, and supplies bounded Query2a170Bounds values. This does not model actor_bounds_2a880 itself or actor layout.",
+  "functions": [
+    "eng1.20030"
+  ],
+  "regions": [
+    {
+      "name": "object_0_0",
+      "va": "0x50000000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "hex": "c73ab0d98445afb9ed6e30ee"
+      }
+    },
+    {
+      "name": "fixture_actor_token",
+      "va": "0x50010000",
+      "size": 1,
+      "kind": "buffer",
+      "initial": {
+        "hex": "96"
+      }
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "actor_bounds": {
+      "rva": "0x2a880",
+      "symbols": [
+        "_actor_bounds_2a880"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "stack_scratch": {
+        "1": 12
+      },
+      "responses": [
+        {
+          "eax": 1,
+          "writes": [
+            [
+              {
+                "arg": 1
+              },
+              0,
+              "u16",
+              -2000
+            ],
+            [
+              {
+                "arg": 1
+              },
+              2,
+              "u16",
+              -10
+            ],
+            [
+              {
+                "arg": 1
+              },
+              4,
+              "u16",
+              -5
+            ],
+            [
+              {
+                "arg": 1
+              },
+              6,
+              "u16",
+              2000
+            ],
+            [
+              {
+                "arg": 1
+              },
+              8,
+              "u16",
+              10
+            ],
+            [
+              {
+                "arg": 1
+              },
+              10,
+              "u16",
+              5
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 1,
+        "writes": [
+          [
+            {
+              "arg": 1
+            },
+            0,
+            "u16",
+            -2000
+          ],
+          [
+            {
+              "arg": 1
+            },
+            2,
+            "u16",
+            -10
+          ],
+          [
+            {
+              "arg": 1
+            },
+            4,
+            "u16",
+            -5
+          ],
+          [
+            {
+              "arg": 1
+            },
+            6,
+            "u16",
+            2000
+          ],
+          [
+            {
+              "arg": 1
+            },
+            8,
+            "u16",
+            10
+          ],
+          [
+            {
+              "arg": 1
+            },
+            10,
+            "u16",
+            5
+          ]
+        ]
+      },
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "recording_hooks": {
+      "actor_bounds": {
+        "rva": "0x2a880",
+        "symbols": [
+          "_actor_bounds_2a880"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Verified native call target and cdecl argument order; synthetic finite response writes six Query2a170Bounds shorts through argument 1. Actor token is opaque and not dereferenced. Callee behavior is outside this fixture.",
+        "stack_scratch": {
+          "1": 12
+        },
+        "responses": [
+          {
+            "eax": 1,
+            "writes": [
+              [
+                {
+                  "arg": 1
+                },
+                0,
+                "u16",
+                -2000
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                2,
+                "u16",
+                -10
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                4,
+                "u16",
+                -5
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                6,
+                "u16",
+                2000
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                8,
+                "u16",
+                10
+              ],
+              [
+                {
+                  "arg": 1
+                },
+                10,
+                "u16",
+                5
+              ]
+            ]
+          }
+        ],
+        "default": {
+          "eax": 1,
+          "writes": [
+            [
+              {
+                "arg": 1
+              },
+              0,
+              "u16",
+              -2000
+            ],
+            [
+              {
+                "arg": 1
+              },
+              2,
+              "u16",
+              -10
+            ],
+            [
+              {
+                "arg": 1
+              },
+              4,
+              "u16",
+              -5
+            ],
+            [
+              {
+                "arg": 1
+              },
+              6,
+              "u16",
+              2000
+            ],
+            [
+              {
+                "arg": 1
+              },
+              8,
+              "u16",
+              10
+            ],
+            [
+              {
+                "arg": 1
+              },
+              10,
+              "u16",
+              5
+            ]
+          ]
+        }
+      }
+    },
+    "case_plan": [
+      {
+        "name": "actor-bounds-reject-early-return",
+        "entry": "eng1.20030",
+        "args": [
+          "$arg_0",
+          "$arg_1"
+        ],
+        "vars": {
+          "arg_0": "$object_0_0",
+          "arg_1": "$fixture_actor_token"
+        },
+        "writes": {
+          "object_0_0": [
+            [
+              0,
+              "u16",
+              -32768
+            ]
+          ]
+        },
+        "returns": [
+          "eax:u32"
+        ],
+        "pop": 0,
+        "responses": {
+          "actor_bounds": [
+            {
+              "eax": 0
+            }
+          ]
+        }
+      }
+    ],
+    "domain_note": "Generated signed-short input boundaries plus 32 seeded cases exercise caller comparisons with the fixed bounded output-bounds response; one response-zero case checks early return. The opaque actor token and actor_bounds callee remain outside the modeled domain."
+  },
+  "cases": [
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[0]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[1]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            2,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mn[2]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[0]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            6,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[1]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-ffff8000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-ffff8001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-ffffffff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-00000000",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-00000001",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-00007ffe",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-mx[2]-00007fff",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            10,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "actor-bounds-reject-early-return",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "actor_bounds": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng1.20030",
+      "args": [
+        "$arg_0",
+        "$arg_1"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0",
+        "arg_1": "$fixture_actor_token"
+      },
+      "generate": {
+        "field_0_object_0_0_0": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_1": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_2": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_3": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_4": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_5": {
+          "min": -32768,
+          "max": 32767
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u16",
+            "$field_0_object_0_0_0"
+          ],
+          [
+            2,
+            "u16",
+            "$field_0_object_0_0_1"
+          ],
+          [
+            4,
+            "u16",
+            "$field_0_object_0_0_2"
+          ],
+          [
+            6,
+            "u16",
+            "$field_0_object_0_0_3"
+          ],
+          [
+            8,
+            "u16",
+            "$field_0_object_0_0_4"
+          ],
+          [
+            10,
+            "u16",
+            "$field_0_object_0_0_5"
+          ]
+        ]
+      }
+    }
+  ],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.20030",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8",
+    "prototype": {
+      "id": "eng1.20030",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/setup_dispatch.c",
+      "symbol": "_eng1_20030",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x20030",
+      "size": 176,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl eng1_20030(Query2a170Bounds *area, void *actor)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "area",
+          "type": "Query2a170Bounds *",
+          "base_type": "Query2a170Bounds",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        },
+        {
+          "index": 1,
+          "name": "actor",
+          "type": "void *",
+          "base_type": "void",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Query2a170Bounds",
+            "shape": {
+              "type": "Query2a170Bounds",
+              "declared_size": 12,
+              "accesses": [
+                {
+                  "offset": 0,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x2a",
+                  "indexed": false
+                },
+                {
+                  "offset": 6,
+                  "width": 2,
+                  "read": true,
+                  "write": true,
+                  "instruction": "0x44",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x48",
+                  "indexed": false
+                },
+                {
+                  "offset": 2,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x62",
+                  "indexed": false
+                },
+                {
+                  "offset": 6,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x6b",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x6f",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x8b",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 12,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 12,
+            "pointer_offset": 0
+          }
+        },
+        {
+          "index": 1,
+          "object": {
+            "type": "unsigned char",
+            "size": 1,
+            "name": "fixture_actor_token",
+            "shape": {
+              "type": "void",
+              "declared_size": 0,
+              "accesses": [],
+              "prefix": 0,
+              "size": 1,
+              "basis": [
+                "source/header type"
+              ]
+            },
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "mn[0]",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "mn[1]",
+            "offset": 2,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "mn[2]",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "mx[0]",
+            "offset": 6,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "mx[1]",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "mx[2]",
+            "offset": 10,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          }
+        ],
+        "fixture_actor_token": []
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_actor_bounds_2a880",
+        "offset": 16,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/setup_dispatch.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\build\\435cb6ae9cea5345.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_dispatch.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07715369999641553,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_dispatch.c": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\actor_bounds_2a880.h": "b136bd16d35b8e18f686dd5cf69b0971968f2c58b79018505b9e2fb23daefce1",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\query_2a170.h": "30eb882e358f93159d9729d9e48e2bac0ce746cd1406332891eac060ab45cc8b"
+      },
+      "stdout": "setup_dispatch.c\r\n",
+      "stderr": "",
+      "object_sha256": "381deb5c9bcc2e99388f326968cbb6b8a1e1f99c5e22336479ed69a424787a2b",
+      "object_path": "work\\cmp1-20\\build\\435cb6ae9cea5345.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 107,
+      "udt_layouts": 4,
+      "type_stream_sha256": "02f3f71fa2d261ffdc73d44459d35129163a4986152579e956bcc0a289e71f31"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Query2a170Bounds",
+          "declared_size": 12,
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x2a",
+              "indexed": false
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0x44",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x48",
+              "indexed": false
+            },
+            {
+              "offset": 2,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x62",
+              "indexed": false
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x6b",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x6f",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x8b",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 12,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        },
+        "1": {
+          "type": "void",
+          "declared_size": 0,
+          "accesses": [],
+          "prefix": 0,
+          "size": 1,
+          "basis": [
+            "source/header type"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0,
+          1
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.4433582000201568,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "Original ENG1.DLL disassembly at RVA 0x20030: direct call at +0x0f targets RVA 0x2a880; pushes actor, local bounds, mode 0.",
+      "src/eng1/actor_bounds_2a880.h declares cdecl (void *, Query2a170Bounds *, unsigned long).",
+      "src/eng1/query_2a170.h defines the six-short 12-byte bounds layout."
+    ]
+  }
+}

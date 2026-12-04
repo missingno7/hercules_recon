@@ -1,0 +1,830 @@
+{
+  "schema": 1,
+  "family": "eng1_1fe40_grid_scan_boundary_fixture",
+  "scope": "Finite caller-side fixture for eng1.1fe40 using a 120-byte SetupParticle region and a recording boundary at native ENG1 grid_scan_20b50 RVA 0x20b50. It checks the four signed/unsigned query arguments and returned-sample branch effects; grid scanning and resource data are excluded. Curated inputs include signed coordinate edges and sample branches at zero, height 10, height 28 and height 29.",
+  "functions": [
+    "eng1.1fe40"
+  ],
+  "regions": [
+    {
+      "name": "object_0_0",
+      "va": "0x50000000",
+      "size": 120,
+      "kind": "buffer",
+      "initial": {
+        "hex": "c73ab0d98445afb9ed6e30eeb8a4296841edc7c63d2e16c46b0a66b455843976ec1b7d699b675ce3fc4eba00522d00fa55f5bf053f85fa01c8c16155c9bb35333b94754e1d8f3809a5d93ebda2915f510bc277e9b4699b17efa74e87e0a17de3308d1a334263c24835d36e47171fd5bce202c3806fe4de14"
+      }
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "grid_scan": {
+      "rva": "0x20b50",
+      "symbols": [
+        "_grid_scan_20b50"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 2147450879
+        }
+      ],
+      "default": {
+        "eax": 2147450879
+      },
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "recording_hooks": {
+      "grid_scan": {
+        "rva": "0x20b50",
+        "symbols": [
+          "_grid_scan_20b50"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Caller boundary only: captures x,y,z,profile DWORDs and returns a case-specific sample; grid data traversal is excluded.",
+        "responses": [
+          {
+            "eax": 2147450879
+          }
+        ],
+        "default": {
+          "eax": 2147450879
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "sentinel-sample-no-contact",
+      "entry": "eng1.1fe40",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            4294934528
+          ],
+          [
+            4,
+            "u32",
+            1310720
+          ],
+          [
+            8,
+            "u32",
+            196608
+          ],
+          [
+            56,
+            "u16",
+            7
+          ]
+        ]
+      },
+      "responses": {
+        "grid_scan": [
+          {
+            "eax": 2147450879
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "zero-low-sample-returns-one",
+      "entry": "eng1.1fe40",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            98304
+          ],
+          [
+            4,
+            "u32",
+            1310720
+          ],
+          [
+            8,
+            "u32",
+            327680
+          ],
+          [
+            56,
+            "u16",
+            9
+          ]
+        ]
+      },
+      "responses": {
+        "grid_scan": [
+          {
+            "eax": 1835008
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "contact-height-ten-adjusts-y",
+      "entry": "eng1.1fe40",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            163840
+          ],
+          [
+            4,
+            "u32",
+            1310720
+          ],
+          [
+            8,
+            "u32",
+            393216
+          ],
+          [
+            56,
+            "u16",
+            3
+          ]
+        ]
+      },
+      "responses": {
+        "grid_scan": [
+          {
+            "eax": 655361
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "contact-height-twenty-eight-adjusts-y",
+      "entry": "eng1.1fe40",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            2147450880
+          ],
+          [
+            4,
+            "u32",
+            2097152
+          ],
+          [
+            8,
+            "u32",
+            4294901760
+          ],
+          [
+            56,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {
+        "grid_scan": [
+          {
+            "eax": 1835009
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "height-above-limit-no-contact",
+      "entry": "eng1.1fe40",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            229376
+          ],
+          [
+            4,
+            "u32",
+            1310720
+          ],
+          [
+            8,
+            "u32",
+            458752
+          ],
+          [
+            56,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "grid_scan": [
+          {
+            "eax": 1900545
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.1fe40",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8",
+    "prototype": {
+      "id": "eng1.1fe40",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/setup_dispatch.c",
+      "symbol": "_eng1_1fe40",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x1fe40",
+      "size": 96,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl eng1_1fe40(SetupParticle *p)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "SetupParticle *",
+          "base_type": "SetupParticle",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "SetupParticle",
+            "shape": {
+              "type": "SetupParticle",
+              "declared_size": 120,
+              "accesses": [
+                {
+                  "offset": 56,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x7",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xb",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xe",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x12",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x46",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x55",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 120,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 120,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "ticks",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "phase",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "frame",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "subframe",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "profile",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "drift",
+            "offset": 100,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_068[0]",
+            "offset": 104,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[1]",
+            "offset": 105,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[2]",
+            "offset": 106,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[3]",
+            "offset": 107,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[4]",
+            "offset": 108,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[5]",
+            "offset": 109,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[6]",
+            "offset": 110,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_068[7]",
+            "offset": 111,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_x",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_y",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_z",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_grid_scan_20b50",
+        "offset": 33,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/setup_dispatch.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\build\\435cb6ae9cea5345.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_dispatch.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.17006049997871742,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\setup_dispatch.c": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\actor_bounds_2a880.h": "b136bd16d35b8e18f686dd5cf69b0971968f2c58b79018505b9e2fb23daefce1",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\query_2a170.h": "30eb882e358f93159d9729d9e48e2bac0ce746cd1406332891eac060ab45cc8b"
+      },
+      "stdout": "setup_dispatch.c\r\n",
+      "stderr": "",
+      "object_sha256": "f6f8f6dca9f513bc15266295d07b50e79d01a9e9b5aa18894f6aa9cdddcc609e",
+      "object_path": "work\\cmp1-20\\build\\435cb6ae9cea5345.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 107,
+      "udt_layouts": 4,
+      "type_stream_sha256": "02f3f71fa2d261ffdc73d44459d35129163a4986152579e956bcc0a289e71f31"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "SetupParticle",
+          "declared_size": 120,
+          "accesses": [
+            {
+              "offset": 56,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x7",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xb",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x46",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x55",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 120,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.6330660000094213,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "src/eng1/setup_dispatch.c defines the SetupParticle field offsets and eng1_1fe40 argument/branch logic.",
+      "The shared original callee is grid_scan_20b50 at ENG1 RVA 0x20b50 with four cdecl DWORD arguments and a DWORD sample return.",
+      "Cases observe the call transcript, y write and int return while the hook supplies explicit finite sample values."
+    ]
+  }
+}

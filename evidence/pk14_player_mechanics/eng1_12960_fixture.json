@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "family": "eng1_alternate_bonus_actor_setup",
+  "scope": "Finite dual-compiler boundary test of the eight rows explicitly visited by 0x12960. All synthetic storage and seeded table values are fixture scaffolding; initialize_alternate_actor is recorded as an opaque call and its behavior is excluded.",
+  "functions": [
+    "eng1.eng1_call_12960"
+  ],
+  "regions": [
+    {
+      "name": "global_g_alternate_actor_pool",
+      "rva": "0x734e0",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "alternate_actor_pool",
+      "va": "0x50020000",
+      "size": 1480,
+      "kind": "buffer",
+      "initial": {
+        "fill": 90
+      },
+      "writable": true,
+      "trace_writes": false
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "bonus_sprites",
+      "rva": "0x52b70",
+      "type": "u32",
+      "count": 8,
+      "initial": {
+        "seed": 1296001
+      },
+      "symbols": [
+        "_g_bonus_sprites_52b70"
+      ],
+      "domain": "Fixture-only eight indexed 32-bit reads. Source loop bounds are i=0..7; seed values are synthetic and imply no production data capacity or content."
+    },
+    {
+      "name": "bonus_x",
+      "rva": "0x52b50",
+      "type": "u32",
+      "count": 8,
+      "initial": {
+        "seed": 1296002
+      },
+      "symbols": [
+        "_g_bonus_x_52b50"
+      ],
+      "domain": "Fixture-only eight indexed 32-bit reads. Source loop bounds are i=0..7; seed values are synthetic and imply no production data capacity or content."
+    }
+  ],
+  "bindings": {
+    "_g_alternate_actor_pool": "$global_g_alternate_actor_pool"
+  },
+  "recording_hooks": {
+    "initialize_alternate_actor": {
+      "rva": "0x27fe0",
+      "symbols": [
+        "_initialize_alternate_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Opaque original call boundary; record the row pointer and call-boundary actor memory only. Callee writes and behavior are excluded.",
+      "default": {},
+      "observe": [
+        "alternate_actor_pool"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "bonus-rows-2-through-9",
+      "entry": "eng1.eng1_call_12960",
+      "args": [],
+      "vars": {},
+      "writes": {},
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "instruction_limit": 100000
+}

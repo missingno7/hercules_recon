@@ -1,0 +1,1907 @@
+{
+  "schema": 1,
+  "family": "title_seq1_step_12810",
+  "scope": "Finite TITLE.DLL RVA 0x12810 state-step fixture. Uses explicit synthetic four-WORD sequence input, original-RVA static cells, a 0x1b30-offset context field prefix, and a recording hook for sound request at 0x0c4f0. This qualifies the caller transition logic only; no original sequence table ownership or sound-service behavior.",
+  "functions": [
+    "title.12810"
+  ],
+  "regions": [
+    {
+      "name": "fixture_context_tail",
+      "va": "0x60001b30",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "sequence_words",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "02000a00ffffffff"
+      },
+      "writes": [],
+      "rva": "0x25f50"
+    },
+    {
+      "name": "interface_prefix",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x2bb40"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1610612736
+        ]
+      ],
+      "rva": "0x2bb40"
+    },
+    {
+      "name": "global_seq1_tick_parity_S209",
+      "rva": "0x2ab44",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_seq1_anim_phase_S208",
+      "rva": "0x2ab28",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_seq1_state_S155",
+      "rva": "0x2ab38",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_seq1_sprite_S159",
+      "rva": "0x2ab24",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342701568
+        ]
+      ]
+    },
+    {
+      "name": "global_seq1_cel_S207",
+      "rva": "0x2ab20",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "target_seq1_sprite_S159",
+      "va": "0x50080000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "bebfb204fd8d27424636dace6350d2f1191014d78b027be171fc293e345c585e24860529e65c157cbc673041c1e4bee36f19bb9b3685b3f3e3161025b057ca3ee4f38c61d9d756aafff334bf6b3ac6a5bb5bce14d999a1c203e6fab7afdfdea778378c97571f942abb014fe46c4af03b6f08a41f0de99159235abc41a5660be6392904d04e1c78c36d3d140a1225d01f5ce6ad50fc89038ae359b65f512a79376a526b3e3f3c2f7ad6784b3c69c990c12a75a1b13709135aaa5ef75cc8a9e3981fc828b47cc400b31b1b9ab41499706f33d84bfe83524b0cdff4a3fbf2bd3e80e72f6b01f9518f8b10f8d9570fbd5e03941f205d0effab814d66df9c7099fef5fcf20719b5244537ef2a8757b797848d1d6cd51cbf36624ecfb0ab653e39ff276b907c255faa9ddf24d8190303c9eeecfd0f4d2d"
+      },
+      "writes": [
+        [
+          88,
+          "u32",
+          0
+        ],
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          104,
+          "u32",
+          0
+        ],
+        [
+          108,
+          "u32",
+          0
+        ],
+        [
+          288,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_25f50": "$sequence_words",
+    "_g_engine_interface": "$interface_prefix",
+    "_seq1_tick_parity$S209": "$global_seq1_tick_parity_S209",
+    "_seq1_anim_phase$S208": "$global_seq1_anim_phase_S208",
+    "_seq1_state$S155": "$global_seq1_state_S155",
+    "_seq1_sprite$S159": "$global_seq1_sprite_S159",
+    "_seq1_cel$S207": "$global_seq1_cel_S207"
+  },
+  "stubs": {
+    "title_sound": {
+      "rva": "0xc4f0",
+      "symbols": [
+        "_title_0c4f0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "observe": [
+        "fixture_context_tail",
+        "sequence_words",
+        "interface_prefix"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "case_plan": [
+      {
+        "name": "phase0-marker-and-state-transition",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              10
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              0
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              2
+            ],
+            [
+              2,
+              "u16",
+              10
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      },
+      {
+        "name": "phase0-terminal-and-sound-call",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              0
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              3
+            ],
+            [
+              2,
+              "u16",
+              65535
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      },
+      {
+        "name": "phase0-terminal-state-10",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              10
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              9
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              2
+            ],
+            [
+              2,
+              "u16",
+              65535
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      },
+      {
+        "name": "phase1-before-threshold",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              7
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              14
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              2
+            ],
+            [
+              2,
+              "u16",
+              10
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      },
+      {
+        "name": "phase1-threshold-to-phase2",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              7
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              0
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              15
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              2
+            ],
+            [
+              2,
+              "u16",
+              10
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      },
+      {
+        "name": "phase2-to-phase3",
+        "entry": "title.12810",
+        "args": [],
+        "vars": {},
+        "returns": [],
+        "pop": 0,
+        "writes": {
+          "global_seq1_tick_parity_S209": [
+            [
+              0,
+              "u32",
+              1
+            ]
+          ],
+          "global_seq1_anim_phase_S208": [
+            [
+              0,
+              "u32",
+              2
+            ]
+          ],
+          "global_seq1_state_S155": [
+            [
+              0,
+              "u32",
+              7
+            ]
+          ],
+          "global_seq1_cel_S207": [
+            [
+              0,
+              "u32",
+              2
+            ]
+          ],
+          "target_seq1_sprite_S159": [
+            [
+              52,
+              "u16",
+              4
+            ]
+          ],
+          "sequence_words": [
+            [
+              0,
+              "u16",
+              2
+            ],
+            [
+              2,
+              "u16",
+              10
+            ],
+            [
+              4,
+              "u16",
+              65535
+            ],
+            [
+              6,
+              "u16",
+              65535
+            ]
+          ],
+          "fixture_context_tail": [
+            [
+              0,
+              "u32",
+              3735928559
+            ]
+          ]
+        }
+      }
+    ],
+    "domain_note": "Cases cover parity early return, phase 0 marker/state check, terminal sentinel with/without state 0x0a, phase 1 increment below/at threshold, and phase 2 transition. Table bytes are synthetic and chosen explicitly.",
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "sequence_words",
+        "rva": "0x25f50",
+        "type": "u16",
+        "count": 4,
+        "symbols": [
+          "_g_25f50"
+        ],
+        "initial": {
+          "hex": "02000a00ffffffff"
+        },
+        "domain": "synthetic four-WORD fixture table for bounded state transitions; values are explicit fixture inputs, not claims about original sequence data or capacity"
+      },
+      {
+        "name": "interface_prefix",
+        "rva": "0x2bb40",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x2bb40"
+        },
+        "writes": [
+          [
+            4,
+            "u32",
+            1610612736
+          ]
+        ],
+        "domain": "fixture-only native eight-byte interface prefix at the original TITLE RVA; no full table owner/capacity claim"
+      }
+    ],
+    "recording_hooks": {
+      "title_sound": {
+        "rva": "0xc4f0",
+        "symbols": [
+          "_title_0c4f0"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original call at TITLE RVA 0x128b9 targets RVA 0x0c4f0; src/title/seq1.c declares void title_0c4f0(int). Hook records the single DWORD sound request and returns no state; service internals excluded.",
+        "responses": [
+          {}
+        ],
+        "default": {}
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "boundary-p0-target_seq1_sprite_S159-unknown_034-00000000",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_seq1_sprite_S159-unknown_034-00000001",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_seq1_sprite_S159-unknown_034-0000fffe",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            65534
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_seq1_sprite_S159-unknown_034-0000ffff",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "phase0-marker-and-state-transition",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            0
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "phase0-terminal-and-sound-call",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            0
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            3
+          ],
+          [
+            2,
+            "u16",
+            65535
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "phase0-terminal-state-10",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            10
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            9
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            65535
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "phase1-before-threshold",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            7
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            14
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "phase1-threshold-to-phase2",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            7
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            15
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    },
+    {
+      "name": "phase2-to-phase3",
+      "entry": "title.12810",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_seq1_tick_parity_S209": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "global_seq1_anim_phase_S208": [
+          [
+            0,
+            "u32",
+            2
+          ]
+        ],
+        "global_seq1_state_S155": [
+          [
+            0,
+            "u32",
+            7
+          ]
+        ],
+        "global_seq1_cel_S207": [
+          [
+            0,
+            "u32",
+            2
+          ]
+        ],
+        "target_seq1_sprite_S159": [
+          [
+            52,
+            "u16",
+            4
+          ]
+        ],
+        "sequence_words": [
+          [
+            0,
+            "u16",
+            2
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            65535
+          ],
+          [
+            6,
+            "u16",
+            65535
+          ]
+        ],
+        "fixture_context_tail": [
+          [
+            0,
+            "u32",
+            3735928559
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "title.12810",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "38eaadfb78ab9838774e00cfa8de55e4acf99f1baf098e54fdbd9f4b38bda5ee",
+    "prototype": {
+      "id": "title.12810",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/title/seq1.c",
+      "symbol": "_title_12810",
+      "target": "assets/pc/HERCULES/TITLE.DLL",
+      "rva": "0x12810",
+      "size": 208,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void title_12810(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_seq1_tick_parity$S209",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_tick_parity$S209",
+        "offset": 9,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_anim_phase$S208",
+        "offset": 20,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_state$S155",
+        "offset": 41,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_anim_phase$S208",
+        "offset": 51,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_sprite$S159",
+        "offset": 61,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_sprite$S159",
+        "offset": 70,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_anim_phase$S208",
+        "offset": 83,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_cel$S207",
+        "offset": 94,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_sprite$S159",
+        "offset": 99,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_25f50",
+        "offset": 107,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_cel$S207",
+        "offset": 118,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_cel$S207",
+        "offset": 124,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_25f50",
+        "offset": 132,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_state$S155",
+        "offset": 144,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_state$S155",
+        "offset": 153,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_title_0c4f0",
+        "offset": 170,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 176,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_seq1_anim_phase$S208",
+        "offset": 195,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/title/seq1.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\build\\020faba783efc659.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq1.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07874169998103753,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq1.c": "38eaadfb78ab9838774e00cfa8de55e4acf99f1baf098e54fdbd9f4b38bda5ee",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_files.h": "0e458448bf55074aeb0a8293c32cc31319958458dcc0e6e62b41bdeb31619cd4",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_screen.h": "18ddb6112c5592b914e64880e1cc8426b2f556d95ef3dcd7c5ef4e1d14f7f3fd",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc"
+      },
+      "stdout": "seq1.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq1.c(179) : warning C4047: '=' : 'struct TitleObject *' differs in levels of indirection from 'int '\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq1.c(181) : warning C4047: '=' : 'struct TitleObject *' differs in levels of indirection from 'int '\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq1.c(193) : warning C4047: '=' : 'struct TitleObject *' differs in levels of indirection from 'int '\r\n",
+      "stderr": "",
+      "object_sha256": "7723bf459556b78688309eb2f14823e784cfeb5ab176aa5049a0982e3bd6545a",
+      "object_path": "work\\cmp1-20\\build\\020faba783efc659.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_25f50",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/title/seq1.c title_12810 state transitions and global access offsets",
+          "Original TITLE.DLL RVA 0x12810 direct call resolves to RVA 0x0c4f0",
+          "src/shared/engine_dispatch_externs.h cdecl DWORD callback declaration for title_0c4f0",
+          "config/title/data_units.json places _g_25f50 within the 0x25f50..0x260a0 unit; fixture reads only the explicit synthetic four-WORD prefix"
+        ]
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/title/seq1.c title_12810 state transitions and global access offsets",
+          "Original TITLE.DLL RVA 0x12810 direct call resolves to RVA 0x0c4f0",
+          "src/shared/engine_dispatch_externs.h cdecl DWORD callback declaration for title_0c4f0",
+          "config/title/data_units.json places _g_25f50 within the 0x25f50..0x260a0 unit; fixture reads only the explicit synthetic four-WORD prefix"
+        ]
+      },
+      {
+        "module": "TITLE.DLL",
+        "rva": 174916,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_seq1_tick_parity$S209",
+        "region": "global_seq1_tick_parity_S209",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "title.12810",
+            "symbol": "_seq1_tick_parity$S209"
+          }
+        ],
+        "coff": [
+          {
+            "name": ".bss",
+            "value": 40,
+            "size": 44,
+            "flags": "0xc0300080"
+          }
+        ],
+        "candidate_identities": [
+          {
+            "module": "TITLE.DLL",
+            "rva": "0x2ab44",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "title.12810",
+                "symbol": "_seq1_tick_parity$S209"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "TITLE.DLL",
+        "rva": 174888,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_seq1_anim_phase$S208",
+        "region": "global_seq1_anim_phase_S208",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "title.12710",
+            "symbol": "_seq1_anim_phase$S208"
+          },
+          {
+            "owner": "title.12810",
+            "symbol": "_seq1_anim_phase$S208"
+          }
+        ],
+        "coff": [
+          {
+            "name": ".bss",
+            "value": 12,
+            "size": 44,
+            "flags": "0xc0300080"
+          }
+        ],
+        "candidate_identities": [
+          {
+            "module": "TITLE.DLL",
+            "rva": "0x2ab28",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "title.12710",
+                "symbol": "_seq1_anim_phase$S208"
+              },
+              {
+                "owner": "title.12810",
+                "symbol": "_seq1_anim_phase$S208"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "TITLE.DLL",
+        "rva": 174904,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_seq1_state$S155",
+        "region": "global_seq1_state_S155",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "title.12280",
+            "symbol": "_seq1_state$S155"
+          },
+          {
+            "owner": "title.12810",
+            "symbol": "_seq1_state$S155"
+          }
+        ],
+        "coff": [
+          {
+            "name": ".bss",
+            "value": 28,
+            "size": 44,
+            "flags": "0xc0300080"
+          }
+        ],
+        "candidate_identities": [
+          {
+            "module": "TITLE.DLL",
+            "rva": "0x2ab38",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "title.12280",
+                "symbol": "_seq1_state$S155"
+              },
+              {
+                "owner": "title.12810",
+                "symbol": "_seq1_state$S155"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "TITLE.DLL",
+        "rva": 174884,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_seq1_sprite$S159",
+        "region": "global_seq1_sprite_S159",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "title.12280",
+            "symbol": "_seq1_sprite$S159"
+          },
+          {
+            "owner": "title.12710",
+            "symbol": "_seq1_sprite$S159"
+          },
+          {
+            "owner": "title.12810",
+            "symbol": "_seq1_sprite$S159"
+          }
+        ],
+        "coff": [
+          {
+            "name": ".bss",
+            "value": 8,
+            "size": 44,
+            "flags": "0xc0300080"
+          }
+        ],
+        "candidate_identities": [
+          {
+            "module": "TITLE.DLL",
+            "rva": "0x2ab24",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "title.12280",
+                "symbol": "_seq1_sprite$S159"
+              },
+              {
+                "owner": "title.12710",
+                "symbol": "_seq1_sprite$S159"
+              },
+              {
+                "owner": "title.12810",
+                "symbol": "_seq1_sprite$S159"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "TITLE.DLL",
+        "rva": 174880,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_seq1_cel$S207",
+        "region": "global_seq1_cel_S207",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "title.12710",
+            "symbol": "_seq1_cel$S207"
+          },
+          {
+            "owner": "title.12810",
+            "symbol": "_seq1_cel$S207"
+          }
+        ],
+        "coff": [
+          {
+            "name": ".bss",
+            "value": 4,
+            "size": 44,
+            "flags": "0xc0300080"
+          }
+        ],
+        "candidate_identities": [
+          {
+            "module": "TITLE.DLL",
+            "rva": "0x2ab20",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "title.12710",
+                "symbol": "_seq1_cel$S207"
+              },
+              {
+                "owner": "title.12810",
+                "symbol": "_seq1_cel$S207"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/title/sources.json": "71fca7bc6d1bd755382977bda88bfb302db9486bb7808f2da1c87dc0121ba8df",
+      "config/title/data_units.json": "f829b6e03228cd7d03d79ce5264e17335fdb339cb8cbb5e02bfbd539dfcc8d0f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 46,
+      "udt_layouts": 4,
+      "type_stream_sha256": "1535f72fe70f69e8a4bf3be1fcdffb11d2fb21931d6533720b26256ee3f4a8d7"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {
+        "_seq1_sprite$S159": {
+          "type": "TitleObject",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 52,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0x41",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x4a",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x71",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_seq1_sprite$S159",
+            "rva": 174884,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_seq1_sprite_S159",
+          "parent_region": "global_seq1_sprite_S159"
+        }
+      },
+      "direct_globals": {
+        "_seq1_tick_parity$S209": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_seq1_anim_phase$S208": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_seq1_state$S155": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ],
+        "_seq1_sprite$S159": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_seq1_cel$S207": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_seq1_sprite_S159": {
+        "type": "TitleObject",
+        "shape": {
+          "type": "TitleObject",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 52,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0x41",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x4a",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x71",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_seq1_sprite$S159",
+            "rva": 174884,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_seq1_sprite_S159",
+          "parent_region": "global_seq1_sprite_S159"
+        },
+        "pointer_offset": 0,
+        "size": 308
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.30148530000587925,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "src/title/seq1.c title_12810 state transitions and global access offsets",
+      "Original TITLE.DLL RVA 0x12810 direct call resolves to RVA 0x0c4f0",
+      "src/shared/engine_dispatch_externs.h cdecl DWORD callback declaration for title_0c4f0",
+      "config/title/data_units.json places _g_25f50 within the 0x25f50..0x260a0 unit; fixture reads only the explicit synthetic four-WORD prefix"
+    ]
+  }
+}

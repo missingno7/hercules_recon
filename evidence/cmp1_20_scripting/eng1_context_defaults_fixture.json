@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "family": "eng1_context_defaults_15600",
+  "scope": "Finite reset/clamp fixture for ENG1.DLL RVA 0x15600. Tests signed-byte boundaries under two compilers with an original-backed eight-byte interface prefix and a 0x22-byte writable context prefix; no complete global ownership or runtime claim.",
+  "functions": [
+    "eng1.context_defaults"
+  ],
+  "regions": [
+    {
+      "name": "fixture_context",
+      "va": "0x60000000",
+      "size": 34,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "interface_prefix",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70f20"
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          1610612736
+        ]
+      ],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "context_dword_721a8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x721a8"
+      },
+      "writes": [],
+      "rva": "0x721a8"
+    },
+    {
+      "name": "global_g_context_default_dword_72190",
+      "rva": "0x72190",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$interface_prefix",
+    "_g_context_default_dword_721a8": "$context_dword_721a8",
+    "_g_context_default_dword_72190": "$global_g_context_default_dword_72190"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {
+    "case_plan": [
+      {
+        "name": "signed-byte-80",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              128
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-ff",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              255
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-00",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              0
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-01",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              1
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-09",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              9
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-0a",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              10
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      },
+      {
+        "name": "signed-byte-7f",
+        "entry": "eng1.context_defaults",
+        "args": [],
+        "vars": {},
+        "writes": {
+          "fixture_context": [
+            [
+              12,
+              "u8",
+              127
+            ],
+            [
+              13,
+              "u8",
+              167
+            ]
+          ]
+        },
+        "returns": [],
+        "pop": 0
+      }
+    ],
+    "domain_note": "Raw BYTE inputs 0x80, 0xff, 0, 1, 9, 10, 0x7f cover signed-negative, zero, in-range and upper clamp branches; byte 0x0d is set nonzero before each call and must be cleared.",
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "interface_prefix",
+        "rva": "0x70f20",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "pe_rva": "0x70f20"
+        },
+        "writes": [
+          [
+            4,
+            "u32",
+            1610612736
+          ]
+        ],
+        "domain": "fixture-only native eight-byte interface prefix; original RVA from the cell identity, no owner or full table capacity claim"
+      },
+      {
+        "name": "context_dword_721a8",
+        "rva": "0x721a8",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_context_default_dword_721a8"
+        ],
+        "initial": {
+          "pe_rva": "0x721a8"
+        },
+        "domain": "fixture-only single original RVA-labelled DWORD cell; no broader owner claim"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-80",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            128
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-ff",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            255
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-00",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            0
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-01",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            1
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-09",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            9
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-0a",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            10
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "signed-byte-7f",
+      "entry": "eng1.context_defaults",
+      "args": [],
+      "vars": {},
+      "writes": {
+        "fixture_context": [
+          [
+            12,
+            "u8",
+            127
+          ],
+          [
+            13,
+            "u8",
+            167
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.context_defaults",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "2e031000c37644e742a3df3e21e3bb5aa3e1211b666fd3267750234a15f65095",
+    "prototype": {
+      "id": "eng1.context_defaults",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/context_defaults.c",
+      "symbol": "_eng1_context_defaults",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x15600",
+      "size": 112,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl eng1_context_defaults(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_context_default_dword_721a8",
+        "offset": 14,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_context_default_dword_72190",
+        "offset": 20,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 31,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 41,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 50,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 58,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 71,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 88,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/context_defaults.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\build\\8c97aeee581d26f3.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\context_defaults.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.39791200001491234,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\eng1\\context_defaults.c": "2e031000c37644e742a3df3e21e3bb5aa3e1211b666fd3267750234a15f65095",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+      },
+      "stdout": "context_defaults.c\r\n",
+      "stderr": "",
+      "object_sha256": "9bfdcd2de61206b8f86e0c63a3d93dc7972cc7635de19f1b2e026c64d063990d",
+      "object_path": "work\\cmp1-20\\build\\8c97aeee581d26f3.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/context_defaults.c source offsets and signed-byte branches",
+          "src/shared/engine_interface.h context_004 offset 0x4",
+          "Original ENG1.DLL RVA-labelled _g_context_default_dword_721a8 and _g_context_default_dword_72190 cells"
+        ]
+      },
+      {
+        "symbol": "_g_context_default_dword_721a8",
+        "source": "explicit_contract",
+        "evidence": [
+          "src/eng1/context_defaults.c source offsets and signed-byte branches",
+          "src/shared/engine_interface.h context_004 offset 0x4",
+          "Original ENG1.DLL RVA-labelled _g_context_default_dword_721a8 and _g_context_default_dword_72190 cells"
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 467344,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_context_default_dword_72190",
+        "region": "global_g_context_default_dword_72190",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.context_defaults",
+            "symbol": "_g_context_default_dword_72190"
+          },
+          {
+            "owner": "eng1.131c0",
+            "symbol": "_g_context_default_dword_72190"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x72190",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.context_defaults",
+                "symbol": "_g_context_default_dword_72190"
+              },
+              {
+                "owner": "eng1.131c0",
+                "symbol": "_g_context_default_dword_72190"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+      "config/eng1/sources.json": "d7c5d21c1d23252822812c3cab3980b152e06ab4885df394e3cfb20fcd1b701f"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 90,
+      "udt_layouts": 2,
+      "type_stream_sha256": "f738ba59675fe74edee0ccafb3fccb7f3f3377e287755925c02be72bfcb95ca3"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {
+        "_g_context_default_dword_72190": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.7657993999891914,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "src/eng1/context_defaults.c source offsets and signed-byte branches",
+      "src/shared/engine_interface.h context_004 offset 0x4",
+      "Original ENG1.DLL RVA-labelled _g_context_default_dword_721a8 and _g_context_default_dword_72190 cells"
+    ]
+  }
+}

@@ -1,0 +1,2058 @@
+{
+  "schema": 1,
+  "kind": "dual_compiler_bounded_function_differential",
+  "selector": "title.15be0",
+  "compilers": {
+    "vc5": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "title_sequence_step_common",
+      "selector": "title.15be0",
+      "scope": "Finite caller-side state transition fixture for the sequence animation step handlers. Uses a four-WORD synthetic table, the native TITLE interface prefix with a fixture context pointer, and a recording hook for sound request at native TITLE RVA 0x0c4f0. It excludes original sequence data ownership and sound service internals.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "d7c74a8b12a975519ec977fea15dab08480d7864",
+        "recovery_sha256": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+        "fixture_sha256": "624ab3ca43fb8c1dc0b9a3ef9663aa99b02d591857e543830dfdb1317121a5fb",
+        "harness_sha256": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+        "target": "assets/pc/HERCULES/TITLE.DLL",
+        "target_sha256": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+        "toolchain": "msvc5_rtm",
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/title/seq8.c": "78a6850336215ce39c024f819ea0e411323d3cb8b9aa4a4d15db43f90e78265d",
+          "src/title/title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+          "src/title/title_files.h": "0e458448bf55074aeb0a8293c32cc31319958458dcc0e6e62b41bdeb31619cd4",
+          "src/title/title_screen.h": "18ddb6112c5592b914e64880e1cc8426b2f556d95ef3dcd7c5ef4e1d14f7f3fd",
+          "src/title/title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\match.py": "d7bf658114e8f4fdd71fb215999362d3d556083f9c93aa0d55bba59f29ac12fc",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\fixture_scaffolding.py": "2bca9100f67fc1cfafa253faeeaf81d0f90e9bfd51d5ef27e61aa499a6a95fa9",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\recovery.json": "a8f7744fa414a8c1a9da3c4fc9519c9212e8a8622b2a82114d392aab93b180ab",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\title_15be0_contract_fixture.json": "624ab3ca43fb8c1dc0b9a3ef9663aa99b02d591857e543830dfdb1317121a5fb",
+          "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\TITLE.DLL": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\scripts\\differential.py": "e356014da24749c61e02183a365c9f0f9763c3fbf56158f200a2c124747cf599",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq8.c": "78a6850336215ce39c024f819ea0e411323d3cb8b9aa4a4d15db43f90e78265d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_files.h": "0e458448bf55074aeb0a8293c32cc31319958458dcc0e6e62b41bdeb31619cd4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_screen.h": "18ddb6112c5592b914e64880e1cc8426b2f556d95ef3dcd7c5ef4e1d14f7f3fd",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/title/seq8.c",
+          "compiled_source": "src/title/seq8.c",
+          "source_sha256": "78a6850336215ce39c024f819ea0e411323d3cb8b9aa4a4d15db43f90e78265d",
+          "compiler": "vc5",
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\differential-4cfduwgk\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq8.c"
+          ],
+          "flags": [
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title"
+          ],
+          "object_sha256": "f6111f56b4db32af66d9cfe33493c9e99370607ab09e907da966663a37d7c881"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "title.15be0",
+          "status": "CODEGEN_SIMILAR",
+          "rva": "0x15be0",
+          "size": 208,
+          "source": "src/title/seq8.c",
+          "symbol": "_title_15be0",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "e4a6222f57828874e63184d9088b15c7f8d9660247fd1676f9374b7c0cf34477",
+          "candidate_va": 1879048192,
+          "candidate_size": 208,
+          "candidate_sha256": "6995c688d051ef76be59d4b0131ed3e5e4683574bbc23b276719c875a7c7c033"
+        }
+      ],
+      "regions": {
+        "fixture_context_tail": {
+          "va": 1610619696,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "sequence_words": {
+          "va": 268590928,
+          "size": 8,
+          "kind": "global",
+          "initial": {
+            "hex": "02000a00ffffffff"
+          },
+          "initial_sha256": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "interface_prefix": {
+          "va": 268614464,
+          "size": 8,
+          "kind": "global",
+          "initial": {
+            "pe_rva": "0x2bb40"
+          },
+          "initial_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+          "writable": true,
+          "trace_writes": false,
+          "writes": [
+            [
+              4,
+              "u32",
+              1610612736
+            ]
+          ]
+        },
+        "global_seq8_odd_tick_S160": {
+          "va": 268610732,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_seq8_anim_state_S158": {
+          "va": 268610704,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_seq8_phase_S159": {
+          "va": 268610724,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "global_seq8_animated_S155": {
+          "va": 268610700,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": [
+            [
+              0,
+              "u32",
+              1342701568
+            ]
+          ]
+        },
+        "global_seq8_frame_S157": {
+          "va": 268610696,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "target_seq8_animated_S155": {
+          "va": 1342701568,
+          "size": 308,
+          "kind": "buffer",
+          "initial": {
+            "hex": "bebfb204fd8d27424636dace6350d2f1191014d78b027be171fc293e345c585e24860529e65c157cbc673041c1e4bee36f19bb9b3685b3f3e3161025b057ca3ee4f38c61d9d756aafff334bf6b3ac6a5bb5bce14d999a1c203e6fab7afdfdea778378c97571f942abb014fe46c4af03b6f08a41f0de99159235abc41a5660be6392904d04e1c78c36d3d140a1225d01f5ce6ad50fc89038ae359b65f512a79376a526b3e3f3c2f7ad6784b3c69c990c12a75a1b13709135aaa5ef75cc8a9e3981fc828b47cc400b31b1b9ab41499706f33d84bfe83524b0cdff4a3fbf2bd3e80e72f6b01f9518f8b10f8d9570fbd5e03941f205d0effab814d66df9c7099fef5fcf20719b5244537ef2a8757b797848d1d6cd51cbf36624ecfb0ab653e39ff276b907c255faa9ddf24d8190303c9eeecfd0f4d2d"
+          },
+          "initial_sha256": "9f1141b75fc80025daa6ed1a62aaf50a4dd60cd7c04b5f388d252881da2f1544",
+          "writable": true,
+          "trace_writes": false,
+          "writes": [
+            [
+              88,
+              "u32",
+              0
+            ],
+            [
+              92,
+              "u32",
+              0
+            ],
+            [
+              96,
+              "u32",
+              0
+            ],
+            [
+              104,
+              "u32",
+              0
+            ],
+            [
+              108,
+              "u32",
+              0
+            ],
+            [
+              288,
+              "u32",
+              0
+            ]
+          ]
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {
+        "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+        "data_providers": [
+          {
+            "name": "sequence_words",
+            "rva": "0x25f50",
+            "type": "u16",
+            "count": 4,
+            "symbols": [
+              "_g_25f50"
+            ],
+            "initial": {
+              "hex": "02000a00ffffffff"
+            },
+            "domain": "synthetic four-WORD input prefix; not an original sequence data or capacity claim"
+          },
+          {
+            "name": "interface_prefix",
+            "rva": "0x2bb40",
+            "type": "u32",
+            "count": 2,
+            "symbols": [
+              "_g_engine_interface"
+            ],
+            "initial": {
+              "pe_rva": "0x2bb40"
+            },
+            "writes": [
+              [
+                4,
+                "u32",
+                1610612736
+              ]
+            ],
+            "domain": "fixture-only native eight-byte interface prefix at original TITLE RVA"
+          }
+        ],
+        "recording_hooks": {
+          "title_sound": {
+            "rva": "0xc4f0",
+            "symbols": [
+              "_title_0c4f0"
+            ],
+            "args": [
+              "u32"
+            ],
+            "pop": 0,
+            "domain": "Caller request only; hook records one DWORD sound request and returns no state.",
+            "responses": [
+              {}
+            ],
+            "default": {}
+          }
+        }
+      },
+      "bindings": {
+        "_g_25f50": 268590928,
+        "_g_engine_interface": 268614464,
+        "_seq8_odd_tick$S160": 268610732,
+        "_seq8_anim_state$S158": 268610704,
+        "_seq8_phase$S159": 268610724,
+        "_seq8_animated$S155": 268610700,
+        "_seq8_frame$S157": 268610696,
+        "_title_0c4f0": 268485872
+      },
+      "stubs": {
+        "title_sound": {
+          "rva": "0xc4f0",
+          "symbols": [
+            "_title_0c4f0"
+          ],
+          "args": [
+            "u32"
+          ],
+          "pop": 0,
+          "responses": [
+            {}
+          ],
+          "default": {},
+          "observe": [
+            "fixture_context_tail",
+            "sequence_words",
+            "interface_prefix",
+            "global_seq8_odd_tick_S160",
+            "global_seq8_anim_state_S158",
+            "global_seq8_phase_S159",
+            "global_seq8_animated_S155",
+            "global_seq8_frame_S157",
+            "target_seq8_animated_S155"
+          ],
+          "recording_observe_all": true,
+          "observe_sha256": true,
+          "recording_target": 268485872,
+          "resolved_va": 268485872
+        }
+      },
+      "trace_helpers": {},
+      "constants": {
+        "fixture_context_tail": 1610619696,
+        "sequence_words": 268590928,
+        "interface_prefix": 268614464,
+        "global_seq8_odd_tick_S160": 268610732,
+        "global_seq8_anim_state_S158": 268610704,
+        "global_seq8_phase_S159": 268610724,
+        "global_seq8_animated_S155": 268610700,
+        "global_seq8_frame_S157": 268610696,
+        "target_seq8_animated_S155": 1342701568
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 7,
+      "passed": 7,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "tick-skip",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "tick-skip",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  0
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "global_seq8_phase_S159": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "phase0-marker",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "phase0-marker",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  10
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  0
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "0a",
+                  "after": "0b"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "0a",
+                  "after": "0b"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [
+                {
+                  "offset": 52,
+                  "before": "00",
+                  "after": "03"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 52,
+                  "before": "00",
+                  "after": "03"
+                }
+              ],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "phase0-terminal",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "phase0-terminal",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  10
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  0
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  65535
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "2687535235bfe3b520f471982182f8fd339d8e6d29a83cc1e7ddeddafa73410d",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "title_sound",
+                "stubbed": true,
+                "arguments": [
+                  1
+                ],
+                "target": 268485872,
+                "before": {
+                  "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+                  "sequence_words": "2687535235bfe3b520f471982182f8fd339d8e6d29a83cc1e7ddeddafa73410d",
+                  "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+                  "global_seq8_odd_tick_S160": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+                  "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+                  "global_seq8_frame_S157": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+                  "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+                },
+                "writes": [],
+                "register_outputs": {},
+                "after": {
+                  "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+                  "sequence_words": "2687535235bfe3b520f471982182f8fd339d8e6d29a83cc1e7ddeddafa73410d",
+                  "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+                  "global_seq8_odd_tick_S160": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+                  "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+                  "global_seq8_frame_S157": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+                  "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+                },
+                "response_index": 0
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "title_sound",
+                "stubbed": true,
+                "arguments": [
+                  1
+                ],
+                "target": 268485872,
+                "before": {
+                  "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+                  "sequence_words": "2687535235bfe3b520f471982182f8fd339d8e6d29a83cc1e7ddeddafa73410d",
+                  "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+                  "global_seq8_odd_tick_S160": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+                  "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+                  "global_seq8_frame_S157": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+                  "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+                },
+                "writes": [],
+                "register_outputs": {},
+                "after": {
+                  "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+                  "sequence_words": "2687535235bfe3b520f471982182f8fd339d8e6d29a83cc1e7ddeddafa73410d",
+                  "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+                  "global_seq8_odd_tick_S160": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_anim_state_S158": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+                  "global_seq8_phase_S159": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+                  "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+                  "global_seq8_frame_S157": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+                  "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+                },
+                "response_index": 0
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "efbeadde",
+                  "after": "04000000"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "efbeadde",
+                  "after": "04000000"
+                }
+              ],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "00",
+                  "after": "01"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "02"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "02"
+                }
+              ],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "phase1-below-threshold",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "phase1-below-threshold",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  7
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  14
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_phase_S159": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "e9de884ff9797ff9aa476bb5e810dc5fcf000ea06a7164085b211b69a7fd8bf9"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [
+                {
+                  "offset": 52,
+                  "before": "0e",
+                  "after": "0f"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 52,
+                  "before": "0e",
+                  "after": "0f"
+                }
+              ],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "phase1-near-threshold",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "phase1-near-threshold",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  7
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  15
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_phase_S159": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "d26f4e308c1cd420dfecdb75b8671dafb7e095b9276d7da5bd0d6c1f8cc35687"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "02"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "02"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [
+                {
+                  "offset": 52,
+                  "before": "0f",
+                  "after": "10"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 52,
+                  "before": "0f",
+                  "after": "10"
+                }
+              ],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "phase2-transition",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "phase2-transition",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  2
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  7
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  0
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece",
+            "global_seq8_phase_S159": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "02",
+                  "after": "03"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "02",
+                  "after": "03"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "07",
+                  "after": "0c"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "07",
+                  "after": "0c"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "outside-phase",
+          "entry": "title.15be0",
+          "inputs": {
+            "name": "outside-phase",
+            "entry": "title.15be0",
+            "args": [],
+            "vars": {},
+            "writes": {
+              "global_seq8_odd_tick_S160": [
+                [
+                  0,
+                  "u32",
+                  1
+                ]
+              ],
+              "global_seq8_anim_state_S158": [
+                [
+                  0,
+                  "u32",
+                  5
+                ]
+              ],
+              "global_seq8_phase_S159": [
+                [
+                  0,
+                  "u32",
+                  7
+                ]
+              ],
+              "global_seq8_frame_S157": [
+                [
+                  0,
+                  "u32",
+                  0
+                ]
+              ],
+              "target_seq8_animated_S155": [
+                [
+                  52,
+                  "u16",
+                  0
+                ]
+              ],
+              "sequence_words": [
+                [
+                  0,
+                  "u16",
+                  2
+                ],
+                [
+                  2,
+                  "u16",
+                  10
+                ],
+                [
+                  4,
+                  "u16",
+                  65535
+                ],
+                [
+                  6,
+                  "u16",
+                  65535
+                ]
+              ],
+              "fixture_context_tail": [
+                [
+                  0,
+                  "u32",
+                  3735928559
+                ]
+              ]
+            },
+            "returns": [],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "fixture_context_tail": "d9e0d4c3850aa130f909e1bcafebea98a16700e02171c1df5a2fe31789d94b0f",
+            "sequence_words": "fc17a44b4c772b3d1e408cdf3ac8cfc475a5c2e3a3bb1395b6c79c8e3c760dca",
+            "interface_prefix": "a9c5e74959d74bdc9552077ccdd3a7ab897196b81c6185592b42200eca35693d",
+            "global_seq8_odd_tick_S160": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "global_seq8_anim_state_S158": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910",
+            "global_seq8_phase_S159": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+            "global_seq8_animated_S155": "8b442e8e4fadc275ed630875d9dfeef6d3fc145e5871845b5054fb238ab42ea3",
+            "global_seq8_frame_S157": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "target_seq8_animated_S155": "a361e6f69d07ab6da249012646ae2a1adbbddb55802aed623c77f89a52dc6077"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "fixture_context_tail": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "sequence_words": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "interface_prefix": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_odd_tick_S160": {
+              "original": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 0,
+                  "before": "01",
+                  "after": "00"
+                }
+              ],
+              "equal": true
+            },
+            "global_seq8_anim_state_S158": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_phase_S159": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "global_seq8_frame_S157": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target_seq8_animated_S155": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\differential-4cfduwgk\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq8.c"
+          ]
+        }
+      ]
+    },
+    "modern-msvc": {
+      "error": "Unsupported GCC data section .bss: only initialized read-only data is supported",
+      "first_divergence": {
+        "kind": "build_or_fixture_error"
+      },
+      "passed": 0,
+      "cases_run": 0,
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TC",
+            "/FID:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\port\\compat\\title_context.h",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\differential-4cfduwgk\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\work\\cmp1-20\\differential-4cfduwgk\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\pk20\\wt\\src\\title\\seq8.c"
+          ]
+        }
+      ],
+      "compiler_calls": 1
+    }
+  },
+  "compiler_calls": 2,
+  "passed": 7,
+  "cases_run": 7,
+  "first_divergence": {
+    "compiler": "modern-msvc",
+    "kind": "build_or_fixture_error"
+  },
+  "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only."
+}
