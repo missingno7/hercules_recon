@@ -1,0 +1,1081 @@
+{
+  "schema": 1,
+  "family": "px13_eng1_mesh_orbit_cache",
+  "scope": "Finite replay of ENG1 mesh orbit preparation for two explicit cache states. Visit, child, header reference, and scratch use the shared pk24 MeshVisit layout. The sine-table pointer is fixture-only and targets sparse explicit signed-short values; original table ownership/content is not claimed. Scale values come from the original PE span at RVA 0x5ceb0. Accepted renderer wrapper entries are recording stubs, with the original 0x2c7b0 depth response scripted per case.",
+  "functions": [
+    "eng1.dispatch_local_2e7a0",
+    "eng1.dispatch_local_2ef60"
+  ],
+  "map_only": [
+    "eng1.dispatch_local_2e7a0",
+    "eng1.dispatch_local_2ef60"
+  ],
+  "regions": [
+    {
+      "name": "visit",
+      "va": "0x50010000",
+      "size": 116,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "child",
+      "va": "0x50011000",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "header",
+      "va": "0x50012000",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "scratch",
+      "va": "0x50020000",
+      "size": 256,
+      "kind": "buffer",
+      "initial": {
+        "fill": 170
+      }
+    },
+    {
+      "name": "sine_table",
+      "va": "0x50030000",
+      "size": 8192,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "engine_iface",
+      "rva": "0x70f20",
+      "size": 20,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x70f20"
+      }
+    },
+    {
+      "name": "sine_pointer",
+      "rva": "0x70f34",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x70f34"
+      }
+    },
+    {
+      "name": "scale",
+      "rva": "0x5ceb0",
+      "size": 12,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x5ceb0"
+      }
+    },
+    {
+      "name": "cached_column",
+      "rva": "0x6ffb8",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x6ffb8"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$engine_iface",
+    "_g_sine_table_70f34": "$sine_pointer",
+    "_g_mesh_scale_5ceb0": "$scale",
+    "_g_mesh_cached_column_6ffb8": "$cached_column"
+  },
+  "stubs": {
+    "title_0ca40": {
+      "rva": "0x2c920",
+      "symbols": [
+        "_title_0ca40"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ],
+      "stack_scratch": {
+        "0": 8
+      },
+      "stack_scratch_inputs": [
+        0
+      ]
+    },
+    "title_0ca60": {
+      "rva": "0x2c940",
+      "symbols": [
+        "_title_0ca60"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "dispatch_engine_2c710": {
+      "rva": "0x2c710",
+      "symbols": [
+        "_dispatch_engine_2c710"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c7d0": {
+      "rva": "0x2c700",
+      "symbols": [
+        "_title_0c7d0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c760": {
+      "rva": "0x2c690",
+      "symbols": [
+        "_title_0c760"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c7b0": {
+      "rva": "0x2c6e0",
+      "symbols": [
+        "_title_0c7b0"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c810": {
+      "rva": "0x2c760",
+      "symbols": [
+        "_title_0c810"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c850": {
+      "rva": "0x2c7b0",
+      "symbols": [
+        "_title_0c850"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ],
+      "stack_scratch": {
+        "0": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "orbit_rebuild_variant1_depth64",
+      "entry": "eng1.dispatch_local_2e7a0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "child": [
+          [
+            8,
+            "u32",
+            8192
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            20
+          ]
+        ],
+        "header": [
+          [
+            0,
+            "u32",
+            4096
+          ],
+          [
+            4,
+            "u32",
+            -2048
+          ]
+        ],
+        "visit": [
+          [
+            4,
+            "u32",
+            1342251008
+          ],
+          [
+            8,
+            "u32",
+            1342246912
+          ],
+          [
+            16,
+            "u16",
+            128
+          ],
+          [
+            24,
+            "u32",
+            10
+          ],
+          [
+            28,
+            "u32",
+            9
+          ],
+          [
+            37,
+            "u8",
+            1
+          ],
+          [
+            42,
+            "u16",
+            3
+          ],
+          [
+            56,
+            "u32",
+            720
+          ],
+          [
+            60,
+            "u32",
+            12
+          ],
+          [
+            68,
+            "u32",
+            4294967295
+          ],
+          [
+            84,
+            "u32",
+            100
+          ],
+          [
+            88,
+            "u32",
+            50
+          ],
+          [
+            92,
+            "u32",
+            -25
+          ],
+          [
+            96,
+            "u32",
+            32
+          ],
+          [
+            100,
+            "u32",
+            256
+          ]
+        ],
+        "engine_iface": [
+          [
+            16,
+            "u32",
+            1342308352
+          ]
+        ],
+        "sine_pointer": [
+          [
+            0,
+            "u32",
+            1342373888
+          ]
+        ],
+        "cached_column": [
+          [
+            0,
+            "u32",
+            3
+          ]
+        ],
+        "sine_table": [
+          [
+            512,
+            "u16",
+            1800
+          ],
+          [
+            7680,
+            "u16",
+            -1800
+          ],
+          [
+            516,
+            "u16",
+            1700
+          ],
+          [
+            2564,
+            "u16",
+            2500
+          ],
+          [
+            6660,
+            "u16",
+            -2500
+          ],
+          [
+            4612,
+            "u16",
+            -1700
+          ],
+          [
+            1540,
+            "u16",
+            1400
+          ],
+          [
+            1668,
+            "u16",
+            6000
+          ],
+          [
+            7812,
+            "u16",
+            -4000
+          ],
+          [
+            7556,
+            "u16",
+            1600
+          ],
+          [
+            7684,
+            "u16",
+            7000
+          ],
+          [
+            5636,
+            "u16",
+            -3200
+          ]
+        ]
+      },
+      "responses": {
+        "title_0c850": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u16",
+                64
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    },
+    {
+      "name": "orbit_cachehit_variant0_depth63",
+      "entry": "eng1.dispatch_local_2e7a0",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "child": [
+          [
+            8,
+            "u32",
+            8192
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            20
+          ]
+        ],
+        "header": [
+          [
+            0,
+            "u32",
+            4096
+          ],
+          [
+            4,
+            "u32",
+            -2048
+          ]
+        ],
+        "visit": [
+          [
+            4,
+            "u32",
+            1342251008
+          ],
+          [
+            8,
+            "u32",
+            1342246912
+          ],
+          [
+            16,
+            "u16",
+            128
+          ],
+          [
+            24,
+            "u32",
+            10
+          ],
+          [
+            28,
+            "u32",
+            9
+          ],
+          [
+            37,
+            "u8",
+            0
+          ],
+          [
+            42,
+            "u16",
+            3
+          ],
+          [
+            56,
+            "u32",
+            720
+          ],
+          [
+            60,
+            "u32",
+            12
+          ],
+          [
+            68,
+            "u32",
+            16642
+          ],
+          [
+            84,
+            "u32",
+            100
+          ],
+          [
+            88,
+            "u32",
+            50
+          ],
+          [
+            92,
+            "u32",
+            -25
+          ],
+          [
+            96,
+            "u32",
+            32
+          ],
+          [
+            100,
+            "u32",
+            256
+          ]
+        ],
+        "engine_iface": [
+          [
+            16,
+            "u32",
+            1342308352
+          ]
+        ],
+        "sine_pointer": [
+          [
+            0,
+            "u32",
+            1342373888
+          ]
+        ],
+        "cached_column": [
+          [
+            0,
+            "u32",
+            11
+          ]
+        ],
+        "sine_table": [
+          [
+            512,
+            "u16",
+            1800
+          ],
+          [
+            7680,
+            "u16",
+            -1800
+          ],
+          [
+            516,
+            "u16",
+            1700
+          ],
+          [
+            2564,
+            "u16",
+            2500
+          ],
+          [
+            6660,
+            "u16",
+            -2500
+          ],
+          [
+            4612,
+            "u16",
+            -1700
+          ],
+          [
+            1540,
+            "u16",
+            1400
+          ],
+          [
+            1668,
+            "u16",
+            6000
+          ],
+          [
+            7812,
+            "u16",
+            -4000
+          ],
+          [
+            7556,
+            "u16",
+            1600
+          ],
+          [
+            7684,
+            "u16",
+            7000
+          ],
+          [
+            5636,
+            "u16",
+            -3200
+          ]
+        ]
+      },
+      "responses": {
+        "title_0c850": [
+          {
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u16",
+                63
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    },
+    {
+      "name": "mesh_cache_rebuild",
+      "entry": "eng1.dispatch_local_2ef60",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "child": [
+          [
+            8,
+            "u32",
+            8192
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            20
+          ]
+        ],
+        "header": [
+          [
+            0,
+            "u32",
+            4096
+          ],
+          [
+            4,
+            "u32",
+            -2048
+          ]
+        ],
+        "visit": [
+          [
+            4,
+            "u32",
+            1342251008
+          ],
+          [
+            8,
+            "u32",
+            1342246912
+          ],
+          [
+            16,
+            "u16",
+            128
+          ],
+          [
+            24,
+            "u32",
+            10
+          ],
+          [
+            28,
+            "u32",
+            9
+          ],
+          [
+            37,
+            "u8",
+            1
+          ],
+          [
+            42,
+            "u16",
+            3
+          ],
+          [
+            56,
+            "u32",
+            720
+          ],
+          [
+            60,
+            "u32",
+            12
+          ],
+          [
+            68,
+            "u32",
+            4294967295
+          ],
+          [
+            84,
+            "u32",
+            100
+          ],
+          [
+            88,
+            "u32",
+            50
+          ],
+          [
+            92,
+            "u32",
+            -25
+          ],
+          [
+            96,
+            "u32",
+            32
+          ],
+          [
+            100,
+            "u32",
+            256
+          ]
+        ],
+        "engine_iface": [
+          [
+            16,
+            "u32",
+            1342308352
+          ]
+        ],
+        "sine_pointer": [
+          [
+            0,
+            "u32",
+            1342373888
+          ]
+        ],
+        "cached_column": [
+          [
+            0,
+            "u32",
+            3
+          ]
+        ],
+        "sine_table": [
+          [
+            512,
+            "u16",
+            1800
+          ],
+          [
+            7680,
+            "u16",
+            -1800
+          ],
+          [
+            516,
+            "u16",
+            1700
+          ],
+          [
+            2564,
+            "u16",
+            2500
+          ],
+          [
+            6660,
+            "u16",
+            -2500
+          ],
+          [
+            4612,
+            "u16",
+            -1700
+          ],
+          [
+            1540,
+            "u16",
+            1400
+          ],
+          [
+            1668,
+            "u16",
+            6000
+          ],
+          [
+            7812,
+            "u16",
+            -4000
+          ],
+          [
+            7556,
+            "u16",
+            1600
+          ],
+          [
+            7684,
+            "u16",
+            7000
+          ],
+          [
+            5636,
+            "u16",
+            -3200
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mesh_cache_hit",
+      "entry": "eng1.dispatch_local_2ef60",
+      "args": [
+        1342242816
+      ],
+      "writes": {
+        "child": [
+          [
+            8,
+            "u32",
+            8192
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            20
+          ]
+        ],
+        "header": [
+          [
+            0,
+            "u32",
+            4096
+          ],
+          [
+            4,
+            "u32",
+            -2048
+          ]
+        ],
+        "visit": [
+          [
+            4,
+            "u32",
+            1342251008
+          ],
+          [
+            8,
+            "u32",
+            1342246912
+          ],
+          [
+            16,
+            "u16",
+            128
+          ],
+          [
+            24,
+            "u32",
+            10
+          ],
+          [
+            28,
+            "u32",
+            9
+          ],
+          [
+            37,
+            "u8",
+            0
+          ],
+          [
+            42,
+            "u16",
+            3
+          ],
+          [
+            56,
+            "u32",
+            720
+          ],
+          [
+            60,
+            "u32",
+            12
+          ],
+          [
+            68,
+            "u32",
+            16642
+          ],
+          [
+            84,
+            "u32",
+            100
+          ],
+          [
+            88,
+            "u32",
+            50
+          ],
+          [
+            92,
+            "u32",
+            -25
+          ],
+          [
+            96,
+            "u32",
+            32
+          ],
+          [
+            100,
+            "u32",
+            256
+          ]
+        ],
+        "engine_iface": [
+          [
+            16,
+            "u32",
+            1342308352
+          ]
+        ],
+        "sine_pointer": [
+          [
+            0,
+            "u32",
+            1342373888
+          ]
+        ],
+        "cached_column": [
+          [
+            0,
+            "u32",
+            11
+          ]
+        ],
+        "sine_table": [
+          [
+            512,
+            "u16",
+            1800
+          ],
+          [
+            7680,
+            "u16",
+            -1800
+          ],
+          [
+            516,
+            "u16",
+            1700
+          ],
+          [
+            2564,
+            "u16",
+            2500
+          ],
+          [
+            6660,
+            "u16",
+            -2500
+          ],
+          [
+            4612,
+            "u16",
+            -1700
+          ],
+          [
+            1540,
+            "u16",
+            1400
+          ],
+          [
+            1668,
+            "u16",
+            6000
+          ],
+          [
+            7812,
+            "u16",
+            -4000
+          ],
+          [
+            7556,
+            "u16",
+            1600
+          ],
+          [
+            7684,
+            "u16",
+            7000
+          ],
+          [
+            5636,
+            "u16",
+            -3200
+          ]
+        ]
+      }
+    }
+  ]
+}

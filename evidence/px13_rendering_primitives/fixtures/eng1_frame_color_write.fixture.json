@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "family": "px13_eng1_frame_color_write_5e00",
+  "scope": "Finite replay of the unindexed ENG1 0x5e00 frame color writer. The component globals are zero-fill bytes at their observed original RVAs, overridden with declared synthetic inputs; the frame is bounded synthetic writable backing reached through the original 0x71ec8 pointer cell. No production capacity or owner claim.",
+  "functions": [],
+  "unindexed_functions": [
+    {
+      "id": "ENG1:05e00",
+      "rva": "0x5e00",
+      "size": 160,
+      "source": "src/eng1/color.c",
+      "symbol": "_eng1_frame_color_write_5e00",
+      "flags": [
+        "/O2"
+      ],
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    }
+  ],
+  "regions": [
+    {
+      "name": "frame_pointer",
+      "rva": "0x71ec8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000000"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "color_components",
+      "rva": "0x734f0",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x734f0"
+      }
+    },
+    {
+      "name": "frame",
+      "va": "0x50010000",
+      "size": 5284,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      }
+    }
+  ],
+  "bindings": {
+    "_g_dispatch_frame_base_71ec8": "$frame_pointer",
+    "_g_frame_global_734f0": "0x100734f0",
+    "_g_frame_global_734f1": "0x100734f1",
+    "_g_frame_global_734f2": "0x100734f2"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "black-zero-arg",
+      "entry": "ENG1:05e00",
+      "args": [
+        0
+      ],
+      "writes": {
+        "frame": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ],
+        "color_components": [
+          [
+            0,
+            "u8",
+            0
+          ],
+          [
+            1,
+            "u8",
+            0
+          ],
+          [
+            2,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mixed-byte-values",
+      "entry": "ENG1:05e00",
+      "args": [
+        32767
+      ],
+      "writes": {
+        "color_components": [
+          [
+            0,
+            "u8",
+            1
+          ],
+          [
+            1,
+            "u8",
+            127
+          ],
+          [
+            2,
+            "u8",
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-argument-high-byte-values",
+      "entry": "ENG1:05e00",
+      "args": [
+        4294967295
+      ],
+      "writes": {
+        "color_components": [
+          [
+            0,
+            "u8",
+            255
+          ],
+          [
+            1,
+            "u8",
+            254
+          ],
+          [
+            2,
+            "u8",
+            128
+          ]
+        ]
+      }
+    }
+  ],
+  "map_only": [
+    "ENG1:05e00",
+    "_eng1_frame_color_write_5e00",
+    "_eng1_clamp_above_255",
+    "_eng1_pack_rgb"
+  ]
+}

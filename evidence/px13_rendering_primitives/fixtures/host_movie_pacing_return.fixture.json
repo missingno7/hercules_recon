@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "family": "px13_host_movie_pacing_return_037a0",
+  "scope": "Finite dual-compiler replay of the initial pacing return: active movie, no startup transition, clock 200 ms beyond target, 100 ms sleep, negative frame-count return, and untouched palette output. This does not qualify media conversion, worker synchronization, COM-buffer, or floating conversion paths. Modern MSVC receives /DDSBCAPS_CTRLDEFAULT=0x000000E0 to match the original VC5 DirectSound header constant.",
+  "functions": [
+    "exe.host_037a0"
+  ],
+  "map_only": [
+    "exe.host_037a0",
+    "_host_037a0"
+  ],
+  "regions": [
+    {
+      "name": "palette_out",
+      "va": "0x50020000",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "fill": 90
+      }
+    },
+    {
+      "name": "movie_header",
+      "rva": "0xa3818",
+      "size": 840,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0xa3818"
+      }
+    },
+    {
+      "name": "frame_blocks",
+      "rva": "0xa3b80",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0xa3b80"
+      }
+    },
+    {
+      "name": "clock_cell",
+      "rva": "0x201b80",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x201b80"
+      }
+    },
+    {
+      "name": "audio_buffer",
+      "rva": "0x201b88",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x201b88"
+      }
+    },
+    {
+      "name": "player_state",
+      "rva": "0x215b88",
+      "size": 72,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x215b88"
+      }
+    },
+    {
+      "name": "iat_resume",
+      "rva": "0x7a5768",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x7a5768"
+      }
+    },
+    {
+      "name": "iat_sleep",
+      "rva": "0x7a58b0",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x7a58b0"
+      }
+    },
+    {
+      "name": "iat_time",
+      "rva": "0x7a5b24",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x7a5b24"
+      }
+    },
+    {
+      "name": "movie_constants",
+      "rva": "0x2e000",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2e000"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_exe_4a3820": "0x4a3820",
+    "_g_exe_4a3828": "0x4a3828",
+    "_g_exe_4a382c": "0x4a382c",
+    "_g_exe_4a3830": "0x4a3830",
+    "_g_exe_4a3838": "$movie_header",
+    "_g_exe_4a3b80": "$frame_blocks",
+    "_g_exe_601b80": "$clock_cell",
+    "_g_exe_601b88": "$audio_buffer",
+    "_g_exe_615b88": "0x615b88",
+    "_g_exe_615b8c": "0x615b8c",
+    "_g_exe_615b9c": "0x615b9c",
+    "_g_exe_615ba0": "0x615ba0",
+    "_g_exe_615ba8": "0x615ba8",
+    "_g_exe_615bac": "0x615bac",
+    "_g_exe_615bb0": "0x615bb0",
+    "_g_exe_615bbc": "0x615bbc",
+    "_g_exe_615bc0": "0x615bc0",
+    "_g_exe_615bc4": "0x615bc4",
+    "_g_exe_615bc8": "0x615bc8",
+    "_g_exe_615bcc": "0x615bcc",
+    "__imp__ResumeThread@4": "$iat_resume",
+    "__imp__Sleep@4": "$iat_sleep",
+    "__imp__timeGetTime@0": "$iat_time",
+    "$T29308": "0x42e000",
+    "$T29309": "0x42e004"
+  },
+  "stubs": {
+    "audio_native_035d0": {
+      "rva": "0x35d0",
+      "symbols": [
+        "_audio_native_035d0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "host_03680": {
+      "rva": "0x3680",
+      "symbols": [
+        "_host_03680"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "host_02130": {
+      "rva": "0x2130",
+      "symbols": [
+        "_host_02130"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "host_021e0": {
+      "rva": "0x21e0",
+      "symbols": [
+        "_host_021e0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "ftol": {
+      "rva": "0x10d90",
+      "symbols": [
+        "__ftol"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 1000
+      }
+    },
+    "timeGetTime": {
+      "va": "0x50050000",
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 1000
+      }
+    },
+    "Sleep": {
+      "va": "0x50050010",
+      "args": [
+        "u32"
+      ],
+      "pop": 4,
+      "default": {
+        "eax": 0
+      }
+    },
+    "ResumeThread": {
+      "va": "0x50050020",
+      "args": [
+        "u32"
+      ],
+      "pop": 4,
+      "default": {
+        "eax": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "initial_pacing_sleep_negative_return",
+      "entry": "exe.host_037a0",
+      "args": [
+        1342308352,
+        -800
+      ],
+      "writes": {
+        "clock_cell": [
+          [
+            0,
+            "u32",
+            1200
+          ]
+        ],
+        "player_state": [
+          [
+            24,
+            "u32",
+            0
+          ],
+          [
+            32,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u32",
+            5
+          ],
+          [
+            68,
+            "u32",
+            0
+          ]
+        ],
+        "iat_resume": [
+          [
+            0,
+            "u32",
+            1342504992
+          ]
+        ],
+        "iat_sleep": [
+          [
+            0,
+            "u32",
+            1342504976
+          ]
+        ],
+        "iat_time": [
+          [
+            0,
+            "u32",
+            1342504960
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    }
+  ]
+}

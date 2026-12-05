@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "family": "px13_title_mesh_dispatch_18bf0_early_context_return",
+  "scope": "Finite replay of the original 0x18bf0 prefix with context unknown_040 nonzero, selecting its original return-1 branch after pointer setup, q decoding, state writes and the 0x0c7e0 service call. This qualifies only that early-return domain; mesh-handler/renderer paths remain outside the fixture.",
+  "functions": [
+    "title.title_18bf0"
+  ],
+  "map_only": [
+    "title.title_18bf0",
+    "_title_18bf0"
+  ],
+  "regions": [
+    {
+      "name": "q",
+      "va": "0x50010000",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "object",
+      "va": "0x50011000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "context",
+      "va": "0x50012000",
+      "size": 6964,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "engine_data",
+      "va": "0x50015000",
+      "size": 256,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pair_pool",
+      "va": "0x50016000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "uv_pool",
+      "va": "0x50017000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "display",
+      "va": "0x50018000",
+      "size": 5240,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "primitive_pool",
+      "va": "0x5001a000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "engine_iface",
+      "rva": "0x2bb40",
+      "size": 52,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2bb40"
+      }
+    },
+    {
+      "name": "bb28_cell",
+      "rva": "0x2bb28",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2bb28"
+      }
+    },
+    {
+      "name": "cbec_cell",
+      "rva": "0x2cbec",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2cbec"
+      }
+    },
+    {
+      "name": "cbf4_cell",
+      "rva": "0x2cbf4",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2cbf4"
+      }
+    },
+    {
+      "name": "cc04_cell",
+      "rva": "0x2cc04",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2cc04"
+      }
+    },
+    {
+      "name": "df40_cell",
+      "rva": "0x2df40",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2df40"
+      }
+    },
+    {
+      "name": "handler_table",
+      "rva": "0x260f0",
+      "size": 32,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x260f0"
+      }
+    },
+    {
+      "name": "g2acf4",
+      "rva": "0x2acf4",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2acf4"
+      }
+    },
+    {
+      "name": "bb20_cell",
+      "rva": "0x2bb20",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x2bb20"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$engine_iface",
+    "_g_2bb28": "$bb28_cell",
+    "_g_2cbec": "$cbec_cell",
+    "_g_2cbf4": "$cbf4_cell",
+    "_g_2cc04": "$cc04_cell",
+    "_g_2df40": "$df40_cell",
+    "_g_260f0": "$handler_table",
+    "_g_2acf4": "$g2acf4",
+    "_g_2bb20": "$bb20_cell"
+  },
+  "stubs": {
+    "title_193e0": {
+      "rva": "0x193e0",
+      "symbols": [
+        "_title_193e0"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "title_0c7e0": {
+      "rva": "0xc7e0",
+      "symbols": [
+        "_title_0c7e0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "object",
+        "context"
+      ]
+    },
+    "title_0c740": {
+      "rva": "0xc740",
+      "symbols": [
+        "_title_0c740"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "title_0c7a0": {
+      "rva": "0xc7a0",
+      "symbols": [
+        "_title_0c7a0"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "title_0c800": {
+      "rva": "0xc800",
+      "symbols": [
+        "_title_0c800"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    },
+    "title_0c830": {
+      "rva": "0xc830",
+      "symbols": [
+        "_title_0c830"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "context_ready_early_return",
+      "entry": "title.title_18bf0",
+      "args": [
+        1342246912,
+        1342242816,
+        739320371
+      ],
+      "writes": {
+        "q": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u8",
+            0
+          ],
+          [
+            3,
+            "u8",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ]
+        ],
+        "object": [
+          [
+            16,
+            "u16",
+            0
+          ],
+          [
+            35,
+            "u8",
+            0
+          ],
+          [
+            84,
+            "u32",
+            0
+          ],
+          [
+            120,
+            "u32",
+            10
+          ],
+          [
+            124,
+            "u32",
+            20
+          ],
+          [
+            128,
+            "u32",
+            30
+          ]
+        ],
+        "context": [
+          [
+            64,
+            "u32",
+            1
+          ]
+        ],
+        "engine_iface": [
+          [
+            4,
+            "u32",
+            1342251008
+          ],
+          [
+            16,
+            "u32",
+            1342263296
+          ]
+        ],
+        "cbec_cell": [
+          [
+            0,
+            "u32",
+            1342267392
+          ]
+        ],
+        "cbf4_cell": [
+          [
+            0,
+            "u32",
+            1342271488
+          ]
+        ],
+        "cc04_cell": [
+          [
+            0,
+            "u32",
+            1342275584
+          ]
+        ],
+        "df40_cell": [
+          [
+            0,
+            "u32",
+            "0x5001a000"
+          ]
+        ]
+      }
+    }
+  ]
+}

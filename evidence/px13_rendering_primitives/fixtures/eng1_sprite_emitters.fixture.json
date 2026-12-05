@@ -1,0 +1,650 @@
+{
+  "schema": 1,
+  "family": "px13_eng1_sprite_emitters",
+  "scope": "Finite one-part replay of ENG1 sprite emitters 0x4010/0x4330/0x4650/0x48b0. Original quadrant, actor-row, and sine tables are pinned from ENG1 image RVAs; synthetic actor, stream, frame, and primitive pool are bounded. The original 0x311a0 colour helper executes natively on both sides and its call arguments plus actor state are traced. This is a finite emitter domain, not a production pool-capacity or data-owner proof.",
+  "functions": [
+    "eng1.eng1_04010",
+    "eng1.eng1_04330",
+    "eng1.eng1_04650",
+    "eng1.eng1_048b0",
+    "eng1.eng1_311a0"
+  ],
+  "map_only": [
+    "eng1.eng1_04010",
+    "eng1.eng1_04330",
+    "eng1.eng1_04650",
+    "eng1.eng1_048b0",
+    "_eng1_311a0"
+  ],
+  "regions": [
+    {
+      "name": "object",
+      "va": "0x50020000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "stream",
+      "va": "0x50021000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame",
+      "va": "0x50010000",
+      "size": 5376,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "primitive_pool",
+      "va": "0x50012000",
+      "size": 1024,
+      "kind": "buffer",
+      "initial": {
+        "fill": 204
+      }
+    },
+    {
+      "name": "frame_cell",
+      "rva": "0x71ec4",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x71ec4"
+      }
+    },
+    {
+      "name": "primitive_cell",
+      "rva": "0x73484",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x73484"
+      }
+    },
+    {
+      "name": "quadrants",
+      "rva": "0x5e128",
+      "size": 16,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x5e128"
+      }
+    },
+    {
+      "name": "actor_rows",
+      "rva": "0x72880",
+      "size": 3072,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x72880"
+      }
+    },
+    {
+      "name": "stage_sine",
+      "rva": "0x5a848",
+      "size": 2048,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x5a848"
+      }
+    },
+    {
+      "name": "base_color",
+      "rva": "0x70cf4",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x70cf4"
+      }
+    },
+    {
+      "name": "color_table_g6f4e8",
+      "rva": "0x6f4e8",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x6f4e8"
+      }
+    },
+    {
+      "name": "color_table_g70d50",
+      "rva": "0x70d50",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x70d50"
+      }
+    },
+    {
+      "name": "color_base_interp",
+      "rva": "0x70cfc",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x70cfc"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_dispatch_frame_current_71ec4": "$frame_cell",
+    "_g_frame_global_73484": "$primitive_cell",
+    "_g_5e128": "$quadrants",
+    "_g_actor_link_rows": "$actor_rows",
+    "_g_actor_stage_table_5a848": "$stage_sine",
+    "_g_frame_global_70cf4": "$base_color",
+    "_g_6f4e8": "$color_table_g6f4e8",
+    "_g_70d50": "$color_table_g70d50",
+    "_g_frame_global_70cfc": "$color_base_interp"
+  },
+  "trace_helpers": {
+    "eng1.eng1_311a0": {
+      "args": [
+        "u32"
+      ],
+      "observe": [
+        "object"
+      ]
+    }
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "unrotated_flip",
+      "entry": "eng1.eng1_04010",
+      "args": [
+        1342312448,
+        1342308352,
+        1
+      ],
+      "writes": {
+        "object": [
+          [
+            12,
+            "u16",
+            120
+          ],
+          [
+            14,
+            "u16",
+            88
+          ],
+          [
+            16,
+            "u16",
+            10
+          ],
+          [
+            30,
+            "u8",
+            1
+          ],
+          [
+            36,
+            "u8",
+            128
+          ],
+          [
+            44,
+            "u16",
+            0
+          ],
+          [
+            70,
+            "u16",
+            16
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            16
+          ],
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "stream": [
+          [
+            0,
+            "u8",
+            3
+          ],
+          [
+            1,
+            "u8",
+            4
+          ],
+          [
+            2,
+            "u8",
+            139
+          ],
+          [
+            3,
+            "u8",
+            34
+          ],
+          [
+            4,
+            "u8",
+            2
+          ],
+          [
+            5,
+            "u8",
+            253
+          ],
+          [
+            6,
+            "u8",
+            128
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342242816
+          ]
+        ],
+        "primitive_cell": [
+          [
+            0,
+            "u32",
+            1342251008
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            4227264
+          ]
+        ]
+      }
+    },
+    {
+      "name": "rotated_blended",
+      "entry": "eng1.eng1_04330",
+      "args": [
+        1342312448,
+        1342308352,
+        1
+      ],
+      "writes": {
+        "object": [
+          [
+            12,
+            "u16",
+            121
+          ],
+          [
+            14,
+            "u16",
+            89
+          ],
+          [
+            16,
+            "u16",
+            10
+          ],
+          [
+            30,
+            "u8",
+            2
+          ],
+          [
+            36,
+            "u8",
+            128
+          ],
+          [
+            44,
+            "u16",
+            0
+          ],
+          [
+            70,
+            "u16",
+            16
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            17
+          ],
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "stream": [
+          [
+            0,
+            "u8",
+            3
+          ],
+          [
+            1,
+            "u8",
+            4
+          ],
+          [
+            2,
+            "u8",
+            139
+          ],
+          [
+            3,
+            "u8",
+            34
+          ],
+          [
+            4,
+            "u8",
+            2
+          ],
+          [
+            5,
+            "u8",
+            253
+          ],
+          [
+            6,
+            "u8",
+            128
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342242816
+          ]
+        ],
+        "primitive_cell": [
+          [
+            0,
+            "u32",
+            1342251008
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            4227264
+          ]
+        ]
+      }
+    },
+    {
+      "name": "scaled_unrotated",
+      "entry": "eng1.eng1_04650",
+      "args": [
+        1342312448,
+        1342308352,
+        1,
+        384,
+        320
+      ],
+      "writes": {
+        "object": [
+          [
+            12,
+            "u16",
+            122
+          ],
+          [
+            14,
+            "u16",
+            90
+          ],
+          [
+            16,
+            "u16",
+            10
+          ],
+          [
+            30,
+            "u8",
+            3
+          ],
+          [
+            36,
+            "u8",
+            128
+          ],
+          [
+            44,
+            "u16",
+            0
+          ],
+          [
+            70,
+            "u16",
+            16
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            1
+          ],
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "stream": [
+          [
+            0,
+            "u8",
+            3
+          ],
+          [
+            1,
+            "u8",
+            4
+          ],
+          [
+            2,
+            "u8",
+            139
+          ],
+          [
+            3,
+            "u8",
+            34
+          ],
+          [
+            4,
+            "u8",
+            2
+          ],
+          [
+            5,
+            "u8",
+            253
+          ],
+          [
+            6,
+            "u8",
+            128
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342242816
+          ]
+        ],
+        "primitive_cell": [
+          [
+            0,
+            "u32",
+            1342251008
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            4227264
+          ]
+        ]
+      }
+    },
+    {
+      "name": "scaled_rotated_flip",
+      "entry": "eng1.eng1_048b0",
+      "args": [
+        1342312448,
+        1342308352,
+        1,
+        384,
+        320
+      ],
+      "writes": {
+        "object": [
+          [
+            12,
+            "u16",
+            123
+          ],
+          [
+            14,
+            "u16",
+            91
+          ],
+          [
+            16,
+            "u16",
+            10
+          ],
+          [
+            30,
+            "u8",
+            4
+          ],
+          [
+            36,
+            "u8",
+            128
+          ],
+          [
+            44,
+            "u16",
+            0
+          ],
+          [
+            70,
+            "u16",
+            16
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            16
+          ],
+          [
+            116,
+            "u16",
+            0
+          ]
+        ],
+        "stream": [
+          [
+            0,
+            "u8",
+            3
+          ],
+          [
+            1,
+            "u8",
+            4
+          ],
+          [
+            2,
+            "u8",
+            139
+          ],
+          [
+            3,
+            "u8",
+            34
+          ],
+          [
+            4,
+            "u8",
+            2
+          ],
+          [
+            5,
+            "u8",
+            253
+          ],
+          [
+            6,
+            "u8",
+            128
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342242816
+          ]
+        ],
+        "primitive_cell": [
+          [
+            0,
+            "u32",
+            1342251008
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            4227264
+          ]
+        ]
+      }
+    }
+  ]
+}

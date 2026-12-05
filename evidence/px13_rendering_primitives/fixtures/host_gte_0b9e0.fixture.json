@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "family": "px13_host_gte_rotation_matrix_0b9e0",
+  "scope": "Three finite synthetic signed-angle vectors through the indexed matrix builder. The pointer cell at native zero-fill RVA 0x4361cc is redirected to an explicit bounded 4096-entry synthetic signed-short table with values in [-4096,4096]; vector and matrix records are synthetic fixture buffers. Compare all matrix bytes, preserved translation tail, return pointer and ABI under VC5 and modern MSVC. No production table content, data ownership, or full angle-domain claim.",
+  "functions": [
+    "exe.host_0b9e0"
+  ],
+  "map_only": [
+    "exe.host_0b9e0",
+    "_host_0b9e0"
+  ],
+  "regions": [
+    {
+      "name": "angle_pointer",
+      "rva": "0x361cc",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x361cc"
+      }
+    },
+    {
+      "name": "angle_table",
+      "rva": "0x37480",
+      "size": 8192,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x37480"
+      }
+    },
+    {
+      "name": "vector",
+      "va": "0x50020000",
+      "size": 8,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      }
+    },
+    {
+      "name": "matrix",
+      "va": "0x50030000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 90
+      }
+    }
+  ],
+  "bindings": {
+    "_g_exe_4361cc": "$angle_pointer"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "quarter-turn-axes",
+      "entry": "exe.host_0b9e0",
+      "args": [
+        "$vector",
+        "$matrix"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "vector": [
+          [
+            0,
+            "u16",
+            0
+          ],
+          [
+            2,
+            "u16",
+            1024
+          ],
+          [
+            4,
+            "u16",
+            2048
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mixed-quarter-turns",
+      "entry": "exe.host_0b9e0",
+      "args": [
+        "$vector",
+        "$matrix"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "vector": [
+          [
+            0,
+            "u16",
+            1024
+          ],
+          [
+            2,
+            "u16",
+            2048
+          ],
+          [
+            4,
+            "u16",
+            3072
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-high-bits-and-wrap",
+      "entry": "exe.host_0b9e0",
+      "args": [
+        "$vector",
+        "$matrix"
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "vector": [
+          [
+            0,
+            "u16",
+            -1
+          ],
+          [
+            2,
+            "u16",
+            1024
+          ],
+          [
+            4,
+            "u16",
+            -2048
+          ]
+        ]
+      }
+    }
+  ]
+}
