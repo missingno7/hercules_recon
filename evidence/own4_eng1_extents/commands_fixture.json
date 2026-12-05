@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "family": "own4_commands",
+  "functions": [
+    "eng1.initialize_command_table"
+  ],
+  "scope": "19 finite cases over exact20-slot native282e0/28320/28380 span71320..71370. 71370 is an exclusive bound, never a read of the callback-pointer cell. Modeled allocator returns/writes; no allocator implementation claim.",
+  "regions": [
+    {
+      "name": "records",
+      "va": "0x50010000",
+      "size": 80,
+      "initial": {
+        "fill": 165
+      }
+    }
+  ],
+  "data_providers": [
+    {
+      "name": "slots",
+      "rva": "0x71320",
+      "type": "u32",
+      "count": 20,
+      "symbols": [
+        "_g_command_slot_storage_71320"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Native reset282e0 clears20 DWORDs; comparisons28320/28380 use71370 as one-past bound."
+    }
+  ],
+  "recording_hooks": {
+    "allocate": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [],
+      "domain": "cdecl call28334 with outputslot, bytes, flags; scripted writes only to the supplied slot."
+    }
+  },
+  "cases": [
+    {
+      "name": "initialize-one",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        305419896,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "initialize-three",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        43981,
+        3
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          },
+          {
+            "eax": 1342242820,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242820
+              ]
+            ]
+          },
+          {
+            "eax": 1342242824,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242824
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "initialize-immediate-failure",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        7,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "initialize-partial-failure",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        65535,
+        2
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "initialize-full",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        7,
+        1
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [
+          [
+            0,
+            "u32",
+            1342242816
+          ],
+          [
+            4,
+            "u32",
+            1342242820
+          ],
+          [
+            8,
+            "u32",
+            1342242824
+          ],
+          [
+            12,
+            "u32",
+            1342242828
+          ],
+          [
+            16,
+            "u32",
+            1342242832
+          ],
+          [
+            20,
+            "u32",
+            1342242836
+          ],
+          [
+            24,
+            "u32",
+            1342242840
+          ],
+          [
+            28,
+            "u32",
+            1342242844
+          ],
+          [
+            32,
+            "u32",
+            1342242848
+          ],
+          [
+            36,
+            "u32",
+            1342242852
+          ],
+          [
+            40,
+            "u32",
+            1342242856
+          ],
+          [
+            44,
+            "u32",
+            1342242860
+          ],
+          [
+            48,
+            "u32",
+            1342242864
+          ],
+          [
+            52,
+            "u32",
+            1342242868
+          ],
+          [
+            56,
+            "u32",
+            1342242872
+          ],
+          [
+            60,
+            "u32",
+            1342242876
+          ],
+          [
+            64,
+            "u32",
+            1342242880
+          ],
+          [
+            68,
+            "u32",
+            1342242884
+          ],
+          [
+            72,
+            "u32",
+            1342242888
+          ],
+          [
+            76,
+            "u32",
+            1342242892
+          ]
+        ],
+        "records": []
+      },
+      "responses": {
+        "allocate": []
+      }
+    },
+    {
+      "name": "initialize-last-then-full",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        2882400001,
+        2
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [
+          [
+            0,
+            "u32",
+            1342242816
+          ],
+          [
+            4,
+            "u32",
+            1342242820
+          ],
+          [
+            8,
+            "u32",
+            1342242824
+          ],
+          [
+            12,
+            "u32",
+            1342242828
+          ],
+          [
+            16,
+            "u32",
+            1342242832
+          ],
+          [
+            20,
+            "u32",
+            1342242836
+          ],
+          [
+            24,
+            "u32",
+            1342242840
+          ],
+          [
+            28,
+            "u32",
+            1342242844
+          ],
+          [
+            32,
+            "u32",
+            1342242848
+          ],
+          [
+            36,
+            "u32",
+            1342242852
+          ],
+          [
+            40,
+            "u32",
+            1342242856
+          ],
+          [
+            44,
+            "u32",
+            1342242860
+          ],
+          [
+            48,
+            "u32",
+            1342242864
+          ],
+          [
+            52,
+            "u32",
+            1342242868
+          ],
+          [
+            56,
+            "u32",
+            1342242872
+          ],
+          [
+            60,
+            "u32",
+            1342242876
+          ],
+          [
+            64,
+            "u32",
+            1342242880
+          ],
+          [
+            68,
+            "u32",
+            1342242884
+          ],
+          [
+            72,
+            "u32",
+            1342242888
+          ]
+        ],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 1342242892,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242892
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "initialize-zero-count-failure",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        8,
+        7,
+        0
+      ],
+      "returns": [
+        "eax:u32"
+      ],
+      "writes": {
+        "slots": [],
+        "records": []
+      },
+      "responses": {
+        "allocate": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ],
+  "instruction_limit": 2000
+}
