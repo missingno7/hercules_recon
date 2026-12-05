@@ -1,0 +1,83 @@
+{
+  "audit_verdict_counts": {
+    "data_correspondence_equal": 266,
+    "equivalent_access": 3,
+    "tool_limitation": 64,
+    "unreviewed": 215
+  },
+  "base": "729dc0ee6047fd7f2291b77e450663625f177620",
+  "build": "D:\\Prog\\hercules_recon\\work\\campaign_s\\shfix\\wt\\work\\shfix2\\build",
+  "build_configuration": "HERCULES_BUILD_GAME_SMOKE=ON; RelWithDebInfo audit archives; CMake --parallel 1",
+  "classification_source": {
+    "path": "evidence/ref1_reference_audit/refcorr_classifications.json",
+    "sha256": "e133716eb67fd7891b9116280b9732f863dadf0e06a8b991dc850cf74c04f7ef"
+  },
+  "counts": {
+    "address_multiset_equal": 312,
+    "flagged": 219,
+    "tool_limitation": 17
+  },
+  "first_remaining_limitation": "eng3.eng3_16c40: path-aware counter/cursor differences at 0x38520, 0x3fb88, and 0x43164; the corrected 0x405b0/0x405e8 binding has no wrong-field delta.",
+  "five_defect_sites": [
+    {
+      "audit_verdict": "equivalent_access",
+      "build_tree_source_equal": true,
+      "id": "eng1.eng1_30790",
+      "result": "flagged",
+      "unresolved_sites": 0,
+      "wrong_field_or_symbol": false
+    },
+    {
+      "audit_verdict": "equivalent_access",
+      "build_tree_source_equal": true,
+      "id": "eng1.eng1_30a20",
+      "result": "flagged",
+      "unresolved_sites": 0,
+      "wrong_field_or_symbol": false
+    },
+    {
+      "audit_verdict": "equivalent_access",
+      "build_tree_source_equal": true,
+      "id": "eng1.dispatch_local_258e0",
+      "result": "flagged",
+      "unresolved_sites": 0,
+      "wrong_field_or_symbol": false
+    },
+    {
+      "audit_verdict": "data_correspondence_equal",
+      "build_tree_source_equal": true,
+      "id": "eng3.071a0",
+      "result": "address_multiset_equal",
+      "unresolved_sites": 0,
+      "wrong_field_or_symbol": false
+    },
+    {
+      "audit_verdict": "tool_limitation",
+      "build_tree_source_equal": true,
+      "id": "eng3.eng3_16c40",
+      "result": "flagged",
+      "unresolved_sites": 0,
+      "wrong_field_or_symbol": false
+    }
+  ],
+  "fixed_identity_findings": {
+    "eng1_30790_30a20": "Canonical row base 0x72880; source loads row+2 at 0x72882. Remaining 0x5e128 LEA-versus-byte-load deltas are reviewed equivalent_access.",
+    "eng1_dispatch_local_258e0": "Middle scan no longer references wrong start cell 0x713aa; remaining resource-row address/access deltas are reviewed equivalent_access.",
+    "eng3_071a0_16c40": "Scroll 0x405b0 and camera Z 0x405e8 now bind independently; 071a0 is equal. 16c40 has no wrong-field verdict, but unrelated 0x38520/0x3fb88/0x43164 counter/cursor deltas remain tool limitations."
+  },
+  "full_report_sha256": "3b51bab03472d5f007fdae60c8eab64e87b573f8e207d11601af3cade514fe02",
+  "refcorr_source_sha256": "bcd23ab814762e2cbda288f825bb34098a6f264a7ccd8cc99ed4f91b46b32729",
+  "refcorr_tool_sha256": "ce0d0bd6f5bc7c8346bb2d6cd9c734d8142e4ae3eab99dab814f4d1a2f82a3c6",
+  "required_eng1_eng3_nonstrict_rows": 467,
+  "rows_total": 548,
+  "schema": 1,
+  "scope": "Fresh read-only refcorr audit of this worktree game-smoke build; no recovery-status acceptance is implied.",
+  "strict_controls": {
+    "clean": 40,
+    "total": 40,
+    "verdict_counts": {
+      "data_correspondence_equal": 40
+    }
+  },
+  "strict_controls_all_clean": true
+}

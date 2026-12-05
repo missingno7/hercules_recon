@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "lane": "ref1/fixture_triage",
+  "question": "Which of the fourteen fixture/map discrepancies identify wrong finite fixtures, wrong production bridge identities, or local rebasing that hides source error?",
+  "base_git": "772eab571023c387f8eb60c92f6efa472c4170b4",
+  "branch": "lane/ref1",
+  "proof_scope": "Read-only original x86 disassembly, current source, exact section_image.obj COFF symbol inspection and existing receipt/class review. No fresh compilation, original execution, emulator execution, source changes or acceptance.",
+  "counts": {
+    "mismatches": 14,
+    "classification": {
+      "fixture_wrong": 8,
+      "fixture_local": 2,
+      "build_wrong": 4
+    },
+    "unique_fixtures": 9,
+    "unique_symbols": 9,
+    "compiler_calls": 0,
+    "original_execution_calls": 0
+  },
+  "first_blocker": "No investigation blocker. Canonical correction belongs to integrator: repair false _g_eng3_405b0 bridge identity and ENG1 emitter +0 source reads hidden by fixture +2 rebase, then obtain fresh compiler/dual receipts.",
+  "mismatches": [
+    {
+      "index": 1,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_264f0",
+      "fixture_rva": "0x264f0",
+      "map_rva": "0x39ab8",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_264f0",
+        "section": 1,
+        "value": "0x39ab8",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x39ab8",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x9f1c",
+          "va": "0x10009f1c",
+          "instruction": "movsx esi, byte ptr [edx + 0x10039ab8]"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:125"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x264f0 to 0x39ab8; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 2,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_264f8",
+      "fixture_rva": "0x264f8",
+      "map_rva": "0x39ac0",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_264f8",
+        "section": 1,
+        "value": "0x39ac0",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x39ac0",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0xa166",
+          "va": "0x1000a166",
+          "instruction": "movsx ecx, byte ptr [ecx + 0x10039ac0]"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:146"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x264f8 to 0x39ac0; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 3,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_26508",
+      "fixture_rva": "0x26508",
+      "map_rva": "0x39ad0",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_26508",
+        "section": 1,
+        "value": "0x39ad0",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x39ad0",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x9f2e",
+          "va": "0x10009f2e",
+          "instruction": "mov cl, byte ptr [eax + 0x10039ad0]"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:128"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x26508 to 0x39ad0; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 4,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_29590",
+      "fixture_rva": "0x29590",
+      "map_rva": "0x3f220",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_29590",
+        "section": 1,
+        "value": "0x3f220",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x3f220",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0xa045",
+          "va": "0x1000a045",
+          "instruction": "mov edi, 0x1003f220"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:172"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x29590 to 0x3f220; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 5,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_2df60",
+      "fixture_rva": "0x2df60",
+      "map_rva": "0x43180",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_2df60",
+        "section": 1,
+        "value": "0x43180",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x43180",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x9e09",
+          "va": "0x10009e09",
+          "instruction": "mov edi, 0x10043180"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:63"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x2df60 to 0x43180; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 6,
+      "file": "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json",
+      "module": "eng3",
+      "symbol": "_g_2d32c",
+      "fixture_rva": "0x2d32c",
+      "map_rva": "0x42550",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_2d32c",
+        "section": 1,
+        "value": "0x42550",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x42550",
+      "group": "eng3_09da0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0xa033",
+          "va": "0x1000a033",
+          "instruction": "mov eax, dword ptr [0x10042550]"
+        }
+      ],
+      "source": [
+        "src/eng3/sprite_cells_09da0.c:171"
+      ],
+      "verdict_effect": "Dormant import in existing high-bit descriptor case; finite skip-path result is not contradicted. Statement that all other imports use exact original RVAs is false.",
+      "recommended_fix": "Change only this fixture region RVA from 0x2d32c to 0x42550; keep binding name and finite domain. Regenerate dual receipt with corrected fixture hash."
+    },
+    {
+      "index": 7,
+      "file": "evidence/cmp1_14_render_primitives/eng1_30790_finite.json",
+      "module": "eng1",
+      "symbol": "_g_actor_link_rows",
+      "fixture_rva": "0x72882",
+      "map_rva": "0x72880",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_actor_link_rows",
+        "section": 1,
+        "value": "0x72880",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_local",
+      "correct_rva": "0x72880",
+      "group": "eng1_tile_emission",
+      "original_instructions": [
+        {
+          "module": "eng1",
+          "rva": "0x30985",
+          "va": "0x10030985",
+          "instruction": "mov dx, word ptr [ebx + 0x10072882]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x309e6",
+          "va": "0x100309e6",
+          "instruction": "mov ax, word ptr [ebx + edx*2 + 0x10072884]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x30c49",
+          "va": "0x10030c49",
+          "instruction": "mov ax, word ptr [ebp + 0x10072882]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x30ca8",
+          "va": "0x10030ca8",
+          "instruction": "mov dx, word ptr [ebp + ecx*2 + 0x10072884]"
+        }
+      ],
+      "source": [
+        "src/eng1/render_unit_30010.cpp:529",
+        "src/eng1/render_unit_30010.cpp:682",
+        "src/eng1/render_unit_30010.cpp:695",
+        "src/eng1/render_unit_30010.cpp:803",
+        "src/eng1/render_unit_30010.cpp:817"
+      ],
+      "verdict_effect": "Fixture moves the entire struct base +2 and thereby masks the current source tpage field error on selected paths. Prior claimed fix from descriptor to live_mask was not original-backed at canonical owner base. Reached successor loads would also move +2.",
+      "recommended_fix": "At source lines 682/803 use unknown_002 (+2) rather than live_mask (+0), correcting comments. Rebase both fixture actor_link_rows regions 0x72882 -> 0x72880; retain existing distinct sentinel bytes. Freshly run both compilers plus a case that actually follows successor links. Until corrected receipts exist, do not transport VERIFIED_BEHAVIOURAL as canonical-base equivalence."
+    },
+    {
+      "index": 8,
+      "file": "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json",
+      "module": "eng1",
+      "symbol": "_g_actor_link_rows",
+      "fixture_rva": "0x72882",
+      "map_rva": "0x72880",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_actor_link_rows",
+        "section": 1,
+        "value": "0x72880",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_local",
+      "correct_rva": "0x72880",
+      "group": "eng1_tile_emission",
+      "original_instructions": [
+        {
+          "module": "eng1",
+          "rva": "0x30985",
+          "va": "0x10030985",
+          "instruction": "mov dx, word ptr [ebx + 0x10072882]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x309e6",
+          "va": "0x100309e6",
+          "instruction": "mov ax, word ptr [ebx + edx*2 + 0x10072884]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x30c49",
+          "va": "0x10030c49",
+          "instruction": "mov ax, word ptr [ebp + 0x10072882]"
+        },
+        {
+          "module": "eng1",
+          "rva": "0x30ca8",
+          "va": "0x10030ca8",
+          "instruction": "mov dx, word ptr [ebp + ecx*2 + 0x10072884]"
+        }
+      ],
+      "source": [
+        "src/eng1/render_unit_30010.cpp:529",
+        "src/eng1/render_unit_30010.cpp:682",
+        "src/eng1/render_unit_30010.cpp:695",
+        "src/eng1/render_unit_30010.cpp:803",
+        "src/eng1/render_unit_30010.cpp:817"
+      ],
+      "verdict_effect": "Fixture moves the entire struct base +2 and thereby masks the current source tpage field error on selected paths. Prior claimed fix from descriptor to live_mask was not original-backed at canonical owner base. Reached successor loads would also move +2.",
+      "recommended_fix": "At source lines 682/803 use unknown_002 (+2) rather than live_mask (+0), correcting comments. Rebase both fixture actor_link_rows regions 0x72882 -> 0x72880; retain existing distinct sentinel bytes. Freshly run both compilers plus a case that actually follows successor links. Until corrected receipts exist, do not transport VERIFIED_BEHAVIOURAL as canonical-base equivalence."
+    },
+    {
+      "index": 9,
+      "file": "evidence/pk22_qualification/fixtures/eng3_16c40_contract.json",
+      "module": "eng3",
+      "symbol": "_g_eng3_405b0",
+      "fixture_rva": "0x405b0",
+      "map_rva": "0x405e8",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_eng3_405b0",
+        "section": 1,
+        "value": "0x405e8",
+        "section_name": ".hdata"
+      },
+      "classification": "build_wrong",
+      "correct_rva": "0x405b0",
+      "group": "eng3_16c40",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x16c41",
+          "va": "0x10016c41",
+          "instruction": "mov eax, dword ptr [0x100405e8]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c4a",
+          "va": "0x10016c4a",
+          "instruction": "mov edi, dword ptr [0x100405b0]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c50",
+          "va": "0x10016c50",
+          "instruction": "sar edi, 1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c52",
+          "va": "0x10016c52",
+          "instruction": "sar eax, 4"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_16240.cpp:729"
+      ],
+      "verdict_effect": "Fixture correctly separates scroll input at 0x405b0 from camera Z at 0x405e8. Finite qualification does not validate production bridge; actual bridge aliases two independent original scalars.",
+      "recommended_fix": "Keep fixtures unchanged. Correct config/eng3/section_image.json data_symbols _g_eng3_405b0 0x405e8 -> 0x405b0 and cite native operands. Integrator must repair recovery.json eng3.eng3_16c40.link_symbols for this symbol, audit its other invalid bindings independently, then rebuild bridge and run required protection checks."
+    },
+    {
+      "index": 10,
+      "file": "evidence/pk22_qualification/fixtures/eng3_16c40_fixture.json",
+      "module": "eng3",
+      "symbol": "_g_eng3_405b0",
+      "fixture_rva": "0x405b0",
+      "map_rva": "0x405e8",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_eng3_405b0",
+        "section": 1,
+        "value": "0x405e8",
+        "section_name": ".hdata"
+      },
+      "classification": "build_wrong",
+      "correct_rva": "0x405b0",
+      "group": "eng3_16c40",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x16c41",
+          "va": "0x10016c41",
+          "instruction": "mov eax, dword ptr [0x100405e8]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c4a",
+          "va": "0x10016c4a",
+          "instruction": "mov edi, dword ptr [0x100405b0]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c50",
+          "va": "0x10016c50",
+          "instruction": "sar edi, 1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x16c52",
+          "va": "0x10016c52",
+          "instruction": "sar eax, 4"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_16240.cpp:729"
+      ],
+      "verdict_effect": "Fixture correctly separates scroll input at 0x405b0 from camera Z at 0x405e8. Finite qualification does not validate production bridge; actual bridge aliases two independent original scalars.",
+      "recommended_fix": "Keep fixtures unchanged. Correct config/eng3/section_image.json data_symbols _g_eng3_405b0 0x405e8 -> 0x405b0 and cite native operands. Integrator must repair recovery.json eng3.eng3_16c40.link_symbols for this symbol, audit its other invalid bindings independently, then rebuild bridge and run required protection checks."
+    },
+    {
+      "index": 11,
+      "file": "evidence/px22_qualification/contract_eng3_05b40.json",
+      "module": "eng3",
+      "symbol": "_g_kind_info",
+      "fixture_rva": "0x6fee8",
+      "map_rva": "0x3fbd0",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_kind_info",
+        "section": 1,
+        "value": "0x3fbd0",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x3fbd0",
+      "group": "eng3_05b40",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x5b60",
+          "va": "0x10005b60",
+          "instruction": "test al, 8"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x5b62",
+          "va": "0x10005b62",
+          "instruction": "je 0x10005bd1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x5b6a",
+          "va": "0x10005b6a",
+          "instruction": "mov eax, dword ptr [edx*8 + 0x1003fbd0]"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_023a0.c:2061",
+        "src/eng3/handlers_023a0.c:2062"
+      ],
+      "verdict_effect": "Dormant state&8 branch in existing state-zero case; finite call-order result is not contradicted. Fixture RVA 0x6fee8 is ENG1 kind-info, not ENG3.",
+      "recommended_fix": "Change kind_info region RVA 0x6fee8 to 0x3fbd0 in contract and generated fixture; refresh generated metadata that embeds the wrong native identity. Regenerate dual receipt."
+    },
+    {
+      "index": 12,
+      "file": "evidence/px22_qualification/contract_eng3_071a0.json",
+      "module": "eng3",
+      "symbol": "_g_eng3_405b0",
+      "fixture_rva": "0x405b0",
+      "map_rva": "0x405e8",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_eng3_405b0",
+        "section": 1,
+        "value": "0x405e8",
+        "section_name": ".hdata"
+      },
+      "classification": "build_wrong",
+      "correct_rva": "0x405b0",
+      "group": "eng3_071a0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x71a0",
+          "va": "0x100071a0",
+          "instruction": "mov ecx, dword ptr [0x100405b0]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71a6",
+          "va": "0x100071a6",
+          "instruction": "mov eax, dword ptr [0x100405e8]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71b2",
+          "va": "0x100071b2",
+          "instruction": "sar ecx, 1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71b4",
+          "va": "0x100071b4",
+          "instruction": "sar eax, 4"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_023a0.c:2661",
+        "src/eng3/handlers_023a0.c:2662"
+      ],
+      "verdict_effect": "Fixture correctly separates scroll input at 0x405b0 from camera Z at 0x405e8. Finite qualification does not validate production bridge; actual bridge aliases two independent original scalars.",
+      "recommended_fix": "Keep fixtures unchanged. Correct config/eng3/section_image.json data_symbols _g_eng3_405b0 0x405e8 -> 0x405b0 and cite native operands. Integrator must repair recovery.json eng3.eng3_16c40.link_symbols for this symbol, audit its other invalid bindings independently, then rebuild bridge and run required protection checks."
+    },
+    {
+      "index": 13,
+      "file": "evidence/px22_qualification/eng3_05b40_fixture.json",
+      "module": "eng3",
+      "symbol": "_g_kind_info",
+      "fixture_rva": "0x6fee8",
+      "map_rva": "0x3fbd0",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_kind_info",
+        "section": 1,
+        "value": "0x3fbd0",
+        "section_name": ".hdata"
+      },
+      "classification": "fixture_wrong",
+      "correct_rva": "0x3fbd0",
+      "group": "eng3_05b40",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x5b60",
+          "va": "0x10005b60",
+          "instruction": "test al, 8"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x5b62",
+          "va": "0x10005b62",
+          "instruction": "je 0x10005bd1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x5b6a",
+          "va": "0x10005b6a",
+          "instruction": "mov eax, dword ptr [edx*8 + 0x1003fbd0]"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_023a0.c:2061",
+        "src/eng3/handlers_023a0.c:2062"
+      ],
+      "verdict_effect": "Dormant state&8 branch in existing state-zero case; finite call-order result is not contradicted. Fixture RVA 0x6fee8 is ENG1 kind-info, not ENG3.",
+      "recommended_fix": "Change kind_info region RVA 0x6fee8 to 0x3fbd0 in contract and generated fixture; refresh generated metadata that embeds the wrong native identity. Regenerate dual receipt."
+    },
+    {
+      "index": 14,
+      "file": "evidence/px22_qualification/eng3_071a0_fixture.json",
+      "module": "eng3",
+      "symbol": "_g_eng3_405b0",
+      "fixture_rva": "0x405b0",
+      "map_rva": "0x405e8",
+      "basis": "section_image",
+      "actual_build_symbol": {
+        "name": "_g_eng3_405b0",
+        "section": 1,
+        "value": "0x405e8",
+        "section_name": ".hdata"
+      },
+      "classification": "build_wrong",
+      "correct_rva": "0x405b0",
+      "group": "eng3_071a0",
+      "original_instructions": [
+        {
+          "module": "eng3",
+          "rva": "0x71a0",
+          "va": "0x100071a0",
+          "instruction": "mov ecx, dword ptr [0x100405b0]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71a6",
+          "va": "0x100071a6",
+          "instruction": "mov eax, dword ptr [0x100405e8]"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71b2",
+          "va": "0x100071b2",
+          "instruction": "sar ecx, 1"
+        },
+        {
+          "module": "eng3",
+          "rva": "0x71b4",
+          "va": "0x100071b4",
+          "instruction": "sar eax, 4"
+        }
+      ],
+      "source": [
+        "src/eng3/handlers_023a0.c:2661",
+        "src/eng3/handlers_023a0.c:2662"
+      ],
+      "verdict_effect": "Fixture correctly separates scroll input at 0x405b0 from camera Z at 0x405e8. Finite qualification does not validate production bridge; actual bridge aliases two independent original scalars.",
+      "recommended_fix": "Keep fixtures unchanged. Correct config/eng3/section_image.json data_symbols _g_eng3_405b0 0x405e8 -> 0x405b0 and cite native operands. Integrator must repair recovery.json eng3.eng3_16c40.link_symbols for this symbol, audit its other invalid bindings independently, then rebuild bridge and run required protection checks."
+    }
+  ],
+  "class_dependencies": [
+    {
+      "path": "evidence/cmp1-15_rendering/classes.json",
+      "index": 10,
+      "id": "ENG3:09da0",
+      "rva": "0x9da0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/cmp1-15_rendering/fixtures/eng3_09da0_dual.json",
+      "blocker": null
+    },
+    {
+      "path": "evidence/cmp1_14_render_primitives/classes.json",
+      "index": 5,
+      "id": "eng1.eng1_30790",
+      "rva": "0x30790",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": [
+        "evidence/cmp1_14_render_primitives/eng1_30790_finite.json",
+        "evidence/cmp1_14_render_primitives/eng1_30790_before_live_mask_fix_dual.json",
+        "evidence/cmp1_14_render_primitives/eng1_30790_dual.json",
+        "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+      ],
+      "blocker": "Finite one-tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x1357; corrected row-base live_mask read passes in both compilers."
+    },
+    {
+      "path": "evidence/cmp1_14_render_primitives/classes.json",
+      "index": 6,
+      "id": "eng1.eng1_30a20",
+      "rva": "0x30a20",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": [
+        "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json",
+        "evidence/cmp1_14_render_primitives/eng1_tile_emission_before_30a20_fix_dual.json",
+        "evidence/cmp1_14_render_primitives/eng1_tile_emission_after_30a20_fix_dual.json",
+        "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+      ],
+      "blocker": "Finite two-input tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x0000 at primitive byte offset 0x16; corrected row-base live_mask read passes both compilers."
+    },
+    {
+      "path": "evidence/own3_eng3_interfaces/classes.json",
+      "index": 4,
+      "id": "eng3.eng3_16c40",
+      "rva": "0x16c40",
+      "evidence_path": "evidence/own3_eng3_interfaces/fixtures.json",
+      "blocker": "vc5: Missing or ambiguous COFF binding: _g_eng3_camera_z_405e8; modern-msvc: Missing or ambiguous COFF binding: _g_eng3_camera_z_405e8",
+      "domain": null,
+      "class": "UNSUPPORTED"
+    },
+    {
+      "path": "evidence/own3_eng3_interfaces/classes.json",
+      "index": 8,
+      "id": "eng3.071a0",
+      "rva": "0x71a0",
+      "evidence_path": "evidence/own3_eng3_interfaces/fixtures.json",
+      "blocker": "vc5: Missing or ambiguous COFF binding: _g_eng3_center_y_40620; modern-msvc: Missing or ambiguous COFF binding: _g_eng3_center_y_40620",
+      "domain": null,
+      "class": "UNSUPPORTED"
+    },
+    {
+      "path": "evidence/own4_eng1_extents/classes.json",
+      "index": 73,
+      "id": "eng1.eng1_30790",
+      "rva": "0x30790",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/own4_eng1_extents/findings.md",
+      "blocker": "No fresh fixture for the current renderer TU; its bytes changed after be1d5d7. The earlier-context emitter view cannot qualify this current unit.",
+      "census_id": "ENG1:30790",
+      "owner_edges": [
+        "ENG1:73484"
+      ],
+      "in_244facf": false,
+      "in_6292df7": true
+    },
+    {
+      "path": "evidence/own4_eng1_extents/classes.json",
+      "index": 74,
+      "id": "eng1.eng1_30a20",
+      "rva": "0x30a20",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/own4_eng1_extents/findings.md",
+      "blocker": "No fresh fixture for the current renderer TU; its bytes changed after be1d5d7. Geometry/command-stream domains need a current-context fixture.",
+      "census_id": "ENG1:30a20",
+      "owner_edges": [
+        "ENG1:73484"
+      ],
+      "in_244facf": false,
+      "in_6292df7": true
+    },
+    {
+      "path": "evidence/pk18_rendering_primitives/classes.json",
+      "index": 14,
+      "id": "eng1.eng1_30790",
+      "rva": "0x30790",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk18_rendering_primitives/funcdiff_render.json",
+      "blocker": "Fresh VC5 instruction/CFG diagnostics are available; actor/primitive behavior still needs original-backed object, frame, and renderer-service domains with ordered call transcripts."
+    },
+    {
+      "path": "evidence/pk18_rendering_primitives/classes.json",
+      "index": 15,
+      "id": "eng1.eng1_30a20",
+      "rva": "0x30a20",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/pk18_rendering_primitives/funcdiff_render.json",
+      "blocker": "Fresh VC5 instruction/CFG diagnostics are available; actor/primitive behavior still needs original-backed object, frame, and renderer-service domains with ordered call transcripts."
+    },
+    {
+      "path": "evidence/pk22_qualification/classes.json",
+      "index": 11,
+      "id": "eng3.eng3_16c40",
+      "rva": "0x16c40",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/pk22_qualification/fixtures/eng3_16c40_dual.json",
+      "blocker": "Finite domain only (12 combined compiler cases): synthetic renderer state and call-boundary observations; no universal equivalence or source identity claim."
+    },
+    {
+      "path": "evidence/px22_qualification/classes.json",
+      "index": 4,
+      "id": "eng3.eng3_05b40",
+      "rva": "0x5b40",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_05b40_dual.json",
+      "domain": "State==0 finite transition with call-recorder stubs; one case per compiler.",
+      "blocker": "Other state transitions and production callee contracts were not exercised."
+    },
+    {
+      "path": "evidence/px22_qualification/classes.json",
+      "index": 7,
+      "id": "eng3.071a0",
+      "rva": "0x71a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_071a0_dual.json",
+      "domain": "9 boundary cases per compiler for scroll boundaries and camera-Z sum; hook records call 0x72a0.",
+      "blocker": "Finite fixture cells and call hook do not establish production global ownership or broader callers."
+    }
+  ],
+  "additional_recovery_debt": {
+    "id": "eng3.eng3_16c40",
+    "file": "recovery.json",
+    "link_symbols": {
+      "_g_eng3_405b0": "0x405e8",
+      "_g_eng3_camera_y_405e4": "0xf5b03d8b",
+      "_g_eng3_camera_z_405e8": "0xf304f8c1",
+      "_g_eng3_center_y_40620": "0x58bf22b",
+      "_g_eng3_unknown_40580": "0x89000001"
+    },
+    "limit": "These recorded RECONSTRUCTED-row diagnostic link bindings include values outside native image and must not be blindly treated as original identities. This lane recommends only independently decoded corrections; it does not edit the recovery authority."
+  },
+  "input_sha256": {
+    "work/ref1/fixture_bindings.json": "e2eaa7af219b86677291251d733fced1295878e041c7f2597d8cdb45f576b970",
+    "work/ref1/image_symbols.json": "e5300c35031cbc24e7f93d9b79e741ddf485353cb5bc4ef20a26bb6163846e12",
+    "recovery.json": "3236795b6fdc51b1c04499d3f4d9aace6349cbb5360bb99afc16a1975831d4ee",
+    "config/eng1/section_image.json": "bc66c564612d482d15fd7f3c91a47ace19db306dfdc86ccd1f5049c2fab693a9",
+    "config/eng3/section_image.json": "110f3506737ee3e565c8bbcc512bcbeeb70043a4c08446a519d3bb05fabd85bc",
+    "src/eng3/sprite_cells_09da0.c": "7a7b8957b0c36fce065007b4752417283e641da67351c24469fddd760fcf7078",
+    "src/eng3/handlers_023a0.c": "e1c3e74cc04af77771840b165553db12820d8922aee075c38ac9a30deea07c7f",
+    "src/eng3/handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+    "src/eng1/render_unit_30010.cpp": "c9fe3536746565dd7c10263513e112e3f5f1bf5ee4f18c959696a48feb3f02f2",
+    "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+    "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+    "evidence/cmp1-15_rendering/fixtures/eng3_09da0.fixture.json": "0ed5f5325dc679403538af40c7e72bf1eee91f020a44c07e83e678128acee46e",
+    "evidence/cmp1_14_render_primitives/eng1_30790_finite.json": "837464ca71e9199cc28a4ba867184cd463d757e7959fcd7314a0f6d60d481944",
+    "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json": "da9dbd4ba36e9f5756ca94a44522f2c6baa6baf7e15aea49248ec409229a4cec",
+    "evidence/pk22_qualification/fixtures/eng3_16c40_contract.json": "a8693804e40bd6713b9899af219526e6a337016c22269ceac112c20d0d8d6863",
+    "evidence/pk22_qualification/fixtures/eng3_16c40_fixture.json": "a3fdf6a78d7b734da8e4245373312e5abc2ba011d1553461b43e220f290907cd",
+    "evidence/px22_qualification/contract_eng3_05b40.json": "1ad91508e42104b877ad31a1ccf05fb58401052a478c7c782368fb82c17a92ed",
+    "evidence/px22_qualification/contract_eng3_071a0.json": "99053b30ff7872603397c702a2c988d020a9e01ebd2490d14e21ffd81142ad8a",
+    "evidence/px22_qualification/eng3_05b40_fixture.json": "6a5c52807239fab23fcc986c85cbaa8897edcf3193b361d9b615e1f84fecc5dd",
+    "evidence/px22_qualification/eng3_071a0_fixture.json": "4409ee0e75729acc047c18f39e6808b32dccaab4e21d50899d63a07b12fc9a90",
+    "evidence/cmp1-15_rendering/classes.json": "986f28522f16c8da5759917851992894c323942e062388ae26d4aff4e318aae0",
+    "evidence/cmp1_14_render_primitives/classes.json": "2c420f426a590ef9854153adb8206de191dcfa6a2c2a0c2851c8301202ec1b15",
+    "evidence/own3_eng3_interfaces/classes.json": "b2548021ff8fd8f80199ba37b157f296731cf106284b091faf672b7c8b76e037",
+    "evidence/own4_eng1_extents/classes.json": "580d47f6ca3250eedc20984876f1f5ea7eb6cd9e817d9d6b6eb9756dea81c462",
+    "evidence/pk18_rendering_primitives/classes.json": "b5465d2bc6d0d5d9daacb0fe5078d721aec9330917fbae77f8c230368e04666f",
+    "evidence/pk22_qualification/classes.json": "9fa6762d4e650c9fb251384e5b12d6fee3cca02a1f6a786ef0ff8e2c8b67107e",
+    "evidence/px22_qualification/classes.json": "5c2612cef4db6c0c01e3bc327a680a10cf6382edeed609cb747335a158cd1416",
+    "D:\\Prog\\hercules_recon\\work\\checkpoint\\build\\eng1-compat\\section-image\\section_image.obj": "46b0a9c17e5e8e708e40d4dbb74aef8640ea97c173eaa5c0b942e2ef895f0923",
+    "D:\\Prog\\hercules_recon\\work\\checkpoint\\build\\eng3-sweep\\section-image\\section_image.obj": "01f74de61ee26ff3f0d0547e6378d5f15f5814821e87333621de1c4d5bea1ce3",
+    "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+  },
+  "tools": {
+    "python": "3.11.9",
+    "pefile": "2024.8.26",
+    "capstone": "5.0.7",
+    "dependency_root": "C:/tools/hercules/python"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "base_commit": "729dc0ee6047fd7f2291b77e450663625f177620",
+  "checks": {
+    "eng3_corrected_address_has_one_symbol": true,
+    "eng3_view_member_alias": "_g_eng3_view_405a0 + 0x10 (yaw), compatible extent",
+    "source_adaptation": "No whole-unit adaptation exists for src/eng1/actor_pipeline.c; the existing actor_pipeline_255f0.cpp adaptation is unchanged."
+  },
+  "corrections": [
+    {
+      "binding_facts": [
+        "The ENG3 section-image generator obtains data RVAs from config/eng3/section_image.json; the recovery link_symbols value is not its effective map input.",
+        "Before correction _g_eng3_405b0 aliased _g_eng3_camera_z_405e8 at 0x405e8.",
+        "The corrected map has only _g_eng3_405b0 at 0x405b0; camera Z remains at 0x405e8. No other configured data symbol claims 0x405b0."
+      ],
+      "evidence_source": "D:/Prog/hercules_ref1/work/ref1/scroll_binding_fix_notes.md",
+      "fix": {
+        "file": "config/eng3/section_image.json",
+        "rva": "0x405b0",
+        "source_change": false,
+        "symbol": "_g_eng3_405b0"
+      },
+      "id": "eng3.scroll_binding_405b0",
+      "kind": "port data binding",
+      "original_instructions": [
+        {
+          "instruction": "mov ecx, dword ptr [0x100405b0]",
+          "meaning": "scroll",
+          "rva": "0x71a0"
+        },
+        {
+          "instruction": "mov eax, dword ptr [0x100405e8]",
+          "meaning": "camera Z",
+          "rva": "0x71a6"
+        },
+        {
+          "instruction": "mov eax, dword ptr [0x100405e8]",
+          "meaning": "camera Z",
+          "rva": "0x16c41"
+        },
+        {
+          "instruction": "mov edi, dword ptr [0x100405b0]",
+          "meaning": "scroll",
+          "rva": "0x16c4a"
+        }
+      ],
+      "wrong_binding": {
+        "file": "config/eng3/section_image.json",
+        "prior_evidence": "recovery.json:eng3.eng3_16c40 link_symbols",
+        "rva": "0x405e8",
+        "symbol": "_g_eng3_405b0"
+      }
+    },
+    {
+      "evidence_source": "D:/Prog/hercules_ref1/work/ref1/pipeline_followup.md",
+      "fix": {
+        "expression": "index = 0;",
+        "file": "src/eng1/actor_pipeline.c"
+      },
+      "id": "eng1.dispatch_local_258e0",
+      "kind": "active source reconstruction",
+      "original_instructions": [
+        {
+          "instruction": "xor edi, edi",
+          "rva": "0x25a79"
+        },
+        {
+          "instruction": "cmp word ptr [0x100713a0], bx",
+          "meaning": "middle-actor scan count check immediately follows zero initialization",
+          "rva": "0x25a7b"
+        }
+      ],
+      "provider_facts": [
+        "The active ENG1 source graph compiles the actor_pipeline.c body for dispatch_local_258e0.",
+        "The duplicate dispatch_local_258e0 body in src/eng1/actor_pipeline_255f0.cpp already starts its later middle-actor update loop at zero, but that function body is omitted from the selected provider.",
+        "The changed file also contains the accepted FUNCTION_MATCH_RELOCATED row eng1.engine_shutdown; it is freshly re-verified by the repin stage."
+      ],
+      "wrong_source": {
+        "expression": "index = g_configuration_word_713aa;",
+        "file": "src/eng1/actor_pipeline.c",
+        "line": 365
+      }
+    }
+  ],
+  "id": "ref1_reference_audit_corrections",
+  "input_sha256": {
+    "classifications.json": "215b1215b8032e1163629ff0406d1b80960690fa4fb6ad358436e304f7ce3487",
+    "eng3_classification.json": "a7ea18410e9f9ccee082d41314e9431847527266b81e58e9376d4b887529696d",
+    "findings.md": "3ccd19027f92cf6a6d6620a4beab9b9bde594dd6bae96f38d295e0506cbe0803",
+    "fixture_triage.json": "2a5bb9b7057938ca3401c2a714abcf7974bfec6d3c0a48fd6bc2904d49187827",
+    "image_symbols.json": "e5300c35031cbc24e7f93d9b79e741ddf485353cb5bc4ef20a26bb6163846e12",
+    "native-controls/receipt.json": "04efbb184375833d139fd7c34f0a1dd8c4dc2257df3672a9ce4873dd29f74ac7",
+    "pipeline_followup.json": "4dbbd00fb8c7b7126c0054e040264f41b39ff5863a11b19de0d6c97257960671",
+    "pipeline_followup.md": "6ca5687ab267c9ac96094a47ae3e1cf4b6d4d6e4cc34a782f257f614cc238f1b",
+    "proposed/eng1_pipeline_indices.diff": "fc22f044ce3cf85c2cb2c653ed9fc2f03b40f9f153345e1a1bbeb4c2b53dc0d9",
+    "proposed/eng3_scroll_binding.diff": "ffbdfd45559193aaa8528d480d7ec5f475fcf46ab6a173fa835abd453215b232",
+    "refcorr.py": "bcd23ab814762e2cbda288f825bb34098a6f264a7ccd8cc99ed4f91b46b32729",
+    "refcorr_report.json": "c5b78a934a7816ffe574dbd2154c9f705e9e8281851738057f2f9289e12c8212",
+    "scroll_binding_fix_notes.md": "77114968d7acb919aec4ebd966508fa9904c89398cd61c59e46ebd5c0bb47c35"
+  },
+  "originals": {
+    "eng1": {
+      "image_base": "0x10000000",
+      "path": "assets/pc/HERCULES/ENG1.DLL",
+      "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+    },
+    "eng3": {
+      "image_base": "0x10000000",
+      "path": "assets/pc/HERCULES/ENG3.DLL",
+      "sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+    }
+  },
+  "px22_pk22_fixture_triage": {
+    "copied_to": "evidence/ref1_reference_audit/fixture_triage.json",
+    "sha256": "2a5bb9b7057938ca3401c2a714abcf7974bfec6d3c0a48fd6bc2904d49187827",
+    "source": "D:/Prog/hercules_ref1/work/ref1/fixture_triage.json"
+  },
+  "schema": 1,
+  "scope": "Two source/map corrections identified by the read-only ref1 data-reference audit. No recovery status changes."
+}

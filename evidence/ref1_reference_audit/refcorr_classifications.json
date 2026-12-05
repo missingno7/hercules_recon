@@ -1,0 +1,195 @@
+{
+  "eng1.dispatch_local_258e0": {
+    "active_compiled_source": "D:/Prog/hercules_recon/work/campaign_s/shfix/wt/src/eng1/actor_pipeline.c",
+    "annotation_source": "evidence/ref1_reference_audit/correction.json plus hash-pinned ref1 review source",
+    "delta_rechecked_against_fresh_build": true,
+    "differences": [
+      {
+        "classification": "equivalent_access",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/pipeline_followup.json",
+        "kind": "address",
+        "reason": "Resource residency snapshot: original materializes resource-row cursors5cef0/5d544 and increments by20; selected native provider indexes byte fields at resource-owner5cee0+16 with the same20-byte stride. The713aa loop start is a separate defect.",
+        "rva": "0x5cef0",
+        "side": "original_only",
+        "sites": [
+          209
+        ],
+        "width": null
+      },
+      {
+        "classification": "equivalent_access",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/pipeline_followup.json",
+        "kind": "address",
+        "reason": "Resource residency snapshot: original materializes resource-row cursors5cef0/5d544 and increments by20; selected native provider indexes byte fields at resource-owner5cee0+16 with the same20-byte stride. The713aa loop start is a separate defect.",
+        "rva": "0x5d544",
+        "side": "original_only",
+        "sites": [
+          226
+        ],
+        "width": null
+      },
+      {
+        "classification": "equivalent_access",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/pipeline_followup.json",
+        "kind": "memory",
+        "reason": "Resource residency snapshot: original materializes resource-row cursors5cef0/5d544 and increments by20; selected native provider indexes byte fields at resource-owner5cee0+16 with the same20-byte stride. The713aa loop start is a separate defect.",
+        "rva": "0x5cef0",
+        "side": "port_only",
+        "sites": [
+          243
+        ],
+        "width": 1
+      }
+    ],
+    "scope": "Reference correspondence only; no proof of reload/call ordering, complete behaviour or matching acceptance.",
+    "signature": "47479352cd91a49d52bb2ba3ccb85098caa4a759f8a4169076a7d5f91e55f789"
+  },
+  "eng1.eng1_30790": {
+    "active_compiled_source": "D:/Prog/hercules_recon/work/campaign_s/shfix/wt/src/eng1/render_unit_30010.cpp",
+    "annotation_source": "evidence/ref1_reference_audit/correction.json plus hash-pinned ref1 review source",
+    "delta_rechecked_against_fresh_build": true,
+    "differences": [
+      {
+        "classification": "equivalent_access",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/native_controls_receipt.json",
+        "kind": "address",
+        "reason": "Original LEA materializes coefficient-table base5e128 then byte-loads through the register; native COFF folds the same base into two signed-byte loads. Address formation versus access representation only.",
+        "rva": "0x5e128",
+        "side": "original_only",
+        "sites": [
+          219
+        ],
+        "width": null
+      },
+      {
+        "classification": "equivalent_access",
+        "count": 2,
+        "evidence": "evidence/ref1_reference_audit/native_controls_receipt.json",
+        "kind": "memory",
+        "reason": "Original LEA materializes coefficient-table base5e128 then byte-loads through the register; native COFF folds the same base into two signed-byte loads. Address formation versus access representation only.",
+        "rva": "0x5e128",
+        "side": "port_only",
+        "sites": [
+          223,
+          561
+        ],
+        "width": 1
+      }
+    ],
+    "scope": "Reference correspondence only; no proof of reload/call ordering, complete behaviour or matching acceptance.",
+    "signature": "ca6de4df9c9403c91dee123e62854eb1b115857a0c271200ff0f7b4057273fc0"
+  },
+  "eng1.eng1_30a20": {
+    "active_compiled_source": "D:/Prog/hercules_recon/work/campaign_s/shfix/wt/src/eng1/render_unit_30010.cpp",
+    "annotation_source": "evidence/ref1_reference_audit/correction.json plus hash-pinned ref1 review source",
+    "delta_rechecked_against_fresh_build": true,
+    "differences": [
+      {
+        "classification": "equivalent_access",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/native_controls_receipt.json",
+        "kind": "address",
+        "reason": "Original LEA materializes coefficient-table base5e128 then byte-loads through the register; native COFF folds the same base into two signed-byte loads. Address formation versus access representation only.",
+        "rva": "0x5e128",
+        "side": "original_only",
+        "sites": [
+          254
+        ],
+        "width": null
+      },
+      {
+        "classification": "equivalent_access",
+        "count": 2,
+        "evidence": "evidence/ref1_reference_audit/native_controls_receipt.json",
+        "kind": "memory",
+        "reason": "Original LEA materializes coefficient-table base5e128 then byte-loads through the register; native COFF folds the same base into two signed-byte loads. Address formation versus access representation only.",
+        "rva": "0x5e128",
+        "side": "port_only",
+        "sites": [
+          283,
+          634
+        ],
+        "width": 1
+      }
+    ],
+    "scope": "Reference correspondence only; no proof of reload/call ordering, complete behaviour or matching acceptance.",
+    "signature": "9da0ae4d835ea0533bafcf68a86e675478c3a36a819aa1506bcc7b67747fe450"
+  },
+  "eng3.eng3_16c40": {
+    "active_compiled_source": "D:/Prog/hercules_recon/work/campaign_s/shfix/wt/src/eng3/handlers_16240.cpp",
+    "annotation_source": "evidence/ref1_reference_audit/correction.json plus hash-pinned ref1 review source",
+    "delta_rechecked_against_fresh_build": true,
+    "differences": [
+      {
+        "classification": "tool_limitation",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/eng3_tool_limitations.json",
+        "kind": "memory",
+        "reason": "Confirmed build binding: _g_eng3_405b0 resolves to 405e8 although original 16c4a reads DWORD 405b0. Source 729 intentionally combines distinct scroll and camera-Z values. Other counter/cursor differences still need path-aware analysis.",
+        "rva": "0x38520",
+        "side": "original_only",
+        "sites": [
+          140,
+          156,
+          339
+        ],
+        "width": 4
+      },
+      {
+        "classification": "tool_limitation",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/eng3_tool_limitations.json",
+        "kind": "memory",
+        "reason": "Confirmed build binding: _g_eng3_405b0 resolves to 405e8 although original 16c4a reads DWORD 405b0. Source 729 intentionally combines distinct scroll and camera-Z values. Other counter/cursor differences still need path-aware analysis.",
+        "rva": "0x3fb88",
+        "side": "original_only",
+        "sites": [
+          162,
+          176,
+          188,
+          344
+        ],
+        "width": 4
+      },
+      {
+        "classification": "tool_limitation",
+        "count": 2,
+        "evidence": "evidence/ref1_reference_audit/eng3_tool_limitations.json",
+        "kind": "memory",
+        "reason": "Confirmed build binding: _g_eng3_405b0 resolves to 405e8 although original 16c4a reads DWORD 405b0. Source 729 intentionally combines distinct scroll and camera-Z values. Other counter/cursor differences still need path-aware analysis.",
+        "rva": "0x43164",
+        "side": "original_only",
+        "sites": [
+          210,
+          249,
+          270,
+          286,
+          365,
+          419,
+          441,
+          456
+        ],
+        "width": 4
+      },
+      {
+        "classification": "tool_limitation",
+        "count": 1,
+        "evidence": "evidence/ref1_reference_audit/eng3_tool_limitations.json",
+        "kind": "memory",
+        "reason": "Confirmed build binding: _g_eng3_405b0 resolves to 405e8 although original 16c4a reads DWORD 405b0. Source 729 intentionally combines distinct scroll and camera-Z values. Other counter/cursor differences still need path-aware analysis.",
+        "rva": "0x38520",
+        "side": "port_only",
+        "sites": [
+          309
+        ],
+        "width": 2
+      }
+    ],
+    "scope": "Reference correspondence only; no proof of reload/call ordering, complete behaviour or matching acceptance.",
+    "signature": "94a6b31f1a40d9ab588374d07f96930d4d2485560283f773fe5fbb9249a48849"
+  }
+}

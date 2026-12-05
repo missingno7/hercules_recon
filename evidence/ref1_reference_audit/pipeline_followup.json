@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "scope": "Static selected-provider followup; no compile, source edit, original execution, or acceptance",
+  "correction": "Withdraw prior stale-object conclusion for258e0. Source-equality compared recovery source with build-tree recovery source, but selected provider isactor_pipeline.c. Fresh active-provider object confirms wrong713aa loop start.",
+  "provenance": {
+    "config_sha256": "a480953557d40c30bb26df7a60af0468393eea4b1086d8a4797e6db7706eac1a",
+    "active_source_sha256": "f8aba7245b18d2df99ea6d1def786a45ee1a98b3266c747074df0283af40dab1",
+    "native_unit_sha256": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+    "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "coff_reader_sha256": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+    "capstone_version": "5.0.7",
+    "compiler_calls": 0
+  },
+  "findings": [
+    {
+      "id": "eng1.dispatch_local_258e0",
+      "classification": "wrong_field_or_symbol",
+      "subclass": "wrong_loop_start_extra_global",
+      "active_source": "src/eng1/actor_pipeline.c",
+      "line": 365,
+      "original": "25a79 XOR EDI,EDI; 25a7b CMP WORD PTR[100713a0],BX",
+      "source": "index = g_configuration_word_713aa;",
+      "proposed_fix": "index = 0;",
+      "impact": "When713aa>0, active implementation skips middle actors0..713aa-1 for saved position updates, worklist collection, removal/update callbacks. Native starts0.",
+      "proposed_diff": "work/ref1/proposed/eng1_pipeline_indices.diff"
+    },
+    {
+      "id": "eng1.dispatch_local_25d00",
+      "classification": "equivalent_access",
+      "active_source": "src/eng1/actor_pipeline_255f0.cpp",
+      "line": 255,
+      "observation": "The first middle-actor gather legitimately starts713aa. The later middle update loop starts0 in native and selected native-unit source. actor_pipeline.c:529 containswrong713aa, but this function body is explicitly omitted, so no active fix is proposed.",
+      "proposed_fix": null
+    }
+  ],
+  "details": [
+    {
+      "id": "eng1.dispatch_local_258e0",
+      "registry_source": "src/eng1/actor_pipeline_255f0.cpp",
+      "omissions": [
+        {
+          "source": "src/eng1/actor_pipeline_255f0.cpp",
+          "function": "dispatch_local_258e0",
+          "provider": "src/eng1/actor_pipeline.c",
+          "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Existing provider kept (2026-10-20)."
+        }
+      ],
+      "defined_fresh_providers": [
+        {
+          "object": "work\\ref1\\build\\hercules_eng1_objects.dir\\RelWithDebInfo\\src__eng1__actor_pipeline.obj",
+          "object_sha256": "24b4d338391656bea0a6fb066de9d810703d495ae31f9da8a3eff9139e396185",
+          "contribution_sha256": "676b13d2296824e03b92a99d641a3f9e01da010165d125382331a36860a46a38",
+          "contribution_size": 1052,
+          "references_713aa": [
+            {
+              "offset": "0x1a9",
+              "symbol": "_g_configuration_word_713aa",
+              "addend": "0x0",
+              "context": [
+                {
+                  "offset": "0x19f",
+                  "instruction": "inc esi"
+                },
+                {
+                  "offset": "0x1a0",
+                  "instruction": "cmp esi, eax"
+                },
+                {
+                  "offset": "0x1a2",
+                  "instruction": "jb 0x120"
+                },
+                {
+                  "offset": "0x1a8",
+                  "instruction": "pop ebx"
+                },
+                {
+                  "offset": "0x1a9",
+                  "instruction": "movzx esi, word ptr [0]"
+                },
+                {
+                  "offset": "0x1b0",
+                  "instruction": "movzx eax, word ptr [0]"
+                },
+                {
+                  "offset": "0x1b7",
+                  "instruction": "cmp esi, eax"
+                },
+                {
+                  "offset": "0x1b9",
+                  "instruction": "jae 0x29f"
+                },
+                {
+                  "offset": "0x1bf",
+                  "instruction": "nop "
+                },
+                {
+                  "offset": "0x1c0",
+                  "instruction": "imul ecx, esi, 0xec"
+                }
+              ]
+            }
+          ],
+          "loop_context": [
+            {
+              "offset": "0x193",
+              "instruction": "call eax"
+            },
+            {
+              "offset": "0x195",
+              "instruction": "add esp, 4"
+            },
+            {
+              "offset": "0x198",
+              "instruction": "movzx eax, word ptr [0]"
+            },
+            {
+              "offset": "0x19f",
+              "instruction": "inc esi"
+            },
+            {
+              "offset": "0x1a0",
+              "instruction": "cmp esi, eax"
+            },
+            {
+              "offset": "0x1a2",
+              "instruction": "jb 0x120"
+            },
+            {
+              "offset": "0x1a8",
+              "instruction": "pop ebx"
+            },
+            {
+              "offset": "0x1a9",
+              "instruction": "movzx esi, word ptr [0]"
+            },
+            {
+              "offset": "0x1b0",
+              "instruction": "movzx eax, word ptr [0]"
+            },
+            {
+              "offset": "0x1b7",
+              "instruction": "cmp esi, eax"
+            },
+            {
+              "offset": "0x1b9",
+              "instruction": "jae 0x29f"
+            },
+            {
+              "offset": "0x1bf",
+              "instruction": "nop "
+            },
+            {
+              "offset": "0x1c0",
+              "instruction": "imul ecx, esi, 0xec"
+            },
+            {
+              "offset": "0x1c6",
+              "instruction": "add ecx, dword ptr [0]"
+            },
+            {
+              "offset": "0x1cc",
+              "instruction": "movzx edi, word ptr [ecx + 0x2e]"
+            },
+            {
+              "offset": "0x1d0",
+              "instruction": "test di, di"
+            },
+            {
+              "offset": "0x1d3",
+              "instruction": "je 0x28f"
+            },
+            {
+              "offset": "0x1d9",
+              "instruction": "movzx eax, byte ptr [ecx + 0x22]"
+            },
+            {
+              "offset": "0x1dd",
+              "instruction": "cmp byte ptr [eax + 0x580], 4"
+            },
+            {
+              "offset": "0x1e4",
+              "instruction": "jne 0x1f1"
+            },
+            {
+              "offset": "0x1e6",
+              "instruction": "push ecx"
+            },
+            {
+              "offset": "0x1e7",
+              "instruction": "call 0x1ec"
+            }
+          ]
+        }
+      ],
+      "original_loop_context": [
+        {
+          "rva": "0x25a79",
+          "instruction": "xor edi, edi"
+        },
+        {
+          "rva": "0x25a7b",
+          "instruction": "cmp word ptr [0x100713a0], bx"
+        },
+        {
+          "rva": "0x25a82",
+          "instruction": "jbe 0x10025b6d"
+        },
+        {
+          "rva": "0x25a88",
+          "instruction": "xor esi, esi"
+        },
+        {
+          "rva": "0x25a8a",
+          "instruction": "mov eax, dword ptr [0x10073494]"
+        },
+        {
+          "rva": "0x25a8f",
+          "instruction": "add eax, esi"
+        },
+        {
+          "rva": "0x25a91",
+          "instruction": "mov cx, word ptr [eax + 0x2e]"
+        },
+        {
+          "rva": "0x25a95",
+          "instruction": "cmp cx, bx"
+        },
+        {
+          "rva": "0x25a98",
+          "instruction": "je 0x10025b55"
+        }
+      ],
+      "original_function_sha256": "d57b59477b99092322a885ce0b2df8da231acb008a38df62b47f0509709f1b7e"
+    },
+    {
+      "id": "eng1.dispatch_local_25d00",
+      "registry_source": "src/eng1/actor_pipeline_255f0.cpp",
+      "omissions": [
+        {
+          "source": "src/eng1/actor_pipeline.c",
+          "function": "dispatch_local_25d00",
+          "provider": "src/eng1/actor_pipeline_255f0.cpp",
+          "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. Lane x7 provider (relocation-masked equal) replaces this copy (2026-10-20)."
+        }
+      ],
+      "defined_fresh_providers": [
+        {
+          "object": "work\\ref1\\build\\hercules_eng1_objects.dir\\RelWithDebInfo\\src__eng1__actor_pipeline_255f0.obj",
+          "object_sha256": "42c7ed5d1a2871fcdc10835802885faa98cfa4ae9f15ee7bbae25f329f318cd6",
+          "contribution_sha256": "9639470910f5ae1594ef6cec3c9570c85feaaef894e295bae473f4b3db0b1b77",
+          "contribution_size": 826,
+          "references_713aa": [
+            {
+              "offset": "0x6f",
+              "symbol": "_g_configuration_word_713aa",
+              "addend": "0x0",
+              "context": [
+                {
+                  "offset": "0x5f",
+                  "instruction": "je 0x6f"
+                },
+                {
+                  "offset": "0x61",
+                  "instruction": "mov ecx, 0xffff"
+                },
+                {
+                  "offset": "0x66",
+                  "instruction": "add ax, cx"
+                },
+                {
+                  "offset": "0x69",
+                  "instruction": "mov word ptr [0], ax"
+                },
+                {
+                  "offset": "0x6f",
+                  "instruction": "movzx ecx, word ptr [0]"
+                },
+                {
+                  "offset": "0x76",
+                  "instruction": "push esi"
+                },
+                {
+                  "offset": "0x77",
+                  "instruction": "push edi"
+                },
+                {
+                  "offset": "0x78",
+                  "instruction": "mov di, word ptr [0]"
+                },
+                {
+                  "offset": "0x7f",
+                  "instruction": "movzx esi, di"
+                },
+                {
+                  "offset": "0x82",
+                  "instruction": "cmp ecx, esi"
+                }
+              ]
+            }
+          ],
+          "loop_context": [
+            {
+              "offset": "0x123",
+              "instruction": "xor eax, eax"
+            },
+            {
+              "offset": "0x125",
+              "instruction": "xor esi, esi"
+            },
+            {
+              "offset": "0x127",
+              "instruction": "cmp ax, di"
+            },
+            {
+              "offset": "0x12a",
+              "instruction": "jae 0x16f"
+            },
+            {
+              "offset": "0x12c",
+              "instruction": "nop dword ptr [eax]"
+            },
+            {
+              "offset": "0x130",
+              "instruction": "imul eax, esi, 0xec"
+            },
+            {
+              "offset": "0x136",
+              "instruction": "add eax, dword ptr [0]"
+            },
+            {
+              "offset": "0x13c",
+              "instruction": "movzx ecx, word ptr [eax + 0x2e]"
+            },
+            {
+              "offset": "0x140",
+              "instruction": "test cx, cx"
+            },
+            {
+              "offset": "0x143",
+              "instruction": "je 0x167"
+            },
+            {
+              "offset": "0x145",
+              "instruction": "test byte ptr [eax + 0x50], 2"
+            },
+            {
+              "offset": "0x149",
+              "instruction": "je 0x167"
+            },
+            {
+              "offset": "0x14b",
+              "instruction": "push eax"
+            },
+            {
+              "offset": "0x14c",
+              "instruction": "mov eax, dword ptr [0]"
+            },
+            {
+              "offset": "0x151",
+              "instruction": "and ecx, 0x1ff"
+            },
+            {
+              "offset": "0x157",
+              "instruction": "mov eax, dword ptr [eax + ecx*8 + 4]"
+            },
+            {
+              "offset": "0x15b",
+              "instruction": "call eax"
+            },
+            {
+              "offset": "0x15d",
+              "instruction": "mov di, word ptr [0]"
+            },
+            {
+              "offset": "0x164",
+              "instruction": "add esp, 4"
+            },
+            {
+              "offset": "0x167",
+              "instruction": "inc esi"
+            },
+            {
+              "offset": "0x168",
+              "instruction": "movzx eax, di"
+            },
+            {
+              "offset": "0x16b",
+              "instruction": "cmp esi, eax"
+            },
+            {
+              "offset": "0x16d",
+              "instruction": "jl 0x130"
+            },
+            {
+              "offset": "0x16f",
+              "instruction": "mov di, word ptr [0]"
+            },
+            {
+              "offset": "0x176",
+              "instruction": "movzx esi, word ptr [0]"
+            },
+            {
+              "offset": "0x17d",
+              "instruction": "movzx eax, di"
+            },
+            {
+              "offset": "0x180",
+              "instruction": "cmp esi, eax"
+            },
+            {
+              "offset": "0x182",
+              "instruction": "jae 0x1ea"
+            },
+            {
+              "offset": "0x184",
+              "instruction": "nop dword ptr [eax]"
+            },
+            {
+              "offset": "0x188",
+              "instruction": "nop dword ptr [eax + eax]"
+            }
+          ]
+        }
+      ],
+      "original_loop_context": [
+        {
+          "rva": "0x25d66",
+          "instruction": "xor eax, eax"
+        },
+        {
+          "rva": "0x25d68",
+          "instruction": "xor edx, edx"
+        },
+        {
+          "rva": "0x25d6a",
+          "instruction": "mov ax, word ptr [0x100713aa]"
+        },
+        {
+          "rva": "0x25d70",
+          "instruction": "mov dx, word ptr [0x100713a0]"
+        },
+        {
+          "rva": "0x25d77",
+          "instruction": "cmp eax, edx"
+        },
+        {
+          "rva": "0x25d79",
+          "instruction": "jge 0x10025dc2"
+        },
+        {
+          "rva": "0x25d7b",
+          "instruction": "mov ecx, eax"
+        },
+        {
+          "rva": "0x25d7d",
+          "instruction": "mov esi, dword ptr [0x10073494]"
+        },
+        {
+          "rva": "0x25d83",
+          "instruction": "shl ecx, 3"
+        },
+        {
+          "rva": "0x25d86",
+          "instruction": "sub ecx, eax"
+        },
+        {
+          "rva": "0x25d88",
+          "instruction": "sub edx, eax"
+        },
+        {
+          "rva": "0x25d8a",
+          "instruction": "lea ecx, [eax + ecx*4]"
+        },
+        {
+          "rva": "0x25d8d",
+          "instruction": "lea ecx, [eax + ecx*2]"
+        },
+        {
+          "rva": "0x25d90",
+          "instruction": "lea ecx, [esi + ecx*4]"
+        },
+        {
+          "rva": "0x25d93",
+          "instruction": "mov ax, word ptr [ecx + 0x2e]"
+        },
+        {
+          "rva": "0x25d97",
+          "instruction": "and eax, 0x3fff"
+        },
+        {
+          "rva": "0x25d9c",
+          "instruction": "cmp ax, bp"
+        },
+        {
+          "rva": "0x25d9f",
+          "instruction": "je 0x10025db9"
+        },
+        {
+          "rva": "0x25da1",
+          "instruction": "cmp ax, 0xa"
+        },
+        {
+          "rva": "0x25da5",
+          "instruction": "jae 0x10025db9"
+        },
+        {
+          "rva": "0x25da7",
+          "instruction": "mov eax, dword ptr [0x10071900]"
+        },
+        {
+          "rva": "0x25dac",
+          "instruction": "inc eax"
+        },
+        {
+          "rva": "0x25dad",
+          "instruction": "mov dword ptr [0x10071900], eax"
+        },
+        {
+          "rva": "0x25e26",
+          "instruction": "xor edi, edi"
+        },
+        {
+          "rva": "0x25e28",
+          "instruction": "cmp word ptr [0x100713a0], bp"
+        },
+        {
+          "rva": "0x25e2f",
+          "instruction": "jbe 0x10025e71"
+        },
+        {
+          "rva": "0x25e31",
+          "instruction": "xor esi, esi"
+        },
+        {
+          "rva": "0x25e33",
+          "instruction": "mov eax, dword ptr [0x10073494]"
+        },
+        {
+          "rva": "0x25e38",
+          "instruction": "lea ecx, [eax + esi]"
+        },
+        {
+          "rva": "0x25e3b",
+          "instruction": "mov ax, word ptr [eax + esi + 0x2e]"
+        },
+        {
+          "rva": "0x25e40",
+          "instruction": "cmp ax, bp"
+        },
+        {
+          "rva": "0x25e43",
+          "instruction": "je 0x10025e5d"
+        },
+        {
+          "rva": "0x25e45",
+          "instruction": "test byte ptr [ecx + 0x50], bl"
+        },
+        {
+          "rva": "0x25e48",
+          "instruction": "je 0x10025e5d"
+        },
+        {
+          "rva": "0x25e4a",
+          "instruction": "push ecx"
+        },
+        {
+          "rva": "0x25e4b",
+          "instruction": "mov ecx, dword ptr [0x1007137c]"
+        },
+        {
+          "rva": "0x25e51",
+          "instruction": "and eax, 0x1ff"
+        },
+        {
+          "rva": "0x25e56",
+          "instruction": "call dword ptr [ecx + eax*8 + 4]"
+        },
+        {
+          "rva": "0x25e5a",
+          "instruction": "add esp, 4"
+        },
+        {
+          "rva": "0x25e5d",
+          "instruction": "xor edx, edx"
+        },
+        {
+          "rva": "0x25e5f",
+          "instruction": "inc edi"
+        },
+        {
+          "rva": "0x25e60",
+          "instruction": "mov dx, word ptr [0x100713a0]"
+        },
+        {
+          "rva": "0x25e67",
+          "instruction": "add esi, 0xec"
+        },
+        {
+          "rva": "0x25e6d",
+          "instruction": "cmp edi, edx"
+        },
+        {
+          "rva": "0x25e6f",
+          "instruction": "jl 0x10025e33"
+        },
+        {
+          "rva": "0x25e71",
+          "instruction": "xor edi, edi"
+        },
+        {
+          "rva": "0x25e73",
+          "instruction": "xor eax, eax"
+        },
+        {
+          "rva": "0x25e75",
+          "instruction": "mov di, word ptr [0x1007138c]"
+        },
+        {
+          "rva": "0x25e7c",
+          "instruction": "mov ax, word ptr [0x100713b6]"
+        },
+        {
+          "rva": "0x25e82",
+          "instruction": "cmp edi, eax"
+        },
+        {
+          "rva": "0x25e84",
+          "instruction": "jge 0x10025eee"
+        },
+        {
+          "rva": "0x25e86",
+          "instruction": "lea ecx, [edi + edi*8]"
+        },
+        {
+          "rva": "0x25e89",
+          "instruction": "mov ebp, 0x10000"
+        },
+        {
+          "rva": "0x25e8e",
+          "instruction": "lea esi, [edi + ecx*4]"
+        },
+        {
+          "rva": "0x25e91",
+          "instruction": "shl esi, 2"
+        },
+        {
+          "rva": "0x25e94",
+          "instruction": "mov edx, dword ptr [0x100734e0]"
+        }
+      ],
+      "original_function_sha256": "fa7e6b9cae1985255efe2b104c8fa833b7a8151d3985c446786855fab8e06311"
+    }
+  ]
+}

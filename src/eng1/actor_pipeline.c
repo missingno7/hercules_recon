@@ -362,7 +362,7 @@ void __cdecl dispatch_local_258e0(void)
         ++index;
     }
 
-    index = g_configuration_word_713aa;
+    index = 0;
     while (index < g_configuration_word_713a0) {
         actor = (ActorPipelineView *)((unsigned char *)g_middle_actor_pool +
                                       index * 0xecUL);
