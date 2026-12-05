@@ -109,14 +109,15 @@ def _group_linked_sdk_key_paths():
 def _enrich_group_linked_images(evidence):
     """Keep import provenance and native relocation kinds local to the A4 checker."""
     for image in evidence.images.values():
-        entries = [entry for block in getattr(image.pe, 'DIRECTORY_ENTRY_BASERELOC', [])
+        raw = image.pe.pe
+        entries = [entry for block in getattr(raw, 'DIRECTORY_ENTRY_BASERELOC', [])
                    for entry in block.entries if entry.type]
         fixup_types = {entry.rva: entry.type for entry in entries}
         if len(fixup_types) != len(entries):
             raise Refusal('duplicate native relocation field')
         image.fixup_types = fixup_types
         image.import_identities = {}
-        for entry in getattr(image.pe, 'DIRECTORY_ENTRY_IMPORT', []):
+        for entry in getattr(raw, 'DIRECTORY_ENTRY_IMPORT', []):
             dll = entry.dll.decode('ascii', 'replace') if isinstance(entry.dll, bytes) else str(entry.dll)
             for item in entry.imports:
                 slot = item.address - image.base
@@ -1713,6 +1714,129 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
     return proof
 
 
+def diagnose_group(group, evidence, ledger, units, group_anchors):
+    """Collect independent obligations with the real checks; never issue a proof.
+
+    Failed prerequisites stay unresolved. Byte replays gated by those prerequisites
+    are explicitly deferred, never replayed using inferred or hypothetical pins.
+    Per-key contribution checks expose every missing owner before the joint check.
+    """
+    failures, references, deferred = [], [], []
+
+    def check(stage, key, operation):
+        try:
+            return operation()
+        except Refusal as error:
+            failures.append(dict(stage=stage, key=key_text(key) if key else None,
+                                 reason=str(error)))
+            return None
+
+    scoped = check('closure', None, lambda: proof_local_anchors(
+        group, evidence, ledger, units, group_anchors))
+    if scoped is None:
+        refs = [(rid, ref) for rid in group['members'] for ref in evidence.rows[rid]['refs']]
+        for key in sorted(_collect_data_keys(group, evidence), key=key_text):
+            refs.extend((key_text(key), ref) for definition in evidence.definitions.get(key, ())
+                        for ref in definition.get('refs') or ())
+        return dict(group_id=group['group_id'], module=group['module'], members=group['members'],
+                    bytes=sum(row['size'] for row in ledger if row['id'] in group['members']),
+                    dependencies=group['dependencies'], cyclic=group.get('cyclic', False),
+                    failures=failures, references=[dict(host=host, key=key_text(ref['key']),
+                        name=ref['name'], function=ref['function'] or ref['name'].startswith('__imp_'),
+                        targets=sorted(rid for _, rid, _ in evidence.functions.get(ref['key'], ())))
+                        for host, ref in refs], full_verifier_passed=False,
+                    deferred=['all checks requiring proof-local anchors'])
+    evidence, result, functions, anchor_failures, closure = scoped
+    by_id = {row['id']: row for row in ledger}
+    own = {evidence.rows[rid]['own']: int(by_id[rid]['rva'], 16) for rid in group['members']}
+    keys = _collect_data_keys(group, evidence)
+    resolved = {}
+    for key in sorted(keys, key=key_text):
+        solved = check('data-owner', key, lambda key=key: _solve_data_contribution_bases(
+            {key}, evidence, group_anchors))
+        if solved is not None:
+            resolved.update(solved[1])
+    check('joint-contributions', None, lambda: _solve_data_contribution_bases(
+        keys, evidence, group_anchors))
+    all_data = dict(group_anchors)
+    all_data.update(resolved)
+    for key in sorted(keys, key=key_text):
+        check('intervals', key, lambda key=key: _check_data_intervals(
+            group['module'], evidence, {key}, all_data))
+
+    def reference(ref, host, pointer=False):
+        key = ref['key']
+        function = ref['function'] or ref['name'].startswith('__imp_')
+        references.append(dict(host=host, key=key_text(key), function=function,
+                               pointer=pointer, name=ref['name'],
+                               targets=sorted(rid for _, rid, _ in evidence.functions.get(key, ()))))
+        def verify():
+            if function:
+                if key in anchor_failures:
+                    raise Refusal('accepted anchor closure cannot be verified fresh: ' + anchor_failures[key])
+                if ref.get('addend', 0):
+                    raise Refusal('function/import reference with nonzero addend: ' + ref['name'])
+                target = _resolve_function(key, group['module'], own, evidence, functions, group_anchors)
+                if target is None:
+                    raise Refusal('unanchored external function: ' + ref['name'])
+            else:
+                target = _resolve_data(key, evidence, group_anchors, resolved)
+                if target is None:
+                    raise Refusal('unanchored external data: ' + ref['name'])
+                if ref.get('addend', 0) < 0 or ref.get('addend', 0) + ref.get('width', 1) > target['size']:
+                    raise Refusal('data addend exceeds accepted exact extent: ' + ref['name'])
+            if not pointer and target['rva'] != ref['base']:
+                raise Refusal(('wrong callee entry: ' if function else 'shifted data base: ') + ref['name'])
+            return target
+        return check('reference', key, verify)
+
+    for rid in sorted(group['members']):
+        for ref in evidence.rows[rid]['refs']:
+            reference(ref, rid)
+        for reason in result.get('reasons', {}).get(rid, ()):
+            failures.append(dict(stage='consistency', key=None, reason=reason, row=rid))
+    for key in sorted(keys, key=key_text):
+        definitions = evidence.definitions.get(key, ())
+        for definition in definitions:
+            for pointer in definition.get('refs') or ():
+                reference(dict(pointer, addend=struct.unpack_from(
+                    '<i', definition['payload'], pointer['offset'])[0]), key_text(key), pointer=True)
+        if key not in resolved or len(definitions) != 1:
+            deferred.append('data replay: ' + key_text(key))
+            continue
+        definition, anchor = definitions[0], resolved[key]
+        check('data-fixups', key, lambda: _validate_native_data_fixups(
+            evidence.images[group['module']], anchor, definition))
+        check('data-replay', key, lambda: _replay_data(
+            key, anchor, definition, group['module'], own, evidence, functions,
+            group_anchors, contribution_anchors=resolved))
+    # Full replay still uses the production gate, including internal bijection,
+    # independent cycle anchors and complete private code bytes. Its first
+    # refusal complements the per-reference and per-owner independent checks.
+    import capstone
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    decoder.detail = True
+    for rid in sorted(group['members']):
+        row = by_id[rid]
+        unit = units.get((row.get('source'), tuple(row.get('flags', ()))))
+        if isinstance(unit, c.Unit):
+            check('code-replay', evidence.rows[rid]['own'], lambda: _replay_code(
+                row, evidence.rows[rid], unit, evidence.images[group['module']], group['module'],
+                own, evidence, functions, group_anchors, decoder, resolved))
+    passed = check('full-verifier', None, lambda: verify_group(
+        group, evidence, ledger, units, result, functions, group_anchors, 'diagnostic-only'))
+    if failures:
+        deferred.append('complete linked code replay after all reference/owner prerequisites pass')
+    unique = {canonical(item): item for item in failures}
+    return dict(group_id=group['group_id'], module=group['module'], members=group['members'],
+                bytes=sum(by_id[rid]['size'] for rid in group['members']),
+                dependencies=group['dependencies'], cyclic=group.get('cyclic', False),
+                failures=[unique[key] for key in sorted(unique)], references=references,
+                full_verifier_passed=passed is not None,
+                closure=closure, deferred=sorted(deferred),
+                scope='diagnostic obligations only; no certificate or acceptance')
+
+
 def _input_snapshot(ledger_bytes, ledger, units=None, evidence=None, groups=()):
     """Validate and hash every input used by collection, replay, and strict anchors."""
     profiles, objects = {}, {}
@@ -1917,8 +2041,9 @@ def _independently_verify_old(cert, valid, groups_by_id, evidence, ledger, units
     return True
 
 
-def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
+def run_pilot(output_dir=OUT, jobs=4, all_mode=False, diagnose_only=False, obligations=False):
     started = time.perf_counter()
+    all_mode = all_mode or diagnose_only
     if not output_dir.resolve().is_relative_to((ROOT / 'work').resolve()):
         raise Refusal('GROUP_LINKED receipts and certificates must stay under work/')
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1960,7 +2085,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                 accepted_anchor_failures[key] = 'strict re-verification failed: ' + failed[0]
     compiler_calls += strict_compiler_calls + linked_compiler_calls
 
-    loaded_certificates = _load_certificates(cert_dir)
+    loaded_certificates = [] if diagnose_only else _load_certificates(cert_dir)
     if all_mode:
         old_certificates, discarded_old_certificates = _partition_certificates_by_fingerprint(
             loaded_certificates, fingerprint)
@@ -2008,7 +2133,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     proof_groups = (complete_groups if all_mode else list(pilot_groups.values()))
     ordered_groups = dependency_order(proof_groups)
     refused_by_group = {ident: None for ident in certificates}
-    for index, group in enumerate(ordered_groups, 1):
+    for index, group in enumerate([] if diagnose_only else ordered_groups, 1):
         ident = group['group_id']
         if ident in validated_old:
             refused_by_group[ident] = None
@@ -2160,9 +2285,15 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                       verifications_using_predecessor_certificate=len(predecessor_groups),
                       verifications_with_candidate_group_dependency=len(predecessor_required),
                       top_unlock_objects=unlock_objects)
+    diagnostics = None
+    if diagnose_only or obligations:
+        diagnostics = []
+        for index, group in enumerate(ordered_groups, 1):
+            diagnostics.append(diagnose_group(group, evidence, ledger, units, group_anchors))
+            if index % 50 == 0:
+                print(f'obligation diagnostics processed: {index}/{len(ordered_groups)}', flush=True)
     runtime_seconds = time.perf_counter() - started
-
-    receipt = dict(schema=SCHEMA, witness_policy=WITNESS_POLICY, status='completed', mode='all' if all_mode else 'pilot',
+    receipt = dict(schema=SCHEMA, witness_policy=WITNESS_POLICY, status='completed', mode='diagnostic-only' if diagnose_only else ('all' if all_mode else 'pilot'),
                    input_fingerprint=fingerprint,
                    input_snapshot=snapshot, compiler_calls=compiler_calls,
                    strict_anchor_rows=len(strict_anchor_rows),
@@ -2205,6 +2336,15 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                                       for group in proof_groups],
                    mutation_suite='see tests/test_group_linked.py and tests/test_group_linked_soundness.py',
                    no_recovery_status_changes=True)
+    if diagnostics is not None:
+        receipt['obligation_diagnostics'] = diagnostics
+        inventory = _reference_closure_inventory(evidence, ledger)
+        receipt['implementation_edges'] = {rid: sorted(edges) for rid, edges in sorted(inventory['row_edges'].items())}
+        receipt['candidate_group_inventory'] = [dict(
+            group_id=g['group_id'], module=g['module'], members=g['members'],
+            cyclic=g['cyclic'], dependencies=g['dependencies'],
+            non_instruction_equal_members={rid: evidence.refused.get(rid, 'candidate absent')
+                                           for rid in g['members'] if rid not in evidence.rows}) for g in groups]
     if ledger_path.read_bytes() != ledger_bytes:
         raise Refusal('recovery.json changed before GROUP_LINKED publication')
     publication_snapshot = _input_snapshot(ledger_bytes, ledger, units, evidence, groups)
@@ -2233,16 +2373,23 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--all', action='store_true',
                         help='verify every complete instruction-equal candidate SCC and write population_receipt.json')
+    parser.add_argument('--diagnose', action='store_true',
+                        help='collect all independent obligations; emit no certificates (implies --all)')
+    parser.add_argument('--obligations', action='store_true',
+                        help='also collect non-certifying obligation diagnostics after normal verification')
     args = parser.parse_args(argv)
     try:
-        receipt = run_pilot(args.output_dir.resolve(), args.jobs, all_mode=args.all)
+        receipt = run_pilot(args.output_dir.resolve(), args.jobs, all_mode=args.all or args.diagnose,
+                            diagnose_only=args.diagnose, obligations=args.obligations)
     except (Refusal, OSError, ValueError, KeyError) as error:
         parser.exit(2, 'GROUP_LINKED refused: ' + str(error) + '\n')
-    receipt_name = 'population_receipt.json' if args.all else 'receipt.json'
-    print('GROUP_LINKED ' + ('all-population' if args.all else 'pilot') + ' receipt: ' +
+    receipt_name = 'population_receipt.json' if args.all or args.diagnose else 'receipt.json'
+    print('GROUP_LINKED ' + ('diagnostic-only' if args.diagnose else ('all-population' if args.all else 'pilot')) + ' receipt: ' +
           str((args.output_dir / receipt_name).resolve()))
     print('Fresh compiler calls: ' + str(receipt['compiler_calls']))
-    if args.all:
+    if args.diagnose:
+        print('Diagnostic groups: ' + str(len(receipt['obligation_diagnostics'])) + '; no certificates emitted')
+    elif args.all:
         summary = receipt['population_summary']
         print(f"Verified {summary['verified_groups']}/{summary['candidate_groups']} groups; "
               f"{summary['verified_rows']} rows, {summary['verified_bytes']} bytes")
