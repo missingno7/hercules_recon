@@ -59,24 +59,24 @@
     "rva": "0x30790",
     "class": "VERIFIED_BEHAVIOURAL",
     "evidence_path": [
-      "evidence/cmp1_14_render_primitives/eng1_30790_finite.json",
-      "evidence/cmp1_14_render_primitives/eng1_30790_before_live_mask_fix_dual.json",
-      "evidence/cmp1_14_render_primitives/eng1_30790_dual.json",
-      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+      "evidence/shfix_shadow_tpage/correction.json",
+      "evidence/shfix_shadow_tpage/eng1_30790_finite_row_72880.json",
+      "evidence/shfix_shadow_tpage/eng1_30790_row_72880_dual.json",
+      "evidence/shfix_shadow_tpage/repin_preservation.json"
     ],
-    "blocker": "Finite one-tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x1357; corrected row-base live_mask read passes in both compilers."
+    "blocker": "Correct actor_link_rows base RVA 0x72880: corrected unknown_002 texture-page read agrees with the original in 2 finite cases under VC5 and modern MSVC. Behavior outside this finite domain remains untested."
   },
   {
     "id": "eng1.eng1_30a20",
     "rva": "0x30a20",
     "class": "VERIFIED_BEHAVIOURAL",
     "evidence_path": [
-      "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json",
-      "evidence/cmp1_14_render_primitives/eng1_tile_emission_before_30a20_fix_dual.json",
-      "evidence/cmp1_14_render_primitives/eng1_tile_emission_after_30a20_fix_dual.json",
-      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+      "evidence/shfix_shadow_tpage/correction.json",
+      "evidence/shfix_shadow_tpage/tile_emission_row_72880.json",
+      "evidence/shfix_shadow_tpage/tile_emission_row_72880_dual.json",
+      "evidence/shfix_shadow_tpage/repin_preservation.json"
     ],
-    "blocker": "Finite two-input tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x0000 at primitive byte offset 0x16; corrected row-base live_mask read passes both compilers."
+    "blocker": "Correct actor_link_rows base RVA 0x72880: corrected unknown_002 texture-page read plus blend agrees with the original in 4 combined finite cases under VC5 and modern MSVC. Behavior outside this finite domain remains untested."
   },
   {
     "id": "eng1.eng1_311a0",

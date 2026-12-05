@@ -678,8 +678,8 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        /* Original 0x30790 loads the word at row base (+0), not +2. */
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask;
+        /* Native 0x30985 reads 0x72882 + row*12: the texture-page word. */
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
         v0.x = v1.x;
@@ -799,8 +799,8 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        /* Original 0x30a20+0x229 loads the row's first word at base + row. */
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask | blend;
+        /* Native 0x30c49 reads the same texture-page word, then ORs blend. */
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | blend;
         p->tex_004 = colour;
         title_0c820(p);
         v0.x = v1.x;

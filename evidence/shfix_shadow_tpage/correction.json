@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "correction": "ENG1 shadow texture-page row field",
+  "base": {
+    "head": "772eab571023c387f8eb60c92f6efa472c4170b4",
+    "branch": "lane/shfix"
+  },
+  "functions": [
+    {
+      "id": "eng1.eng1_30790",
+      "rva": "0x30790",
+      "native_load_rva": "0x30985",
+      "native_store_rva": "0x30993",
+      "native_load": "mov dx, word ptr [ebx + 0x10072882] after row*12 calculation; packet +0x16 receives dx",
+      "correct_member": "TitleCell.unknown_002",
+      "correct_member_offset": 2
+    },
+    {
+      "id": "eng1.eng1_30a20",
+      "rva": "0x30a20",
+      "native_load_rva": "0x30c49",
+      "native_or_rva": "0x30c53",
+      "native_store_rva": "0x30c58",
+      "native_load": "mov ax, word ptr [ebp + 0x10072882]; OR blend word; store to packet +0x16",
+      "correct_member": "TitleCell.unknown_002",
+      "correct_member_offset": 2
+    }
+  ],
+  "original_instruction_evidence": {
+    "module": "assets/pc/HERCULES/ENG1.DLL",
+    "image_base": "0x10000000",
+    "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "excerpt": "work/shfix/original_shadow_excerpt.txt",
+    "excerpt_sha256": "4f5be3521b907ac14be70d035f4817d17c4e86b7b1bf3b7571cd4196946dc934",
+    "instructions": [
+      {
+        "rva": "0x3097f",
+        "bytes": "8d1c40",
+        "assembly": "lea ebx, [eax + eax*2]"
+      },
+      {
+        "rva": "0x30982",
+        "bytes": "c1e302",
+        "assembly": "shl ebx, 2"
+      },
+      {
+        "rva": "0x30985",
+        "bytes": "668b9382280710",
+        "assembly": "mov dx, word ptr [ebx + 0x10072882]"
+      },
+      {
+        "rva": "0x30993",
+        "bytes": "66895616",
+        "assembly": "mov word ptr [esi + 0x16], dx"
+      },
+      {
+        "rva": "0x30c49",
+        "bytes": "668b8582280710",
+        "assembly": "mov ax, word ptr [ebp + 0x10072882]"
+      },
+      {
+        "rva": "0x30c53",
+        "bytes": "660b442438",
+        "assembly": "or ax, word ptr [esp + 0x38]"
+      },
+      {
+        "rva": "0x30c58",
+        "bytes": "66894616",
+        "assembly": "mov word ptr [esi + 0x16], ax"
+      }
+    ]
+  },
+  "row_binding": {
+    "native_row_base_rva": "0x72880",
+    "row_size": 12,
+    "fields": [
+      {
+        "name": "live_mask",
+        "offset": 0,
+        "size": 2
+      },
+      {
+        "name": "unknown_002",
+        "role": "texture page",
+        "offset": 2,
+        "size": 2
+      },
+      {
+        "name": "successor words",
+        "offset": 4,
+        "count": 4,
+        "size_each": 2
+      }
+    ],
+    "sources": [
+      {
+        "path": "src/eng1/render_unit_30010.cpp",
+        "detail": "TitleCell declares live_mask then unknown_002 then four successor words; shadow emitters index rows using sizeof(TitleCell)."
+      },
+      {
+        "path": "src/eng1/resource_link_initialization.c",
+        "detail": "ENG1 RVA 0x39b0 initializes all 256 rows: clears live_mask at row +0 and writes texture-page metadata to unknown_002 at row +2."
+      },
+      {
+        "path": "src/eng1/cleanup_helpers_writers.c",
+        "detail": "cleanup clears ActorResourceLinkRow.live_mask while traversing successors."
+      },
+      {
+        "path": "src/eng1/payload_dispatch.c",
+        "detail": "payload link release clears the row live_mask field."
+      },
+      {
+        "path": "config/eng1/sources.json",
+        "detail": "active section-image ownership maps g_72880 to g_actor_link_rows at original RVA 0x72880; the whole-unit adaptation is updated with this correction."
+      },
+      {
+        "path": "work/shfix/bridge_receipt.json",
+        "sha256": "619eaabfb689c54ced1de705126e279b223630e34a7aa2507dc14c81497a42ca",
+        "detail": {
+          "_g_actor_link_rows": "0x72880",
+          "_g_2d340": "0x72880",
+          "_g_actor_link_map": "0x5e128",
+          "_g_5e128": "0x5e128",
+          "_g_alternate_actor_pool": "0x734e0",
+          "_g_5ce50": "0x5ce50"
+        }
+      }
+    ],
+    "conclusion": "The original effective address is native row base + 2 + row*12. The field is unknown_002 (texture page), not live_mask."
+  },
+  "px14_fixture_misbinding": {
+    "original_actor_link_rows_rva": "0x72882",
+    "correct_rva": "0x72880",
+    "fixture_symbol": "$actor_link_rows",
+    "explanation": "The px14 finite fixture placed the region at 0x72882. Candidate member offset +0 therefore aliased original absolute address 0x72882, while the actual native row begins at 0x72880. This two-byte shift made the wrong live_mask source expression appear equal.",
+    "historical_files_unchanged": true,
+    "affected_evidence_files": [
+      "evidence/cmp1_14_render_primitives/eng1_30790_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_30790_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_30790_before_live_mask_fix_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_before_30a20_fix_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_after_30a20_fix_dual.json"
+    ]
+  },
+  "sh1_runtime_confirmation": {
+    "classification": "Generated-only field experiment; not original host execution.",
+    "findings_sha256": "ac83ab2a9d53240b50f4c493f3caf934946dd12f022b1fd0a4e96a396552eade",
+    "bridge_receipt_sha256": "619eaabfb689c54ced1de705126e279b223630e34a7aa2507dc14c81497a42ca",
+    "field_experiment_receipt": {
+      "path": "work/shfix/field_experiment.json",
+      "file_sha256": "8630070f552cc512890fc581f62db244d75e9fa17ec7df659d76b3eaea3e0327",
+      "scope": "generated-only ENG1 30790 texture-page field; 30a20 unchanged",
+      "before_sha256": "762f36ecb8e95de3a279c369cd52153540fdbbfabbcda06821b9697a88dd7c33",
+      "after_sha256": "76541b6a81d7d9ed1b7ef5ee65e19183f73d60851d7134354c82f970e991390f",
+      "old": "p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask;",
+      "new": "p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;"
+    },
+    "replay_receipt": {
+      "path": "work/shfix/replay_receipt.json",
+      "file_sha256": "860b589c7c7dc731ece31b707384a2f2c961b4c17bf2a57be8d738c6dbe6600a",
+      "baseline_state_sha256": "915a8a4fdc1ed1236c67409ce9af52ea38010637db5ffddbd5e0d8265e4200ff",
+      "baseline_frame_sha256": "887999b991da546c1eadc166ea3db3d7b06620726270f1999ec42f510e0f3459",
+      "presentations_sha256": "a9f36bdc2656ffac1e95b94947aa2c33b81e38cd59478eacc33b41b1ab969ccd",
+      "captured_frames": 7136
+    },
+    "field_result_from_findings": {
+      "corrected_source_frame_sha256": "68e29f1303efcd9b0eaf22fee8e9fb842836674d7f1b76c38951157d1b004342",
+      "state_sha256_unchanged": "915a8a4fdc1ed1236c67409ce9af52ea38010637db5ffddbd5e0d8265e4200ff",
+      "changed_shadow_pixel_frames": 2270,
+      "experiment_scope": "30790 changed from live_mask to unknown_002; 30a20 unchanged"
+    }
+  },
+  "corrected_fixture_runs": [
+    {
+      "selector": "eng1.eng1_30790",
+      "input": "evidence/shfix_shadow_tpage/eng1_30790_finite_row_72880.json",
+      "input_sha256": "0eeed6cb3f6536f72db21e0956c5b11a21361f370103ccd250e0e84f248788b9",
+      "dual_result": "evidence/shfix_shadow_tpage/eng1_30790_row_72880_dual.json",
+      "dual_result_sha256": "d7ec09fd0dc5132abd93013fc51815fae09d69b8cba7ef0d9881b54f9f63ce82",
+      "passed": "2/2",
+      "compiler_calls": 2,
+      "toolchains": [
+        "msvc5_rtm",
+        "modern-msvc"
+      ]
+    },
+    {
+      "selector": "cmp1_14_eng1_tile_emission",
+      "input": "evidence/shfix_shadow_tpage/tile_emission_row_72880.json",
+      "input_sha256": "44d812f802334000fe06f44e21ccad0919f3339e43685cb49ad30eb4a64d2759",
+      "dual_result": "evidence/shfix_shadow_tpage/tile_emission_row_72880_dual.json",
+      "dual_result_sha256": "146f791eece93f071879f0d37c49413ddf6a3fe14d79b3200a225788408e14cf",
+      "passed": "4/4",
+      "compiler_calls": 2,
+      "toolchains": [
+        "msvc5_rtm",
+        "modern-msvc"
+      ]
+    }
+  ],
+  "repin_preservation": {
+    "path": "evidence/shfix_shadow_tpage/repin_preservation.json",
+    "sha256": "dd369b51ef719ef38cba31e1300065088f34783ee8e9c942faeb82459d440ae1"
+  }
+}
