@@ -1,0 +1,33 @@
+{
+  "scope": "Finite ENG1 0x1e140 idle shake/camera path. The spawn and random branches are disabled with scene counters at zero; the fixture exercises countdown parity and the scene hit override.",
+  "bindings": {
+    "_g_scene_cell_6efb8":"$active_count",
+    "_g_scene_effect_wait_6f4a4":"$effect_wait",
+    "_g_normal_actor_pool":"$normal_actor_pool_cell",
+    "_g_configuration_dword_71370":"$normal_callback_cell",
+    "_g_scene_cell_6f180":"$effect_count",
+    "_g_scene_countdown_6f45c":"$scene_tick",
+    "_g_configuration_dword_7139c":"$kind_callback_cell",
+    "_g_scene_cell_6f450":"$shake_cell",
+    "_g_scene_cell_6f3d0":"$landing_flag",
+    "_g_camera_offset_y_70cbc":"$camera_offset"
+  },
+  "regions": [
+    {"name":"active_count","rva":"0x6efb8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"effect_wait","rva":"0x6f4a4","size":4,"kind":"global","initial":{"hex":"01000000"},"writable":true},
+    {"name":"normal_actor_pool_cell","rva":"0x72860","size":4,"kind":"global","initial":{"pe_rva":"0x72860"},"writable":true},
+    {"name":"normal_callback_cell","rva":"0x71370","size":4,"kind":"global","initial":{"pe_rva":"0x71370"},"writable":true},
+    {"name":"effect_count","rva":"0x6f180","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"scene_tick","rva":"0x6f45c","size":4,"kind":"global","initial":{"hex":"02000000"},"writable":true},
+    {"name":"kind_callback_cell","rva":"0x7139c","size":4,"kind":"global","initial":{"pe_rva":"0x7139c"},"writable":true},
+    {"name":"shake_cell","rva":"0x6f450","size":4,"kind":"global","initial":{"hex":"00030000"},"writable":true,"trace_writes":true},
+    {"name":"landing_flag","rva":"0x6f3d0","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true,"trace_writes":true},
+    {"name":"camera_offset","rva":"0x70cbc","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true,"trace_writes":true}
+  ],
+  "stubs": {
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected idle cases make no random draw."},
+    "spawn_normal": {"rva":"0x271d0","symbols":["_spawn_normal"],"args":["u32","u32","u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected idle cases do not spawn normal actors."},
+    "spawn_kind": {"rva":"0x27db0","symbols":["_spawn_kind"],"args":["u32","u32","u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected idle cases do not spawn effect actors."}
+  },
+  "fixture_scaffolding": {"limit":"Ten exact original-address global cells are supplied. Pool and callback pointers are original-backed data anchors; the selected idle path does not dereference them."}
+}

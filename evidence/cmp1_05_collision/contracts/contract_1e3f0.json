@@ -1,0 +1,49 @@
+{
+  "scope": "Finite ENG1 0x1e3f0 position and angle update. The threshold branch records random_limit, play_sound and remove_actor calls at their exact original RVAs.",
+  "bindings": {
+    "_g_scene_cell_6f3d0": "$landing_flag"
+  },
+  "regions": [
+    {
+      "name": "landing_flag",
+      "rva": "0x6f3d0",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "00000000"},
+      "writable": true,
+      "trace_writes": true
+    }
+  ],
+  "objects": {
+    "0": {"type": "NStype", "size": 308, "name": "actor"}
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": ["_random_limit"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Finite return values 0..1 for bound 2 and 0..8 for bound 9; only the declared threshold cases use these responses."
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": ["_play_sound"],
+      "args": ["u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; no sound service effects are modeled."
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": ["_remove_actor"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; actor reclamation behavior is outside the fixture."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic NStype actor and one original-address scalar cell. Each recording hook returns a selected scalar and preserves caller memory."
+  }
+}

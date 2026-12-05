@@ -1,0 +1,1956 @@
+{
+  "schema": 1,
+  "family": "eng1_native_code_target_01b7f0",
+  "scope": "Two finite no-action ticks with fall=2 and fall=3. Each records exactly one eng1_interpret_animation_triples(actor) call returning zero; no state case, sound, collision, or removal call follows.",
+  "functions": [
+    "eng1.native_code_target_01b7f0"
+  ],
+  "regions": [
+    {
+      "name": "slot0",
+      "rva": "0x6f188",
+      "size": 72,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "scene_sound_gate",
+      "rva": "0x6f468",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "00000000"
+      },
+      "writable": true
+    },
+    {
+      "name": "scene_count",
+      "rva": "0x6f180",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "00000000"
+      },
+      "writable": true
+    },
+    {
+      "name": "scene_remaining",
+      "rva": "0x6efb8",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "hex": "00000000"
+      },
+      "writable": true
+    },
+    {
+      "name": "actor",
+      "va": "0x50040000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "59474a4a9330a540529a0d4702d43c9b3e3d4ccff3dac9507075f459d1c18faca610adf744e8bdec777d9bcfb6e5b95985edae238f701aaf4c25c87879ff72182cc73836915588870e94b483f96d282effa73a68e7ceb063da9156e24b541188f4bd19c48d4b83eb8c3c577c081e608713312c21330cdbe17e3f2571d44302abd0c5672b1ed2518cf056e11ba88d45b7fdf5cf033534738df962cafa4a215d7d8eab59f51d5a36a3674828f055f97ee907f6341660997b3828e6c2c8eb2ab8b24fdf1c1da6d79cb87473666e5e82ae7b1c1cd454c5ac6988bd60ffd0d947c842a00186bf1b4a19a0524e0fd006c93e8c0b58c169dcaa9120b3f85f64d3d632850441231cc63afc2adfd627f41ca37ca5c9a88d0adcf35c6fa0ff341344d601038b48f7f91438e8c6ff49cf1d3a9bd1c902fede4f"
+      },
+      "writes": [
+        [
+          88,
+          "u32",
+          0
+        ],
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          100,
+          "u32",
+          0
+        ],
+        [
+          104,
+          "u32",
+          0
+        ],
+        [
+          108,
+          "u32",
+          0
+        ],
+        [
+          228,
+          "u32",
+          0
+        ],
+        [
+          232,
+          "u32",
+          0
+        ],
+        [
+          272,
+          "u32",
+          0
+        ],
+        [
+          280,
+          "u32",
+          0
+        ],
+        [
+          288,
+          "u32",
+          0
+        ],
+        [
+          296,
+          "u32",
+          0
+        ],
+        [
+          300,
+          "u32",
+          0
+        ],
+        [
+          304,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_6f188": "$slot0",
+    "_g_6f468": "$scene_sound_gate",
+    "_g_scene_cell_6f180": "$scene_count",
+    "_g_scene_cell_6efb8": "$scene_remaining"
+  },
+  "stubs": {
+    "interpret_animation": {
+      "rva": "0x28aa0",
+      "symbols": [
+        "_eng1_interpret_animation_triples"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Finite recorder returns zero, so source and original skip state-transition cases."
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path makes no random call."
+    },
+    "select_frame": {
+      "rva": "0x292f0",
+      "symbols": [
+        "_select_frame"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path does not select a frame."
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path makes no sound call."
+    },
+    "scene_tick": {
+      "rva": "0x1e110",
+      "symbols": [
+        "_eng1_1e110"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path does not enter falling state."
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": [
+        "_remove_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path does not remove actors."
+    },
+    "collision_transition": {
+      "rva": "0x1b370",
+      "symbols": [
+        "_eng1_native_code_target_001b370"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "domain": "Recording boundary; selected path uses fall value 2 and does not enter collision handling."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic actor and one slot row. All service hooks other than the animation recorder remain unreachable in this selected state."
+  },
+  "cases": [
+    {
+      "name": "fall-two-default",
+      "entry": "eng1.native_code_target_01b7f0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "writes": {
+        "slot0": [
+          [
+            36,
+            "u32",
+            2
+          ],
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            264,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "interpret_animation": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "fall-three-default",
+      "entry": "eng1.native_code_target_01b7f0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "writes": {
+        "slot0": [
+          [
+            36,
+            "u32",
+            3
+          ],
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            264,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "interpret_animation": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.native_code_target_01b7f0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "e6abc6fc1464b8cef418dd54a0c78ea2c66999f81351c9ba42344205a86a4d90",
+    "prototype": {
+      "id": "eng1.native_code_target_01b7f0",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/effect_handlers.c",
+      "symbol": "_eng1_native_code_target_01b7f0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x1b7f0",
+      "size": 432,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_native_code_target_01b7f0(NStype *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "NStype *",
+          "base_type": "NStype",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "NStype",
+            "size": 308,
+            "name": "actor",
+            "shape": {
+              "type": "NStype",
+              "declared_size": 308,
+              "accesses": [
+                {
+                  "offset": 264,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x9",
+                  "indexed": false
+                },
+                {
+                  "offset": 76,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x78",
+                  "indexed": false
+                },
+                {
+                  "offset": 48,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x7b",
+                  "indexed": false
+                },
+                {
+                  "offset": 168,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x96",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x9c",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x9e",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xa8",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xae",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xb7",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xba",
+                  "indexed": false
+                },
+                {
+                  "offset": 200,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xbd",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xcb",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xd1",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xd7",
+                  "indexed": false
+                },
+                {
+                  "offset": 112,
+                  "width": 2,
+                  "read": true,
+                  "write": true,
+                  "instruction": "0xdd",
+                  "indexed": false
+                },
+                {
+                  "offset": 114,
+                  "width": 2,
+                  "read": true,
+                  "write": true,
+                  "instruction": "0xe4",
+                  "indexed": false
+                },
+                {
+                  "offset": 116,
+                  "width": 2,
+                  "read": true,
+                  "write": true,
+                  "instruction": "0xe8",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xec",
+                  "indexed": false
+                },
+                {
+                  "offset": 168,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x116",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x11c",
+                  "indexed": false
+                },
+                {
+                  "offset": 168,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x129",
+                  "indexed": false
+                },
+                {
+                  "offset": 42,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x13f",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x143",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x159",
+                  "indexed": false
+                },
+                {
+                  "offset": 42,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x15c",
+                  "indexed": false
+                },
+                {
+                  "offset": 31,
+                  "width": 1,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x162",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x172",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 308,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "actor": [
+          {
+            "name": "Xpos",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Ypos",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Zpos",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Palette",
+            "offset": 28,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "SysPal",
+            "offset": 29,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "PALIndex",
+            "offset": 30,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "pFlag",
+            "offset": 31,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Container",
+            "offset": 32,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "StepRate2",
+            "offset": 33,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Dbase",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "SpecialFX",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Ambience",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Failure",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "ClipOffset",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "ShadowYoffs",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "NAStatus",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "Light",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "Type",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "Aspeed",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aindex",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Frame",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "SubFrame",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "CurMap",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "Scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "ScaleY",
+            "offset": 60,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "ScaleZ",
+            "offset": 62,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "LastFrame",
+            "offset": 64,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "LastSubFrame",
+            "offset": 66,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "LastDbase",
+            "offset": 68,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "VRAMindex",
+            "offset": 70,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "VRAMindexSub",
+            "offset": 72,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "FadeLevel",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "StepRate",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Class",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "pCtrl",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "Lvtr[0]",
+            "offset": 120,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Lvtr[1]",
+            "offset": 124,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Lvtr[2]",
+            "offset": 128,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Lvtr[3]",
+            "offset": 132,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "DefCol[0]",
+            "offset": 136,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "DefCol[1]",
+            "offset": 138,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "DefCol[2]",
+            "offset": 140,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "DefCol[3]",
+            "offset": 142,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "DefCol[4]",
+            "offset": 144,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "DefCol[5]",
+            "offset": 146,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Xdir",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Ydir",
+            "offset": 149,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Zdir",
+            "offset": 150,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Boomshanka",
+            "offset": 151,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Zmove",
+            "offset": 152,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Bumblesprout",
+            "offset": 154,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Old_Xpos",
+            "offset": 156,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Old_Ypos",
+            "offset": 160,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Old_Zpos",
+            "offset": 164,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "XvelActing",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "XmaxActing",
+            "offset": 172,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "XaccActing",
+            "offset": 176,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "XdecActing",
+            "offset": 180,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YvelActing",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YmaxActing",
+            "offset": 188,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YaccActing",
+            "offset": 192,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YdecActing",
+            "offset": 196,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "ZvelActing",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "ZmaxActing",
+            "offset": 204,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "ZaccActing",
+            "offset": 208,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "ZdecActing",
+            "offset": 212,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Xaim",
+            "offset": 216,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Yaim",
+            "offset": 220,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Zaim",
+            "offset": 224,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Immunity",
+            "offset": 236,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "WeaponLog",
+            "offset": 237,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "Strength",
+            "offset": 238,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Ptable",
+            "offset": 240,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Pindex",
+            "offset": 244,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Pspeed",
+            "offset": 248,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YvelReacting",
+            "offset": 252,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YmaxReacting",
+            "offset": 256,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "YaccReacting",
+            "offset": 260,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Special1",
+            "offset": 264,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Special2",
+            "offset": 268,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "Aux1Index",
+            "offset": 276,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aux1Count",
+            "offset": 278,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aux2Index",
+            "offset": 284,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aux2Count",
+            "offset": 286,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aux3Index",
+            "offset": 292,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "Aux3Count",
+            "offset": 294,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [],
+    "build": null,
+    "binding_provenance": [
+      {
+        "symbol": "_g_6f188",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_6f468",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_scene_cell_6f180",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_scene_cell_6efb8",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": false,
+      "reason": "fresh COFF unavailable"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "NStype",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 264,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x9",
+              "indexed": false
+            },
+            {
+              "offset": 76,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x78",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x7b",
+              "indexed": false
+            },
+            {
+              "offset": 168,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x96",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x9c",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x9e",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xa8",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xae",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xb7",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xba",
+              "indexed": false
+            },
+            {
+              "offset": 200,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xbd",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xcb",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xd1",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xd7",
+              "indexed": false
+            },
+            {
+              "offset": 112,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0xdd",
+              "indexed": false
+            },
+            {
+              "offset": 114,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0xe4",
+              "indexed": false
+            },
+            {
+              "offset": 116,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0xe8",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xec",
+              "indexed": false
+            },
+            {
+              "offset": 168,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x116",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x11c",
+              "indexed": false
+            },
+            {
+              "offset": 168,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x129",
+              "indexed": false
+            },
+            {
+              "offset": 42,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x13f",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x143",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x159",
+              "indexed": false
+            },
+            {
+              "offset": 42,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x15c",
+              "indexed": false
+            },
+            {
+              "offset": 31,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x162",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x172",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [
+        {
+          "key": [
+            "('arg', 0, 264)",
+            "0"
+          ],
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xf",
+              "indexed": true
+            }
+          ]
+        },
+        {
+          "key": [
+            "('arg', 0, 264)",
+            "0",
+            "'dynamic'"
+          ],
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xf",
+              "indexed": true
+            }
+          ]
+        }
+      ],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 0,
+    "generation_seconds": 0.3672419000067748,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

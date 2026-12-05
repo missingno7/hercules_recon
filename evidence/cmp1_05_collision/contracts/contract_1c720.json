@@ -1,0 +1,49 @@
+{
+  "scope": "Finite ENG1 0x1c720 base-offset update with an empty child list and null slot.effect. It reads placement row zero, writes the actor offset and clears slot.tracking, then returns before child animation and effect tracking.",
+  "bindings": {
+    "_g_scene_cell_6f444":"$offset_y_cell",
+    "_g_6f188":"$slot0",
+    "_g_scene_cell_6f448":"$offset_z_cell",
+    "_g_scene_cell_6f3f8":"$offset_x_cell",
+    "_g_57498":"$program_pointer_cell",
+    "_g_574d8":"$placement0",
+    "_g_57ab8":"$low_thresholds",
+    "_g_57ae8":"$high_thresholds",
+    "_g_578b8":"$radius_table",
+    "_g_5a848":"$sine_table",
+    "_g_55c28":"$angle_table",
+    "_g_configuration_dword_7139c":"$kind_callback_cell",
+    "_g_scene_cell_6efb8":"$active_count",
+    "_g_6f460":"$scene_sound_gate",
+    "_g_normal_actor_pool":"$normal_actor_pool_cell"
+  },
+  "regions": [
+    {"name":"offset_y_cell","rva":"0x6f444","size":4,"kind":"global","initial":{"hex":"00020000"},"writable":true},
+    {"name":"slot0","rva":"0x6f188","size":72,"kind":"global","initial":{"fill":0},"writable":true,"trace_writes":true},
+    {"name":"offset_z_cell","rva":"0x6f448","size":4,"kind":"global","initial":{"hex":"00030000"},"writable":true},
+    {"name":"offset_x_cell","rva":"0x6f3f8","size":4,"kind":"global","initial":{"hex":"00010000"},"writable":true},
+    {"name":"program_pointer_cell","rva":"0x57498","size":4,"kind":"global","initial":{"pe_rva":"0x57498"},"writable":true},
+    {"name":"placement0","rva":"0x574d8","size":84,"kind":"global","initial":{"pe_rva":"0x574d8"},"writable":true},
+    {"name":"low_thresholds","rva":"0x57ab8","size":2,"kind":"global","initial":{"pe_rva":"0x57ab8"},"writable":true},
+    {"name":"high_thresholds","rva":"0x57ae8","size":2,"kind":"global","initial":{"pe_rva":"0x57ae8"},"writable":true},
+    {"name":"radius_table","rva":"0x578b8","size":4,"kind":"global","initial":{"pe_rva":"0x578b8"},"writable":true},
+    {"name":"sine_table","rva":"0x5a848","size":2,"kind":"global","initial":{"pe_rva":"0x5a848"},"writable":true},
+    {"name":"angle_table","rva":"0x55c28","size":2,"kind":"global","initial":{"pe_rva":"0x55c28"},"writable":true},
+    {"name":"kind_callback_cell","rva":"0x7139c","size":4,"kind":"global","initial":{"pe_rva":"0x7139c"},"writable":true},
+    {"name":"active_count","rva":"0x6efb8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"scene_sound_gate","rva":"0x6f460","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"normal_actor_pool_cell","rva":"0x72860","size":4,"kind":"global","initial":{"pe_rva":"0x72860"},"writable":true},
+    {"name":"empty_child_list","va":"0x50020000","size":4,"kind":"buffer","initial":{"hex":"00000000"},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "spawn_kind": {"rva":"0x27db0","symbols":["_spawn_kind"],"args":["u32","u32","u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; an empty list and null effect prevent spawning."},
+    "wrap_delta": {"rva":"0x461a0","symbols":["_wrap_delta_461a0"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; null effect returns before angle tracking."},
+    "select_frame": {"rva":"0x292f0","symbols":["_select_frame"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; null effect returns before frame selection."},
+    "play_sound": {"rva":"0x6da0","symbols":["_play_sound"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; null effect returns before sound."},
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; the selected empty-list path makes no random draw."},
+    "tracking_test": {"rva":"0x1cf10","symbols":["_eng1_native_code_target_001cf10"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; null effect returns before tracking checks."},
+    "angle_from_points": {"rva":"0x1ce80","symbols":["_eng1_native_code_target_001ce80"],"args":["u32","u32","u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; null effect returns before angle calculation."}
+  },
+  "fixture_scaffolding": {"limit":"One synthetic actor, one zero-count child list, one 72-byte slot row and the original-backed placement/program/table prefixes. Empty-list and null-effect conditions keep all indexed child/angle paths unreachable."}
+}

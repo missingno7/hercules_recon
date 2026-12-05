@@ -1,0 +1,116 @@
+{
+  "scope": "Finite ENG1 0x1e600 no-hit, pre-landing update. The collision predicate is a recording hook with a zero response; landing effects, spawn callbacks and nonzero collision outcomes are excluded.",
+  "bindings": {
+    "_g_collision_context": "$collision_context_cell",
+    "_g_configuration_dword_7139c": "$configuration_callback_cell",
+    "_g_normal_actor_pool": "$normal_actor_pool_cell",
+    "_g_scene_cell_6f3d0": "$landing_flag"
+  },
+  "regions": [
+    {
+      "name": "collision_context_cell",
+      "rva": "0x7217c",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "00000950"},
+      "writable": true
+    },
+    {
+      "name": "configuration_callback_cell",
+      "rva": "0x7139c",
+      "size": 4,
+      "kind": "global",
+      "initial": {"pe_rva": "0x7139c"},
+      "writable": true
+    },
+    {
+      "name": "normal_actor_pool_cell",
+      "rva": "0x72860",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "00000150"},
+      "writable": true
+    },
+    {
+      "name": "landing_flag",
+      "rva": "0x6f3d0",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "00000000"},
+      "writable": true,
+      "trace_writes": true
+    }
+  ],
+  "objects": {
+    "0": {"type": "NStype", "size": 308, "name": "actor"}
+  },
+  "stubs": {
+    "collision_query": {
+      "rva": "0x2a710",
+      "symbols": ["_eng1_native_code_target_002a710"],
+      "args": ["u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; the two pointer arguments are observed and the finite response is zero. Collision-context semantics are not modeled."
+    },
+    "collision_effect": {
+      "rva": "0x266a0",
+      "symbols": ["_eng1_native_code_target_00266a0"],
+      "args": ["u32", "u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only for an unselected collision response; the fixture keeps collision_query at zero and never enters this path."
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": ["_random_limit"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Record-only default used only outside the selected pre-landing cases."
+    },
+    "spawn_kind": {
+      "rva": "0x27db0",
+      "symbols": ["_spawn_kind"],
+      "args": ["u32", "u32", "u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Record-only null spawn response for unselected landing paths."
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": ["_play_sound"],
+      "args": ["u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; sound effects are not modeled."
+    },
+    "palette_effect": {
+      "rva": "0x1b760",
+      "symbols": ["_eng1_native_code_target_001b760"],
+      "args": [],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Record-only zero response used to keep the selected no-hit path bounded."
+    },
+    "spawn_pickup": {
+      "rva": "0x131c0",
+      "symbols": ["_eng1_131c0"],
+      "args": ["u32", "u32", "u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only for an unselected palette-spawn path."
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "symbols": ["_remove_actor"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; actor reclamation behavior is outside the fixture."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic NStype actor plus original-address pointer cells at RVAs 0x7217c, 0x7139c, and 0x72860. Their pointees are outside the selected pre-landing paths."
+  }
+}

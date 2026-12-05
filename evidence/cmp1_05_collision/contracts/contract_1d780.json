@@ -1,0 +1,30 @@
+{
+  "scope": "Finite ENG1 0x1d780 positive Aux3Index short path: one decrement that reaches zero and one decrement that reaches one while slot.effect is nonnull, causing the native reset of Aux3Index to two and return.",
+  "bindings": {
+    "_g_6f188": "$slot0",
+    "_g_scene_cell_6f3e4": "$flash_started",
+    "_g_6f3d8": "$flash_count",
+    "_g_6ffbc": "$flash_gate",
+    "_g_57b18": "$flash_rows",
+    "_g_scene_cell_6f44c": "$scene_mode",
+    "_g_574d8": "$placement0",
+    "_g_configuration_dword_71370": "$configuration_callback_cell"
+  },
+  "regions": [
+    {"name":"slot0","rva":"0x6f188","size":72,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"flash_started","rva":"0x6f3e4","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"flash_count","rva":"0x6f3d8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"flash_gate","rva":"0x6ffbc","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"flash_rows","rva":"0x57b18","size":1,"kind":"global","initial":{"hex":"00"},"writable":true},
+    {"name":"scene_mode","rva":"0x6f44c","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"placement0","rva":"0x574d8","size":1,"kind":"global","initial":{"pe_rva":"0x574d8"},"writable":true},
+    {"name":"configuration_callback_cell","rva":"0x71370","size":4,"kind":"global","initial":{"pe_rva":"0x71370"},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "spawn_normal": {"rva":"0x271d0","symbols":["_spawn_normal"],"args":["u32","u32","u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected positive-index cases return before flash actor creation."},
+    "update_flash_rows": {"rva":"0x1d910","symbols":["_eng1_native_code_target_001d910"],"args":[],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected positive-index cases return before flash-row updates."},
+    "remove_actor": {"rva":"0x27260","symbols":["_remove_actor"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected positive-index cases return before actor removal."}
+  },
+  "fixture_scaffolding": {"limit":"One actor, one 72-byte slot row, and exact referenced global cells. The one-byte flash-row and placement bindings are address anchors only; their excluded branches are not modeled."}
+}

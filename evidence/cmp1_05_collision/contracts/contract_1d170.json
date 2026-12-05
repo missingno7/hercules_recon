@@ -1,0 +1,28 @@
+{
+  "scope": "Finite ENG1 0x1d170 scheduler short-circuit: g_6f3e8 is zero and g_56040 is zero, so the first scheduling path is skipped and the timer post-decrement is observed without entering target selection.",
+  "bindings": {
+    "_g_6f3e8": "$schedule_gate",
+    "_g_6f188": "$slot0",
+    "_eng1_sim_state_72110": "$simulation_state",
+    "_g_56040": "$spawn_gate",
+    "_g_scene_cell_6efb8": "$active_count",
+    "_g_normal_actor_pool": "$normal_actor_pool_cell",
+    "_g_574d8": "$placement0"
+  },
+  "regions": [
+    {"name":"schedule_gate","rva":"0x6f3e8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"slot0","rva":"0x6f188","size":72,"kind":"global","initial":{"fill":0},"writable":true,"trace_writes":true},
+    {"name":"simulation_state","rva":"0x72110","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"spawn_gate","rva":"0x56040","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"active_count","rva":"0x6efb8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"normal_actor_pool_cell","rva":"0x72860","size":4,"kind":"global","initial":{"pe_rva":"0x72860"},"writable":true},
+    {"name":"placement0","rva":"0x574d8","size":84,"kind":"global","initial":{"pe_rva":"0x574d8"},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "target_test": {"rva":"0x1cf10","symbols":["_eng1_native_code_target_001cf10"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; the selected false guards do not call this helper."},
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; the selected false guards do not call RNG."},
+    "program_select": {"rva":"0x1d070","symbols":["_eng1_native_code_target_001d070"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; the selected false guards do not select a program."}
+  },
+  "fixture_scaffolding": {"limit":"One actor, one 72-byte slot row, and exact referenced global cells. The placement row and actor-pool cell are original-backed but not dereferenced in the selected path."}
+}

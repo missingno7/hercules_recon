@@ -1,0 +1,76 @@
+{
+  "scope": "Finite ENG1 0x1ea90 ascending transition with ScaleY disabled. Covers a below-target increment and a threshold landing when the global transition count begins at one; the count therefore does not enter the flash-spawn branch.",
+  "bindings": {
+    "_g_scene_cell_6f3d0": "$landing_flag",
+    "_g_scene_cell_6f454": "$transition_count",
+    "_g_configuration_dword_71370": "$configuration_callback_cell"
+  },
+  "regions": [
+    {
+      "name": "landing_flag",
+      "rva": "0x6f3d0",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "00000000"},
+      "writable": true,
+      "trace_writes": true
+    },
+    {
+      "name": "transition_count",
+      "rva": "0x6f454",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "01000000"},
+      "writable": true,
+      "trace_writes": true
+    },
+    {
+      "name": "configuration_callback_cell",
+      "rva": "0x71370",
+      "size": 4,
+      "kind": "global",
+      "initial": {"pe_rva": "0x71370"},
+      "writable": true
+    }
+  ],
+  "objects": {
+    "0": {"type": "NStype", "size": 308, "name": "actor"}
+  },
+  "stubs": {
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": ["_play_sound"],
+      "args": ["u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; sound effects are not modeled."
+    },
+    "evict_normal_actor": {
+      "rva": "0x1c660",
+      "symbols": ["_eng1_native_code_target_001c660"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; the selected cases do not enter the first-transition branch that calls this helper."
+    },
+    "spawn_normal": {
+      "rva": "0x271d0",
+      "symbols": ["_spawn_normal"],
+      "args": ["u32", "u32", "u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Record-only null spawn response for branches excluded from the selected cases."
+    },
+    "RemoveFxIdLinks": {
+      "rva": "0x7f8e",
+      "symbols": ["_RemoveFxIdLinks_7f8e"],
+      "args": ["u32", "u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only for the excluded first-transition flash setup branch."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic NStype actor and the two exact scalar global cells. The configuration callback cell is original-backed and is not dereferenced because the spawn recorder returns null."
+  }
+}

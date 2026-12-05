@@ -1,0 +1,17 @@
+{
+  "scope": "Finite ENG1 0x1dd50 non-event animation-tail paths for positive Aspeed values. These avoid Atable/Aux1Ptr stream dereferences and state-global accesses except bound addresses needed by unselected event paths.",
+  "bindings": {
+    "_g_6f440": "$program_index",
+    "_g_6f188": "$slot0"
+  },
+  "regions": [
+    {"name":"program_index","rva":"0x6f440","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"slot0","rva":"0x6f188","size":72,"kind":"global","initial":{"fill":0},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "advance_frame": {"rva":"0x29270","symbols":["_advance_frame"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; positive Aspeed cases do not advance frames."},
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; positive Aspeed cases do not randomize event durations."}
+  },
+  "fixture_scaffolding": {"limit":"One actor and one slot row. Event records, Atable, Aux1Ptr and their capacities are deliberately outside the positive-Aspeed domain."}
+}

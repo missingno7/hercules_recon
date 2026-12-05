@@ -1,0 +1,24 @@
+{
+  "scope": "Finite ENG1 0x1bce0 zero-child-list interpolation/age path, with matching bounded setup for 0x1bf40. The child list count is zero; child capacities and angle callbacks are outside the domain.",
+  "bindings": {
+    "_g_6f3f4": "$animation_root_cell",
+    "_g_562d8": "$color_table",
+    "_g_562b8": "$wave_table",
+    "_g_scene_cell_6f454": "$active_count"
+  },
+  "regions": [
+    {"name":"animation_root","va":"0x50010000","size":308,"kind":"buffer","initial":{"fill":0},"writable":true},
+    {"name":"animation_root_cell","rva":"0x6f3f4","size":4,"kind":"global","initial":{"hex":"00000150"},"writable":true},
+    {"name":"color_table","rva":"0x562d8","size":36,"kind":"global","initial":{"pe_rva":"0x562d8"},"writable":true},
+    {"name":"wave_table","rva":"0x562b8","size":1,"kind":"global","initial":{"pe_rva":"0x562b8"},"writable":true},
+    {"name":"active_count","rva":"0x6f454","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"empty_child_list","va":"0x50020000","size":4,"kind":"buffer","initial":{"hex":"00000000"},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "rounded_sine_angle": {"rva":"0x2bec0","symbols":["_rounded_sine_angle"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; an empty child list prevents angle calls."},
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; selected ages avoid the terminal random branch."},
+    "remove_actor": {"rva":"0x27260","symbols":["_remove_actor"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary only; active_count is zero in both cases."}
+  },
+  "fixture_scaffolding": {"limit":"The animation root is one 308-byte synthetic actor, tables are original-address prefixes, and the child-list prefix contains a zero count. No table owner or list capacity is inferred."}
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "cmp1.compiler_calls.v1",
+  "total": 79,
+  "breakdown": [
+    {
+      "tool": "scripts/funcdiff.py",
+      "calls": 1,
+      "detail": "One fresh VC5 compile for the 15 effect_handlers rows."
+    },
+    {
+      "work": "The other 13 fixture groups",
+      "calls": 42,
+      "detail": "26 calls for final VC5+modern-MSVC pairs; 16 additional calls from retries: 1e600 +6, 1ea90 +2, 1b7f0 +4, 1c720 +4."
+    },
+    {
+      "work": "001b370 fixture construction",
+      "calls": 36,
+      "detail": "12 calls across six paired attempts, 22 modern-MSVC-only setup probes, and 2 calls for the final passing pair."
+    }
+  ],
+  "001b370_attempts": [
+    {"mode": "both", "calls": 2, "outcome": "Initial generated fixture: modern binding missing for eng1_sim_state_72110."},
+    {"mode": "both", "calls": 2, "outcome": "Bounded cases restored from the VC5 receipt: modern binding missing for spawn_normal."},
+    {"mode": "both", "calls": 2, "outcome": "Added spawn_normal hook: modern binding missing for g_6f188."},
+    {"mode": "both", "calls": 2, "outcome": "Added slot anchor: modern binding missing for g_configuration_dword_71370."},
+    {"mode": "both", "calls": 2, "outcome": "Added configuration anchor: modern binding missing for g_scene_cell_6efb8."},
+    {"mode": "both", "calls": 2, "outcome": "Added scene-cell anchor: modern binding missing for g_eng1_setup_dword_72014."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Missing boss_threshold_72184 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Source-address globals anchored: cross-contribution reference to 001d5f0."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Mapped the unit's 64 recovery rows; a recording stub overlapped two mapped functions."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Removed same-unit stubs: missing remove_actor binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added remove_actor boundary: missing memset runtime binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added memset runtime contract: missing select_frame binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added select_frame boundary: missing create_command binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added create_command boundary: missing advance_frame binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added advance_frame boundary: missing eng1_interpret_animation_triples binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added animation boundary: missing title_08cd0 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added title helper boundary: missing spawn_actor_with_owner binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added spawn-owner boundary: missing 002b130 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added actor-group boundary: missing title_17ad0 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added title actor boundary: missing collision_context data anchor."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added collision-context anchor: missing attach_actor binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added attach_actor boundary: missing release_actor binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added release_actor boundary: missing rounded_sine_angle binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added rounded-angle boundary: missing spawn_kind binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added spawn_kind boundary: missing wrap_delta_461a0 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added wrap-delta boundary: missing 002a710 binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "Added spatial-predicate boundary: missing RemoveFxIdLinks_7f8e binding."},
+    {"mode": "modern-msvc", "calls": 1, "outcome": "All three modern-MSVC guard cases passed."},
+    {"mode": "both", "calls": 2, "outcome": "Final VC5+modern-MSVC pair passed all six compiler/case comparisons."}
+  ]
+}

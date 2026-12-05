@@ -1,0 +1,19 @@
+{
+  "scope": "Finite ENG1 0x1e9d0 position/scale transition cases: one active update, the post-decrement scale threshold, and the Y landing threshold. release_actor is a recorder only.",
+  "objects": {
+    "0": {"type": "NStype", "size": 308, "name": "actor"}
+  },
+  "stubs": {
+    "release_actor": {
+      "rva": "0x27e20",
+      "symbols": ["_release_actor"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; actor reclamation behavior is outside the fixture."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic NStype actor. Only direct fields read/written by 0x1e9d0 and the release_actor call boundary are covered."
+  }
+}

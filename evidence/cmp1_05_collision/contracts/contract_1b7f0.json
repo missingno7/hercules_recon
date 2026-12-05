@@ -1,0 +1,21 @@
+{
+  "scope": "Finite ENG1 0x1b7f0 no-action dispatch path. eng1_interpret_animation_triples is a zero-return recorder, and fall is outside cases 0/1 so no collision or fall update occurs.",
+  "bindings": {"_g_6f188":"$slot0","_g_6f468":"$scene_sound_gate","_g_scene_cell_6f180":"$scene_count","_g_scene_cell_6efb8":"$scene_remaining"},
+  "regions": [
+    {"name":"slot0","rva":"0x6f188","size":72,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"scene_sound_gate","rva":"0x6f468","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"scene_count","rva":"0x6f180","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true},
+    {"name":"scene_remaining","rva":"0x6efb8","size":4,"kind":"global","initial":{"hex":"00000000"},"writable":true}
+  ],
+  "objects": {"0":{"type":"NStype","size":308,"name":"actor"}},
+  "stubs": {
+    "interpret_animation": {"rva":"0x28aa0","symbols":["_eng1_interpret_animation_triples"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Finite recorder returns zero, so source and original skip state-transition cases."},
+    "random_limit": {"rva":"0x2c460","symbols":["_random_limit"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path makes no random call."},
+    "select_frame": {"rva":"0x292f0","symbols":["_select_frame"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path does not select a frame."},
+    "play_sound": {"rva":"0x6da0","symbols":["_play_sound"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path makes no sound call."},
+    "scene_tick": {"rva":"0x1e110","symbols":["_eng1_1e110"],"args":[],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path does not enter falling state."},
+    "remove_actor": {"rva":"0x27260","symbols":["_remove_actor"],"args":["u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path does not remove actors."},
+    "collision_transition": {"rva":"0x1b370","symbols":["_eng1_native_code_target_001b370"],"args":["u32","u32"],"pop":0,"default":{"eax":0},"domain":"Recording boundary; selected path uses fall value 2 and does not enter collision handling."}
+  },
+  "fixture_scaffolding": {"limit":"One synthetic actor and one slot row. All service hooks other than the animation recorder remain unreachable in this selected state."}
+}

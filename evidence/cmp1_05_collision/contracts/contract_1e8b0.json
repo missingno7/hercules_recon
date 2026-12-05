@@ -1,0 +1,33 @@
+{
+  "scope": "Finite ENG1 0x1e8b0 update cases: countdown parity and the frame threshold around 0x3e. The release_actor call is recorded without asserting its implementation.",
+  "bindings": {
+    "_g_scene_countdown_6f45c": "$timer"
+  },
+  "regions": [
+    {
+      "name": "timer",
+      "rva": "0x6f45c",
+      "size": 4,
+      "kind": "global",
+      "initial": {"hex": "01000000"},
+      "writable": true,
+      "trace_writes": true
+    }
+  ],
+  "objects": {
+    "0": {"type": "NStype", "size": 308, "name": "actor"}
+  },
+  "stubs": {
+    "release_actor": {
+      "rva": "0x27e20",
+      "symbols": ["_release_actor"],
+      "args": ["u32"],
+      "pop": 0,
+      "default": {"eax": 0},
+      "domain": "Recording boundary only; the hook records actor pointer and call-boundary memory without asserting release_actor behavior."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "One synthetic NStype actor prefix; timer is a single fixture cell. Only accesses in 0x1e8b0 and its release_actor boundary are claimed."
+  }
+}
