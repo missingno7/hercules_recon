@@ -1,0 +1,3370 @@
+{
+  "schema": 1,
+  "family": "px21_eng1_actor_contact_spawns_040c10",
+  "scope": "Finite dual-compiler comparison of the ENG1:040c10 caller over 20 explicit cases: state zero, contact result zero, and accepted contact with 4/5/6 spawns for positive and high-bit state values across signed coordinate boundaries. Hooks record ordered contact, RNG, dispatch, and spawn arguments plus actor memory at each call boundary. Hook effects are excluded; their response queues are fixed per case.",
+  "functions": [
+    "eng1.native_code_target_040c10"
+  ],
+  "regions": [
+    {
+      "name": "object_0_0",
+      "va": "0x50000000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "hex": "c73ab0d98445afb9ed6e30eeb8a4296841edc7c63d2e16c46b0a66b455843976ec1b7d699b675ce3fc4eba00522d00fa55f5bf053f85fa01c8c16155c9bb35333b94754e1d8f3809a5d93ebda2915f510bc277e9b4699b17efa74e87e0a17de3308d1a334263c24835d36e47171fd5bce202c3806fe4de145160dc0161412a303746ebb8b17c52cb54a8d14b7fcbcd7047b5d0ed6dc9059d3b6ad7dfb067e27fbd838c0d5229dd36c156230b4b07628cce7aa20c4f3ba18285c0bab8ea27bc0ab5a9b8d7c03f1165a76edb3b66541ac69ef16622c05ec6fc7c3412e02e72233d262bd57404dc1a9f7abf48aedda94bc35d6c37a04a4b616bd93e7ac087920cd0c594176ceaa1da5ca1b0c38f7953dde0404387dd4fc01cbe69756b1ef14ec353773761e339d513b46875cf275ca727fcab3643ac"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ],
+        [
+          96,
+          "u32",
+          0
+        ],
+        [
+          100,
+          "u32",
+          0
+        ],
+        [
+          268,
+          "u32",
+          0
+        ],
+        [
+          288,
+          "u32",
+          0
+        ],
+        [
+          300,
+          "u32",
+          0
+        ],
+        [
+          304,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "damped_contact_motion": {
+      "rva": "0x2bc50",
+      "symbols": [
+        "_damped_contact_motion"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "dispatch_engine_2c470": {
+      "rva": "0x2c470",
+      "symbols": [
+        "_dispatch_engine_2c470"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "spawn_at_group_300c0": {
+      "rva": "0x300c0",
+      "symbols": [
+        "_spawn_at_group_300c0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "default": {},
+      "observe": [],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "recording_hooks": {
+      "damped_contact_motion": {
+        "rva": "0x2bc50",
+        "symbols": [
+          "_damped_contact_motion"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "default": {
+          "eax": 0
+        },
+        "domain": "Opaque contact service. Test the caller with supplied EAX 0/1 responses; any callee memory effects are excluded."
+      },
+      "random_limit": {
+        "rva": "0x2c460",
+        "symbols": [
+          "_random_limit"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "default": {
+          "eax": 0
+        },
+        "domain": "Opaque RNG service. Test exact call argument/order with deterministic finite return queues; RNG implementation is excluded."
+      },
+      "dispatch_engine_2c470": {
+        "rva": "0x2c470",
+        "symbols": [
+          "_dispatch_engine_2c470"
+        ],
+        "args": [],
+        "pop": 0,
+        "default": {
+          "eax": 0
+        },
+        "domain": "Opaque engine-dispatch service. Test the caller with deterministic finite EAX queues; dispatch behavior is excluded."
+      },
+      "spawn_at_group_300c0": {
+        "rva": "0x300c0",
+        "symbols": [
+          "_spawn_at_group_300c0"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "default": {},
+        "domain": "Opaque spawn boundary. Record ordered coordinate/kind arguments and actor memory; spawn/allocation behavior is excluded."
+      }
+    },
+    "case_domain": "State 0,1,0x8000; contact EAX 0/1; random_limit(6) responses 0/1/2; three explicit x/y/z triples; dispatch response sequence covers low/high masked values."
+  },
+  "cases": [
+    {
+      "name": "state-zero-no-contact",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            0
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-rejected",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-0-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-0-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-0-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-1-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-1-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-1-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-2-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-2-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-0001-count-2-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            1
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-0-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-0-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-0-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-1-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-1-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-1-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 1
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-2-zero",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-2-signed-edges",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483647
+          ],
+          [
+            4,
+            "u32",
+            2147483648
+          ],
+          [
+            8,
+            "u32",
+            4294967295
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "contact-state-8000-count-2-mixed",
+      "entry": "eng1.native_code_target_040c10",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            42,
+            "u16",
+            32768
+          ],
+          [
+            52,
+            "u16",
+            65535
+          ],
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            305419896
+          ]
+        ]
+      },
+      "responses": {
+        "damped_contact_motion": [
+          {
+            "eax": 1
+          }
+        ],
+        "random_limit": [
+          {
+            "eax": 2
+          }
+        ],
+        "dispatch_engine_2c470": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 2048
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4096
+          },
+          {
+            "eax": 7936
+          },
+          {
+            "eax": 1792
+          },
+          {
+            "eax": 6400
+          },
+          {
+            "eax": 7680
+          },
+          {
+            "eax": 256
+          },
+          {
+            "eax": 3840
+          },
+          {
+            "eax": 4352
+          }
+        ],
+        "spawn_at_group_300c0": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.native_code_target_040c10",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+    "prototype": {
+      "id": "eng1.native_code_target_040c10",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/actor_handlers_high.c",
+      "symbol": "_eng1_native_code_target_040c10",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x40c10",
+      "size": 128,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_native_code_target_040c10(Actor *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "shape": {
+              "type": "Actor",
+              "declared_size": 308,
+              "accesses": [
+                {
+                  "offset": 42,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x5",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x2d",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x3d",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x50",
+                  "indexed": false
+                },
+                {
+                  "offset": 52,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x6e",
+                  "indexed": false
+                },
+                {
+                  "offset": 42,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x74",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 308,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 308,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 33,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_22",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "status",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_26[0]",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_26[1]",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_26[2]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_26[3]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_2c",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "kind",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "frame_tick",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "frame",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "sprite",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_36",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "profile",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_3c",
+            "offset": 60,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_4a",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "timer",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "record_offset",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_68[0]",
+            "offset": 104,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[1]",
+            "offset": 105,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[2]",
+            "offset": 106,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[3]",
+            "offset": 107,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[4]",
+            "offset": 108,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[5]",
+            "offset": 109,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[6]",
+            "offset": 110,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_68[7]",
+            "offset": 111,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "speed",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "step",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_74",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_88",
+            "offset": 136,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_8a",
+            "offset": 138,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_8c[0]",
+            "offset": 140,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[1]",
+            "offset": 141,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[2]",
+            "offset": 142,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[3]",
+            "offset": 143,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[4]",
+            "offset": 144,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[5]",
+            "offset": 145,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[6]",
+            "offset": 146,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_8c[7]",
+            "offset": 147,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_94",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_95",
+            "offset": 149,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_96",
+            "offset": 150,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_97",
+            "offset": 151,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_98",
+            "offset": 152,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_9a",
+            "offset": 154,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "saved_x",
+            "offset": 156,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_y",
+            "offset": 160,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "saved_z",
+            "offset": 164,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_a8",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_ac",
+            "offset": 172,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_b0",
+            "offset": 176,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_b4",
+            "offset": 180,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_b8",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_bc",
+            "offset": 188,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_c0",
+            "offset": 192,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_c4",
+            "offset": 196,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_c8",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_cc",
+            "offset": 204,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_d0",
+            "offset": 208,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_d4",
+            "offset": 212,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_d8",
+            "offset": 216,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_dc",
+            "offset": 220,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_e0",
+            "offset": 224,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "int"
+            }
+          },
+          {
+            "name": "unknown_e4[0]",
+            "offset": 228,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[1]",
+            "offset": 229,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[2]",
+            "offset": 230,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[3]",
+            "offset": 231,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[4]",
+            "offset": 232,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[5]",
+            "offset": 233,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[6]",
+            "offset": 234,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_e4[7]",
+            "offset": 235,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "invuln",
+            "offset": 236,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_ed",
+            "offset": 237,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "hits",
+            "offset": 238,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "return_state",
+            "offset": 264,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_110[0]",
+            "offset": 272,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_110[1]",
+            "offset": 273,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_110[2]",
+            "offset": 274,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_110[3]",
+            "offset": 275,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "anim_id",
+            "offset": 276,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_124[0]",
+            "offset": 292,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[1]",
+            "offset": 293,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[2]",
+            "offset": 294,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[3]",
+            "offset": 295,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[4]",
+            "offset": 296,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[5]",
+            "offset": 297,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[6]",
+            "offset": 298,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_124[7]",
+            "offset": 299,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_damped_contact_motion",
+        "offset": 14,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 28,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_dispatch_engine_2c470",
+        "offset": 51,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_dispatch_engine_2c470",
+        "offset": 69,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_spawn_at_group_300c0",
+        "offset": 101,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/actor_handlers_high.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\work\\cmp1-21\\build\\692add031279a8a5.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.11961729999165982,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4b",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_control_state.h": "98a60b9fa15d9e5ae7955c4971068bc3f1f346b820eba384e23e0d444f5ddcf9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "actor_handlers_high.c\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1047) : warning C4028: formal parameter 1 different from declaration\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1047) : warning C4028: formal parameter 2 different from declaration\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1054) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1055) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1061) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1066) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1076) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1093) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1098) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1104) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1107) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1107) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1147) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1148) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1155) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1166) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1176) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1191) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1196) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1202) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1206) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1232) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1237) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1242) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1244) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1252) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1257) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1273) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1274) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1278) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1289) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1315) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1328) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1336) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1373) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1380) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1398) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1403) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1455) : warning C4133: 'function' : incompatible types - from 'struct HighActor *' to 'struct Actor *'\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(458) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(484) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1373) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1398) : warning C4761: integral size mismatch in argument; conversion supplied\r\nD:\\Prog\\hercules_recon\\work\\campaign_s\\px21\\wt\\src\\eng1\\actor_handlers_high.c(1552) : warning C4761: integral size mismatch in argument; conversion supplied\r\n",
+      "stderr": "",
+      "object_sha256": "fcbd19282ca6b7fdaf260bb3b45496194f93cc88282533cffeb746e9d83589eb",
+      "object_path": "work\\cmp1-21\\build\\692add031279a8a5.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 110,
+      "udt_layouts": 14,
+      "type_stream_sha256": "1c83bc6a817e2c92e7c1a9de4b5b67f0433143310ff783f4c87e3d8e067ff772"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 308,
+          "accesses": [
+            {
+              "offset": 42,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x5",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2d",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x3d",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x50",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x6e",
+              "indexed": false
+            },
+            {
+              "offset": 42,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x74",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 308,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.5547507000155747,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "Original ENG1 0x40c10 extent; native call targets 0x2bc50, 0x2c460, 0x2c470 and 0x300c0 as read from original instructions; source eng1_native_code_target_040c10."
+    ]
+  }
+}

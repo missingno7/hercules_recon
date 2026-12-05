@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "packet": "cmp1-21",
+  "base_head": "c53c6670b0a1ae119eee884d86395b3fed4b1cd3",
+  "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+  "original_eng1_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "owned_source_sha256": {
+    "src/eng1/actor_handlers_high.c": "acb9f08d8e29e7afc0592405fc747b82c454246c725cd06e33c07cd29a45ab4"
+  },
+  "observations": [
+    {
+      "id": "ENG1:083d8",
+      "rva": "0x83d8",
+      "evidence": "Eight original bytes are CC; entry decode yields only INT3 padding and the reference database reports zero direct callers. No recovery row or selected source provider exists.",
+      "disposition": "PROVISIONAL; source_unit_proposal.json records the ownership question without inventing code or a TU."
+    },
+    {
+      "id": "ENG1:418a0",
+      "rva": "0x418a0",
+      "evidence": "Current source selection is src/eng1/actor_handlers_high.c. The bounded packet listing shows zero direct callers and two non-call references. Prior own1 classes.json already records UNSUPPORTED because the recovery row is absent.",
+      "disposition": "Skip under Wave X; the exact recovery-ID blocker is unchanged."
+    },
+    {
+      "id": "ENG1:41a50",
+      "rva": "0x41a50",
+      "evidence": "Current source selection is src/eng1/actor_handlers_high.c; configured extent is 128 bytes. The bounded packet listing shows two non-call references and no direct callers. There is no exact recovery row.",
+      "disposition": "PROVISIONAL; shared fixture_gen.py and differential.py require an exact recovery ID, and no existing lane runner covers this source-only identity."
+    },
+    {
+      "id": "ENG1:43440",
+      "rva": "0x43440",
+      "evidence": "Current source selection is src/eng1/actor_handlers_high.c; config marks it known_incomplete. Existing config evidence says hit response 0x30290 is unaccepted and grid_query_20d30 plus grid data are owned by ov1-3. No exact recovery row exists.",
+      "disposition": "PROVISIONAL; retain current implementation and incomplete behavior pending original-backed providers, a bounded domain, and an exact recovery identity."
+    },
+    {
+      "id": "ENG1:447c0",
+      "rva": "0x447c0",
+      "evidence": "Current source selection is src/eng1/actor_handlers_high.c; config marks it known_incomplete. Prior own1 classes.json already records UNSUPPORTED because the recovery row is absent.",
+      "disposition": "Skip under Wave X; the exact recovery-ID blocker is unchanged."
+    },
+    {
+      "id": "ENG3:0a700",
+      "rva": "0xa700",
+      "evidence": "Prior own3_eng3_interfaces/classes.json records UNSUPPORTED because the selected provider has no exact recovery row; its generic runner requires that identity.",
+      "disposition": "Skip under Wave X; no blocker change found."
+    }
+  ],
+  "source_changes": [],
+  "protected_bytes": "No source edits were made. All accepted instructions and contributions remain untouched."
+}
