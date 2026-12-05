@@ -1,4 +1,5 @@
 #include "asset_archive.h"
+#include "archive_positions_view.h"
 
 #include <SDL3/SDL.h>
 #include <stdio.h>
@@ -18,7 +19,8 @@ typedef struct ArchiveRow {
 static SDL_IOStream *archive;
 static ArchiveRow directory[archive_directory_rows];
 static size_t directory_count;
-extern int g_archive_logical_positions[archive_directory_rows];
+typedef char archive_positions_rows[
+    sizeof(g_archive_logical_positions) == sizeof(int) * archive_directory_rows ? 1 : -1];
 
 extern char *__cdecl archive_normalize_name(const char *input);
 extern int __cdecl name_hash(const char *name);

@@ -108,6 +108,20 @@ foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
     list(APPEND host_compat_sources "${compat}")
 endforeach()
 
+# archive_positions.c still declares the position array as a separate extern;
+# its storage is a member of the complete archive allocation. Compile the same
+# member-build form (scripts/member_storage.py) without editing the source.
+set(archive_positions_original "${HERCULES_ROOT}/src/pc/archive_positions.c")
+set(archive_positions_owner "${HERCULES_ROOT}/src/pc/archive_array_prefixes.c")
+set(archive_positions_view "${CMAKE_CURRENT_BINARY_DIR}/compat/archive_positions.c")
+add_custom_command(OUTPUT "${archive_positions_view}"
+    COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py"
+        "${archive_positions_original}" "${archive_positions_owner}"
+        _g_archive_array_state_5177d0 "${archive_positions_view}"
+    DEPENDS "${archive_positions_original}" "${archive_positions_owner}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py" "${HERCULES_ROOT}/scripts/member_storage.py"
+    VERBATIM)
+
 set(raster_original "${HERCULES_ROOT}/src/pc/host_raster_0c2e0.c")
 set(raster_view "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.c")
 add_custom_command(OUTPUT "${raster_view}"
@@ -144,7 +158,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/archive_storage.c"
     "${HERCULES_ROOT}/src/pc/archive_scratch_storage.c"
     "${HERCULES_ROOT}/src/pc/archive_array_prefixes.c"
-    "${HERCULES_ROOT}/src/pc/archive_positions.c"
+    "${archive_positions_view}"
     "${HERCULES_ROOT}/src/pc/virtual_file.c"
     "${HERCULES_ROOT}/src/pc/public_file_handles.c"
     "${HERCULES_ROOT}/src/pc/host_file_prepare.c"
