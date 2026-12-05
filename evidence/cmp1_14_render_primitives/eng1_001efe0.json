@@ -1,0 +1,531 @@
+{
+  "schema": 1,
+  "family": "cmp1_14_eng1_001efe0",
+  "scope": "Four screen-window edge cases cover the strict skip boundaries and inclusive active endpoints, with synthetic actor/frame/packet backing and recorded projection boundaries.",
+  "functions": [
+    "eng1.native_code_target_001efe0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50001000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "packet",
+      "va": "0x50002000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame",
+      "va": "0x50003000",
+      "size": 256,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_x",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x70ca0"
+    },
+    {
+      "name": "actor_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000250"
+      },
+      "writes": [],
+      "rva": "0x734e0"
+    },
+    {
+      "name": "packet_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000350"
+      },
+      "writes": [],
+      "rva": "0x73484"
+    },
+    {
+      "name": "frame_id",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "3412"
+      },
+      "writes": [],
+      "rva": "0x73480"
+    },
+    {
+      "name": "base_color",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "44332211"
+      },
+      "writes": [],
+      "rva": "0x70cf4"
+    },
+    {
+      "name": "frame_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000450"
+      },
+      "writes": [],
+      "rva": "0x71ec4"
+    }
+  ],
+  "bindings": {
+    "_g_camera_x_70ca0": "$camera_x",
+    "_g_alternate_actor_pool": "$actor_cell",
+    "_g_frame_global_73484": "$packet_cell",
+    "_g_frame_global_73480": "$frame_id",
+    "_g_frame_global_70cf4": "$base_color",
+    "_g_dispatch_frame_current_71ec4": "$frame_cell"
+  },
+  "stubs": {
+    "eng1_32300": {
+      "rva": "0x32300",
+      "symbols": [
+        "_eng1_32300"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "actor",
+        "packet",
+        "frame",
+        "camera_x",
+        "actor_cell",
+        "packet_cell",
+        "frame_id",
+        "base_color",
+        "frame_cell"
+      ],
+      "recording_observe_all": true
+    },
+    "title_0c810": {
+      "rva": "0x2c760",
+      "symbols": [
+        "_title_0c810"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0,
+        "writes": [
+          [
+            {
+              "arg": 0
+            },
+            0,
+            "u16",
+            200
+          ],
+          [
+            {
+              "arg": 0
+            },
+            2,
+            "u16",
+            123
+          ]
+        ]
+      },
+      "observe": [
+        "actor",
+        "packet",
+        "frame",
+        "camera_x",
+        "actor_cell",
+        "packet_cell",
+        "frame_id",
+        "base_color",
+        "frame_cell"
+      ],
+      "recording_observe_all": true
+    }
+  },
+  "cases": [
+    {
+      "name": "below-window",
+      "entry": "eng1.native_code_target_001efe0",
+      "args": [
+        959
+      ],
+      "writes": {
+        "camera_x": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor_cell": [
+          [
+            0,
+            "u32",
+            1342181376
+          ]
+        ],
+        "packet_cell": [
+          [
+            0,
+            "u32",
+            1342185472
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342189568
+          ]
+        ],
+        "frame_id": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            287454020
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "window-start",
+      "entry": "eng1.native_code_target_001efe0",
+      "args": [
+        960
+      ],
+      "writes": {
+        "camera_x": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor_cell": [
+          [
+            0,
+            "u32",
+            1342181376
+          ]
+        ],
+        "packet_cell": [
+          [
+            0,
+            "u32",
+            1342185472
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342189568
+          ]
+        ],
+        "frame_id": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            287454020
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "window-end",
+      "entry": "eng1.native_code_target_001efe0",
+      "args": [
+        3008
+      ],
+      "writes": {
+        "camera_x": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor_cell": [
+          [
+            0,
+            "u32",
+            1342181376
+          ]
+        ],
+        "packet_cell": [
+          [
+            0,
+            "u32",
+            1342185472
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342189568
+          ]
+        ],
+        "frame_id": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            287454020
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "above-window",
+      "entry": "eng1.native_code_target_001efe0",
+      "args": [
+        3009
+      ],
+      "writes": {
+        "camera_x": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "actor_cell": [
+          [
+            0,
+            "u32",
+            1342181376
+          ]
+        ],
+        "packet_cell": [
+          [
+            0,
+            "u32",
+            1342185472
+          ]
+        ],
+        "frame_cell": [
+          [
+            0,
+            "u32",
+            1342189568
+          ]
+        ],
+        "frame_id": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "base_color": [
+          [
+            0,
+            "u32",
+            287454020
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "camera_x",
+        "rva": "0x70ca0",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_camera_x_70ca0"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "actor_cell",
+        "rva": "0x734e0",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_alternate_actor_pool"
+        ],
+        "initial": {
+          "hex": "00000250"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "packet_cell",
+        "rva": "0x73484",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_73484"
+        ],
+        "initial": {
+          "hex": "00000350"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "frame_id",
+        "rva": "0x73480",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_73480"
+        ],
+        "initial": {
+          "hex": "3412"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "base_color",
+        "rva": "0x70cf4",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_70cf4"
+        ],
+        "initial": {
+          "hex": "44332211"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "frame_cell",
+        "rva": "0x71ec4",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_dispatch_frame_current_71ec4"
+        ],
+        "initial": {
+          "hex": "00000450"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      }
+    ],
+    "recording_hooks": {
+      "eng1_32300": {
+        "rva": "0x32300",
+        "symbols": [
+          "_eng1_32300"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original projection boundary at RVA 0x32300; actor pointer recorded, callee excluded.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0
+        }
+      },
+      "title_0c810": {
+        "rva": "0x2c760",
+        "symbols": [
+          "_title_0c810"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original projection boundary at RVA 0x2c760; writes finite screen coordinates through its stack output pointer.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0,
+          "writes": [
+            [
+              {
+                "arg": 0
+              },
+              0,
+              "u16",
+              200
+            ],
+            [
+              {
+                "arg": 0
+              },
+              2,
+              "u16",
+              123
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

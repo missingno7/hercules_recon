@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "family": "cmp1_14_eng1_01ebf0",
+  "scope": "Five finite states exercise inactive, sentinel, forced-selection, negative-selection and rare-sound paths, recording RNG/sound order and using fixture-only pipeline/context backing.",
+  "functions": [
+    "eng1.native_code_target_01ebf0"
+  ],
+  "regions": [
+    {
+      "name": "actor",
+      "va": "0x50000000",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "context",
+      "va": "0x50003000",
+      "size": 60,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "transition_state",
+      "size": 32,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x6f4a8"
+    },
+    {
+      "name": "engine_interface",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "0000000000300050"
+      },
+      "writes": [],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "actor_pipeline",
+      "size": 2240,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x71440"
+    },
+    {
+      "name": "color_rows",
+      "size": 60,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b"
+      },
+      "writes": [],
+      "rva": "0x58a20"
+    }
+  ],
+  "bindings": {
+    "_g_eng1_color_transition_state_6f4a8": "$transition_state",
+    "_g_engine_interface": "$engine_interface",
+    "_g_actor_pipeline_storage_71440": "$actor_pipeline",
+    "_g_eng1_color_list_rows_58a20": "$color_rows"
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "observe": [
+        "actor",
+        "context",
+        "transition_state",
+        "engine_interface",
+        "actor_pipeline",
+        "color_rows"
+      ],
+      "recording_observe_all": true
+    },
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "actor",
+        "context",
+        "transition_state",
+        "engine_interface",
+        "actor_pipeline",
+        "color_rows"
+      ],
+      "recording_observe_all": true
+    }
+  },
+  "cases": [
+    {
+      "name": "inactive-selection-random-sound",
+      "entry": "eng1.native_code_target_01ebf0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            4294967295
+          ],
+          [
+            20,
+            "u32",
+            0
+          ],
+          [
+            24,
+            "u32",
+            6
+          ]
+        ],
+        "actor": [
+          [
+            50,
+            "u16",
+            0
+          ]
+        ],
+        "context": [
+          [
+            56,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 10
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "sentinel-selection-audio-and-decrement",
+      "entry": "eng1.native_code_target_01ebf0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            20,
+            "u32",
+            2
+          ],
+          [
+            24,
+            "u32",
+            6
+          ]
+        ],
+        "actor": [
+          [
+            50,
+            "u16",
+            -69
+          ]
+        ],
+        "context": [
+          [
+            56,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "normal-selection-force-color-and-sound",
+      "entry": "eng1.native_code_target_01ebf0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            20,
+            "u32",
+            3
+          ],
+          [
+            24,
+            "u32",
+            6
+          ]
+        ],
+        "actor": [
+          [
+            50,
+            "u16",
+            3
+          ]
+        ],
+        "context": [
+          [
+            56,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 1
+          },
+          {
+            "eax": 7
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "negative-selection-does-not-append",
+      "entry": "eng1.native_code_target_01ebf0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            20,
+            "u32",
+            4
+          ],
+          [
+            24,
+            "u32",
+            6
+          ]
+        ],
+        "actor": [
+          [
+            50,
+            "u16",
+            -2
+          ]
+        ],
+        "context": [
+          [
+            56,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 10
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "normal-selection-rare-sound-and-decrement",
+      "entry": "eng1.native_code_target_01ebf0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            20,
+            "u32",
+            5
+          ],
+          [
+            24,
+            "u32",
+            6
+          ]
+        ],
+        "actor": [
+          [
+            50,
+            "u16",
+            5
+          ]
+        ],
+        "context": [
+          [
+            56,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 1
+          },
+          {
+            "eax": 10
+          }
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "transition_state",
+        "rva": "0x6f4a8",
+        "type": "u32",
+        "count": 8,
+        "symbols": [
+          "_g_eng1_color_transition_state_6f4a8"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "engine_interface",
+        "rva": "0x70f20",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "hex": "0000000000300050"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "actor_pipeline",
+        "rva": "0x71440",
+        "type": "u32",
+        "count": 560,
+        "symbols": [
+          "_g_actor_pipeline_storage_71440"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "color_rows",
+        "rva": "0x58a20",
+        "type": "u8",
+        "count": 60,
+        "symbols": [
+          "_g_eng1_color_list_rows_58a20"
+        ],
+        "initial": {
+          "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b"
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      }
+    ],
+    "recording_hooks": {
+      "random_limit": {
+        "rva": "0x2c460",
+        "symbols": [
+          "_random_limit"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original random service boundary at RVA 0x2c460; finite scripted return values only.",
+        "observe_sha256": true
+      },
+      "play_sound": {
+        "rva": "0x6da0",
+        "symbols": [
+          "_play_sound"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Sound dispatch is an observed external boundary; payload is recorded, implementation excluded.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0
+        }
+      }
+    }
+  }
+}

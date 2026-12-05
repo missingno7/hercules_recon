@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "package": "work/cmp1-14/package/package.json",
+  "base": {
+    "head": "c53c6670b0a1ae119eee884d86395b3fed4b1cd3",
+    "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90"
+  },
+  "source": {
+    "path": "src/eng1/render_unit_30010.cpp",
+    "before_sha256": "8b5dce2b16f835a57af13d1a5ec58e0e5094d9498fa745be20b40806c892eecf",
+    "candidate_sha256": "c9fe3536746565dd7c10263513e112e3f5f1bf5ee4f18c959696a48feb3f02f2"
+  },
+  "FUNCTION_MATCH_RELOCATED": {
+    "count": 13,
+    "ids": [
+      "eng1.30050",
+      "eng1.30380",
+      "eng1.30430",
+      "eng1.30d00",
+      "eng1.310e0",
+      "eng1.320d0",
+      "eng1.32a30",
+      "eng1.32aa0",
+      "eng1.dispatch_local_30010",
+      "eng1.extent_producer_30e40",
+      "eng1.profile_extent_31ec0",
+      "eng1.spawn_actor_with_owner",
+      "eng3.shared_23860"
+    ],
+    "vc5_repin": "PASS",
+    "all_accepted_rows_preserved": 1592,
+    "repin_statistics": {
+      "compiler_calls": 263,
+      "exact_comparisons_reused": 1301,
+      "exact_comparisons_run": 289
+    },
+    "refreshed_proof_pins": [
+      "proof.source_sha256",
+      "proof.context_sha256[src/eng1/render_unit_30010.cpp]"
+    ]
+  },
+  "CODEGEN_SIMILAR": {
+    "count": 4,
+    "rows": [
+      {
+        "id": "eng1.30290",
+        "rva": "0x30290",
+        "masked_sha256": "50bea99c1e5b57964e04cd8fda23e4112e4007f4473ac950a654f6b1a56ec1d5",
+        "link_symbols_sha256": "0f293ed5b149c81ed0493570c40b682468b5e86c4d5a88b9564cc7b55bd14c10"
+      },
+      {
+        "id": "eng1.304f0",
+        "rva": "0x304f0",
+        "masked_sha256": "fcf8db1b1eefda35aecbddf9761ab0647e93372dde368aa843e294fd881d5b5b",
+        "link_symbols_sha256": "bda324403cb3dd900e321db953e37155ce3bbc43d9f8350e4d7c8b26909a2443"
+      },
+      {
+        "id": "eng1.313e0",
+        "rva": "0x313e0",
+        "masked_sha256": "01fc407c002999f4ff7c297dd4ce3dd296cc3f910dbd1bf25042a28a147716a3",
+        "link_symbols_sha256": "b89a68aeb25a83f0a75c088a93bdd148186ca56c1141819b33ae3d5292d623af"
+      },
+      {
+        "id": "eng1.32920",
+        "rva": "0x32920",
+        "masked_sha256": "2bac429114870995786d0b7c03b4035ab6f8efcc0e576ab19e377389aefac6f9",
+        "link_symbols_sha256": "b32c31e0faed85b670dacf078bd4b67b852e0189ed3f556ec6c5cbb85bfb2a53"
+      }
+    ],
+    "vc5_stage": "PASS",
+    "masked_peers_gate": "PASS: 4 rows verified, 0 failures",
+    "refreshed_proof_pins": [
+      "proof.source_sha256"
+    ],
+    "unchanged_fields": [
+      "proof.masked_sha256",
+      "link_symbols",
+      "evidence"
+    ]
+  },
+  "package_gates": {
+    "pkglib_preflight": "PASS",
+    "strict_before": "PASS: 1592 rows, 263 compiler calls",
+    "repin": "PASS: 1592 accepted rows preserved",
+    "restage_01": "PASS: 4 CODEGEN_SIMILAR rows; 34 pinned co-defined functions",
+    "masked_peers": "PASS: 4 rows, 0 failures",
+    "strict_checkpoint": "PASS",
+    "linked_verify": "PASS: 43 LINKED_MATCH rows, 0 failures; 43 provenance drifts reported",
+    "consistency": "PASS: all modules reported consistency grades",
+    "working_pins": "INTERRUPTED: operator stopped the >5-minute batch command at this gate; final working-pin receipt unavailable"
+  },
+  "first_blocker": "working_pins was interrupted at the lane command time limit; the dry-run rollback was also interrupted. The scratch checkout was manually restored and verified clean at the base head and recovery hash."
+}

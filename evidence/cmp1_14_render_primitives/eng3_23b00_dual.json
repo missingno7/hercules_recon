@@ -1,0 +1,2560 @@
+{
+  "schema": 1,
+  "kind": "dual_compiler_bounded_function_differential",
+  "selector": "eng3.eng3_23b00",
+  "compilers": {
+    "vc5": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "eng3_eng3_23b00",
+      "selector": "eng3.eng3_23b00",
+      "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "e782ab49469a26ecc08f585852645dcca8c69adc",
+        "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+        "fixture_sha256": "58cb1399cf5e75a136cb839200a673658e2c9b07cf95e2b5601107fbf9b56450",
+        "harness_sha256": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+        "target": "assets/pc/HERCULES/ENG3.DLL",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "toolchain": "msvc5_rtm",
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/eng3/render_unit_22f00.cpp": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "src/title/title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "toolchain/include/stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\eng3_23b00_finite.json": "58cb1399cf5e75a136cb839200a673658e2c9b07cf95e2b5601107fbf9b56450",
+          "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\differential.py": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\title\\title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/eng3/render_unit_22f00.cpp",
+          "compiled_source": "src/eng3/render_unit_22f00.cpp",
+          "source_sha256": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "compiler": "vc5",
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp"
+          ],
+          "flags": [
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3"
+          ],
+          "object_sha256": "e882313b2656698d74bf9e960e9eb5c2b7d473ff2456dd42736410134f92bbe4"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "eng3.eng3_23b00",
+          "status": "RECONSTRUCTED",
+          "rva": "0x23b00",
+          "size": 480,
+          "source": "src/eng3/render_unit_22f00.cpp",
+          "symbol": "_eng3_23b00",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "5d09cc011117039e906c961101dcefb41aaa6841f4c18c81492f42ee7fe53ea0",
+          "candidate_va": 1879048192,
+          "candidate_size": 480,
+          "candidate_sha256": "1aa7c32a5c38c3086789bfc05c215372896d00ebd2dfe742f049dcfda50b637a"
+        }
+      ],
+      "regions": {
+        "object_0_0": {
+          "va": 1342177280,
+          "size": 292,
+          "kind": "buffer",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "3453f578e4f10a1cafd84b6500620ae42aeb9b31d700b3b9c3ef5498062a25d4",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "layers": {
+          "va": 268699252,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lanes": {
+          "va": 268699268,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lane_rows": {
+          "va": 268699396,
+          "size": 2,
+          "kind": "global",
+          "initial": {
+            "hex": "0000"
+          },
+          "initial_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lane_columns": {
+          "va": 268699460,
+          "size": 2,
+          "kind": "global",
+          "initial": {
+            "hex": "0000"
+          },
+          "initial_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "cell_flags": {
+          "va": 268699260,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "shades": {
+          "va": 268699256,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "ambient": {
+          "va": 268699188,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "colour": {
+          "va": 268699184,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "33221100"
+          },
+          "initial_sha256": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "colors": {
+          "va": 268702816,
+          "size": 2048,
+          "kind": "global",
+          "initial": {
+            "hex": "2a5852cdeae1eeea827c60bdfb6f6ec52e2ce59ac5b2c0dd58ad5bc4bf6d87161ec8da5e6423dfd491b44ee3afe667b0e3b41ed45b9c6f4b33d11704a65109d504996bbebf36d0767dd86bcb929c895b1b4c3dd35a32e8d2a1eca8f7d86a76875e1ac9255266d7b2a5f03d85919d29733e34e36f4ea0074f35ae8f3ba68fa1ef2b84b513a6486212663164525fd83a0ecb6dbd2ae4a7bea9d833648d4c876b6d8b55254ae8e6a4f80b1dbc6ca4284b6e4b4f34ea45f3cb2324887ec6a6f010f23f3720e326236fb67adaa09ef32a2bbf8d6861ae932934eaeced82b55bd146b7e5ec381238847f8713d71670cfc6bb75967dc041ab918189dd975a8137c3a7f14e5d3ca2e627f9dd6934c1c7e66e32ef7bcb144d577ed7e8681623b5abf7012e38c87b6be3ca6f662022c7b5d739208deee3f0353a1ded9215112250e457cf3c978e0cc9390a32c9c517c5188b3ed99bdb51233a6613e50612c7c58e4623a1c7914c771a9593f388802f104af32f911ec027b3cbaec1cbd8a1cad39a39e02cab901af13e84c375da12bc96baa19d8665aa1b0f76b07b6f9fe4d4c469ee79de57d0ab73f28aa24417fd35874c96528c123966149af25b0d2fd8734e435ce35fb72af2e34724d8e19f5c3be3126abcb451d7e248c02f411034c6fa578dd1a5220628520fa60219e1783ee8de4841de643086081670939dd2aa40ddb1afaf9b5c7768f02e3726d28c4dfe71cb5adabda74ebc093c732eefbfef6734439f8caa4d13ef22bc2c030a77209ddf91add405bb1cc671a732b7552548d94e441559a9daa21d6b4c5793e700ebbb2a17f74eceab8883b06801cb5a3e054a5ae31523a9fdc839ec65a4d669c413d2f6ab8c2a34c202643d1ba72b250dd65097c0b2284b168852db160408d06dab0efd8162cc758087f5efcfd1eeb8bd55cbce13d5fee503097af9f7e37ca6d3a8fcff215545f574867d7c459c4f5417dc78a24e360f573320ed355b34abeba9acded12cc1f09b4fa8a5ff453190ef3ad8cff85ebb4b00d3f94d6d6bbf7e22b46c987d2a85d8953b8e76a81445f98d22bac35772dae5bbbc6edfdb65dc2ee803f5f160b5cfecb8d56369bbd5e6fe7ae4861942d598f03a3b89e689e76f319d2749fd1c90769bd09a9962df33daab66ef651748e79f92bf9b48895255d77a3a57c87ba592129428bda2e1cfa612255acc4f29a9bdcecdd588411939ad1e4fb166e065b4a52b569b00ce1216d28c1e9a3ca88ab235c5130ce71a33c2bcca2a6315cf6417bb733fe14b60dcc78eac529e013d38cc7f7e0118cc64fab6e06f4823831cbe1c42e21869abdca2b3551ff3f88846d20e1ad4899b803e4a289e22fe5f7ff926bcb10295d8a17979ebed91ca4e8648168ce5855c492c4e041afcefcf9ecd49d102030fbb4abbe4e893817092bedaaaa53872fb0c99c01d71a27dbbaf0e0ce2dddad5129ba89c6518bce03969f2ccb7f9c8fe6f5310f8d63b6d2fa4b909ed828671437c0848f91942bfee4b3600d5eec12af1d57361fea0366147e3ef432390bd6d45539730147de42b199e2ba96445b1e53bd190a20f94eef71ce0d0cc33530a587e502a1dfa86f8bdc751e64dea48c3367cb323b13b246fcd82826d656ca90c00686e21e0928db6e7b01040380d453f0fcac62f1a0cf380b16b53c89b46819b39d78799d48bf71ea2e581f8d08aa340095e841e4242dad74b59adbe380e76b3508067dc36f8bea1025a68ecfc8d0878776646c41f807c5030a9e6478787be742d9a80eb51fe2186b4d35d0bf12f67bffbf952c218c1c4031285a77287028ec6a39b32777bc445616fa030ecdaa86bfa7811078f5a02c6c09e9d8232fa5d1c64e64ff9ffaf34ef851355624df19c7bc50c34f5dab47c451416a54856c7ad7e306a0f33553332174dd394be908285851fe3c7aef5b20145afeea8eb6ee5c29bd7d73e7e5db5fa222b96abc114c4f86aad60f13a49c6acf625d032f2f421749379f41c85035522159061dcf28004665305bc350f783784088845089bf30ecf8605c3ea9d12ca2383e7961e901fee2678ffe545260a7e83813cdeb48357d4e446784a09306905850583a776143013250230d6c7b3aba2999d70e8844a892996b965a6ac0ae0a44715a0736f914f9c95d03647dd1bafe4b94d9b4d318f985161505d16d7af679165fd5f879c9f1f85be8f595495dba508cc16040559dbba7b99c36aff4aa5e7cd17f74ddca3abb7a9597ab7551177916fe55e9eb6e33c868ff2a958bdfc9f68f8c8fec29b3d62030b5394d31f892eac5e36a6abc2827d72437abf7b5c7ed0e4f41c7a0538a9a4630838ac0434ce27780c0c0b88aa488ed2a2ed0a7b92e3d38805f0720aa1256f130705f0ff62e60b1b1322820af65dec6f5c05e0be57c48429028a8752370db83dba692d1bd78de67aeb26e8e75f2728dc88e491a22ada5123c5db73116c48ea04a28a3e715d3e7129c47905f30368b9d260c645879b5cc18c09007b9a32f957da6259a6e820237285866b528c775e11f6271bb2d825b0d988dd320d987d160a23c1e7c9eb1dc3c24d20ab10e07451cfe68daff27668961e49cf22ea290eb0e625afddf121d7e4e716f7b98c74c06dbed52a79d893558b791e6116b73361e6d2846cd05b8ab57cf87c14ba237f4de3d3cf524dd66a92f4a49628e7156445ca4062a3d41627bf20f8881b733e1342450242a9b724132207252281951ae6aa4e56e2e43d64c72472fb44a7495a77a7020b17fb16782f0f346e9c3f5485cfd20ed9f0c517ed6dd32f1841ff91982016ef54c6f650029ad9937badae300bce860309118366d03112a17648655f57f8a2d940c0973b46477ffdff2e36c76b3beeed962828fcb0c3cc15032e4523df"
+          },
+          "initial_sha256": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {
+        "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+        "data_providers": [
+          {
+            "name": "layers",
+            "rva": "0x40674",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_layers_40674"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lanes",
+            "rva": "0x40684",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lanes_40684"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lane_rows",
+            "rva": "0x40704",
+            "type": "u16",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lane_rows_40704"
+            ],
+            "initial": {
+              "hex": "0000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lane_columns",
+            "rva": "0x40744",
+            "type": "u16",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lane_columns_40744"
+            ],
+            "initial": {
+              "hex": "0000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "cell_flags",
+            "rva": "0x4067c",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_cell_flags_4067c"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "shades",
+            "rva": "0x40678",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_shades_40678"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "ambient",
+            "rva": "0x40634",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_ambient_40634"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "colour",
+            "rva": "0x40630",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_colour_40630"
+            ],
+            "initial": {
+              "hex": "33221100"
+            },
+            "domain": "Synthetic addressed prefix, read for mode-zero color result; no production owner/capacity claim."
+          },
+          {
+            "name": "colors",
+            "rva": "0x41460",
+            "type": "u32",
+            "count": 512,
+            "symbols": [
+              "_g_eng3_colors_41460"
+            ],
+            "initial": {
+              "seed": 91
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          }
+        ]
+      },
+      "bindings": {
+        "_g_eng3_layers_40674": 268699252,
+        "_g_eng3_lanes_40684": 268699268,
+        "_g_eng3_lane_rows_40704": 268699396,
+        "_g_eng3_lane_columns_40744": 268699460,
+        "_g_eng3_cell_flags_4067c": 268699260,
+        "_g_eng3_shades_40678": 268699256,
+        "_g_eng3_ambient_40634": 268699188,
+        "_g_eng3_colour_40630": 268699184,
+        "_g_eng3_colors_41460": 268702816
+      },
+      "stubs": {},
+      "trace_helpers": {},
+      "constants": {
+        "object_0_0": 1342177280,
+        "layers": 268699252,
+        "lanes": 268699268,
+        "lane_rows": 268699396,
+        "lane_columns": 268699460,
+        "cell_flags": 268699260,
+        "shades": 268699256,
+        "ambient": 268699188,
+        "colour": 268699184,
+        "colors": 268702816
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 5,
+      "passed": 5,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "base-colour-neutral-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-neutral-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  128
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  1122867
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "1f7dda20ff2b2826a1c32fd124df45abbcc0571c43b84183e104df0ea5a94d07",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 739320371
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 739320371
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-tagged-neutral-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-tagged-neutral-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  4
+                ],
+                [
+                  74,
+                  "u16",
+                  128
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  1122867
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "c7a692bab0f81391ddceea3c80883c996dfc4f6984c2a9f5e7d5880c0eed4451",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 772874803
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 772874803
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-half-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-half-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  64
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  16679167
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "b14826aaa1cd3dad8f69b6ee48b7d4957d692d1736bc2957487d631374c1d932",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "02d5067db6f13e15941cdec9c05203c06094964bdf5aee1827267826de541cfb",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 746537087
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 746537087
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-zero-factor-tagged",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-zero-factor-tagged",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  4
+                ],
+                [
+                  74,
+                  "u16",
+                  0
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  7754802
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "82984f93ae06e826541dce63c41ab63c616867dbfb1fec4e94dd061cec3b267e",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "e5b252581b99d99f2e43ed62e46bcc1699285f4b8f6c9c0baf877c5b0e3b60c4",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 771751936
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 771751936
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-factor-over-one",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-factor-over-one",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  256
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  2064639
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "633403e33bbcca4dbd313e4b199f9d7f3403445fe80ef147de5c546502af23ee",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "16fbe8f73e503fb598a6928fe66384d1d28fcab0626617e0d0e6b334274acbc1",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 742260990
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 742260990
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp"
+          ]
+        }
+      ]
+    },
+    "modern-msvc": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "eng3_eng3_23b00",
+      "selector": "eng3.eng3_23b00",
+      "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "e782ab49469a26ecc08f585852645dcca8c69adc",
+        "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+        "fixture_sha256": "58cb1399cf5e75a136cb839200a673658e2c9b07cf95e2b5601107fbf9b56450",
+        "harness_sha256": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+        "target": "assets/pc/HERCULES/ENG3.DLL",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "toolchain": {
+          "kind": "modern-msvc-x86",
+          "version": "19.44.35225.0",
+          "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+          "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "tools_sha256": {
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+          },
+          "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+        },
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/eng3/render_unit_22f00.cpp": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "src/title/title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\eng3_23b00_finite.json": "58cb1399cf5e75a136cb839200a673658e2c9b07cf95e2b5601107fbf9b56450",
+          "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\scripts\\differential.py": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\title\\title_engine.h": "460a1ed9004806155171691926cff2a92fbd98c4ff098db9d8d874a04e3512e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\stddef.h": "3f1f7eeefad270928749c89a2a2094ccc3f38829b1d8c197f6ce7483ead2284c",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime.h": "a2fe9117dc2640e243f91fa94e1d05fc35083218c2a67a446db9e34cece779b5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\sal.h": "cda06459ca38681800ce5e98703c66534c74a803aa652bd4bc2b3407dd45ed46",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\concurrencysal.h": "1ea9a2e32a6ff298ad7904610cc71028caa9b172399a579ca90a120d1b1aec12",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vadefs.h": "200b49c2efd26bc7a92e9dfa3b847cc612b237dff5c7291d9f901d39b4a5e52e"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/eng3/render_unit_22f00.cpp",
+          "compiled_source": "src/eng3/render_unit_22f00.cpp",
+          "source_sha256": "79cc5cdc7eca93dc6180252ce3e74270394d049f16d67aeceb215538d1e896c4",
+          "compiler": "modern-msvc",
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp"
+          ],
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.obj"
+          ],
+          "object_sha256": "68c8f0078b44bfa1c8647751a13a07469ca23b53e6a5fbbdb4ac6e6339ee24fa"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "eng3.eng3_23b00",
+          "status": "RECONSTRUCTED",
+          "rva": "0x23b00",
+          "size": 480,
+          "source": "src/eng3/render_unit_22f00.cpp",
+          "symbol": "_eng3_23b00",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "5d09cc011117039e906c961101dcefb41aaa6841f4c18c81492f42ee7fe53ea0",
+          "candidate_va": 1879048192,
+          "candidate_size": 393,
+          "candidate_sha256": "727e79daba8dcfa2b5697ae7402aaeb0d682c201242a205209ed024b7731b6dd"
+        }
+      ],
+      "regions": {
+        "object_0_0": {
+          "va": 1342177280,
+          "size": 292,
+          "kind": "buffer",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "3453f578e4f10a1cafd84b6500620ae42aeb9b31d700b3b9c3ef5498062a25d4",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "layers": {
+          "va": 268699252,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lanes": {
+          "va": 268699268,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lane_rows": {
+          "va": 268699396,
+          "size": 2,
+          "kind": "global",
+          "initial": {
+            "hex": "0000"
+          },
+          "initial_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "lane_columns": {
+          "va": 268699460,
+          "size": 2,
+          "kind": "global",
+          "initial": {
+            "hex": "0000"
+          },
+          "initial_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "cell_flags": {
+          "va": 268699260,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "shades": {
+          "va": 268699256,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "ambient": {
+          "va": 268699188,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "00000000"
+          },
+          "initial_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "colour": {
+          "va": 268699184,
+          "size": 4,
+          "kind": "global",
+          "initial": {
+            "hex": "33221100"
+          },
+          "initial_sha256": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "colors": {
+          "va": 268702816,
+          "size": 2048,
+          "kind": "global",
+          "initial": {
+            "hex": "2a5852cdeae1eeea827c60bdfb6f6ec52e2ce59ac5b2c0dd58ad5bc4bf6d87161ec8da5e6423dfd491b44ee3afe667b0e3b41ed45b9c6f4b33d11704a65109d504996bbebf36d0767dd86bcb929c895b1b4c3dd35a32e8d2a1eca8f7d86a76875e1ac9255266d7b2a5f03d85919d29733e34e36f4ea0074f35ae8f3ba68fa1ef2b84b513a6486212663164525fd83a0ecb6dbd2ae4a7bea9d833648d4c876b6d8b55254ae8e6a4f80b1dbc6ca4284b6e4b4f34ea45f3cb2324887ec6a6f010f23f3720e326236fb67adaa09ef32a2bbf8d6861ae932934eaeced82b55bd146b7e5ec381238847f8713d71670cfc6bb75967dc041ab918189dd975a8137c3a7f14e5d3ca2e627f9dd6934c1c7e66e32ef7bcb144d577ed7e8681623b5abf7012e38c87b6be3ca6f662022c7b5d739208deee3f0353a1ded9215112250e457cf3c978e0cc9390a32c9c517c5188b3ed99bdb51233a6613e50612c7c58e4623a1c7914c771a9593f388802f104af32f911ec027b3cbaec1cbd8a1cad39a39e02cab901af13e84c375da12bc96baa19d8665aa1b0f76b07b6f9fe4d4c469ee79de57d0ab73f28aa24417fd35874c96528c123966149af25b0d2fd8734e435ce35fb72af2e34724d8e19f5c3be3126abcb451d7e248c02f411034c6fa578dd1a5220628520fa60219e1783ee8de4841de643086081670939dd2aa40ddb1afaf9b5c7768f02e3726d28c4dfe71cb5adabda74ebc093c732eefbfef6734439f8caa4d13ef22bc2c030a77209ddf91add405bb1cc671a732b7552548d94e441559a9daa21d6b4c5793e700ebbb2a17f74eceab8883b06801cb5a3e054a5ae31523a9fdc839ec65a4d669c413d2f6ab8c2a34c202643d1ba72b250dd65097c0b2284b168852db160408d06dab0efd8162cc758087f5efcfd1eeb8bd55cbce13d5fee503097af9f7e37ca6d3a8fcff215545f574867d7c459c4f5417dc78a24e360f573320ed355b34abeba9acded12cc1f09b4fa8a5ff453190ef3ad8cff85ebb4b00d3f94d6d6bbf7e22b46c987d2a85d8953b8e76a81445f98d22bac35772dae5bbbc6edfdb65dc2ee803f5f160b5cfecb8d56369bbd5e6fe7ae4861942d598f03a3b89e689e76f319d2749fd1c90769bd09a9962df33daab66ef651748e79f92bf9b48895255d77a3a57c87ba592129428bda2e1cfa612255acc4f29a9bdcecdd588411939ad1e4fb166e065b4a52b569b00ce1216d28c1e9a3ca88ab235c5130ce71a33c2bcca2a6315cf6417bb733fe14b60dcc78eac529e013d38cc7f7e0118cc64fab6e06f4823831cbe1c42e21869abdca2b3551ff3f88846d20e1ad4899b803e4a289e22fe5f7ff926bcb10295d8a17979ebed91ca4e8648168ce5855c492c4e041afcefcf9ecd49d102030fbb4abbe4e893817092bedaaaa53872fb0c99c01d71a27dbbaf0e0ce2dddad5129ba89c6518bce03969f2ccb7f9c8fe6f5310f8d63b6d2fa4b909ed828671437c0848f91942bfee4b3600d5eec12af1d57361fea0366147e3ef432390bd6d45539730147de42b199e2ba96445b1e53bd190a20f94eef71ce0d0cc33530a587e502a1dfa86f8bdc751e64dea48c3367cb323b13b246fcd82826d656ca90c00686e21e0928db6e7b01040380d453f0fcac62f1a0cf380b16b53c89b46819b39d78799d48bf71ea2e581f8d08aa340095e841e4242dad74b59adbe380e76b3508067dc36f8bea1025a68ecfc8d0878776646c41f807c5030a9e6478787be742d9a80eb51fe2186b4d35d0bf12f67bffbf952c218c1c4031285a77287028ec6a39b32777bc445616fa030ecdaa86bfa7811078f5a02c6c09e9d8232fa5d1c64e64ff9ffaf34ef851355624df19c7bc50c34f5dab47c451416a54856c7ad7e306a0f33553332174dd394be908285851fe3c7aef5b20145afeea8eb6ee5c29bd7d73e7e5db5fa222b96abc114c4f86aad60f13a49c6acf625d032f2f421749379f41c85035522159061dcf28004665305bc350f783784088845089bf30ecf8605c3ea9d12ca2383e7961e901fee2678ffe545260a7e83813cdeb48357d4e446784a09306905850583a776143013250230d6c7b3aba2999d70e8844a892996b965a6ac0ae0a44715a0736f914f9c95d03647dd1bafe4b94d9b4d318f985161505d16d7af679165fd5f879c9f1f85be8f595495dba508cc16040559dbba7b99c36aff4aa5e7cd17f74ddca3abb7a9597ab7551177916fe55e9eb6e33c868ff2a958bdfc9f68f8c8fec29b3d62030b5394d31f892eac5e36a6abc2827d72437abf7b5c7ed0e4f41c7a0538a9a4630838ac0434ce27780c0c0b88aa488ed2a2ed0a7b92e3d38805f0720aa1256f130705f0ff62e60b1b1322820af65dec6f5c05e0be57c48429028a8752370db83dba692d1bd78de67aeb26e8e75f2728dc88e491a22ada5123c5db73116c48ea04a28a3e715d3e7129c47905f30368b9d260c645879b5cc18c09007b9a32f957da6259a6e820237285866b528c775e11f6271bb2d825b0d988dd320d987d160a23c1e7c9eb1dc3c24d20ab10e07451cfe68daff27668961e49cf22ea290eb0e625afddf121d7e4e716f7b98c74c06dbed52a79d893558b791e6116b73361e6d2846cd05b8ab57cf87c14ba237f4de3d3cf524dd66a92f4a49628e7156445ca4062a3d41627bf20f8881b733e1342450242a9b724132207252281951ae6aa4e56e2e43d64c72472fb44a7495a77a7020b17fb16782f0f346e9c3f5485cfd20ed9f0c517ed6dd32f1841ff91982016ef54c6f650029ad9937badae300bce860309118366d03112a17648655f57f8a2d940c0973b46477ffdff2e36c76b3beeed962828fcb0c3cc15032e4523df"
+          },
+          "initial_sha256": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {
+        "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+        "data_providers": [
+          {
+            "name": "layers",
+            "rva": "0x40674",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_layers_40674"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lanes",
+            "rva": "0x40684",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lanes_40684"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lane_rows",
+            "rva": "0x40704",
+            "type": "u16",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lane_rows_40704"
+            ],
+            "initial": {
+              "hex": "0000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "lane_columns",
+            "rva": "0x40744",
+            "type": "u16",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_lane_columns_40744"
+            ],
+            "initial": {
+              "hex": "0000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "cell_flags",
+            "rva": "0x4067c",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_cell_flags_4067c"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "shades",
+            "rva": "0x40678",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_shades_40678"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "ambient",
+            "rva": "0x40634",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_ambient_40634"
+            ],
+            "initial": {
+              "hex": "00000000"
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          },
+          {
+            "name": "colour",
+            "rva": "0x40630",
+            "type": "u32",
+            "count": 1,
+            "symbols": [
+              "_g_eng3_colour_40630"
+            ],
+            "initial": {
+              "hex": "33221100"
+            },
+            "domain": "Synthetic addressed prefix, read for mode-zero color result; no production owner/capacity claim."
+          },
+          {
+            "name": "colors",
+            "rva": "0x41460",
+            "type": "u32",
+            "count": 512,
+            "symbols": [
+              "_g_eng3_colors_41460"
+            ],
+            "initial": {
+              "seed": 91
+            },
+            "domain": "Synthetic addressed prefix, not read in the selected mode-zero cases; binding only; no production owner/capacity claim."
+          }
+        ]
+      },
+      "bindings": {
+        "_g_eng3_layers_40674": 268699252,
+        "_g_eng3_lanes_40684": 268699268,
+        "_g_eng3_lane_rows_40704": 268699396,
+        "_g_eng3_lane_columns_40744": 268699460,
+        "_g_eng3_cell_flags_4067c": 268699260,
+        "_g_eng3_shades_40678": 268699256,
+        "_g_eng3_ambient_40634": 268699188,
+        "_g_eng3_colour_40630": 268699184,
+        "_g_eng3_colors_41460": 268702816
+      },
+      "stubs": {},
+      "trace_helpers": {},
+      "constants": {
+        "object_0_0": 1342177280,
+        "layers": 268699252,
+        "lanes": 268699268,
+        "lane_rows": 268699396,
+        "lane_columns": 268699460,
+        "cell_flags": 268699260,
+        "shades": 268699256,
+        "ambient": 268699188,
+        "colour": 268699184,
+        "colors": 268702816
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 5,
+      "passed": 5,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "base-colour-neutral-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-neutral-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  128
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  1122867
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "1f7dda20ff2b2826a1c32fd124df45abbcc0571c43b84183e104df0ea5a94d07",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 739320371
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 739320371
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-tagged-neutral-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-tagged-neutral-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  4
+                ],
+                [
+                  74,
+                  "u16",
+                  128
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  1122867
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "c7a692bab0f81391ddceea3c80883c996dfc4f6984c2a9f5e7d5880c0eed4451",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "a2a172a05c839b3068a40f978e6a5542dda3706737de80e00d7b81e7cd3e9c36",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 772874803
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 772874803
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-half-factor",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-half-factor",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  64
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  16679167
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "b14826aaa1cd3dad8f69b6ee48b7d4957d692d1736bc2957487d631374c1d932",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "02d5067db6f13e15941cdec9c05203c06094964bdf5aee1827267826de541cfb",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 746537087
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 746537087
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-zero-factor-tagged",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-zero-factor-tagged",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  4
+                ],
+                [
+                  74,
+                  "u16",
+                  0
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  7754802
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "82984f93ae06e826541dce63c41ab63c616867dbfb1fec4e94dd061cec3b267e",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "e5b252581b99d99f2e43ed62e46bcc1699285f4b8f6c9c0baf877c5b0e3b60c4",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 771751936
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 771751936
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "base-colour-factor-over-one",
+          "entry": "eng3.eng3_23b00",
+          "inputs": {
+            "name": "base-colour-factor-over-one",
+            "entry": "eng3.eng3_23b00",
+            "args": [
+              1342177280
+            ],
+            "vars": {},
+            "writes": {
+              "object_0_0": [
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  74,
+                  "u16",
+                  256
+                ]
+              ],
+              "colour": [
+                [
+                  0,
+                  "u32",
+                  2064639
+                ]
+              ]
+            },
+            "returns": [
+              "eax:u32"
+            ],
+            "pop": 0
+          },
+          "resolved_variables": {},
+          "stack_args": [
+            1342177280
+          ],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "object_0_0": "633403e33bbcca4dbd313e4b199f9d7f3403445fe80ef147de5c546502af23ee",
+            "layers": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lanes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "lane_rows": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "lane_columns": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "cell_flags": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "shades": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "ambient": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "colour": "16fbe8f73e503fb598a6928fe66384d1d28fcab0626617e0d0e6b334274acbc1",
+            "colors": "3de6d925dba026cbb2ee2c931fa56ef0f5397209d4ac7238c7eb8df7227209ce"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 742260990
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {
+              "eax:u32": 742260990
+            },
+            "calls": [],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "object_0_0": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "layers": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lanes": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_rows": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "lane_columns": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "cell_flags": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "shades": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "ambient": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colour": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "colors": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\work\\cmp1-14\\fixtures\\differential-06ct25kk\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\px14\\wt\\src\\eng3\\render_unit_22f00.cpp"
+          ]
+        }
+      ]
+    }
+  },
+  "compiler_calls": 2,
+  "passed": 10,
+  "cases_run": 10,
+  "first_divergence": null,
+  "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only."
+}

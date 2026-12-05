@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "family": "cmp1_14_color_select_311a0",
+  "scope": "Six finite TitleObj cases exercise the fallback color, two color-palette branches, both interpolation flags, the shade multiplier at 128 and a reduced multiplier, plus the 0x4 output bit. The palette-grid, header pointer/table and two color globals are fixture-only providers at observed native addresses; the table domains are bounded to the selected indices and make no production owner/capacity claim.",
+  "functions": [
+    "eng1.eng1_311a0"
+  ],
+  "regions": [
+    {
+      "name": "title_obj",
+      "va": "0x50000000",
+      "size": 292,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "palette_base",
+      "va": "0x50010000",
+      "size": 64,
+      "kind": "buffer",
+      "initial": {
+        "hex": "403020104131211142322212433323134434241445352515463626164737271748382818493929194a3a2a1a4b3b2b1b4c3c2c1c4d3d2d1d4e3e2e1e4f3f2f1f"
+      }
+    },
+    {
+      "name": "palette_grid",
+      "size": 2048,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "e2168bffb7b7adffe1dad8ff305837ff52d866ff54522dff95ed92ff4da6d6ff9c4c05fff31899ffd9daa5ff4eb481ff07a018ff777631ff7604f7ff37465cff4c9654ffdeaa47ff091632ff9138d1ffd33dd6ff4db7c3ff016078ff67bb48ff44237cff50d9f4ffc7d055ff8f56d9ffd8bf32ff57f753ff43d3d1ffced760ff1ecd78ff6f0492ffb50eeeffd0c167ff7e6b60fff272fdff1e5085ff5fe43eff30eb4bffb1cfc2ffe48fc0fff3c87cff9eb56bfffe2eceff60166fffa5cfe7ff4ce07fff6e1ee5ffc1c57bff796532ff26f898ff344264ffceca13ffb4690fff9724b5ffee19eaff904227ffd9e955ff031733ff283d63ff7f4acfffe95229fff8cec4fff97f81ffaa5123ffaa9861ff73a945ff7131dcff6af7ffffcd50a1ff62efb2ff28784aff96e78fffcf2d0eff91c848ffc4d31bff4087f0ff317d9aff53b700ff9abf3cff834cdaffa9afedff374c7affd504b8ffe5b9f3ff24dc73ff84721cff7b3938ffce05dbffab413fff38eeb0ff274479ffce663fffe8b7bcffa80e22ff68589cff22db1eff2bbff4ffa9016dff01bacaffe46649ffc21af7ffa5c51affb128caff129483ff70a12bff571c62ffc8d077ff655f73ffc69b41ffc8c86aff276390ff5ce029ff06938eff0423e1ff046521ffbe8a0affb5d93cff2d9f6effaa5bfbfff7b853ff1bb06aff077f14ff5ad53eff5abdeeff56c982ff363502ffb1a98aff179467ff6a02e9ff863f2cff535771ff1d0a70ff11c81cff4a4e7dffd0f5d6ff47f356ffca4a67ffe2295bffd3f411ff361027ff5b31a4ff18acc7ff8eae13ff2c5c9affdd45d6ffb5a7bbff820793ff9dd140ffb40f9bff7f3e4fff4dd6c7ff3d0390ff895bcfffe621e5ffb981e5ff1918d3ff8728e0ff49baf8ff593564fff02163ff4ea4acffe26000ff41d790ffdacdb1ff560548ff2a4d54ff768550ff281f7effe06e22ffcda3c2ffaefe98ff0e2ae0ff6c6d6aff1a555fff3762abff875040ffdb3de1ffe1ba7cff785b97ff933b2fff82f53effc85684ff69f8a2ff595e7eff67c422ff5932e0ff305b18ff6b0766ff9a7ff8ff2d079cfffb0e61ffe6d21bff9f0f9dffd7d5d0ffcfed39ffd628eaffaf35baffb77474ff6ad500ffb7e6aefff63ecfff294127ff75b1c2ffc3382aff59f361ff9b3c6aff41b8f9fff7091cff81221fff85721bff8fe9c0ff29804eff089ca1ff74ed66ff14ffd4ff519cd1ff021bbeffaff928ff1affdcff1ca5c1ff6d40f2ff919ec0ff0adf77ff726d74ff1d3381ff94c11bff19d877ffc289c1ffaf8f58ff06d740ff34cfbcfff8b2dbff75f0cdffaa4894ff945fdaff873c12ff19bcd2ff5338f6ff5c65e8ffcc4a3cff4e4580ff48a6e8ffcc356bff65a256ffd69726ffa9718fffb46824ffd2da8cff89962bffb44108ff3e73b4ffe9114fffc43658ff11fc34ffe4ba87ff1ae36aff913206ffc4178fff50c74aff1d614fff8ed096ff037113ff4d5846ffaec199ff13b081ff0216e2ff53c436ff97e494ff34936bff23c373ffca210aff98e48dff3b09c8ff7f2fd9ff7194a6ff03dbe5ff9a650cfff1f97affec449cff90f962ffd5afb6ffea8be7ff694ba4ff67e019ff1db5aaffe46a5fff078c78ff22b436ff4a5c5affb90179ff330791ff2f8cc9ff4417deffb32e8cff62df9bffd352fcff41f92cffd0749effa7f17eff260a66fffc9dcfff7b73d4ffe4b9ffffd6dcfaff6f59d6ffaa465dff7ab2d4ffb4157aff8b0720ffe46814ff72a3e8ff0bb97cff8b19e0ffc09083ff0bbfb0ffc5adb1ff419ae7ff54c6c4fffdba51ffeccaafffdc6fefff08755eff9a7f50ffaf4a54ffd417e6ff4b6816ff8f85d0ff0e4094ffe9fc73ff999e91ff45a673ff9693cfff6cf0efffbfebd8ff348ae6ff68e656ffb931bdfffce96eff6d3820fff92eb1fffd1bccff367487ffd7b91eff15feceff7f19f1ff458bafff192baeff9410f1ff16e9bdff81b4f2ffd94570ff478e91ff844be8ff96ca8aff58c042ffa98574ff3d28c0ff876096ff11355fffb989ddff97164dff49d087ffda6b72ffe64d65ffeeb26affb0ec15ff41710cffd036eaff564af9ff707a4bffd31bf3ff56713cff71de3fff68280fffcf5714ff5b4e85ff85969dffa56329ff16f09fffc6b08cffeb12acff4cea98ff7cc650ffb17fbbffa3785bffd58bb7ff9e8fffff29cd67ff451d5eff8c32c5ff4ea8a1ffbe5a98ffd1ffb1ff0e7befff63d4c9ffeddcecff85d0d7ffbc21afff902f4bff720239ffffba96ff4059e4ff0e7875ffe45ce4ffcbd2a1ff6ed52cff9f384affca7c94fffaa5dbffc6a435ff9ed2ceff6e40e3ffd7456dfff7825dffb3ba02ffa94b74fffa5842ff6fea9cff4eea27ff7a8421fffb4baaffaed31cff7f180effead564ff281e1effe8a835ff6c4e76ffd1d118ff9a4d1eff2dadd3ff4f64acff28c937ff669125ffa18b6bff458777ff0dbcfefff6b562ff1f1aaeff768f26ffed663bffe1c5fcffc89708ffa7a453ff8a68faffb0c466ffd59745fffa7a17ffb11a6efffbccf2ff05cfabffffc08dff7c1a4cff34fe46ff21bba6ffde0569ff4ac086ffb890c6ff420033ff3d56ccffd5a440fff96666fffacd10ff7285cfff8c0701ffbd9444ff837f53ff452e68ffbe8d99ffb9e637ff948645ff7d5661ff9ad7abff238dd9fff20fd4ff634830ff447383ff9f9507ff6bb03affff976effd0b866ff9cdf12ffdd5c83ffe133b4ff7ef669ffaf42a0ff5978c7ff0ecc05fffdf167ff18a5dbff7b0f88ffdc4ec4ffc7572aff12333cffa8a4ffffc4c2b7ff3c8887ff1a98d9fff6dd79fff2ce45ff9b4e69ff320c5aff0ef444ffe3b744ff49c14fff1e0189ff6029f8ffb91aabff67981eff6274adff"
+      },
+      "writes": [],
+      "rva": "0x6f4e8"
+    },
+    {
+      "name": "header_pointer_cell",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000150"
+      },
+      "writes": [],
+      "rva": "0x70d50"
+    },
+    {
+      "name": "global_base_color",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "33221100"
+      },
+      "writes": [],
+      "rva": "0x70cf4"
+    },
+    {
+      "name": "global_level_color",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "20000000"
+      },
+      "writes": [],
+      "rva": "0x70cfc"
+    }
+  ],
+  "bindings": {
+    "_g_6f4e8": "$palette_grid",
+    "_g_70d50": "$header_pointer_cell",
+    "_g_frame_global_70cf4": "$global_base_color",
+    "_g_frame_global_70cfc": "$global_level_color"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "flags-clear",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            32
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "palette-direct",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            32
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            512
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "palette-interpolated",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            2097152
+          ],
+          [
+            4,
+            "u32",
+            2097152
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            48
+          ],
+          [
+            74,
+            "u16",
+            96
+          ],
+          [
+            84,
+            "u32",
+            1536
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "palette-interpolated-no-fx",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            16
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            1536
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "grid-direct",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            24
+          ],
+          [
+            74,
+            "u16",
+            128
+          ],
+          [
+            84,
+            "u32",
+            512
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "grid-scaled-flag",
+      "entry": "eng1.eng1_311a0",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "title_obj": [
+          [
+            0,
+            "u32",
+            0
+          ],
+          [
+            4,
+            "u32",
+            0
+          ],
+          [
+            36,
+            "u8",
+            42
+          ],
+          [
+            44,
+            "u16",
+            4088
+          ],
+          [
+            74,
+            "u16",
+            64
+          ],
+          [
+            84,
+            "u32",
+            516
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "palette_grid",
+        "rva": "0x6f4e8",
+        "type": "u32",
+        "count": 512,
+        "symbols": [
+          "_g_6f4e8"
+        ],
+        "initial": {
+          "hex": "e2168bffb7b7adffe1dad8ff305837ff52d866ff54522dff95ed92ff4da6d6ff9c4c05fff31899ffd9daa5ff4eb481ff07a018ff777631ff7604f7ff37465cff4c9654ffdeaa47ff091632ff9138d1ffd33dd6ff4db7c3ff016078ff67bb48ff44237cff50d9f4ffc7d055ff8f56d9ffd8bf32ff57f753ff43d3d1ffced760ff1ecd78ff6f0492ffb50eeeffd0c167ff7e6b60fff272fdff1e5085ff5fe43eff30eb4bffb1cfc2ffe48fc0fff3c87cff9eb56bfffe2eceff60166fffa5cfe7ff4ce07fff6e1ee5ffc1c57bff796532ff26f898ff344264ffceca13ffb4690fff9724b5ffee19eaff904227ffd9e955ff031733ff283d63ff7f4acfffe95229fff8cec4fff97f81ffaa5123ffaa9861ff73a945ff7131dcff6af7ffffcd50a1ff62efb2ff28784aff96e78fffcf2d0eff91c848ffc4d31bff4087f0ff317d9aff53b700ff9abf3cff834cdaffa9afedff374c7affd504b8ffe5b9f3ff24dc73ff84721cff7b3938ffce05dbffab413fff38eeb0ff274479ffce663fffe8b7bcffa80e22ff68589cff22db1eff2bbff4ffa9016dff01bacaffe46649ffc21af7ffa5c51affb128caff129483ff70a12bff571c62ffc8d077ff655f73ffc69b41ffc8c86aff276390ff5ce029ff06938eff0423e1ff046521ffbe8a0affb5d93cff2d9f6effaa5bfbfff7b853ff1bb06aff077f14ff5ad53eff5abdeeff56c982ff363502ffb1a98aff179467ff6a02e9ff863f2cff535771ff1d0a70ff11c81cff4a4e7dffd0f5d6ff47f356ffca4a67ffe2295bffd3f411ff361027ff5b31a4ff18acc7ff8eae13ff2c5c9affdd45d6ffb5a7bbff820793ff9dd140ffb40f9bff7f3e4fff4dd6c7ff3d0390ff895bcfffe621e5ffb981e5ff1918d3ff8728e0ff49baf8ff593564fff02163ff4ea4acffe26000ff41d790ffdacdb1ff560548ff2a4d54ff768550ff281f7effe06e22ffcda3c2ffaefe98ff0e2ae0ff6c6d6aff1a555fff3762abff875040ffdb3de1ffe1ba7cff785b97ff933b2fff82f53effc85684ff69f8a2ff595e7eff67c422ff5932e0ff305b18ff6b0766ff9a7ff8ff2d079cfffb0e61ffe6d21bff9f0f9dffd7d5d0ffcfed39ffd628eaffaf35baffb77474ff6ad500ffb7e6aefff63ecfff294127ff75b1c2ffc3382aff59f361ff9b3c6aff41b8f9fff7091cff81221fff85721bff8fe9c0ff29804eff089ca1ff74ed66ff14ffd4ff519cd1ff021bbeffaff928ff1affdcff1ca5c1ff6d40f2ff919ec0ff0adf77ff726d74ff1d3381ff94c11bff19d877ffc289c1ffaf8f58ff06d740ff34cfbcfff8b2dbff75f0cdffaa4894ff945fdaff873c12ff19bcd2ff5338f6ff5c65e8ffcc4a3cff4e4580ff48a6e8ffcc356bff65a256ffd69726ffa9718fffb46824ffd2da8cff89962bffb44108ff3e73b4ffe9114fffc43658ff11fc34ffe4ba87ff1ae36aff913206ffc4178fff50c74aff1d614fff8ed096ff037113ff4d5846ffaec199ff13b081ff0216e2ff53c436ff97e494ff34936bff23c373ffca210aff98e48dff3b09c8ff7f2fd9ff7194a6ff03dbe5ff9a650cfff1f97affec449cff90f962ffd5afb6ffea8be7ff694ba4ff67e019ff1db5aaffe46a5fff078c78ff22b436ff4a5c5affb90179ff330791ff2f8cc9ff4417deffb32e8cff62df9bffd352fcff41f92cffd0749effa7f17eff260a66fffc9dcfff7b73d4ffe4b9ffffd6dcfaff6f59d6ffaa465dff7ab2d4ffb4157aff8b0720ffe46814ff72a3e8ff0bb97cff8b19e0ffc09083ff0bbfb0ffc5adb1ff419ae7ff54c6c4fffdba51ffeccaafffdc6fefff08755eff9a7f50ffaf4a54ffd417e6ff4b6816ff8f85d0ff0e4094ffe9fc73ff999e91ff45a673ff9693cfff6cf0efffbfebd8ff348ae6ff68e656ffb931bdfffce96eff6d3820fff92eb1fffd1bccff367487ffd7b91eff15feceff7f19f1ff458bafff192baeff9410f1ff16e9bdff81b4f2ffd94570ff478e91ff844be8ff96ca8aff58c042ffa98574ff3d28c0ff876096ff11355fffb989ddff97164dff49d087ffda6b72ffe64d65ffeeb26affb0ec15ff41710cffd036eaff564af9ff707a4bffd31bf3ff56713cff71de3fff68280fffcf5714ff5b4e85ff85969dffa56329ff16f09fffc6b08cffeb12acff4cea98ff7cc650ffb17fbbffa3785bffd58bb7ff9e8fffff29cd67ff451d5eff8c32c5ff4ea8a1ffbe5a98ffd1ffb1ff0e7befff63d4c9ffeddcecff85d0d7ffbc21afff902f4bff720239ffffba96ff4059e4ff0e7875ffe45ce4ffcbd2a1ff6ed52cff9f384affca7c94fffaa5dbffc6a435ff9ed2ceff6e40e3ffd7456dfff7825dffb3ba02ffa94b74fffa5842ff6fea9cff4eea27ff7a8421fffb4baaffaed31cff7f180effead564ff281e1effe8a835ff6c4e76ffd1d118ff9a4d1eff2dadd3ff4f64acff28c937ff669125ffa18b6bff458777ff0dbcfefff6b562ff1f1aaeff768f26ffed663bffe1c5fcffc89708ffa7a453ff8a68faffb0c466ffd59745fffa7a17ffb11a6efffbccf2ff05cfabffffc08dff7c1a4cff34fe46ff21bba6ffde0569ff4ac086ffb890c6ff420033ff3d56ccffd5a440fff96666fffacd10ff7285cfff8c0701ffbd9444ff837f53ff452e68ffbe8d99ffb9e637ff948645ff7d5661ff9ad7abff238dd9fff20fd4ff634830ff447383ff9f9507ff6bb03affff976effd0b866ff9cdf12ffdd5c83ffe133b4ff7ef669ffaf42a0ff5978c7ff0ecc05fffdf167ff18a5dbff7b0f88ffdc4ec4ffc7572aff12333cffa8a4ffffc4c2b7ff3c8887ff1a98d9fff6dd79fff2ce45ff9b4e69ff320c5aff0ef444ffe3b744ff49c14fff1e0189ff6029f8ffb91aabff67981eff6274adff"
+        },
+        "domain": "Fixture-only 8x64 color table for selected row/index cases; no recovered owner or production capacity claim."
+      },
+      {
+        "name": "header_pointer_cell",
+        "rva": "0x70d50",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_70d50"
+        ],
+        "initial": {
+          "hex": "00000150"
+        },
+        "domain": "Fixture-only pointer cell targeting a 16-DWORD header table; selected w values index entries 1 through 3."
+      },
+      {
+        "name": "global_base_color",
+        "rva": "0x70cf4",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_70cf4"
+        ],
+        "initial": {
+          "hex": "33221100"
+        },
+        "domain": "Fixture-only scalar color state for the flags-clear branch."
+      },
+      {
+        "name": "global_level_color",
+        "rva": "0x70cfc",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_frame_global_70cfc"
+        ],
+        "initial": {
+          "hex": "20000000"
+        },
+        "domain": "Fixture-only scalar shade base for the flags-set branches."
+      }
+    ]
+  }
+}

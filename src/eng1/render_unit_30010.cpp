@@ -678,7 +678,8 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;
+        /* Original 0x30790 loads the word at row base (+0), not +2. */
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
         v0.x = v1.x;
@@ -798,7 +799,8 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | blend;
+        /* Original 0x30a20+0x229 loads the row's first word at base + row. */
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask | blend;
         p->tex_004 = colour;
         title_0c820(p);
         v0.x = v1.x;

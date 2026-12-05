@@ -1,0 +1,197 @@
+[
+  {
+    "id": "eng1.native_code_target_001eb60",
+    "rva": "0x1eb60",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_001eb60.json",
+      "evidence/cmp1_14_render_primitives/eng1_001eb60_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_color_transition_init.json"
+    ],
+    "blocker": "Finite 8-phase sample including signed extremes and wrap; both compilers agree on lookup and helper-call effects. Exhaustive phase/resource states remain outside this domain."
+  },
+  {
+    "id": "eng1.native_code_target_01ebf0",
+    "rva": "0x1ebf0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_01ebf0.json",
+      "evidence/cmp1_14_render_primitives/eng1_01ebf0_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_color_list_producer.json"
+    ],
+    "blocker": "Finite 5-state sample for inactive, sentinel, forced, negative, and rare-sound paths; both compilers agree on RNG/sound transcript and state effects."
+  },
+  {
+    "id": "eng1.native_code_target_01ed30",
+    "rva": "0x1ed30",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_01ed30.json",
+      "evidence/cmp1_14_render_primitives/eng1_01ed30_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_color_transition_init.json"
+    ],
+    "blocker": "Finite transition sample covering timer decrement, same selection, interpolation, and finish/cap paths; both compilers agree on sound, scale, and density calls."
+  },
+  {
+    "id": "eng1.native_code_target_001efe0",
+    "rva": "0x1efe0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_001efe0.json",
+      "evidence/cmp1_14_render_primitives/eng1_001efe0_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_color_transition_init.json"
+    ],
+    "blocker": "Finite projection-window boundaries at deltas 1023, 1024, 3072, and 3073; both compilers agree on calls and packet effects."
+  },
+  {
+    "id": "eng1.dispatch_local_2ea50",
+    "rva": "0x2ea50",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_dispatch_local_2ea50_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_dispatch_local_2ea50_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_dispatch_local_2ea50.json"
+    ],
+    "blocker": "Finite 8-case dispatch domain; both compilers agree on ordered dispatch calls and arguments."
+  },
+  {
+    "id": "eng1.eng1_30790",
+    "rva": "0x30790",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_30790_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_30790_before_live_mask_fix_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_30790_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+    ],
+    "blocker": "Finite one-tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x1357; corrected row-base live_mask read passes in both compilers."
+  },
+  {
+    "id": "eng1.eng1_30a20",
+    "rva": "0x30a20",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_with32810.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_before_30a20_fix_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_tile_emission_after_30a20_fix_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+    ],
+    "blocker": "Finite two-input tile replay. Pre-fix candidate wrote tpage 0x5678 while original wrote 0x0000 at primitive byte offset 0x16; corrected row-base live_mask read passes both compilers."
+  },
+  {
+    "id": "eng1.eng1_311a0",
+    "rva": "0x311a0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_311a0_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_311a0_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+    ],
+    "blocker": "Finite 6-case set/clear and tile-mask domain per compiler; both agree on observable memory and call effects."
+  },
+  {
+    "id": "eng1.eng1_32130",
+    "rva": "0x32130",
+    "class": "UNSUPPORTED",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_32130_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_32130_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_32130_gates_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_32130_gates_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_32130_helper_zero_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_32130_helper_zero_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+    ],
+    "blocker": "Interpreter stops after helper return: native PC 0x322e8 faults reading [esi+0x1f], and helper-zero PC 0x3228c faults on an unmapped read. No final effects can be observed."
+  },
+  {
+    "id": "eng1.eng1_32810",
+    "rva": "0x32810",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng1_32810_stack_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_32810_stack_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_32810_global_finite.json",
+      "evidence/cmp1_14_render_primitives/eng1_32810_global_dual.json",
+      "evidence/cmp1_14_render_primitives/eng1_render_unit_30010_final_all.json"
+    ],
+    "blocker": "Finite local per-axis/uniform and global scale domain, 8 comparisons total; both compilers agree on calls and resulting scale state."
+  },
+  {
+    "id": "eng3.eng3_23720",
+    "rva": "0x23720",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng3_23720_finite.json",
+      "evidence/cmp1_14_render_primitives/eng3_23720_dual.json",
+      "evidence/cmp1_14_render_primitives/eng3_render_unit_22f00.json"
+    ],
+    "blocker": "Finite 7-case box/flip/pass/screen-edge sample; both compilers agree on calls and packet effects."
+  },
+  {
+    "id": "eng3.eng3_23b00",
+    "rva": "0x23b00",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng3_23b00_finite.json",
+      "evidence/cmp1_14_render_primitives/eng3_23b00_dual.json",
+      "evidence/cmp1_14_render_primitives/eng3_render_unit_22f00.json"
+    ],
+    "blocker": "Finite 5-state mode-zero sample; both compilers agree on result tags and color/global effects."
+  },
+  {
+    "id": "exe.host_0c700",
+    "rva": "0xc700",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/host_0c700_finite.json",
+      "evidence/cmp1_14_render_primitives/host_0c700_dual.json",
+      "evidence/cmp1_14_render_primitives/host_raster_0c2e0.json"
+    ],
+    "blocker": "Finite four active blend modes plus disabled mode; both compilers agree on raster output and observable state."
+  },
+  {
+    "id": "exe.host_0c8f0",
+    "rva": "0xc8f0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/host_0c8f0_finite.json",
+      "evidence/cmp1_14_render_primitives/host_0c8f0_dual.json",
+      "evidence/cmp1_14_render_primitives/host_raster_0c2e0.json"
+    ],
+    "blocker": "Finite four active blend modes plus disabled mode; both compilers agree on raster output and observable state."
+  },
+  {
+    "id": "exe.host_0cab0",
+    "rva": "0xcab0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/host_0cab0_observed_static_finite.json",
+      "evidence/cmp1_14_render_primitives/host_0cab0_observed_static_dual.json",
+      "evidence/cmp1_14_render_primitives/host_raster_0c2e0.json"
+    ],
+    "blocker": "Finite three active raster cases plus disabled mode; both compilers agree after mapping the observed row-destination static to native RVA 0x690944."
+  },
+  {
+    "id": "eng3.eng3_231a0",
+    "rva": "0x231a0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng3_231a0_finite.json",
+      "evidence/cmp1_14_render_primitives/eng3_231a0_dual.json",
+      "evidence/cmp1_14_render_primitives/eng3_render_unit_22f00.json"
+    ],
+    "blocker": "Finite three-case one-tile replay (normal, flip, more-code); both compilers agree on recorded calls, primitive/OT writes and final pointers. This replaces the earlier null-object fixture domain."
+  },
+  {
+    "id": "eng3.eng3_23440",
+    "rva": "0x23440",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence_path": [
+      "evidence/cmp1_14_render_primitives/eng3_23440_finite.json",
+      "evidence/cmp1_14_render_primitives/eng3_23440_dual.json",
+      "evidence/cmp1_14_render_primitives/eng3_render_unit_22f00.json"
+    ],
+    "blocker": "Finite three-case one-tile replay (normal, flip/blend, more-code); both compilers agree on recorded calls, primitive/OT writes and final pointers. Added recorded TITLE hooks and the sprite-cell binding at original RVA 0x42560."
+  }
+]

@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "family": "cmp1_14_eng1_01ed30",
+  "scope": "Four finite states cover timer decrement, selection-zero flag/sound/pending preset, a timer-driven transition with interpolation and calls, and interpolation completion with primitive-count cap.",
+  "functions": [
+    "eng1.native_code_target_01ed30"
+  ],
+  "regions": [
+    {
+      "name": "effect",
+      "va": "0x50000000",
+      "size": 88,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "transition_state",
+      "size": 32,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x6f4a8"
+    },
+    {
+      "name": "timer",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x71ecc"
+    },
+    {
+      "name": "pairs",
+      "size": 64,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x589b8"
+    },
+    {
+      "name": "presets",
+      "size": 36,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x589f8"
+    },
+    {
+      "name": "descriptors",
+      "size": 216,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x588e0"
+    },
+    {
+      "name": "spatial_rows",
+      "size": 70,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "rva": "0x6fe60"
+    }
+  ],
+  "bindings": {
+    "_g_eng1_color_transition_state_6f4a8": "$transition_state",
+    "_g_eng1_color_transition_timer_71ecc": "$timer",
+    "_g_eng1_color_transition_pairs_589b8": "$pairs",
+    "_g_level6_color_presets_589f8": "$presets",
+    "_g_level6_effect_descriptors_588e0": "$descriptors",
+    "_g_eng1_spatial_types_06fe60": "$spatial_rows"
+  },
+  "stubs": {
+    "play_sound": {
+      "rva": "0x6da0",
+      "symbols": [
+        "_play_sound"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "effect",
+        "transition_state",
+        "timer",
+        "pairs",
+        "presets",
+        "descriptors",
+        "spatial_rows"
+      ],
+      "recording_observe_all": true
+    },
+    "set_scale_2c20": {
+      "rva": "0x2c20",
+      "symbols": [
+        "_set_scale_2c20"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "effect",
+        "transition_state",
+        "timer",
+        "pairs",
+        "presets",
+        "descriptors",
+        "spatial_rows"
+      ],
+      "recording_observe_all": true
+    },
+    "eng1_02b30": {
+      "rva": "0x2b30",
+      "symbols": [
+        "_eng1_02b30"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "observe_sha256": true,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "effect",
+        "transition_state",
+        "timer",
+        "pairs",
+        "presets",
+        "descriptors",
+        "spatial_rows"
+      ],
+      "recording_observe_all": true
+    }
+  },
+  "cases": [
+    {
+      "name": "timer-decrement-same-selection",
+      "entry": "eng1.native_code_target_01ed30",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            4
+          ],
+          [
+            20,
+            "u32",
+            4
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "timer": [
+          [
+            0,
+            "u32",
+            2
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "selection-zero-sound-and-pending-preset",
+      "entry": "eng1.native_code_target_01ed30",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            4294967295
+          ],
+          [
+            20,
+            "u32",
+            0
+          ],
+          [
+            16,
+            "u32",
+            0
+          ]
+        ],
+        "timer": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "timer-advance-interpolate",
+      "entry": "eng1.native_code_target_01ed30",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            4,
+            "u32",
+            100
+          ],
+          [
+            8,
+            "u32",
+            150
+          ],
+          [
+            12,
+            "u32",
+            160
+          ],
+          [
+            16,
+            "u32",
+            10
+          ],
+          [
+            20,
+            "u32",
+            1
+          ],
+          [
+            24,
+            "u32",
+            50
+          ],
+          [
+            28,
+            "u32",
+            200
+          ],
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "timer": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "pairs": [
+          [
+            16,
+            "u32",
+            600
+          ],
+          [
+            20,
+            "u32",
+            900
+          ]
+        ],
+        "descriptors": [
+          [
+            38,
+            "u16",
+            8
+          ],
+          [
+            40,
+            "u8",
+            1
+          ],
+          [
+            41,
+            "u8",
+            3
+          ],
+          [
+            42,
+            "u8",
+            5
+          ],
+          [
+            74,
+            "u16",
+            15
+          ],
+          [
+            76,
+            "u8",
+            5
+          ],
+          [
+            77,
+            "u8",
+            7
+          ],
+          [
+            78,
+            "u8",
+            9
+          ]
+        ],
+        "effect": [
+          [
+            68,
+            "u16",
+            10
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "interpolation-finish-cap-count",
+      "entry": "eng1.native_code_target_01ed30",
+      "args": [
+        1342177280
+      ],
+      "writes": {
+        "transition_state": [
+          [
+            0,
+            "u32",
+            2
+          ],
+          [
+            4,
+            "u32",
+            100
+          ],
+          [
+            8,
+            "u32",
+            150
+          ],
+          [
+            12,
+            "u32",
+            160
+          ],
+          [
+            16,
+            "u32",
+            254
+          ],
+          [
+            20,
+            "u32",
+            3
+          ],
+          [
+            24,
+            "u32",
+            50
+          ],
+          [
+            28,
+            "u32",
+            200
+          ]
+        ],
+        "timer": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "descriptors": [
+          [
+            110,
+            "u16",
+            20
+          ],
+          [
+            112,
+            "u8",
+            10
+          ],
+          [
+            113,
+            "u8",
+            6
+          ],
+          [
+            114,
+            "u8",
+            12
+          ]
+        ],
+        "effect": [
+          [
+            68,
+            "u16",
+            8
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "transition_state",
+        "rva": "0x6f4a8",
+        "type": "u32",
+        "count": 8,
+        "symbols": [
+          "_g_eng1_color_transition_state_6f4a8"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "timer",
+        "rva": "0x71ecc",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_color_transition_timer_71ecc"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "pairs",
+        "rva": "0x589b8",
+        "type": "u32",
+        "count": 16,
+        "symbols": [
+          "_g_eng1_color_transition_pairs_589b8"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "presets",
+        "rva": "0x589f8",
+        "type": "u8",
+        "count": 36,
+        "symbols": [
+          "_g_level6_color_presets_589f8"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "descriptors",
+        "rva": "0x588e0",
+        "type": "u8",
+        "count": 216,
+        "symbols": [
+          "_g_level6_effect_descriptors_588e0"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      },
+      {
+        "name": "spatial_rows",
+        "rva": "0x6fe60",
+        "type": "u8",
+        "count": 70,
+        "symbols": [
+          "_g_eng1_spatial_types_06fe60"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic fixture-only prefix at the observed native RVA; no production ownership or capacity claim."
+      }
+    ],
+    "recording_hooks": {
+      "play_sound": {
+        "rva": "0x6da0",
+        "symbols": [
+          "_play_sound"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Sound dispatch is an observed external boundary; payload is recorded, implementation excluded.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0
+        }
+      },
+      "set_scale_2c20": {
+        "rva": "0x2c20",
+        "symbols": [
+          "_set_scale_2c20"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original RVA 0x2c20; object and computed scale are recorded, callee implementation excluded.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0
+        }
+      },
+      "eng1_02b30": {
+        "rva": "0x2b30",
+        "symbols": [
+          "_eng1_02b30"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Original RVA 0x2b30; object and computed density are recorded, callee implementation excluded.",
+        "observe_sha256": true,
+        "default": {
+          "eax": 0
+        }
+      }
+    }
+  }
+}
