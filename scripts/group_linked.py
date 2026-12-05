@@ -7,6 +7,7 @@ written as objects, mapped executable, or run.
 from __future__ import annotations
 
 import argparse
+import copy
 from bisect import bisect_left
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -32,6 +33,7 @@ from env import ROOT  # noqa: E402
 OUT = ROOT / 'work' / 'a4'
 MODULES = ('HERCULES.EXE', 'TITLE.DLL', 'ENG1.DLL', 'ENG3.DLL')
 SCHEMA = 'hercules.group-linked.v1'
+WITNESS_POLICY = 'proof-local-native-witness-v2-2026-12-05'
 REVIEWED_IMPORT_ALIASES = {}
 _IMPORT_LIBRARY_CACHE = {}
 _BASE_UNIT_DEFINITIONS = c.unit_definitions
@@ -159,6 +161,7 @@ def group_id(module, members, data_keys):
 
 def seal_certificate(value):
     result = dict(value)
+    result.setdefault('witness_policy', WITNESS_POLICY)
     result.pop('certificate_sha256', None)
     result['certificate_sha256'] = digest(canonical(result))
     return result
@@ -185,7 +188,8 @@ def verify_certificate_dag(certificates, current_fingerprint, verify_one=None):
         raise Refusal('independent certificate re-verification callback required')
     by_id = {}
     for certificate in certificates:
-        if certificate.get('schema') != SCHEMA or not certificate_hash_valid(certificate):
+        if (certificate.get('schema') != SCHEMA or not certificate_hash_valid(certificate) or
+                certificate.get('witness_policy') != WITNESS_POLICY):
             raise Refusal('stale predecessor certificate: certificate hash/schema')
         ident = certificate.get('group_id')
         if not ident or ident in by_id:
@@ -364,27 +368,45 @@ def accepted_anchor_closure(evidence, ledger, strict_verified_ids, consistency_r
     return anchors, failures
 
 
-def prune_dependent_binding_anchors(evidence, ledger, units):
-    """Keep native witnesses outside every selected pending extent, not just its old caller.
-
-    Existing acceptance is unchanged. GROUP_LINKED cannot borrow an accepted
-    binding whose identity depends on a caller selected for this proof run.
-    """
-    selected = [row for row in ledger if row['status'] not in c.ACCEPTED | {'LINKED_MATCH'}]
-    votes, bad_rows = defaultdict(list), {}
+def prepare_binding_witnesses(evidence, ledger, units):
+    """Freeze accepted records once per fresh collection; never an acceptance cache."""
     snapshot = match.ReferenceSnapshot(_original_evidence_root())
+    bindings = {}
+    with _group_linked_sdk_key_paths():
+        for row in ledger:
+            if row['status'] == 'FUNCTION_MATCH_RELOCATED':
+                bindings[row['id']], _, _ = match.reference_inputs(
+                    row['proof']['bindings_path'], row, snapshot=snapshot)
+    snapshot.assert_unchanged()
+    evidence.binding_witnesses = bindings
+    evidence.witness_units = units
+    evidence.proof_local_cache = {}
 
-    def key_for(row, name):
-        unit = units.get((row['source'], tuple(row['flags'])))
-        symbol = unit.unique(name) if unit is not None else None
-        return c.key_of(Path(row['target']).name, row['source'], row['flags'], symbol) if symbol else None
+
+def prune_dependent_binding_anchors(evidence, ledger, units, selected_ids=()):
+    """Apply existing binding/extent rules to this proof's selected pending closure.
+
+    The default preparation pass has no selected callers. It still rejects
+    minimum extents and unsupported records. Strict matching is unchanged.
+    """
+    selected_ids = set(selected_ids)
+    selected = [row for row in ledger if row['id'] in selected_ids and
+                row['status'] not in c.ACCEPTED | {'LINKED_MATCH'}]
+    votes = defaultdict(list)
+    # The scoped copy has already lost selection-independent bad anchors.
+    # Keep their reasons and transitive failures; a second pass cannot erase them.
+    bad_rows = dict(evidence.scope.get('independence_failed_rows', {}))
+    rejected = dict(evidence.scope.get('excluded_binding_anchors', {}))
+    evidence.witness_units = units
+    if not hasattr(evidence, 'binding_witnesses'):
+        prepare_binding_witnesses(evidence, ledger, units)
 
     def overlap(row, spans):
         for at, size in spans:
             if type(at) is not int or type(size) is not int or at < 0 or size <= 0:
                 return 'unsupported native identity extent'
             for other in selected:
-                if Path(other['target']).name != Path(row['target']).name:
+                if module_identity(other['target']) != module_identity(row['target']):
                     continue
                 start = int(other['rva'], 0)
                 if at < start + other['size'] and start < at + size:
@@ -395,11 +417,11 @@ def prune_dependent_binding_anchors(evidence, ledger, units):
         for row in ledger:
             if row['status'] != 'FUNCTION_MATCH_RELOCATED':
                 continue
-            binding, _, _ = match.reference_inputs(row['proof']['bindings_path'], row, snapshot=snapshot)
+            binding = evidence.binding_witnesses[row['id']]
             for name, record in binding.get('symbols', {}).items():
                 if record.get('kind') not in ('data', 'bss'):
                     continue
-                key, spans, reason = key_for(row, name), [], None
+                key, spans, reason = binding_data_key(evidence, row, name), [], None
                 try:
                     if record.get('data_profile') == 'file-data-owner-v1':
                         from file_data_owner import anchor_spans
@@ -426,8 +448,6 @@ def prune_dependent_binding_anchors(evidence, ledger, units):
                 reason = overlap(row, [identity_span(callback)])
                 if reason:
                     bad_rows[row['id']] = reason + ': callback identity'
-    snapshot.assert_unchanged()
-    rejected = {}
     for key, records in votes.items():
         if key not in evidence.anchors or any(record['reason'] is None for record in records):
             continue
@@ -465,6 +485,204 @@ def prune_dependent_binding_anchors(evidence, ledger, units):
     evidence.scope['independence_failed_rows'] = bad_rows
 
 
+def module_identity(target):
+    """The same module identity for pruning, inventory and closure-cache inputs."""
+    return Path(target).name
+
+
+def binding_data_key(evidence, row, name):
+    """Resolve from the actual COFF unit, including pre-member-rewrite names."""
+    if not hasattr(evidence, 'witness_units'):
+        raise Refusal('accepted binding COFF units are not prepared')
+    unit = evidence.witness_units.get((row['source'], tuple(row['flags'])))
+    symbol = unit.unique(name) if unit is not None else None
+    if symbol is None:
+        raise Refusal('accepted binding key unresolved: ' + row['id'] + ': ' + name)
+    return c.key_of(module_identity(row['target']), row['source'], row['flags'], symbol)
+
+
+def _reference_closure_inventory(evidence, ledger):
+    """Index the existing collector once; no compiles or native identity inference."""
+    if not hasattr(evidence, 'binding_witnesses') or not hasattr(evidence, 'witness_units'):
+        raise Refusal('accepted binding witnesses and COFF units are not prepared')
+    missing = {r['id'] for r in ledger if r['status'] == 'FUNCTION_MATCH_RELOCATED'} - evidence.binding_witnesses.keys()
+    if missing:
+        raise Refusal('accepted binding witness records are not prepared: ' + sorted(missing)[0])
+    # Detect changed records and collected references, including mutations between
+    # snapshot phases. Never cache an empty inventory from missing preparation.
+    signature = digest(canonical(dict(
+        bindings=evidence.binding_witnesses,
+        rows=[(rid, row.get('refs', ())) for rid, row in sorted(evidence.rows.items())],
+        definitions=[(key, [d.get('refs') for d in definitions])
+                     for key, definitions in sorted(evidence.definitions.items(), key=lambda item: key_text(item[0]))],
+        functions=sorted(evidence.functions.items(), key=lambda item: key_text(item[0])),
+        ledger=[(r['id'], module_identity(r['target']), r['rva'], r['size'], r['status']) for r in ledger])))
+    previous = getattr(evidence, 'reference_closure_inventory', None)
+    if previous is not None and previous['signature'] == signature:
+        return previous
+    evidence.proof_local_cache = {}
+    by_id = {row['id']: row for row in ledger}
+    pending = {rid for rid, row in by_id.items() if row['status'] not in c.ACCEPTED | {'LINKED_MATCH'}}
+    row_edges, row_keys = {}, {}
+    for rid in by_id:
+        keys, todo, targets = set(), [ref['key'] for ref in evidence.rows.get(rid, {}).get('refs', ())], set()
+        while todo:
+            key = todo.pop()
+            if key in keys:
+                continue
+            keys.add(key)
+            targets.update(target for _, target, _ in evidence.functions.get(key, ()))
+            for definition in evidence.definitions.get(key, ()):
+                todo.extend(ref['key'] for ref in definition.get('refs') or ())
+        row_edges[rid], row_keys[rid] = targets, keys
+    witnesses, witness_edges, data_witnesses = [], defaultdict(set), defaultdict(set)
+    for rid, binding in evidence.binding_witnesses.items():
+        row = by_id[rid]
+        records = [(name, record) for name, record in binding.get('symbols', {}).items()
+                   if record.get('kind') in ('data', 'bss')]
+        records += [('callback identity', callback) for callback in binding.get('indirect_calls', ())
+                    if callback.get('profile') not in ('fixed-slot-v1', 'opaque-indirect-call-v1', 'opaque-tail-jump-v1')]
+        for name, record in records:
+            spans = []
+            try:
+                if record.get('data_profile') == 'file-data-owner-v1':
+                    from file_data_owner import anchor_spans
+                    spans.extend(anchor_spans(record))
+                if 'identity' in record:
+                    spans.append((record['identity']['rva'], record['identity']['size']))
+                if 'fixed_disp32' in record:
+                    boundary = record['fixed_disp32']['boundary']
+                    spans.append((boundary['rva'], boundary['size']))
+                if any(type(at) is not int or type(size) is not int or at < 0 or size <= 0 for at, size in spans):
+                    spans = []
+            except (KeyError, TypeError, ValueError):
+                # The base pruner retains this unsupported record's exclusion;
+                # its key and digest must still participate in the closure.
+                spans = []
+            hosts = {other for other in pending if module_identity(by_id[other]['target']) == module_identity(row['target']) and
+                     any(at < int(by_id[other]['rva'], 0) + by_id[other]['size'] and
+                         int(by_id[other]['rva'], 0) < at + size for at, size in spans)}
+            witness_edges[rid].update(hosts)
+            key_name = record.get('root') if name == 'callback identity' else name
+            if not isinstance(key_name, str):
+                raise Refusal('accepted callback root key unresolved: ' + rid)
+            data_key = binding_data_key(evidence, row, key_name)
+            if name != 'callback identity':
+                data_witnesses[data_key].update(hosts)
+            witnesses.append(dict(row=rid, symbol=name, record_sha256=digest(canonical(record)),
+                                  spans=[list(span) for span in spans], pending_hosts=sorted(hosts),
+                                  data_key=key_text(data_key) if name != 'callback identity' else None))
+    graph = {rid: row_edges[rid] | witness_edges[rid] |
+             set().union(*(data_witnesses[key] for key in row_keys[rid])) for rid in by_id}
+    components = depgraph.components(graph)
+    cycles = [set(component) for component in components
+              if len(component) > 1 or component[0] in graph[component[0]]]
+    result = dict(signature=signature, rows=by_id, pending=pending, row_edges=row_edges, row_keys=row_keys,
+                  witnesses=witnesses, cycles=cycles,
+                  hosts={host for item in witnesses for host in item['pending_hosts']})
+    evidence.reference_closure_inventory = result
+    return result
+
+
+def proof_reference_closure(group, evidence, ledger, group_anchors=None):
+    """Calls, jumps, payloads, accepted bodies and rederived predecessor closures.
+
+    Witness edges detect cycles back to this proof's pending assumptions; they
+    never turn unrelated native code into an implementation dependency.
+    """
+    inventory = _reference_closure_inventory(evidence, ledger)
+    by_id, pending = inventory['rows'], inventory['pending']
+    group_anchors = group_anchors or {}
+    rows, keys, todo, predecessors = set(), set(group.get('data_keys', ())), list(group['members']), {}
+    seen_keys = set()
+    while todo or keys - seen_keys:
+        if todo:
+            rid = todo.pop()
+            if rid in rows:
+                continue
+            if rid not in by_id:
+                raise Refusal('stale predecessor certificate: unknown closure row ' + rid)
+            rows.add(rid)
+            todo.extend(inventory['row_edges'][rid])
+            keys.update(inventory['row_keys'][rid])
+        else:
+            key = next(iter(keys - seen_keys))
+            seen_keys.add(key)
+            todo.extend(rid for _, rid, _ in evidence.functions.get(key, ()))
+            for definition in evidence.definitions.get(key, ()):
+                keys.update(ref['key'] for ref in definition.get('refs') or ())
+            anchor = group_anchors.get(key, {})
+            if anchor.get('predecessor'):
+                closure = anchor.get('reference_closure')
+                if (not isinstance(closure, dict) or closure.get('policy') != WITNESS_POLICY or
+                        closure.get('sha256') != digest(canonical({k: v for k, v in closure.items() if k != 'sha256'}))):
+                    raise Refusal('stale predecessor certificate: missing or changed witness closure')
+                predecessors[anchor['predecessor']] = closure['sha256']
+                todo.extend(closure['rows'])
+                keys.update(key_from_text(k) for k in closure['data_keys'])
+    cycle_rows = set().union(*(component & pending for component in inventory['cycles']
+                              if component & rows & pending))
+    witnesses = [item for item in inventory['witnesses'] if item['row'] in rows or
+                 item['data_key'] is not None and key_from_text(item['data_key']) in keys]
+    closure = dict(policy=WITNESS_POLICY, rows=sorted(rows), data_keys=sorted(key_text(k) for k in keys),
+                   selected_pending_rows=sorted((rows & pending) | cycle_rows),
+                   witness_cycle_rows=sorted(cycle_rows), predecessors=predecessors,
+                   reference_sha256=digest(canonical({rid: dict(
+                       source=by_id[rid].get('source'), flags=by_id[rid].get('flags'),
+                       rva=by_id[rid].get('rva'), size=by_id[rid].get('size'),
+                       refs=evidence.rows.get(rid, {}).get('refs', ())) for rid in sorted(rows)})),
+                   witnesses=witnesses)
+    closure['sha256'] = digest(canonical(closure))
+    return closure
+
+
+def proof_local_anchors(group, evidence, ledger, units, group_anchors):
+    if not hasattr(evidence, 'strict_verified_ids') or not hasattr(evidence, 'strict_verification_errors'):
+        raise Refusal('fresh strict anchor verification context required')
+    closure = proof_reference_closure(group, evidence, ledger, group_anchors)
+    missing = sorted({w['row'] for w in closure['witnesses']} - set(evidence.strict_verified_ids))
+    if missing:
+        raise Refusal('accepted binding owner not freshly strict-verified: ' + missing[0])
+    selected = tuple(closure['selected_pending_rows'])
+    # Only overlap outcomes affect pruning/evaluation. Other closure inputs are
+    # still pinned in each proof, and independently rederived on certificate use.
+    inventory = evidence.reference_closure_inventory
+    hosts = inventory['hosts']
+    cache_key = (inventory['signature'], tuple(sorted(set(selected) & hosts)),
+                 tuple(sorted(evidence.strict_verified_ids)), digest(canonical(evidence.strict_verification_errors)))
+    cache = evidence.proof_local_cache
+    if cache_key not in cache:
+        scoped = copy.copy(evidence)
+        scoped.anchors, scoped.anchor_conflicts = dict(evidence.anchors), dict(evidence.anchor_conflicts)
+        scoped.opaque_pins, scoped.scope = list(evidence.opaque_pins), dict(evidence.scope)
+        prune_dependent_binding_anchors(scoped, ledger, units, selected)
+        result = c.evaluate(scoped)
+        anchors, failures = accepted_anchor_closure(scoped, ledger, evidence.strict_verified_ids, result)
+        for key, entries in evidence.functions.items():
+            errors = [evidence.strict_verification_errors[rid] for _, rid, _ in entries
+                      if rid in evidence.strict_verification_errors]
+            if errors and key not in anchors:
+                failures[key] = 'strict re-verification failed: ' + errors[0]
+        cache[cache_key] = scoped, result, anchors, failures
+    scoped, result, anchors, failures = cache[cache_key]
+    # A predecessor was independent for its own selection. Recheck that
+    # independence in the consumer's larger closure before borrowing it.
+    failed_rows = set(scoped.scope['independence_failed_rows'])
+    failed_rows.update(result.get('accepted_failing', ()))
+    failed_rows.update(result.get('accepted_disagreement', ()))
+    for anchor in group_anchors.values():
+        if anchor.get('predecessor') not in closure['predecessors']:
+            continue
+        prior = anchor['reference_closure']
+        bad = sorted(set(prior['rows']) & failed_rows)
+        bad_keys = sorted(key for key in prior['data_keys'] if
+                          scoped.anchor_conflicts.get(key_from_text(key), {}).get('category') == 'independence')
+        if bad or bad_keys:
+            raise Refusal('predecessor certificate has a non-independent witness in consumer closure: ' +
+                          anchor['predecessor'] + ': ' + (bad[0] if bad else bad_keys[0]))
+    return scoped, result, anchors, failures, closure
+
+
 def required_accepted_anchor_rows(evidence, ledger):
     """Accepted rows whose function entries are actually referenced by this collection."""
     rows_by_id = {row['id']: row for row in ledger}
@@ -498,6 +716,27 @@ def required_accepted_anchor_rows(evidence, ledger):
         for _, rid, _ in evidence.functions.get(key, ()):
             if rid in accepted:
                 required.add(rid)
+    # Freshly verify the accepted implementation closure too, not only its
+    # first function entry. Payload references are already part of this index.
+    inventory = _reference_closure_inventory(evidence, ledger)
+    # Data/bss records and callback witnesses also need their provider rows
+    # freshly verified, even when no member calls that provider function.
+    keys = set().union(*(inventory['row_keys'][rid] for rid in pending_ids))
+    processed = set()
+    while True:
+        todo = required - processed
+        if not todo:
+            owners = {w['row'] for w in inventory['witnesses'] if w['data_key'] is not None
+                      and key_from_text(w['data_key']) in keys}
+            new = (owners & accepted.keys()) - required
+            if not new:
+                break
+            required.update(new)
+            todo = new
+        for rid in todo:
+            processed.add(rid)
+            keys.update(inventory['row_keys'][rid])
+            required.update(target for target in inventory['row_edges'][rid] if target in accepted)
     return [accepted[rid] for rid in sorted(required)]
 
 
@@ -1299,6 +1538,10 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
     for rid in group['members']:
         if rid not in evidence.rows:
             raise Refusal(_row_status(evidence, rid, by_id))
+    if not hasattr(evidence, 'strict_verified_ids') or not hasattr(evidence, 'strict_verification_errors'):
+        raise Refusal('fresh strict anchor verification context required')
+    evidence, consistency_result, accepted_functions, accepted_anchor_failures, closure = proof_local_anchors(
+        group, evidence, ledger, units, group_anchors)
     accepted_anchor_failures = accepted_anchor_failures or {}
     group_rows = {}
     for rid in group['members']:
@@ -1420,12 +1663,13 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
                  data_keys=sorted(key_text(key) for key in definition_keys),
                  anchors=anchors_used, code=code_proved, data=definitions_proved,
                  predecessors=pred, input_fingerprint=input_fingerprint,
+                 witness_policy=WITNESS_POLICY, reference_closure=closure,
                  scope='verification-only; no recovery.json status or production module')
     proof['proof_sha256'] = digest(canonical(proof))
     return proof
 
 
-def _input_snapshot(ledger_bytes, ledger, units=None):
+def _input_snapshot(ledger_bytes, ledger, units=None, evidence=None, groups=()):
     """Validate and hash every input used by collection, replay, and strict anchors."""
     profiles, objects = {}, {}
     profile_set = {(row['source'], tuple(row['flags'])) for row in ledger}
@@ -1510,7 +1754,11 @@ def _input_snapshot(ledger_bytes, ledger, units=None):
         import_libraries[path.name.casefold()] = file_hash(path)
 
     toolchain_id = match.verify_toolchain(match.DEFAULT_TOOLCHAIN)
-    snapshot = dict(schema=SCHEMA, recovery_sha256=digest(ledger_bytes), profiles=profiles,
+    snapshot = dict(schema=SCHEMA, witness_policy=WITNESS_POLICY,
+                    reference_closures={group['group_id']: proof_reference_closure(group, evidence, ledger)['sha256']
+                                        for group in groups} if evidence is not None else {},
+                    fresh_object_identity='complete raw COFF bytes, including relocation symbol indices and timestamp',
+                    recovery_sha256=digest(ledger_bytes), profiles=profiles,
                     linked_plans=linked_plans,
                     fresh_object_sha256=objects, reference_evidence=reference_files,
                     modules={path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path): sha
@@ -1570,6 +1818,7 @@ def _certificate_from_proof(proof, known_certificates):
                                  certificate_sha256=predecessor['certificate_sha256']))
     return seal_certificate(dict(
         schema=SCHEMA, group_id=proof['group_id'], module=proof['module'],
+        witness_policy=proof['witness_policy'], reference_closure=proof['reference_closure'],
         members=proof['members'], anchor_data=anchor_data, predecessors=predecessors,
         input_fingerprint=proof['input_fingerprint'], proof_sha256=proof['proof_sha256'],
         proof=proof, scope='verification-only; separate from strict matching'))
@@ -1599,10 +1848,12 @@ def _independently_verify_old(cert, valid, groups_by_id, evidence, ledger, units
         for member in predecessor_proof.get('members', []):
             group_anchors[key_from_text(member['key'])] = dict(rva=member['rva'], size=0,
                                                            kind='function', authority='GROUP_LINKED predecessor',
+                                                           reference_closure=predecessor_proof['reference_closure'],
                                                            predecessor=predecessor_id)
         for item in predecessor_proof.get('data', []):
             group_anchors[key_from_text(item['key'])] = dict(rva=item['rva'], size=item['size'],
                                                          kind='data', authority='GROUP_LINKED predecessor',
+                                                         reference_closure=predecessor_proof['reference_closure'],
                                                          predecessor=predecessor_id)
     try:
         proof = verify_group(group, evidence, ledger, units, consistency_result,
@@ -1638,9 +1889,9 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
     if post_collection_snapshot != pre_collection_snapshot:
         raise Refusal('inputs changed during fresh collection')
     consistency_result = c.evaluate(evidence)
-    snapshot = _input_snapshot(ledger_bytes, ledger, units)
-    fingerprint = snapshot['input_fingerprint']
     module_index, groups = candidate_graph(evidence, ledger)
+    snapshot = _input_snapshot(ledger_bytes, ledger, units, evidence, groups)
+    fingerprint = snapshot['input_fingerprint']
     groups_by_id = {group['group_id']: group for group in groups}
     strict_anchor_rows = required_accepted_anchor_rows(evidence, ledger)
     strict_verified_ids, strict_compiler_calls, strict_verification_errors = verify_accepted_anchor_rows(
@@ -1649,6 +1900,8 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
         strict_anchor_rows, output_dir)
     strict_verified_ids.update(linked_verified_ids)
     strict_verification_errors.update(linked_errors)
+    evidence.strict_verified_ids = strict_verified_ids
+    evidence.strict_verification_errors = strict_verification_errors
     accepted_functions, accepted_anchor_failures = accepted_anchor_closure(
         evidence, ledger, strict_verified_ids, consistency_result)
     if strict_verification_errors:
@@ -1687,10 +1940,12 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
         for member in proof['members']:
             group_anchors[key_from_text(member['key'])] = dict(rva=member['rva'], size=0,
                                                            kind='function', authority='GROUP_LINKED predecessor',
+                                                           reference_closure=proof['reference_closure'],
                                                            predecessor=cert_id)
         for item in proof.get('data', []):
             group_anchors[key_from_text(item['key'])] = dict(rva=item['rva'], size=item['size'],
                                                          kind='data', authority='GROUP_LINKED predecessor',
+                                                         reference_closure=proof['reference_closure'],
                                                          predecessor=cert_id)
 
     # Candidate collection is shared. In all-population mode, run a proof for every
@@ -1711,7 +1966,10 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
             refused_by_group[ident] = None
             continue
         try:
-            used_keys = _group_used_keys(group, evidence)
+            # Include predecessors reached through accepted implementations,
+            # not only references emitted directly by this SCC's members.
+            used_keys = {key_from_text(key) for key in
+                         proof_reference_closure(group, evidence, ledger)['data_keys']}
             own_keys = ({evidence.rows[rid]['own'] for rid in group['members']}
                         | set(group['data_keys']))
             predecessor_ids = predecessor_certificates_for(used_keys - own_keys, group_anchors)
@@ -1725,10 +1983,12 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
             for member in proof['members']:
                 group_anchors[key_from_text(member['key'])] = dict(rva=member['rva'], size=0,
                                                                     kind='function', authority='GROUP_LINKED predecessor',
+                                                                    reference_closure=proof['reference_closure'],
                                                                     predecessor=ident)
             for item in proof['data']:
                 group_anchors[key_from_text(item['key'])] = dict(rva=item['rva'], size=item['size'],
                                                                   kind='data', authority='GROUP_LINKED predecessor',
+                                                                  reference_closure=proof['reference_closure'],
                                                                   predecessor=ident)
             refused_by_group[ident] = None
         except Refusal as error:
@@ -1740,7 +2000,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
         # independent proof callback before remaining usable as anchors.
         reverified_proofs = {}
         verify_certificate_dag(
-            list(certificates.values()), fingerprint,
+            json.loads(canonical(list(certificates.values()))), fingerprint,
             verify_one=lambda cert, valid: _independently_verify_old(
                 cert, valid, groups_by_id, evidence, ledger, units, consistency_result,
                 accepted_functions, fingerprint, accepted_anchor_failures, reverified_proofs))
@@ -1854,7 +2114,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                       top_unlock_objects=unlock_objects)
     runtime_seconds = time.perf_counter() - started
 
-    receipt = dict(schema=SCHEMA, status='completed', mode='all' if all_mode else 'pilot',
+    receipt = dict(schema=SCHEMA, witness_policy=WITNESS_POLICY, status='completed', mode='all' if all_mode else 'pilot',
                    input_fingerprint=fingerprint,
                    input_snapshot=snapshot, compiler_calls=compiler_calls,
                    strict_anchor_rows=len(strict_anchor_rows),
@@ -1875,7 +2135,9 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                                         for certificate in old_certificates}
                                         if stale_old_reason else set())),
                        discarded=len(discarded_old_certificates)),
-                   consistency=dict(equal_rows=len(evidence.rows), refused_rows=len(evidence.refused),
+                   collection_evaluation_scope='shared base after selection-independent pruning; before proof-local pruning',
+                   candidate_graph_scope='shared base after selection-independent pruning; before proof-local pruning',
+                   consistency=dict(scope='shared base, not proof-local results', equal_rows=len(evidence.rows), refused_rows=len(evidence.refused),
                                     evaluation_conflicts=len(consistency_result['conflicts']),
                                     evaluation_defects=len(consistency_result['defects']),
                                     compile_failures=evidence.scope.get('compile_failures', [])),
@@ -1897,7 +2159,7 @@ def run_pilot(output_dir=OUT, jobs=4, all_mode=False):
                    no_recovery_status_changes=True)
     if ledger_path.read_bytes() != ledger_bytes:
         raise Refusal('recovery.json changed before GROUP_LINKED publication')
-    publication_snapshot = _input_snapshot(ledger_bytes, ledger, units)
+    publication_snapshot = _input_snapshot(ledger_bytes, ledger, units, evidence, groups)
     if publication_snapshot != snapshot:
         raise Refusal('input or verifier implementation changed before GROUP_LINKED publication')
     for ident, certificate in sorted(new_certificates.items()):

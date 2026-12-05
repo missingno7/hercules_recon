@@ -117,3 +117,21 @@ independently established.
 **Anchors from earlier group proofs (owner, 2026-12-02).** A previously proven GROUP_LINKED group may serve as an
 external anchor for another group, provided its proof is valid and independently verified, the condensed dependency
 graph remains acyclic, and invalidation propagates transitively through all dependent proofs.
+
+**Owner ruling (2026-12-05): proof-local witness selection.** For GROUP_LINKED accepted-anchor closure only, selected pending callers are the current group's freshly collected reference closure (calls, jumps, recursively referenced data-pointer payloads, references traversed through accepted implementation anchors, and independently reverified predecessor certificate closures). A witness overlapping any member or pending row in that closure remains refused. Witness edges returning to those pending assumptions, including two-caller and transitive witness cycles, are refused. An unrelated pending caller in the same verification run does not invalidate a native witness: its identity must remain grounded in hash-pinned original bytes, complete existing-form decode and exact original relocation/encoding checks, and a separately freshly verified accepted binding/owner; correctness of an unproven reconstructed witness host is never assumed. Preserve symbol identity, exact bytes, relocation addends/kinds, data extents (minimum stays minimum), fixed-base exclusion/context checks and freshness. Certificates and the population fingerprint pin policy proof-local-native-witness-v2-2026-12-05, selected reference closures and witness inputs; changed policy, sources, references, witnesses or predecessors invalidate and reverify all dependent proofs. This changes neither strict/relocated matching acceptance nor recovery.json statuses.
+
+The dependency/cycle inventory is limited to references emitted by the existing
+collector for instruction-equal rows, recursively traversed data-pointer
+payloads, and independently reverified predecessor closures. Failed or
+non-instruction-equal native hosts have no outgoing implementation edges in this
+inventory; imports terminate at independently checked PE import slots, rather
+than tracing the imported implementation. A native witness outside the selected
+closure uses only verified original bytes, not correctness of that host's
+unproven reconstruction. This scope does not claim whole-program cycle absence.
+Every pinned data/BSS/callback record's provider is freshly strictly verified;
+COFF-key resolution failure or missing verification context refuses. Base-pass
+minimum-extent and unsupported-provenance exclusions remain active and propagate
+through every scoped accepted-anchor closure. Population consistency and SCC
+collection statistics describe the shared base after selection-independent
+pruning, not per-group pruning results. Fresh object fingerprints retain every
+raw COFF byte, including relocation symbol indices and build metadata.
