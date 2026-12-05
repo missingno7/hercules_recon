@@ -1,0 +1,1050 @@
+{
+  "schema": 1,
+  "family": "eng1_tick_scripted_actor",
+  "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+  "functions": [
+    "eng1.tick_scripted_actor"
+  ],
+  "regions": [
+    {
+      "name": "script_prefix",
+      "size": 36,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x58d50"
+      },
+      "writes": [],
+      "rva": "0x58d50"
+    },
+    {
+      "name": "actor",
+      "va": "0x50010000",
+      "size": 228,
+      "kind": "buffer",
+      "initial": {
+        "hex": "962fb43eaff32ec0e6534add1f19fdba4503407cf4056de8af0e578afb921a4bafc96ce63b674f3868368c9b441b45bffde8ac88d57d7770aeaf70a1be71f7a1b08c641c603f269540ce7eb46a6f1cd1c171e59c5c2ff5193567d1fc8a89b19af3e6b9956c7447683d855b933fbb225b38aa707e1a8e361398c6010f4363e0551144cd79e12fb83c56c9aacfa737e12509fb0c95b38a47ddf7956a926cd756752ff4569407b1926081a3dc8b004e13736baf2a1d2d5b51c1727e57df71c093b78faf6e1e67af97795b3f99784021d2eb62d38b81dd79d29e584177ef49cf6c20df15e9c9"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_frame_script_58d50_prefix": "$script_prefix"
+  },
+  "stubs": {
+    "release_actor": {
+      "rva": "0x27e20",
+      "symbols": [
+        "_release_actor"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "observe": [
+        "script_prefix"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true,
+      "responses": [
+        {}
+      ]
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Synthetic writable actor plus the exact original 9-DWORD table prefix; record release_actor call boundary only. No capacity or callee behavior claim.",
+    "data_providers": [
+      {
+        "name": "script_prefix",
+        "rva": "0x58d50",
+        "type": "u32",
+        "count": 9,
+        "symbols": [
+          "_g_frame_script_58d50_prefix"
+        ],
+        "initial": {
+          "pe_rva": "0x58d50"
+        },
+        "domain": "Original ENG1 bytes at RVA 0x58d50; the initialized 0x21980 caller starts phase 0 and the negative sentinel at index 8 ends the observed sequence; no claim beyond this prefix."
+      }
+    ],
+    "recording_hooks": {
+      "release_actor": {
+        "rva": "0x27e20",
+        "symbols": [
+          "_release_actor"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Record only the native release_actor entry and actor state at the call boundary; release behavior is excluded."
+      }
+    }
+  },
+  "cases": [
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "positive_after_decrement",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            2
+          ],
+          [
+            50,
+            "u16",
+            0
+          ],
+          [
+            52,
+            "u16",
+            4951
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "script_phase_0_to_2",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            1
+          ],
+          [
+            50,
+            "u16",
+            0
+          ],
+          [
+            52,
+            "u16",
+            4951
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "script_phase_2_to_4",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            1
+          ],
+          [
+            50,
+            "u16",
+            2
+          ],
+          [
+            52,
+            "u16",
+            4951
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "script_phase_4_to_6",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            1
+          ],
+          [
+            50,
+            "u16",
+            4
+          ],
+          [
+            52,
+            "u16",
+            4951
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "script_phase_6_to_8",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            1
+          ],
+          [
+            50,
+            "u16",
+            6
+          ],
+          [
+            52,
+            "u16",
+            4951
+          ]
+        ]
+      }
+    },
+    {
+      "entry": "eng1.tick_scripted_actor",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$actor"
+      },
+      "returns": [],
+      "pop": 0,
+      "name": "negative_sentinel_release",
+      "writes": {
+        "actor": [
+          [
+            48,
+            "u16",
+            1
+          ],
+          [
+            50,
+            "u16",
+            8
+          ],
+          [
+            52,
+            "u16",
+            9320
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.tick_scripted_actor",
+    "recovery_status": "FUNCTION_MATCH_RELOCATED",
+    "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+    "prototype": {
+      "id": "eng1.tick_scripted_actor",
+      "status": "FUNCTION_MATCH_RELOCATED",
+      "source": "src/eng1/actor_continuation.c",
+      "symbol": "_tick_scripted_actor",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x219e0",
+      "size": 96,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void tick_scripted_actor(Actor *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "name": "actor",
+            "size": 228,
+            "shape": {
+              "type": "Actor",
+              "declared_size": 228,
+              "accesses": [
+                {
+                  "offset": 48,
+                  "width": 2,
+                  "read": true,
+                  "write": true,
+                  "instruction": "0x4",
+                  "indexed": false
+                },
+                {
+                  "offset": 48,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x8",
+                  "indexed": false
+                },
+                {
+                  "offset": 50,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x11",
+                  "indexed": false
+                },
+                {
+                  "offset": 50,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x21",
+                  "indexed": false
+                },
+                {
+                  "offset": 48,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x28",
+                  "indexed": false
+                },
+                {
+                  "offset": 52,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x3e",
+                  "indexed": false
+                },
+                {
+                  "offset": 50,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x42",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 228,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "actor": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[0]",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[1]",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[2]",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[3]",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[4]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[5]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_2c[0]",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[1]",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[2]",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[3]",
+            "offset": 47,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "ticks",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "phase",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "frame",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_36[0]",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[1]",
+            "offset": 55,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[2]",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[3]",
+            "offset": 57,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "field_4a",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "parameter",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "unknown_58[0]",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[1]",
+            "offset": 89,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[2]",
+            "offset": 90,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[3]",
+            "offset": 91,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_x",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_y",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_z",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "direction_x",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "velocity_x",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_y",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_z",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_frame_script_58d50_prefix",
+        "offset": 29,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_frame_script_58d50_prefix",
+        "offset": 53,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_release_actor",
+        "offset": 73,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/actor_continuation.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px02\\wt\\work\\cmp1-02\\build\\f4185ab69e0e42e7.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px02\\wt\\src\\eng1\\actor_continuation.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.12984870001673698,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px02\\wt\\src\\eng1\\actor_continuation.c": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7"
+      },
+      "stdout": "actor_continuation.c\r\n",
+      "stderr": "",
+      "object_sha256": "8f4b59d86349129974516bc0e168847aceb320784d52a745dbba17d77d223fa9",
+      "object_path": "work\\cmp1-02\\build\\f4185ab69e0e42e7.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_frame_script_58d50_prefix",
+        "source": "explicit_contract",
+        "evidence": [
+          "evidence/actor_continuation_region.json",
+          "evidence/eng1_token_startup.json"
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 32,
+      "udt_layouts": 4,
+      "type_stream_sha256": "29465e31cd827ee628a8f1fb3d677c8d0add1d9467fe7953ec4b45a5d83d00ca"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 228,
+          "accesses": [
+            {
+              "offset": 48,
+              "width": 2,
+              "read": true,
+              "write": true,
+              "instruction": "0x4",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x8",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x11",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x21",
+              "indexed": false
+            },
+            {
+              "offset": 48,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x28",
+              "indexed": false
+            },
+            {
+              "offset": 52,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x3e",
+              "indexed": false
+            },
+            {
+              "offset": 50,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x42",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 228,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.621065900020767,
+    "seed": 691991,
+    "random_count": 0,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": [
+      "evidence/actor_continuation_region.json",
+      "evidence/eng1_token_startup.json"
+    ],
+    "scope": "Only normal startup phase 0 and the even phase states reached by the original nine-entry 0x58d50 prefix; terminal phase 8 tests the negative sentinel.",
+    "explicit_recording_contract": {
+      "callee": "release_actor",
+      "native_rva": "0x27e20",
+      "observes": [
+        "actor",
+        "script_prefix"
+      ],
+      "responses": "void call, no fallback"
+    },
+    "resolved_contract_obligations": [
+      {
+        "kind": "callee_return_sequence",
+        "subject": "release_actor",
+        "resolution": "The source declaration is void and the caller discards EAX; recording hook supplies one explicit empty response. The hook records the actor state at the call boundary."
+      }
+    ]
+  }
+}

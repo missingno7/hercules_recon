@@ -1,0 +1,421 @@
+{
+  "schema": "cmp1-02.diagnostics.v1",
+  "lane": "cmp1-02",
+  "tested_head": "be1d5d7e3eb7c6cfe215957982d47ae5f7122ac8",
+  "package_rebase_head": "e5ca974b11d481ac7e5364c8cc5cfa36a53cb251",
+  "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+  "packet_sha256": "b4c8e2610f51bd5fffe7112a0bc0fe90da12f59768bcff34350f1305d051039b",
+  "owned_source_files": {
+    "src/eng1/actor_unit_282e0.cpp": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+    "src/eng1/actor_pipeline_255f0.cpp": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+    "src/eng1/actor_pipeline.c": "f8aba7245b18d2df99ea6d1def786a45ee1a98b3266c747074df0283af40dab1",
+    "src/eng1/actor_control_tail.c": "bcd74682f61f6df60d9af29666b87248eeb0b3bcefb1afc50c4fb83ae66980d5",
+    "src/eng1/actor_control_update_2cd30.c": "355267cb8301ab1b8f6c709baccbc1171cbf27381b7a418b2c3ddfe7b72b3387",
+    "src/eng1/actor_continuation.c": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+    "src/eng3/actor_services_1e000.c": "adc1e48e063ceb2cc6a6be0d4cd4d4ddc7635a01ba75a83b36deb3421386b259",
+    "src/pc/host_pool_lifecycle_repaired.c": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2",
+    "src/eng1/actor_pool_allocators.c": "0965afa917668a79ac317dde85182c4e33151973a059e16d380b6a69df459b92",
+    "src/eng1/middle_actor_factory.cpp": "2edc71cb6e54cde0418edb350309c691b784de307bbcc3c7e0ed30dd5e49e5b6",
+    "src/eng1/spawn_services.c": "971fe773da5aa673e5a8ccdd71c156c850eaa364fb21f9f239f21ee516f9d868",
+    "src/eng1/actor_links.c": "74ceb8e53c76aacf69151553c5e27d623ce55b2a30fe4f4199fbe96401e0c182",
+    "src/pc/host_pool_repaired.c": "115c5e969b4cfff3470d2f08e1a8923b03a392536448ebe14815df17d2bc4ac0"
+  },
+  "functions": [
+    {
+      "id": "eng1.tick_scripted_actor",
+      "rva": "0x219e0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "current_source": "src/eng1/actor_continuation.c",
+      "current_source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/fixtures/tick_scripted_actor_dual.json",
+      "blocker": null,
+      "observable_effects": "Dual replay: six startup-derived states, phase 0/2/4/6/8 through the exact 9-DWORD table at ENG1 RVA 0x58d50; the phase-8 negative sentinel records release_actor and call-boundary actor/table state. 12/12 compiler-case combinations pass. No claim beyond this finite prefix.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/actor_continuation.c",
+        "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x219e0",
+        "size_equal": true,
+        "same_instruction_multiset": true,
+        "real_difference_count": 0,
+        "family": "reference-only",
+        "dominant_class": "identical",
+        "first_real_difference": null,
+        "relocation_count": 3,
+        "compiled_size": 96,
+        "native_size": 96
+      },
+      "dual_compiler_fixture": {
+        "path": "evidence/cmp1_02_actor_lifecycle/fixtures/tick_scripted_actor_dual.json",
+        "cases_per_compiler": 6,
+        "compilers": [
+          "vc5",
+          "modern-msvc"
+        ],
+        "passed": 12,
+        "failed": 0,
+        "fixture_sha256": "a56e7e48e9a5219c02a0dbdedd825130ae0a2e5861ace61a59b275b1b41243e4",
+        "table_region_initial_sha256": "a5d5bb3b92fc591b4d56ab08940dc3f2ae8df5921a80ce8880739aeb3f4f5e7c",
+        "source_sha256": {
+          "src/eng1/actor_continuation.c": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7"
+        }
+      }
+    },
+    {
+      "id": "ENG1:21aa0",
+      "rva": "0x21aa0",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_continuation.c",
+      "current_source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+      "evidence_path": "evidence/actor_continuation_region.json",
+      "blocker": "No current recovery.json row or recorded compiler recipe for native _tick_spawn_phase; fixture tools cannot bind this packet lead to a compiler target.",
+      "observable_effects": "Native _tick_spawn_phase and source candidate eng1_21aa0 have ordered RNG/spawn/callback effects, but their identity/prototype is not current recovery state."
+    },
+    {
+      "id": "ENG1:21d10",
+      "rva": "0x21d10",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_continuation.c",
+      "current_source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+      "evidence_path": "evidence/actor_continuation_region.json",
+      "blocker": "No current recovery.json row or recorded compiler recipe for native _tick_spinning_particle; fixture tools cannot bind this packet lead to a compiler target.",
+      "observable_effects": "Native _tick_spinning_particle reads position/velocity/spin, updates actor, queries collision, then conditionally resolves, consumes RNG, spawns, sounds/removes and sets effect phase; no current recovery row."
+    },
+    {
+      "id": "ENG1:270c0",
+      "rva": "0x270c0",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_pool_allocators.c",
+      "current_source_sha256": "0965afa917668a79ac317dde85182c4e33151973a059e16d380b6a69df459b92",
+      "evidence_path": "evidence/eng1_worklist_factories.json",
+      "blocker": "No current recovery row; the current-source native fixture attempt stopped in the shared helper link on unresolved _g_configuration_dword_71370, _g_kind_info, and _g_configuration_dword_7139c. Modern replay also missing.",
+      "observable_effects": "Factory reads descriptor fields through separately reloaded roots, allocates/initializes actor, writes live/saved XYZ and flags, calls callback, returns actor; current provider is actor_pool_allocators.c."
+    },
+    {
+      "id": "ENG1:27720",
+      "rva": "0x27720",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/middle_actor_factory.cpp",
+      "current_source_sha256": "2edc71cb6e54cde0418edb350309c691b784de307bbcc3c7e0ed30dd5e49e5b6",
+      "evidence_path": "evidence/eng1_worklist_factories.json",
+      "blocker": "No current recovery row; the current-source native fixture attempt stopped in the shared helper link on unresolved _g_configuration_dword_71370, _g_kind_info, and _g_configuration_dword_7139c. Modern replay also missing.",
+      "observable_effects": "Middle factory allocates then initializes actor, writes record/actor fields, reads descriptor/callback; allocation failure returns null. Current provider is middle_actor_factory.cpp."
+    },
+    {
+      "id": "eng1.eng1_296e0",
+      "rva": "0x296e0",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_unit_282e0.cpp",
+      "current_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Need a bounded worklist provider and recording hooks for eng1_2a220/eng1_2a330 to compare helper arguments, call-boundary memory, support-actor global and packed return.",
+      "observable_effects": "Scans actor worklist, queries bounds for eligible actors, sets support_actor global to nearest relevant actor, returns packed above/below distance.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/actor_unit_282e0.cpp",
+        "source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x296e0",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 20,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "different mnemonic/opcode",
+          "compiled_instruction": "mov ebx, dword ptr [eax]",
+          "compiled_offset": "0x13",
+          "moved": false,
+          "native_instruction": "mov edx, dword ptr [eax + 8]",
+          "native_offset": "0xd"
+        },
+        "relocation_count": 8,
+        "compiled_size": 400,
+        "native_size": 400
+      }
+    },
+    {
+      "id": "eng1.eng1_29870",
+      "rva": "0x29870",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_unit_282e0.cpp",
+      "current_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Instruction multiset matches but order is moved; need worklist/helper fixture to verify call ordering, call-boundary memory and distance result.",
+      "observable_effects": "Scans actor worklist and bounds, tracks nearest above actor, updates support_actor global and returns packed distance.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/actor_unit_282e0.cpp",
+        "source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x29870",
+        "size_equal": true,
+        "same_instruction_multiset": true,
+        "real_difference_count": 0,
+        "family": "scheduling",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "identical",
+          "compiled_instruction": "mov ecx, dword ptr [esp + 0x10]",
+          "compiled_offset": "0x10d",
+          "moved": true,
+          "native_instruction": "mov ecx, dword ptr [esp + 0x10]",
+          "native_offset": "0x112"
+        },
+        "relocation_count": 7,
+        "compiled_size": 352,
+        "native_size": 352
+      }
+    },
+    {
+      "id": "eng1.eng1_299d0",
+      "rva": "0x299d0",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_unit_282e0.cpp",
+      "current_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Need a bounded worklist provider and recording hooks for eng1_2a220/eng1_2a330 to compare helper arguments, call-boundary memory, support-actor global and packed return.",
+      "observable_effects": "Scans actor worklist with flag-dependent bounds checks, updates support_actor global and returns packed above/below distance.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/actor_unit_282e0.cpp",
+        "source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x299d0",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 20,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "different mnemonic/opcode",
+          "compiled_instruction": "mov ebx, dword ptr [eax]",
+          "compiled_offset": "0x13",
+          "moved": false,
+          "native_instruction": "mov edx, dword ptr [eax + 8]",
+          "native_offset": "0xd"
+        },
+        "relocation_count": 8,
+        "compiled_size": 416,
+        "native_size": 416
+      }
+    },
+    {
+      "id": "eng1.eng1_2a010",
+      "rva": "0x2a010",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_unit_282e0.cpp",
+      "current_source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Need original-backed worklist/bounds/extent and grid-scan domains plus call hooks; the 3-instruction return-tail difference has no observable counterexample yet.",
+      "observable_effects": "Scans actor worklist and bounds; combines above/below actor distances with grid_scan_20b50 result; writes no direct actor fields.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/actor_unit_282e0.cpp",
+        "source_sha256": "ada66ebc222ad2bbbfd560c632c341e69ac91deed8c528935e11ff3e85d83dd3",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x2a010",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 3,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "unaligned",
+          "compiled_instruction": null,
+          "compiled_offset": null,
+          "moved": false,
+          "native_instruction": "mov eax, ecx",
+          "native_offset": "0x14b"
+        },
+        "relocation_count": 5,
+        "compiled_size": 352,
+        "native_size": 352
+      }
+    },
+    {
+      "id": "eng1.eng1_native_code_target_02cd30",
+      "rva": "0x2cd30",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_control_update_2cd30.c",
+      "current_source_sha256": "355267cb8301ab1b8f6c709baccbc1171cbf27381b7a418b2c3ddfe7b72b3387",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "recovery.json still names control_unit_2c030.c while config selects actor_control_update_2cd30.c; the existing fixture is pinned to a different source hash and unresolved 2d3f0/state domains remain.",
+      "observable_effects": "Timer/state pipeline updates, transition/callbacks, classification and clamp, then unresolved dependency 2d3f0 conditionally and 2d440 unconditionally, interpreter and motion/state synchronization.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/control_unit_2c030.c",
+        "source_sha256": "059a145c97e283d11f72cdab75adf0ce4d77e4b0c1ee561f0e50271a02754f7d",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x2cd30",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 5,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "different mnemonic/opcode",
+          "compiled_instruction": "and al, 0xef",
+          "compiled_offset": "0x40e",
+          "moved": false,
+          "native_instruction": "and eax, 0x10",
+          "native_offset": "0x40e"
+        },
+        "relocation_count": 103,
+        "compiled_size": 1216,
+        "native_size": 1216
+      }
+    },
+    {
+      "id": "eng1.eng1_native_dep_002d440",
+      "rva": "0x2d440",
+      "class": "PROVISIONAL",
+      "current_source": "src/eng1/actor_control_tail.c",
+      "current_source_sha256": "bcd74682f61f6df60d9af29666b87248eeb0b3bcefb1afc50c4fb83ae66980d5",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "recovery.json still names control_unit_2c030.c while config selects actor_control_tail.c; existing native cases omit opcodes 5/6/9 and audio variants, and modern replay is missing.",
+      "observable_effects": "Reads a six-byte script record by actor cursor and updates actor/control state by opcode; some variants call frame selector or play_sound.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/eng1/control_unit_2c030.c",
+        "source_sha256": "059a145c97e283d11f72cdab75adf0ce4d77e4b0c1ee561f0e50271a02754f7d",
+        "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+        "rva": "0x2d440",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 18,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "different mnemonic/opcode",
+          "compiled_instruction": "add byte ptr [eax], al",
+          "compiled_offset": "0x538",
+          "moved": false,
+          "native_instruction": "adc byte ptr [edx - 0x20effd2c], ch",
+          "native_offset": "0x537"
+        },
+        "relocation_count": 60,
+        "compiled_size": 1392,
+        "native_size": 1392
+      }
+    },
+    {
+      "id": "exe.host_pool_free_4750",
+      "rva": "0x4750",
+      "class": "PROVISIONAL",
+      "current_source": "src/pc/host_pool_repaired.c",
+      "current_source_sha256": "115c5e969b4cfff3470d2f08e1a8923b03a392536448ebe14815df17d2bc4ac0",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Existing native/source cases cover a bounded pool only; modern replay and malformed-header/invalid-owner-slot domains are missing.",
+      "observable_effects": "Range-checks pool payload, frees and coalesces block, emits diagnostic, clears owner slot if present.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/pc/host_pool_repaired.c",
+        "source_sha256": "115c5e969b4cfff3470d2f08e1a8923b03a392536448ebe14815df17d2bc4ac0",
+        "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+        "rva": "0x4750",
+        "size_equal": true,
+        "same_instruction_multiset": false,
+        "real_difference_count": 13,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "different mnemonic/opcode",
+          "compiled_instruction": "mov eax, 0x10",
+          "compiled_offset": "0xa",
+          "moved": false,
+          "native_instruction": "push edi",
+          "native_offset": "0x7"
+        },
+        "relocation_count": 4,
+        "compiled_size": 112,
+        "native_size": 112
+      }
+    },
+    {
+      "id": "exe.host_pool_bulk_free_47c0",
+      "rva": "0x47c0",
+      "class": "PROVISIONAL",
+      "current_source": "src/pc/host_pool_lifecycle_repaired.c",
+      "current_source_sha256": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "Existing native/source cases cover bounded bucket-0 layouts only; modern replay and malformed-header/null-owner-slot domains are missing.",
+      "observable_effects": "Walks pool blocks, calls host_free for allocated unpinned entries with nonnull owner, then compacts once.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/pc/host_pool_lifecycle_repaired.c",
+        "source_sha256": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2",
+        "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+        "rva": "0x47c0",
+        "size_equal": true,
+        "same_instruction_multiset": true,
+        "real_difference_count": 0,
+        "family": "real logic",
+        "dominant_class": "identical",
+        "first_real_difference": null,
+        "relocation_count": 6,
+        "compiled_size": 112,
+        "native_size": 112
+      }
+    },
+    {
+      "id": "exe.host_pool_compact_48a0",
+      "rva": "0x48a0",
+      "class": "PROVISIONAL",
+      "current_source": "src/pc/host_pool_lifecycle_repaired.c",
+      "current_source_sha256": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2",
+      "evidence_path": "evidence/cmp1_02_actor_lifecycle/diagnostics.json",
+      "blocker": "No direct original/source compaction transcript exists for the current candidate; the old semantic harness artifacts are absent and modern replay is missing.",
+      "observable_effects": "Scans unpinned pool blocks; moves into following free gap, updates owner pointer, coalesces and emits diagnostic; source/native extents differ.",
+      "fresh_vc5_funcdiff": {
+        "source": "src/pc/host_pool_lifecycle_repaired.c",
+        "source_sha256": "cb108687a63c3864891ade8b95b605f0c731fa0eae35f5cbaaa5aec13c9c7bf2",
+        "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d",
+        "rva": "0x48a0",
+        "size_equal": false,
+        "same_instruction_multiset": false,
+        "real_difference_count": 39,
+        "family": "extent",
+        "dominant_class": "identical",
+        "first_real_difference": {
+          "class": "immediate only",
+          "compiled_instruction": "sub esp, 0x10",
+          "compiled_offset": "0x0",
+          "moved": false,
+          "native_instruction": "sub esp, 0xc",
+          "native_offset": "0x0"
+        },
+        "relocation_count": 7,
+        "compiled_size": 320,
+        "native_size": 336
+      }
+    }
+  ],
+  "tooling": {
+    "funcdiff_command": "scripts/funcdiff.py --ids-file ...; five fresh VC5 source/profile groups for the ten ledger-backed targets",
+    "funcdiff_rows": 10,
+    "funcdiff_cl_compiler_events": 5,
+    "unrecorded_packet_ids": [
+      "ENG1:21aa0",
+      "ENG1:21d10",
+      "ENG1:270c0",
+      "ENG1:27720"
+    ],
+    "worklist_fixture_attempt": {
+      "script": "scripts/worklist_live_reads_differential.py",
+      "candidate": "src/eng1/actor_pool_allocators.c",
+      "result": "blocked_before candidate replay during current helper DLL link",
+      "unresolved": [
+        "g_configuration_dword_71370",
+        "g_kind_info",
+        "g_configuration_dword_7139c"
+      ]
+    },
+    "incidental_compile_attempt": {
+      "script": "scripts/eng1_spatial_query_differential.py --help",
+      "result": "failed during import-time compile: duplicate definition point_in_box_2a810 in src/shared/bounds.c; unrelated to packet targets"
+    },
+    "compiler_attempts": {
+      "captured_events": 16,
+      "uncaptured_incidental_failed_attempts": 1,
+      "total_cl_attempts": 17,
+      "simultaneous_jobs": 1,
+      "funcdiff_source_profile_groups": 5
+    },
+    "source_changes": 0,
+    "recovery_or_config_changes": 0,
+    "first_lane_blocker": "The first unqualified packet row, ENG1:21aa0, has no current recovery.json row/recipe, so the shared native-vs-source fixture tool cannot bind its packet lead to an exact target."
+  }
+}
