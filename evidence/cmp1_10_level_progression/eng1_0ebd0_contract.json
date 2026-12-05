@@ -1,0 +1,242 @@
+{
+  "family": "cmp1_10_ebd0_allocation_failure",
+  "scope": "One MUSIC.MUS loader path with context gates clear, file index zero, title length 0x1234, and both allocation calls returning null. The fixture compares ordered call targets/arguments (including dbg_printf promoted varargs), call-boundary snapshots and final writes under the shared bounded x86 interpreter; success/callback paths and production resource behavior are excluded.",
+  "evidence": [
+    "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+    "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+    "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+  ],
+  "data_providers": [
+    {
+      "name": "engine_interface_prefix",
+      "rva": "0x70f20",
+      "type": "u32",
+      "count": 2,
+      "symbols": [
+        "_g_engine_interface"
+      ],
+      "initial": {
+        "hex": "0000000000000150"
+      },
+      "domain": "One synthetic eight-byte interface head pointing to this fixture's context prefix; no production global extent or data-owner claim."
+    },
+    {
+      "name": "music_index",
+      "rva": "0x51690",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_music_file_51690"
+      ],
+      "initial": {
+        "hex": "00000000"
+      },
+      "domain": "One tested file index, zero, in the fixture-only input cell; no file-table capacity claim."
+    },
+    {
+      "name": "music_slot",
+      "rva": "0x6ef24",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_music_slot_6ef24"
+      ],
+      "initial": {
+        "hex": "00000000"
+      },
+      "domain": "One tested music-slot DWORD."
+    },
+    {
+      "name": "music_file_size",
+      "rva": "0x6ef30",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_music_file_size_6ef30"
+      ],
+      "initial": {
+        "hex": "00000000"
+      },
+      "domain": "One tested music-file-size DWORD."
+    },
+    {
+      "name": "music_state",
+      "rva": "0x6ef38",
+      "type": "u32",
+      "count": 1,
+      "symbols": [
+        "_g_eng1_dword_6ef38"
+      ],
+      "initial": {
+        "hex": "00000000"
+      },
+      "domain": "One tested post-load state DWORD."
+    },
+    {
+      "name": "fixture_music_context",
+      "va": "0x50010000",
+      "type": "u8",
+      "count": 690,
+      "symbols": [
+        "_cmp1_10_fixture_music_context"
+      ],
+      "initial": {
+        "fill": 0
+      },
+      "domain": "Synthetic context prefix through sfx_banks[0] and music_buffers[0], solely for this finite call path; no production context extent claim."
+    }
+  ],
+  "regions": [
+    {
+      "name": "level_file_zero",
+      "rva": "0x516a0",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x516a0"
+      },
+      "writable": false
+    },
+    {
+      "name": "music_filename",
+      "rva": "0x51a98",
+      "size": 10,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x51a98"
+      },
+      "writable": false
+    },
+    {
+      "name": "printf_format",
+      "rva": "0x51aa4",
+      "size": 24,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x51aa4"
+      },
+      "writable": false
+    }
+  ],
+  "bindings": {
+    "??_C@_09DIN@MUSIC?4MUS?$AA@": "$music_filename",
+    "??_C@_0BI@MDEP@LoadMusicSeqData?5?$CFd?5?$CFd?6?$AA@": "$printf_format",
+    "_g_level_files_516a0": "$level_file_zero",
+    "??_C@_09CAGMFAKE@MUSIC?4MUS@": "$music_filename",
+    "??_C@_0BI@ICMBEOGF@LoadMusicSeqData?5?$CFd?5?$CFd?6@": "$printf_format"
+  },
+  "recording_hooks": {
+    "dbg_printf": {
+      "rva": "0x1000",
+      "symbols": [
+        "_dbg_printf"
+      ],
+      "args": [
+        "u32"
+      ],
+      "format_arg": 0,
+      "kind": "cdecl_variadic",
+      "pop": 0,
+      "domain": "Original call target 0x1000; capture the constant format bytes and promoted signed integer arguments in stack order.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "title_0c350": {
+      "rva": "0x2c2f0",
+      "symbols": [
+        "_title_0c350"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 4660
+        }
+      ],
+      "domain": "Native wrapper target 0x2c2f0 returns the fixture's single file length 0x1234; independent file-service behavior excluded."
+    },
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "domain": "Native allocation target 0x2c3c0 returns null on both observed attempts; no allocator implementation/capacity claim."
+    },
+    "resource_reclaim": {
+      "rva": "0x1f6a0",
+      "symbols": [
+        "_resource_reclaim"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Native call target 0x1f6a0 is recorded with its one DWORD argument; allocator cleanup internals are excluded.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    },
+    "title_0c2a0": {
+      "rva": "0x2c230",
+      "symbols": [
+        "_title_0c2a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "Native load target 0x2c230 is outside the null-allocation path; hook exists only to keep the success path explicit if reached.",
+      "responses": [
+        {
+          "eax": 0
+        }
+      ]
+    }
+  },
+  "stubs": {
+    "fixture_load_complete_callback": {
+      "rva": "0xee40",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_0ee40"
+      ],
+      "domain": "Exact original callback entry; this selected allocation-failure path returns before invoking it."
+    },
+    "fixture_load_failed_callback": {
+      "rva": "0xedf0",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_0edf0"
+      ],
+      "domain": "Exact original callback entry; this selected allocation-failure path returns before invoking it."
+    }
+  }
+}

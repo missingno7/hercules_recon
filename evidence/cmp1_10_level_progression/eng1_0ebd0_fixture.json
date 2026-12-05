@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "family": "cmp1_10_ebd0_allocation_failure",
+  "scope": "One MUSIC.MUS loader path with context gates clear, file index zero, title length 0x1234, and both allocation calls returning null. The fixture compares ordered call targets/arguments (including dbg_printf promoted varargs), call-boundary snapshots and final writes under the shared bounded x86 interpreter; success/callback paths and production resource behavior are excluded.",
+  "functions": [
+    "eng1.eng1_0ebd0"
+  ],
+  "regions": [
+    {
+      "name": "level_file_zero",
+      "rva": "0x516a0",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x516a0"
+      },
+      "writable": false
+    },
+    {
+      "name": "music_filename",
+      "rva": "0x51a98",
+      "size": 10,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x51a98"
+      },
+      "writable": false
+    },
+    {
+      "name": "printf_format",
+      "rva": "0x51aa4",
+      "size": 24,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x51aa4"
+      },
+      "writable": false
+    },
+    {
+      "name": "engine_interface_prefix",
+      "size": 8,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "0000000000000150"
+      },
+      "writes": [],
+      "rva": "0x70f20"
+    },
+    {
+      "name": "music_index",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000000"
+      },
+      "writes": [],
+      "rva": "0x51690"
+    },
+    {
+      "name": "music_slot",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000000"
+      },
+      "writes": [],
+      "rva": "0x6ef24"
+    },
+    {
+      "name": "music_file_size",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000000"
+      },
+      "writes": [],
+      "rva": "0x6ef30"
+    },
+    {
+      "name": "music_state",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "hex": "00000000"
+      },
+      "writes": [],
+      "rva": "0x6ef38"
+    },
+    {
+      "name": "fixture_music_context",
+      "size": 690,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [],
+      "va": "0x50010000"
+    }
+  ],
+  "bindings": {
+    "??_C@_09DIN@MUSIC?4MUS?$AA@": "$music_filename",
+    "??_C@_0BI@MDEP@LoadMusicSeqData?5?$CFd?5?$CFd?6?$AA@": "$printf_format",
+    "_g_level_files_516a0": "$level_file_zero",
+    "??_C@_09CAGMFAKE@MUSIC?4MUS@": "$music_filename",
+    "??_C@_0BI@ICMBEOGF@LoadMusicSeqData?5?$CFd?5?$CFd?6@": "$printf_format",
+    "_g_engine_interface": "$engine_interface_prefix",
+    "_g_music_file_51690": "$music_index",
+    "_g_music_slot_6ef24": "$music_slot",
+    "_g_music_file_size_6ef30": "$music_file_size",
+    "_g_eng1_dword_6ef38": "$music_state",
+    "_cmp1_10_fixture_music_context": "$fixture_music_context"
+  },
+  "stubs": {
+    "fixture_load_complete_callback": {
+      "rva": "0xee40",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_0ee40"
+      ],
+      "domain": "Exact original callback entry; this selected allocation-failure path returns before invoking it."
+    },
+    "fixture_load_failed_callback": {
+      "rva": "0xedf0",
+      "args": [],
+      "pop": 0,
+      "symbols": [
+        "_eng1_0edf0"
+      ],
+      "domain": "Exact original callback entry; this selected allocation-failure path returns before invoking it."
+    },
+    "dbg_printf": {
+      "rva": "0x1000",
+      "symbols": [
+        "_dbg_printf"
+      ],
+      "args": [
+        "u32"
+      ],
+      "format_arg": 0,
+      "kind": "cdecl_variadic",
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "level_file_zero",
+        "music_filename",
+        "printf_format",
+        "engine_interface_prefix",
+        "music_index",
+        "music_slot",
+        "music_file_size",
+        "music_state",
+        "fixture_music_context"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "title_0c350": {
+      "rva": "0x2c2f0",
+      "symbols": [
+        "_title_0c350"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 4660
+        }
+      ],
+      "observe": [
+        "level_file_zero",
+        "music_filename",
+        "printf_format",
+        "engine_interface_prefix",
+        "music_index",
+        "music_slot",
+        "music_file_size",
+        "music_state",
+        "fixture_music_context"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        },
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "level_file_zero",
+        "music_filename",
+        "printf_format",
+        "engine_interface_prefix",
+        "music_index",
+        "music_slot",
+        "music_file_size",
+        "music_state",
+        "fixture_music_context"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "resource_reclaim": {
+      "rva": "0x1f6a0",
+      "symbols": [
+        "_resource_reclaim"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "level_file_zero",
+        "music_filename",
+        "printf_format",
+        "engine_interface_prefix",
+        "music_index",
+        "music_slot",
+        "music_file_size",
+        "music_state",
+        "fixture_music_context"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    },
+    "title_0c2a0": {
+      "rva": "0x2c230",
+      "symbols": [
+        "_title_0c2a0"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 0
+        }
+      ],
+      "observe": [
+        "level_file_zero",
+        "music_filename",
+        "printf_format",
+        "engine_interface_prefix",
+        "music_index",
+        "music_slot",
+        "music_file_size",
+        "music_state",
+        "fixture_music_context"
+      ],
+      "recording_observe_all": true,
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "engine_interface_prefix",
+        "rva": "0x70f20",
+        "type": "u32",
+        "count": 2,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "hex": "0000000000000150"
+        },
+        "domain": "One synthetic eight-byte interface head pointing to this fixture's context prefix; no production global extent or data-owner claim."
+      },
+      {
+        "name": "music_index",
+        "rva": "0x51690",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_music_file_51690"
+        ],
+        "initial": {
+          "hex": "00000000"
+        },
+        "domain": "One tested file index, zero, in the fixture-only input cell; no file-table capacity claim."
+      },
+      {
+        "name": "music_slot",
+        "rva": "0x6ef24",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_music_slot_6ef24"
+        ],
+        "initial": {
+          "hex": "00000000"
+        },
+        "domain": "One tested music-slot DWORD."
+      },
+      {
+        "name": "music_file_size",
+        "rva": "0x6ef30",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_music_file_size_6ef30"
+        ],
+        "initial": {
+          "hex": "00000000"
+        },
+        "domain": "One tested music-file-size DWORD."
+      },
+      {
+        "name": "music_state",
+        "rva": "0x6ef38",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_dword_6ef38"
+        ],
+        "initial": {
+          "hex": "00000000"
+        },
+        "domain": "One tested post-load state DWORD."
+      },
+      {
+        "name": "fixture_music_context",
+        "va": "0x50010000",
+        "type": "u8",
+        "count": 690,
+        "symbols": [
+          "_cmp1_10_fixture_music_context"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "domain": "Synthetic context prefix through sfx_banks[0] and music_buffers[0], solely for this finite call path; no production context extent claim."
+      }
+    ],
+    "recording_hooks": {
+      "dbg_printf": {
+        "rva": "0x1000",
+        "symbols": [
+          "_dbg_printf"
+        ],
+        "args": [
+          "u32"
+        ],
+        "format_arg": 0,
+        "kind": "cdecl_variadic",
+        "pop": 0,
+        "domain": "Original call target 0x1000; capture the constant format bytes and promoted signed integer arguments in stack order.",
+        "responses": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "title_0c350": {
+        "rva": "0x2c2f0",
+        "symbols": [
+          "_title_0c350"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 4660
+          }
+        ],
+        "domain": "Native wrapper target 0x2c2f0 returns the fixture's single file length 0x1234; independent file-service behavior excluded."
+      },
+      "title_0c450": {
+        "rva": "0x2c3c0",
+        "symbols": [
+          "_title_0c450"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ],
+        "domain": "Native allocation target 0x2c3c0 returns null on both observed attempts; no allocator implementation/capacity claim."
+      },
+      "resource_reclaim": {
+        "rva": "0x1f6a0",
+        "symbols": [
+          "_resource_reclaim"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Native call target 0x1f6a0 is recorded with its one DWORD argument; allocator cleanup internals are excluded.",
+        "responses": [
+          {
+            "eax": 0
+          }
+        ]
+      },
+      "title_0c2a0": {
+        "rva": "0x2c230",
+        "symbols": [
+          "_title_0c2a0"
+        ],
+        "args": [
+          "u32",
+          "u32",
+          "u32",
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "domain": "Native load target 0x2c230 is outside the null-allocation path; hook exists only to keep the success path explicit if reached.",
+        "responses": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "eng1.eng1_0ebd0",
+      "args": [],
+      "vars": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "coff_relocations",
+      "subject": "_eng1_0ebd0",
+      "reason": "COFF metadata was unavailable; referenced globals/callees were not enumerated.",
+      "evidence_needed": "A successful pinned-toolchain object inspection."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "fixture_load_complete_callback",
+      "declared_type": null,
+      "reason": "No source declaration supplied the callee return type.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "fixture_load_failed_callback",
+      "declared_type": null,
+      "reason": "No source declaration supplied the callee return type.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.eng1_0ebd0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "54bd20d94ac4fe4351c1258e879512d601a3a95e06fe256ceef3009057555129",
+    "prototype": {
+      "id": "eng1.eng1_0ebd0",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/level_actors_0c730.c",
+      "symbol": "_eng1_0ebd0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0xebd0",
+      "size": 368,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int eng1_0ebd0(void)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [],
+    "build": null,
+    "binding_provenance": [
+      {
+        "symbol": "??_C@_09DIN@MUSIC?4MUS?$AA@",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "??_C@_0BI@MDEP@LoadMusicSeqData?5?$CFd?5?$CFd?6?$AA@",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_level_files_516a0",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "??_C@_09CAGMFAKE@MUSIC?4MUS@",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "??_C@_0BI@ICMBEOGF@LoadMusicSeqData?5?$CFd?5?$CFd?6@",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_music_file_51690",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_music_slot_6ef24",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_music_file_size_6ef30",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_g_eng1_dword_6ef38",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      },
+      {
+        "symbol": "_cmp1_10_fixture_music_context",
+        "source": "explicit_contract",
+        "evidence": [
+          "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+          "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+          "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": false,
+      "reason": "fresh COFF unavailable"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 0,
+    "generation_seconds": 0.3957027999567799,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": [
+      "ENG1.DLL+0x0ebd0 disassembly: call RVAs 0x1000, 0x2c2f0, 0x2c3c0, 0x1f6a0; context fields at +0x9c,+0xdf,+0x2b0,+0x13c; direct globals at 0x51690,0x516a0,0x6ef24,0x6ef30,0x6ef38.",
+      "ENG1.DLL+0x51a98 bytes: MUSIC.MUS\\0; ENG1.DLL+0x51aa4 bytes: LoadMusicSeqData %d %d\\n\\0.",
+      "src/eng1/level_actors_0c730.c declarations: LevelFile is directory pointer plus DWORD size; EngineContext offsets are from source ABI view; fixture does not promote full type ownership."
+    ]
+  }
+}

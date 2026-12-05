@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "lane_package_rehearsal_summary",
+  "command": "batch.py --dry-run --rebase --compiler-jobs 2",
+  "scratch_head": "e2a072c3ec45235284afef9da974b34b3bb42e56",
+  "scratch_checkout": "work/cmp1-10/rehearsal-main (independent index/worktree, shared object alternate)",
+  "status": "partial",
+  "package_hash_audit": "PASS: bind_before validated frozen inputs, destination preimages, and external target pin.",
+  "package_steps": [
+    {
+      "name": "bind_before",
+      "status": "PASS",
+      "compiler_calls": 0
+    },
+    {
+      "name": "masked_peers",
+      "status": "PASS",
+      "detail": "No changed masked profiles",
+      "compiler_calls": 0
+    },
+    {
+      "name": "strict_checkpoint",
+      "status": "PASS",
+      "compiler_calls": 0
+    }
+  ],
+  "completed_gates": [
+    {
+      "name": "strict_before",
+      "status": "PASS",
+      "rows": 1592,
+      "compiler_calls": 263
+    },
+    {
+      "name": "masked_similarity_verify",
+      "status": "PASS",
+      "rows": 711,
+      "sources": 176,
+      "failures": 0,
+      "compiler_calls": 111
+    },
+    {
+      "name": "linked_verify",
+      "status": "PASS",
+      "rows": 43,
+      "modules": 1,
+      "failures": 0,
+      "provenance_drifts": 43,
+      "compiler_calls": 9
+    },
+    {
+      "name": "consistency",
+      "status": "PASS",
+      "new": 0,
+      "repaid": 24,
+      "compiler_calls": 1645
+    }
+  ],
+  "incomplete_gates": [
+    {
+      "name": "working_pins",
+      "status": "INTERRUPTED",
+      "exit_code": 3221225794,
+      "reason": "The lane stopped the batch before the five-minute single-command cap; this is the interrupt exit, not a reported pin mismatch."
+    },
+    {
+      "name": "checkout_pins_both_autocrlf",
+      "status": "NOT_REACHED"
+    }
+  ],
+  "rehearsal_compiler_calls": 2028,
+  "overall_batch_record": {
+    "status": "running",
+    "working_pins_exit_code": 3221225794,
+    "start_head": "e2a072c3ec45235284afef9da974b34b3bb42e56",
+    "start_recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90"
+  }
+}
