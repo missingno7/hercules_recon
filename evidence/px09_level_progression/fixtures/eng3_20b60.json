@@ -1,0 +1,1479 @@
+{
+  "schema": 1,
+  "family": "px09_eng3_20b60_matrix_setup",
+  "scope": "One finite straight-cell matrix setup case for ENG3 0x20b60: one typed Eng3Cell, view yaw/pitch and x/z values, a 4096-entry synthetic sine prefix with two specified samples, and four recorded native interface wrappers. Wrapper implementations are excluded; their ordered argument and matrix boundaries are observed.",
+  "functions": [
+    "eng3.eng3_20b60"
+  ],
+  "regions": [
+    {
+      "name": "object_0_0_field_8",
+      "va": "0x50010000",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "hex": "962fb43eaff32ec0e6534add1f19fdba"
+      },
+      "writes": []
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x50000000",
+      "size": 112,
+      "kind": "buffer",
+      "initial": {
+        "hex": "c73ab0d98445afb9ed6e30eeb8a4296841edc7c63d2e16c46b0a66b455843976ec1b7d699b675ce3fc4eba00522d00fa55f5bf053f85fa01c8c16155c9bb35333b94754e1d8f3809a5d93ebda2915f510bc277e9b4699b17efa74e87e0a17de3308d1a334263c24835d36e47171fd5bc"
+      },
+      "writes": [
+        [
+          8,
+          "u32",
+          0
+        ],
+        [
+          8,
+          "u32",
+          1342242816
+        ]
+      ]
+    },
+    {
+      "name": "scratch",
+      "va": "0x51000000",
+      "size": 128,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": []
+    },
+    {
+      "name": "sine_table",
+      "va": "0x51020000",
+      "size": 8192,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          2000
+        ],
+        [
+          6144,
+          "u16",
+          1000
+        ]
+      ]
+    },
+    {
+      "name": "eng3_interface",
+      "size": 1000,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          16,
+          "u32",
+          1358954496
+        ],
+        [
+          20,
+          "u32",
+          1359085568
+        ]
+      ],
+      "rva": "0x407a0"
+    },
+    {
+      "name": "eng3_height",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          7
+        ]
+      ],
+      "rva": "0x40640"
+    },
+    {
+      "name": "eng3_scale_anchor",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x39518"
+      },
+      "writes": [],
+      "rva": "0x39518"
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$eng3_interface",
+    "_g_eng3_height_40640": "$eng3_height",
+    "_g_eng3_scale_39518": "$eng3_scale_anchor"
+  },
+  "stubs": {
+    "angle_matrix": {
+      "rva": "0x1ff40",
+      "symbols": [
+        "_eng3_slot_290"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "stack_scratch": {
+        "0": 6
+      },
+      "stack_scratch_inputs": [
+        "0"
+      ],
+      "observe": [
+        "object_0_0",
+        "object_0_0_field_8",
+        "eng3_interface",
+        "eng3_height",
+        "eng3_scale_anchor",
+        "scratch",
+        "sine_table"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_scale": {
+      "rva": "0x1ff60",
+      "symbols": [
+        "_eng3_slot_294"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "observe": [
+        "object_0_0",
+        "object_0_0_field_8",
+        "eng3_interface",
+        "eng3_height",
+        "eng3_scale_anchor",
+        "scratch",
+        "sine_table"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_finish_a": {
+      "rva": "0x1fd20",
+      "symbols": [
+        "_eng3_slot_1b0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "observe": [
+        "object_0_0",
+        "object_0_0_field_8",
+        "eng3_interface",
+        "eng3_height",
+        "eng3_scale_anchor",
+        "scratch",
+        "sine_table"
+      ],
+      "observe_sha256": true
+    },
+    "matrix_finish_b": {
+      "rva": "0x1fd30",
+      "symbols": [
+        "_eng3_slot_1b4"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {}
+      ],
+      "default": {},
+      "observe": [
+        "object_0_0",
+        "object_0_0_field_8",
+        "eng3_interface",
+        "eng3_height",
+        "eng3_scale_anchor",
+        "scratch",
+        "sine_table"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "eng3_interface",
+        "rva": "0x407a0",
+        "type": "u8",
+        "count": 1000,
+        "symbols": [
+          "_g_engine_interface"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "writes": [
+          [
+            16,
+            "u32",
+            1358954496
+          ],
+          [
+            20,
+            "u32",
+            1359085568
+          ]
+        ],
+        "domain": "Exact 1000-byte Eng3Interface layout from src/eng3/track_unit_20010.cpp; the used scratch and sine pointers target fixture-only regions."
+      },
+      {
+        "name": "eng3_height",
+        "rva": "0x40640",
+        "type": "u8",
+        "count": 2,
+        "symbols": [
+          "_g_eng3_height_40640"
+        ],
+        "initial": {
+          "fill": 0
+        },
+        "writes": [
+          [
+            0,
+            "u16",
+            7
+          ]
+        ],
+        "domain": "One two-byte height cell at the original RVA, used by this one case."
+      },
+      {
+        "name": "eng3_scale_anchor",
+        "rva": "0x39518",
+        "type": "u8",
+        "count": 4,
+        "symbols": [
+          "_g_eng3_scale_39518"
+        ],
+        "initial": {
+          "pe_rva": "0x39518"
+        },
+        "domain": "One original DWORD anchors the scale pointer passed to a recorded wrapper; the wrapper is intercepted and no scale extent is claimed."
+      }
+    ],
+    "recording_hooks": {
+      "angle_matrix": {
+        "rva": "0x1ff40",
+        "symbols": [
+          "_eng3_slot_290"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "default": {},
+        "stack_scratch": {
+          "0": 6
+        },
+        "stack_scratch_inputs": [
+          "0"
+        ],
+        "observe": [
+          "object_0_0",
+          "object_0_0_field_8",
+          "eng3_interface",
+          "eng3_height",
+          "eng3_scale_anchor",
+          "scratch",
+          "sine_table"
+        ],
+        "domain": "Native target ENG3 RVA 0x1ff40 is recovery row eng3.1ff40 (_title_0ca40); source declares two cdecl arguments. Captures six stack bytes of the angle vector."
+      },
+      "matrix_scale": {
+        "rva": "0x1ff60",
+        "symbols": [
+          "_eng3_slot_294"
+        ],
+        "args": [
+          "u32",
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "default": {},
+        "observe": [
+          "object_0_0",
+          "object_0_0_field_8",
+          "eng3_interface",
+          "eng3_height",
+          "eng3_scale_anchor",
+          "scratch",
+          "sine_table"
+        ],
+        "domain": "Native target ENG3 RVA 0x1ff60 is recovery row eng3.1ff60 (_title_0ca60); source declares matrix and scale pointers."
+      },
+      "matrix_finish_a": {
+        "rva": "0x1fd20",
+        "symbols": [
+          "_eng3_slot_1b0"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "default": {},
+        "observe": [
+          "object_0_0",
+          "object_0_0_field_8",
+          "eng3_interface",
+          "eng3_height",
+          "eng3_scale_anchor",
+          "scratch",
+          "sine_table"
+        ],
+        "domain": "Native target ENG3 RVA 0x1fd20 is recovery row eng3.1fd20 (_title_0c7d0); one matrix pointer."
+      },
+      "matrix_finish_b": {
+        "rva": "0x1fd30",
+        "symbols": [
+          "_eng3_slot_1b4"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {}
+        ],
+        "default": {},
+        "observe": [
+          "object_0_0",
+          "object_0_0_field_8",
+          "eng3_interface",
+          "eng3_height",
+          "eng3_scale_anchor",
+          "scratch",
+          "sine_table"
+        ],
+        "domain": "Native target ENG3 RVA 0x1fd30 is recovery row eng3.1fd30 (_dispatch_engine_2c710); one matrix pointer."
+      }
+    },
+    "finite_case": "The previous pointer-graph warning at visit offset 0x5c is the source-declared Eng3View.yaw long. Unresolved data and wrapper obligations are supplied by fixture-only providers and recording hooks above; this case observes only their finite regions."
+  },
+  "cases": [
+    {
+      "name": "straight-cell-yaw-zero",
+      "entry": "eng3.eng3_20b60",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            76,
+            "u32",
+            0
+          ],
+          [
+            80,
+            "u32",
+            0
+          ],
+          [
+            84,
+            "u32",
+            0
+          ],
+          [
+            88,
+            "u32",
+            2
+          ],
+          [
+            92,
+            "u32",
+            0
+          ]
+        ],
+        "object_0_0_field_8": [
+          [
+            0,
+            "u32",
+            4096
+          ],
+          [
+            4,
+            "u32",
+            8192
+          ],
+          [
+            8,
+            "u16",
+            3
+          ],
+          [
+            10,
+            "u16",
+            5
+          ],
+          [
+            15,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.eng3_20b60",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+    "prototype": {
+      "id": "eng3.eng3_20b60",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng3/track_unit_20010.cpp",
+      "symbol": "_eng3_20b60",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x20b60",
+      "size": 240,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int eng3_20b60(Eng3Visit *visit)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "visit",
+          "type": "Eng3Visit *",
+          "base_type": "Eng3Visit",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Eng3Visit",
+            "shape": {
+              "type": "Eng3Visit",
+              "declared_size": 112,
+              "accesses": [
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x12",
+                  "indexed": false
+                },
+                {
+                  "offset": 76,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x15",
+                  "indexed": false
+                },
+                {
+                  "offset": 92,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x18",
+                  "indexed": false
+                },
+                {
+                  "offset": 84,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x26",
+                  "indexed": false
+                },
+                {
+                  "offset": 92,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x92",
+                  "indexed": false
+                },
+                {
+                  "offset": 88,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x95",
+                  "indexed": false
+                },
+                {
+                  "offset": 68,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0xd0",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 112,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ],
+              "children": [
+                {
+                  "field_offset": 8,
+                  "type": "Eng3Cell",
+                  "declared_size": 16,
+                  "accesses": [
+                    {
+                      "offset": 0,
+                      "width": 4,
+                      "read": true,
+                      "write": false,
+                      "instruction": "0x1f",
+                      "indexed": false
+                    }
+                  ],
+                  "prefix": 0,
+                  "size": 16,
+                  "basis": [
+                    "source/header pointer member",
+                    "original decoded memory operands"
+                  ]
+                },
+                {
+                  "field_offset": 8,
+                  "type": "Eng3Cell",
+                  "declared_size": 16,
+                  "accesses": [
+                    {
+                      "offset": 4,
+                      "width": 4,
+                      "read": true,
+                      "write": false,
+                      "instruction": "0x21",
+                      "indexed": false
+                    }
+                  ],
+                  "prefix": 0,
+                  "size": 16,
+                  "basis": [
+                    "source/header pointer member",
+                    "original decoded memory operands"
+                  ]
+                }
+              ]
+            },
+            "size": 112,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "unknown_00[0]",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[1]",
+            "offset": 1,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[2]",
+            "offset": 2,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[3]",
+            "offset": 3,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[4]",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[5]",
+            "offset": 5,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[6]",
+            "offset": 6,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_00[7]",
+            "offset": 7,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[0]",
+            "offset": 12,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[1]",
+            "offset": 13,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[2]",
+            "offset": 14,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_0c[3]",
+            "offset": 15,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "depth",
+            "offset": 16,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_12",
+            "offset": 18,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "column",
+            "offset": 20,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "lateral",
+            "offset": 24,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "row",
+            "offset": 28,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "packed",
+            "offset": 32,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "winding",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "curve",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "shift",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "limit",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "layer",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "lane",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "side",
+            "offset": 43,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "stop",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "start",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_32[0]",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[1]",
+            "offset": 51,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[2]",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[3]",
+            "offset": 53,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[4]",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_32[5]",
+            "offset": 55,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "tick",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "unknown_3c[0]",
+            "offset": 60,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[1]",
+            "offset": 61,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[2]",
+            "offset": 62,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[3]",
+            "offset": 63,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[4]",
+            "offset": 64,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[5]",
+            "offset": 65,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[6]",
+            "offset": 66,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_3c[7]",
+            "offset": 67,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle",
+            "offset": 68,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "pivot",
+            "offset": 72,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 13,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 51,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_eng3_height_40640",
+        "offset": 110,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng3_slot_290",
+        "offset": 178,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_eng3_scale_39518",
+        "offset": 186,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_eng3_slot_294",
+        "offset": 192,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_eng3_slot_1b0",
+        "offset": 201,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_eng3_slot_1b4",
+        "offset": 213,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/track_unit_20010.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px09\\wt\\work\\px09\\build\\acf943a2632322ea.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px09\\wt\\src\\eng3\\track_unit_20010.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.10221529996488243,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px09\\wt\\src\\eng3\\track_unit_20010.cpp": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6"
+      },
+      "stdout": "track_unit_20010.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "0cad98e1b2bbc17ad776e0c1b2e7e10d60794ae32dce6293ff32af91b5e4cbea",
+      "object_path": "work\\px09\\build\\acf943a2632322ea.obj"
+    },
+    "binding_provenance": [],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng3/sources.json": "3ea9a0c304808870facc7bb8399702bd1e9e51539254d1157bdf9f71d4d9a0ab"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 139,
+      "udt_layouts": 14,
+      "type_stream_sha256": "564941c0449547485582ec64c3f6a241d9796e841f3512593f10b5db411a1711"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Eng3Visit",
+          "declared_size": 112,
+          "accesses": [
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12",
+              "indexed": false
+            },
+            {
+              "offset": 76,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x15",
+              "indexed": false
+            },
+            {
+              "offset": 92,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x18",
+              "indexed": false
+            },
+            {
+              "offset": 84,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x26",
+              "indexed": false
+            },
+            {
+              "offset": 92,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x92",
+              "indexed": false
+            },
+            {
+              "offset": 88,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x95",
+              "indexed": false
+            },
+            {
+              "offset": 68,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0xd0",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 112,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ],
+          "children": [
+            {
+              "field_offset": 8,
+              "type": "Eng3Cell",
+              "declared_size": 16,
+              "accesses": [
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x1f",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 16,
+              "basis": [
+                "source/header pointer member",
+                "original decoded memory operands"
+              ]
+            },
+            {
+              "field_offset": 8,
+              "type": "Eng3Cell",
+              "declared_size": 16,
+              "accesses": [
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x21",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 16,
+              "basis": [
+                "source/header pointer member",
+                "original decoded memory operands"
+              ]
+            }
+          ]
+        }
+      },
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [
+        {
+          "key": [
+            "('arg', 0, 8)",
+            "0"
+          ],
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x1f",
+              "indexed": false
+            }
+          ]
+        },
+        {
+          "key": [
+            "('arg', 0, 8)",
+            "4"
+          ],
+          "accesses": [
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x21",
+              "indexed": false
+            }
+          ]
+        },
+        {
+          "key": [
+            "('arg', 0, 92)",
+            "-1024"
+          ],
+          "accesses": [
+            {
+              "offset": -1024,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x29",
+              "indexed": false
+            }
+          ]
+        }
+      ],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3577186999609694,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

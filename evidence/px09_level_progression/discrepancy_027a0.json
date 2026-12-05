@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "ENG1:027a0",
+  "module": "ENG1.DLL",
+  "rva": "0x27a0",
+  "size": 384,
+  "original_image_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "original_span_file_offset": "0x1ba0",
+  "original_span_sha256": "8432f0cc5a9fc89afdaad3584153b070659290c12917d3d51c679110e577405a",
+  "source": {
+    "path": "src/eng1/level_frame_01e50.c",
+    "sha256": "1dca1f9dc722ed7c2c15a3f684356e19611e0fdcff6fa1c2cd92daac207006c3",
+    "definition_line": 554,
+    "body": "empty (only local declarations)"
+  },
+  "native_landmarks": [
+    {
+      "rva": "0x27a0",
+      "effect": "Reads global byte at 0x7286c and tests global dword at 0x6ee64; conditional call to ENG1 RVA 0x2a10 with the entry argument."
+    },
+    {
+      "rva": "0x27c4",
+      "effect": "Reads entry+0x40; returns when zero and caps values above 0x14 before call to RVA 0x320d0."
+    },
+    {
+      "rva": "0x281b",
+      "effect": "Calls RVA 0x2c6c0, then calls RVA 0x32810 with the entry and global-derived pointer."
+    },
+    {
+      "rva": "0x2840",
+      "effect": "Indirect call through entry+0x118."
+    },
+    {
+      "rva": "0x2878",
+      "effect": "Writes renderer/global words at 0x4d7f0..0x4d7f6; calls RVA 0x2c7f0 twice on separate branches."
+    },
+    {
+      "rva": "0x290d",
+      "effect": "Indirect call through entry+0x110; the routine contains further state updates and branches through RVA 0x291e."
+    }
+  ],
+  "classification_basis": "DISCREPANT: the native span performs observable reads, writes and calls while the active source body is empty.",
+  "not_fixed": "No exact recovery row exists and this bounded pass did not establish the full pointer/global/callee contracts needed to reconstruct the body safely. Keep the current source unchanged pending integrator identity review and original-backed recovery."
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "lane": "px09",
+  "purpose": "Integrator review only; recovery.json is integrator-owned. No rows were added.",
+  "checked_against_head": "62cbbe89d7187a9d486411e78f08fa88c223c9a7",
+  "checked_against_recovery_sha256": "e6893cdd1378c6be6e9084f70395003193805e090f427451c5519b12a1db91c2",
+  "tooling_blocker": "scripts/funcdiff.py and scripts/fixture_gen.py select exact recovery IDs. These packet identities have no recovery row on current main, so this lane could not bind their native spans to compiled source contributions through those tools.",
+  "rows": [
+    {
+      "id": "ENG1:027a0",
+      "module": "ENG1.DLL",
+      "rva": "0x27a0",
+      "size": 384,
+      "source": "src/eng1/level_frame_01e50.c",
+      "symbol": "eng1_027a0",
+      "prototype": "void eng1_027a0(Effect *e)",
+      "source_state": "empty function body with local declarations only",
+      "recommendation": "Add an exact reviewed recovery identity before running function-bound tooling; native behavior is discrepant."
+    },
+    {
+      "id": "ENG1:1f220",
+      "module": "ENG1.DLL",
+      "rva": "0x1f220",
+      "size": 256,
+      "source": "src/eng1/frame_bootstrap_family.c",
+      "symbol": "dispatch_local_1f220",
+      "prototype": "void __cdecl dispatch_local_1f220(void)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG1:1f320",
+      "module": "ENG1.DLL",
+      "rva": "0x1f320",
+      "size": 896,
+      "source": "src/eng1/frame_bootstrap_family.c",
+      "symbol": "dispatch_local_1f320",
+      "prototype": "void __cdecl dispatch_local_1f320(void)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG1:1f6f0",
+      "module": "ENG1.DLL",
+      "rva": "0x1f6f0",
+      "size": 96,
+      "source": "src/eng1/startup_frame_helpers.c",
+      "symbol": "dispatch_local_1f6f0",
+      "prototype": "void __cdecl dispatch_local_1f6f0(void)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG1:1f750",
+      "module": "ENG1.DLL",
+      "rva": "0x1f750",
+      "size": 288,
+      "source": "src/eng1/startup_frame_helpers.c",
+      "symbol": "dispatch_local_1f750",
+      "prototype": "unsigned long __cdecl dispatch_local_1f750(void)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG1:1f870",
+      "module": "ENG1.DLL",
+      "rva": "0x1f870",
+      "size": 368,
+      "source": "src/eng1/startup_frame_helpers.c",
+      "symbol": "dispatch_local_1f870",
+      "prototype": "void __cdecl dispatch_local_1f870(int force_update)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG1:20ea0",
+      "module": "ENG1.DLL",
+      "rva": "0x20ea0",
+      "size": 432,
+      "source": "src/eng1/camera_bounds_20ea0.c",
+      "symbol": "dispatch_local_20ea0",
+      "prototype": "int __cdecl dispatch_local_20ea0(void *output, int id, int mode, long position)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG3:20190",
+      "module": "ENG3.DLL",
+      "rva": "0x20190",
+      "size": 816,
+      "source": "src/eng3/track_unit_20010.cpp",
+      "symbol": "eng3_20190",
+      "prototype": "void eng3_20190(void)",
+      "source_state": "defined implementation present"
+    },
+    {
+      "id": "ENG3:22070",
+      "module": "ENG3.DLL",
+      "rva": "0x22070",
+      "size": 592,
+      "source": "src/eng3/track_unit_20010.cpp",
+      "symbol": "eng3_22070",
+      "prototype": "void eng3_22070(void)",
+      "source_state": "defined implementation present"
+    }
+  ]
+}
