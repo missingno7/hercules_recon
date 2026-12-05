@@ -1,0 +1,2841 @@
+{
+  "schema": 1,
+  "family": "eng1_eng1_21aa0",
+  "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+  "functions": [
+    "eng1.eng1_21aa0"
+  ],
+  "regions": [
+    {
+      "name": "global_g_configuration_dword_7139c",
+      "rva": "0x7139c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "global_g_countdown",
+      "rva": "0x6fe2c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "target_g_configuration_dword_7139c",
+      "va": "0x50020000",
+      "size": 340,
+      "kind": "buffer",
+      "initial": {
+        "hex": "450ac7302ebd0924ed38658428e2f43e3c54d01d559f5a926e95bc89944fbe0340e594113d80fb7044d77224c131c6e1247722917e01936e2ac1c2405fdeefa5c4b186903d7c158b49f74021c20f7703997570fcabf8ab0fd8f8f5cd91c70fabbed5085cf7f6bec847cf6d9f787bdd47796922515ee78109c5861134cf93d8db3319c701e5134437c80d3d825eeeb6c24a6d625fc7cc372ea056e484aa2a67c1a0d89b83085fec656e4ca95d144442083735b4c56508019ad725557e9696f63131aae4fc9c537f5854ccf0def1de9f45921b6c8bafc2ee95c1d1200407322ffbc35fe058494aa0be50d1b9351190931165e9ec6a37e0d42fd45d9a48c00336b8aab597c2cba1ce9e8077e39d537ca731c9df1d2e064d2c7ec6de5446bff0d3f694ddbbbccb8787b181cc29f3575d19ec5aeaa8b811b0c217696a252cbd27f42a45b9728389a75f69dfcf06d9db79e2e5ccd3569c"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x50030000",
+      "size": 228,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e2f4281cd5c63ca4a0ad7767bb6d9bd2a5c5e1bba7624194eefdff3a8e64a5607cd0f9f510bf7ef7942cb81b513fd434d12697a319b8f27b361db91ad9d87ee85e900f8eb3a0b458c76f32d7c24c82753ec77cf5f0d4802dce7a6218abfe033b153ef617166ac4a3208c160850a3a4305089059b8a6f03562bc142596c1c887877a14930e7a3330152b611cc77a5c2d025fd027946b076e33297d038c64467ee269195bd3beb97533fbe833d182fda2034298a836e386a389e856f3d800964b756c7274736eac5bf21b5b1050e3285a7479f59d0eab1140e79e099c8a90f7746ee4bbe9a"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_configuration_dword_7139c": "$global_g_configuration_dword_7139c",
+    "_g_countdown": "$global_g_countdown"
+  },
+  "stubs": {
+    "spawn_normal": {
+      "rva": "0x271d0",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_spawn_normal"
+      ]
+    },
+    "spawn_kind": {
+      "rva": "0x27db0",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_spawn_kind"
+      ]
+    },
+    "finish_actor": {
+      "rva": "0x218f0",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_finish_actor"
+      ]
+    }
+  },
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "boundary-p0-object_0_0-y-80000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-80000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-ffffffff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-7ffffffe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-7fffffff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-80000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-80000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-ffffffff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-7ffffffe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-7fffffff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-000000fe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-000000ff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-000000fe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-000000ff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-000000fe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-000000ff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-00000000",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-00000001",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-000000fe",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-000000ff",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng1.eng1_21aa0",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "generate": {
+        "field_0_object_0_0_0": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_1": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_target_g_configuration_dword_7139c_0": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_1": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_2": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_3": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            "$field_0_object_0_0_0"
+          ],
+          [
+            8,
+            "u32",
+            "$field_0_object_0_0_1"
+          ]
+        ],
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_0"
+          ],
+          [
+            337,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_1"
+          ],
+          [
+            338,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_2"
+          ],
+          [
+            339,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_3"
+          ]
+        ]
+      }
+    }
+  ],
+  "unknown_contract": [
+    {
+      "kind": "global_binding",
+      "subject": "_g_spawn_gate",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [
+        1
+      ],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_focus",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [
+        4
+      ],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_configuration_dword_71370",
+      "reason": "Candidate evidence failed size or section agreement.",
+      "declared_sizes": [
+        4
+      ],
+      "candidate_identities": [
+        {
+          "module": "ENG1.DLL",
+          "rva": "0x71370",
+          "size": 4,
+          "section": ".data",
+          "writable": true,
+          "sources": [
+            "recovery.json.link_symbols"
+          ],
+          "evidence": [
+            {
+              "owner": "eng1.call_01e50",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.change_kind",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.dispatch_local_256e0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.spawn_actor_with_owner",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_0086f0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_008e10",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_009a20",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_00a910",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_00bc50",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.38b30",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.38f50",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.399f0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.39a70",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.39b60",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.0c730",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3a980",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3b730",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3b7f0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3b8b0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3ba00",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.append_normal_action",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_0044120",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_002b130",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.21650",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.22fe0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_0220c0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.23390",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_001d6c0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_001c4d0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_001bab0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_001ac10",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.36e90",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.38100",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.38880",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.39090",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.dispatch_local_258e0",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.dispatch_local_25d00",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_0021050",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.native_code_target_0021210",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.22190",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.23040",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3a040",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3a610",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3b530",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3b640",
+              "symbol": "_g_configuration_dword_71370"
+            },
+            {
+              "owner": "eng1.3c170",
+              "symbol": "_g_configuration_dword_71370"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.call_01e50",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.change_kind",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_256e0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.spawn_actor_with_owner",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 4145246221,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.eng1_native_code_target_00c940",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null,
+          "invalid": "extent does not occupy exactly one non-executable PE section",
+          "section_candidates": []
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0086f0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_008e10",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_009a20",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00a910",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_00bc50",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.38b30",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.38f50",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.399f0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.39a70",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.39b60",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.0c730",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3a980",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3b730",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3b7f0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3b8b0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3ba00",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.append_normal_action",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0044120",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_002b130",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.21650",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.22fe0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0220c0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.23390",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_001d6c0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_001c4d0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_001bab0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_001ac10",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.36e90",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.38100",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.38880",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.39090",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_258e0",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0021050",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.native_code_target_0021210",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.22190",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.23040",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3a040",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3a610",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3b530",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3b640",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        },
+        {
+          "symbol": "_g_configuration_dword_71370",
+          "rva": 463728,
+          "size": 4,
+          "source": "recovery.json.link_symbols",
+          "evidence": {
+            "owner": "eng1.3c170",
+            "symbol": "_g_configuration_dword_71370"
+          },
+          "tier": 1,
+          "section_hint": null
+        }
+      ],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_effect_speed",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [
+        4
+      ],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "spawn_normal",
+      "declared_type": "Actor *",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "spawn_kind",
+      "declared_type": "Actor *",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "finish_actor",
+      "declared_type": "void",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.eng1_21aa0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+    "prototype": {
+      "id": "eng1.eng1_21aa0",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/actor_continuation.c",
+      "symbol": "_eng1_21aa0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x21aa0",
+      "size": 352,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_21aa0(Actor *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "shape": {
+              "type": "Actor",
+              "declared_size": 228,
+              "accesses": [
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x2c",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x2f",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xef",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xf2",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 228,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 228,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[0]",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[1]",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[2]",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[3]",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[4]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[5]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_2c[0]",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[1]",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[2]",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[3]",
+            "offset": 47,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "ticks",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "phase",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "frame",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_36[0]",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[1]",
+            "offset": 55,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[2]",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[3]",
+            "offset": 57,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "field_4a",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "parameter",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "unknown_58[0]",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[1]",
+            "offset": 89,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[2]",
+            "offset": 90,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[3]",
+            "offset": 91,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_x",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_y",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_z",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "direction_x",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "velocity_x",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_y",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_z",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_spawn_gate",
+        "offset": 1,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 21,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 40,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 78,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_focus",
+        "offset": 91,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 110,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_focus",
+        "offset": 116,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 131,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_focus",
+        "offset": 137,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_spawn_normal",
+        "offset": 184,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_configuration_dword_71370",
+        "offset": 197,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 221,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 259,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_spawn_kind",
+        "offset": 271,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_configuration_dword_7139c",
+        "offset": 284,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_countdown",
+        "offset": 298,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_effect_speed",
+        "offset": 304,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_effect_speed",
+        "offset": 319,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_finish_actor",
+        "offset": 328,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/actor_continuation.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\work\\campaign_s\\rw1_missing_rows\\generated\\eng1.eng1_21aa0\\build\\f4185ab69e0e42e7.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng1\\actor_continuation.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0822463000076823,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng1\\actor_continuation.c": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7"
+      },
+      "stdout": "actor_continuation.c\r\n",
+      "stderr": "",
+      "object_sha256": "58aeadc7b9901140a4b9ae3570618150ddf49cf009d9e233885b2473644311e6",
+      "object_path": "work\\campaign_s\\rw1_missing_rows\\generated\\eng1.eng1_21aa0\\build\\f4185ab69e0e42e7.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "ENG1.DLL",
+        "rva": 463772,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_configuration_dword_7139c",
+        "region": "global_g_configuration_dword_7139c",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.start_spawn_phase",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.attach_actor",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.change_kind",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.241f0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_256e0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.spawn_actor_with_owner",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_00fa00",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.append_kind_action",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.call_27c40",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_0044120",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_002b130",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.21590",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_023120",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.45a80",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_0445a0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_258e0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.23040",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_023460",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.eng1_3ff30",
+            "symbol": "_g_configuration_dword_7139c"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x7139c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.start_spawn_phase",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.attach_actor",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.change_kind",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.241f0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_256e0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.spawn_actor_with_owner",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_00fa00",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.append_kind_action",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.call_27c40",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_0044120",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_002b130",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.21590",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_023120",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.45a80",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.45ef0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_0445a0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_258e0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_25d00",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.23040",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_023460",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.eng1_3ff30",
+                "symbol": "_g_configuration_dword_7139c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 458284,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_countdown",
+        "region": "global_g_countdown",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.start_spawn_phase",
+            "symbol": "_g_countdown"
+          },
+          {
+            "owner": "eng1.finish_actor",
+            "symbol": "_g_countdown"
+          },
+          {
+            "owner": "eng1.native_code_target_0213c0",
+            "symbol": "_g_countdown"
+          },
+          {
+            "owner": "eng1.native_code_target_021400",
+            "symbol": "_g_countdown"
+          },
+          {
+            "owner": "eng1.native_code_target_021320",
+            "symbol": "_g_countdown"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x6fe2c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.start_spawn_phase",
+                "symbol": "_g_countdown"
+              },
+              {
+                "owner": "eng1.finish_actor",
+                "symbol": "_g_countdown"
+              },
+              {
+                "owner": "eng1.native_code_target_0213c0",
+                "symbol": "_g_countdown"
+              },
+              {
+                "owner": "eng1.native_code_target_021400",
+                "symbol": "_g_countdown"
+              },
+              {
+                "owner": "eng1.native_code_target_021320",
+                "symbol": "_g_countdown"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "14d707c2be15e945ae696a0d97103f46fdb7e6ab66fb9b2ed80395bfd9e3d059",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 32,
+      "udt_layouts": 4,
+      "type_stream_sha256": "29465e31cd827ee628a8f1fb3d677c8d0add1d9467fe7953ec4b45a5d83d00ca"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 228,
+          "accesses": [
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2c",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x2f",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xef",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xf2",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 228,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {
+        "_g_configuration_dword_7139c": {
+          "type": "Callback8",
+          "declared_size": 8,
+          "accesses": [
+            {
+              "offset": 336,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12e",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 340,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_configuration_dword_7139c",
+            "rva": 463772,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_configuration_dword_7139c",
+          "parent_region": "global_g_configuration_dword_7139c"
+        }
+      },
+      "direct_globals": {
+        "_g_configuration_dword_7139c": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_g_countdown": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_configuration_dword_7139c": {
+        "type": "Callback8",
+        "shape": {
+          "type": "Callback8",
+          "declared_size": 8,
+          "accesses": [
+            {
+              "offset": 336,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12e",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 340,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_configuration_dword_7139c",
+            "rva": 463772,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_configuration_dword_7139c",
+          "parent_region": "global_g_configuration_dword_7139c"
+        },
+        "pointer_offset": 0,
+        "size": 340
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.47374759998638183,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

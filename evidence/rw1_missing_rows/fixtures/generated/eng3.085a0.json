@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "family": "eng3_085a0",
+  "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+  "functions": [
+    "eng3.085a0"
+  ],
+  "regions": [
+    {
+      "name": "global_g_eng3_records_39548",
+      "rva": "0x39548",
+      "size": 200,
+      "kind": "global",
+      "initial": {
+        "pe_rva": "0x39548"
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_eng3_records_39548": "$global_g_eng3_records_39548"
+  },
+  "stubs": {
+    "title_04f00": {
+      "rva": "0x89a0",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_title_04f00"
+      ],
+      "default": {}
+    }
+  },
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "base-p0",
+      "entry": "eng3.085a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "state4-index1",
+      "entry": "eng3.085a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_g_eng3_records_39548": [
+          [
+            36,
+            "u16",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state7-index1",
+      "entry": "eng3.085a0",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "global_g_eng3_records_39548": [
+          [
+            36,
+            "u16",
+            7
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "callee_return_sequence",
+      "subject": "title_04f00",
+      "declared_type": "void",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng3.085a0",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "385082c7fbcb09536b1b9892683d065a062be1dd977875b94be179f1dbfafc82",
+    "prototype": {
+      "id": "eng3.085a0",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "symbol": "_eng3_085a0",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "rva": "0x85a0",
+      "size": 80,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void __cdecl eng3_085a0(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_eng3_records_39548",
+        "offset": 9,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_title_04f00",
+        "offset": 24,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_title_04f00",
+        "offset": 39,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_eng3_records_39548",
+        "offset": 57,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng3/native_07ee0_08a80.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\work\\campaign_s\\rw1_missing_rows\\fixtures\\real\\build\\0e121d8e19c47d8d.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng3\\native_07ee0_08a80.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07016999996267259,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng3\\native_07ee0_08a80.c": "385082c7fbcb09536b1b9892683d065a062be1dd977875b94be179f1dbfafc82",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\shared\\resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92"
+      },
+      "stdout": "native_07ee0_08a80.c\r\n",
+      "stderr": "",
+      "object_sha256": "a8ee2daadab47d014c1442225e8d4a799b2c9bff5dd9153ec3231df30127c1e8",
+      "object_path": "work\\campaign_s\\rw1_missing_rows\\fixtures\\real\\build\\0e121d8e19c47d8d.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "ENG3.DLL",
+        "rva": 234824,
+        "size": 200,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_eng3_records_39548",
+        "region": "global_g_eng3_records_39548",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng3.eng3_22f00",
+            "symbol": "_g_eng3_records_39548"
+          },
+          {
+            "owner": "eng3.shared_23a20",
+            "symbol": "_g_eng3_records_39548"
+          },
+          {
+            "owner": "eng3.shared_23aa0",
+            "symbol": "_g_eng3_records_39548"
+          },
+          {
+            "owner": "eng3.od_0bc47",
+            "symbol": "_g_eng3_records_39548"
+          },
+          {
+            "owner": "eng3.od_0c48a",
+            "symbol": "_g_eng3_records_39548"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG3.DLL",
+            "rva": "0x39548",
+            "size": 200,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng3.eng3_22f00",
+                "symbol": "_g_eng3_records_39548"
+              },
+              {
+                "owner": "eng3.shared_23a20",
+                "symbol": "_g_eng3_records_39548"
+              },
+              {
+                "owner": "eng3.shared_23aa0",
+                "symbol": "_g_eng3_records_39548"
+              },
+              {
+                "owner": "eng3.od_0bc47",
+                "symbol": "_g_eng3_records_39548"
+              },
+              {
+                "owner": "eng3.od_0c48a",
+                "symbol": "_g_eng3_records_39548"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "de97bf451d0d7998a1789deaa885127cba4e8af1876bb74a49e46efa0e59db05",
+      "config/eng3/sources.json": "4c4c452a2a5a1407170ad396f672918dfada0d6bbc59e87049fde0223eab0067"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 108,
+      "udt_layouts": 4,
+      "type_stream_sha256": "0a4cf681407bf775d8a63025f0e4f2f0418c6241564d1408eed769ccebb7ff6f"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.3351519000134431,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  },
+  "contract_evidence": [
+    {
+      "claim": "ActorResource.residency_state is a 16-bit field at byte offset 16; array stride is 20 bytes.",
+      "source": "src/shared/resource_record.h"
+    },
+    {
+      "claim": "eng3_085a0 scans records 1 through 9, calls title_04f00 for states 4 and 7, and changes state 7 to 6.",
+      "source": "src/eng3/native_07ee0_08a80.c"
+    }
+  ]
+}

@@ -1,0 +1,1781 @@
+{
+  "schema": 1,
+  "lane": "rw1_missing_rows",
+  "base": {
+    "head": "1d48625b0fd31ebcb72585f317788c486dd4c9be",
+    "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90"
+  },
+  "target_sha256": {
+    "ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+  },
+  "map_inputs": {
+    "ENG1.DLL": {
+      "path": "work/campaign_s/rw1_missing_rows/inputs/fmap_ENG1.DLL.json",
+      "sha256": "d196cedfd29fbf4954c77bad7442b029750d9ba968c7cedbfbbc4c8f74110715",
+      "module": "ENG1.DLL",
+      "scope": "Diagnostic leads, not a complete function census or recovery state."
+    },
+    "ENG3.DLL": {
+      "path": "work/campaign_s/rw1_missing_rows/inputs/fmap_ENG3.DLL.json",
+      "sha256": "cefc8e6bc6a20c186dfd0405f18bc766eec67f2c5e0d26ebdef71a2f3454ccb4",
+      "module": "ENG3.DLL",
+      "scope": "Diagnostic leads, not a complete function census or recovery state."
+    }
+  },
+  "rows": {
+    "eng1.dispatch_local_1f6f0": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x1f6f0",
+      "size": 96,
+      "body_size": 82,
+      "function_map": {
+        "rva": "0x1f6f0",
+        "size": 96,
+        "body_size": 82,
+        "decoded": true,
+        "last": "ret",
+        "references": 9,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x1f6f0",
+        "size": 96,
+        "body_size": 82,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x1f750",
+        "size": 288,
+        "body_size": 276,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/startup_frame_helpers.c",
+      "source_sha256": "511765bc75835f89123b2f14476725d6ef4ece64ac5cee701a1a2d7f192d84aa",
+      "symbol": "_dispatch_local_1f6f0",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x1f6f0",
+        "symbol": "_dispatch_local_1f6f0",
+        "source": "src/eng1/startup_frame_helpers.c",
+        "implementation_status": "plausible_with_source_semantic_fixtures",
+        "evidence": "evidence/eng1_startup_frame_helpers.json",
+        "contract": "Native resource/frame startup and row-window control flow with original copied callbacks.",
+        "uncertainty": "Untested wholeDLL/host handshake and unchecked counts; missing nested bodies explicit."
+      },
+      "unit_profile": {
+        "source": "src/eng1/startup_frame_helpers.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/eng1_startup_frame_helpers.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "44a4b84b75fb2a7d2523d49c03e9403ee188d23064269dd1cd72c48f91937cc5",
+      "file_offset": 125680,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 96,
+        "mapped_bytes": 96,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x1f74f: nop ",
+        "tail_after_body_size_hex": "9090909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x1f6f0..0x1f750 (96 bytes); ends at next map entry 0x1f750 with 14 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_1f750": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x1f750",
+      "size": 288,
+      "body_size": 276,
+      "function_map": {
+        "rva": "0x1f750",
+        "size": 288,
+        "body_size": 276,
+        "decoded": true,
+        "last": "ret",
+        "references": 37,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x1f750",
+        "size": 288,
+        "body_size": 276,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x1f870",
+        "size": 368,
+        "body_size": 364,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/startup_frame_helpers.c",
+      "source_sha256": "511765bc75835f89123b2f14476725d6ef4ece64ac5cee701a1a2d7f192d84aa",
+      "symbol": "_dispatch_local_1f750",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x1f750",
+        "symbol": "_dispatch_local_1f750",
+        "source": "src/eng1/startup_frame_helpers.c",
+        "implementation_status": "plausible_with_source_semantic_fixtures",
+        "evidence": "evidence/eng1_startup_frame_helpers.json",
+        "contract": "Native resource/frame startup and row-window control flow with original copied callbacks.",
+        "uncertainty": "Untested wholeDLL/host handshake and unchecked counts; missing nested bodies explicit."
+      },
+      "unit_profile": {
+        "source": "src/eng1/startup_frame_helpers.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/eng1_startup_frame_helpers.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "dd55bf0c666125a8e7c6bb763c5bed0fa9922394428d3aba6801f5381bcefffe",
+      "file_offset": 125776,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 288,
+        "mapped_bytes": 288,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x1f86f: nop ",
+        "tail_after_body_size_hex": "909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x1f750..0x1f870 (288 bytes); ends at next map entry 0x1f870 with 12 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_1f870": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x1f870",
+      "size": 368,
+      "body_size": 364,
+      "function_map": {
+        "rva": "0x1f870",
+        "size": 368,
+        "body_size": 364,
+        "decoded": true,
+        "last": "ret",
+        "references": 49,
+        "callers": 2,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x1f870",
+        "size": 368,
+        "body_size": 364,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x1f9e0",
+        "size": 432,
+        "body_size": 417,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/startup_frame_helpers.c",
+      "source_sha256": "511765bc75835f89123b2f14476725d6ef4ece64ac5cee701a1a2d7f192d84aa",
+      "symbol": "_dispatch_local_1f870",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x1f870",
+        "symbol": "_dispatch_local_1f870",
+        "source": "src/eng1/startup_frame_helpers.c",
+        "implementation_status": "plausible_with_source_semantic_fixtures",
+        "evidence": "evidence/eng1_startup_frame_helpers.json",
+        "contract": "Native resource/frame startup and row-window control flow with original copied callbacks.",
+        "uncertainty": "Untested wholeDLL/host handshake and unchecked counts; missing nested bodies explicit."
+      },
+      "unit_profile": {
+        "source": "src/eng1/startup_frame_helpers.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/eng1_startup_frame_helpers.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "aba12a8e5e27eeb5e70dff300a4dff4c1bceea3255111c69b0d3da80b2101920",
+      "file_offset": 126064,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 368,
+        "mapped_bytes": 368,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x1f9df: nop ",
+        "tail_after_body_size_hex": "90909090"
+      },
+      "boundary": "Function-map span 0x1f870..0x1f9e0 (368 bytes); ends at next map entry 0x1f9e0 with 4 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.engine_dispatch": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x20300",
+      "size": 880,
+      "body_size": 872,
+      "function_map": {
+        "rva": "0x20300",
+        "size": 880,
+        "body_size": 872,
+        "decoded": true,
+        "last": "ret",
+        "references": 161,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x20300",
+        "size": 880,
+        "body_size": 872,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x20670",
+        "size": 448,
+        "body_size": 438,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/shared/engine_dispatch.c",
+      "source_sha256": "f5cf7440a83100a4c27f9a3f1b91ccc58fe84de9073af0b1bb2b95245ed7b668",
+      "symbol": "_engine_dispatch",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x20300",
+        "symbol": "_engine_dispatch",
+        "source": "src/shared/engine_dispatch.c",
+        "implementation_status": "plausible_unverified",
+        "evidence": "evidence/engine_dispatch_region.json",
+        "contract": "One bounded ENG1 dispatcher contribution; source translation unit/name/prototypes beyond observed stack ABI remain unproved.",
+        "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+      },
+      "unit_profile": {
+        "source": "src/shared/engine_dispatch.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/engine_dispatch_region.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "71f7f168b63e75e99fedb3f292420de5aa7682b328ef9d9eb527939ac8b86779",
+      "file_offset": 128768,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 880,
+        "mapped_bytes": 880,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2066f: nop ",
+        "tail_after_body_size_hex": "9090909090909090"
+      },
+      "boundary": "Function-map span 0x20300..0x20670 (880 bytes); ends at next map entry 0x20670 with 8 trailing byte(s) after the mapped body. Existing config maps the selected dispatcher provider here, but source-to-native identity and full prototype remain unproved.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source/symbol provider at this exact function-map span. It remains a RECONSTRUCTED hypothesis because the region packet explicitly leaves source/TU identity and prototype unresolved; no acceptance is claimed."
+    },
+    "eng1.eng1_21aa0": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x21aa0",
+      "size": 352,
+      "body_size": 351,
+      "function_map": {
+        "rva": "0x21aa0",
+        "size": 352,
+        "body_size": 351,
+        "decoded": true,
+        "last": "ret",
+        "references": 29,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x21aa0",
+        "size": 352,
+        "body_size": 351,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x21c00",
+        "size": 272,
+        "body_size": 272,
+        "last": "add",
+        "decoded": true
+      },
+      "source": "src/eng1/actor_continuation.c",
+      "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+      "symbol": "_eng1_21aa0",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x21aa0",
+        "symbol": "_eng1_21aa0",
+        "source": "src/eng1/actor_continuation.c",
+        "implementation_status": "reconstructed",
+        "evidence": "evidence/us2_native_review_2026_12_02.json",
+        "contract": "Contiguous actor/effect callbacks share measured actor layout, RNG, spawn and owner context; no original TU claim.",
+        "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+      },
+      "unit_profile": {
+        "source": "src/eng1/actor_continuation.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/actor_continuation_region.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "4214c1b9b04dcea1e43d9fd55eee4a21469419b576a6b27d5c68b9d89eeead91",
+      "file_offset": 134816,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 352,
+        "mapped_bytes": 352,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x21bff: nop ",
+        "tail_after_body_size_hex": "90"
+      },
+      "boundary": "Function-map span 0x21aa0..0x21c00 (352 bytes); ends at next map entry 0x21c00 with 1 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.tick_spinning_particle": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x21d10",
+      "size": 448,
+      "body_size": 444,
+      "function_map": {
+        "rva": "0x21d10",
+        "size": 448,
+        "body_size": 444,
+        "decoded": true,
+        "last": "add",
+        "references": 30,
+        "callers": 0,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x21d10",
+        "size": 448,
+        "body_size": 444,
+        "last": "add",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x21ed0",
+        "size": 48,
+        "body_size": 41,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/actor_continuation.c",
+      "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+      "symbol": "_tick_spinning_particle",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x21d10",
+        "symbol": "_tick_spinning_particle",
+        "source": "src/eng1/actor_continuation.c",
+        "implementation_status": "plausible_unverified",
+        "evidence": "evidence/actor_continuation_region.json",
+        "contract": "Contiguous actor/effect callbacks share measured actor layout, RNG, spawn and owner context; no original TU claim.",
+        "uncertainty": "Existing region source reused without byte-exact or universal behavioral claim."
+      },
+      "unit_profile": {
+        "source": "src/eng1/actor_continuation.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/actor_continuation_region.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "2387bb90e15fa85c8abcfadd3e2be297ffcec2a6d6d6f2b9ee2460eae7961c08",
+      "file_offset": 135440,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 448,
+        "mapped_bytes": 448,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x21ecf: nop ",
+        "tail_after_body_size_hex": "90909090"
+      },
+      "boundary": "Function-map span 0x21d10..0x21ed0 (448 bytes); ends at next map entry 0x21ed0 with 4 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.eng1_call_26730": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x26730",
+      "size": 1440,
+      "body_size": 1438,
+      "function_map": {
+        "rva": "0x26730",
+        "size": 1440,
+        "body_size": 1438,
+        "decoded": true,
+        "last": "ret",
+        "references": 146,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x26730",
+        "size": 1440,
+        "body_size": 1438,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x26cd0",
+        "size": 128,
+        "body_size": 115,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/camera_smoothing_26730.c",
+      "source_sha256": "8dd1dfcf2ba1b327628ffa7c3667a3c382f0673896e49316083899583b8d7a83",
+      "symbol": "_eng1_call_26730",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x26730",
+        "symbol": "_eng1_call_26730",
+        "source": "src/eng1/camera_smoothing_26730.c",
+        "implementation_status": "bounded_original_source_verified",
+        "evidence": "evidence/eng1_level6_color.json",
+        "contract": "Camera smoothing plus bounded level6 pending-target consumption, list averaging and changed-color interpolation through real5a60. Reuses pipeline owner and measured color records.",
+        "uncertainty": "Empty-list equality depends on two uninitialized native stack lanes and remains guarded. Lists beyond measured prefix, negative color counts and partial pending/target overlap unsupported; no raw identity or whole-game claim."
+      },
+      "unit_profile": {
+        "source": "src/eng1/camera_smoothing_26730.c",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "evidence/eng1_camera_chain.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "792873cffe7f3e35fc7d474d1c0cd4e12e197e2bdfaee5e8600d1dfbf116725d",
+      "file_offset": 154416,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 1440,
+        "mapped_bytes": 1440,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x26ccf: nop ",
+        "tail_after_body_size_hex": "9090"
+      },
+      "boundary": "Function-map span 0x26730..0x26cd0 (1440 bytes); ends at next map entry 0x26cd0 with 2 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.eng1_call_270c0": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x270c0",
+      "size": 272,
+      "body_size": 264,
+      "function_map": {
+        "rva": "0x270c0",
+        "size": 272,
+        "body_size": 264,
+        "decoded": true,
+        "last": "ret",
+        "references": 14,
+        "callers": 5,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x270c0",
+        "size": 272,
+        "body_size": 264,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x271d0",
+        "size": 144,
+        "body_size": 141,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/actor_pool_allocators.c",
+      "source_sha256": "0965afa917668a79ac317dde85182c4e33151973a059e16d380b6a69df459b92",
+      "symbol": "_eng1_call_270c0",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x270c0",
+        "symbol": "_eng1_call_270c0",
+        "source": "src/eng1/actor_pool_allocators.c",
+        "evidence": "evidence/L1_eng1_source_plan_2026_12_01.json",
+        "implementation_status": "reconstructed",
+        "contract": "Selected ordinary C contribution from native-backed unit; matching status and independent reference proof remain exclusively in recovery.json."
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "920eed6a01798e680955cfc14f3bf10415aaf079b5121b5716ae095caebb3b65",
+      "file_offset": 156864,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 272,
+        "mapped_bytes": 272,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x271cf: nop ",
+        "tail_after_body_size_hex": "9090909090909090"
+      },
+      "boundary": "Function-map span 0x270c0..0x271d0 (272 bytes); ends at next map entry 0x271d0 with 8 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.eng1_call_27720": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x27720",
+      "size": 192,
+      "body_size": 192,
+      "function_map": {
+        "rva": "0x27720",
+        "size": 192,
+        "body_size": 192,
+        "decoded": true,
+        "last": "ret",
+        "references": 10,
+        "callers": 5,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x27720",
+        "size": 192,
+        "body_size": 192,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x277e0",
+        "size": 128,
+        "body_size": 115,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/middle_actor_factory.cpp",
+      "source_sha256": "2edc71cb6e54cde0418edb350309c691b784de307bbcc3c7e0ed30dd5e49e5b6",
+      "symbol": "_eng1_call_27720",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x27720",
+        "symbol": "_eng1_call_27720",
+        "source": "src/eng1/middle_actor_factory.cpp",
+        "evidence": "evidence/us2_native_review_2026_12_02.json",
+        "implementation_status": "reconstructed",
+        "contract": "Native worklist factory in its middle-pool neighbour unit; preserve cached kind, init/store order and descriptor-root reloads.",
+        "behavioral_test": "tests/eng1_worklist_factory_differential.c; tests/eng1_worklist_factory_spies.c",
+        "uncertainty": "Finite controlled-call differential evidence; compiler equality and universal behavior are not claimed."
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "1cef7546932bbe9522eabca978218b59e42e637f39a88e17d0c04cb6f87b1072",
+      "file_offset": 158496,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 192,
+        "mapped_bytes": 192,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x277df: ret ",
+        "tail_after_body_size_hex": ""
+      },
+      "boundary": "Function-map span 0x27720..0x277e0 (192 bytes); ends at next map entry 0x277e0 with 0 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_2e3b0": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2e3b0",
+      "size": 592,
+      "body_size": 581,
+      "function_map": {
+        "rva": "0x2e3b0",
+        "size": 592,
+        "body_size": 581,
+        "decoded": true,
+        "last": "ret",
+        "references": 23,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x2e3b0",
+        "size": 592,
+        "body_size": 581,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x2e600",
+        "size": 192,
+        "body_size": 181,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "source_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+      "symbol": "_dispatch_local_2e3b0",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x2e3b0",
+        "symbol": "_dispatch_local_2e3b0",
+        "source": "src/eng1/mesh_unit_2e3b0.c",
+        "implementation_status": "reconstructed",
+        "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
+        "evidence": "evidence/us5_native_review_2026_12_02.json: Reused native mesh preparation: cached cell/turn, signed fixed-point transform, matrix calls, unsigned straight-screen tests versus signed rotated-screen test, signed depth cutoffs and WORD depth division. Finite original/source differential fixtures; no equality claim.",
+        "uncertainty": "Synthetic fixture coverage; native differential and visible gameplay untested.",
+        "flags": [
+          "/O2"
+        ]
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "bf127347c1d8c55c71405b84a51dfa3c149c0340da95f892c3660e5afac22109",
+      "file_offset": 186288,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 592,
+        "mapped_bytes": 592,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2e5ff: nop ",
+        "tail_after_body_size_hex": "9090909090909090909090"
+      },
+      "boundary": "Function-map span 0x2e3b0..0x2e600 (592 bytes); ends at next map entry 0x2e600 with 11 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_2ed10": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2ed10",
+      "size": 592,
+      "body_size": 578,
+      "function_map": {
+        "rva": "0x2ed10",
+        "size": 592,
+        "body_size": 578,
+        "decoded": true,
+        "last": "ret",
+        "references": 12,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x2ed10",
+        "size": 592,
+        "body_size": 578,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x2ef60",
+        "size": 448,
+        "body_size": 444,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "source_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+      "symbol": "_dispatch_local_2ed10",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x2ed10",
+        "symbol": "_dispatch_local_2ed10",
+        "source": "src/eng1/mesh_unit_2e3b0.c",
+        "implementation_status": "reconstructed",
+        "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
+        "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+        "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+        "flags": [
+          "/O2"
+        ]
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "f06cbaa4f5797586135ae6c4395d072add938e96c3a166bedcb55f4241fa0d15",
+      "file_offset": 188688,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 592,
+        "mapped_bytes": 592,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2ef5f: nop ",
+        "tail_after_body_size_hex": "9090909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x2ed10..0x2ef60 (592 bytes); ends at next map entry 0x2ef60 with 14 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_2f340": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2f340",
+      "size": 1280,
+      "body_size": 1267,
+      "function_map": {
+        "rva": "0x2f340",
+        "size": 1280,
+        "body_size": 1267,
+        "decoded": true,
+        "last": "ret",
+        "references": 40,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x2f340",
+        "size": 1280,
+        "body_size": 1267,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x2f840",
+        "size": 816,
+        "body_size": 801,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "source_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+      "symbol": "_dispatch_local_2f340",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x2f340",
+        "symbol": "_dispatch_local_2f340",
+        "source": "src/eng1/mesh_unit_2e3b0.c",
+        "implementation_status": "reconstructed",
+        "contract": "Native mesh traversal, transform/prep, clipping and linked FT4/GT4 packet emission.",
+        "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+        "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+        "flags": [
+          "/O2"
+        ]
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "f4be53197ceef8685c68f454719c050aba85ffb3caac2061c4f28b9d7f1ae687",
+      "file_offset": 190272,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 1280,
+        "mapped_bytes": 1280,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2f83f: nop ",
+        "tail_after_body_size_hex": "90909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x2f340..0x2f840 (1280 bytes); ends at next map entry 0x2f840 with 13 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_2f840": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2f840",
+      "size": 816,
+      "body_size": 801,
+      "function_map": {
+        "rva": "0x2f840",
+        "size": 816,
+        "body_size": 801,
+        "decoded": true,
+        "last": "ret",
+        "references": 74,
+        "callers": 2,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x2f840",
+        "size": 816,
+        "body_size": 801,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x2fb70",
+        "size": 992,
+        "body_size": 990,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "source_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+      "symbol": "_dispatch_local_2f840",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x2f840",
+        "symbol": "_dispatch_local_2f840",
+        "source": "src/eng1/mesh_unit_2e3b0.c",
+        "implementation_status": "reconstructed",
+        "contract": "Native actor-follow/grid-wrap camera and projection-state setup; x86 wrapping arithmetic and live callback reloads.",
+        "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+        "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+        "flags": [
+          "/O2"
+        ]
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "985fdfbb06dd42fe22a518984b016d89fbaab61a6166498353f0e16734af61b7",
+      "file_offset": 191552,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 816,
+        "mapped_bytes": 816,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2fb6f: nop ",
+        "tail_after_body_size_hex": "909090909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x2f840..0x2fb70 (816 bytes); ends at next map entry 0x2fb70 with 15 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng1.dispatch_local_2fb70": {
+      "module": "ENG1.DLL",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "rva": "0x2fb70",
+      "size": 992,
+      "body_size": 990,
+      "function_map": {
+        "rva": "0x2fb70",
+        "size": 992,
+        "body_size": 990,
+        "decoded": true,
+        "last": "ret",
+        "references": 111,
+        "callers": 2,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x2fb70",
+        "size": 992,
+        "body_size": 990,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x2ff50",
+        "size": 192,
+        "body_size": 179,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng1/mesh_unit_2e3b0.c",
+      "source_sha256": "ed0a647be1070acd55902f325f60c18dfba7094984676eb755869755bfadd965",
+      "symbol": "_dispatch_local_2fb70",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x2fb70",
+        "symbol": "_dispatch_local_2fb70",
+        "source": "src/eng1/mesh_unit_2e3b0.c",
+        "implementation_status": "reconstructed",
+        "contract": "Native actor-follow/grid-wrap camera and projection-state setup; x86 wrapping arithmetic and live callback reloads.",
+        "evidence": "evidence/us1_mesh_camera_review_2026_12_02.json",
+        "uncertainty": "Finite native/source differential fixtures; no matching, full-game or runtime-completeness acceptance.",
+        "flags": [
+          "/O2"
+        ]
+      },
+      "unit_profile": null,
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "ea434f89ed0a3b4b7152ce2f41d1e41ddfa13884e3bed647d30f32b9e0357477",
+      "file_offset": 192368,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 992,
+        "mapped_bytes": 992,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x2ff4f: nop ",
+        "tail_after_body_size_hex": "9090"
+      },
+      "boundary": "Function-map span 0x2fb70..0x2ff50 (992 bytes); ends at next map entry 0x2ff50 with 2 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.07d10": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x7d10",
+      "size": 240,
+      "body_size": 236,
+      "function_map": {
+        "rva": "0x7d10",
+        "size": 240,
+        "body_size": 236,
+        "decoded": true,
+        "last": "ret",
+        "references": 10,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x7d10",
+        "size": 240,
+        "body_size": 236,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x7e00",
+        "size": 112,
+        "body_size": 112,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/guarded_entries_078f0_08b20.c",
+      "source_sha256": "9625ffa49a3d15dc3e2ae83c569af7e9cf16aaf9523651900f292820d8881d6d",
+      "symbol": "_eng3_07d10",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x7d10",
+        "symbol": "_eng3_07d10",
+        "source": "src/eng3/guarded_entries_078f0_08b20.c",
+        "evidence": "evidence/e3g_guarded_entries.json: original instruction effects through offset views; no capacity assumptions.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/guarded_entries_078f0_08b20.c",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "evidence/e3g_guarded_entries.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "69ce691183bfc00ac07f34254da0db4159c7abe85cd228c502c9c1ed200b8f00",
+      "file_offset": 28944,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 240,
+        "mapped_bytes": 240,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x7dff: nop ",
+        "tail_after_body_size_hex": "90909090"
+      },
+      "boundary": "Function-map span 0x7d10..0x7e00 (240 bytes); ends at next map entry 0x7e00 with 4 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.08b20": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x8b20",
+      "size": 384,
+      "body_size": 377,
+      "function_map": {
+        "rva": "0x8b20",
+        "size": 384,
+        "body_size": 377,
+        "decoded": true,
+        "last": "ret",
+        "references": 54,
+        "callers": 2,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x8b20",
+        "size": 384,
+        "body_size": 377,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x8ca0",
+        "size": 256,
+        "body_size": 248,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/guarded_entries_078f0_08b20.c",
+      "source_sha256": "9625ffa49a3d15dc3e2ae83c569af7e9cf16aaf9523651900f292820d8881d6d",
+      "symbol": "_eng3_08b20",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x8b20",
+        "symbol": "_eng3_08b20",
+        "source": "src/eng3/guarded_entries_078f0_08b20.c",
+        "evidence": "evidence/e3g_guarded_entries.json: original instruction effects through offset views; no capacity assumptions.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/guarded_entries_078f0_08b20.c",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "evidence/e3g_guarded_entries.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "15c977cd84a663da8c41f06d7d88b3f646f711f7814de41e0f5f862810c723c5",
+      "file_offset": 32544,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 384,
+        "mapped_bytes": 384,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x8c9f: nop ",
+        "tail_after_body_size_hex": "90909090909090"
+      },
+      "boundary": "Function-map span 0x8b20..0x8ca0 (384 bytes); ends at next map entry 0x8ca0 with 7 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.0a700": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0xa700",
+      "size": 96,
+      "body_size": 88,
+      "function_map": {
+        "rva": "0xa700",
+        "size": 96,
+        "body_size": 88,
+        "decoded": true,
+        "last": "ret",
+        "references": 19,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0xa700",
+        "size": 96,
+        "body_size": 88,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0xa760",
+        "size": 272,
+        "body_size": 262,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/frame_buffer_setup_0a700.c",
+      "source_sha256": "0f2066f7ff240fcc8a94a957333b95bf1b37da4db9e05ccb00afb4d256163955",
+      "symbol": "_eng3_0a700",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0xa700",
+        "symbol": "_eng3_0a700",
+        "source": "src/eng3/frame_buffer_setup_0a700.c",
+        "evidence": "ENG3 0xa700 clears the current frame ordering table and selects the level primitive-pool half, from native code and 0x1abb0 caller. The selected provider path is frame_buffer_setup_0a700.c, as named in the m3b object list.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/frame_buffer_setup_0a700.c",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "ENG3 0xa700 frame and primitive selection reconstructed from its native body and level initializer caller.",
+        "first_rva": "0xa700",
+        "ledger_rows": 0
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "63065209df40722940b9c4a7c9962ddc0076fa0916d87fd68702217411a56555",
+      "file_offset": 39680,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 96,
+        "mapped_bytes": 96,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0xa75f: nop ",
+        "tail_after_body_size_hex": "9090909090909090"
+      },
+      "boundary": "Function-map span 0xa700..0xa760 (96 bytes); ends at next map entry 0xa760 with 8 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.1c010": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x1c010",
+      "size": 640,
+      "body_size": 627,
+      "function_map": {
+        "rva": "0x1c010",
+        "size": 640,
+        "body_size": 627,
+        "decoded": true,
+        "last": "ret",
+        "references": 35,
+        "callers": 1,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x1c010",
+        "size": 640,
+        "body_size": 627,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x1c290",
+        "size": 416,
+        "body_size": 416,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/placements_1c010.c",
+      "source_sha256": "66a82f6b00fc6800a4822865eaf827d0a27ad10d57c2ef29ccba6a982ccce418",
+      "symbol": "_eng3_1c010",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x1c010",
+        "symbol": "_eng3_1c010",
+        "source": "src/eng3/placements_1c010.c",
+        "evidence": "evidence/e3g_guarded_entries.json: original offsets, group/placement strides and call-boundary differential fixtures; no inferred capacity.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/placements_1c010.c",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "evidence/e3g_guarded_entries.json"
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "eb425e1fe3f52eeea660261571a02cfdda3ffb2867e8b824d7fdea1d306c370b",
+      "file_offset": 111632,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 640,
+        "mapped_bytes": 640,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x1c28f: nop ",
+        "tail_after_body_size_hex": "90909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x1c010..0x1c290 (640 bytes); ends at next map entry 0x1c290 with 13 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.1c9f0": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x1c9f0",
+      "size": 272,
+      "body_size": 264,
+      "function_map": {
+        "rva": "0x1c9f0",
+        "size": 272,
+        "body_size": 264,
+        "decoded": true,
+        "last": "ret",
+        "references": 14,
+        "callers": 3,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x1c9f0",
+        "size": 272,
+        "body_size": 264,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x1cb00",
+        "size": 144,
+        "body_size": 141,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/forest_record_actions_1c9f0.c",
+      "source_sha256": "29cfc0f2ff435a0a294f0bb7ad52b8b447e171f7e4e9a5d90819b6d92dd4594e",
+      "symbol": "_eng3_1c9f0",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x1c9f0",
+        "symbol": "_eng3_1c9f0",
+        "source": "src/eng3/forest_record_actions_1c9f0.c",
+        "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: native boundaries/callers and behavior review; source claims are reconstructed only, with original unit boundaries unclaimed where new.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/forest_record_actions_1c9f0.c",
+        "flags": [
+          "/O2"
+        ],
+        "role": "additional_unit",
+        "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: new reconstructed ENG3 record-action owner; original compiler-unit boundary is unproven."
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "78e38cd0276768a48e6f85efc9916a385a7e0c642596506be2f15584a2957bf3",
+      "file_offset": 114160,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 272,
+        "mapped_bytes": 272,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x1caff: nop ",
+        "tail_after_body_size_hex": "9090909090909090"
+      },
+      "boundary": "Function-map span 0x1c9f0..0x1cb00 (272 bytes); ends at next map entry 0x1cb00 with 8 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.20190": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x20190",
+      "size": 816,
+      "body_size": 816,
+      "function_map": {
+        "rva": "0x20190",
+        "size": 816,
+        "body_size": 816,
+        "decoded": false,
+        "last": "add",
+        "references": 76,
+        "callers": 3,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x20190",
+        "size": 816,
+        "body_size": 816,
+        "last": "add",
+        "decoded": false
+      },
+      "next_map_span": {
+        "rva": "0x204c0",
+        "size": 560,
+        "body_size": 554,
+        "last": "ret",
+        "decoded": true
+      },
+      "source": "src/eng3/track_unit_20010.cpp",
+      "source_sha256": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+      "symbol": "_eng3_20190",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x20190",
+        "symbol": "_eng3_20190",
+        "source": "src/eng3/track_unit_20010.cpp",
+        "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: native boundaries/callers and behavior review; source claims are reconstructed only, with original unit boundaries unclaimed where new.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/track_unit_20010.cpp",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "recovery.json module contribution",
+        "first_rva": "0x20010",
+        "ledger_rows": 34
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "5b7f195b7758a39bc281df60dfc09475b39dda321ff9df3edfffe65b3eeac8ac",
+      "file_offset": 128400,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 815,
+        "mapped_bytes": 816,
+        "all_mapped_bytes_decoded": false,
+        "linear_last": "0x204bc: add eax, dword ptr [esp + eax]",
+        "tail_after_body_size_hex": ""
+      },
+      "boundary": "Function-map span 0x20190..0x204c0 (816 bytes); ends at next map entry 0x204c0 with 0 trailing byte(s) after the mapped body. The native RET is at 0x20496; the inline switch table follows and the complete function contribution ends at 0x204c0.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    },
+    "eng3.22070": {
+      "module": "ENG3.DLL",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x22070",
+      "size": 592,
+      "body_size": 577,
+      "function_map": {
+        "rva": "0x22070",
+        "size": 592,
+        "body_size": 577,
+        "decoded": true,
+        "last": "ret",
+        "references": 60,
+        "callers": 2,
+        "start_from_proven_extent": false
+      },
+      "previous_map_span": {
+        "rva": "0x22070",
+        "size": 592,
+        "body_size": 577,
+        "last": "ret",
+        "decoded": true
+      },
+      "next_map_span": {
+        "rva": "0x222c0",
+        "size": 864,
+        "body_size": 855,
+        "last": "jmp",
+        "decoded": true
+      },
+      "source": "src/eng3/track_unit_20010.cpp",
+      "source_sha256": "35c6be2e77794b6b8ab5fbe4ff58f6ae9ad72ad10536640e2f75f9137c8c98f6",
+      "symbol": "_eng3_22070",
+      "definition_present": true,
+      "compiler_flags": [
+        "/O2"
+      ],
+      "provider_record": {
+        "rva": "0x22070",
+        "symbol": "_eng3_22070",
+        "source": "src/eng3/track_unit_20010.cpp",
+        "evidence": "evidence/e3g_guarded_entries.json: unmodified existing body; native WORD scan always terminates at the original 0xffff sentinel, with no observable result; finite differential fixtures pass both compilers.",
+        "flags": [
+          "/O2"
+        ],
+        "implementation_status": "reconstructed"
+      },
+      "unit_profile": {
+        "source": "src/eng3/track_unit_20010.cpp",
+        "flags": [
+          "/O2"
+        ],
+        "role": "code_unit",
+        "evidence": "recovery.json module contribution",
+        "first_rva": "0x20010",
+        "ledger_rows": 34
+      },
+      "existing_overlaps": [],
+      "existing_same_symbol_rows": [],
+      "same_id_existing": false,
+      "target_span_sha256": "e9bec956eb00942763b943b09d2a3cbddeb49691696498a47938806fe74e6083",
+      "file_offset": 136304,
+      "executable_section": {
+        "name": ".text",
+        "characteristics": "0x60000020"
+      },
+      "capstone": {
+        "decoded_bytes": 592,
+        "mapped_bytes": 592,
+        "all_mapped_bytes_decoded": true,
+        "linear_last": "0x222bf: nop ",
+        "tail_after_body_size_hex": "909090909090909090909090909090"
+      },
+      "boundary": "Function-map span 0x22070..0x222c0 (592 bytes); ends at next map entry 0x222c0 with 15 trailing byte(s) after the mapped body.",
+      "decision": "register",
+      "rationale": "Current config selects the existing source and symbol; exact map extent is non-overlapping in recovery.json; selected recipe is /O2."
+    }
+  },
+  "nonregistrations": {
+    "ENG1:083d8": {
+      "decision": "exclude",
+      "rva": "0x83d8",
+      "map_span": {
+        "size": 8,
+        "body_size": 8,
+        "last": "int3",
+        "start_from_proven_extent": true
+      },
+      "source": null,
+      "reason": "Eight bytes of int3 padding only; no source unit or symbol."
+    },
+    "ENG1:125f0": {
+      "decision": "covered_by_existing_id",
+      "existing_id": "eng1.12040",
+      "rva": "0x125f0",
+      "map_span": {
+        "size": 48,
+        "body_size": 36,
+        "decoded": false,
+        "last": "and",
+        "callers": 0
+      },
+      "source": "src/eng1/level_unit_10120.c",
+      "reason": "The existing source explicitly says 0x125f0 is the jump table for 0x12040. The map candidate is undecodable data, has no callers/provider, and immediately follows the existing 0x12040 recovery extent. Report eng1.12040; do not register a second function."
+    },
+    "ENG1:49c80": {
+      "decision": "exclude_guard",
+      "rva": "0x49c80",
+      "map_span": null,
+      "reason": "Packet zero-byte guard; no function-map span or original body."
+    },
+    "ENG1:4ad20": {
+      "decision": "exclude_guard",
+      "rva": "0x4ad20",
+      "map_span": null,
+      "reason": "No function-map executable span; config incomplete provider remains a diagnostic guard."
+    },
+    "ENG3:0d27f": {
+      "decision": "exclude",
+      "rva": "0xd27f",
+      "map_span": {
+        "size": 1,
+        "body_size": 1,
+        "last": "int3",
+        "start_from_proven_extent": true
+      },
+      "source": null,
+      "reason": "One byte of int3 padding only; no source unit or symbol."
+    },
+    "ENG3:2dcc0": {
+      "decision": "exclude_guard",
+      "rva": "0x2dcc0",
+      "map_span": null,
+      "reason": "Packet zero-byte guard; prior 64-byte candidate crossed into 0x2dcd0 and did not prove a function extent."
+    },
+    "eng3.0ad60": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0xad60",
+      "map_span": {
+        "size": 160,
+        "body_size": 152,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/color_fade_targets.c",
+      "symbol": "_eng3_0ad60",
+      "reason": "_eng1_color_grid_update_5a60 is already named at this ENG3 start by surviving references; registering _eng3_0ad60 creates a new callee-name conflict.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.0dc20": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0xdc20",
+      "map_span": {
+        "size": 1024,
+        "body_size": 1017,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/pending_group_dc20.c",
+      "symbol": "_eng3_dc20",
+      "reason": "Native references use _eng3_0dc20 at this start, while the selected source provides _eng3_dc20; registering under the source label creates a new callee-name conflict. The behavioral source name cannot be changed without native identity proof.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.090e0": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x90e0",
+      "map_span": {
+        "size": 832,
+        "body_size": 826,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/sprite_emitters_090e0_099b0.c",
+      "symbol": "_eng3_90e0",
+      "reason": "Surviving ENG3/ENG1 references identify this start as _title_03100; the selected provider _eng3_90e0 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.09420": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x9420",
+      "map_span": {
+        "size": 800,
+        "body_size": 800,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/sprite_emitters_090e0_099b0.c",
+      "symbol": "_eng3_9420",
+      "reason": "Surviving ENG3/ENG1 references identify this start as _title_03420; the selected provider _eng3_9420 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.09740": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x9740",
+      "map_span": {
+        "size": 624,
+        "body_size": 614,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/sprite_emitters_090e0_099b0.c",
+      "symbol": "_eng3_9740",
+      "reason": "Surviving ENG3/ENG1 references identify this start as _title_03740; the selected provider _eng3_9740 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.099b0": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x99b0",
+      "map_span": {
+        "size": 864,
+        "body_size": 855,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/sprite_emitters_090e0_099b0.c",
+      "symbol": "_eng3_99b0",
+      "reason": "Surviving ENG3/ENG1 references identify this start as _title_039b0; the selected provider _eng3_99b0 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.09da0": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x9da0",
+      "map_span": {
+        "size": 1072,
+        "body_size": 1063,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/sprite_cells_09da0.c",
+      "symbol": "_eng3_9da0",
+      "reason": "Surviving ENG3 references identify this start as _title_03da0; the selected provider _eng3_9da0 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "eng3.08610": {
+      "decision": "hold_new_consistency_conflict",
+      "rva": "0x8610",
+      "map_span": {
+        "size": 528,
+        "body_size": 518,
+        "start_from_proven_extent": true
+      },
+      "source": "src/eng3/guarded_entries_078f0_08b20.c",
+      "symbol": "_eng3_08610",
+      "reason": "Surviving ENG3/ENG1 references identify this start as _title_04b70; the selected provider _eng3_08610 would introduce a conflicting name.",
+      "consistency_report": "work/velocity_q/package_runs/batch-1796473534761904600/consistency.json"
+    },
+    "ENG3:0aaa0": {
+      "rva": "0xaaa0",
+      "candidate_id": "eng3.0aaa0",
+      "selected_symbol": "_eng3_0aaa0",
+      "existing_id": "eng3.shared_0ad20",
+      "existing_symbol": "_eng1_color_grid_update_5a60",
+      "existing_binding_rva": "0xaaa0",
+      "decision": "held_existing_identity",
+      "evidence": "Existing recovery row eng3.shared_0ad20 link_symbols maps _eng1_color_grid_update_5a60 to 0xaaa0 and its proof lists the helper as co-defined. The latest consistency run rejects a second name at that start (?callee recorded under another name?)."
+    }
+  },
+  "latest_main_recheck": {
+    "head": "c53c6670b0a1ae119eee884d86395b3fed4b1cd3",
+    "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+    "candidate_rows_absent": true,
+    "note": "c53c667 is a descendant of requested base 1d48625 and has byte-identical recovery.json."
+  },
+  "real_dual_fixture_batch": {
+    "path": "evidence/rw1_missing_rows/real_fixture_summary.json",
+    "rows": 18,
+    "verified_behavioural": [
+      "eng3.07ee0",
+      "eng3.085a0"
+    ],
+    "provisional": [
+      "eng3.07d10",
+      "eng3.08b20",
+      "eng3.1c9f0",
+      "eng3.20190",
+      "eng3.22070",
+      "eng3.082d0",
+      "eng3.08540",
+      "eng3.089e0",
+      "eng3.08a80",
+      "eng3.1d050",
+      "eng3.1d570",
+      "eng3.078f0",
+      "eng3.07b90",
+      "eng3.08050",
+      "eng3.08120",
+      "eng3.08340"
+    ],
+    "fixture_compiler_calls": 58,
+    "exploratory_compile_calls": 5
+  }
+}

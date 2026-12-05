@@ -1,0 +1,4345 @@
+{
+  "schema": 1,
+  "family": "eng1_tick_spinning_particle",
+  "scope": "Finite generated cases from the recovered source ABI, declared scalar domains and explicit contracts. Results do not prove universal equivalence or source identity.",
+  "functions": [
+    "eng1.tick_spinning_particle"
+  ],
+  "regions": [
+    {
+      "name": "global_g_collision_context",
+      "rva": "0x7217c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "global_g_configuration_dword_7139c",
+      "rva": "0x7139c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "target_g_configuration_dword_7139c",
+      "va": "0x50020000",
+      "size": 348,
+      "kind": "buffer",
+      "initial": {
+        "hex": "450ac7302ebd0924ed38658428e2f43e3c54d01d559f5a926e95bc89944fbe0340e594113d80fb7044d77224c131c6e1247722917e01936e2ac1c2405fdeefa5c4b186903d7c158b49f74021c20f7703997570fcabf8ab0fd8f8f5cd91c70fabbed5085cf7f6bec847cf6d9f787bdd47796922515ee78109c5861134cf93d8db3319c701e5134437c80d3d825eeeb6c24a6d625fc7cc372ea056e484aa2a67c1a0d89b83085fec656e4ca95d144442083735b4c56508019ad725557e9696f63131aae4fc9c537f5854ccf0def1de9f45921b6c8bafc2ee95c1d1200407322ffbc35fe058494aa0be50d1b9351190931165e9ec6a37e0d42fd45d9a48c00336b8aab597c2cba1ce9e8077e39d537ca731c9df1d2e064d2c7ec6de5446bff0d3f694ddbbbccb8787b181cc29f3575d19ec5aeaa8b811b0c217696a252cbd27f42a45b9728389a75f69dfcf06d9db79e2e5ccd3569ceae92676534e44a8"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "object_0_0",
+      "va": "0x50030000",
+      "size": 228,
+      "kind": "buffer",
+      "initial": {
+        "hex": "e2f4281cd5c63ca4a0ad7767bb6d9bd2a5c5e1bba7624194eefdff3a8e64a5607cd0f9f510bf7ef7942cb81b513fd434d12697a319b8f27b361db91ad9d87ee85e900f8eb3a0b458c76f32d7c24c82753ec77cf5f0d4802dce7a6218abfe033b153ef617166ac4a3208c160850a3a4305089059b8a6f03562bc142596c1c887877a14930e7a3330152b611cc77a5c2d025fd027946b076e33297d038c64467ee269195bd3beb97533fbe833d182fda2034298a836e386a389e856f3d800964b756c7274736eac5bf21b5b1050e3285a7479f59d0eab1140e79e099c8a90f7746ee4bbe9a"
+      },
+      "writes": [
+        [
+          92,
+          "u32",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_collision_context": "$global_g_collision_context",
+    "_g_configuration_dword_7139c": "$global_g_configuration_dword_7139c"
+  },
+  "stubs": {
+    "spawn_kind": {
+      "rva": "0x27db0",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_spawn_kind"
+      ]
+    },
+    "remove_actor": {
+      "rva": "0x27260",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_remove_actor"
+      ]
+    }
+  },
+  "fixture_scaffolding": {},
+  "cases": [
+    {
+      "name": "boundary-p0-object_0_0-x-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-x-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-y-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            4,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-z-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            8,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-ffff8000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-ffff8001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-00007ffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_x-00007fff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            112,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-ffff8000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-ffff8001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-00007ffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_y-00007fff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            114,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-ffff8000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            -32768
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-ffff8001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            -32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-00007ffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            32766
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-angle_z-00007fff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            116,
+            "u16",
+            32767
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_x-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            168,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_y-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            184,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-80000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            -2147483648
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-80000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            -2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-ffffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            -1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-7ffffffe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            2147483646
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-object_0_0-velocity_z-7fffffff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "object_0_0": [
+          [
+            200,
+            "u32",
+            2147483647
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_150-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_151-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            337,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_152-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            338,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_153-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            339,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_158-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            344,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_158-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            344,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_158-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            344,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_158-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            344,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_159-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            345,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_159-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            345,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_159-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            345,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_159-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            345,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15a-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            346,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15a-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            346,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15a-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            346,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15a-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            346,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15b-00000000",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            347,
+            "u8",
+            0
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15b-00000001",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            347,
+            "u8",
+            1
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15b-000000fe",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            347,
+            "u8",
+            254
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-target_g_configuration_dword_7139c-byte_15b-000000ff",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "writes": {
+        "target_g_configuration_dword_7139c": [
+          [
+            347,
+            "u8",
+            255
+          ]
+        ]
+      },
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng1.tick_spinning_particle",
+      "args": [
+        "$arg_0"
+      ],
+      "vars": {
+        "arg_0": "$object_0_0"
+      },
+      "generate": {
+        "field_0_object_0_0_0": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_1": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_2": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_3": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_4": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_5": {
+          "min": -32768,
+          "max": 32767
+        },
+        "field_0_object_0_0_6": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_7": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_object_0_0_8": {
+          "min": -2147483648,
+          "max": 2147483647
+        },
+        "field_0_target_g_configuration_dword_7139c_0": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_1": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_2": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_3": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_4": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_5": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_6": {
+          "min": 0,
+          "max": 255
+        },
+        "field_0_target_g_configuration_dword_7139c_7": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "object_0_0": [
+          [
+            0,
+            "u32",
+            "$field_0_object_0_0_0"
+          ],
+          [
+            4,
+            "u32",
+            "$field_0_object_0_0_1"
+          ],
+          [
+            8,
+            "u32",
+            "$field_0_object_0_0_2"
+          ],
+          [
+            112,
+            "u16",
+            "$field_0_object_0_0_3"
+          ],
+          [
+            114,
+            "u16",
+            "$field_0_object_0_0_4"
+          ],
+          [
+            116,
+            "u16",
+            "$field_0_object_0_0_5"
+          ],
+          [
+            168,
+            "u32",
+            "$field_0_object_0_0_6"
+          ],
+          [
+            184,
+            "u32",
+            "$field_0_object_0_0_7"
+          ],
+          [
+            200,
+            "u32",
+            "$field_0_object_0_0_8"
+          ]
+        ],
+        "target_g_configuration_dword_7139c": [
+          [
+            336,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_0"
+          ],
+          [
+            337,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_1"
+          ],
+          [
+            338,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_2"
+          ],
+          [
+            339,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_3"
+          ],
+          [
+            344,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_4"
+          ],
+          [
+            345,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_5"
+          ],
+          [
+            346,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_6"
+          ],
+          [
+            347,
+            "u8",
+            "$field_0_target_g_configuration_dword_7139c_7"
+          ]
+        ]
+      }
+    }
+  ],
+  "unknown_contract": [
+    {
+      "kind": "callee_contract",
+      "subject": "_query_collision",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_resolve_collision",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_random_limit",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L199",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L200",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "callee_contract",
+      "subject": "_play_actor_sound",
+      "reason": "No native callee identity and call ABI/response contract was found.",
+      "evidence_needed": "Native address, argument widths, cleanup and response sequence."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "_g_effect_phase",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [
+        4
+      ],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L166",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L167",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L168",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L169",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "global_binding",
+      "subject": "$L163",
+      "reason": "No unique symbol + extent + native section identity was established.",
+      "declared_sizes": [],
+      "candidate_identities": [],
+      "candidates": [],
+      "evidence_needed": "An unambiguous recovery/config/completion data identity or matching VC5 COFF data extent."
+    },
+    {
+      "kind": "pointer_graph",
+      "subject": "0",
+      "field_offset": 4,
+      "reason": "Decoded code dereferences a field that has no matching typed pointer member.",
+      "evidence_needed": "A source/header pointer member declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "spawn_kind",
+      "declared_type": "Actor *",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    },
+    {
+      "kind": "callee_return_sequence",
+      "subject": "remove_actor",
+      "declared_type": "void",
+      "reason": "Pointer, aggregate, and void return sequences need a reviewed behavior contract.",
+      "evidence_needed": "A reviewed return/write sequence or an eligible scalar declaration."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.tick_spinning_particle",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7",
+    "prototype": {
+      "id": "eng1.tick_spinning_particle",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/actor_continuation.c",
+      "symbol": "_tick_spinning_particle",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x21d10",
+      "size": 448,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void tick_spinning_particle(Actor *p)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "p",
+          "type": "Actor *",
+          "base_type": "Actor",
+          "pointer_depth": 1,
+          "kind": "pointer"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [
+        {
+          "index": 0,
+          "object": {
+            "type": "Actor",
+            "shape": {
+              "type": "Actor",
+              "declared_size": 228,
+              "accesses": [
+                {
+                  "offset": 168,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x7",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xd",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xf",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x12",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x1a",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x20",
+                  "indexed": false
+                },
+                {
+                  "offset": 220,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x29",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x30",
+                  "indexed": false
+                },
+                {
+                  "offset": 200,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x33",
+                  "indexed": false
+                },
+                {
+                  "offset": 114,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x3c",
+                  "indexed": false
+                },
+                {
+                  "offset": 224,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x42",
+                  "indexed": false
+                },
+                {
+                  "offset": 116,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x4a",
+                  "indexed": false
+                },
+                {
+                  "offset": 184,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x4e",
+                  "indexed": false
+                },
+                {
+                  "offset": 216,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x54",
+                  "indexed": false
+                },
+                {
+                  "offset": 112,
+                  "width": 2,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x61",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x6b",
+                  "indexed": false
+                },
+                {
+                  "offset": 114,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x6e",
+                  "indexed": false
+                },
+                {
+                  "offset": 116,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x77",
+                  "indexed": false
+                },
+                {
+                  "offset": 112,
+                  "width": 2,
+                  "read": false,
+                  "write": true,
+                  "instruction": "0x7b",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x8f",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xc2",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xc5",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xc8",
+                  "indexed": false
+                },
+                {
+                  "offset": 4,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0xfd",
+                  "indexed": false
+                },
+                {
+                  "offset": 8,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x100",
+                  "indexed": false
+                },
+                {
+                  "offset": 0,
+                  "width": 4,
+                  "read": true,
+                  "write": false,
+                  "instruction": "0x103",
+                  "indexed": false
+                }
+              ],
+              "prefix": 0,
+              "size": 228,
+              "basis": [
+                "source/header type",
+                "original decoded memory operands"
+              ]
+            },
+            "size": 228,
+            "pointer_offset": 0
+          }
+        }
+      ],
+      "object_fields": {
+        "arg_0": [
+          {
+            "name": "x",
+            "offset": 0,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "category",
+            "offset": 34,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "mode",
+            "offset": 35,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[0]",
+            "offset": 36,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[1]",
+            "offset": 37,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[2]",
+            "offset": 38,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[3]",
+            "offset": 39,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[4]",
+            "offset": 40,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_24[5]",
+            "offset": 41,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "state",
+            "offset": 42,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "unknown_2c[0]",
+            "offset": 44,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[1]",
+            "offset": 45,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[2]",
+            "offset": 46,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_2c[3]",
+            "offset": 47,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "ticks",
+            "offset": 48,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "phase",
+            "offset": 50,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "frame",
+            "offset": 52,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": false,
+              "min": 0,
+              "max": 65535,
+              "declared_type": "unsigned short"
+            }
+          },
+          {
+            "name": "unknown_36[0]",
+            "offset": 54,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[1]",
+            "offset": 55,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[2]",
+            "offset": 56,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_36[3]",
+            "offset": 57,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "scale",
+            "offset": 58,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "field_4a",
+            "offset": 74,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "parameter",
+            "offset": 76,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "flags",
+            "offset": 80,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "render_flags",
+            "offset": 84,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": false,
+              "min": 0,
+              "max": 4294967295,
+              "declared_type": "unsigned long"
+            }
+          },
+          {
+            "name": "unknown_58[0]",
+            "offset": 88,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[1]",
+            "offset": 89,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[2]",
+            "offset": 90,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "unknown_58[3]",
+            "offset": 91,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "angle_x",
+            "offset": 112,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_y",
+            "offset": 114,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "angle_z",
+            "offset": 116,
+            "domain": {
+              "kind": "scalar",
+              "bits": 16,
+              "signed": true,
+              "min": -32768,
+              "max": 32767,
+              "declared_type": "short"
+            }
+          },
+          {
+            "name": "direction_x",
+            "offset": 148,
+            "domain": {
+              "kind": "scalar",
+              "bits": 8,
+              "signed": false,
+              "min": 0,
+              "max": 255,
+              "declared_type": "unsigned char"
+            }
+          },
+          {
+            "name": "velocity_x",
+            "offset": 168,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_y",
+            "offset": 184,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          },
+          {
+            "name": "velocity_z",
+            "offset": 200,
+            "domain": {
+              "kind": "scalar",
+              "bits": 32,
+              "signed": true,
+              "min": -2147483648,
+              "max": 2147483647,
+              "declared_type": "long"
+            }
+          }
+        ]
+      },
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_collision_context",
+        "offset": 130,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_query_collision",
+        "offset": 141,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_resolve_collision",
+        "offset": 177,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 187,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_spawn_kind",
+        "offset": 211,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_configuration_dword_7139c",
+        "offset": 224,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 242,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_spawn_kind",
+        "offset": 275,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_configuration_dword_7139c",
+        "offset": 290,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 307,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_random_limit",
+        "offset": 321,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "$L199",
+        "offset": 337,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L200",
+        "offset": 344,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_play_actor_sound",
+        "offset": 383,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_remove_actor",
+        "offset": 392,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_effect_phase",
+        "offset": 401,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L166",
+        "offset": 412,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L167",
+        "offset": 416,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L168",
+        "offset": 420,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L169",
+        "offset": 424,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "$L163",
+        "offset": 428,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/actor_continuation.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\work\\campaign_s\\rw1_missing_rows\\generated\\eng1.tick_spinning_particle\\build\\f4185ab69e0e42e7.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng1\\actor_continuation.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06612970004789531,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\rw1\\wt\\src\\eng1\\actor_continuation.c": "693ce4bfb2c6884becb078be279df957273206eb8fccb08010f1f8f14b3fbda7"
+      },
+      "stdout": "actor_continuation.c\r\n",
+      "stderr": "",
+      "object_sha256": "7b42df335aeb7b032fd4388f610c0981498c7ab168e09883f31d871d8bbd09a4",
+      "object_path": "work\\campaign_s\\rw1_missing_rows\\generated\\eng1.tick_spinning_particle\\build\\f4185ab69e0e42e7.obj"
+    },
+    "binding_provenance": [
+      {
+        "module": "ENG1.DLL",
+        "rva": 467324,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_collision_context",
+        "region": "global_g_collision_context",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.dispatch_local_15670",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.dispatch_local_19440",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_02d1f0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_02d320",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.eng1_native_code_target_02cd30",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.eng1_native_dep_002d440",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.244d0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.24c60",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.24f50",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00266a0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_0092c0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_009890",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_009a20",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00a490",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00a910",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00b3f0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.0bb90",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00bc50",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00d240",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00d7d0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00de50",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_00fa00",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_0019c20",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_01a2b0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.19d70",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.197b0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.19820",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.19890",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.19900",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.19970",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.42770",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.45a80",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.45d50",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_001dbc0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_023b30",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.24320",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.24780",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.410e0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.41490",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.dispatch_local_262a0",
+            "symbol": "_g_collision_context"
+          },
+          {
+            "owner": "eng1.native_code_target_023460",
+            "symbol": "_g_collision_context"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x7217c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.dispatch_local_15670",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.dispatch_local_19440",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_02d1f0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_02d320",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.eng1_native_code_target_02cd30",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.eng1_native_dep_002d440",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.244d0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.24c60",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.24f50",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00266a0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_0092c0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_009890",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_009a20",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00a490",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00a910",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00b3f0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.0bb90",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00bc50",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00d240",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00d7d0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00de50",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_00fa00",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_0019c20",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_01a2b0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.19d70",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.197b0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.19820",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.19890",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.19900",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.19970",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.42770",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.45a80",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.45d50",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_001dbc0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_023b30",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.24320",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.24780",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.45ef0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.410e0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.41490",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.dispatch_local_25d00",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.dispatch_local_262a0",
+                "symbol": "_g_collision_context"
+              },
+              {
+                "owner": "eng1.native_code_target_023460",
+                "symbol": "_g_collision_context"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "module": "ENG1.DLL",
+        "rva": 463772,
+        "size": 4,
+        "section": ".data",
+        "writable": true,
+        "symbol": "_g_configuration_dword_7139c",
+        "region": "global_g_configuration_dword_7139c",
+        "source": "recovery.json.link_symbols",
+        "sources": [
+          "recovery.json.link_symbols"
+        ],
+        "evidence": [
+          {
+            "owner": "eng1.start_spawn_phase",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.attach_actor",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.change_kind",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.241f0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_256e0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.spawn_actor_with_owner",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_00fa00",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.append_kind_action",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.call_27c40",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_0044120",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_002b130",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.21590",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_023120",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.45a80",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.45ef0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_0445a0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_258e0",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.dispatch_local_25d00",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.23040",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.native_code_target_023460",
+            "symbol": "_g_configuration_dword_7139c"
+          },
+          {
+            "owner": "eng1.eng1_3ff30",
+            "symbol": "_g_configuration_dword_7139c"
+          }
+        ],
+        "coff": [],
+        "candidate_identities": [
+          {
+            "module": "ENG1.DLL",
+            "rva": "0x7139c",
+            "size": 4,
+            "section": ".data",
+            "writable": true,
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "evidence": [
+              {
+                "owner": "eng1.start_spawn_phase",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.attach_actor",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.change_kind",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.241f0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_256e0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.spawn_actor_with_owner",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_00fa00",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.append_kind_action",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.call_27c40",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_0044120",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_002b130",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.21590",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_023120",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.45a80",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.45ef0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_0445a0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_258e0",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.dispatch_local_25d00",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.23040",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.native_code_target_023460",
+                "symbol": "_g_configuration_dword_7139c"
+              },
+              {
+                "owner": "eng1.eng1_3ff30",
+                "symbol": "_g_configuration_dword_7139c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "14d707c2be15e945ae696a0d97103f46fdb7e6ab66fb9b2ed80395bfd9e3d059",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 32,
+      "udt_layouts": 4,
+      "type_stream_sha256": "29465e31cd827ee628a8f1fb3d677c8d0add1d9467fe7953ec4b45a5d83d00ca"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {
+        "0": {
+          "type": "Actor",
+          "declared_size": 228,
+          "accesses": [
+            {
+              "offset": 168,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x7",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xd",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xf",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x12",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x1a",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x20",
+              "indexed": false
+            },
+            {
+              "offset": 220,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x29",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x30",
+              "indexed": false
+            },
+            {
+              "offset": 200,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x33",
+              "indexed": false
+            },
+            {
+              "offset": 114,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x3c",
+              "indexed": false
+            },
+            {
+              "offset": 224,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x42",
+              "indexed": false
+            },
+            {
+              "offset": 116,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x4a",
+              "indexed": false
+            },
+            {
+              "offset": 184,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x4e",
+              "indexed": false
+            },
+            {
+              "offset": 216,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x54",
+              "indexed": false
+            },
+            {
+              "offset": 112,
+              "width": 2,
+              "read": true,
+              "write": false,
+              "instruction": "0x61",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": false,
+              "write": true,
+              "instruction": "0x6b",
+              "indexed": false
+            },
+            {
+              "offset": 114,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x6e",
+              "indexed": false
+            },
+            {
+              "offset": 116,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x77",
+              "indexed": false
+            },
+            {
+              "offset": 112,
+              "width": 2,
+              "read": false,
+              "write": true,
+              "instruction": "0x7b",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x8f",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xc2",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xc5",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xc8",
+              "indexed": false
+            },
+            {
+              "offset": 4,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xfd",
+              "indexed": false
+            },
+            {
+              "offset": 8,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x100",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x103",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 228,
+          "basis": [
+            "source/header type",
+            "original decoded memory operands"
+          ]
+        }
+      },
+      "global_targets": {
+        "_g_configuration_dword_7139c": {
+          "type": "Callback8",
+          "declared_size": 8,
+          "accesses": [
+            {
+              "offset": 336,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe5",
+              "indexed": false
+            },
+            {
+              "offset": 344,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x127",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 348,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_configuration_dword_7139c",
+            "rva": 463772,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_configuration_dword_7139c",
+          "parent_region": "global_g_configuration_dword_7139c"
+        }
+      },
+      "direct_globals": {
+        "_g_collision_context": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ],
+        "_g_configuration_dword_7139c": [
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          },
+          {
+            "offset": 0,
+            "width": 4,
+            "read": true,
+            "write": false
+          }
+        ]
+      },
+      "child_access": [
+        {
+          "key": [
+            "('arg', 0, 4)",
+            "0"
+          ],
+          "accesses": [
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x196",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x19a",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x19e",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x1a0",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1a2",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1a6",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1aa",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1ae",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1b2",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1b6",
+              "indexed": false
+            },
+            {
+              "offset": 0,
+              "width": 1,
+              "read": true,
+              "write": false,
+              "instruction": "0x1ba",
+              "indexed": false
+            }
+          ]
+        }
+      ],
+      "alias_patterns": [
+        [
+          0
+        ]
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {
+      "target_g_configuration_dword_7139c": {
+        "type": "Callback8",
+        "shape": {
+          "type": "Callback8",
+          "declared_size": 8,
+          "accesses": [
+            {
+              "offset": 336,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0xe5",
+              "indexed": false
+            },
+            {
+              "offset": 344,
+              "width": 4,
+              "read": true,
+              "write": false,
+              "instruction": "0x127",
+              "indexed": false
+            }
+          ],
+          "prefix": 0,
+          "size": 348,
+          "basis": [
+            "source/header global pointer type",
+            "original decoded memory operands",
+            "exact native global identity"
+          ],
+          "owner_extent": {
+            "symbol": "_g_configuration_dword_7139c",
+            "rva": 463772,
+            "size": 4,
+            "section": ".data",
+            "sources": [
+              "recovery.json.link_symbols"
+            ],
+            "candidates": null
+          },
+          "region": "target_g_configuration_dword_7139c",
+          "parent_region": "global_g_configuration_dword_7139c"
+        },
+        "pointer_offset": 0,
+        "size": 348
+      }
+    },
+    "compiler_calls": 1,
+    "generation_seconds": 0.45877090003341436,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

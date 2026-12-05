@@ -1,0 +1,21 @@
+{
+  "family": "eng1_engine_dispatch",
+  "scope": "One synthetic dispatcher entry state with a recording hook for the original-configured debug provider. The hook records the format bytes and promoted x86 variadic arguments; it does not claim complete dispatcher state or provider behavior.",
+  "evidence": [
+    "config/eng1/sources.json#symbol_aliases.dispatch_local_01000",
+    "evidence/engine_dispatch_region.json#symbol_rvas._dispatch_local_01000"
+  ],
+  "fixture_scaffolding": {
+    "recording_hooks": {
+      "_dispatch_local_01000": {
+        "kind": "cdecl_variadic",
+        "args": ["u32"],
+        "format_arg": 0,
+        "pop": 0,
+        "rva": "0x1000",
+        "default": {"eax": 0},
+        "domain": "The selected ENG1 config maps this call symbol to the original debug provider at RVA 0x1000. The hook records the NUL-terminated format string and argument widths dictated by its conversions. Its return is synthetic and is not evidence for the debug provider's body."
+      }
+    }
+  }
+}
