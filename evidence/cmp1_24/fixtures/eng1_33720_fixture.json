@@ -1,0 +1,716 @@
+{
+  "schema": 1,
+  "family": "eng1_33720_timer_toggle_fixture",
+  "scope": "Finite timer/toggle state transitions with an explicitly mapped actor prefix for the one x/y range check. The random_limit boundary returns the declared value 7. Data providers are fixture-only exact-RVA cells/prefixes and do not claim owner extent or capacity.",
+  "functions": [
+    "eng1.33720"
+  ],
+  "regions": [
+    {
+      "name": "player_actor",
+      "va": "0x50000000",
+      "size": 308,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "level_timer",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70800"
+      },
+      "writes": [],
+      "rva": "0x70800"
+    },
+    {
+      "name": "level_toggle",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70802"
+      },
+      "writes": [],
+      "rva": "0x70802"
+    },
+    {
+      "name": "setup_word",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x72188"
+      },
+      "writes": [],
+      "rva": "0x72188"
+    },
+    {
+      "name": "boss_state",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x6ffda"
+      },
+      "writes": [],
+      "rva": "0x6ffda"
+    },
+    {
+      "name": "player_pointer",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x7217c"
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1342177280
+        ]
+      ],
+      "rva": "0x7217c"
+    }
+  ],
+  "bindings": {
+    "_g_level_timer_70800": "$level_timer",
+    "_g_level_toggle_70802": "$level_toggle",
+    "_g_eng1_setup_dword_72188": "$setup_word",
+    "_g_boss_state_6ffda": "$boss_state",
+    "_g_native_pointer_7217c": "$player_pointer"
+  },
+  "stubs": {
+    "random_limit": {
+      "rva": "0x2c460",
+      "symbols": [
+        "_random_limit"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": 7
+        }
+      ],
+      "observe": [
+        "level_timer",
+        "level_toggle",
+        "setup_word",
+        "boss_state",
+        "player_actor"
+      ],
+      "observe_sha256": true
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "level_timer",
+        "rva": "0x70800",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_level_timer_70800"
+        ],
+        "initial": {
+          "pe_rva": "0x70800"
+        },
+        "domain": "One timer WORD at the exact original data address."
+      },
+      {
+        "name": "level_toggle",
+        "rva": "0x70802",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_level_toggle_70802"
+        ],
+        "initial": {
+          "pe_rva": "0x70802"
+        },
+        "domain": "One toggle WORD at the exact original data address."
+      },
+      {
+        "name": "setup_word",
+        "rva": "0x72188",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_eng1_setup_dword_72188"
+        ],
+        "initial": {
+          "pe_rva": "0x72188"
+        },
+        "domain": "One setup DWORD at the exact original data address."
+      },
+      {
+        "name": "boss_state",
+        "rva": "0x6ffda",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_boss_state_6ffda"
+        ],
+        "initial": {
+          "pe_rva": "0x6ffda"
+        },
+        "domain": "One boss-state WORD at the exact original data address."
+      },
+      {
+        "name": "player_pointer",
+        "rva": "0x7217c",
+        "type": "u32",
+        "count": 1,
+        "symbols": [
+          "_g_native_pointer_7217c"
+        ],
+        "initial": {
+          "pe_rva": "0x7217c"
+        },
+        "writes": [
+          [
+            0,
+            "u32",
+            1342177280
+          ]
+        ],
+        "domain": "One pointer cell reset to the declared synthetic actor region; no owner extent claim."
+      }
+    ],
+    "recording_hooks": {
+      "random_limit": {
+        "rva": "0x2c460",
+        "symbols": [
+          "_random_limit"
+        ],
+        "args": [
+          "u32"
+        ],
+        "pop": 0,
+        "responses": [
+          {
+            "eax": 7
+          }
+        ],
+        "observe": [
+          "level_timer",
+          "level_toggle",
+          "setup_word",
+          "boss_state",
+          "player_actor"
+        ],
+        "observe_sha256": true,
+        "domain": "Exact native boundary at RVA 0x2c460; returns 7 for the declared single call."
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "timer-expired-toggle-off",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            353370113
+          ],
+          [
+            4,
+            "u32",
+            71303169
+          ]
+        ]
+      }
+    },
+    {
+      "name": "timer-expired-toggle-on",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            1
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            353370113
+          ],
+          [
+            4,
+            "u32",
+            71303169
+          ]
+        ]
+      }
+    },
+    {
+      "name": "x-low-exclusive",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            353370112
+          ],
+          [
+            4,
+            "u32",
+            72351744
+          ]
+        ]
+      }
+    },
+    {
+      "name": "x-high-exclusive",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            394264576
+          ],
+          [
+            4,
+            "u32",
+            72351744
+          ]
+        ]
+      }
+    },
+    {
+      "name": "y-exclusive",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            369098752
+          ],
+          [
+            4,
+            "u32",
+            71303168
+          ]
+        ]
+      }
+    },
+    {
+      "name": "boss-threshold",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            8
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            369098752
+          ],
+          [
+            4,
+            "u32",
+            72351744
+          ]
+        ]
+      }
+    },
+    {
+      "name": "setup-already-set",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            -1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            369098752
+          ],
+          [
+            4,
+            "u32",
+            72351744
+          ]
+        ]
+      }
+    },
+    {
+      "name": "timer-not-expired",
+      "entry": "eng1.33720",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            1
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            1
+          ]
+        ],
+        "setup_word": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "boss_state": [
+          [
+            0,
+            "u16",
+            0
+          ]
+        ],
+        "player_actor": [
+          [
+            0,
+            "u32",
+            369098752
+          ],
+          [
+            4,
+            "u32",
+            72351744
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "coff_relocations",
+      "subject": "_eng1_33720",
+      "reason": "COFF metadata was unavailable; referenced globals/callees were not enumerated.",
+      "evidence_needed": "A successful pinned-toolchain object inspection."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.33720",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "77c232e5765a4f3fd092dd5f82911b35157c48cd8420f93ef0ee9a3330b52b61",
+    "prototype": {
+      "id": "eng1.33720",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/status_panel_32b10.c",
+      "symbol": "_eng1_33720",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x33720",
+      "size": 144,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_33720(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [],
+    "build": null,
+    "binding_provenance": [
+      {
+        "symbol": "_g_level_timer_70800",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_level_toggle_70802",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_eng1_setup_dword_72188",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_boss_state_6ffda",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_native_pointer_7217c",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": false,
+      "reason": "fresh COFF unavailable"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 0,
+    "generation_seconds": 0.36395179998362437,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "lane": "px24",
+  "packet_id": "cmp1-24",
+  "base_head": "be1d5d7e3eb7c6cfe215957982d47ae5f7122ac8",
+  "base_recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+  "scope": "Proposal for integrator-owned source-unit decisions only. No source, config, or recovery changes made.",
+  "decisions": [
+    {
+      "id": "ENG1:49c80",
+      "module": "ENG1.DLL",
+      "rva": "0x49c80",
+      "packet_implementation": "guard",
+      "packet_size": 0,
+      "packet_original_code_bytes": 0,
+      "current_recovery_row": null,
+      "proposal": "Keep the packet-designated zero-byte guard pending an original-backed owner and ABI/extent. Do not assign it to src/eng1/actor_bounds_2a880.c based on proximity; no evidence here establishes that unit or a callable body.",
+      "evidence_needed": [
+        "original-backed caller/table reference identifying this entry",
+        "native body extent and calling convention/return contract",
+        "source-unit ownership evidence if a complete body is recovered"
+      ],
+      "worker_action": "No source edits; fixture selection is blocked because no exact recovery ID exists."
+    },
+    {
+      "id": "ENG3:2dcc0",
+      "module": "ENG3.DLL",
+      "rva": "0x2dcc0",
+      "packet_implementation": "guard",
+      "packet_size": 0,
+      "packet_original_code_bytes": 0,
+      "current_recovery_row": null,
+      "proposal": "Keep the packet-designated zero-byte guard. The earlier packet reports a 64-byte evidence span crossing into 0x2dcd0, so that span cannot define a function. Do not assign a source unit or create an extent.",
+      "evidence_needed": [
+        "original-backed table/caller owner for the callback slot",
+        "exact function extent that ends before the next body",
+        "callback argument, stack cleanup, return, and side-effect contract",
+        "source-unit ownership evidence"
+      ],
+      "worker_action": "No source edits; fixture selection is blocked because no exact recovery ID exists."
+    }
+  ],
+  "integrator_owned_followup": [
+    "Resolve owner/extent/ABI from original call sites and tables; then make any recovery/config/source-unit changes through canonical integration."
+  ]
+}

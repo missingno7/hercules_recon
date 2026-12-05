@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "family": "eng1_33700_global_reset",
+  "scope": "Two pre-seeded global-storage states for the original reset routine. Each provider is a fixture-only byte prefix anchored at the decoded native data RVAs; the 0x2d4 pipeline slot is the only touched byte range. No data-owner capacity claim.",
+  "functions": [
+    "eng1.33700"
+  ],
+  "regions": [
+    {
+      "name": "level_timer",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70800"
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          4660
+        ]
+      ],
+      "rva": "0x70800"
+    },
+    {
+      "name": "level_toggle",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70802"
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          22136
+        ]
+      ],
+      "rva": "0x70802"
+    },
+    {
+      "name": "actor_pipeline",
+      "size": 728,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x71440"
+      },
+      "writes": [
+        [
+          724,
+          "u32",
+          3735928559
+        ]
+      ],
+      "rva": "0x71440"
+    },
+    {
+      "name": "level_sound_words",
+      "size": 2,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x60268"
+      },
+      "writes": [],
+      "rva": "0x60268"
+    }
+  ],
+  "bindings": {
+    "_g_level_timer_70800": "$level_timer",
+    "_g_level_toggle_70802": "$level_toggle",
+    "_g_actor_pipeline_storage_71440": "$actor_pipeline",
+    "_g_level_sound_words_60268": "$level_sound_words"
+  },
+  "stubs": {},
+  "fixture_scaffolding": {
+    "domain_note": "Native instruction bytes show WORD stores at 0x70800 and 0x70802, plus a DWORD pointer store at RVA 0x71714 (base 0x71440 + offset 0x2d4).",
+    "limit": "Fixture-only synthetic domains and external responses; no production provider, identity, capacity or callee-contract claim.",
+    "data_providers": [
+      {
+        "name": "level_timer",
+        "rva": "0x70800",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_level_timer_70800"
+        ],
+        "initial": {
+          "pe_rva": "0x70800"
+        },
+        "writes": [
+          [
+            0,
+            "u16",
+            4660
+          ]
+        ],
+        "domain": "One timer WORD at the exact native storage address; no wider owner claim."
+      },
+      {
+        "name": "level_toggle",
+        "rva": "0x70802",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_level_toggle_70802"
+        ],
+        "initial": {
+          "pe_rva": "0x70802"
+        },
+        "writes": [
+          [
+            0,
+            "u16",
+            22136
+          ]
+        ],
+        "domain": "One toggle WORD at the exact native storage address; no wider owner claim."
+      },
+      {
+        "name": "actor_pipeline",
+        "rva": "0x71440",
+        "type": "u8",
+        "count": 728,
+        "symbols": [
+          "_g_actor_pipeline_storage_71440"
+        ],
+        "initial": {
+          "pe_rva": "0x71440"
+        },
+        "writes": [
+          [
+            724,
+            "u32",
+            3735928559
+          ]
+        ],
+        "domain": "Fixture-only prefix through the exact 0x2d4 pointer slot written by this function; no storage capacity claim."
+      },
+      {
+        "name": "level_sound_words",
+        "rva": "0x60268",
+        "type": "u16",
+        "count": 1,
+        "symbols": [
+          "_g_level_sound_words_60268"
+        ],
+        "initial": {
+          "pe_rva": "0x60268"
+        },
+        "domain": "Address-only one-WORD fixture target for the stored pointer; no sound-table capacity claim."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "state-preimage-a",
+      "entry": "eng1.33700",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            43690
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            48059
+          ]
+        ],
+        "actor_pipeline": [
+          [
+            724,
+            "u32",
+            287454020
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state-preimage-b",
+      "entry": "eng1.33700",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0,
+      "writes": {
+        "level_timer": [
+          [
+            0,
+            "u16",
+            4951
+          ]
+        ],
+        "level_toggle": [
+          [
+            0,
+            "u16",
+            9320
+          ]
+        ],
+        "actor_pipeline": [
+          [
+            724,
+            "u32",
+            1432778632
+          ]
+        ]
+      }
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [
+    {
+      "kind": "coff_relocations",
+      "subject": "_eng1_33700",
+      "reason": "COFF metadata was unavailable; referenced globals/callees were not enumerated.",
+      "evidence_needed": "A successful pinned-toolchain object inspection."
+    }
+  ],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.33700",
+    "recovery_status": "CODEGEN_SIMILAR",
+    "source_sha256": "77c232e5765a4f3fd092dd5f82911b35157c48cd8420f93ef0ee9a3330b52b61",
+    "prototype": {
+      "id": "eng1.33700",
+      "status": "CODEGEN_SIMILAR",
+      "source": "src/eng1/status_panel_32b10.c",
+      "symbol": "_eng1_33700",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x33700",
+      "size": 32,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_33700(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [],
+    "build": null,
+    "binding_provenance": [
+      {
+        "symbol": "_g_level_timer_70800",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_level_toggle_70802",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_actor_pipeline_storage_71440",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_level_sound_words_60268",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": false,
+      "reason": "fresh COFF unavailable"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 0,
+    "generation_seconds": 0.34010299999499694,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": false,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}
