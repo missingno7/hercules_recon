@@ -106,6 +106,86 @@ class CompileRoot:
         return self.repository / value
 
 
+class LinkedAnchorMutationTests(unittest.TestCase):
+    """Exercise the real natural-link gate through GROUP_LINKED's anchor path."""
+
+    def test_linked_drift_and_invalid_anchor_controls(self):
+        import linked
+        from tests.test_linked import Fixture, A, B
+
+        fixture = Fixture(self)
+        rows = fixture.oracle_from_build()
+        selected = rows['_fix_twice']
+        linked.promote('FIX.DLL', [selected['id']])
+        state = json.loads(linked.STATE.read_bytes())
+        selected = next(row for row in state['functions'] if row['id'] == selected['id'])
+        # An unrelated data initializer changes the image but leaves the anchor,
+        # its source, symbol, RVA and complete instructions unchanged.
+        fixture.write('b.c', B.replace('{1, 2, 3, 4}', '{1, 2, 3, 5}'))
+        output = fixture.root / 'work/group'
+
+        def verify():
+            with patch.object(gl, '_original_evidence_root', return_value=fixture.root):
+                return gl.verify_linked_anchor_rows([selected], output)
+
+        verified, _, failures, _ = verify()
+        self.assertEqual(verified, {selected['id']})
+        self.assertEqual(failures, {})
+        # The opt-in whole-image audit retains its original strict meaning.
+        with self.assertRaises(SystemExit):
+            linked.verify('FIX.DLL', strict_provenance=True)
+
+        # Inject each fault into freshly linked candidate memory before check_row;
+        # production output and the immutable oracle are never patched.
+        real_check = linked.check_row
+        section = linked.COFF(output / 'linked-anchors/fix/objects/00_a.obj').function('_fix_twice')
+        relocation_offset = section['relocations'][0]['offset']
+
+        def fault_at(offset):
+            def check(row, plan, symbols, by_object, image, original):
+                if row['id'] != selected['id']:
+                    return real_check(row, plan, symbols, by_object, image, original)
+                real_read = image.read_rva
+
+                def read(rva, size):
+                    data = bytearray(real_read(rva, size))
+                    address = int(selected['rva'], 16) + offset
+                    if rva <= address < rva + size:
+                        data[address - rva] ^= 1
+                    return bytes(data)
+
+                with patch.object(image, 'read_rva', side_effect=read):
+                    return real_check(row, plan, symbols, by_object, image, original)
+            return check
+
+        for label, offset in (('code byte', 0), ('relocation target', relocation_offset)):
+            with self.subTest(control=label), patch.object(linked, 'check_row', side_effect=fault_at(offset)):
+                verified, _, failures, _ = verify()
+                self.assertEqual(verified, set())
+                self.assertIn(selected['id'], failures)
+
+        # Same raw-equal build, forged defining identity: the existing gate must
+        # reject an anchor whose symbol is attributed to another source object.
+        def wrong_identity(row, plan, symbols, by_object, image, original):
+            if row['id'] == selected['id']:
+                symbols = copy.deepcopy(symbols)
+                symbols[row['symbol']]['object'] = '01_b.obj'
+            return real_check(row, plan, symbols, by_object, image, original)
+
+        with patch.object(linked, 'check_row', side_effect=wrong_identity):
+            verified, _, failures, _ = verify()
+            self.assertEqual(verified, set())
+            self.assertIn(selected['id'], failures)
+
+        # A stale function proof is not an unrelated-image provenance drift.
+        state['functions'][next(i for i, row in enumerate(state['functions'])
+                                if row['id'] == selected['id'])]['proof']['function_bytes_sha256'] = '0' * 64
+        linked.STATE.write_text(json.dumps(state), encoding='utf-8')
+        verified, _, failures, _ = verify()
+        self.assertEqual(verified, set())
+        self.assertIn(selected['id'], failures)
+
+
 class GroupLinkedSoundnessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -244,6 +324,17 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
         proof = gl.verify_group(good_group, good_evidence, good_ledger, good_units,
                                  c.evaluate(good_evidence), {}, {}, 'fresh')
         self.assertEqual(proof['code'][0]['native_sha256'], proof['code'][0]['candidate_sha256'])
+
+    def test_wrong_accepted_data_identity_rejects_unchanged_instructions(self):
+        delta = self.unit.unique('_b')['value'] - self.unit.unique('_a')['value']
+        row, evidence, group, units, ledger, _, _ = self.setup_sum(0x3000 + delta)
+        self.proof(row, evidence, group, units, ledger)
+        key = c.key_of(MODULE, SOURCE, FLAGS, self.unit.unique('_a'))
+        # Leave native instructions, candidate and payload intact; move only the
+        # accepted identity of _a to the neighbouring, different object.
+        evidence.anchors[key]['rva'] += 4
+        with self.assertRaises(gl.Refusal):
+            self.proof(row, evidence, group, units, ledger)
 
     def test_certificate_exports_only_the_complete_rederived_payload(self):
         row, data, evidence, group, units, _ = self.row_case('_leaf')
