@@ -320,5 +320,97 @@ class GroupMutationTests(unittest.TestCase):
             self.check(evidence, ledger, units, group)
 
 
+class ImageEnrichmentTests(unittest.TestCase):
+    def test_pinned_original_adapter_import_and_relocation_inventories(self):
+        import json
+        ledger = json.loads((gl.ROOT / 'recovery.json').read_bytes())['functions']
+        rows = {Path(row['target']).name: row for row in ledger}
+        for module in gl.MODULES:
+            row = rows[module]
+            self.assertEqual(gl.file_hash(gl.ROOT / row['target']), row['target_sha256'])
+            image = c.Image(gl.ROOT / row['target'])
+            gl._enrich_group_linked_images(SimpleNamespace(images={module: image}))
+            self.assertEqual(set(image.fixup_types), image.fixups)
+            self.assertEqual(set(image.import_identities), set(image.imports))
+        image = c.Image(gl.ROOT / rows['HERCULES.EXE']['target'])
+        evidence = SimpleNamespace(images={'HERCULES.EXE': image})
+        gl._enrich_group_linked_images(evidence)
+        target = gl._resolve_import(('HERCULES.EXE', '__imp__CloseHandle@4'), 'HERCULES.EXE', evidence)
+        self.assertEqual(image.imports[target['rva']], 'CloseHandle')
+
+    def wrapped(self, entries=None):
+        raw = SimpleNamespace(
+            DIRECTORY_ENTRY_BASERELOC=[SimpleNamespace(entries=entries or [
+                SimpleNamespace(rva=0x1004, type=c.HIGHLOW)])],
+            DIRECTORY_ENTRY_IMPORT=[SimpleNamespace(dll=b'KERNEL32.dll', imports=[
+                SimpleNamespace(address=0x10003080, name=b'Sleep', ordinal=None)])])
+        return SimpleNamespace(base=0x10000000, pe=SimpleNamespace(pe=raw))
+
+    def test_reads_real_adapter_layer_and_preserves_exact_import_identity(self):
+        image = self.wrapped()
+        evidence = SimpleNamespace(images={'M.DLL': image})
+        gl._enrich_group_linked_images(evidence)
+        self.assertEqual(image.fixup_types, {0x1004: c.HIGHLOW})
+        self.assertEqual(image.import_identities, {
+            0x3080: dict(dll='KERNEL32.dll', name='Sleep', ordinal=None)})
+        def library(dll):
+            return None, {'__imp__Sleep@4': {1}} if dll == 'KERNEL32.dll' else {}
+        with patch.object(gl, '_import_library_symbol_members', side_effect=library):
+            key = ('M.DLL', '__imp__Sleep@4')
+            self.assertEqual(gl._resolve_import(key, 'M.DLL', evidence)['rva'], 0x3080)
+            with self.assertRaises(gl.Refusal):
+                gl._resolve_import(('M.DLL', '__imp__Sleep@8'), 'M.DLL', evidence)
+            image.import_identities[0x3080]['dll'] = 'USER32.dll'
+            with self.assertRaises(gl.Refusal):
+                gl._resolve_import(key, 'M.DLL', evidence)
+            image.import_identities[0x3080] = dict(dll='KERNEL32.dll', name=None, ordinal=1)
+            with self.assertRaises(gl.Refusal):
+                gl._resolve_import(key, 'M.DLL', evidence)
+
+    def test_duplicate_native_fields_still_refuse(self):
+        image = self.wrapped([SimpleNamespace(rva=0x1004, type=c.HIGHLOW),
+                              SimpleNamespace(rva=0x1004, type=c.HIGHLOW)])
+        with self.assertRaisesRegex(gl.Refusal, 'duplicate native relocation'):
+            gl._enrich_group_linked_images(SimpleNamespace(images={'M.DLL': image}))
+
+    def test_wrong_native_kind_is_not_silently_discarded(self):
+        image = self.wrapped([SimpleNamespace(rva=0x3000, type=1)])
+        image.relocated = True
+        image.fixups = {0x3000}
+        gl._enrich_group_linked_images(SimpleNamespace(images={'M.DLL': image}))
+        with patch.object(c, 'payload_local', return_value=None):
+            self.assertEqual(gl._group_linked_payload_local(
+                image, 0x3000, dict(size=4, refs=[dict(offset=0)])),
+                'payload fixup relocation kind differs')
+
+
+class ObligationDiagnosticsTests(unittest.TestCase):
+    def test_all_independent_references_and_owners_are_collected_without_proof(self):
+        evidence = c.Evidence({'M.DLL': Image()})
+        own = ('M.DLL', '_caller')
+        refs = [dict(key=('M.DLL', name), name=name, function=function,
+                     base=0x1100 if function else 0x3000, addend=0, width=4)
+                for name, function in [('_missing1', True), ('_missing2', True),
+                                       ('_data1', False), ('_data2', False)]]
+        evidence.rows['caller'] = dict(own=own, refs=refs, module='M.DLL')
+        row = dict(id='caller', rva='0x1000', size=16, status='CODEGEN_SIMILAR', target='M.DLL')
+        group = dict(group_id='g', module='M.DLL', members=['caller'], data_keys=[], dependencies=[])
+        evidence.strict_verified_ids, evidence.strict_verification_errors = set(), {}
+        scoped = evidence, {}, {}, {}, {}
+        with patch.object(gl, 'proof_local_anchors', return_value=scoped):
+            before = dict(evidence.anchors)
+            result = gl.diagnose_group(group, evidence, [row], {}, {})
+            again = gl.diagnose_group(group, evidence, [row], {}, {})
+        self.assertEqual(result, again)
+        self.assertEqual(evidence.anchors, before)
+        self.assertEqual(len(result['references']), 4)
+        self.assertEqual({f['key'] for f in result['failures'] if f['stage'] == 'reference'},
+                         {gl.key_text(r['key']) for r in refs})
+        self.assertEqual(len([f for f in result['failures'] if f['stage'] == 'data-owner']), 2)
+        self.assertNotIn('proof_sha256', result)
+        self.assertNotIn('certificate_sha256', result)
+        self.assertTrue(result['deferred'])
+
+
 if __name__ == '__main__':
     unittest.main()
