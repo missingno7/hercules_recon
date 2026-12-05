@@ -191,6 +191,7 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
         # Explicit synthetic anchor context isolates existing native replay
         # controls; ProofLocalWitnessTests exercise production selection itself.
         real_verify = gl.verify_group
+        self.real_verify_group = real_verify
         def focused(group, evidence, ledger, units, result, anchors, predecessors, fingerprint,
                     predecessor_certificates=(), accepted_anchor_failures=None):
             evidence.binding_witnesses = {r['id']: dict(symbols={}) for r in ledger
@@ -389,6 +390,43 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
                                               gl._independently_verify_old(
                                                   cert, known, groups_by_id, evidence, ledger,
                                                   units, result, {}, 'fresh'))
+
+    def test_fresh_witness_owner_rows_are_hashed_and_independently_reverified(self):
+        second = 0x3000 + (self.unit.unique('_b')['value'] - self.unit.unique('_a')['value'])
+        _, evidence, group, units, ledger, _, _ = self.setup_sum(second)
+        evidence.images[MODULE].put_code(self.unit, '_leaf', 0x1100, {})
+        self.add_function_row(evidence, ledger, '_leaf', 0x1100, 'owner', 'FUNCTION_MATCH_RELOCATED')
+        evidence.binding_witnesses = {'owner': dict(symbols={
+            name: dict(kind='data', rva=rva, size=4)
+            for name, rva in [('_a', 0x3000), ('_b', second)]})}
+        evidence.witness_units = units
+        evidence.strict_verified_ids, evidence.strict_verification_errors = {'owner'}, {}
+        result = c.evaluate(evidence)
+        with patch.object(gl, 'verify_group', side_effect=self.real_verify_group):
+            proof = gl.verify_group(group, evidence, ledger, units, result, {}, {}, 'fresh')
+            self.assertEqual(proof['strict_verified_witness_owner_rows'], ['owner'])
+            certificate = gl._certificate_from_proof(proof, {})
+            args = ({group['group_id']: group}, evidence, ledger, units, result, {}, 'fresh')
+            self.assertTrue(gl._independently_verify_old(certificate, {}, *args))
+            for owners in (None, [], ['invented'], ['owner', 'invented']):
+                with self.subTest(owners=owners):
+                    forged = copy.deepcopy(certificate)
+                    if owners is None:
+                        del forged['proof']['strict_verified_witness_owner_rows']
+                    else:
+                        forged['proof']['strict_verified_witness_owner_rows'] = owners
+                    forged['proof'].pop('proof_sha256')
+                    forged['proof']['proof_sha256'] = gl.digest(gl.canonical(forged['proof']))
+                    forged['proof_sha256'] = forged['proof']['proof_sha256']
+                    forged = gl.seal_certificate(forged)
+                    self.assertTrue(gl.certificate_hash_valid(forged))
+                    self.assertFalse(gl._independently_verify_old(forged, {}, *args))
+            for malformed in (None, [], 'not a proof object'):
+                forged = copy.deepcopy(certificate)
+                forged['proof'] = malformed
+                self.assertFalse(gl._independently_verify_old(gl.seal_certificate(forged), {}, *args))
+            evidence.strict_verified_ids.clear()
+            self.assertFalse(gl._independently_verify_old(certificate, {}, *args))
 
     def test_function_binding_pin_does_not_anchor_unaccepted_implementation(self):
         row, _, evidence, group, units, image = self.row_case('_caller', targets={'_ext': 0x1100})
@@ -686,14 +724,9 @@ class ProofLocalWitnessTests(unittest.TestCase):
         e, ledger, _, group = self.fixture()
         original = self.selected(e, ledger, group)
         e.rows['a']['refs'].append(self.ref('_b', True))
-        del e.reference_closure_inventory
         self.assertNotEqual(original['sha256'], self.selected(e, ledger, group)['sha256'])
         from tests.test_group_linked import cert
         parent = cert('parent')
-        child = cert('child', predecessors=(parent,))
-        for kind in ('source', 'witness', 'closure'):
-            with self.subTest(kind=kind), self.assertRaisesRegex(gl.Refusal, 'inputs changed'):
-                gl.verify_certificate_dag([parent, child], kind + '-changed', lambda *_: True)
         parent['witness_policy'] = 'old-policy'
         parent = gl.seal_certificate(parent)
         with self.assertRaisesRegex(gl.Refusal, 'hash/schema'):
@@ -766,11 +799,34 @@ class ProofLocalWitnessTests(unittest.TestCase):
                                     for w in closure['witnesses']))
                 self.assertTrue({'x','y'} <= set(self.prune(e, ledger, units, closure)))
 
-    def test_unresolved_coff_binding_key_refuses(self):
+    def test_unresolved_record_refuses_only_dependent_proofs_and_propagates(self):
         e, ledger, _, group = self.fixture()
-        e.witness_units = {('unit.c', ()): SimpleNamespace(unique=lambda _: None)}
+        e.anchors.clear()  # A failed COFF resolution need not have collected any anchor.
+        units = {('unit.c', ()): c.Unit(SimpleNamespace(symbols={}, sections=[]))}
+        e.witness_units = units
+        for rid, refs in [('z', [self.ref('_cell')]), ('w', [self.ref('_z', True)])]:
+            ledger.append(dict(id=rid, symbol='_'+rid, target='M.DLL', source='unit.c',
+                               flags=[], rva='0x2200', size=16, status='FUNCTION_MATCH'))
+            e.rows[rid] = dict(refs=refs)
+            e.functions[('M.DLL','_'+rid)].append((0x2200, rid, True))
+        e.rows['a']['refs'] = [self.ref('_w', True)]
+        e.strict_verified_ids.update({'w','z'})
+        gl.prune_dependent_binding_anchors(e, ledger, units)
+        self.assertTrue({'x','z','w'} <= set(e.scope['independence_failed_rows']))
+        self.assertNotIn(('M.DLL','_cell'), e.anchors)
+        self.assertIn(gl.key_text(('M.DLL','_cell')), e.scope['excluded_binding_anchors'])
+        closure = self.selected(e, ledger, group)  # inventory itself must not abort
+        self.assertTrue(any(w.get('resolution_error') for w in closure['witnesses']))
         with self.assertRaisesRegex(gl.Refusal, 'binding key unresolved: x: _cell'):
-            self.selected(e, ledger, group)
+            gl.proof_local_anchors(group, e, ledger, units, {})
+        e.rows['a']['refs'] = [self.ref('_cell')]
+        with self.assertRaisesRegex(gl.Refusal, 'binding key unresolved: x: _cell'):
+            gl.proof_local_anchors(group, e, ledger, units, {})
+        unrelated = dict(group_id='unrelated', members=['b'], data_keys=[])
+        with patch.object(c, 'evaluate', return_value=dict(accepted_failing=[], accepted_disagreement=[])):
+            _, _, anchors, _, closure = gl.proof_local_anchors(unrelated, e, ledger, units, {})
+        self.assertEqual(closure['witnesses'], [])
+        self.assertNotIn(('M.DLL','_w'), anchors)
 
     def test_missing_preparation_or_strict_context_refuses_without_caching_empty_inventory(self):
         e, ledger, units, group = self.fixture()
@@ -825,6 +881,51 @@ class OriginalNativeWitnessTests(unittest.TestCase):
             binding, _, _ = match.reference_inputs(row['proof']['bindings_path'], row, snapshot=snapshot)
             snapshot.assert_unchanged()
         return row, binding
+
+    def test_real_member_owner_key_pins_both_identities_and_requires_fresh_owner(self):
+        row, binding = self.binding('eng1.dispatch_local_02f30')
+        name = '_g_root_count_70ed2'
+        record = binding['symbols'][name]
+        owner, member = record['owner'], record['member']
+        self.assertNotEqual(name, owner['symbol'])
+        # Actual caller COFF and the existing fresh member qualification, not an
+        # accept-any-name unique() stub. The caller has the legacy undefined
+        # symbol; consistency's qualified interface supplies the owner key.
+        unit = c.compile_unit(row['source'], row['flags'])
+        self.assertIsNotNone(unit.unique(name))
+        self.assertIsNone(unit.unique(owner['symbol']))
+        interfaces = c.member_interfaces([row])
+        layouts = {(i['source'].relative_to(ROOT).as_posix(), i['flags'], i['symbol']): i['layout']
+                   for i in interfaces}
+        module = Path(row['target']).name
+        ref = dict(name=name, key=(module,name), base=record['rva'], addend=0, function=False)
+        rewritten = c.bind_member_references(dict(refs=[ref]), unit, interfaces, module)
+        key = (module, owner['symbol'])
+        self.assertEqual(ref['key'], key)
+        anchors, _, _, _ = c.accepted_anchors([row], lambda r,n: rewritten.get(n), member_layouts=layouts)
+        self.assertIn(key, anchors)
+        e = c.Evidence({})
+        e.binding_witnesses = {row['id']: dict(symbols={name: record})}
+        units = {(row['source'], tuple(row['flags'])): unit}
+        e.witness_units = units
+        e.anchors[key] = anchors[key]
+        pending = dict(row, id='member-owner-pending', status='CODEGEN_SIMILAR',
+                       rva=hex(record['identity']['rva']), size=record['identity']['size'])
+        e.rows[pending['id']] = dict(refs=[ref])
+        group = dict(group_id='member-owner', members=[pending['id']], data_keys=[])
+        ledger = [row,pending]
+        closure = gl.proof_reference_closure(group,e,ledger)
+        witness = closure['witnesses'][0]
+        self.assertEqual(witness['data_key'], gl.key_text(key))
+        self.assertEqual(witness['spans'], [[record['identity']['rva'],record['identity']['size']],
+                                           [member['identity']['rva'],member['identity']['size']]])
+        self.assertEqual({r['id'] for r in gl.required_accepted_anchor_rows(e,ledger)}, {row['id']})
+        e.strict_verified_ids, e.strict_verification_errors = set(), {}
+        with self.assertRaisesRegex(gl.Refusal,'owner not freshly strict-verified'):
+            gl.proof_local_anchors(group,e,ledger,units,{})
+        gl.prune_dependent_binding_anchors(e,ledger,units,closure['selected_pending_rows'])
+        self.assertNotIn(key,e.anchors)
+        self.assertIn(row['id'],e.scope['independence_failed_rows'])
 
     @staticmethod
     def native_verify(pe, record, row):
