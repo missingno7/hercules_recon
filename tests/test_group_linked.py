@@ -152,10 +152,15 @@ class GroupMutationTests(unittest.TestCase):
         return evidence, ledger, units, group, image
 
     def check(self, evidence, ledger, units, group, accepted_functions=None, group_anchors=None):
-        with patch.object(gl, '_replay_code', return_value=dict(row='synthetic', rva=0x1000,
-                                                                size=4, candidate_sha256='same',
-                                                                native_sha256='same', relocation_fields=0,
-                                                                switch_cells=0)):
+        evidence.binding_witnesses, evidence.witness_units = {}, units
+        evidence.strict_verified_ids, evidence.strict_verification_errors = set(), {}
+        closure = gl.proof_reference_closure(group, evidence, ledger, group_anchors)
+        context = (evidence, {'reasons': {}}, accepted_functions or {}, {}, closure)
+        # These tests isolate the native replay/constraint guard with explicitly
+        # modeled anchors. The real selection path is tested in soundness.py.
+        with patch.object(gl, 'proof_local_anchors', return_value=context), patch.object(
+                gl, '_replay_code', return_value=dict(row='synthetic', rva=0x1000,
+                size=4, candidate_sha256='same', native_sha256='same', relocation_fields=0, switch_cells=0)):
             return gl.verify_group(group, evidence, ledger, units, {'reasons': {}},
                                    accepted_functions or {}, group_anchors or {}, 'fresh')
 

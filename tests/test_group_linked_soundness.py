@@ -187,6 +187,24 @@ class LinkedAnchorMutationTests(unittest.TestCase):
 
 
 class GroupLinkedSoundnessTests(unittest.TestCase):
+    def setUp(self):
+        # Explicit synthetic anchor context isolates existing native replay
+        # controls; ProofLocalWitnessTests exercise production selection itself.
+        real_verify = gl.verify_group
+        def focused(group, evidence, ledger, units, result, anchors, predecessors, fingerprint,
+                    predecessor_certificates=(), accepted_anchor_failures=None):
+            evidence.binding_witnesses = {r['id']: dict(symbols={}) for r in ledger
+                                         if r['status'] == 'FUNCTION_MATCH_RELOCATED'}
+            evidence.witness_units = units
+            evidence.strict_verified_ids, evidence.strict_verification_errors = set(), {}
+            closure = gl.proof_reference_closure(group, evidence, ledger, predecessors)
+            with patch.object(gl, 'proof_local_anchors', return_value=(
+                    evidence, result, anchors, accepted_anchor_failures or {}, closure)):
+                return real_verify(group, evidence, ledger, units, result, anchors, predecessors, fingerprint,
+                                   predecessor_certificates, accepted_anchor_failures)
+        self.addCleanup(patch.stopall)
+        patch.object(gl, 'verify_group', side_effect=focused).start()
+
     @classmethod
     def setUpClass(cls):
         cls.build_root = ROOT / 'work' / 'a4' / 'test_inputs'
@@ -350,6 +368,10 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
             ('size', lambda cert: cert['members'][0].__setitem__('size', cert['members'][0]['size'] + 1)),
             ('symbol', lambda cert: cert['members'][0].__setitem__('symbol', '_invented')),
             ('anchor_data', lambda cert: cert['anchor_data'].append(dict(key='[]', rva=0x3000, size=4))),
+            ('selected_closure', lambda cert: cert['reference_closure']['selected_pending_rows'].append('invented')),
+            ('witness_inputs', lambda cert: cert['reference_closure']['witnesses'].append({'record_sha256': '0' * 64})),
+            ('closure_fingerprint', lambda cert: cert['reference_closure'].__setitem__('sha256', '0' * 64)),
+            ('policy', lambda cert: cert.__setitem__('witness_policy', 'old-policy')),
         ]
         self.assertTrue(gl._independently_verify_old(pristine, {}, groups_by_id, evidence,
                                                      ledger, units, result, {}, 'fresh'))
@@ -362,7 +384,7 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
                 self.assertFalse(gl._independently_verify_old(forged, {}, groups_by_id,
                                                                evidence, ledger, units,
                                                                result, {}, 'fresh'))
-                with self.assertRaisesRegex(gl.Refusal, 'independent re-verification failed'):
+                with self.assertRaisesRegex(gl.Refusal, 'independent re-verification failed|hash/schema'):
                     gl.verify_certificate_dag([forged], 'fresh', lambda cert, known:
                                               gl._independently_verify_old(
                                                   cert, known, groups_by_id, evidence, ledger,
@@ -454,6 +476,28 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
             native_evidence.write_text('reviewed original evidence\n', encoding='ascii')
             restored = gl._input_snapshot(ledger_bytes, ledger)
             self.assertEqual(before, restored)
+            with patch.object(gl, 'WITNESS_POLICY', 'changed-policy'):
+                changed_policy = gl._input_snapshot(ledger_bytes, ledger)
+            self.assertNotEqual(before['input_fingerprint'], changed_policy['input_fingerprint'])
+            (root / 'source.c').write_text('int x; int y;\n', encoding='ascii')
+            changed_source = gl._input_snapshot(ledger_bytes, ledger)
+            self.assertNotEqual(before['input_fingerprint'], changed_source['input_fingerprint'])
+            (root / 'source.c').write_text('int x;\n', encoding='ascii')
+            graph_ledger = [dict(ledger[0], rva='0x2000', size=4),
+                            dict(id='member', source='source.c', flags=[], target='module.bin',
+                                 target_sha256=gl.file_hash(module), status='CODEGEN_SIMILAR', rva='0x1000', size=4)]
+            graph_bytes=json.dumps({'functions':graph_ledger},sort_keys=True).encode()
+            graph=c.Evidence({})
+            graph.binding_witnesses,graph.witness_units={'anchor':dict(symbols={})},{}
+            graph.rows={'member':dict(refs=[]),'anchor':dict(refs=[])}
+            graph.functions[('module.bin','_anchor')]=[(0x2000,'anchor',True)]
+            groups=[dict(group_id='g',members=['member'],data_keys=[])]
+            before_graph=gl._input_snapshot(graph_bytes,graph_ledger,evidence=graph,groups=groups)
+            self.assertTrue(before_graph['reference_closures'])
+            graph.rows['member']['refs'].append(dict(key=('module.bin','_anchor'),name='_anchor',function=True))
+            after_graph=gl._input_snapshot(graph_bytes,graph_ledger,evidence=graph,groups=groups)
+            self.assertNotEqual(before_graph['reference_closures'],after_graph['reference_closures'])
+            self.assertNotEqual(before_graph['input_fingerprint'],after_graph['input_fingerprint'])
             (root / 'scripts' / 'pe.py').write_text('# changed native parser\n', encoding='ascii')
             changed_parser = gl._input_snapshot(ledger_bytes, ledger)
             self.assertNotEqual(before['checker'], changed_parser['checker'])
@@ -524,6 +568,379 @@ class GroupLinkedSoundnessTests(unittest.TestCase):
         with self.assertRaisesRegex(gl.Refusal, '^fixup overlap in data definition$'):
             gl.verify_group(group, evidence, [row], units, result, accepted, {}, 'fresh')
 
+
+
+class ProofLocalWitnessTests(unittest.TestCase):
+    """The real selection/pruning path, with narrow graph fixtures for cycles."""
+
+    def fixture(self):
+        evidence = c.Evidence({})
+        ledger = [dict(id=rid, symbol='_' + rid, target='M.DLL', source='unit.c', flags=[],
+                       rva=hex(at), size=16, status=status)
+                  for rid, at, status in [('a', 0x1000, 'CODEGEN_SIMILAR'),
+                                         ('b', 0x1100, 'CODEGEN_SIMILAR'),
+                                         ('x', 0x2000, 'FUNCTION_MATCH_RELOCATED'),
+                                         ('y', 0x2100, 'FUNCTION_MATCH_RELOCATED')]]
+        for row in ledger:
+            evidence.functions[('M.DLL', row['symbol'])].append((int(row['rva'], 0), row['id'], True))
+            evidence.rows[row['id']] = dict(refs=[])
+        evidence.rows['a']['refs'] = [self.ref('_x', True)]
+        evidence.rows['x']['refs'] = [self.ref('_cell')]
+        record = dict(kind='bss', rva=0x5000, size=4,
+                      identity=dict(rva=0x1100, size=5, operand=1, sha256='1' * 64))
+        evidence.binding_witnesses = {'x': dict(symbols={'_cell': record}), 'y': dict(symbols={})}
+        evidence.anchors[('M.DLL', '_cell')] = dict(rva=0x5000, size=4, kind='data')
+        unit = SimpleNamespace(unique=lambda name: dict(name=name, storage=c.EXTERNAL, type=0, section=0, value=4))
+        units = {('unit.c', ()): unit}
+        evidence.witness_units = units
+        evidence.strict_verified_ids, evidence.strict_verification_errors = {'x', 'y'}, {}
+        evidence.proof_local_cache = {}
+        group = dict(group_id='g', members=['a'], data_keys=[])
+        return evidence, ledger, units, group
+
+    @staticmethod
+    def ref(name, function=False):
+        return dict(key=('M.DLL', name), name=name, function=function)
+
+    def selected(self, e, ledger, group, predecessors=None):
+        return gl.proof_reference_closure(group, e, ledger, predecessors)
+
+    def prune(self, e, ledger, units, closure):
+        gl.prune_dependent_binding_anchors(e, ledger, units, closure['selected_pending_rows'])
+        return e.scope['independence_failed_rows']
+
+    def test_outside_closure_pending_witness_remains_an_anchor(self):
+        e, ledger, units, group = self.fixture()
+        closure = self.selected(e, ledger, group)
+        self.assertEqual(closure['selected_pending_rows'], ['a'])
+        self.assertNotIn('x', self.prune(e, ledger, units, closure))
+        self.assertIn(('M.DLL', '_cell'), e.anchors)
+
+    def test_two_caller_witness_cycle_is_refused(self):
+        e, ledger, units, group = self.fixture()
+        e.rows['b']['refs'] = [self.ref('_y', True)]
+        e.rows['y']['refs'] = [self.ref('_other')]
+        record = copy.deepcopy(e.binding_witnesses['x']['symbols']['_cell'])
+        record['identity']['rva'] = 0x1000
+        e.binding_witnesses['y']['symbols']['_other'] = record
+        closure = self.selected(e, ledger, group)
+        self.assertEqual(closure['selected_pending_rows'], ['a', 'b'])
+        self.assertIn('x', self.prune(e, ledger, units, closure))
+
+    def test_transitive_pending_dependency_witness_is_refused(self):
+        e, ledger, units, group = self.fixture()
+        e.rows['a']['refs'] = [self.ref('_b', True)]
+        e.rows['b']['refs'] = [self.ref('_x', True)]
+        closure = self.selected(e, ledger, group)
+        self.assertEqual(closure['selected_pending_rows'], ['a', 'b'])
+        self.assertIn('x', self.prune(e, ledger, units, closure))
+
+    def test_indirect_witness_cycle_through_call_and_pointer_payload(self):
+        for payload in (False, True):
+            with self.subTest(payload=payload):
+                e, ledger, units, group = self.fixture()
+                e.rows['b']['refs'] = [self.ref('_a', True)]
+                e.rows['x']['refs'] = [self.ref('_table') if payload else self.ref('_y', True)]
+                if payload:
+                    e.definitions[('M.DLL', '_table')] = [dict(refs=[self.ref('_y', True)])]
+                e.rows['y']['refs'] = [self.ref('_cell')]
+                e.binding_witnesses['y'] = e.binding_witnesses.pop('x')
+                e.binding_witnesses['x'] = dict(symbols={})
+                closure = self.selected(e, ledger, group)
+                self.assertIn('b', closure['witness_cycle_rows'])
+                self.assertIn('y', self.prune(e, ledger, units, closure))
+
+    def test_predecessor_certificate_closure_excludes_its_pending_witness(self):
+        e, ledger, units, group = self.fixture()
+        predecessor = self.selected(e, ledger, dict(members=['b'], data_keys=[]))
+        anchors = {('M.DLL', '_x'): dict(predecessor='prior', reference_closure=predecessor)}
+        closure = self.selected(e, ledger, group, anchors)
+        self.assertIn('b', closure['selected_pending_rows'])
+        self.assertIn('prior', closure['predecessors'])
+        self.assertIn('x', self.prune(e, ledger, units, closure))
+        del e.reference_closure_inventory
+        anchors[('M.DLL', '_x')]['reference_closure']['rows'] = []
+        with self.assertRaisesRegex(gl.Refusal, 'changed witness closure'):
+            self.selected(e, ledger, group, anchors)
+
+    def test_predecessor_cannot_launder_witness_valid_only_for_its_own_selection(self):
+        e, ledger, units, group = self.fixture()
+        # Prior proof for b can borrow x: its native witness is in a, outside b.
+        e.rows['b']['refs'] = [self.ref('_x', True)]
+        e.binding_witnesses['x']['symbols']['_cell']['identity']['rva'] = 0x1000
+        prior = self.selected(e, ledger, dict(members=['b'], data_keys=[]))
+        self.assertEqual(prior['selected_pending_rows'], ['b'])
+        # Consumer a borrows b. The SAME witness is now inside consumer a.
+        e.rows['a']['refs'] = [self.ref('_b', True)]
+        del e.reference_closure_inventory
+        e.proof_local_cache = {}
+        e.strict_verified_ids = {'x', 'y'}
+        e.strict_verification_errors = {}
+        anchor = {('M.DLL', '_b'): dict(predecessor='prior-b', reference_closure=prior)}
+        empty_result = dict(accepted_failing=[], accepted_disagreement=[])
+        with patch.object(c, 'evaluate', return_value=empty_result):
+            with self.assertRaisesRegex(gl.Refusal, 'non-independent witness in consumer closure'):
+                gl.proof_local_anchors(group, e, ledger, units, anchor)
+
+    def test_policy_and_reference_closure_changes_invalidate_certificates(self):
+        e, ledger, _, group = self.fixture()
+        original = self.selected(e, ledger, group)
+        e.rows['a']['refs'].append(self.ref('_b', True))
+        del e.reference_closure_inventory
+        self.assertNotEqual(original['sha256'], self.selected(e, ledger, group)['sha256'])
+        from tests.test_group_linked import cert
+        parent = cert('parent')
+        child = cert('child', predecessors=(parent,))
+        for kind in ('source', 'witness', 'closure'):
+            with self.subTest(kind=kind), self.assertRaisesRegex(gl.Refusal, 'inputs changed'):
+                gl.verify_certificate_dag([parent, child], kind + '-changed', lambda *_: True)
+        parent['witness_policy'] = 'old-policy'
+        parent = gl.seal_certificate(parent)
+        with self.assertRaisesRegex(gl.Refusal, 'hash/schema'):
+            gl.verify_certificate_dag([parent], 'fresh', lambda *_: True)
+
+    def test_minimum_extent_is_not_promoted_by_local_selection(self):
+        e, ledger, units, group = self.fixture()
+        e.binding_witnesses['x']['symbols']['_cell'] = dict(
+            kind='data', data_profile='file-data-owner-v1',
+            file_data=dict(extent_claim='minimum', anchor=dict(rva=0x1100, size=5)))
+        closure = self.selected(e, ledger, group)
+        failed = self.prune(e, ledger, units, closure)
+        self.assertIn('minimum native extent', failed['x'])
+        self.assertNotIn(('M.DLL', '_cell'), e.anchors)
+
+
+    def test_base_then_scoped_preserves_minimum_and_unsupported_transitive_exclusions(self):
+        for malformed in (False, True):
+            with self.subTest(unsupported=malformed):
+                e, ledger, units, group = self.fixture()
+                if malformed:
+                    e.binding_witnesses['x']['symbols']['_cell']['identity'] = {}
+                else:
+                    e.binding_witnesses['x']['symbols']['_cell'] = dict(kind='data',
+                        data_profile='file-data-owner-v1', file_data=dict(extent_claim='minimum',
+                            anchor=dict(rva=0x1100, size=5)))
+                for rid, at, refs in [('z', 0x2200, [self.ref('_cell')]),
+                                      ('w', 0x2300, [self.ref('_z', True)])]:
+                    ledger.append(dict(id=rid, symbol='_'+rid, target='M.DLL', source='unit.c',
+                                       flags=[], rva=hex(at), size=16, status='FUNCTION_MATCH'))
+                    e.rows[rid] = dict(refs=refs)
+                    e.functions[('M.DLL', '_'+rid)].append((at, rid, True))
+                e.rows['a']['refs'] = [self.ref('_w', True)]
+                e.strict_verified_ids.update({'w','z'})
+                gl.prune_dependent_binding_anchors(e, ledger, units)
+                self.assertEqual(set(e.scope['independence_failed_rows']), {'x','z','w'})
+                with patch.object(c, 'evaluate', return_value=dict(accepted_failing=[], accepted_disagreement=[])):
+                    scoped, _, anchors, _, _ = gl.proof_local_anchors(group, e, ledger, units, {})
+                self.assertTrue({'x','z','w'} <= set(scoped.scope['independence_failed_rows']))
+                self.assertNotIn(('M.DLL','_w'), anchors)
+                self.assertIn(gl.key_text(('M.DLL','_cell')), scoped.scope['excluded_binding_anchors'])
+
+    def test_unverified_data_witness_owner_refuses_and_is_required_for_fresh_verification(self):
+        e, ledger, units, group = self.fixture()
+        e.rows['a']['refs'] = [self.ref('_cell')]
+        e.strict_verified_ids.remove('x')
+        self.assertIn('x', {r['id'] for r in gl.required_accepted_anchor_rows(e, ledger)})
+        with self.assertRaisesRegex(gl.Refusal, 'owner not freshly strict-verified: x'):
+            gl.proof_local_anchors(group, e, ledger, units, {})
+
+    def test_pure_data_cycle_keeps_owner_witness_without_collected_or_originally_named_ref(self):
+        for absent in (True, False):
+            with self.subTest(owner_absent=absent):
+                e, ledger, units, group = self.fixture()
+                e.rows['a']['refs'] = [self.ref('_cell')]
+                e.rows['b']['refs'] = [self.ref('_other')]
+                other = copy.deepcopy(e.binding_witnesses['x']['symbols']['_cell'])
+                other['identity']['rva'] = 0x1000
+                e.binding_witnesses['y']['symbols']['_other'] = other
+                e.anchors[('M.DLL','_other')] = dict(rva=0x5000,size=4,kind='data')
+                if absent:
+                    del e.rows['x']
+                    del e.rows['y']
+                else:
+                    e.rows['x']['refs'] = [self.ref('_member_rewritten_owner')]
+                    e.rows['y']['refs'] = [self.ref('_other_rewritten_owner')]
+                closure = self.selected(e, ledger, group)
+                self.assertEqual(closure['selected_pending_rows'], ['a','b'])
+                self.assertTrue(any(w['row']=='x' and w['data_key']==gl.key_text(('M.DLL','_cell'))
+                                    for w in closure['witnesses']))
+                self.assertTrue({'x','y'} <= set(self.prune(e, ledger, units, closure)))
+
+    def test_unresolved_coff_binding_key_refuses(self):
+        e, ledger, _, group = self.fixture()
+        e.witness_units = {('unit.c', ()): SimpleNamespace(unique=lambda _: None)}
+        with self.assertRaisesRegex(gl.Refusal, 'binding key unresolved: x: _cell'):
+            self.selected(e, ledger, group)
+
+    def test_missing_preparation_or_strict_context_refuses_without_caching_empty_inventory(self):
+        e, ledger, units, group = self.fixture()
+        bindings = e.binding_witnesses
+        del e.binding_witnesses
+        with self.assertRaisesRegex(gl.Refusal, 'witnesses and COFF units are not prepared'):
+            self.selected(e, ledger, group)
+        self.assertFalse(hasattr(e, 'reference_closure_inventory'))
+        e.binding_witnesses = bindings
+        self.assertTrue(self.selected(e, ledger, group)['witnesses'])
+        del e.strict_verified_ids
+        with self.assertRaisesRegex(gl.Refusal, 'fresh strict anchor verification context required'):
+            gl.verify_group(group, e, ledger, units, {}, {}, {}, 'fresh')
+
+    def test_actual_binding_record_change_invalidates_closure_and_certificate(self):
+        e, ledger, _, group = self.fixture()
+        before = self.selected(e, ledger, group)
+        def proof(closure):
+            value=dict(group_id='g',module='M.DLL',members=[],data=[],predecessors=[],
+                       input_fingerprint='fresh',witness_policy=gl.WITNESS_POLICY,reference_closure=closure)
+            value['proof_sha256']=gl.digest(gl.canonical(value))
+            return value
+        certificate=gl._certificate_from_proof(proof(before), {})
+        old_record=before['witnesses'][0]['record_sha256']
+        e.binding_witnesses['x']['symbols']['_cell']['identity']['sha256']='2'*64
+        after=self.selected(e, ledger, group)  # no manual cache deletion
+        self.assertNotEqual(before['sha256'],after['sha256'])
+        self.assertNotEqual(old_record,after['witnesses'][0]['record_sha256'])
+        self.assertFalse(gl._certificate_envelope_matches_proof(certificate,proof(after),{}))
+
+    def test_same_module_identity_for_prune_and_inventory(self):
+        e, ledger, units, group = self.fixture()
+        next(r for r in ledger if r['id']=='b')['target']='other/path/M.DLL'
+        e.rows['a']['refs']=[self.ref('_b',True)]
+        e.rows['b']['refs']=[self.ref('_x',True)]
+        closure=self.selected(e,ledger,group)
+        self.assertIn('b',closure['witnesses'][0]['pending_hosts'])
+        self.assertIn('x',self.prune(e,ledger,units,closure))
+
+
+class OriginalNativeWitnessTests(unittest.TestCase):
+    """Original binaries and accepted records; no fixture stands in for native fact."""
+    @classmethod
+    def setUpClass(cls):
+        cls.ledger = json.loads((ROOT / 'recovery.json').read_bytes())['functions']
+        cls.rows = {row['id']: row for row in cls.ledger}
+
+    def binding(self, rid):
+        row = self.rows[rid]
+        with gl._group_linked_sdk_key_paths():
+            snapshot = match.ReferenceSnapshot(gl._original_evidence_root())
+            binding, _, _ = match.reference_inputs(row['proof']['bindings_path'], row, snapshot=snapshot)
+            snapshot.assert_unchanged()
+        return row, binding
+
+    @staticmethod
+    def native_verify(pe, record, row):
+        args = (pe, record['rva'], record['size'], record['identity'], int(row['rva'], 0), row['size'])
+        profile = record.get('anchor_profile')
+        if profile == 'cmp-test-absolute-v1':
+            from zero_compare_anchor import verify_native
+        elif profile == 'loader-zero-paired-v1':
+            from loader_zero_paired import verify_native
+        elif profile in ('fixed-i386-moffs32-v1', 'fixed-i386-regimm-v1'):
+            from fixed_anchor_forms import verify_native
+            return verify_native(*args, record['fixed_disp32'], profile)
+        elif profile == 'fixed-i386-disp32-v1':
+            from fixed_disp32 import verify_native
+            return verify_native(*args, record['fixed_disp32'])
+        else:
+            from zero_storage import verify_native
+        return verify_native(*args)
+
+    def test_five_original_member_overlaps_and_outside_witness_positive(self):
+        cases = [('eng1.41820', 'eng1.26640', '_g_kind_info'),
+                 ('eng1.shared_2c180', 'eng1.engine_pool_save_arena', '_g_engine_interface'),
+                 ('eng3.shared_1f830', 'eng3.slot_050', '_g_engine_interface'),
+                 ('title.0c1f0', 'title.0c390', '_g_engine_interface'),
+                 ('title.02b70', 'title.04470', '_g_2dfa4')]
+        from pe import PE
+        for member, accepted, name in cases:
+            with self.subTest(member=member):
+                row, binding = self.binding(accepted)
+                record = binding['symbols'][name]
+                pe = PE(ROOT / row['target'])
+                self.native_verify(pe, record, row)  # real outside-caller positive
+                host = self.rows[member]
+                with self.assertRaisesRegex(ValueError, 'independent|overlaps'):
+                    self.native_verify(pe, record, host)
+                module = Path(row['target']).name
+                e = c.Evidence({})
+                e.binding_witnesses = {accepted: binding}
+                e.rows[member] = dict(refs=[dict(key=(module, row['symbol']), name=row['symbol'], function=True)])
+                e.rows[accepted] = dict(refs=[dict(key=(module, name), name=name, function=False)])
+                e.functions[(module, row['symbol'])].append((int(row['rva'], 0), accepted, True))
+                symbol = dict(name=name, storage=c.EXTERNAL, type=0, section=0, value=record['size'])
+                units = {(row['source'], tuple(row['flags'])): SimpleNamespace(unique=lambda n: dict(name=n, storage=c.EXTERNAL, type=0, section=0, value=binding['symbols'][n].get('size', 0)) if n in binding['symbols'] else None)}
+                e.witness_units = units
+                closure = gl.proof_reference_closure(dict(members=[member], data_keys=[]), e, [host, row])
+                self.assertEqual(closure, json.loads(gl.canonical(closure)))
+                gl.prune_dependent_binding_anchors(e, [host, row], units, closure['selected_pending_rows'])
+                self.assertIn('overlaps selected caller ' + member, e.scope['independence_failed_rows'][accepted])
+
+    def test_original_native_byte_target_type_and_adjacent_cell_mutations(self):
+        from pe import PE
+        row, binding = self.binding('eng1.engine_pool_save_arena')
+        record = binding['symbols']['_g_engine_interface']
+        pe = PE(ROOT / row['target'])
+        self.native_verify(pe, record, row)
+        real_read = pe.read_rva
+        at = record['identity']['rva']
+        field = at + 1  # original BF imm32, independently decoded by the real gate
+        for offset in (at, field):
+            def read(rva, size, offset=offset):
+                raw = bytearray(real_read(rva, size))
+                if rva <= offset < rva + size:
+                    raw[offset - rva] ^= 1
+                return bytes(raw)
+            with self.subTest(offset=offset), patch.object(pe, 'read_rva', side_effect=read):
+                with self.assertRaisesRegex(ValueError, 'hash changed'):
+                    self.native_verify(pe, record, row)
+        changed = copy.deepcopy(record)
+        changed['rva'] += 4
+        with self.assertRaisesRegex(ValueError, 'another storage cell'):
+            self.native_verify(pe, changed, row)  # correct instruction hash, wrong zero cell
+        wrong = bytearray(real_read(at, record['identity']['size']))
+        struct.pack_into('<I', wrong, 1, struct.unpack_from('<I', wrong, 1)[0] + 4)
+        changed = copy.deepcopy(record)
+        changed['identity']['sha256'] = hashlib.sha256(wrong).hexdigest()
+        with patch.object(pe, 'read_rva', return_value=bytes(wrong)):
+            with self.assertRaisesRegex(ValueError, 'another storage cell'):
+                self.native_verify(pe, changed, row)  # rehashed, wrong HIGHLOW target
+        changed = copy.deepcopy(record)
+        changed['identity']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'hash changed'):
+            self.native_verify(pe, changed, row)
+        metadata = SimpleNamespace(**{name: getattr(pe.pe, name) for name in ('OPTIONAL_HEADER',)})
+        metadata.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+            SimpleNamespace(rva=e.rva, type=2 if e.rva == field else e.type) for e in block.entries])
+            for block in pe.pe.DIRECTORY_ENTRY_BASERELOC]
+        with patch.object(pe, 'pe', metadata), self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+            self.native_verify(pe, record, row)
+
+    def test_fixed_base_exclusions_and_boundary_drift_remain_refused(self):
+        from pe import PE
+        import fixed_disp32
+        row, binding = self.binding('exe.cleanup_native_4b00')
+        record = binding['symbols']['_g_registry_config']
+        pe = PE(ROOT / row['target'])
+        self.native_verify(pe, record, row)
+        changed = copy.deepcopy(record)
+        boundary = changed['fixed_disp32']['boundary']
+        changed['fixed_disp32']['excluded'].append(dict(id='selected', rva=boundary['rva'], size=boundary['size']))
+        changed['fixed_disp32']['excluded_sha256'] = fixed_disp32.fingerprint(changed['fixed_disp32']['excluded'])
+        with self.assertRaisesRegex(ValueError, 'overlaps'):
+            self.native_verify(pe, changed, row)
+        changed = copy.deepcopy(record)
+        changed['fixed_disp32']['boundary']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'context hash'):
+            self.native_verify(pe, changed, row)
+        read = pe.read_rva
+        at = record['fixed_disp32']['boundary']['rva']
+        def changed_boundary(rva, size):
+            raw = bytearray(read(rva, size))
+            if rva <= at < rva + size:
+                raw[at - rva] ^= 1
+            return bytes(raw)
+        with patch.object(pe, 'read_rva', side_effect=changed_boundary):
+            with self.assertRaisesRegex(ValueError, 'context hash'):
+                self.native_verify(pe, record, row)
 
 if __name__ == '__main__':
     unittest.main()
