@@ -1,0 +1,150 @@
+/* Completed-state ENG1 reader. It copies decoded meshes and retained cells;
+ * it does not traverse the renderer, project, interpret animation or read files. */
+#include "scene_internal.h"
+#include "producer.h"
+#include <windows.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+typedef struct EArray {void *p;uint32_t n,stride;} EArray;
+typedef struct EIdentity {uint32_t generation;uint16_t kind;uint8_t resource,live;} EIdentity;
+static EIdentity identities[3][4096];
+static uint32_t identity_epoch;
+static void fail(const char *s){fprintf(stderr,"ENG1 scene: %s\n",s);exit(2);}
+static void require(const void *p,size_t n)
+{
+    uintptr_t at=(uintptr_t)p,end=at+n;MEMORY_BASIC_INFORMATION m;
+    if(!n)return;if(!at||end<at)fail("decoded address overflow");
+    while(at<end){uintptr_t next;if(!VirtualQuery((void *)at,&m,sizeof(m))||m.State!=MEM_COMMIT||(m.Protect&(PAGE_NOACCESS|PAGE_GUARD)))fail("unreadable decoded state");
+        next=(uintptr_t)m.BaseAddress+m.RegionSize;if(next<=at)fail("decoded region overflow");at=next;}
+}
+static uint16_t u16(const void *p){uint16_t v;require(p,2);memcpy(&v,p,2);return v;}
+static uint32_t u32(const void *p){uint32_t v;require(p,4);memcpy(&v,p,4);return v;}
+static void push(EArray *a,const void *p,uint32_t n)
+{
+    size_t bytes=(size_t)n*a->stride;if(n>1048576||a->n>1048576-n)fail("decoded array extent");require(p,bytes);
+    a->p=realloc(a->p,(size_t)(a->n+n)*a->stride);if(bytes&&!a->p)fail("allocation");
+    if(bytes)memcpy((unsigned char *)a->p+(size_t)a->n*a->stride,p,bytes);a->n+=n;
+}
+static SceneSnapshot *begin(uint32_t kind,uint32_t level,uint32_t epoch)
+{
+    SceneSnapshot *s=calloc(1,sizeof(*s));if(!s)fail("allocation");memcpy(s->magic,"HSC2",4);s->version=SCENE_VERSION;s->bytes=sizeof(*s);
+    s->kind=kind;s->engine=1;s->level=level;s->epoch=epoch;return s;
+}
+static void section(SceneSnapshot **out,uint32_t kind,const void *p,uint32_t n,uint32_t stride)
+{
+    SceneSnapshot *s=*out;uint32_t at=(s->bytes+3)&~3u;uint64_t end=at+(uint64_t)n*stride;SceneSection *d;
+    if(s->section_count==SCENE_MAX_SECTIONS||end>64*1024*1024)fail("blob extent");require(p,(size_t)n*stride);
+    s=realloc(s,(size_t)end);if(!s)fail("allocation");memset((unsigned char *)s+s->bytes,0,at-s->bytes);
+    if(n)memcpy((unsigned char *)s+at,p,(size_t)n*stride);s->bytes=(uint32_t)end;d=&s->sections[s->section_count++];
+    d->kind=kind;d->offset=at;d->count=n;d->stride=stride;d->bytes=n*stride;*out=s;
+}
+static void array(SceneSnapshot **s,uint32_t kind,EArray *a){section(s,kind,a->p,a->n,a->stride);free(a->p);}
+SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t epoch)
+{
+    SceneAssets *s=begin(SCENE_ASSETS,level,epoch);uint32_t i,k;uint64_t h=UINT64_C(14695981039346656037);
+    EArray meshes={0,0,sizeof(SceneMesh)},points={0,0,4},faces={0,0,sizeof(SceneMeshFace)},mats={0,0,sizeof(SceneMaterial)};
+    if(v->mesh_count>1024)fail("mesh directory count");
+    for(i=1;i<=v->mesh_count;i++){
+        const unsigned char *entry=v->meshes+(i-1)*4,*p=entry+4*(int16_t)u16(entry);SceneMesh m;
+        require(p,4);memset(&m,0,sizeof(m));m.id=i;m.first_point=points.n;m.point_count=p[2];m.first_face=faces.n;m.face_count=p[2]?p[3]:0;
+        if(m.point_count>64)fail("mesh vertex index extent");push(&points,p+4,m.point_count);
+        for(k=0;k<m.face_count;k++){
+            const unsigned char *f=p+8+m.point_count*4+k*8;SceneMeshFace face;SceneMaterial mat;uint32_t j;
+            memset(&mat,0,sizeof(mat));face.topology=u32(f);face.material_word=u32(f+4);face.material=mats.n;
+            for(j=0;j<4;j++){face.vertex[j]=(uint8_t)((face.topology>>(j*6))&63);if(face.vertex[j]>=m.point_count)fail("face index");}
+            mat.flags=((face.topology>>29)&1)|((face.topology>>30)&2);
+            if(mat.flags&2){for(j=0;j<4;j++)mat.uv[j]=(uint16_t)(face.material_word|0xff00u);mat.tpage=0x9c;}
+            else{const unsigned char *uv=v->uvs+(face.material_word&65535);uint32_t a=u32(uv),b=u32(uv+4),c=u32(uv+8);
+                mat.uv[0]=(uint16_t)a;mat.uv[1]=(uint16_t)b;mat.uv[2]=(uint16_t)c;mat.uv[3]=(uint16_t)(c>>16);mat.clut=(uint16_t)(a>>16);mat.tpage=(uint16_t)(b>>16);}
+            push(&faces,&face,1);push(&mats,&mat,1);
+        }push(&meshes,&m,1);
+    }
+    array(&s,SCENE_MESHES,&meshes);array(&s,SCENE_PACKED_POINTS,&points);array(&s,SCENE_FACES,&faces);array(&s,SCENE_MATERIALS,&mats);
+    section(&s,SCENE_SINE,v->trig,4096,2);
+    /* Content ID excludes header epoch and pointers. */
+    for(i=sizeof(*s);i<s->bytes;i++){h^=((const unsigned char *)s)[i];h*=UINT64_C(1099511628211);}
+    s->assets_id_lo=(uint32_t)h;s->assets_id_hi=(uint32_t)(h>>32);s->coverage=SCENE_HAS_STATIC;return s;
+}
+SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,const SceneAssets *assets,uint32_t tick)
+{
+    SceneSnapshot *s=begin(SCENE_TICK,assets->level,host->scene_epoch);int layer,row,col;uint32_t pool,slot,nparts=0;
+    EArray cells={0,0,sizeof(SceneEng1Cell)},actors={0,0,sizeof(SceneActor)},info={0,0,sizeof(SceneActorRenderInfo)};
+    EArray resident={0,0,sizeof(SceneEng1Cell)},windows={0,0,sizeof(SceneEng1RetainedRow)};
+    EArray draws={0,0,sizeof(SceneSubmission)},draw_parts={0,0,sizeof(SceneSpritePart)};
+    SceneSpritePart *parts=NULL;SceneEffects fx;SceneCamera camera;
+    s->tick=tick;s->assets_id_lo=assets->assets_id_lo;s->assets_id_hi=assets->assets_id_hi;
+    if(identity_epoch!=s->epoch){memset(identities,0,sizeof(identities));identity_epoch=s->epoch;}
+    s->coverage=SCENE_HAS_STATIC|SCENE_HAS_CAMERA|SCENE_HAS_ACTORS|SCENE_HAS_HOST_TEXTURES|SCENE_IDENTITY_SAMPLED|
+        SCENE_OVERLAYS_UNEXTRACTED|SCENE_SKY_UNEXTRACTED|SCENE_EFFECTS_PARTIAL;
+    if(v->state.group_count<0||v->state.group_count>16||v->state.width<=0||v->state.width>256)fail("retained row domain");
+    for(layer=0;layer<v->state.group_count;layer++){
+        int rows=v->row_counts[layer],start=v->row_starts[layer];
+        if(rows<0||rows>16384)fail("retained row count");require(v->rows[layer],(size_t)rows*v->state.width*4);
+        /* 2DA90 publishes the eligible row interval; -127 marks an unvisited
+         * layer. Retain its selection rather than admitting other layers. */
+        if(v->bounds[layer][0]==-127)continue;
+        {SceneEng1RetainedRow w={layer,start,rows,v->state.width,v->bounds[layer][0],v->bounds[layer][1],v->heights[layer]};push(&windows,&w,1);}
+        for(row=start;row<start+rows;row++){
+            /* Respect authored empty-cell stop markers when privately widening
+             * columns beyond the classic screen/depth approximation. */
+            int left=v->state.transform[7],right=left;
+            if(left<0||left>=v->state.width)continue;
+            for(col=left;col>=0;col--){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&0x80000000u))break;left=col;}
+            for(col=right+1;col<v->state.width;col++){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&1))break;right=col;}
+            for(col=left;col<=right;col++){
+                SceneEng1Cell c;const unsigned char *child,*entry;uint32_t packed=v->rows[layer][(row-start)*v->state.width+col],id=(packed>>1)&1023;
+                if(!id)continue;if(id>v->mesh_count)fail("cell mesh id");memset(&c,0,sizeof(c));c.row=row;c.column=col;c.layer=layer;c.height=v->heights[layer];c.packed=packed;
+                entry=v->cell_info+((packed>>11)&8191)*4;c.section_index=u16(entry);c.flags=u16(entry+2);child=v->sections+c.section_index*16;
+                c.section_x=(int32_t)u32(child);c.section_z=(int32_t)u32(child+4);c.angles=u32(child+8);c.reference=u16(child+12);c.row_variant=u16(child+14);
+                push(&resident,&c,1);
+                if(row>=v->bounds[layer][0]&&row<=v->bounds[layer][1])push(&cells,&c,1);
+            }
+        }
+    }
+    for(pool=0;pool<3;pool++){
+        if(v->limits[pool]>4096)fail("actor pool count");require(v->pools[pool],v->limits[pool]*v->strides[pool]);
+        for(slot=v->limits[pool];slot<4096;slot++)identities[pool][slot].live=0;
+        for(slot=0;slot<v->limits[pool];slot++){
+            const unsigned char *p=v->pools[pool]+slot*v->strides[pool];SceneActor a;SceneActorRenderInfo r;EIdentity *id=&identities[pool][slot];uint16_t kind=u16(p+0x2e);
+            if(!kind){id->live=0;continue;}
+            if(!id->live||id->kind!=kind||id->resource!=p[0x22]){if(id->generation==UINT32_MAX)fail("sampled identity exhausted");id->generation++;}
+            id->kind=kind;id->resource=p[0x22];id->live=1;
+            scene_read_actor(p,pool,slot,&a);a.generation=id->generation;a.first_part=nparts;a.part_count=0;
+            scene_eng1_parts(v,&a,actors.n,&parts,&nparts);memset(&r,0,sizeof(r));r.actor=actors.n;
+            r.screen[0]=(int16_t)u16(p+12);r.screen[1]=(int16_t)u16(p+14);r.native_depth=(int16_t)u16(p+16);
+            r.simulation_flags=u32(p+0x50);r.status=p[0x1f];r.shade_scale=u16(p+0x4a);r.shade_weight=p[0x24];push(&info,&r,1);push(&actors,&a,1);
+        }
+    }
+    for(slot=0;slot<host->submission_count;slot++){
+        SceneSubmission d=host->submissions[slot];SceneActor a=d.state;uint32_t k,first=draw_parts.n;
+        SceneActor *all=actors.p;
+        if((d.flags&5)!=5 || d.native_depth<=0)continue;
+        for(k=0;k<actors.n;k++)if(all[k].pool==a.pool && all[k].slot==a.slot && all[k].kind==a.kind){d.owner_actor=k;break;}
+        if(k==actors.n)continue;
+        a.generation=all[k].generation;a.first_part=0;a.part_count=0;
+        scene_eng1_draw_parts(v,&a,k,(SceneSpritePart **)&draw_parts.p,&draw_parts.n,(int16_t)d.model_y_offset,d.draw_path);
+        if(!a.part_count || a.part_count!=d.observed_parts){draw_parts.n=first;continue;}
+        d.state=a;d.first_part=first;d.part_count=a.part_count;push(&draws,&d,1);
+    }
+    array(&s,SCENE_SUBMISSIONS,&draws);array(&s,SCENE_SUBMISSION_PARTS,&draw_parts);
+    memset(&camera,0,sizeof(camera));camera.center_x=v->state.center_x;camera.center_y=v->state.center_y;camera.focal=v->state.focal;camera.width=320;camera.height_pixels=240;
+    section(&s,SCENE_CAMERA,&camera,1,sizeof(camera));section(&s,SCENE_ENG1_STATE,&v->state,1,sizeof(v->state));array(&s,SCENE_ENG1_CELLS,&cells);
+    array(&s,SCENE_ENG1_RESIDENT_CELLS,&resident);array(&s,SCENE_ENG1_RETAINED_ROWS,&windows);
+    array(&s,SCENE_ACTORS,&actors);array(&s,SCENE_ACTOR_RENDER_INFO,&info);section(&s,SCENE_SPRITE_PARTS,parts,nparts,sizeof(*parts));free(parts);
+    if(nparts)s->coverage|=SCENE_HAS_SPRITE_PARTS;
+    {uint32_t clear[2]={host->clear_observed,host->clear_index};section(&s,SCENE_ENG1_CLEAR,clear,1,sizeof(clear));}
+    if(v->backdrop.kind&&v->tilemap){
+        SceneEng1Backdrop back=v->backdrop;back.width=(int16_t)u16(v->tilemap);back.height=(int16_t)u16(v->tilemap+2);
+        if(back.width<=0||back.height<=0||(uint64_t)back.width*back.height>1048576)fail("backdrop grid extent");
+        section(&s,SCENE_ENG1_BACKDROP,&back,1,sizeof(back));section(&s,SCENE_ENG1_TILE_WORDS,v->tilemap+4,back.width*back.height,2);
+        s->coverage&=~SCENE_SKY_UNEXTRACTED;
+    }
+    section(&s,SCENE_OVERLAY_ITEMS,host->overlays,host->overlay_count,sizeof(SceneOverlayItem));
+    if(host->overlay_count){s->coverage|=SCENE_HAS_OVERLAYS;s->coverage&=~SCENE_OVERLAYS_UNEXTRACTED;}
+    section(&s,SCENE_VRAM,host->vram,host->vram_bytes,1);
+    {uint32_t n;const SceneTextureValidity *r=scene_producer_regions(host->scene_epoch,&n);section(&s,SCENE_TEXTURE_VALIDITY,r,n,sizeof(*r));}
+    section(&s,SCENE_PALETTE_RGB,host->palette,768,1);section(&s,SCENE_CLUT_REMAP,host->remap,31*256,1);
+    section(&s,SCENE_SHADE_LUT,host->shade,65536,1);section(&s,SCENE_BLEND_LUTS,host->blends,4*65536,1);
+    memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=host->shade_known?1:0;section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));return s;
+}

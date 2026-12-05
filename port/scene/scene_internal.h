@@ -1,6 +1,7 @@
 #ifndef HERCULES_SCENE_INTERNAL_H
 #define HERCULES_SCENE_INTERNAL_H
 #include "engine_view.h"
+#include "eng1_view.h"
 typedef struct SceneHostView {
     const void *vram, *palette, *remap, *shade, *blends;
     uint32_t vram_bytes;
@@ -15,6 +16,7 @@ typedef struct SceneHostView {
     const SceneBackdropState *backdrop;
     const SceneActorRenderInfo *pre_render_info;
     SceneSpriteProjection sprite_projection;
+    uint32_t clear_observed,clear_index;
 } SceneHostView;
 SceneAssets *scene_extract_assets(const SceneEngineView *, uint32_t level, uint32_t epoch);
 SceneSnapshot *scene_extract_tick(const SceneEngineView *, const SceneHostView *,
@@ -27,8 +29,14 @@ void scene_publish(const SceneAssets *, const SceneSnapshot *);
 int scene_has_consumer(void);
 void scene_dump(const char *, const SceneAssets *, const SceneSnapshot *, int write_tick);
 int scene_live_view(SceneEngineView *);
+int scene_live_eng1(SceneEng1View *);
+SceneAssets *scene_eng1_assets(const SceneEng1View *,uint32_t,uint32_t);
+SceneSnapshot *scene_eng1_tick(const SceneEng1View *,const SceneHostView *,const SceneAssets *,uint32_t);
+void scene_eng1_parts(const SceneEng1View *,SceneActor *,uint32_t,SceneSpritePart **,uint32_t *);
+void scene_eng1_draw_parts(const SceneEng1View *,SceneActor *,uint32_t,SceneSpritePart **,uint32_t *,int16_t,uint32_t);
 void scene_observe_install(void *);
 void scene_observe_begin(void);
 void scene_observe_engine(void);
 void scene_observe_finish(SceneHostView *);
+void scene_observe_finish_eng1(SceneHostView *);
 #endif

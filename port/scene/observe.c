@@ -19,6 +19,10 @@ static SceneOverlayItem items[CAP];
 static uintptr_t item_addresses[CAP],item_frames[CAP];
 static uint32_t item_count,sequence;
 static SceneSubmission draws[CAP];
+static SceneSubmission eng1_draws[CAP];
+static uintptr_t eng1_draw_addresses[CAP];
+static uint32_t eng1_draw_count;
+static uint32_t eng1_path;
 static SceneActor draw_owners[CAP];
 static SceneActor pre_actors[CAP];
 static SceneActorRenderInfo pre_render_info[CAP];
@@ -29,6 +33,7 @@ static const unsigned char *current_actor;
 static uint32_t current_pool,current_slot;
 static uint32_t current_path;
 static uintptr_t pending_hud;
+static int pending_eng1;
 static const unsigned char *pending_frame;
 static SceneEffectiveCamera effective;
 static SceneEpoch signals;
@@ -40,6 +45,7 @@ static uint32_t old_layer,old_level,old_tick;
 static uint32_t old_x[3][65536];
 static uint8_t old_live[3][65536];
 static int installed,started;
+static uint32_t clear_observed,clear_index;
 static uint32_t read32(const void *p){uint32_t x;memcpy(&x,p,4);return x;}
 static int16_t read16(const void *p){int16_t x;memcpy(&x,p,2);return x;}
 static void overflow(void){fputs("L2 scene: observation capacity exceeded\n",stderr);exit(2);}
@@ -64,7 +70,14 @@ static void sprite_item(uintptr_t address,const unsigned char *frame,uint32_t ki
 }
 static void flush_hud(void)
 {
-    if(pending_hud){sprite_item(pending_hud,pending_frame,SCENE_UI_HUD);pending_hud=0;}
+    if(pending_hud){
+        const unsigned char *p=(const unsigned char *)pending_hud;
+        if(!pending_eng1 || (p[7]&0xfd)==0x64){
+            sprite_item(pending_hud,pending_frame,SCENE_UI_HUD);
+            if(pending_eng1)items[item_count-1].anchor=read16(p+8)>=160?2:1;
+        }
+        pending_hud=0;pending_eng1=0;
+    }
 }
 static int locate_actor(const SceneEngineView *v,const unsigned char *p,uint32_t *pool,uint32_t *slot)
 {
@@ -114,6 +127,8 @@ static int __cdecl clut(int x,int y)
     SceneEngineView v;int result;flush_hud();result=F(122,int(__cdecl *)(int,int))(x,y);
     if(started && x==0x160 && y>=0x20 && y<=0x24 && scene_live_view(&v)){
         pending_hud=(uintptr_t)v.primitive;pending_frame=v.frame;
+    }else if(started && x==0x160 && y>=0x20 && y<=0x25){
+        SceneEng1View e;if(scene_live_eng1(&e)){pending_hud=(uintptr_t)e.primitive;pending_frame=e.frame;pending_eng1=1;}
     }return result;
 }
 static void __cdecl sprite(void *p)
@@ -142,19 +157,34 @@ static void __cdecl draw_area(void *p,const int16_t *rect)
         }
     }
 }
-static int __cdecl screen(short *out)
+static void __cdecl screen(short *out)
 {
-    SceneEngineView v;int result=F(114,int(__cdecl *)(short *))(out);const unsigned char *actor=(const unsigned char *)out-12;
+    SceneEngineView v;const unsigned char *actor=(const unsigned char *)out-12;F(114,void(__cdecl *)(short *))(out);
     if(started && scene_live_view(&v)){
         uint32_t pool,slot;
         if(locate_actor(&v,actor,&pool,&slot)){current_actor=actor;current_pool=pool;current_slot=slot;}
         else if(actor==v.scratch_actor){current_actor=actor;current_pool=3;current_slot=0;}
-    }return result;
+    }else if(started){
+        SceneEng1View e;if(scene_live_eng1(&e)){
+            uint32_t pool,slot;
+            /* 30A20/30790 ask114 for the fourth corner after117. It is not
+             * a new owner projection. Keep only the exact observed FT4 span. */
+            if(eng1_draw_count && (uintptr_t)out==eng1_draw_addresses[eng1_draw_count-1]+eng1_draws[eng1_draw_count-1].observed_parts*40-8)return;
+            current_actor=NULL;
+            if(!e.unsafe_submissions)for(pool=0;pool<3;pool++)if(e.pools[pool])for(slot=0;slot<e.limits[pool];slot++){
+                const unsigned char *p=e.pools[pool]+slot*e.strides[pool];
+                if(p==actor && !(pool==2&&slot==0) && read16(p+0x2e) && !(read32(p+0x54)&0x60800000u)){
+                    current_actor=p;current_pool=pool;current_slot=slot;
+                }
+            }
+        }
+    }
 }
 static void __cdecl rotation(void *matrix)
 {
     SceneEngineView v;F(108,void(__cdecl *)(void *))(matrix);
     if(started && scene_live_view(&v))current_path=matrix==v.billboard_matrix?2:1;
+    else if(started){SceneEng1View e;if(scene_live_eng1(&e))eng1_path=matrix==e.floor_matrix?2:1;}
 }
 static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
 {
@@ -167,6 +197,28 @@ static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
 static void __cdecl packet3(unsigned char *p)
 {
     SceneEngineView v;F(117,void(__cdecl *)(unsigned char *))(p);
+    if(started && current_actor){
+        SceneEng1View e;if(scene_live_eng1(&e) && !e.unsafe_submissions && (p[7]&0xfc)==0x2c){
+            SceneActor a;uint32_t path=eng1_path,expected=0;const ActorResource *r;SceneSubmission *s;
+            scene_read_actor(current_actor,current_pool,current_slot,&a);
+            if((a.render_mode!=5 && path!=2)||a.resource>=81)return;
+            r=e.resources+a.resource;
+            if(r->references && a.frame && a.frame<=r->entry_count){const unsigned char *base=(const unsigned char *)r->references+4*(r->entry_count+1)+4;uint32_t d=read32(base+a.frame*4);if(d)expected=base[d>>8];}
+            if(!expected)return;
+            if(eng1_draw_count){s=&eng1_draws[eng1_draw_count-1];
+                if(eng1_draw_addresses[eng1_draw_count-1]+s->observed_parts*40==(uintptr_t)p && s->state.pool==a.pool && s->state.slot==a.slot && s->state.resource==a.resource && s->state.frame==a.frame && s->state.cache_cell==a.cache_cell && s->draw_path==path && s->color==read32(p+4) && s->observed_parts<expected && !memcmp(s->translation,g_host_gte.trans,12)){
+                    uint32_t i;int same=1;for(i=0;i<9;i++)if(s->rotation_q12[i]!=g_host_gte.rot[i])same=0;
+                    if(same){s->observed_parts++;return;}
+                }
+            }
+            if(eng1_draw_count==CAP)overflow();s=&eng1_draws[eng1_draw_count];memset(s,0,sizeof(*s));eng1_draw_addresses[eng1_draw_count++]=(uintptr_t)p;
+            s->state=a;s->owner_actor=UINT32_MAX;s->order=++sequence;s->flags=1;s->color=read32(p+4);s->draw_path=path;s->observed_parts=1;
+            {uint32_t i;for(i=0;i<9;i++)s->rotation_q12[i]=g_host_gte.rot[i];}
+            memcpy(s->translation,g_host_gte.trans,12);s->screen[0]=read16(current_actor+12);s->screen[1]=read16(current_actor+14);s->native_depth=read16(current_actor+16);
+            s->model_y_offset=read16(current_actor+0x26);s->clip[2]=320;s->clip[3]=240;
+            return;
+        }
+    }
     if(started && current_actor && scene_live_view(&v) && current_actor[0x22] && (p[7]&0xfc)==0x2c){
         SceneSubmission *s;SceneActor a;uint32_t i,path;
         if(draw_count==CAP)overflow();scene_read_actor(current_actor,current_pool,current_slot,&a);
@@ -248,6 +300,8 @@ void scene_observe_install(void *table)
 }
 void scene_observe_begin(void)
 {
+    clear_observed=0;
+    eng1_draw_count=0;eng1_path=0;
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
     signals.reasons=0;signals.lifecycle_samples=0;
 }
@@ -267,7 +321,15 @@ void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView 
         x->clip[0]=s->clip_bounds.left;x->clip[1]=s->clip_bounds.top;
         x->clip[2]=s->clip_bounds.right-s->clip_bounds.left;x->clip[3]=s->clip_bounds.bottom-s->clip_bounds.top;
     }
+    for(i=0;i<eng1_draw_count;i++){
+        SceneSubmission *d=&eng1_draws[i];uintptr_t at=address,first=eng1_draw_addresses[i];
+        if(at>=first && at-first<d->observed_parts*40 && (at-first)%40==0){
+            d->flags|=4;d->clip[0]=s->clip_bounds.left;d->clip[1]=s->clip_bounds.top;
+            d->clip[2]=s->clip_bounds.right-s->clip_bounds.left;d->clip[3]=s->clip_bounds.bottom-s->clip_bounds.top;
+        }
+    }
 }
+void scene_l2_clear(unsigned int index){if(started){clear_observed=1;clear_index=index;}}
 void scene_observe_finish(SceneHostView *host)
 {
     SceneEngineView v;uint32_t i,bucket;flush_hud();
@@ -314,4 +376,17 @@ void scene_observe_finish(SceneHostView *host)
     host->pre_render_info=pre_render_info;
     host->sprite_projection=effective.flags?sprite_projection:v.sprite_projection;
     started=0;
+}
+void scene_observe_finish_eng1(SceneHostView *host)
+{
+    uint32_t i;flush_hud();
+    for(i=0;i<item_count;i++){
+        uintptr_t frame=item_frames[i],target=item_addresses[i];unsigned guard=0;
+        uintptr_t node=read32((void *)(frame+0x88+0x4bb*4));
+        while(node && !(node>=frame+0x88 && node<frame+0x1488) && ++guard<8192){
+            if(node==target){items[i].ot_slot=0x4bb;items[i].flags|=1;break;}node=read32((void *)node);
+        }
+    }
+    host->overlays=items;host->overlay_count=item_count;host->clear_observed=clear_observed;host->clear_index=clear_index;started=0;
+    host->submissions=eng1_draws;host->submission_count=eng1_draw_count;
 }

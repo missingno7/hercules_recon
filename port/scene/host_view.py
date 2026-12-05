@@ -11,6 +11,9 @@ if source.name == 'asset_archive.c':
     t='#include "scene/producer.h"\n#line 1 "'+source.as_posix()+'"\n'+t
     output.parent.mkdir(parents=True,exist_ok=True);output.write_bytes(t.encode('utf-8'));sys.exit(0)
 if source.name == 'cpu_video.c':
+    clear='    memset(pixels, cache->index, sizeof(pixels));'
+    if t.count(clear)!=1:raise ValueError('review changed indexed clear observation')
+    t=t.replace(clear,clear+chr(10)+'    scene_l2_clear(cache->index);')
     old='    scene_capture_packet(address, wire, length, &packet, &staging);'
     if t.count(old)!=1:raise ValueError('review changed host material observation site')
     t=t.replace(old,old+'\n#endif\n#ifdef HERCULES_SCENE_EXTRACTION\n    scene_l2_material_state(address, &staging);')
@@ -40,6 +43,12 @@ for indent in ['        ','    ']:
     if len(matches)!=1:raise ValueError('review changed move seam')
     lines.insert(matches[0],indent+'scene_producer_move(&source, move->destination_x, move->destination_y);\n')
 t=''.join(lines)
+
+# The source-module smoke host uses the canonical resolver. Invalidate retained
+# history there too; its DLLs are checked by the existing source-marker loader.
+old='    smoke_canonical_resolve(); /* canonical 0x5c20, port-restricted Win32 leaves */'
+if t.count(old)!=1:raise ValueError('review changed smoke module boundary')
+t=t.replace(old,old+chr(10)+'    scene_l2_engine(eng3 ? 3 : eng1 ? 1 : 0, context->unknown_000[0]);')
 t = '#include "scene/capture.h"\n#include "scene/producer.h"\n#line 1 "' + source.as_posix() + '"\n' + t
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_bytes(t.encode("utf-8"))

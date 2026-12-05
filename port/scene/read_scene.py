@@ -24,6 +24,11 @@ FORMATS.update({31:'3iI',32:'4I4i',33:'6H',34:'4I4i6HI2I4i',35:'23i3f2I',36:'2I3
 LABELS.update({34:'overlay_items',35:'effective_camera',36:'actor_poses',37:'submissions',38:'object_blocks',
                39:'object_faces',40:'object_cache',41:'epoch',42:'submission_parts',43:'morph_points',
                44:'object_instances',45:'premove_actors',46:'premove_poses',47:'actor_render_info',48:'premove_parts',49:'sprite_origins',50:'backdrop_state',51:'palette_cache',52:'premove_render_info',53:'sprite_projection',54:'texture_validity'})
+FORMATS.update({55:'19i',56:'4i3I2i3I'})
+LABELS.update({55:'eng1_state',56:'eng1_cells'})
+FORMATS.update({57:'4i2I2H',58:'H'});LABELS.update({57:'eng1_backdrop',58:'eng1_tile_words'})
+FORMATS[59]='2I';LABELS[59]='eng1_clear'
+FORMATS.update({60:FORMATS[56],61:'7i'});LABELS.update({60:'eng1_resident_cells',61:'eng1_retained_rows'})
 
 class Blob:
     def __init__(self,path=None,data=None):
@@ -69,6 +74,11 @@ def mesh_catalog(assets):
     return meshes
 
 def camera_snapshot(tick,assets=None):
+    if tick.header['engine']==1:
+        c=tick.rows(55)[0]
+        return dict(engine=1,tick=tick.header['tick'],transform=list(c[:8]),camera_z=c[8],camera_z_base=c[9],
+                    projection=dict(center_x=c[10],center_y=c[11],H=c[12]),mode=c[13],width=c[14],
+                    group_count=c[15],hidden=c[16],fog_shift=c[17],fog_limit=c[18],cells=tick.rows(56))
     a=assets or tick.assets();c=tick.rows(20)[0];alltracks=a.rows(9);tracks=[]
     for layer in a.rows(7):tracks.append([list(x) for x in alltracks[layer[3]:layer[3]+layer[4]]])
     return dict(tick=tick.header['tick'],view=dict(zip(['x','y','z','pitch','yaw','unknown_14','row','grid_y','column'],c[:9])),

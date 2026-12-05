@@ -20,6 +20,7 @@ typedef char scene_gte_size[sizeof(SceneGte)==120?1:-1];
 static SceneAssets *assets;
 static SceneGetAccess get_access;
 static const void *map_key;
+static const void *eng1_pool_keys[3];
 static unsigned long engine,level,previous_tick,epoch;
 static int started;
 static const char *directory;
@@ -54,6 +55,7 @@ void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsig
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
     engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
+    eng1_pool_keys[0]=eng1_pool_keys[1]=eng1_pool_keys[2]=NULL;
     scene_producer_tick(e,0);
     scene_free(assets);assets=NULL;scene_identity_reset();
     scene_observe_engine();
@@ -62,19 +64,57 @@ int scene_live_view(SceneEngineView *view)
 {
     const SceneEngineAccess *a;
     if(engine!=3)return 0;
-    if(!get_access){HMODULE m=GetModuleHandleA("hercules_eng3_diagnostic.dll");if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");}
+    if(!get_access){HMODULE m=GetModuleHandleA("hercules_eng3_diagnostic.dll");if(!m)m=GetModuleHandleA("eng3.dll");if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");}
     if(!get_access)return 0;a=get_access();
     return a->version==SCENE_ENGINE_ACCESS_VERSION && a->size==sizeof(*a) && a->engine==3 && a->view_size==sizeof(*view) && a->read(view);
+}
+int scene_live_eng1(SceneEng1View *view)
+{
+    HMODULE m;SceneGetEng1View get;if(engine!=1)return 0;
+    m=GetModuleHandleA("hercules_eng1_diagnostic.dll");
+    if(!m)m=GetModuleHandleA("eng1.dll"); /* source-marker-checked smoke loader */
+    if(!m)return 0;
+    get=(SceneGetEng1View)GetProcAddress(m,"hercules_scene_eng1_v1");
+    return get && get(sizeof(*view),view) && view->version==SCENE_ENG1_ACCESS_VERSION && view->size==sizeof(*view);
+}
+static void host_textures(SceneHostView *host)
+{
+    host->scene_epoch=epoch;host->vram=g_host_vram;host->vram_bytes=sizeof(g_host_vram);
+    host->palette=cpu_video_palette();host->remap=g_host_graphics_tables_52c490.remap;
+    host->shade=g_host_graphics_shade_51c488;host->blends=g_host_graphics_tables_52c490.average;
+    host->center_x=g_host_gte.cx;host->center_y=g_host_gte.cy;host->focal=g_host_gte.focal;
+    host->shade_level=shade_level;host->shade_known=real_shade!=NULL;
+}
+static void end_eng1(unsigned long tick)
+{
+    SceneEng1View v;SceneHostView host;SceneSnapshot *snapshot;unsigned i;
+    if(!scene_live_eng1(&v)){
+        /* An early engine load may not yet have bound a decoded map. */
+        return;
+    }
+    if(map_key!=v.root || tick<previous_tick || eng1_pool_keys[0]!=v.pools[0] || eng1_pool_keys[1]!=v.pools[1] || eng1_pool_keys[2]!=v.pools[2]){
+        scene_free(assets);assets=NULL;map_key=v.root;epoch++;scene_identity_reset();for(i=0;i<3;i++)eng1_pool_keys[i]=v.pools[i];
+    }
+    if(tick==previous_tick && assets)return;
+    if(!assets)assets=scene_eng1_assets(&v,level,epoch);
+    memset(&host,0,sizeof(host));scene_observe_finish_eng1(&host);host_textures(&host);
+    snapshot=scene_eng1_tick(&v,&host,assets,tick);
+    if(!scene_validate(assets,assets->bytes)||!scene_validate(snapshot,snapshot->bytes)){fputs("ENG1 scene: invalid snapshot\n",stderr);exit(2);}
+    scene_publish(assets,snapshot);
+    if(directory && *directory)scene_dump(directory,assets,snapshot,save_tick(tick));
+    scene_free(snapshot);previous_tick=tick;
 }
 void scene_l2_end(unsigned long tick)
 {
     SceneEngineView view;SceneHostView host;SceneSnapshot *snapshot;const SceneEngineAccess *a;
     if(!started)return;started=0;
     if((!directory || !*directory) && !scene_has_consumer())return;
-    if(engine!=3)return; /* Explicit ENG1/TITLE coverage gap, no guessed data. */
+    if(engine==1){end_eng1(tick);return;}
+    if(engine!=3)return; /* TITLE has no scene reader. */
     if(!get_access){
         /* Module is already loaded by eng1_probe_driver.c. Never load a game DLL. */
         HMODULE m=GetModuleHandleA("hercules_eng3_diagnostic.dll");
+        if(!m)m=GetModuleHandleA("eng3.dll"); /* source-marker-checked smoke loader */
         if(m)get_access=(SceneGetAccess)GetProcAddress(m,"hercules_scene_access_v1");
         if(!get_access){fprintf(stderr,"L2 scene: source-built ENG3 accessor missing\n");exit(2);}
     }
@@ -89,11 +129,7 @@ void scene_l2_end(unsigned long tick)
     }
     if(!assets)assets=scene_extract_assets(&view,level,epoch);
     if(host.epoch.reasons)epoch++;
-    host.scene_epoch=epoch;host.vram=g_host_vram;host.vram_bytes=sizeof(g_host_vram);
-    host.palette=cpu_video_palette();host.remap=g_host_graphics_tables_52c490.remap;
-    host.shade=g_host_graphics_shade_51c488;host.blends=g_host_graphics_tables_52c490.average;
-    host.center_x=g_host_gte.cx;host.center_y=g_host_gte.cy;host.focal=g_host_gte.focal;
-    host.shade_level=shade_level;host.shade_known=real_shade!=NULL;
+    host_textures(&host);
     snapshot=scene_extract_tick(&view,&host,assets,tick);
     if(!scene_validate(assets,assets->bytes) || !scene_validate(snapshot,snapshot->bytes)){
         fprintf(stderr,"L2 scene: invalid snapshot\n");exit(2);

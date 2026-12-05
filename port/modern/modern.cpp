@@ -28,10 +28,11 @@ Uint64 snapshot_time=0;uint64_t received=0,presented=0,scene_presented=0,fallbac
 uint64_t camera_interpolations=0,camera_snaps=0;
 std::unique_ptr<modern::Frame> cached_frame;unsigned cached_tick=~0u,cached_epoch=~0u;
 SDL_Window *window=nullptr;SDL_GPUDevice *device=nullptr;
-SDL_GPUTexture *canvas=nullptr,*destination=nullptr,*depth_texture=nullptr,*rgba=nullptr,*atlas=nullptr,*tables=nullptr,*palette=nullptr;
+SDL_GPUTexture *canvas=nullptr,*destination=nullptr,*depth_texture=nullptr,*order_depth=nullptr,*rgba=nullptr,*atlas=nullptr,*tables=nullptr,*palette=nullptr;
 SDL_GPUBuffer *vertices=nullptr;SDL_GPUTransferBuffer *upload=nullptr,*download=nullptr;
 SDL_GPUShader *vs=nullptr,*ps=nullptr,*resolve_vs=nullptr,*resolve_ps=nullptr;
 SDL_GPUGraphicsPipeline *pipelines[4]{},*resolve=nullptr,*window_resolve=nullptr;
+SDL_GPUGraphicsPipeline *order_mask_pipeline=nullptr,*order_actor_pipeline=nullptr;
 unsigned target_width=0,target_height=0;constexpr unsigned vertex_capacity=8*1024*1024;
 constexpr unsigned atlas_bytes=2048*1024,table_rows=32+256+1024,table_bytes=256*table_rows;
 constexpr unsigned atlas_offset=vertex_capacity,table_offset=atlas_offset+atlas_bytes,palette_offset=table_offset+table_bytes;
@@ -42,10 +43,12 @@ cbuffer Camera:register(b0,space1){float4 camera;float4 rotation;float4 projecti
 struct I{float3 p:TEXCOORD0;float2 uv:TEXCOORD1;float4 mat:TEXCOORD2;float4 color:TEXCOORD3;};
 struct O{float4 p:SV_Position;float2 uv:TEXCOORD0;nointerpolation float4 mat:TEXCOORD1;nointerpolation float4 color:TEXCOORD2;};
 O VSMain(I v){O o;if(v.mat.z<.5){float3 d=v.p-camera.xyz;
- float3 q=2*float3(rotation.y*d.x-rotation.x*d.z,d.y,rotation.x*d.x+rotation.y*d.z+camera.w);
+ float3 q=projection.w>1.5?v.p:2*float3(rotation.y*d.x-rotation.x*d.z,d.y,rotation.x*d.x+rotation.y*d.z+camera.w);
  float a=rotation.w/(rotation.w-rotation.z);
  o.p=float4(2*projection.z*viewport.y/(240*viewport.x)*q.x+2*(projection.x-160)*viewport.y/(240*viewport.x)*q.z,
- (1-2*projection.y/240)*q.z-2*projection.z/240*q.y,a*q.z-a*rotation.z,q.z);o.p.z-=v.color.z*a*rotation.z/max(q.z,rotation.z);
+ (1-2*projection.y/240)*q.z-2*projection.z/240*q.y,a*q.z-a*rotation.z,q.z);
+ if(projection.w>1.5){if(viewport.z>.5)o.p.z=(2048-v.color.z)*q.z/2048;}
+ else o.p.z-=v.color.z*a*rotation.z/max(q.z,rotation.z);
  }else{float x=v.p.x*viewport.y/240;
  if(v.mat.z>1.5&&v.mat.z<2.5)x=viewport.x-(320-v.p.x)*viewport.y/240;
  if(v.mat.z>2.5)x=viewport.x/2+(v.p.x-160)*viewport.y/240;
@@ -139,11 +142,12 @@ SDL_GPUGraphicsPipeline *make_resolve(SDL_GPUTextureFormat format){
 }
 void resize(unsigned w,unsigned h){
  if(w==target_width&&h==target_height)return;check(w&&h&&w<=8192&&h<=8192,"target extent");SDL_WaitForGPUIdle(device);
- for(auto t:{canvas,destination,depth_texture,rgba})if(t)SDL_ReleaseGPUTexture(device,t);
+ for(auto t:{canvas,destination,depth_texture,order_depth,rgba})if(t)SDL_ReleaseGPUTexture(device,t);
  if(download)SDL_ReleaseGPUTransferBuffer(device,download);
  canvas=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,w,h,SDL_GPU_TEXTUREUSAGE_COLOR_TARGET|SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);
  destination=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,w,h,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);
  depth_texture=texture(SDL_GPU_TEXTUREFORMAT_D32_FLOAT,w,h,SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET);
+ order_depth=texture(SDL_GPU_TEXTUREFORMAT_D32_FLOAT,w,h,SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET);
  rgba=texture(SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,w,h,SDL_GPU_TEXTUREUSAGE_COLOR_TARGET);
  SDL_GPUTransferBufferCreateInfo t{SDL_GPU_TRANSFERBUFFERUSAGE_DOWNLOAD,w*h*4,0};download=SDL_CreateGPUTransferBuffer(device,&t);check(download,"GPU readback");
  target_width=w;target_height=h;
@@ -196,6 +200,10 @@ extern "C" bool modern_open(SDL_Window *w){try{
  p.rasterizer_state.fill_mode=SDL_GPU_FILLMODE_FILL;p.rasterizer_state.cull_mode=SDL_GPU_CULLMODE_NONE;p.rasterizer_state.front_face=SDL_GPU_FRONTFACE_CLOCKWISE;p.rasterizer_state.enable_depth_clip=true;p.multisample_state.sample_count=SDL_GPU_SAMPLECOUNT_1;
  p.target_info.color_target_descriptions=&cd;p.target_info.num_color_targets=1;p.target_info.has_depth_stencil_target=true;p.target_info.depth_stencil_format=SDL_GPU_TEXTUREFORMAT_D32_FLOAT;p.depth_stencil_state.compare_op=SDL_GPU_COMPAREOP_LESS_OR_EQUAL;
  for(int i=0;i<4;i++){p.depth_stencil_state.enable_depth_test=i==1||i==2;p.depth_stencil_state.enable_depth_write=i==1;pipelines[i]=SDL_CreateGPUGraphicsPipeline(device,&p);check(pipelines[i],"indexed pipeline");}
+ p.depth_stencil_state.enable_depth_test=true;p.depth_stencil_state.enable_depth_write=false;
+ order_actor_pipeline=SDL_CreateGPUGraphicsPipeline(device,&p);check(order_actor_pipeline,"native actor composition");
+ p.depth_stencil_state.enable_depth_write=true;cd.blend_state.color_write_mask=0;cd.blend_state.enable_color_write_mask=true;
+ order_mask_pipeline=SDL_CreateGPUGraphicsPipeline(device,&p);check(order_mask_pipeline,"native terrain composition mask");
  resolve=make_resolve(SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM);if(window)window_resolve=make_resolve(SDL_GetGPUSwapchainTextureFormat(device,window));
  atlas=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,2048,1024,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);tables=texture(SDL_GPU_TEXTUREFORMAT_R8_UINT,256,table_rows,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);palette=texture(SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,256,1,SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ);
  SDL_GPUBufferCreateInfo b{SDL_GPU_BUFFERUSAGE_VERTEX,vertex_capacity,0};vertices=SDL_CreateGPUBuffer(device,&b);check(vertices,"vertex buffer");
@@ -207,7 +215,7 @@ extern "C" bool modern_open(SDL_Window *w){try{
 extern "C" bool modern_indexed(const unsigned char *i,const unsigned char *p){memcpy(fallback.data(),i,fallback.size());memcpy(fallback_palette.data(),p,768);have_fallback=true;return true;}
 extern "C" bool modern_draw(void){try{
  Uint64 profile_start=SDL_GetTicksNS(),profile_composed=0,profile_acquired=0,profile_uploaded=0;
- if(!device)return true;bool have_scene=current&&assets&&engine==3;bool scene=have_scene;
+ if(!device)return true;bool have_scene=current&&assets&&current->engine==engine&&(engine==3||engine==1);bool scene=have_scene;
  if(scene&&(!cached_frame||cached_tick!=current->tick||cached_epoch!=current->epoch)){
   cached_frame=std::make_unique<modern::Frame>(modern::compose(assets,current,wide));cached_tick=current->tick;cached_epoch=current->epoch;
   filter_materials(*cached_frame,current);
@@ -235,11 +243,11 @@ extern "C" bool modern_draw(void){try{
  ti={upload,table_offset,256,table_rows};tr={tables,0,0,0,0,0,256,table_rows,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);ti={upload,palette_offset,256,1};tr={palette,0,0,0,0,0,256,1,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);SDL_EndGPUCopyPass(copy);
  profile_uploaded=SDL_GetTicksNS();
  if(!scene){
-  // TITLE/ENG1 coverage fallback is explicitly the completed classic image.
-  // It is never overlaid on an ENG3 modern scene and consumes no packets.
+  // Unsupported-engine fallback is the completed classic image. It is never
+  // overlaid on a modern scene and consumes no packets.
   auto p=(unsigned char*)SDL_MapGPUTransferBuffer(device,upload,true);check(p,"fallback map");for(int y=0;y<240;y++)memcpy(p+y*320,fallback.data()+y*320,320);SDL_UnmapGPUTransferBuffer(device,upload);
   // Canvas resolution remains native; use a native-size nearest CPU expansion
-  // solely for unsupported engines. ENG3 always executes GPU world projection.
+  // solely for unsupported engines. Supported scenes execute GPU projection.
   std::vector<unsigned char> expanded(target_width*target_height);unsigned cw=target_width,ch=target_height;
   cw=std::min(cw,ch*4/3);ch=std::min(ch,cw*3/4);unsigned ox=(target_width-cw)/2,oy=(target_height-ch)/2;
   for(unsigned y=0;y<ch;y++)for(unsigned x=0;x<cw;x++)expanded[(y+oy)*target_width+x+ox]=fallback[(y*240/ch)*320+x*320/cw];
@@ -247,12 +255,12 @@ extern "C" bool modern_draw(void){try{
  }else{
   Uniform u{{f.camera.view[0]/4096.f,float(f.camera.view[1]),f.camera.view[2]/4096.f,float(f.camera.height)},
    {float(sin(f.camera.view[4]*6.283185307179586/4096)),float(cos(f.camera.view[4]*6.283185307179586/4096)),4,32768},
-   {float(f.camera.center_x),float(f.camera.center_y),float(f.camera.focal),1},{float(target_width),float(target_height),0,0}};
+   {float(f.camera.center_x),float(f.camera.center_y),float(f.camera.focal),f.camera_space?2.f:1.f},{float(target_width),float(target_height),0,0}};
   bool interpolated=false;display_alpha=1;
   // TEMPORARY conservative camera continuity policy. Epoch observations cover
   // known cuts; bounded deltas additionally reject teleports. This is not a
   // universal cut proof. Sampled actor identities always snap (scene.md).
-  if(window&&previous&&previous->epoch==current->epoch&&previous->tick+1==current->tick){
+  if(!f.camera_space&&window&&previous&&previous->epoch==current->epoch&&previous->tick+1==current->tick){
    unsigned n=0;auto continuity=section<SceneEpoch>(current,SCENE_EPOCH,&n);auto old=section<SceneEffectiveCamera>(previous,SCENE_EFFECTIVE_CAMERA);
    if(n&&continuity->continuity&&old&&(old->flags&3)==3&&old->active_layer==f.camera.active_layer&&old->focal==f.camera.focal&&old->center_x==f.camera.center_x&&old->center_y==f.camera.center_y){
     float da=float((f.camera.view[4]-old->view[4]+2048)&4095)-2048;
@@ -269,21 +277,35 @@ extern "C" bool modern_draw(void){try{
   SDL_GPUViewport viewport{0,0,float(target_width),float(target_height),0,1};
   if(!wide){viewport.w=std::min(viewport.w,viewport.h*4/3);viewport.h=std::min(viewport.h,viewport.w*3/4);viewport.x=(target_width-viewport.w)/2;viewport.y=(target_height-viewport.h)/2;}
   u.viewport[0]=viewport.w;u.viewport[1]=viewport.h;
-  bool first=true;size_t bi=0;
+  bool first=true,order_ready=false;size_t bi=0;
   do{
+   int family=bi<f.batches.size()?f.batches[bi].pass:1;
+   if(f.native_composition&&family==2&&!order_ready){
+    // Keep geometric terrain Z untouched. A separate alpha-tested mask joins
+    // 2DF20's authored OT displacement to 03F60/03BD0's scalar actor order.
+    // Equal buckets admit actors: terrain was prepended after actor emission.
+    SDL_GPUColorTargetInfo ci{};ci.texture=canvas;ci.load_op=SDL_GPU_LOADOP_LOAD;ci.store_op=SDL_GPU_STOREOP_STORE;
+    SDL_GPUDepthStencilTargetInfo di{};di.texture=order_depth;di.clear_depth=1;di.load_op=SDL_GPU_LOADOP_CLEAR;di.store_op=SDL_GPU_STOREOP_STORE;di.stencil_load_op=SDL_GPU_LOADOP_DONT_CARE;di.stencil_store_op=SDL_GPU_STOREOP_DONT_CARE;
+    auto pass=SDL_BeginGPURenderPass(cmd,&ci,1,&di);check(pass,"native composition mask");SDL_SetGPUViewport(pass,&viewport);
+    u.viewport[2]=1;SDL_PushGPUVertexUniformData(cmd,0,&u,sizeof(u));SDL_GPUBufferBinding bind{vertices,0};SDL_BindGPUVertexBuffers(pass,0,&bind,1);
+    SDL_GPUTexture *ts[]={atlas,tables,destination};SDL_BindGPUFragmentStorageTextures(pass,0,ts,3);SDL_BindGPUGraphicsPipeline(pass,order_mask_pipeline);
+    for(auto b:f.batches)if(b.pass==1)SDL_DrawGPUPrimitives(pass,b.count,1,b.first,0);
+    SDL_EndGPURenderPass(pass);order_ready=true;
+   }
+   u.viewport[2]=f.native_composition&&family==2?1.f:0.f;
    bool blended=bi<f.batches.size()&&f.batches[bi].blended;
    if(blended){copy=SDL_BeginGPUCopyPass(cmd);SDL_GPUTextureLocation a{canvas,0,0,0,0,0},b{destination,0,0,0,0,0};SDL_CopyGPUTextureToTexture(copy,&a,&b,target_width,target_height,1,false);SDL_EndGPUCopyPass(copy);}
-   SDL_GPUColorTargetInfo ci{};ci.texture=canvas;ci.load_op=first?SDL_GPU_LOADOP_CLEAR:SDL_GPU_LOADOP_LOAD;ci.store_op=SDL_GPU_STOREOP_STORE;ci.clear_color={0,0,0,0};
-   SDL_GPUDepthStencilTargetInfo di{};di.texture=depth_texture;di.clear_depth=1;di.load_op=first?SDL_GPU_LOADOP_CLEAR:SDL_GPU_LOADOP_LOAD;di.store_op=SDL_GPU_STOREOP_STORE;di.stencil_load_op=SDL_GPU_LOADOP_DONT_CARE;di.stencil_store_op=SDL_GPU_STOREOP_DONT_CARE;
+   SDL_GPUColorTargetInfo ci{};ci.texture=canvas;ci.load_op=first&&f.clear_canvas?SDL_GPU_LOADOP_CLEAR:SDL_GPU_LOADOP_LOAD;ci.store_op=SDL_GPU_STOREOP_STORE;ci.clear_color={float(f.clear_index),0,0,0};
+   SDL_GPUDepthStencilTargetInfo di{};di.texture=f.native_composition&&family==2?order_depth:depth_texture;di.clear_depth=1;di.load_op=first?SDL_GPU_LOADOP_CLEAR:SDL_GPU_LOADOP_LOAD;di.store_op=SDL_GPU_STOREOP_STORE;di.stencil_load_op=SDL_GPU_LOADOP_DONT_CARE;di.stencil_store_op=SDL_GPU_STOREOP_DONT_CARE;
    auto pass=SDL_BeginGPURenderPass(cmd,&ci,1,&di);check(pass,"indexed pass");SDL_SetGPUViewport(pass,&viewport);SDL_PushGPUVertexUniformData(cmd,0,&u,sizeof(u));SDL_GPUBufferBinding bind{vertices,0};SDL_BindGPUVertexBuffers(pass,0,&bind,1);SDL_GPUTexture *ts[]={atlas,tables,destination};SDL_BindGPUFragmentStorageTextures(pass,0,ts,3);
-   while(bi<f.batches.size()){auto b=f.batches[bi];if(b.blended!=blended)break;
+   while(bi<f.batches.size()){auto b=f.batches[bi];if(b.blended!=blended||(f.native_composition&&b.pass!=family))break;
     SDL_Rect clip{0,0,int(target_width),int(target_height)};
     if(b.clip[0]!=0||b.clip[1]!=0||b.clip[2]!=320||b.clip[3]!=240){
      float scale=viewport.h/240.f,xscale=scale,origin=viewport.x+(viewport.w-320*scale)/2;
      int x0=std::clamp(int(origin+b.clip[0]*xscale),0,int(target_width)),y0=std::clamp(int(viewport.y+b.clip[1]*scale),0,int(target_height));
      int x1=std::clamp(int(origin+(b.clip[0]+b.clip[2])*xscale),x0,int(target_width)),y1=std::clamp(int(viewport.y+(b.clip[1]+b.clip[3])*scale),y0,int(target_height));clip={x0,y0,x1-x0,y1-y0};
     }
-    SDL_SetGPUScissor(pass,&clip);SDL_BindGPUGraphicsPipeline(pass,pipelines[b.pass]);SDL_DrawGPUPrimitives(pass,b.count,1,b.first,0);bi++;if(blended)break;}
+    SDL_SetGPUScissor(pass,&clip);SDL_BindGPUGraphicsPipeline(pass,f.native_composition&&b.pass==2?order_actor_pipeline:pipelines[b.pass]);SDL_DrawGPUPrimitives(pass,b.count,1,b.first,0);bi++;if(blended)break;}
    SDL_EndGPURenderPass(pass);first=false;
   }while(bi<f.batches.size());
  }
@@ -318,7 +340,8 @@ extern "C" SDL_Surface *modern_readback(void){if(!device)return nullptr;auto cmd
 extern "C" void modern_close(void){
  scene_set_consumer(nullptr,nullptr);scene_free(previous);scene_free(current);scene_free(assets);previous=current=nullptr;assets=nullptr;
  if(!device)return;SDL_WaitForGPUIdle(device);for(auto p:pipelines)if(p)SDL_ReleaseGPUGraphicsPipeline(device,p);if(resolve)SDL_ReleaseGPUGraphicsPipeline(device,resolve);if(window_resolve)SDL_ReleaseGPUGraphicsPipeline(device,window_resolve);
- for(auto s:{vs,ps,resolve_vs,resolve_ps})if(s)SDL_ReleaseGPUShader(device,s);for(auto t:{canvas,destination,depth_texture,rgba,atlas,tables,palette})if(t)SDL_ReleaseGPUTexture(device,t);
+ for(auto p:{order_mask_pipeline,order_actor_pipeline})if(p)SDL_ReleaseGPUGraphicsPipeline(device,p);
+ for(auto s:{vs,ps,resolve_vs,resolve_ps})if(s)SDL_ReleaseGPUShader(device,s);for(auto t:{canvas,destination,depth_texture,order_depth,rgba,atlas,tables,palette})if(t)SDL_ReleaseGPUTexture(device,t);
  if(vertices)SDL_ReleaseGPUBuffer(device,vertices);if(upload)SDL_ReleaseGPUTransferBuffer(device,upload);if(download)SDL_ReleaseGPUTransferBuffer(device,download);if(window)SDL_ReleaseWindowFromGPUDevice(device,window);SDL_DestroyGPUDevice(device);device=nullptr;
  fprintf(stderr,"modern: completed snapshots=%llu presentations=%llu scene=%llu fallback=%llu refused=%llu camera_interpolations=%llu snaps=%llu\n",(unsigned long long)received,(unsigned long long)presented,(unsigned long long)scene_presented,(unsigned long long)fallback_presented,(unsigned long long)material_refusals,(unsigned long long)camera_interpolations,(unsigned long long)camera_snaps);
 }

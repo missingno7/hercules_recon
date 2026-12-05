@@ -24,8 +24,10 @@ static uint16_t u16(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
 static uint32_t u32(const void *p){uint32_t v;memcpy(&v,p,4);return v;}
 static int view(SceneProducerView *v)
 {
-    HMODULE m;SceneGetProducerView get;if(engine!=3)return 0;
-    m=GetModuleHandleA("hercules_eng3_diagnostic.dll");if(!m)return 0;
+    HMODULE m;SceneGetProducerView get;if(engine!=3 && engine!=1)return 0;
+    m=GetModuleHandleA(engine==1?"hercules_eng1_diagnostic.dll":"hercules_eng3_diagnostic.dll");
+    if(!m)m=GetModuleHandleA(engine==1?"eng1.dll":"eng3.dll"); /* verified source-module smoke loader */
+    if(!m)return 0;
     get=(SceneGetProducerView)GetProcAddress(m,"hercules_scene_producers_v1");
     return get && get(sizeof(*v),v) && v->version==1 && v->size==sizeof(*v);
 }
@@ -117,11 +119,11 @@ static int resource_rle(const ActorResource *r)
 static int staging_ready(const SceneProducerView *v)
 {
     typedef struct Cached {const void *p;uint32_t life,bytes,reads;int good;} Cached;
-    static Cached cache[10];uint32_t i;Life *l=span(v->staging,32768);
+    static Cached cache[81];uint32_t i;Life *l=span(v->staging,32768);
     if(!l || !l->observed || l->owner!=(uintptr_t)v->staging_owner)return 0;
-    /* ENG3 1A330 clears this whole owner after allocation, before any of its
-     * upload consumers. Later writes are the checked RLE producer above. */
-    if(v->resource_count>10)return 0;
+    /* ENG3 1A330 / ENG1 1F0F0 clear this whole owner after allocation,
+     * before its upload consumers. Later writes use the checked RLE stream. */
+    if(v->resource_count>(engine==1?81u:10u))return 0;
     for(i=0;i<v->resource_count;i++){
         const ActorResource *r=&v->resources[i];Life *resource;Cached *c=&cache[i];
         if(!r->references)continue;resource=span(r->references,1);if(!resource)return 0;

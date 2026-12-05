@@ -3,6 +3,7 @@
  * Canonical range/status/camera state is never modified. */
 #include "scene_mesh.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <stdexcept>
 namespace modern {
@@ -33,6 +34,148 @@ static Matrix rotation(double x,double y,double z){
         {float(c2*s0),float(s2*s0),float(-c0)},
         {float(c2*t2-c1*s2),float(s2*t2+c2*c1),float(s1*s0)}}};
 }
+// Original 2E3B0 cell-origin scalar, distinct from continuous GPU surface Z.
+// BB00 cosine coefficients, scale8192, low32 arithmetic, WORD MAC and quarterZ.
+static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16_t> trig){
+    auto add32=[](int a,int b){return int32_t(uint32_t(a)+uint32_t(b));};
+    auto mul32=[](int a,int b){return int32_t(uint32_t(a)*uint32_t(b));};
+    auto C=[&](int a){return int(trig[a&4095]);};auto S=[&](int a){return C(a-1024);};
+    int theta=s.transform[4],turn=-int((c.angles&4095)+theta),yaw=turn-((turn|s.transform[3])?1:0);
+    int dx=int32_t(uint32_t(c.section_x)-uint32_t(s.transform[0]))>>6,dz=int32_t(uint32_t(c.section_z)-uint32_t(s.transform[2]))>>6;
+    int tz=2*(s.camera_z_base-s.camera_z+(add32(mul32(dz,C(theta)),mul32(dx,S(theta)))>>18));
+    int r20=int16_t(-2*S(yaw)),r21=int16_t(2*int16_t(S(s.transform[3])*C(yaw)>>12)),r22=int16_t(2*int16_t(C(yaw)*C(s.transform[3])>>12));
+    int row=int16_t(64*(c.row-int(c.row_variant&16383))+((turn|s.transform[3])?32:0));
+    int column=int16_t(64*c.column-s.transform[1]),height=int16_t(c.height-s.camera_z_base);
+    int z=int16_t((add32(add32(mul32(r20,row),mul32(r21,column)),mul32(r22,height))>>12)+tz);
+    return std::max(1,z)>>2;
+}
+static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
+    Frame f;f.camera_space=true;f.native_composition=true;
+    auto clear=section<std::array<uint32_t,2>>(tick,SCENE_ENG1_CLEAR);if(clear.n){f.clear_canvas=clear[0][0]!=0;f.clear_index=clear[0][1];}
+    auto states=section<SceneEng1State>(tick,SCENE_ENG1_STATE);if(states.n!=1)throw std::runtime_error("ENG1 scene state missing");auto s=states[0];
+    f.camera.center_x=s.center_x;f.camera.center_y=s.center_y;f.camera.focal=s.focal;
+    auto fx=section<SceneEffects>(tick,SCENE_EFFECTS);if(fx.n&&(fx[0].flags&1))f.final_shade=fx[0].shade_level;
+    if(s.hidden)return f;
+    auto backdrop=section<SceneEng1Backdrop>(tick,SCENE_ENG1_BACKDROP);auto grid=section<uint16_t>(tick,SCENE_ENG1_TILE_WORDS);
+    if(backdrop.n){
+        auto b=backdrop[0];if(b.width<=0||b.height<=0||uint64_t(b.width)*b.height!=grid.n)throw std::runtime_error("ENG1 backdrop grid");
+        int xt=b.scroll_x>>4,yt=b.scroll_y>>4,xf=b.scroll_x&15,yf=b.scroll_y&15;
+        auto word=[&](int row,int column){int x=(xt+column)%b.width;if(x<0)x+=b.width;return grid[row*b.width+x];};
+        std::vector<std::pair<int,int>> spans{{0,21}};if(wide){spans.insert(spans.begin(),{-4,0});spans.push_back({21,25});}
+        uint32_t seq=0;std::vector<std::pair<SceneOverlayItem,int>> tiles;
+        for(int y=0;y<17;y++){int row=yt+y;if(row<0||row>=b.height)continue;
+            for(auto span:spans)for(int col=span.first;col<span.second;){
+                uint16_t w=word(row,col);int start=col,run=16;col++;
+                while(col<span.second&&int16_t(int16_t(w)+run)==int16_t(word(row,col))){run+=16;col++;}
+                int kind=w&3,layer=(w>>8)&1,u=w&248,v=(w>>8)&248;
+                SceneOverlayItem item{};item.kind=SCENE_UI_BACKDROP;item.order=seq++;item.ot_slot=layer;item.flags=5;
+                item.xywh[0]=start*16-xf;item.xywh[1]=y*16-yf;item.xywh[2]=run;item.xywh[3]=16;item.color=b.color;
+                item.material.tpage=uint16_t(layer?0x9e:0x9c);item.material.clut=b.clut;
+                int u1=u+(run>>(kind&1))-1,v1=v-((kind&2)?8:0)+15;
+                if(kind==0){u1=u+run-1;v1=v+15;}
+                item.material.uv[0]=uint8_t(u)|(uint16_t(uint8_t(v))<<8);item.material.uv[1]=uint8_t(u1)|(uint16_t(uint8_t(v))<<8);
+                item.material.uv[2]=uint8_t(u)|(uint16_t(uint8_t(v1))<<8);item.material.uv[3]=uint8_t(u1)|(uint16_t(uint8_t(v1))<<8);
+                tiles.push_back({item,layer});
+            }
+        }
+        std::stable_sort(tiles.begin(),tiles.end(),[](auto&a,auto&b){if(a.second!=b.second)return a.second<b.second;return a.first.order>b.first.order;});
+        for(auto pair:tiles){auto o=pair.first;float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]);Vec q[]={{x,y,0},{x+w,y,0},{x,y+16,0},{x+w,y+16,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+    }
+    auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
+    auto faces=section<SceneMeshFace>(assets,SCENE_FACES);auto mats=section<SceneMaterial>(assets,SCENE_MATERIALS);
+    auto cells=section<SceneEng1Cell>(tick,SCENE_ENG1_CELLS);auto trig=section<int16_t>(assets,SCENE_SINE);
+    if(wide){auto resident=section<SceneEng1Cell>(tick,SCENE_ENG1_RESIDENT_CELLS);if(resident.n)cells=resident;}
+    if(trig.n!=4096)throw std::runtime_error("ENG1 camera trig missing");
+    auto C=[&](int angle){return trig[angle&4095]/4096.f;};auto S=[&](int angle){return C(angle-1024);};
+    // BB00, with roll zero and the engine's cosine lookup. Native prep0
+    // stores a transformed cell origin as translation; prep1 adds it before
+    // transform. Their continuous 3D factoring adds that origin exactly once.
+    auto matrix=[&](int pitch,int yaw){float sp=C(pitch),cp=S(pitch),sy=C(yaw),cy=S(yaw);
+        return Matrix{{{sy,cy*cp,cy*sp},{0,sp,-cp},{-cy,cp*sy,sy*sp}}};};
+    for(uint32_t ci=0;ci<cells.n;ci++){
+        auto c=cells[ci];unsigned id=(c.packed>>1)&1023;if(!id||id>meshes.n)continue;
+        // Cylindrical variants and selector1 need their own proven factoring;
+        // no straight substitute is admitted for those surfaces.
+        if(c.row_variant>>14)continue;
+        auto m=meshes[id-1];int theta=s.transform[4],turn=-int((c.angles&4095)+theta);
+        auto r=matrix(s.transform[3],turn-((turn|s.transform[3])?1:0));
+        float dx=(c.section_x-double(s.transform[0]))/4096.f,dz=(c.section_z-double(s.transform[2]))/4096.f;
+        Vec t{2*(dx*C(theta)-dz*S(theta)),0,2*(s.camera_z_base-s.camera_z+dz*C(theta)+dx*S(theta))};
+        Vec origin{float(64*(c.row-int(c.row_variant&16383))),float(64*c.column-s.transform[1]),float(c.height-s.camera_z_base)};
+        std::vector<Vec> p;bool winding=(c.packed&1)!=0;
+        for(uint32_t i=0;i<m.point_count;i++){
+            auto w=points[m.first_point+i];Vec v{winding?s8(w):64-s8(w),s16(w>>8),s8(w>>24)};
+            p.push_back(add(mul(r(add(v,origin)),2),t));
+        }
+        if(wide){
+            // Private homogeneous frustum test, only over retained points.
+            // No canonical row/column stops, activation or resources are changed.
+            bool left=true,right=true,top=true,bottom=true,near=true;
+            for(auto q:p){left&=s.focal*q.x+(s.center_x+54.f)*q.z<0;right&=s.focal*q.x+(s.center_x-374.f)*q.z>0;
+                top&=s.focal*q.y+s.center_y*q.z<0;bottom&=s.focal*q.y+(s.center_y-240.f)*q.z>0;near&=q.z<4;}
+            if(left||right||top||bottom||near)continue;
+        }
+        int native_depth=eng1_cell_depth(s,c,trig);
+        for(uint32_t i=0;i<m.face_count;i++){
+            auto face=faces[m.first_face+i];Vec q[4];float z=0;for(int k=0;k<4;k++){q[k]=p.at(face.vertex[k]);z+=q[k].z*.25f;}
+            auto mat=mats[face.material];
+            // E680 needs the producer's flat/per-vertex colour, which is not
+            // in the initial ENG1 catalog. Opaque D420 ignores that colour.
+            if(mat.flags&1)continue;
+            int fog=std::clamp((int(z/4)-64)>>std::min(s.fog_shift,30),0,s.fog_limit);
+            int row=clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6))));
+            quad(f,q,mat,row,0,128,(mat.flags&1)?2:1);f.batches.back().depth=z;
+            int bucket=0x4ff-native_depth-int(face.material_word>>24);f.batches.back().native_bucket=bucket;
+            for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
+        }
+    }
+    auto actors=section<SceneActor>(tick,SCENE_ACTORS);auto parts=section<SceneSpritePart>(tick,SCENE_SPRITE_PARTS);
+    auto info=section<SceneActorRenderInfo>(tick,SCENE_ACTOR_RENDER_INFO);
+    for(uint32_t i=0;i<actors.n&&i<info.n;i++){
+        auto a=actors[i];auto ri=info[i];if(a.render_mode!=0||!(ri.status&2)||ri.native_depth<=0||(a.render_flags&0x40000000u))continue;
+        // 03F60 is a depth-scaled screen-facing assembly. These are retained
+        // completed-draw anchors, lifted to camera XYZ; no packet XY is read.
+        float z=ri.native_depth*4.f,cx=(ri.screen[0]-s.center_x)*z/s.focal,cy=(ri.screen[1]-s.center_y)*z/s.focal;
+        float sx=(a.scale[0]*(s.focal>>1)/ri.native_depth)/256.f;
+        float sy=((a.render_flags&128?a.scale[1]:a.scale[0])*(s.focal>>1)/ri.native_depth)/256.f;
+        // Rotated/paired/group submissions are not reconstructible from this
+        // endpoint assembly alone. Keep them out of the ordinary route.
+        if(a.rotation[2]||(a.render_flags&0x26800000u)||((a.render_flags&0x8000000u)&&a.next_frame))continue;
+        for(uint32_t pi=0;pi<a.part_count;pi++){
+            auto p=parts[a.first_part+pi];if(p.material.flags&1)continue; // 311A0 effective colour not yet in ENG1 snapshots.
+            float x[2]={float(p.left),float(p.right)},y[2]={float(p.top),float(p.bottom)};Vec q[4];
+            for(int k=0;k<4;k++)q[k]={cx+x[k&1]*sx*z/s.focal,cy+y[k>>1]*sy*z/s.focal,z};
+            quad(f,q,p.material,clut(p.material.clut),0,ri.shade_scale,2);f.batches.back().depth=z;
+            auto &b=f.batches.back();b.native_bucket=0x4bf-ri.native_depth;b.native_sequence=(uint64_t(i)<<32)|pi;
+            for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++)f.vertices[j].bias=float(b.native_bucket);
+        }
+    }
+    auto submissions=section<SceneSubmission>(tick,SCENE_SUBMISSIONS);auto submitted_parts=section<SceneSpritePart>(tick,SCENE_SUBMISSION_PARTS);
+    for(uint32_t si=0;si<submissions.n;si++){
+        auto d=submissions[si];if((d.flags&5)!=5||d.owner_actor>=actors.n||d.native_depth<=0)continue;
+        for(uint32_t pi=0;pi<d.part_count;pi++){
+            auto p=submitted_parts[d.first_part+pi];Vec q[4];
+            for(int k=0;k<4;k++){
+                float x=float(k&1?p.right:p.left),y=float(k&2?p.bottom:p.top);
+                q[k]={d.translation[0]+(d.rotation_q12[0]*x+d.rotation_q12[1]*y)/4096.f,
+                    d.translation[1]+(d.rotation_q12[3]*x+d.rotation_q12[4]*y)/4096.f,
+                    d.translation[2]+(d.rotation_q12[6]*x+d.rotation_q12[7]*y)/4096.f};
+            }
+            quad(f,q,p.material,clut(p.material.clut),0,d.color&255,2);
+            auto &b=f.batches.back();b.native_bucket=0x4bf-d.native_depth;
+            b.native_sequence=(uint64_t(d.owner_actor)<<32)|(uint64_t(d.order)<<8)|pi;
+            std::copy(d.clip,d.clip+4,b.clip);
+            for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++)f.vertices[j].bias=float(b.native_bucket);
+        }
+    }
+    auto overlays=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);std::vector<SceneOverlayItem> hud;
+    for(unsigned i=0;i<overlays.n;i++)if(overlays[i].kind==SCENE_UI_HUD&&(overlays[i].flags&5)==5)hud.push_back(overlays[i]);
+    std::stable_sort(hud.begin(),hud.end(),[](auto&a,auto&b){return a.order<b.order;});
+    for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
+        quad(f,q,o.material,clut(o.material.clut),o.anchor==2?2:1,o.color&255,3);std::copy(o.clip,o.clip+4,f.batches.back().clip);}
+    std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2){if(a.native_bucket!=b.native_bucket)return a.native_bucket<b.native_bucket;return a.native_sequence>b.native_sequence;}return false;});
+    return f;
+}
 static Vec anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,double &angle){
     auto l=layers[a.layer];float x=a.position[0]/65536.f,y=a.position[1]/65536.f,z=a.position[2]/65536.f;
     int row=std::clamp(int(floor(x/128)),0,int(l.track_count)-1);auto c=tracks[l.first_track+row];angle=-c.angle08*tau/4096;
@@ -62,6 +205,7 @@ static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Rece
     return add(eye,mul(d,tbest));
 }
 Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
+    if(tick->engine==1)return compose_eng1(assets,tick,wide);
     Frame f;auto cameras=section<SceneCamera>(tick,SCENE_CAMERA);if(!cameras.n)return f;f.camera=cameras[0];
     auto effective=section<SceneEffectiveCamera>(tick,SCENE_EFFECTIVE_CAMERA);
     if(effective.n&&(effective[0].flags&3)==3){auto e=effective[0];std::copy(e.view,e.view+9,f.camera.view);f.camera.height=e.height;f.camera.active_layer=e.active_layer;f.camera.center_x=e.center_x;f.camera.center_y=e.center_y;f.camera.focal=e.focal;}

@@ -1,0 +1,28 @@
+/* Private const views of existing ENG1 owners. No engine callbacks in a view. */
+#ifndef HERCULES_SCENE_ENG1_VIEW_H
+#define HERCULES_SCENE_ENG1_VIEW_H
+#include "scene.h"
+#include "../../src/shared/resource_record.h"
+enum { SCENE_ENG1_ACCESS_VERSION=2 };
+typedef struct SceneEng1View {
+    uint32_t version, size;
+    const unsigned char *root, *meshes, *uvs, *cell_info, *sections;
+    uint32_t mesh_count;
+    const uint32_t *rows[16];
+    int16_t row_counts[16], row_starts[16], heights[16], bounds[16][3];
+    SceneEng1State state;
+    const int16_t *trig;
+    const unsigned char *pools[3];
+    uint32_t limits[3], strides[3];
+    const ActorResource *resources;
+    const uint16_t *sprite_cells;
+    const signed char *cell_order;
+    ScenePaletteCache palette_cache;
+    const unsigned char *tilemap,*frame,*primitive;
+    SceneEng1Backdrop backdrop;
+    const void *floor_matrix;
+    uint32_t unsafe_submissions;
+} SceneEng1View;
+typedef int (__cdecl *SceneGetEng1View)(uint32_t, SceneEng1View *);
+typedef char scene_eng1_record_layout[sizeof(SceneEng1State)==76 && sizeof(SceneEng1Cell)==48?1:-1];
+#endif

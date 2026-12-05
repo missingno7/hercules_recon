@@ -4,6 +4,10 @@ function(hercules_scene_engine target)
     target_sources(${target} PRIVATE "${HERCULES_ROOT}/port/scene/eng3_access.c")
 endfunction()
 
+function(hercules_scene_eng1 target)
+    target_sources(${target} PRIVATE "${HERCULES_ROOT}/port/scene/eng1_access.c")
+endfunction()
+
 function(hercules_scene_probe target)
     # The existing completed-dispatch hooks are in port/title_host.c. Generate
     # a port-only view adding L2 calls beside L1; never edit a matched unit.
@@ -19,7 +23,8 @@ function(hercules_scene_probe target)
     target_sources(${target} PRIVATE "${view}"
         "${HERCULES_ROOT}/port/scene/scene.c" "${HERCULES_ROOT}/port/scene/extract.c"
         "${HERCULES_ROOT}/port/scene/capture.c" "${HERCULES_ROOT}/port/scene/dump.c"
-        "${HERCULES_ROOT}/port/scene/observe.c" "${HERCULES_ROOT}/port/scene/producer.c")
+        "${HERCULES_ROOT}/port/scene/observe.c" "${HERCULES_ROOT}/port/scene/producer.c"
+        "${HERCULES_ROOT}/port/scene/eng1_extract.c")
     set(cpu_view "${CMAKE_CURRENT_BINARY_DIR}/scene/cpu_video.c")
     add_custom_command(OUTPUT "${cpu_view}"
         COMMAND Python3::Interpreter -B "${HERCULES_ROOT}/port/scene/host_view.py"

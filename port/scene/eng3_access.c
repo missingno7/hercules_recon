@@ -13,7 +13,7 @@ extern void *g_eng3_ranges_4078c;
 extern unsigned char *g_eng3_actor_42540, *g_eng3_middle_actor_pool, *g_alternate_actor_pool;
 extern unsigned short g_normal_limit_primary, g_eng3_middle_limit_primary, g_alternate_limit_primary;
 /* Alias already proved by e3up/267; link directly to the real storage owner. */
-extern uint16_t g_actor_link_rows[256][6];
+extern uint16_t g_eng3_sprite_cells_42560[256][6];
 extern signed char g_eng3_cell_order_39ac0[];
 extern uint32_t g_eng3_colors_41460[512];
 extern HudCells g_eng3_hud_40110;
@@ -50,7 +50,7 @@ static int __cdecl read_eng3(SceneEngineView *v)
     /* 1AF10 sets shape_table=p+shapes-1. Do not truncate to shape_count_188
      * (that byte is the different map-object count). */
     v->mesh_count=(uint32_t)(m->shape_table_54-(unsigned long *)m->shapes_5c)+1;
-    v->sprite_cells=&g_actor_link_rows[0][0]; v->cell_order=g_eng3_cell_order_39ac0;
+    v->sprite_cells=&g_eng3_sprite_cells_42560[0][0]; v->cell_order=g_eng3_cell_order_39ac0;
     v->colors=g_eng3_colors_41460; v->sine=(const int16_t *)g_engine_interface.data_014;
     v->hud=&g_eng3_hud_40110;
     v->follow[0]=g_eng3_camera_x_405e0; v->follow[1]=g_eng3_camera_y_405e4; v->follow[2]=g_eng3_camera_z_405e8;

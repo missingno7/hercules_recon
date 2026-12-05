@@ -1,10 +1,12 @@
 # Optional live modern backend
 
-ENG3 uses producer-proven texture ranges from SceneSnapshot section54. The
+ENG1 and ENG3 use producer-proven texture ranges from SceneSnapshot section54. The
 renderer checks each draw's conservative wrapped UV rectangle and omits only
 draws that could sample UNKNOWN bytes. Valid draws continue; ENG3 no longer
 falls back to a complete classic frame because one material is unavailable.
-TITLE/ENG1 retain their explicit indexed-image presenter until they have L2.
+TITLE retains its indexed-image presenter. ENG1 source probes now consume an
+engine1 L2 scene for Training/password1; see [the ENG1 boundary](../scene/eng1b.md)
+for native composition, backdrop/HUD, submitted floor silhouettes and omissions.
 
 This probe-only SDL3 GPU backend consumes `port/scene/SceneSnapshot`, separately
 from the classic renderer seam. Classic stays the default. The ordinary release
@@ -33,13 +35,13 @@ Navigate the normal TITLE menu/password UI and play with the existing configured
 keyboard controls. Alt+Enter toggles desktop fullscreen. The window is resizable;
 the GPU target follows actual swapchain pixels. Add `--modern-aspect 16:9` for
 private horizontal widening, or `--modern-size 1920x1080` to choose initial client
-size. Default modern framing is 4:3 with black bars. TITLE and ENG1 currently use
-their completed indexed classic image through a GPU palette pass, always at 4:3;
-they do not overlay or supply geometry to an ENG3 modern scene.
+size. Default modern framing is 4:3 with black bars. TITLE uses its completed
+indexed classic image through a GPU palette pass at 4:3. ENG1 and ENG3 draw
+their own scene snapshots; no classic world image is composited into a scene.
 
 The host scheduler remains the original 33-ms accumulator/catch-up scheduler.
 One owned scene copy is retained per completed tick. Display frames use the
-SDL swapchain's VSYNC cadence independently of the scheduler. Camera sampling
+SDL swapchain's VSYNC cadence independently of the scheduler. ENG3 camera sampling
 interpolates the last two effective views with one tick of latency. It snaps on
 epoch/focus/layer/resource/wrap observations, discontinuous focal state, gaps,
 nonzero pitch, >=128-unit displacement or >=256/4096-turn change. This is a
@@ -60,7 +62,9 @@ them back to world coordinates once, then projects them on the GPU. It preserves
 the source planar texture mask, clip and indexed blend, with depth read and no
 depth write. Shadow receiver bias is a small presentation correction, not a
 simulation pose write. Sources: `src/title/u02b70.c`, `src/eng3/render_unit_22f00.cpp`,
-`src/eng3/matrix_initializers_394b8.c`; ordering rules O13-O20/O22.
+`src/eng3/matrix_initializers_394b8.c`; ordering rules O13-O20/O22. These world
+factoring/receiver policies are ENG3-specific. ENG1 retains camera XYZ and uses
+native OT keys for actor/terrain composition, with no receiver correction.
 
 The colour target remains an integer palette index at native resolution. Source
 index zero discards before depth writes; CLUT/shade lookup then precedes the

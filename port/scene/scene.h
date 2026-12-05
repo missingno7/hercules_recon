@@ -24,7 +24,9 @@ enum SceneSectionKind {
     SCENE_MORPH_POINTS, SCENE_OBJECT_INSTANCES, SCENE_PREMOVE_ACTORS, SCENE_PREMOVE_POSES,
     SCENE_ACTOR_RENDER_INFO, SCENE_PREMOVE_PARTS, SCENE_SPRITE_ORIGINS, SCENE_BACKDROP_STATE,
     SCENE_PALETTE_CACHE, SCENE_PREMOVE_RENDER_INFO, SCENE_SPRITE_PROJECTION,
-    SCENE_TEXTURE_VALIDITY
+    SCENE_TEXTURE_VALIDITY,
+    SCENE_ENG1_STATE, SCENE_ENG1_CELLS, SCENE_ENG1_BACKDROP, SCENE_ENG1_TILE_WORDS, SCENE_ENG1_CLEAR,
+    SCENE_ENG1_RESIDENT_CELLS, SCENE_ENG1_RETAINED_ROWS
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -50,6 +52,29 @@ typedef SceneSnapshot SceneAssets;
 typedef struct SceneMesh {
     uint32_t id, first_point, point_count, first_face, face_count;
 } SceneMesh;
+
+/* ENG1 keeps a different coordinate system from ENG3. Packed mesh points are
+ * s8 X, s16 Y, s8 Z. Cells below are decoded retained rows, never packets.
+ * transform is the effective 2F840 state; [5] has no assigned interpretation. */
+typedef struct SceneEng1State {
+    int32_t transform[8], camera_z, camera_z_base;
+    int32_t center_x, center_y, focal, mode, width, group_count, hidden;
+    int32_t fog_shift, fog_limit;
+} SceneEng1State;
+typedef struct SceneEng1Cell {
+    int32_t row, column, layer, height;
+    uint32_t packed, section_index, flags;
+    int32_t section_x, section_z;
+    uint32_t angles, reference, row_variant;
+} SceneEng1Cell;
+typedef struct SceneEng1Backdrop {
+    int32_t scroll_x,scroll_y,width,height;
+    uint32_t kind,color; /* 1:42320, 2:2FA0. A decoded periodic 16-pixel grid. */
+    uint16_t clut,pad;
+} SceneEng1Backdrop;
+typedef struct SceneEng1RetainedRow {
+    int32_t layer,first,count,width,classic_first,classic_last,height;
+} SceneEng1RetainedRow;
 typedef struct SceneMeshFace {
     uint32_t topology, material_word, material;
     uint8_t vertex[4];
@@ -84,7 +109,8 @@ typedef struct SceneRange { int32_t tick, first, end; } SceneRange;
 typedef struct SceneActor {
     uint32_t pool, slot, generation, flags; /* Identity = epoch,pool,slot,generation */
     uint32_t kind, resource, frame, next_frame, layer, render_mode, render_flags;
-    int32_t position[3]; /* Engine track coordinates, 16.16; not world XYZ. */
+    int32_t position[3]; /* Native 16.16: ENG3 track / ENG1 grid, not world XYZ.
+                         * The layer field is an ENG1 profile when engine==1. */
     int16_t rotation[4];
     int32_t reserved_translation[3]; /* Zero: +0x78 in a pooled actor can hold pointers. */
     uint16_t scale[3], cache_cell, palette_override, palette_loaded, clut_slot, pad;

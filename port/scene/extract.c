@@ -218,10 +218,10 @@ void scene_world_pose(const SceneEngineView *v,const SceneActor *a,SceneActorPos
     }
     pose->world[0]=(float)x;pose->world[1]=a->position[1]/65536.0f;pose->world[2]=(float)z;pose->flags=1;
 }
-static void sprite_parts(const SceneEngineView *v,SceneActor *a,uint32_t actor,Array *parts,int16_t y_offset,Array *origins,uint32_t owner_kind)
+static void sprite_parts(const SceneEngineView *v,SceneActor *a,uint32_t actor,Array *parts,int16_t y_offset,Array *origins,uint32_t owner_kind,uint32_t resource_limit)
 {
     const ActorResource *r;const unsigned char *file,*base,*s,*end;uint32_t descriptor,count,k,cell,code;int originx,originy;
-    if(a->resource>=10 || a->render_mode==4 || a->render_mode==7)return;
+    if(a->resource>=resource_limit || a->render_mode==4 || a->render_mode==7)return;
     r=&v->resources[a->resource];if(!r->references || a->frame>r->entry_count || !a->frame)return;
     file=(const unsigned char *)r->references+4*(r->entry_count+1);base=file+4;end=file+r->file_length;
     require(file,r->file_length);if(r->file_length<8+4*a->frame)return;
@@ -259,6 +259,34 @@ static void sprite_parts(const SceneEngineView *v,SceneActor *a,uint32_t actor,A
         p.cache_cell=cell;p.header=code;push(parts,&p,1);a->part_count++;
         code=*s++;if(!(code&128))cell=v->sprite_cells[row*6+2+t];
     }
+}
+/* Ordinary ENG1 assemblies share the retained ANIMPSX layout, not ENG3's
+ * track/pose semantics. The extra ENG1 ground-plane pass is not resolved here. */
+void scene_eng1_parts(const SceneEng1View *e,SceneActor *a,uint32_t actor,SceneSpritePart **out,uint32_t *count)
+{
+    SceneEngineView v;Array parts={*out,*count,sizeof(SceneSpritePart)};uint32_t i;
+    if(a->render_mode!=0)return;
+    memset(&v,0,sizeof(v));v.resources=e->resources;v.sprite_cells=e->sprite_cells;v.cell_order=e->cell_order;v.palette_cache=e->palette_cache;
+    sprite_parts(&v,a,actor,&parts,0,NULL,0,81);
+    for(i=*count;i<parts.n;i++){SceneSpritePart *p=(SceneSpritePart *)parts.p+i;p->draw_paths=1;memset(&p->secondary_material,0,sizeof(p->secondary_material));p->secondary_y_offset=0;}
+    *out=parts.p;*count=parts.n;
+}
+void scene_eng1_draw_parts(const SceneEng1View *e,SceneActor *a,uint32_t actor,SceneSpritePart **out,uint32_t *count,int16_t y_offset,uint32_t path)
+{
+    SceneEngineView v;Array parts={*out,*count,sizeof(SceneSpritePart)};uint32_t i;
+    if(path!=2 && a->render_mode!=5)return;
+    memset(&v,0,sizeof(v));v.resources=e->resources;v.sprite_cells=e->sprite_cells;v.cell_order=e->cell_order;v.palette_cache=e->palette_cache;
+    sprite_parts(&v,a,actor,&parts,path==2?0:y_offset,NULL,0,81);
+    for(i=*count;i<parts.n;i++){
+        SceneSpritePart *p=(SceneSpritePart *)parts.p+i;p->draw_paths=path==2?2:1;
+        /* Original ENG1 30985/30C49 read row+2 (72882), independently
+         * verified against the oracle. Source30790/30A20's +0 is a separate
+         * canonical bug, reported to sh1; never copy its wrong page here. */
+        p->material.tpage=e->sprite_cells[(p->cache_cell>>4)*6+1]|(path==2?0:(a->render_flags&3)<<5);
+        if(path==2)p->material.flags=1;
+        memset(&p->secondary_material,0,sizeof(p->secondary_material));p->secondary_y_offset=0;
+    }
+    *out=parts.p;*count=parts.n;
 }
 static int32_t morph_component(int32_t a,int32_t b,uint32_t t)
 {
@@ -318,7 +346,7 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
                 info.simulation_flags=u32(p+0x50);info.status=p[0x1f];info.shade_scale=u16(p+0x4a);info.shade_weight=p[0x24];push(&render_info,&info,1);}
             scene_world_pose(v,&a,&pose);pose.actor=actors.n;push(&poses,&pose,1);
             if(!a.resource && a.frame<=(uint8_t)v->map->shape_count_188)a.shape_id=a.frame;
-            sprite_parts(v,&a,actors.n,&parts,(int16_t)u16(p+0x26),&origins,0);push(&actors,&a,1);
+            sprite_parts(v,&a,actors.n,&parts,(int16_t)u16(p+0x26),&origins,0,10);push(&actors,&a,1);
         }
     }
     if(parts.n)b.s->coverage|=SCENE_HAS_SPRITE_PARTS;
@@ -339,7 +367,7 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
             }
         }
         if(a.clut_slot==255){const SceneActor *final=actors.p;for(k=0;k<actors.n;k++)if(final[k].pool==a.pool && final[k].slot==a.slot && final[k].resource==a.resource){a.clut_slot=final[k].clut_slot;break;}}
-        a.first_part=preparts.n;a.part_count=0;sprite_parts(v,&a,slot,&preparts,0,&origins,1);push(&preactors,&a,1);
+        a.first_part=preparts.n;a.part_count=0;sprite_parts(v,&a,slot,&preparts,0,&origins,1,10);push(&preactors,&a,1);
     }
     object_instances(&preactors,assets,&instances,&morph,8);
     for(slot=0;slot<host->submission_count;slot++){
@@ -347,7 +375,7 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
         const SceneActor *all=actors.p;
         for(k=0;k<actors.n;k++)if(all[k].pool==a.pool && all[k].slot==a.slot){s.owner_actor=k;break;}
         a.first_part=0;a.part_count=0;s.first_part=submission_parts.n;
-        sprite_parts(v,&a,slot,&submission_parts,(int16_t)s.model_y_offset,&origins,2);s.part_count=a.part_count;
+        sprite_parts(v,&a,slot,&submission_parts,(int16_t)s.model_y_offset,&origins,2,10);s.part_count=a.part_count;
         {SceneSpritePart *all_parts=submission_parts.p;for(k=s.first_part;k<submission_parts.n;k++){
             SceneSpritePart *part=&all_parts[k];
             if(s.draw_path==2){
