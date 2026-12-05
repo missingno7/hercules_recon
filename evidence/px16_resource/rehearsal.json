@@ -1,0 +1,27 @@
+{
+  "requested": "batch.py --dry-run --rebase --compiler-jobs 2",
+  "scratch": "D:\\Prog\\hercules_recon\\work\\campaign_s\\px16\\wt\\work\\px16\\rehearsal",
+  "attempts": [
+    {
+      "command": "git clone --shared --single-branch --branch main D:/Prog/hercules_recon work/px16/rehearsal",
+      "exit_code": 1
+    },
+    {
+      "command": "git clone --local --shared --single-branch --branch main D:/Prog/hercules_recon work/px16/rehearsal",
+      "exit_code": 1
+    }
+  ],
+  "result": "SKIPPED",
+  "blocker": "Git invokes sh.exe, which fails CreateFileMapping with Win32 error 5 under this restricted environment; no clone/checkout or batch mutation occurred. Wave W explicitly permits skipping rehearsal when clone fails.",
+  "scratch_exists": false,
+  "gates": {
+    "package_hash_audit": "PASS: pkglib.preflight, frozen hashes, tracked-tree copy paths and Git hash-object filters under core.autocrlf=true/false; distinct from unavailable clean-checkout pin gate.",
+    "strict_profile_extent": "PASS: fresh RELOCATED EXACT 400 bytes, 1 independently verified reference",
+    "working_pins": "PASS",
+    "strict_all": "NOT RUN (rehearsal unavailable; production bytes unchanged)",
+    "masked_peers": "NOT RUN (rehearsal unavailable; production bytes unchanged)",
+    "linked": "NOT RUN (rehearsal unavailable; production bytes unchanged)",
+    "consistency": "NOT RUN (rehearsal unavailable)",
+    "checkout_pins_autocrlf_true_false": "NOT RUN (clone unavailable)"
+  }
+}

@@ -1,0 +1,165 @@
+[
+  {
+    "id": "ENG1:03540",
+    "rva": "0x3540",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/resource_provider_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/resource_provider.json",
+    "cases_per_compiler": 44,
+    "domain": "Finite ids0/1/80/81/-1 with explicit adjacent row backing, context gates, allocation/retry failure, sync/async results, live active-record/context replacement at external boundaries, unsigned allocation arithmetic. Provider bytes are fixture backing, not data ownership or capacity proof."
+  },
+  {
+    "id": "ENG1:039b0",
+    "rva": "0x39b0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/resource_links_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/resource_links.json",
+    "cases_per_compiler": 3,
+    "domain": "Three deterministic full 256-row seeds. No external calls. Every 12-byte row, including untouched successor keys, compared. No source identity claim."
+  },
+  {
+    "id": "eng1.dispatch_local_1f9e0",
+    "rva": "0x1f9e0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/resource_load_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/resource_load.json",
+    "cases_per_compiler": 38,
+    "domain": "Finite row-load failure/retry/sync/async and signed word edges; transition completion live selector/slot reloads; upload rectangle bytes and root-owner mutation. Existing compiler unit target texts exact; callees modeled at native boundaries, no asset/layout/capacity claim."
+  },
+  {
+    "id": "ENG1:1fb90",
+    "rva": "0x1fb90",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/resource_complete_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/resource_complete.json",
+    "cases_per_compiler": 8,
+    "domain": "Finite row-load failure/retry/sync/async and signed word edges; transition completion live selector/slot reloads; upload rectangle bytes and root-owner mutation. Existing compiler unit target texts exact; callees modeled at native boundaries, no asset/layout/capacity claim."
+  },
+  {
+    "id": "ENG1:1fc90",
+    "rva": "0x1fc90",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/resource_upload_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/resource_upload.json",
+    "cases_per_compiler": 2,
+    "domain": "Finite row-load failure/retry/sync/async and signed word edges; transition completion live selector/slot reloads; upload rectangle bytes and root-owner mutation. Existing compiler unit target texts exact; callees modeled at native boundaries, no asset/layout/capacity claim."
+  },
+  {
+    "id": "ENG1:20670",
+    "rva": "0x20670",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/pk19_owner/owner_fixture.json",
+    "blocker": null,
+    "domain": "The23 frozen select/rows/blob initialized cases, including count127 live overwrite and selector20 pointer/reset-count alias; explicit outside-owner guard. No arbitrary input or dependency-closure claim.",
+    "reused_evidence": true,
+    "applicability_check": "evidence/px16_resource/prior_evidence.json"
+  },
+  {
+    "id": "ENG1:20830",
+    "rva": "0x20830",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/pk19_owner/owner_fixture.json",
+    "blocker": null,
+    "domain": "The23 frozen select/rows/blob initialized cases, including count127 live overwrite and selector20 pointer/reset-count alias; explicit outside-owner guard. No arbitrary input or dependency-closure claim.",
+    "reused_evidence": true,
+    "applicability_check": "evidence/px16_resource/prior_evidence.json"
+  },
+  {
+    "id": "ENG1:208f0",
+    "rva": "0x208f0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/pk19_owner/owner_fixture.json",
+    "blocker": null,
+    "domain": "The23 frozen select/rows/blob initialized cases, including count127 live overwrite and selector20 pointer/reset-count alias; explicit outside-owner guard. No arbitrary input or dependency-closure claim.",
+    "reused_evidence": true,
+    "applicability_check": "evidence/px16_resource/prior_evidence.json"
+  },
+  {
+    "id": "eng1.profile_extent_31ec0",
+    "rva": "0x31ec0",
+    "class": "STRICT",
+    "evidence": "evidence/px16_resource/profile_strict.json",
+    "blocker": null,
+    "domain": "Fresh 400-byte complete compiler contribution, exact instructions and one independently verified data reference. Relocated strict equality, not relocation-free RAW or whole-image equality.",
+    "current_owner": "src/eng1/render_unit_30010.cpp"
+  },
+  {
+    "id": "exe.host_027f0",
+    "rva": "0x27f0",
+    "class": "UNSUPPORTED",
+    "evidence": "evidence/px16_resource/rnc2_final.json",
+    "blocker": "Modern MSVC emits private _rnc_bits2 as a separate COFF contribution. Shared differential.py refuses that cross-contribution code binding before replay. VC5 passes all 22 finite method2 streams with real init/length/distance helpers; no semantic counterexample.",
+    "fixture": "evidence/px16_resource/fixtures/rnc2.json",
+    "vc5_evidence": "evidence/px16_resource/rnc2_vc5_final.json",
+    "domain": "22 valid method2 literal, refill, match, literal-block and continuation cases; malformed streams and arbitrary decompression excluded."
+  },
+  {
+    "id": "exe.host_file_open_only_3c50",
+    "rva": "0x3c50",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/host_files_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/host_files.json",
+    "cases_per_compiler": 11,
+    "domain": "Finite file callback state transitions with exact call arguments, context swaps at boundaries, signed sector/count edges, retry/diagnostics and callbacks; formatting and I/O explicitly modeled, no real file I/O. Diagnostic hook preserves the live open EAX, as the real RET-only 63c0 callee does. Target function texts are exact extracts; host_cancel_load stays an external recording boundary to prevent compiler inlining from moving the measurement boundary.",
+    "qualification": "Exact target function texts; host_cancel_load is held at its original external boundary. Original RET-only diagnostic preserves live open EAX. This is finite function-contract qualification, not full-TU or whole-program equality."
+  },
+  {
+    "id": "exe.host_file_async_3d90",
+    "rva": "0x3d90",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/host_files_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/host_files.json",
+    "cases_per_compiler": 52,
+    "domain": "Finite file callback state transitions with exact call arguments, context swaps at boundaries, signed sector/count edges, retry/diagnostics and callbacks; formatting and I/O explicitly modeled, no real file I/O. Diagnostic hook preserves the live open EAX, as the real RET-only 63c0 callee does. Target function texts are exact extracts; host_cancel_load stays an external recording boundary to prevent compiler inlining from moving the measurement boundary.",
+    "qualification": "Exact target function texts; host_cancel_load is held at its original external boundary. Original RET-only diagnostic preserves live open EAX. This is finite function-contract qualification, not full-TU or whole-program equality."
+  },
+  {
+    "id": "exe.host_file_progress_3f00",
+    "rva": "0x3f00",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/host_files_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/host_files.json",
+    "cases_per_compiler": 20,
+    "domain": "Finite file callback state transitions with exact call arguments, context swaps at boundaries, signed sector/count edges, retry/diagnostics and callbacks; formatting and I/O explicitly modeled, no real file I/O. Diagnostic hook preserves the live open EAX, as the real RET-only 63c0 callee does. Target function texts are exact extracts; host_cancel_load stays an external recording boundary to prevent compiler inlining from moving the measurement boundary.",
+    "qualification": "Exact target function texts; host_cancel_load is held at its original external boundary. Original RET-only diagnostic preserves live open EAX. This is finite function-contract qualification, not full-TU or whole-program equality."
+  },
+  {
+    "id": "exe.host_file_length_40d0",
+    "rva": "0x40d0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/host_files_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/host_files.json",
+    "cases_per_compiler": 6,
+    "domain": "Finite file callback state transitions with exact call arguments, context swaps at boundaries, signed sector/count edges, retry/diagnostics and callbacks; formatting and I/O explicitly modeled, no real file I/O. Diagnostic hook preserves the live open EAX, as the real RET-only 63c0 callee does. Target function texts are exact extracts; host_cancel_load stays an external recording boundary to prevent compiler inlining from moving the measurement boundary.",
+    "qualification": "Exact target function texts; host_cancel_load is held at its original external boundary. Original RET-only diagnostic preserves live open EAX. This is finite function-contract qualification, not full-TU or whole-program equality."
+  },
+  {
+    "id": "exe.archive_normalize_name_4e10",
+    "rva": "0x4e10",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/archive_name_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/archive_name.json",
+    "cases_per_compiler": 21,
+    "domain": "Finite null/empty, all drive dispatches, ASCII case and high bytes, bounded shared scratch including overlapping input; original prefix bytes from PE, no storage capacity claim."
+  },
+  {
+    "id": "exe.archive_seek_52c0",
+    "rva": "0x52c0",
+    "class": "VERIFIED_BEHAVIOURAL",
+    "evidence": "evidence/px16_resource/archive_seek_final.json",
+    "blocker": null,
+    "fixture": "evidence/px16_resource/fixtures/archive_seek.json",
+    "cases_per_compiler": 105,
+    "domain": "Finite handles1/2/4, all origin classes, unsigned clamp/wrap, final logical positions and ordered fseek boundary; modeled CRT return, no actual file I/O."
+  }
+]

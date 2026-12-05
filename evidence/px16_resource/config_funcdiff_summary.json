@@ -1,0 +1,683 @@
+{
+  "scope": "Diagnostic config-only fixture rows; not acceptance",
+  "compiler_calls": 3,
+  "errors": {},
+  "rows": [
+    {
+      "classes": {
+        "branch-target only": 4,
+        "different mnemonic/opcode": 16,
+        "identical": 99,
+        "register only": 26,
+        "relocation-operand only": 18,
+        "unaligned": 36
+      },
+      "dominant_class": "identical",
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x5",
+        "compiled_offset": "0x0",
+        "native_instruction": "mov ebp, dword ptr [esp + 0x14]",
+        "compiled_instruction": "mov ecx, dword ptr [esp + 4]",
+        "moved": true
+      },
+      "permutation_only": false,
+      "register_map": {
+        "cl": [
+          "dl"
+        ],
+        "eax": [
+          "edi",
+          "esi"
+        ],
+        "ebp": [
+          "ecx"
+        ],
+        "ecx": [
+          "edx"
+        ],
+        "edi": [
+          "ebp"
+        ],
+        "edx": [
+          "ecx"
+        ]
+      },
+      "register_map_consistent": false,
+      "stack_slot_map": {},
+      "native_instruction_count": 190,
+      "compiled_instruction_count": 172,
+      "native_size": 528,
+      "compiled_size": 496,
+      "size_equal": false,
+      "same_instruction_multiset": false,
+      "reordered": false,
+      "moved_pair_count": 14,
+      "real_difference_count": 56,
+      "id": "ENG1:03540",
+      "source": "src/shared/resource_provider.c",
+      "symbol": "_resource_provider",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x3540",
+      "status": "CONFIG_ONLY_FIXTURE_METADATA",
+      "family": "extent",
+      "source_sha256": "43c5915d28dd3fef7b3cf9e86ec6e74c6fe687c231ddf91e3bb8199a494091e7",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "tu_artifact_key": "ed00822f617b123df1b9b0facea0033e1ab0c32269010db6f5a1db4a51d37a34",
+      "preprocessed_input_identity": "3c1369f0fbf4e2261b82995aac8a9ff5a3d2a84418b57191716c35cec9216b2b",
+      "object_sha256": "ae762fad682f52737932bcc08c44347d7ee18404d76d9b657a46d8a5f6e99fa3",
+      "relocation_count": 28,
+      "compiled_relocations": [
+        {
+          "offset": 18,
+          "symbol": "_g_provider_bad_id_format",
+          "type": 6
+        },
+        {
+          "offset": 23,
+          "symbol": "_dbg_printf",
+          "type": 20
+        },
+        {
+          "offset": 44,
+          "symbol": "_g_resource_context",
+          "type": 6
+        },
+        {
+          "offset": 83,
+          "symbol": "_g_actor_resources",
+          "type": 6
+        },
+        {
+          "offset": 91,
+          "symbol": "_g_actor_resources",
+          "type": 6
+        },
+        {
+          "offset": 105,
+          "symbol": "_g_active_resource_record",
+          "type": 6
+        },
+        {
+          "offset": 134,
+          "symbol": "_g_resource_suffix",
+          "type": 6
+        },
+        {
+          "offset": 140,
+          "symbol": "_resource_file_length",
+          "type": 20
+        },
+        {
+          "offset": 147,
+          "symbol": "_g_active_resource_record",
+          "type": 6
+        },
+        {
+          "offset": 183,
+          "symbol": "_resource_allocate",
+          "type": 20
+        },
+        {
+          "offset": 196,
+          "symbol": "_resource_reclaim",
+          "type": 20
+        },
+        {
+          "offset": 208,
+          "symbol": "_resource_allocate",
+          "type": 20
+        },
+        {
+          "offset": 246,
+          "symbol": "_g_active_resource_record",
+          "type": 6
+        },
+        {
+          "offset": 274,
+          "symbol": "_g_active_resource_record",
+          "type": 6
+        },
+        {
+          "offset": 294,
+          "symbol": "_g_resource_context",
+          "type": 6
+        },
+        {
+          "offset": 314,
+          "symbol": "_g_reported_total_bytes",
+          "type": 6
+        },
+        {
+          "offset": 320,
+          "symbol": "_g_loading_resource",
+          "type": 6
+        },
+        {
+          "offset": 335,
+          "symbol": "_g_resource_start_tick",
+          "type": 6
+        },
+        {
+          "offset": 353,
+          "symbol": "_resource_load_complete",
+          "type": 6
+        },
+        {
+          "offset": 358,
+          "symbol": "_g_resource_context",
+          "type": 6
+        },
+        {
+          "offset": 373,
+          "symbol": "_resource_load_failed",
+          "type": 6
+        },
+        {
+          "offset": 378,
+          "symbol": "_g_active_resource_record",
+          "type": 6
+        },
+        {
+          "offset": 393,
+          "symbol": "_g_resource_suffix",
+          "type": 6
+        },
+        {
+          "offset": 399,
+          "symbol": "_resource_load_async",
+          "type": 20
+        },
+        {
+          "offset": 431,
+          "symbol": "_g_resource_suffix",
+          "type": 6
+        },
+        {
+          "offset": 437,
+          "symbol": "_resource_load_sync",
+          "type": 20
+        },
+        {
+          "offset": 449,
+          "symbol": "_resource_load_complete",
+          "type": 20
+        },
+        {
+          "offset": 465,
+          "symbol": "_resource_cancel",
+          "type": 20
+        }
+      ],
+      "obligation": {
+        "schema_version": 1,
+        "kind": "unknown",
+        "instruction_equal": false,
+        "route": "body_residue_review",
+        "basis": "mixed, branch-target, extent, or undecoded residue",
+        "first_divergence": {
+          "class": "different mnemonic/opcode",
+          "native_offset": "0x5",
+          "compiled_offset": "0x0",
+          "native_instruction": "mov ebp, dword ptr [esp + 0x14]",
+          "compiled_instruction": "mov ecx, dword ptr [esp + 4]",
+          "moved": true
+        },
+        "decode_coverage": {
+          "native": {
+            "decoded_bytes": 528,
+            "total_bytes": 528,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 190
+          },
+          "compiled": {
+            "decoded_bytes": 496,
+            "total_bytes": 496,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 172
+          }
+        },
+        "helper_evidence": []
+      }
+    },
+    {
+      "classes": {
+        "different mnemonic/opcode": 15,
+        "identical": 12,
+        "immediate only": 1,
+        "register only": 5,
+        "unaligned": 38
+      },
+      "dominant_class": "unaligned",
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x2",
+        "compiled_offset": "0x2",
+        "native_instruction": "push edi",
+        "compiled_instruction": "xor esi, esi",
+        "moved": false
+      },
+      "permutation_only": false,
+      "register_map": {
+        "eax": [
+          "edx"
+        ],
+        "edi": [
+          "esi"
+        ],
+        "edx": [
+          "ebx"
+        ],
+        "esi": [
+          "ecx"
+        ]
+      },
+      "register_map_consistent": true,
+      "stack_slot_map": {},
+      "native_instruction_count": 62,
+      "compiled_instruction_count": 42,
+      "native_size": 160,
+      "compiled_size": 96,
+      "size_equal": false,
+      "same_instruction_multiset": false,
+      "reordered": false,
+      "moved_pair_count": 1,
+      "real_difference_count": 54,
+      "id": "ENG1:039b0",
+      "source": "src/eng1/resource_link_initialization.c",
+      "symbol": "_eng1_target_039b0",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x39b0",
+      "status": "CONFIG_ONLY_FIXTURE_METADATA",
+      "family": "extent",
+      "source_sha256": "ebe1c300b97da822672404d442669dd4bbdb9484155fa5a29f94420e85bd0f1c",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "tu_artifact_key": "f55448ed791fba374cd5687dc96aee709c872511839bf45856d291e041da2438",
+      "preprocessed_input_identity": "941736d99d51bf8ce9c790cf1c4b038dca14536506ad15f6cacd054a8e6a98d4",
+      "object_sha256": "e8fb053352fc9f595ef22abed534ada2e3a98f310b9e301b50119cb15ab4d78f",
+      "relocation_count": 6,
+      "compiled_relocations": [
+        {
+          "offset": 7,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        },
+        {
+          "offset": 43,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        },
+        {
+          "offset": 57,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        },
+        {
+          "offset": 63,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        },
+        {
+          "offset": 69,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        },
+        {
+          "offset": 75,
+          "symbol": "_g_actor_link_rows",
+          "type": 6
+        }
+      ],
+      "obligation": {
+        "schema_version": 1,
+        "kind": "unknown",
+        "instruction_equal": false,
+        "route": "body_residue_review",
+        "basis": "mixed, branch-target, extent, or undecoded residue",
+        "first_divergence": {
+          "class": "different mnemonic/opcode",
+          "native_offset": "0x2",
+          "compiled_offset": "0x2",
+          "native_instruction": "push edi",
+          "compiled_instruction": "xor esi, esi",
+          "moved": false
+        },
+        "decode_coverage": {
+          "native": {
+            "decoded_bytes": 160,
+            "total_bytes": 160,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 62
+          },
+          "compiled": {
+            "decoded_bytes": 96,
+            "total_bytes": 96,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 42
+          }
+        },
+        "helper_evidence": []
+      }
+    },
+    {
+      "classes": {
+        "branch-target only": 3,
+        "different mnemonic/opcode": 13,
+        "identical": 25,
+        "register only": 10,
+        "relocation-operand only": 11,
+        "unaligned": 9
+      },
+      "dominant_class": "identical",
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x6",
+        "compiled_offset": "0x6",
+        "native_instruction": "or bl, 0xff",
+        "compiled_instruction": "mov bl, 0xff",
+        "moved": false
+      },
+      "permutation_only": false,
+      "register_map": {
+        "eax": [
+          "ecx",
+          "edx"
+        ],
+        "ebx": [
+          "ebp"
+        ],
+        "ecx": [
+          "eax"
+        ],
+        "edi": [
+          "ebp",
+          "ecx",
+          "esi"
+        ],
+        "edx": [
+          "eax",
+          "ecx"
+        ],
+        "esi": [
+          "ebp"
+        ]
+      },
+      "register_map_consistent": false,
+      "stack_slot_map": {},
+      "native_instruction_count": 67,
+      "compiled_instruction_count": 66,
+      "native_size": 208,
+      "compiled_size": 208,
+      "size_equal": true,
+      "same_instruction_multiset": false,
+      "reordered": false,
+      "moved_pair_count": 2,
+      "real_difference_count": 25,
+      "id": "ENG1:1fb90",
+      "source": "src/eng1/resource_completion.c",
+      "symbol": "_dispatch_local_1fb90",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x1fb90",
+      "status": "CONFIG_ONLY_FIXTURE_METADATA",
+      "family": "real logic",
+      "source_sha256": "429b34583786945f614e057513a255683fd87e58ee880d4430f206a5dd8726c1",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "tu_artifact_key": "422b0cdf09e58c509ebf1cb838290b120374432861def6c6d9d17243c6c93b5e",
+      "preprocessed_input_identity": "c14b324b976e9b43d106f027c52a1d72fae237eca9ebfbf7d037f5ff82497260",
+      "object_sha256": "cc30f30b930dee83c56146aaf8d5246680dbdcc19892d633d4eba03ba2df6c6c",
+      "relocation_count": 21,
+      "compiled_relocations": [
+        {
+          "offset": 1,
+          "symbol": "_g_frame_transition_flag_5ce48",
+          "type": 6
+        },
+        {
+          "offset": 19,
+          "symbol": "_g_active_row_70d01",
+          "type": 6
+        },
+        {
+          "offset": 25,
+          "symbol": "_g_header_pointer_70d48",
+          "type": 6
+        },
+        {
+          "offset": 42,
+          "symbol": "_g_camera_x_70ca0",
+          "type": 6
+        },
+        {
+          "offset": 53,
+          "symbol": "_g_camera_x_70ca0",
+          "type": 6
+        },
+        {
+          "offset": 59,
+          "symbol": "_g_frame_global_734f4",
+          "type": 6
+        },
+        {
+          "offset": 71,
+          "symbol": "_g_frame_transition_flag_5ce48",
+          "type": 6
+        },
+        {
+          "offset": 77,
+          "symbol": "_g_active_category_70cfe",
+          "type": 6
+        },
+        {
+          "offset": 82,
+          "symbol": "_resource_select_group",
+          "type": 20
+        },
+        {
+          "offset": 89,
+          "symbol": "_g_frame_transition_flag_5ce48",
+          "type": 6
+        },
+        {
+          "offset": 98,
+          "symbol": "_resource_select_group",
+          "type": 20
+        },
+        {
+          "offset": 107,
+          "symbol": "_g_frame_transition_flag_5ce48",
+          "type": 6
+        },
+        {
+          "offset": 114,
+          "symbol": "_g_allocated_row_slots_71e40",
+          "type": 6
+        },
+        {
+          "offset": 121,
+          "symbol": "_g_frame_transition_flag_5ce48",
+          "type": 6
+        },
+        {
+          "offset": 130,
+          "symbol": "_g_allocated_row_slots_71e40",
+          "type": 6
+        },
+        {
+          "offset": 145,
+          "symbol": "_title_0c330",
+          "type": 20
+        },
+        {
+          "offset": 160,
+          "symbol": "_g_allocated_row_slots_71e40",
+          "type": 6
+        },
+        {
+          "offset": 172,
+          "symbol": "_g_allocated_row_slots_71e40",
+          "type": 6
+        },
+        {
+          "offset": 183,
+          "symbol": "_g_pending_resource_row_70c50",
+          "type": 6
+        },
+        {
+          "offset": 189,
+          "symbol": "_g_active_row_70d01",
+          "type": 6
+        },
+        {
+          "offset": 194,
+          "symbol": "_resource_rebuild_group_rows",
+          "type": 20
+        }
+      ],
+      "obligation": {
+        "schema_version": 1,
+        "kind": "unknown",
+        "instruction_equal": false,
+        "route": "body_residue_review",
+        "basis": "mixed, branch-target, extent, or undecoded residue",
+        "first_divergence": {
+          "class": "different mnemonic/opcode",
+          "native_offset": "0x6",
+          "compiled_offset": "0x6",
+          "native_instruction": "or bl, 0xff",
+          "compiled_instruction": "mov bl, 0xff",
+          "moved": false
+        },
+        "decode_coverage": {
+          "native": {
+            "decoded_bytes": 208,
+            "total_bytes": 208,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 67
+          },
+          "compiled": {
+            "decoded_bytes": 208,
+            "total_bytes": 208,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 66
+          }
+        },
+        "helper_evidence": []
+      }
+    },
+    {
+      "classes": {
+        "different mnemonic/opcode": 3,
+        "identical": 27,
+        "register only": 13,
+        "relocation-operand only": 4,
+        "unaligned": 5
+      },
+      "dominant_class": "identical",
+      "first_real_difference": {
+        "class": "different mnemonic/opcode",
+        "native_offset": "0x76",
+        "compiled_offset": "0x76",
+        "native_instruction": "add esi, 4",
+        "compiled_instruction": "add esp, 8",
+        "moved": false
+      },
+      "permutation_only": false,
+      "register_map": {
+        "eax": [
+          "edx"
+        ],
+        "ecx": [
+          "eax"
+        ],
+        "edx": [
+          "eax",
+          "ecx"
+        ]
+      },
+      "register_map_consistent": false,
+      "stack_slot_map": {},
+      "native_instruction_count": 49,
+      "compiled_instruction_count": 50,
+      "native_size": 144,
+      "compiled_size": 144,
+      "size_equal": true,
+      "same_instruction_multiset": false,
+      "reordered": false,
+      "moved_pair_count": 0,
+      "real_difference_count": 8,
+      "id": "ENG1:1fc90",
+      "source": "src/eng1/resource_completion.c",
+      "symbol": "_dispatch_local_1fc90",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x1fc90",
+      "status": "CONFIG_ONLY_FIXTURE_METADATA",
+      "family": "real logic",
+      "source_sha256": "429b34583786945f614e057513a255683fd87e58ee880d4430f206a5dd8726c1",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "tu_artifact_key": "422b0cdf09e58c509ebf1cb838290b120374432861def6c6d9d17243c6c93b5e",
+      "preprocessed_input_identity": "c14b324b976e9b43d106f027c52a1d72fae237eca9ebfbf7d037f5ff82497260",
+      "object_sha256": "cc30f30b930dee83c56146aaf8d5246680dbdcc19892d633d4eba03ba2df6c6c",
+      "relocation_count": 4,
+      "compiled_relocations": [
+        {
+          "offset": 4,
+          "symbol": "_g_resource_rebind_state_70d5c",
+          "type": 6
+        },
+        {
+          "offset": 53,
+          "symbol": "_title_0c890",
+          "type": 20
+        },
+        {
+          "offset": 105,
+          "symbol": "_title_0c890",
+          "type": 20
+        },
+        {
+          "offset": 114,
+          "symbol": "_g_resource_rebind_state_70d5c",
+          "type": 6
+        }
+      ],
+      "obligation": {
+        "schema_version": 1,
+        "kind": "unknown",
+        "instruction_equal": false,
+        "route": "body_residue_review",
+        "basis": "mixed, branch-target, extent, or undecoded residue",
+        "first_divergence": {
+          "class": "different mnemonic/opcode",
+          "native_offset": "0x76",
+          "compiled_offset": "0x76",
+          "native_instruction": "add esi, 4",
+          "compiled_instruction": "add esp, 8",
+          "moved": false
+        },
+        "decode_coverage": {
+          "native": {
+            "decoded_bytes": 144,
+            "total_bytes": 144,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 49
+          },
+          "compiled": {
+            "decoded_bytes": 144,
+            "total_bytes": 144,
+            "undecoded_bytes": 0,
+            "complete": true,
+            "instructions": 50
+          }
+        },
+        "helper_evidence": []
+      }
+    }
+  ]
+}

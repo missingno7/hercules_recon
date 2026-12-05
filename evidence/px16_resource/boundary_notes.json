@@ -1,0 +1,21 @@
+{
+  "host_callback_boundary": {
+    "probe": "Modern compiler inlines same-unit host_cancel_load. A hook on that helper does not observe an equivalent boundary when inlined.",
+    "resolution": "Compile exact canonical target texts with the helper declaration as a fixture-only external boundary; assert extracted function texts byte-for-byte after newline normalization.",
+    "limit": "No claim about whole-TU or composed helper behavior."
+  },
+  "open_return": {
+    "native": "403cc9 calls 4063c0; 403cd1 returns its physical EAX. The independently recovered 4063c0 body is RET only.",
+    "resolution": "The explicit diagnostic response preserves the successful open handle in EAX. Arbitrarily overwriting EAX at this physical-return boundary was not a faithful callee model. Production source unchanged."
+  },
+  "name_overlap": {
+    "excluded": "alias96 forward copy overwrites its future NUL terminator and exits the declared scratch; both sides fail outside the same bounded memory domain.",
+    "resolution": "Exclude this nonreturning fixture domain. Retain four other successful shared-scratch overlap cases."
+  },
+  "scope": {
+    "packet_rows": 35,
+    "in_scope": 16,
+    "masked_excluded": 19,
+    "precedence": "Wave X restores masked CODEGEN_SIMILAR exclusion. Census partial labels superseded by current active sources and prior landed evidence."
+  }
+}
