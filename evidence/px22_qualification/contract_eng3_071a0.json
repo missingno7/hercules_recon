@@ -1,0 +1,35 @@
+{
+  "scope": "Fixture-only ENG3 0x71a0 replay. The native absolute operands identify five scalar globals and the frame-pointer slot; the frame prefix is a synthetic 0x98-byte provider. eng3_072a0 is a call-recording hook, so this qualifies call ordering/arguments and pointer rewiring, not primitive emission.",
+  "bindings": {
+    "_g_eng3_405b0": "$scroll_input",
+    "_g_eng3_camera_z_405e8": "$camera_z",
+    "_g_eng3_40580": "$vertical_input",
+    "_g_camera_y_70ca4": "$camera_y_at_405e4",
+    "_g_eng3_center_y_40620": "$center_y",
+    "_g_eng3_frame_41448": "$frame_slot"
+  },
+  "regions": [
+    {"name":"scroll_input","rva":"0x405b0","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"vertical_input","rva":"0x40580","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"camera_y_at_405e4","rva":"0x405e4","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"camera_z","rva":"0x405e8","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"center_y","rva":"0x40620","size":4,"kind":"global","initial":{"fill":0},"writable":true},
+    {"name":"frame_slot","rva":"0x41448","size":4,"kind":"global","initial":{"fill":0},"writes":[[0,"u32","0x50010000"]],"writable":true},
+    {"name":"frame","va":"0x50010000","size":152,"kind":"buffer","initial":{"fill":0},"writable":true}
+  ],
+  "stubs": {
+    "eng3_072a0": {
+      "rva":"0x72a0",
+      "symbols":["_eng3_072a0"],
+      "args":["u32","u32","u32","u32","u32","u32","u32"],
+      "pop":0,
+      "default":{"eax":0},
+      "observe":["frame"],
+      "observe_sha256":true,
+      "domain":"Finite call recorder for ENG3 0x72a0. Return register is ignored by the observed caller; no primitive writes or renderer behavior are modeled."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit":"The original instruction listing shows absolute references at 0x405b0, 0x405e8, 0x405e4, 0x40580, 0x40620 and pointer slot 0x41448. Only those scalar cells and the 0x98-byte frame prefix through buckets[1] are represented."
+  }
+}

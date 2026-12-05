@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "lane": "px22",
+  "packet": "cmp1-22",
+  "base_head": "b33d879779167cd3be7ae2d9073345bffc8ddcb9",
+  "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+  "decision": "defer_source_assignment",
+  "policy": "Do not assign a production TU or remove an incomplete guard until original native entry/callback-role evidence identifies the owner.",
+  "rows": [
+    {
+      "id": "ENG1:4ad20",
+      "rva": "0x4ad20",
+      "packet_extent_bytes": 0,
+      "current_recovery_selector_count": 0,
+      "current_status": "guard",
+      "candidate_source_files": [],
+      "proposal": "Keep the existing incomplete guard. Do not select forest_actor_init.c or another TU based on neighborhood alone.",
+      "missing_evidence": [
+        "native entry extent and incoming reference/callback role",
+        "compiler-unit ownership evidence",
+        "confirmed prototype and observable call contract"
+      ]
+    },
+    {
+      "id": "ENG3:310b0",
+      "rva": "0x310b0",
+      "packet_extent_bytes": 0,
+      "current_recovery_selector_count": 0,
+      "current_status": "guard",
+      "candidate_source_files": [],
+      "proposal": "Keep the existing incomplete guard. Do not select a TU based only on adjacent handler ownership.",
+      "missing_evidence": [
+        "native entry extent and incoming reference/callback role",
+        "compiler-unit ownership evidence",
+        "confirmed prototype and observable call contract"
+      ]
+    }
+  ]
+}

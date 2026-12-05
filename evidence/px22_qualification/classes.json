@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "lane": "px22",
+  "packet": "cmp1-22",
+  "base_head": "b33d879779167cd3be7ae2d9073345bffc8ddcb9",
+  "recovery_sha256": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+  "functions": [
+    {
+      "id": "eng1.eng1_call_26040",
+      "rva": "0x26040",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng1_26040_dual.json",
+      "domain": "One successful group, one 20-byte placement, spatial index 0, fixture allocator; one case per compiler.",
+      "blocker": "Partial body remains guarded for additional group/table paths; original-backed evidence for those paths is missing."
+    },
+    {
+      "id": "eng1.initialize_command_table",
+      "rva": "0x28300",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng1_initialize_command_table_dual.json",
+      "domain": "49 cases per compiler: allocation failure, one/two allocations, partial failure, WORD opcode writes and 20-slot return.",
+      "blocker": null
+    },
+    {
+      "id": "ENG1:2aea0",
+      "rva": "0x2aea0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng1_2aea0_dual.json",
+      "domain": "1048 target cases per compiler over synthetic worklist lengths 0..8 and listed coordinate/limit boundaries.",
+      "blocker": "Synthetic worklist capacity, production data ownership and source identity remain unproven."
+    },
+    {
+      "id": "ENG1:4ad20",
+      "rva": "0x4ad20",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/source_unit_proposal.json",
+      "domain": "None; existing fail-on-entry guard retained.",
+      "blocker": "Zero-byte packet extent; no exact recovery/source selector or native TU/callback-role evidence to justify a body."
+    },
+    {
+      "id": "eng3.eng3_05b40",
+      "rva": "0x5b40",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_05b40_dual.json",
+      "domain": "State==0 finite transition with call-recorder stubs; one case per compiler.",
+      "blocker": "Other state transitions and production callee contracts were not exercised."
+    },
+    {
+      "id": "eng3.066c0",
+      "rva": "0x66c0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_066c0_dual.json",
+      "domain": "156 cases per compiler with fixture-only table/global provider and ticks bounded 0..3.",
+      "blocker": "Fixture does not establish production table/global ownership or behavior outside ticks 0..3."
+    },
+    {
+      "id": "eng3.06ca0",
+      "rva": "0x6ca0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/px22_qualification/eng3_06ca0_blockers.json",
+      "domain": "No observable-effect case completed.",
+      "blocker": "Fixture contract unresolved: global _g_eng3_mode_41cb4, actor pointer graph, vec_diff/eng3_19200/create actor callees, play_sound/remove_actor hooks, and eng3_01010 scalar return."
+    },
+    {
+      "id": "eng3.071a0",
+      "rva": "0x71a0",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_071a0_dual.json",
+      "domain": "9 boundary cases per compiler for scroll boundaries and camera-Z sum; hook records call 0x72a0.",
+      "blocker": "Finite fixture cells and call hook do not establish production global ownership or broader callers."
+    },
+    {
+      "id": "eng3.eng3_12820",
+      "rva": "0x12820",
+      "class": "VERIFIED_BEHAVIOURAL",
+      "evidence_path": "evidence/px22_qualification/eng3_12820_dual.json",
+      "domain": "Null pending-group path; eng3_1b920 returns zero under recorder; one case per compiler.",
+      "blocker": "Non-null pending groups and production callee contract are not covered."
+    },
+    {
+      "id": "eng3.eng3_130e0",
+      "rva": "0x130e0",
+      "class": "PROVISIONAL",
+      "evidence_path": "evidence/px22_qualification/eng3_130e0_blockers.json",
+      "domain": "No observable-effect case completed.",
+      "blocker": "Fixture contract unresolved: _g_kind_info/_g_eng3_script_355b0 identities, actor owner-context graph, vec_diff/eng3_1eeb0/eng3_1dbc0/select_frame/play_sound/remove_actor contracts and eng3_01010 return."
+    },
+    {
+      "id": "ENG3:1c9f0",
+      "rva": "0x1c9f0",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/selector_blockers.json",
+      "domain": "None; no exact-row differential run.",
+      "blocker": "Source body exists, but no exact recovery selector/current extent enables safe fresh VC5 target extraction."
+    },
+    {
+      "id": "ENG3:1d050",
+      "rva": "0x1d050",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/selector_blockers.json",
+      "domain": "None; no exact-row differential run.",
+      "blocker": "Source body exists, but no exact recovery selector/current extent enables safe fresh VC5 target extraction."
+    },
+    {
+      "id": "ENG3:1d570",
+      "rva": "0x1d570",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/selector_blockers.json",
+      "domain": "None; no exact-row differential run.",
+      "blocker": "Source body exists, but no exact recovery selector/current extent enables safe fresh VC5 target extraction."
+    },
+    {
+      "id": "ENG3:1db50",
+      "rva": "0x1db50",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/selector_blockers.json",
+      "domain": "None; no exact-row differential run.",
+      "blocker": "Source body exists, but no exact recovery selector/current extent enables safe fresh VC5 target extraction."
+    },
+    {
+      "id": "ENG3:310b0",
+      "rva": "0x310b0",
+      "class": "UNSUPPORTED",
+      "evidence_path": "evidence/px22_qualification/source_unit_proposal.json",
+      "domain": "None; existing fail-on-entry guard retained.",
+      "blocker": "Zero-byte packet extent; no exact recovery/source selector or native TU/callback-role evidence to justify a body."
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "family": "eng1_eng1_call_26040",
+  "scope": "Bounded original/source replay for one root group, one 20-byte placement, spatial index 0, and a synthetic allocator return. The synthetic MAP block places the record at block+16 via the observed signed offset at +0xa. Fixture providers and allocator response do not assert production ownership, allocator semantics, or capacity.",
+  "functions": [
+    "eng1.eng1_call_26040"
+  ],
+  "regions": [
+    {
+      "name": "root_group_table",
+      "rva": "0x70d5c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x50010000"
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "kind_info",
+      "rva": "0x6fee8",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "engine_interface",
+      "rva": "0x70f20",
+      "size": 124,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          "0x50020000"
+        ],
+        [
+          120,
+          "u32",
+          "0x2c3c0"
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "configuration_pointer",
+      "rva": "0x71398",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x50040000"
+        ]
+      ]
+    },
+    {
+      "name": "pipeline_word",
+      "rva": "0x713ae",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "root_count",
+      "rva": "0x70ed0",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u8",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "input_map_block",
+      "va": "0x50010000",
+      "size": 24,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          8,
+          "u16",
+          1
+        ],
+        [
+          16,
+          "u16",
+          400
+        ],
+        [
+          18,
+          "u16",
+          2
+        ],
+        [
+          20,
+          "u16",
+          3
+        ],
+        [
+          22,
+          "u16",
+          0
+        ],
+        [
+          10,
+          "u16",
+          6
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "context",
+      "va": "0x50020000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "allocation",
+      "va": "0x50030000",
+      "size": 40,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "writable": true
+    },
+    {
+      "name": "spatial_types",
+      "va": "0x50040000",
+      "size": 10,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          1
+        ],
+        [
+          2,
+          "u16",
+          -2
+        ],
+        [
+          4,
+          "u16",
+          3
+        ],
+        [
+          6,
+          "u16",
+          512
+        ],
+        [
+          8,
+          "u16",
+          8216
+        ]
+      ],
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_root_group_rows_70d5c": "$root_group_table",
+    "_g_kind_info": "$kind_info",
+    "_g_engine_interface": "$engine_interface",
+    "_g_configuration_dword_71398": "$configuration_pointer",
+    "_g_pipeline_word_713ae": "$pipeline_word",
+    "_g_root_count_70ed0": "$root_count"
+  },
+  "stubs": {
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": "0x50030000",
+          "writes": [
+            [
+              {
+                "arg": 0
+              },
+              0,
+              "u32",
+              "0x50030000"
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "kind_info",
+        "allocation"
+      ],
+      "observe_sha256": true,
+      "domain": "One fixture allocator event: records arguments and writes its declared synthetic return pointer to the supplied owner slot; no allocator semantics are asserted."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Synthetic one-group, one-placement, one-index domain. The 10-byte spatial table and pointer graph are fixture inputs. The map bytes, 8-byte kind-info prefix, engine-interface fields, and allocator response cover only referenced extents and do not claim production capacities."
+  },
+  "cases": [
+    {
+      "name": "one-group-one-placement",
+      "entry": "eng1.eng1_call_26040",
+      "args": [],
+      "vars": {},
+      "returns": [],
+      "pop": 0
+    }
+  ],
+  "random_cases": [],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.eng1_call_26040",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+    "prototype": {
+      "id": "eng1.eng1_call_26040",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/actor_pipeline_255f0.cpp",
+      "symbol": "_eng1_call_26040",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x26040",
+      "size": 608,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "void eng1_call_26040(void)",
+      "return_type": "void",
+      "calling_convention": "cdecl",
+      "parameters": []
+    },
+    "domains": {
+      "arguments": {},
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_configuration_dword_71398",
+        "offset": 4,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_713ae",
+        "offset": 37,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_root_count_70ed0",
+        "offset": 54,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_713ae",
+        "offset": 64,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_root_group_rows_70d5c",
+        "offset": 79,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_kind_info",
+        "offset": 84,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_title_0c450",
+        "offset": 126,
+        "type": 20,
+        "class": "callee"
+      },
+      {
+        "symbol": "_g_pipeline_word_713ae",
+        "offset": 299,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 337,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "offset": 352,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_kind_info",
+        "offset": 387,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_root_group_rows_70d5c",
+        "offset": 395,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_pipeline_word_713ae",
+        "offset": 547,
+        "type": 6,
+        "class": "data"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/actor_pipeline_255f0.cpp",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\work\\px22\\fixtures\\build\\d7553dbf12d9f741.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\actor_pipeline_255f0.cpp"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.09081179997883737,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\actor_pipeline_255f0.cpp": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stdlib.h": "a2ebec0508c7d684a414ea988204c30e3a12b189c713a19755fa763c3badcd67",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c"
+      },
+      "stdout": "actor_pipeline_255f0.cpp\r\n",
+      "stderr": "",
+      "object_sha256": "8809acb3c05219e1215741a1a553ffccad229dfdcacc7967b2dd2335e1b5cd81",
+      "object_path": "work\\px22\\fixtures\\build\\d7553dbf12d9f741.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_root_group_rows_70d5c",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_kind_info",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_engine_interface",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_configuration_dword_71398",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_pipeline_word_713ae",
+        "source": "explicit_contract",
+        "evidence": []
+      },
+      {
+        "symbol": "_g_root_count_70ed0",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 175,
+      "udt_layouts": 17,
+      "type_stream_sha256": "62dcb90a19e21c2da255cc7346792155e26ce12626ffcc8f6595154ce25cd735"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.47125870001036674,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}

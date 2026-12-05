@@ -1,0 +1,55 @@
+{
+  "scope": "Fixture-only command slot table and recording hook for the original ENG1 title_0c450 wrapper. Exercises allocation failure, one/two successful allocations, partial failure, low-WORD opcode writes, and the full 20-slot return. The allocator implementation and production table ownership are outside this fixture.",
+  "bindings": {
+    "_g_command_slot_storage_71320": "$command_slots"
+  },
+  "regions": [
+    {
+      "name": "command_slots",
+      "rva": "0x71320",
+      "size": 80,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "command_records",
+      "va": "0x50010000",
+      "size": 40,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "stubs": {
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "command_slots",
+        "command_records"
+      ],
+      "observe_sha256": true,
+      "domain": "Finite fixture recorder for the native ENG1 interface wrapper at 0x2c3c0; the allocator itself is not modeled."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "All pointer values and allocation outcomes are synthetic fixture-only data. The 20-slot span is tied to native reset/scan behavior; no production storage owner or allocator semantics are asserted."
+  }
+}

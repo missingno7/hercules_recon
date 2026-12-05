@@ -1,0 +1,246 @@
+{
+  "scope": "Fixture-only ENG1 0x26040: one root group, one 20-byte placement, spatial index 0, and a synthetic allocator return. The native/source instructions are replayed in the bounded interpreter; pointer contents and allocation are recording providers, not production ownership or capacity evidence.",
+  "bindings": {
+    "_g_root_group_rows_70d5c": "$root_group_table",
+    "_g_kind_info": "$kind_info",
+    "_g_engine_interface": "$engine_interface",
+    "_g_configuration_dword_71398": "$configuration_pointer",
+    "_g_pipeline_word_713ae": "$pipeline_word",
+    "_g_root_count_70ed0": "$root_count"
+  },
+  "regions": [
+    {
+      "name": "root_group_table",
+      "rva": "0x70d5c",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x50010000"
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "kind_info",
+      "rva": "0x6fee8",
+      "size": 8,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "engine_interface",
+      "rva": "0x70f20",
+      "size": 124,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          "0x50020000"
+        ],
+        [
+          120,
+          "u32",
+          "0x2c3c0"
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "configuration_pointer",
+      "rva": "0x71398",
+      "size": 4,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x50040000"
+        ]
+      ]
+    },
+    {
+      "name": "pipeline_word",
+      "rva": "0x713ae",
+      "size": 2,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "root_count",
+      "rva": "0x70ed0",
+      "size": 1,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true,
+      "writes": [
+        [
+          0,
+          "u8",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "input_map_block",
+      "va": "0x50010000",
+      "size": 24,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          8,
+          "u16",
+          1
+        ],
+        [
+          10,
+          "u16",
+          -58
+        ],
+        [
+          16,
+          "u16",
+          400
+        ],
+        [
+          18,
+          "u16",
+          2
+        ],
+        [
+          20,
+          "u16",
+          3
+        ],
+        [
+          22,
+          "u16",
+          0
+        ]
+      ],
+      "writable": true
+    },
+    {
+      "name": "context",
+      "va": "0x50020000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "allocation",
+      "va": "0x50030000",
+      "size": 40,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "writable": true
+    },
+    {
+      "name": "spatial_types",
+      "va": "0x50040000",
+      "size": 10,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          1
+        ],
+        [
+          2,
+          "u16",
+          -2
+        ],
+        [
+          4,
+          "u16",
+          3
+        ],
+        [
+          6,
+          "u16",
+          512
+        ],
+        [
+          8,
+          "u16",
+          8216
+        ]
+      ],
+      "writable": true
+    }
+  ],
+  "stubs": {
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [
+        {
+          "eax": "0x50030000",
+          "writes": [
+            [
+              {
+                "arg": 0
+              },
+              0,
+              "u32",
+              "0x50030000"
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "kind_info",
+        "allocation"
+      ],
+      "observe_sha256": true,
+      "domain": "One fixture allocator event: records arguments and writes its declared synthetic return pointer to the supplied owner slot; no allocator semantics are asserted."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "Synthetic one-group, one-placement, one-index domain. The 10-byte spatial table and pointer graph are fixture inputs. The map bytes, 8-byte kind-info prefix, engine-interface fields, and allocator response cover only referenced extents and do not claim production capacities."
+  }
+}

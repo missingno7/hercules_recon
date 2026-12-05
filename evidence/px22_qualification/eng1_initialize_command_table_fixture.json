@@ -1,0 +1,1013 @@
+{
+  "schema": 1,
+  "family": "eng1_initialize_command_table",
+  "scope": "Fixture-only command slot table and recording hook for the original ENG1 title_0c450 wrapper. Exercises allocation failure, one/two successful allocations, partial failure, low-WORD opcode writes, and the full 20-slot return. The allocator implementation and production table ownership are outside this fixture.",
+  "functions": [
+    "eng1.initialize_command_table"
+  ],
+  "regions": [
+    {
+      "name": "command_slots",
+      "rva": "0x71320",
+      "size": 80,
+      "kind": "global",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    },
+    {
+      "name": "command_records",
+      "va": "0x50010000",
+      "size": 40,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writable": true
+    }
+  ],
+  "bindings": {
+    "_g_command_slot_storage_71320": "$command_slots"
+  },
+  "stubs": {
+    "title_0c450": {
+      "rva": "0x2c3c0",
+      "symbols": [
+        "_title_0c450"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "responses": [],
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "command_slots",
+        "command_records"
+      ],
+      "observe_sha256": true,
+      "domain": "Finite fixture recorder for the native ENG1 interface wrapper at 0x2c3c0; the allocator itself is not modeled."
+    }
+  },
+  "fixture_scaffolding": {
+    "limit": "All pointer values and allocation outcomes are synthetic fixture-only data. The 20-slot span is tied to native reset/scan behavior; no production storage owner or allocator semantics are asserted. The zero-count case models only the observed decrement and 20-slot scan sequence; the recorded allocator returns distinct synthetic 2-byte records."
+  },
+  "cases": [
+    {
+      "name": "boundary-p0-a0-00000000",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-00000001",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 1,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-fffffffe",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 4294967294,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a0-ffffffff",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 4294967295,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a1-00000000",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a1-00000001",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 1,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a1-fffffffe",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 4294967294,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a1-ffffffff",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 4294967295,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a2-00000000",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a2-00000001",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a2-fffffffe",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 4294967294
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "boundary-p0-a2-ffffffff",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 0,
+        "arg_1": 0,
+        "arg_2": 4294967295
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "one-success-lowword",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 2,
+        "arg_1": 4294967295,
+        "arg_2": 1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "title_0c450": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-allocation-failure",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 2,
+        "arg_1": 305419896,
+        "arg_2": 2
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "title_0c450": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-successes",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 2,
+        "arg_1": 305419896,
+        "arg_2": 2
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "title_0c450": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          },
+          {
+            "eax": 1342242818,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242818
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero-count-wraps-through-all-slots",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 2,
+        "arg_1": 305419896,
+        "arg_2": 0
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "responses": {
+        "title_0c450": [
+          {
+            "eax": 1342242816,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242816
+              ]
+            ]
+          },
+          {
+            "eax": 1342242818,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242818
+              ]
+            ]
+          },
+          {
+            "eax": 1342242820,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242820
+              ]
+            ]
+          },
+          {
+            "eax": 1342242822,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242822
+              ]
+            ]
+          },
+          {
+            "eax": 1342242824,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242824
+              ]
+            ]
+          },
+          {
+            "eax": 1342242826,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242826
+              ]
+            ]
+          },
+          {
+            "eax": 1342242828,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242828
+              ]
+            ]
+          },
+          {
+            "eax": 1342242830,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242830
+              ]
+            ]
+          },
+          {
+            "eax": 1342242832,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242832
+              ]
+            ]
+          },
+          {
+            "eax": 1342242834,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242834
+              ]
+            ]
+          },
+          {
+            "eax": 1342242836,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242836
+              ]
+            ]
+          },
+          {
+            "eax": 1342242838,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242838
+              ]
+            ]
+          },
+          {
+            "eax": 1342242840,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242840
+              ]
+            ]
+          },
+          {
+            "eax": 1342242842,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242842
+              ]
+            ]
+          },
+          {
+            "eax": 1342242844,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242844
+              ]
+            ]
+          },
+          {
+            "eax": 1342242846,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242846
+              ]
+            ]
+          },
+          {
+            "eax": 1342242848,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242848
+              ]
+            ]
+          },
+          {
+            "eax": 1342242850,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242850
+              ]
+            ]
+          },
+          {
+            "eax": 1342242852,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242852
+              ]
+            ]
+          },
+          {
+            "eax": 1342242854,
+            "writes": [
+              [
+                {
+                  "arg": 0
+                },
+                0,
+                "u32",
+                1342242854
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "full-slot-table-does-not-call-allocator",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {
+        "arg_0": 2,
+        "arg_1": 305419896,
+        "arg_2": 1
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {
+        "command_slots": [
+          [
+            0,
+            "u32",
+            1342242816
+          ],
+          [
+            4,
+            "u32",
+            1342242818
+          ],
+          [
+            8,
+            "u32",
+            1342242820
+          ],
+          [
+            12,
+            "u32",
+            1342242822
+          ],
+          [
+            16,
+            "u32",
+            1342242824
+          ],
+          [
+            20,
+            "u32",
+            1342242826
+          ],
+          [
+            24,
+            "u32",
+            1342242828
+          ],
+          [
+            28,
+            "u32",
+            1342242830
+          ],
+          [
+            32,
+            "u32",
+            1342242832
+          ],
+          [
+            36,
+            "u32",
+            1342242834
+          ],
+          [
+            40,
+            "u32",
+            1342242836
+          ],
+          [
+            44,
+            "u32",
+            1342242838
+          ],
+          [
+            48,
+            "u32",
+            1342242840
+          ],
+          [
+            52,
+            "u32",
+            1342242842
+          ],
+          [
+            56,
+            "u32",
+            1342242844
+          ],
+          [
+            60,
+            "u32",
+            1342242846
+          ],
+          [
+            64,
+            "u32",
+            1342242848
+          ],
+          [
+            68,
+            "u32",
+            1342242850
+          ],
+          [
+            72,
+            "u32",
+            1342242852
+          ],
+          [
+            76,
+            "u32",
+            1342242854
+          ]
+        ]
+      },
+      "responses": {
+        "title_0c450": []
+      }
+    }
+  ],
+  "random_cases": [
+    {
+      "name": "random-p0",
+      "entry": "eng1.initialize_command_table",
+      "args": [
+        "$arg_0",
+        "$arg_1",
+        "$arg_2"
+      ],
+      "vars": {},
+      "generate": {
+        "arg_0": {
+          "min": 0,
+          "max": 4294967295
+        },
+        "arg_1": {
+          "min": 0,
+          "max": 4294967295
+        },
+        "arg_2": {
+          "min": 0,
+          "max": 4294967295
+        }
+      },
+      "seed": 691991,
+      "count": 32,
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0,
+      "writes": {}
+    }
+  ],
+  "unknown_contract": [],
+  "_fixture_gen": {
+    "generator": "scripts/fixture_gen.py",
+    "generator_sha256": "900e3889b03f4c6041b4947ad8d88b48c95468e6eb68a1d4a103f83b5ee017e0",
+    "recovery_id": "eng1.initialize_command_table",
+    "recovery_status": "RECONSTRUCTED",
+    "source_sha256": "15d958bbb0bf8a7110cf7670903c832ed1b5e262c45c26911195a0f5b65d7c7b",
+    "prototype": {
+      "id": "eng1.initialize_command_table",
+      "status": "RECONSTRUCTED",
+      "source": "src/eng1/command_table.c",
+      "symbol": "_initialize_command_table",
+      "target": "assets/pc/HERCULES/ENG1.DLL",
+      "rva": "0x28300",
+      "size": 96,
+      "flags": [
+        "/O2"
+      ],
+      "prototype": "int __cdecl initialize_command_table(unsigned long bytes,\n                                     unsigned int opcode,\n                                     unsigned long count)",
+      "return_type": "int",
+      "calling_convention": "cdecl",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "bytes",
+          "type": "unsigned long",
+          "base_type": "unsigned long",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 1,
+          "name": "opcode",
+          "type": "unsigned int",
+          "base_type": "unsigned int",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        },
+        {
+          "index": 2,
+          "name": "count",
+          "type": "unsigned long",
+          "base_type": "unsigned long",
+          "pointer_depth": 0,
+          "kind": "scalar"
+        }
+      ]
+    },
+    "domains": {
+      "arguments": {
+        "arg_0": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned long"
+        },
+        "arg_1": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned int"
+        },
+        "arg_2": {
+          "kind": "scalar",
+          "bits": 32,
+          "signed": false,
+          "min": 0,
+          "max": 4294967295,
+          "declared_type": "unsigned long"
+        }
+      },
+      "pointers": [],
+      "object_fields": {},
+      "sequences": {},
+      "globals": []
+    },
+    "relocations": [
+      {
+        "symbol": "_g_command_slot_storage_71320",
+        "offset": 18,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_command_slot_storage_71320",
+        "offset": 32,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_g_command_slot_storage_71320",
+        "offset": 48,
+        "type": 6,
+        "class": "data"
+      },
+      {
+        "symbol": "_title_0c450",
+        "offset": 55,
+        "type": 20,
+        "class": "callee"
+      }
+    ],
+    "build": {
+      "source": "src/eng1/command_table.c",
+      "flags": [
+        "/Gy",
+        "/Z7",
+        "/O2"
+      ],
+      "command": [
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+        "/nologo",
+        "/c",
+        "/Gy",
+        "/Z7",
+        "/O2",
+        "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\work\\px22\\fixtures\\build\\b928cc39372f369d.obj",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\command_table.c"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07900199998402968,
+      "toolchain_id": "msvc5_rtm",
+      "input_sha256": {
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\eng1\\command_table.c": "15d958bbb0bf8a7110cf7670903c832ed1b5e262c45c26911195a0f5b65d7c7b",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\shared\\engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+        "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+        "D:\\Prog\\hercules_recon\\work\\campaign_s\\px22\\wt\\src\\shared\\resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+      },
+      "stdout": "command_table.c\r\n",
+      "stderr": "",
+      "object_sha256": "9fc19721f88213cfb3e98798cb5c03cecb90344bf38093b308e0a73993a2f1ed",
+      "object_path": "work\\px22\\fixtures\\build\\b928cc39372f369d.obj"
+    },
+    "binding_provenance": [
+      {
+        "symbol": "_g_command_slot_storage_71320",
+        "source": "explicit_contract",
+        "evidence": []
+      }
+    ],
+    "binding_evidence_inputs": {
+      "recovery.json": "08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90",
+      "config/eng1/sources.json": "1e7006d5b2e0a6d190918bfa498648fd9216727e4e46f393cc96c251167b2916"
+    },
+    "assumed_type_domain": [],
+    "codeview_layouts": {
+      "available": true,
+      "type_records": 11,
+      "udt_layouts": 0,
+      "type_stream_sha256": "df5353ca43562746b500f6bb6a250e09999b4a335b7a013f623239ec7949b10a"
+    },
+    "layout_conflicts": [],
+    "derived_shape": {
+      "arguments": {},
+      "global_targets": {},
+      "direct_globals": {},
+      "child_access": [],
+      "alias_patterns": [
+        []
+      ],
+      "alias_modes": [
+        "disjoint"
+      ]
+    },
+    "global_pointer_objects": {},
+    "compiler_calls": 1,
+    "generation_seconds": 0.44901199999731034,
+    "seed": 691991,
+    "random_count": 32,
+    "execution_ready": true,
+    "finite_only": true,
+    "contract_evidence": []
+  }
+}
