@@ -421,7 +421,8 @@ def prune_dependent_binding_anchors(evidence, ledger, units, selected_ids=()):
             for name, record in binding.get('symbols', {}).items():
                 if record.get('kind') not in ('data', 'bss'):
                     continue
-                key, spans, reason = binding_data_key(evidence, row, name), [], None
+                keys, reason = binding_record_keys(evidence, row, name, record)
+                spans = []
                 try:
                     if record.get('data_profile') == 'file-data-owner-v1':
                         from file_data_owner import anchor_spans
@@ -431,13 +432,18 @@ def prune_dependent_binding_anchors(evidence, ledger, units, selected_ids=()):
                     if record.get('kind') == 'bss' or 'identity' in record:
                         identity = record['identity']
                         spans.append((identity['rva'], identity['size']))
+                    if record.get('owner_storage') == 'complete-owner-member-v1':
+                        from member_storage import profile
+                        _, member = profile(record, name)
+                        identity = member['identity']
+                        spans.append((identity['rva'], identity['size']))
                     if 'fixed_disp32' in record:
                         boundary = record['fixed_disp32']['boundary']
                         spans.append((boundary['rva'], boundary['size']))
                     reason = reason or overlap(row, spans)
                 except (KeyError, TypeError, ValueError):
-                    reason = 'unsupported native identity provenance'
-                if key is not None:
+                    reason = reason or 'unsupported native identity provenance'
+                for key in keys:
                     votes[key].append(dict(row=row['id'], reason=reason, spans=spans))
                 if reason:
                     bad_rows[row['id']] = reason + ': ' + name
@@ -445,18 +451,20 @@ def prune_dependent_binding_anchors(evidence, ledger, units, selected_ids=()):
                 if callback.get('profile') in ('fixed-slot-v1', 'opaque-indirect-call-v1', 'opaque-tail-jump-v1'):
                     continue  # These have separate reviewed fixed-base inventories, not rooted witnesses.
                 from callback_transfer import identity_span
-                reason = overlap(row, [identity_span(callback)])
+                _, reason = binding_record_keys(evidence, row, callback.get('root'), {})
+                reason = reason or overlap(row, [identity_span(callback)])
                 if reason:
                     bad_rows[row['id']] = reason + ': callback identity'
     for key, records in votes.items():
-        if key not in evidence.anchors or any(record['reason'] is None for record in records):
+        if any(record['reason'] is None for record in records):
             continue
-        anchor = evidence.anchors.pop(key)
+        anchor = evidence.anchors.pop(key, None)
         reason = records[0]['reason']
         rejected[key_text(key)] = dict(reason=reason, records=records)
-        evidence.anchor_conflicts[key] = dict(reason=reason, category='independence', records=records)
-        evidence.opaque_pins.append(((key[0], 'excluded GROUP_LINKED witness', key_text(key)),
-                                     anchor['rva'], anchor['size']))
+        evidence.anchor_conflicts.setdefault(key, dict(reason=reason, category='independence', records=records))
+        if anchor is not None:
+            evidence.opaque_pins.append(((key[0], 'excluded GROUP_LINKED witness', key_text(key)),
+                                         anchor['rva'], anchor['size']))
     # Invalidate accepted implementation anchors through both calls and data
     # pointer payloads. An old accepted status is never an independence waiver.
     accepted_ids = {row['id'] for row in ledger if row['status'] in c.ACCEPTED | {'LINKED_MATCH'}}
@@ -490,8 +498,14 @@ def module_identity(target):
     return Path(target).name
 
 
-def binding_data_key(evidence, row, name):
+def binding_data_key(evidence, row, name, record=None):
     """Resolve from the actual COFF unit, including pre-member-rewrite names."""
+    if record and record.get('owner_storage') == 'complete-owner-member-v1':
+        from member_storage import profile
+        owner, _ = profile(record, name)
+        # consistency.binding_records uses scope_name=owner['symbol']; its
+        # freshly qualified member interface rewrites this to a module external.
+        return module_identity(row['target']), owner['symbol']
     if not hasattr(evidence, 'witness_units'):
         raise Refusal('accepted binding COFF units are not prepared')
     unit = evidence.witness_units.get((row['source'], tuple(row['flags'])))
@@ -499,6 +513,23 @@ def binding_data_key(evidence, row, name):
     if symbol is None:
         raise Refusal('accepted binding key unresolved: ' + row['id'] + ': ' + name)
     return c.key_of(module_identity(row['target']), row['source'], row['flags'], symbol)
+
+
+def binding_record_keys(evidence, row, name, record):
+    """Resolve one record, or retain conservative refusal-only linker keys."""
+    try:
+        return [binding_data_key(evidence, row, name, record)], None
+    except (Refusal, KeyError, TypeError, ValueError) as error:
+        # key_of has exactly these external/file-local forms. These candidates
+        # never grant an anchor: they retain the failed vote and dependency edge
+        # when the actual COFF symbol is missing or ambiguous.
+        owner = record.get('owner')
+        owner_name = owner.get('symbol') if isinstance(owner, dict) else None
+        names = {n for n in (name, owner_name) if isinstance(n, str)}
+        keys = {(module_identity(row['target']), n) for n in names}
+        keys.update((module_identity(row['target']), row['source'], tuple(row['flags']), n) for n in names)
+        reason = 'accepted binding key unresolved: ' + row['id'] + ': ' + str(name) + ': ' + str(error)
+        return sorted(keys, key=key_text), reason
 
 
 def _reference_closure_inventory(evidence, ledger):
@@ -550,6 +581,11 @@ def _reference_closure_inventory(evidence, ledger):
                     spans.extend(anchor_spans(record))
                 if 'identity' in record:
                     spans.append((record['identity']['rva'], record['identity']['size']))
+                if record.get('owner_storage') == 'complete-owner-member-v1':
+                    from member_storage import profile
+                    _, member = profile(record, name)
+                    identity = member['identity']
+                    spans.append((identity['rva'], identity['size']))
                 if 'fixed_disp32' in record:
                     boundary = record['fixed_disp32']['boundary']
                     spans.append((boundary['rva'], boundary['size']))
@@ -564,14 +600,18 @@ def _reference_closure_inventory(evidence, ledger):
                          int(by_id[other]['rva'], 0) < at + size for at, size in spans)}
             witness_edges[rid].update(hosts)
             key_name = record.get('root') if name == 'callback identity' else name
-            if not isinstance(key_name, str):
-                raise Refusal('accepted callback root key unresolved: ' + rid)
-            data_key = binding_data_key(evidence, row, key_name)
-            if name != 'callback identity':
-                data_witnesses[data_key].update(hosts)
-            witnesses.append(dict(row=rid, symbol=name, record_sha256=digest(canonical(record)),
-                                  spans=[list(span) for span in spans], pending_hosts=sorted(hosts),
-                                  data_key=key_text(data_key) if name != 'callback identity' else None))
+            data_keys, resolution_error = binding_record_keys(evidence, row, key_name, record)
+            if name == 'callback identity':
+                data_keys = [None]
+            for data_key in data_keys:
+                if data_key is not None:
+                    data_witnesses[data_key].update(hosts)
+                witness = dict(row=rid, symbol=name, record_sha256=digest(canonical(record)),
+                               spans=[list(span) for span in spans], pending_hosts=sorted(hosts),
+                               data_key=key_text(data_key) if data_key is not None else None)
+                if resolution_error:
+                    witness['resolution_error'] = resolution_error
+                witnesses.append(witness)
     graph = {rid: row_edges[rid] | witness_edges[rid] |
              set().union(*(data_witnesses[key] for key in row_keys[rid])) for rid in by_id}
     components = depgraph.components(graph)
@@ -640,6 +680,9 @@ def proof_local_anchors(group, evidence, ledger, units, group_anchors):
     if not hasattr(evidence, 'strict_verified_ids') or not hasattr(evidence, 'strict_verification_errors'):
         raise Refusal('fresh strict anchor verification context required')
     closure = proof_reference_closure(group, evidence, ledger, group_anchors)
+    unresolved = [w['resolution_error'] for w in closure['witnesses'] if w.get('resolution_error')]
+    if unresolved:
+        raise Refusal(unresolved[0])
     missing = sorted({w['row'] for w in closure['witnesses']} - set(evidence.strict_verified_ids))
     if missing:
         raise Refusal('accepted binding owner not freshly strict-verified: ' + missing[0])
@@ -1664,6 +1707,7 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
                  anchors=anchors_used, code=code_proved, data=definitions_proved,
                  predecessors=pred, input_fingerprint=input_fingerprint,
                  witness_policy=WITNESS_POLICY, reference_closure=closure,
+                 strict_verified_witness_owner_rows=sorted({w['row'] for w in closure['witnesses']}),
                  scope='verification-only; no recovery.json status or production module')
     proof['proof_sha256'] = digest(canonical(proof))
     return proof
@@ -1861,6 +1905,10 @@ def _independently_verify_old(cert, valid, groups_by_id, evidence, ledger, units
                              predecessor_certificates=_cert_dependencies(cert),
                              accepted_anchor_failures=accepted_anchor_failures)
     except Refusal:
+        return False
+    recorded_proof = cert.get('proof')
+    if (not isinstance(recorded_proof, dict) or
+            recorded_proof.get('strict_verified_witness_owner_rows') != proof['strict_verified_witness_owner_rows']):
         return False
     if not _certificate_envelope_matches_proof(cert, proof, valid):
         return False
