@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "registered_proposals": [
+    "eng1.dispatch_local_1f6f0",
+    "eng1.dispatch_local_1f750",
+    "eng1.dispatch_local_1f870",
+    "eng1.eng1_21aa0",
+    "eng1.tick_spinning_particle",
+    "eng1.eng1_call_26730",
+    "eng1.eng1_call_270c0",
+    "eng1.eng1_call_27720",
+    "eng1.dispatch_local_2e3b0",
+    "eng1.dispatch_local_2ed10",
+    "eng1.dispatch_local_2f340",
+    "eng1.dispatch_local_2f840",
+    "eng1.dispatch_local_2fb70"
+  ],
+  "held": {
+    "eng1.engine_dispatch": {
+      "rva": "0x20300",
+      "reason": "Shrink-only consistency rejects ENG1.DLL | _title_05fb0 | callee recorded under another name. Original shared export at 0x2c1f1 directly calls 0x20300 under that name; the incoming dispatcher row is not instruction-equal and cannot qualify the identity. No debt/gate or protected row was changed.",
+      "registration_probe": {
+        "compiled_size": 880,
+        "native_extent": 880,
+        "nonrelocation_differences": 418,
+        "binding_conflicts": 43
+      },
+      "proposal": {
+        "id": "eng1.engine_dispatch",
+        "target": "assets/pc/HERCULES/ENG1.DLL",
+        "rva": "0x20300",
+        "size": 880,
+        "body_size": 872,
+        "symbol": "_engine_dispatch",
+        "source": "src/shared/engine_dispatch.c",
+        "status": "RECONSTRUCTED",
+        "flags": [
+          "/O2"
+        ],
+        "evidence": "Original-backed registration audit: evidence/mm1_eng1_rows/verification.json#rows.eng1.engine_dispatch. Config-selected source/provider and symbol; evidence/engine_dispatch_region.json Source identity is a reconstruction hypothesis, not strict acceptance.",
+        "boundary": "Function-map span 0x20300..0x20670 (880 bytes); ends at next map entry 0x20670 with 8 trailing byte(s) after the mapped body. Existing config maps the selected dispatcher provider here, but source-to-native identity and full prototype remain unproved.",
+        "name_status": "provisional address label"
+      }
+    }
+  }
+}

@@ -322,6 +322,71 @@ def build_interfaces(sources, root, compile_source):
     return result
 
 
+def in_place_member_input(source, flags, interface, root):
+    """Keep a caller's real header in place; migrate its first member declaration.
+
+    Before the complete type's existing include, an incomplete owner declaration
+    and typed character-address views suffice. The first legacy declaration
+    becomes the real owner declaration; that legacy declaration is supplied by
+    the complete header at its original include. Other externs stay in place.
+    Offsets come only from the freshly compiled owner layout. No storage,
+    fabricated declarations, function movement or declaration padding is added.
+    """
+    header, typ = interface['header'], interface['type']
+    text = source.read_text(encoding='utf-8')
+    include = re.compile(r'^[ \t]*#\s*include\s+"' + re.escape(header.name) + r'"[^\n]*', re.M)
+    includes = list(include.finditer(text))
+    if not includes:
+        return None
+    if len(includes) != 1:
+        raise ValueError('In-place member input needs one direct complete-owner header include')
+    from match import compile_inputs, DEFAULT_TOOLCHAIN
+    if header.resolve() not in compile_inputs(source, flags, DEFAULT_TOOLCHAIN):
+        raise ValueError('In-place member include does not resolve to the reviewed owner header')
+    point = includes[0]
+    tag = re.search(r'^\s*typedef\s+(union|struct)\s+' + re.escape(typ) + r'\s*\{',
+                    header.read_text(encoding='utf-8'), re.M)
+    if tag is None:
+        raise ValueError('In-place member input needs the canonical tagged owner type')
+    declarations = []
+    for declaration in re.finditer(r'(?m)^\s*extern\s+[^;{}]+;', text[:point.start()]):
+        names = [n for n in interface['macros'] if re.search(r'\b' + re.escape(n) + r'\b', declaration.group())]
+        if not names:
+            continue
+        if len(names) != 1:
+            raise ValueError('In-place member input needs one name per legacy declaration')
+        name = names[0]
+        shape = re.fullmatch(r'\s*extern\s+([A-Za-z_][\w\s*]*?)\b' + re.escape(name) +
+                             r'\s*((?:\[\s*(?:0[xX][0-9a-fA-F]+|[0-9]+)\s*\])*)\s*;', declaration.group())
+        if shape is None:
+            raise ValueError('Unsupported in-place legacy member declarator')
+        base, dimensions = shape.groups()
+        path = interface['macros'][name]
+        layout = interface['layout']['members'][path]
+        cast = base.strip() + (' (*)' + dimensions if dimensions else ' *')
+        address = '(unsigned char *)&' + interface['symbol'][1:] + '+' + hex(layout['offset'])
+        view = '(*(' + cast + ')(' + address + '))'
+        declarations.append(dict(name=name, path=path, declaration=declaration.group().strip(),
+                                 start=declaration.start(), end=declaration.end(), expression=view, **layout))
+    if not declarations:
+        raise ValueError('In-place member input has no early legacy member declarations')
+    # Replace storage identity, not declaration count. The first legacy extern
+    # still exists in the complete header, and must have the same declarator.
+    first = declarations[0]
+    if re.sub(r'\s+', '', first['declaration']) not in re.sub(r'\s+', '', header.read_text(encoding='utf-8')):
+        raise ValueError('The complete header must supply the migrated legacy declaration')
+    forward = '\nextern ' + tag[1] + ' ' + typ + ' ' + interface['symbol'][1:] + ';'
+    activation = ''.join('#define ' + d['name'] + ' ' + d['expression'] + '\n' for d in declarations)
+    undef = ''.join('#undef ' + d['name'] + '\n' for d in declarations)
+    at = declarations[-1]['end']
+    text = text[:point.start()] + undef + text[point.start():]
+    text = text[:at] + '\n' + activation + text[at:]
+    text = text[:first['start']] + forward + text[first['end']:]
+    return text, dict(form='in-place-forward-owner-v1',
+                      migrated_declaration=first['name'],
+                      early_views=[{k: v for k, v in d.items() if k not in ('start', 'end')} for d in declarations])
+
+
 def compile_member_input(source, flags, original_object, interfaces, root, compile_source, *, compiler_provenance=()):
     """Production compile-renaming, with exact fresh whole-object qualification."""
     original = COFF(original_object)
@@ -337,10 +402,26 @@ def compile_member_input(source, flags, original_object, interfaces, root, compi
     # caller_wrapper's schema checks use a real member descriptor in strict
     # proofs; source-build adaptation below shares its exact extern removal.
     header = interface['header']
+    in_place = in_place_member_input(source, flags, interface, root)
+    if in_place is not None:
+        text, rewrite = in_place
+    else:
+        text, rewrite = _hoisted_member_input(source, header, interface['macros'])
+    wrapper = _generated(root, 'member-production-', text, source.suffix)
+    obj, command = compile_source(wrapper, [*flags, '/I' + str(source.parent), '/WX'])
+    check = verify_caller(original_object, obj, view, interface['layout']['members'], root,
+                          compiler_provenance=compiler_provenance)
+    return obj, command, [dict(header=view['member']['header'], owner=interface['symbol'], check=check,
+                               layout=interface['layout'], layout_command=interface['layout_command'],
+                               declaration_rewrite=rewrite, compiler_provenance=list(compiler_provenance))]
+
+
+def _hoisted_member_input(source, header, macros):
+    """Legacy input for callers without an existing owner include; exact or fail."""
     text = source.read_text(encoding='utf-8')
     pattern = re.compile(r'(?m)^\s*extern\s+[^;{}]+;')
     def remove(match):
-        found = [n for n in interface['macros'] if re.search(r'\b' + re.escape(n) + r'\b', match.group())]
+        found = [n for n in macros if re.search(r'\b' + re.escape(n) + r'\b', match.group())]
         if not found:
             return match.group()
         if len(found) != 1 or any(c in match.group() for c in ',(='):
@@ -349,50 +430,4 @@ def compile_member_input(source, flags, original_object, interfaces, root, compi
     text = pattern.sub(remove, text)
     text = ('#define HERC_COMPLETE_OWNER_DECLARATIONS_ONLY 1\n#include "' + header.as_posix() +
             '"\n#undef HERC_COMPLETE_OWNER_DECLARATIONS_ONLY\n#line 1 "' + source.as_posix() + '"\n' + text)
-    wrapper = _generated(root, 'member-production-', text, source.suffix)
-    obj, command = compile_source(wrapper, [*flags, '/I' + str(source.parent), '/WX'])
-    padding = 0
-    try:
-        check = verify_caller(original_object, obj, view, interface['layout']['members'], root,
-                              compiler_provenance=compiler_provenance)
-    except ValueError:
-        # VC5 C2's declaration identity uses low nine bits (also measured in
-        # level_frame_01e50). A header can change allocation despite identical
-        # logic. Exactly one measured, storage-free correction is permitted;
-        # every byte/reference is still compared, and any remaining delta fails.
-        from match import DEFAULT_TOOLCHAIN
-        if Path(command[0]).resolve() != (DEFAULT_TOOLCHAIN / 'bin/cl.exe').resolve():
-            raise
-        padding = declaration_padding(original_object, obj)
-        if not padding:
-            raise
-        prefix = ''.join('typedef char herc_member_padding_' + str(i) + ';\n' for i in range(padding))
-        wrapper = _generated(root, 'member-production-', prefix + text, source.suffix)
-        obj, command = compile_source(wrapper, [*flags, '/I' + str(source.parent), '/WX'])
-        check = verify_caller(original_object, obj, view, interface['layout']['members'], root,
-                              compiler_provenance=compiler_provenance)
-    return obj, command, [dict(header=view['member']['header'], owner=interface['symbol'], check=check,
-                               layout=interface['layout'], layout_command=interface['layout_command'],
-                               vc5_declaration_padding=padding, compiler_provenance=list(compiler_provenance))]
-
-
-def declaration_padding(original, adapted):
-    """One measured VC5 static-label counter shift; never a search or acceptance."""
-    a, b = COFF(original), COFF(adapted)
-    def labels(coff):
-        found = {}
-        for symbol in coff.symbols.values():
-            match = re.fullmatch(r'(.+)\$S(\d+)', symbol['name'])
-            if match and symbol['section'] > 0:
-                key = (match[1], symbol['section'], symbol['value'], symbol['type'], symbol['storage'])
-                if key in found:
-                    raise ValueError('Ambiguous VC5 declaration identity')
-                found[key] = int(match[2])
-        return found
-    left, right = labels(a), labels(b)
-    if not left or set(left) != set(right):
-        return None
-    shifts = {(right[k] - left[k]) % 512 for k in left}
-    if len(shifts) != 1:
-        return None
-    return (-shifts.pop()) % 512
+    return text, dict(form='hoisted-header-v1')

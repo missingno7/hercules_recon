@@ -1,0 +1,1284 @@
+{
+  "schema": 1,
+  "family": "eng1_eng1_call_270c0",
+  "functions": [
+    "eng1.eng1_call_270c0",
+    "eng1.allocate_normal_actor"
+  ],
+  "scope": "Finite allocator failure/success, WORD kind 0/1, two synthetic descriptor/owner records, flag inheritance and callback ordering. Original 270c0/27720 instructions establish field offsets and callee ABI. Synthetic records are test inputs, not recovered native capacity or owned data.",
+  "regions": [
+    {
+      "name": "record",
+      "size": 20,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "va": "0x50010000"
+    },
+    {
+      "name": "actor",
+      "size": 308,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "va": "0x50020000"
+    },
+    {
+      "name": "descriptors",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "va": "0x50030000"
+    },
+    {
+      "name": "callbacks",
+      "size": 24,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "va": "0x50040000",
+      "writes": [
+        [
+          0,
+          "u32",
+          1610612736
+        ],
+        [
+          12,
+          "u32",
+          1610612736
+        ]
+      ]
+    },
+    {
+      "name": "config",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x71388",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342373888
+        ]
+      ]
+    },
+    {
+      "name": "callback_config",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x71370",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342439424
+        ]
+      ]
+    },
+    {
+      "name": "kind_info",
+      "size": 16,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x6fee8",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342242816
+        ],
+        [
+          8,
+          "u32",
+          1342242784
+        ]
+      ]
+    },
+    {
+      "name": "pool_pointer",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x72860",
+      "writes": [
+        [
+          0,
+          "u32",
+          1342308352
+        ]
+      ]
+    },
+    {
+      "name": "word_71308",
+      "size": 2,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x71308",
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "word_713b4",
+      "size": 2,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x713b4",
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "word_713a8",
+      "size": 2,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x713a8",
+      "writes": [
+        [
+          0,
+          "u16",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "word_713c4",
+      "size": 2,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x713c4",
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "word_71378",
+      "size": 2,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      },
+      "rva": "0x71378",
+      "writes": [
+        [
+          0,
+          "u16",
+          0
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_configuration_dword_71388": "$config",
+    "_g_configuration_dword_71370": "$callback_config",
+    "_g_kind_info": "$kind_info",
+    "_g_normal_actor_pool": "$pool_pointer",
+    "_g_configuration_word_71308": "$word_71308",
+    "_g_configuration_word_713b4": "$word_713b4",
+    "_g_configuration_word_713a8": "$word_713a8",
+    "_g_configuration_word_713c4": "$word_713c4",
+    "_g_configuration_word_71378": "$word_71378"
+  },
+  "stubs": {
+    "initialize": {
+      "rva": "0x27520",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "symbols": [
+        "_initialize_normal_actor"
+      ],
+      "observe": [
+        "record",
+        "actor"
+      ]
+    },
+    "callback": {
+      "va": "0x60000000",
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "observe": [
+        "record",
+        "actor"
+      ],
+      "default": {
+        "eax": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "failure-kind0-group0-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind0-group0-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind0-group1-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind0-group1-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind1-group0-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind1-group0-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind1-group1-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "failure-kind1-group1-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            65535
+          ]
+        ]
+      },
+      "responses": {},
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind0-group0-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind0-group0-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind0-group1-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind0-group1-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            0
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind1-group0-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind1-group0-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        0
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind1-group1-flags0",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            0
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    },
+    {
+      "name": "success-kind1-group1-flags1000",
+      "entry": "eng1.eng1_call_270c0",
+      "args": [
+        "$record",
+        1
+      ],
+      "writes": {
+        "record": [
+          [
+            0,
+            "u32",
+            2147483648
+          ],
+          [
+            4,
+            "u32",
+            2147483647
+          ],
+          [
+            8,
+            "u32",
+            4293918720
+          ],
+          [
+            12,
+            "u16",
+            4096
+          ],
+          [
+            14,
+            "u16",
+            43981
+          ],
+          [
+            16,
+            "u16",
+            1
+          ]
+        ],
+        "actor": [
+          [
+            46,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "responses": {
+        "initialize": [
+          {
+            "eax": 0,
+            "writes": [
+              [
+                "$actor",
+                149,
+                "u8",
+                32
+              ],
+              [
+                "$actor",
+                84,
+                "u32",
+                1073741888
+              ]
+            ]
+          }
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ],
+      "pop": 0
+    }
+  ],
+  "trace_helpers": {
+    "eng1.allocate_normal_actor": {
+      "args": [
+        "u16"
+      ],
+      "pop": 0,
+      "internal": true
+    }
+  }
+}
