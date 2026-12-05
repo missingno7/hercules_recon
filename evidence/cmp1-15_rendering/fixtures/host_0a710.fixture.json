@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "family": "px15_host_0a710_vram_upload",
+  "scope": "Finite upload and callback fixture for the byte-loop path for low-half VRAM rows across a 128-pixel boundary, row 256, and the empty high-half range. Native code targets absolute VRAM base 0x96e6e0 and calls the verified zero-argument callback at RVA 0xbd80; high-half nonempty uploads and production VRAM ownership are outside this fixture.",
+  "functions": [
+    "exe.host_0a710"
+  ],
+  "map_only": [
+    "exe.host_0a710",
+    "_host_0a710"
+  ],
+  "regions": [
+    {
+      "name": "vram",
+      "va": "0x96e6e0",
+      "size": 590080,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "source",
+      "va": "0x60000000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+      }
+    },
+    {
+      "name": "rect",
+      "va": "0x60010000",
+      "size": 8,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_host_vram": "$vram"
+  },
+  "stubs": {
+    "host_invoke_callback_zero": {
+      "rva": "0xbd80",
+      "symbols": [
+        "_host_invoke_callback_zero"
+      ],
+      "args": [],
+      "pop": 0,
+      "domain": "zero-argument callback effect is excluded",
+      "responses": [
+        {}
+      ]
+    },
+    "unreached_compiler_memcpy": {
+      "va": "0x71000000",
+      "symbols": [
+        "_memcpy"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "modern CRT fallback is mapped only for relocation; selected scenarios stay on the original byte-loop path and must not call it"
+    }
+  },
+  "cases": [
+    {
+      "name": "two-low-half-rows",
+      "entry": "exe.host_0a710",
+      "args": [
+        "0x60010000",
+        "0x60000000"
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cross-128-pixel-edge",
+      "entry": "exe.host_0a710",
+      "args": [
+        "0x60010000",
+        "0x60000000"
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            1
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "low-half-row-256",
+      "entry": "exe.host_0a710",
+      "args": [
+        "0x60010000",
+        "0x60000000"
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            256
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "empty-high-half-range",
+      "entry": "exe.host_0a710",
+      "args": [
+        "0x60010000",
+        "0x60000000"
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            5
+          ],
+          [
+            2,
+            "u16",
+            512
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

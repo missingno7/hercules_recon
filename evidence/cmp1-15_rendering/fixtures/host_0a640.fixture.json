@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "family": "px15_host_0a640_tpage",
+  "scope": "Finite replay of host_0a640 rectangle construction, call ordering and texture-page result. Its direct native helper call to HERCULES.EXE RVA 0xa710 is recorded with two cdecl stack arguments and an 8-byte input stack scratch; helper effects beyond the call boundary are excluded. The zero-argument callback at RVA 0xa340 is scripted with returns 0, 1 or 2.",
+  "functions": [
+    "exe.host_0a640"
+  ],
+  "map_only": [
+    "exe.host_0a640",
+    "_host_0a640"
+  ],
+  "regions": [
+    {
+      "name": "pixels",
+      "va": "0x60000000",
+      "size": 32,
+      "kind": "buffer",
+      "initial": {
+        "hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+      }
+    }
+  ],
+  "bindings": {},
+  "stubs": {
+    "host_0a710": {
+      "rva": "0xa710",
+      "symbols": [
+        "_host_0a710"
+      ],
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "stack_scratch": {
+        "0": 8
+      },
+      "stack_scratch_inputs": [
+        "0"
+      ],
+      "observe": [
+        "pixels"
+      ],
+      "observe_sha256": true,
+      "responses": [
+        {}
+      ]
+    },
+    "host_zero_callback": {
+      "rva": "0xa340",
+      "symbols": [
+        "_host_zero_callback"
+      ],
+      "args": [],
+      "pop": 0,
+      "responses": []
+    }
+  },
+  "cases": [
+    {
+      "name": "first-callback-one",
+      "entry": "exe.host_0a640",
+      "args": [
+        1610612736,
+        2,
+        3,
+        64,
+        288,
+        3,
+        4
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "second-callback-two",
+      "entry": "exe.host_0a640",
+      "args": [
+        1610612736,
+        1,
+        1,
+        128,
+        512,
+        7,
+        9
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-callback-selects-low",
+      "entry": "exe.host_0a640",
+      "args": [
+        1610612736,
+        3,
+        2,
+        1023,
+        255,
+        1,
+        1
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ]
+}

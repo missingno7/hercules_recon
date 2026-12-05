@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "family": "px15_host_0a8f0_vram_move",
+  "scope": "Finite VRAM move cases for the slow byte-loop path across 128-pixel column mapping, including low-half row 256 and an empty high-half range. Native code targets absolute VRAM base 0x96e6e0 and records the zero-argument callback at RVA 0xbd80. Fast memcpy spans, nonempty high-half rows and production VRAM ownership are outside this fixture.",
+  "functions": [
+    "exe.host_0a8f0"
+  ],
+  "map_only": [
+    "exe.host_0a8f0",
+    "_host_0a8f0"
+  ],
+  "regions": [
+    {
+      "name": "vram",
+      "va": "0x96e6e0",
+      "size": 590592,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          2814,
+          "u8",
+          17
+        ],
+        [
+          2815,
+          "u8",
+          18
+        ],
+        [
+          68096,
+          "u8",
+          19
+        ],
+        [
+          68097,
+          "u8",
+          20
+        ],
+        [
+          3070,
+          "u8",
+          33
+        ],
+        [
+          3071,
+          "u8",
+          34
+        ],
+        [
+          68352,
+          "u8",
+          35
+        ],
+        [
+          68353,
+          "u8",
+          36
+        ],
+        [
+          524542,
+          "u8",
+          49
+        ],
+        [
+          524543,
+          "u8",
+          50
+        ],
+        [
+          589824,
+          "u8",
+          51
+        ],
+        [
+          589825,
+          "u8",
+          52
+        ]
+      ]
+    },
+    {
+      "name": "rect",
+      "va": "0x60010000",
+      "size": 8,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_host_vram": "$vram"
+  },
+  "stubs": {
+    "host_invoke_callback_zero": {
+      "rva": "0xbd80",
+      "symbols": [
+        "_host_invoke_callback_zero"
+      ],
+      "args": [],
+      "pop": 0,
+      "domain": "zero-argument callback effect excluded",
+      "responses": [
+        {}
+      ]
+    },
+    "unreached_compiler_memcpy": {
+      "va": "0x71000000",
+      "symbols": [
+        "_memcpy"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "pop": 0,
+      "domain": "modern CRT fallback is mapped only for relocation; selected scenarios stay on the original byte-loop path and must not call it"
+    }
+  },
+  "cases": [
+    {
+      "name": "two-low-half-rows-cross-column-map",
+      "entry": "exe.host_0a8f0",
+      "args": [
+        "0x60010000",
+        127,
+        20
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            10
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            2
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    },
+    {
+      "name": "source-row-256-destination-258",
+      "entry": "exe.host_0a8f0",
+      "args": [
+        "0x60010000",
+        127,
+        258
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            256
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            1
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    },
+    {
+      "name": "empty-high-half-range",
+      "entry": "exe.host_0a8f0",
+      "args": [
+        "0x60010000",
+        127,
+        512
+      ],
+      "writes": {
+        "rect": [
+          [
+            0,
+            "u16",
+            127
+          ],
+          [
+            2,
+            "u16",
+            512
+          ],
+          [
+            4,
+            "u16",
+            2
+          ],
+          [
+            6,
+            "u16",
+            0
+          ]
+        ]
+      },
+      "returns": [
+        "eax:u32"
+      ]
+    }
+  ]
+}

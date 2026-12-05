@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "family": "px15_eng3_sprite_cells_09da0",
+  "scope": "Finite high-bit skip path for one four-byte cell descriptor; real state is limited to exact original globals g_29d90 at RVA 0x3fa38 and g_29d94 at RVA 0x3fa3c, per config/eng3/section_image.json. Their values are controlled by this fixture. Other source imports are bound to exact original ENG3 RVAs; renderer/data payload paths are not exercised.",
+  "functions": [],
+  "unindexed_functions": [
+    {
+      "id": "ENG3:09da0",
+      "target": "assets/pc/HERCULES/ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "rva": "0x9da0",
+      "size": 1072,
+      "source": "src/eng3/sprite_cells_09da0.c",
+      "symbol": "_eng3_9da0",
+      "flags": [
+        "/O2"
+      ]
+    }
+  ],
+  "map_only": [
+    "ENG3:09da0"
+  ],
+  "regions": [
+    {
+      "name": "descriptor",
+      "va": "0x60010000",
+      "size": 4,
+      "kind": "buffer",
+      "initial": {
+        "hex": "80000000"
+      }
+    },
+    {
+      "name": "cell_cursor",
+      "rva": "0x3fa38",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "cell_count",
+      "rva": "0x3fa3c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g264f0",
+      "rva": "0x264f0",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g264f8",
+      "rva": "0x264f8",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g26508",
+      "rva": "0x26508",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g29590",
+      "rva": "0x29590",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g2df60",
+      "rva": "0x2df60",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "g2d32c",
+      "rva": "0x2d32c",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "sprite_cells",
+      "rva": "0x42560",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_g_29d90": "$cell_cursor",
+    "_g_29d94": "$cell_count",
+    "_g_264f0": "$g264f0",
+    "_g_264f8": "$g264f8",
+    "_g_26508": "$g26508",
+    "_g_29590": "$g29590",
+    "_g_2df60": "$g2df60",
+    "_g_2d32c": "$g2d32c",
+    "_g_eng3_sprite_cells_42560": "$sprite_cells"
+  },
+  "stubs": {
+    "unreached_eng3_title_0c6d0": {
+      "rva": "0x1fc40",
+      "symbols": [
+        "_title_0c6d0"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": []
+    },
+    "unreached_eng3_title_041d0": {
+      "rva": "0xa1d0",
+      "symbols": [
+        "_title_041d0"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": []
+    },
+    "unreached_compiler_memset": {
+      "va": "0x71002000",
+      "symbols": [
+        "_memset"
+      ],
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "compiler_runtime": "msvc_memset"
+    }
+  },
+  "cases": [
+    {
+      "name": "high-bit-descriptor-skip-resets-invalid-cursor",
+      "entry": "ENG3:09da0",
+      "args": [
+        1610678272,
+        1,
+        0
+      ],
+      "writes": {
+        "cell_cursor": [
+          [
+            0,
+            "u32",
+            84
+          ]
+        ],
+        "cell_count": [
+          [
+            0,
+            "u32",
+            7
+          ]
+        ]
+      }
+    }
+  ]
+}

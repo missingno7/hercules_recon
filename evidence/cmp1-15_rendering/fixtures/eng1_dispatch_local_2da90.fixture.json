@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "family": "px15_eng1_mesh_empty_groups",
+  "scope": "Finite empty-resource-group traversal for modes 0, 1 and 2. Uses the original matrix/frame-config bytes, one fixture EngineContext, a 0x84-byte resource-state view with group_count forced to zero, and a 64-byte scratch matrix output. Row streams, row/column buffers, dispatch_local_2df20, and frame callback behavior are excluded; their exact native references are bound but must remain unreachable.",
+  "functions": [
+    "eng1.dispatch_local_2da90"
+  ],
+  "map_only": [
+    "eng1.dispatch_local_2da90",
+    "_dispatch_local_2da90"
+  ],
+  "regions": [
+    {
+      "name": "identity_matrix",
+      "rva": "0x5ce28",
+      "size": 32,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x5ce28"
+      }
+    },
+    {
+      "name": "render_transform",
+      "rva": "0x70c60",
+      "size": 32,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70c60"
+      }
+    },
+    {
+      "name": "mode",
+      "rva": "0x70d00",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "element_width",
+      "rva": "0x70d14",
+      "size": 2,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70d14"
+      }
+    },
+    {
+      "name": "camera_x",
+      "rva": "0x70ca0",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_z",
+      "rva": "0x70ca8",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "camera_z_base",
+      "rva": "0x70d1c",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "frame_callback",
+      "rva": "0x70d24",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "header_pointer_70d54",
+      "rva": "0x70d54",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70d54"
+      }
+    },
+    {
+      "name": "header_pointer_70d58",
+      "rva": "0x70d58",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70d58"
+      }
+    },
+    {
+      "name": "frame_config",
+      "rva": "0x5df08",
+      "size": 28,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x5df08"
+      }
+    },
+    {
+      "name": "rebuilt_row_pointers",
+      "rva": "0x70dcc",
+      "size": 4,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70dcc"
+      }
+    },
+    {
+      "name": "rebuilt_row_offsets",
+      "rva": "0x70e0c",
+      "size": 2,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x70e0c"
+      }
+    },
+    {
+      "name": "resource_state",
+      "rva": "0x70e4c",
+      "size": 132,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "pe_rva": "0x70e4c"
+      }
+    },
+    {
+      "name": "engine_interface",
+      "rva": "0x70f20",
+      "size": 20,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          4,
+          "u32",
+          "0x60010000"
+        ],
+        [
+          16,
+          "u32",
+          "0x60030000"
+        ]
+      ]
+    },
+    {
+      "name": "context",
+      "va": "0x60010000",
+      "size": 68,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u8",
+          0
+        ],
+        [
+          56,
+          "u32",
+          305419896
+        ]
+      ]
+    },
+    {
+      "name": "matrix_scratch",
+      "va": "0x60030000",
+      "size": 64,
+      "kind": "buffer",
+      "writable": true,
+      "initial": {
+        "fill": 165
+      }
+    },
+    {
+      "name": "unreached_traversal",
+      "rva": "0x2df20",
+      "size": 1,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "pe_rva": "0x2df20"
+      }
+    }
+  ],
+  "bindings": {
+    "_g_render_identity_5ce28": "$identity_matrix",
+    "_g_render_transform_70c60": "$render_transform",
+    "_g_mode_table_value_70d00": "$mode",
+    "_g_element_width_70d14": "$element_width",
+    "_g_camera_x_70ca0": "$camera_x",
+    "_g_camera_z_70ca8": "$camera_z",
+    "_g_camera_z_base_70d1c": "$camera_z_base",
+    "_g_frame_global_70d24": "$frame_callback",
+    "_g_header_pointer_70d54": "$header_pointer_70d54",
+    "_g_header_pointer_70d58": "$header_pointer_70d58",
+    "_g_frame_config_5df08": "$frame_config",
+    "_g_rebuilt_row_pointers_70dcc": "$rebuilt_row_pointers",
+    "_g_rebuilt_row_offsets_70e0c": "$rebuilt_row_offsets",
+    "_g_resource_group_state_70e4c": "$resource_state",
+    "_g_engine_interface": "$engine_interface",
+    "_dispatch_local_2df20": "$unreached_traversal"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "empty-groups-mode-0",
+      "entry": "eng1.dispatch_local_2da90",
+      "args": [],
+      "writes": {
+        "mode": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ],
+        "resource_state": [
+          [
+            130,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "empty-groups-mode-1",
+      "entry": "eng1.dispatch_local_2da90",
+      "args": [],
+      "writes": {
+        "mode": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ],
+        "resource_state": [
+          [
+            130,
+            "u8",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "empty-groups-mode-2",
+      "entry": "eng1.dispatch_local_2da90",
+      "args": [],
+      "writes": {
+        "mode": [
+          [
+            0,
+            "u8",
+            2
+          ]
+        ],
+        "resource_state": [
+          [
+            130,
+            "u8",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

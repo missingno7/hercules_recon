@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "family": "px15_host_0a3f0_tpage",
+  "scope": "Finite input and callback-result domain for the texture-page selector. The native direct call at HERCULES.EXE RVA 0xa340 is recorded as a zero-argument boundary with stack cleanup zero; callback implementation effects are outside this fixture.",
+  "functions": [
+    "exe.host_0a3f0"
+  ],
+  "map_only": [
+    "exe.host_0a3f0",
+    "_host_0a3f0"
+  ],
+  "regions": [],
+  "bindings": {},
+  "stubs": {
+    "host_zero_callback": {
+      "rva": "0xa340",
+      "symbols": [
+        "_host_zero_callback"
+      ],
+      "args": [],
+      "pop": 0,
+      "domain": "zero-argument callback return values 0, 1 and 2; no callback state modeled"
+    }
+  },
+  "cases": [
+    {
+      "name": "first-callback-one-selects-high-page",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        2,
+        3,
+        64,
+        288
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "second-callback-two-selects-high-page",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        1,
+        1,
+        128,
+        512
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero-callbacks-select-low-page",
+      "entry": "exe.host_0a3f0",
+      "args": [
+        3,
+        2,
+        1023,
+        255
+      ],
+      "returns": [
+        "eax:u16"
+      ],
+      "responses": {
+        "host_zero_callback": [
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          }
+        ]
+      }
+    }
+  ]
+}

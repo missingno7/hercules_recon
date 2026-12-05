@@ -1,0 +1,234 @@
+{
+  "fixture_version": 1,
+  "label": "ENG1 2f120 bounded one-loop vertex interpolation",
+  "fixture_scaffolding": {
+    "limit": "Synthetic stream, sine prefix, scratch and recording native helper boundaries only; no engine table identity or full mesh domain claim."
+  },
+  "regions": [
+    {
+      "name": "stream",
+      "va": "0x60010000",
+      "size": 12,
+      "kind": "buffer",
+      "initial": {
+        "hex": "200300024000000100000000"
+      }
+    },
+    {
+      "name": "visit",
+      "va": "0x60020000",
+      "size": 116,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          24,
+          "u32",
+          0
+        ],
+        [
+          28,
+          "u32",
+          7
+        ],
+        [
+          56,
+          "u32",
+          651
+        ],
+        [
+          68,
+          "u32",
+          0
+        ],
+        [
+          80,
+          "u32",
+          17
+        ]
+      ]
+    },
+    {
+      "name": "engine_iface",
+      "rva": "0x70f20",
+      "size": 20,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          16,
+          "u32",
+          1610809344
+        ]
+      ]
+    },
+    {
+      "name": "sine_pointer",
+      "rva": "0x70f34",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          1610940416
+        ]
+      ]
+    },
+    {
+      "name": "cached_column",
+      "rva": "0x6ffb8",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u32",
+          5
+        ]
+      ]
+    },
+    {
+      "name": "scratch",
+      "va": "0x60030000",
+      "size": 80,
+      "kind": "buffer",
+      "initial": {
+        "fill": 165
+      }
+    },
+    {
+      "name": "sine_values",
+      "va": "0x60050000",
+      "size": 8192,
+      "kind": "buffer",
+      "initial": {
+        "fill": 0
+      },
+      "writes": [
+        [
+          0,
+          "u16",
+          4096
+        ],
+        [
+          6144,
+          "u16",
+          57344
+        ]
+      ]
+    }
+  ],
+  "bindings": {
+    "_g_engine_interface": "$engine_iface",
+    "_g_sine_table_70f34": "$sine_pointer",
+    "_g_mesh_cached_column_6ffb8": "$cached_column"
+  },
+  "stubs": {
+    "title_0c760": {
+      "rva": "0x2c690",
+      "symbols": [
+        "_title_0c760"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ],
+      "stack_scratch": {
+        "0": 8
+      },
+      "stack_scratch_inputs": [
+        0
+      ]
+    },
+    "title_0c7b0": {
+      "rva": "0x2c6e0",
+      "symbols": [
+        "_title_0c7b0"
+      ],
+      "args": [],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c810": {
+      "rva": "0x2c760",
+      "symbols": [
+        "_title_0c810"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    },
+    "title_0c850": {
+      "rva": "0x2c7b0",
+      "symbols": [
+        "_title_0c850"
+      ],
+      "args": [
+        "u32"
+      ],
+      "pop": 0,
+      "default": {
+        "eax": 0
+      },
+      "observe": [
+        "visit",
+        "scratch"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "two-vertices-one-loop-then-final-edge",
+      "entry": "eng1.dispatch_local_2f120",
+      "args": [
+        1610678272,
+        1610743808,
+        2
+      ]
+    }
+  ],
+  "schema": 1,
+  "family": "px15_eng1_dispatch_2f120",
+  "scope": "Finite synthetic stream and sparse sine values for one count-two mesh visitor run. Recording stubs intercept exact internal ENG1 helper RVAs; no original sine table contents, scratch capacity, or other visitor modes are claimed.",
+  "functions": [
+    "eng1.dispatch_local_2f120"
+  ],
+  "map_only": [
+    "eng1.dispatch_local_2f120"
+  ]
+}

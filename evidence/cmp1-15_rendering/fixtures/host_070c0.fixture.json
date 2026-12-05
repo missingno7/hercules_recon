@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "family": "px15_host_070c0_shade",
+  "scope": "Finite early-path test of host_070c0 shade-byte selection and guarded remap. Fixture-only source input changes only the static shade byte to an external binding at the original 0x436a0c storage; all function statements remain unchanged. The full 320x240 pixel-remap branch exceeds the interpreter one-million-instruction limit; production table ownership and all remap values remain outside this claim.",
+  "functions": [
+    "exe.host_070c0"
+  ],
+  "map_only": [
+    "exe.host_070c0",
+    "_host_070c0"
+  ],
+  "regions": [
+    {
+      "name": "shade_level",
+      "rva": "0x36a0c",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "trace_writes": true,
+      "initial": {
+        "pe_rva": "0x36a0c"
+      }
+    },
+    {
+      "name": "shade_table",
+      "rva": "0x51c488",
+      "size": 65536,
+      "kind": "global",
+      "writable": false,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pixels",
+      "va": "0x60000000",
+      "size": 76800,
+      "kind": "buffer",
+      "initial": {
+        "fill": 4
+      }
+    },
+    {
+      "name": "pixels_pointer",
+      "rva": "0x7a0210",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "lock",
+      "rva": "0x7a01f0",
+      "size": 1,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    },
+    {
+      "name": "pitch",
+      "rva": "0x7a0214",
+      "size": 4,
+      "kind": "global",
+      "writable": true,
+      "initial": {
+        "fill": 0
+      }
+    }
+  ],
+  "bindings": {
+    "_px15_shade_level": "$shade_level",
+    "_g_host_graphics_shade_51c488": "$shade_table",
+    "_g_exe_ba0210": "$pixels_pointer",
+    "_g_exe_ba01f0": "$lock",
+    "_g_exe_ba0214": "$pitch"
+  },
+  "stubs": {},
+  "cases": [
+    {
+      "name": "store-shade-0x20",
+      "entry": "exe.host_070c0",
+      "args": [
+        32
+      ]
+    },
+    {
+      "name": "previous-default-shade-does-not-remap",
+      "entry": "exe.host_070c0",
+      "args": [
+        255
+      ],
+      "writes": {
+        "pixels_pointer": [
+          [
+            0,
+            "u32",
+            1610612736
+          ]
+        ],
+        "lock": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ],
+        "pitch": [
+          [
+            0,
+            "u32",
+            320
+          ]
+        ]
+      }
+    },
+    {
+      "name": "null-pixels-skips-remap",
+      "entry": "exe.host_070c0",
+      "args": [
+        255
+      ],
+      "writes": {
+        "shade_level": [
+          [
+            0,
+            "u8",
+            32
+          ]
+        ],
+        "pixels_pointer": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "lock": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ],
+        "pitch": [
+          [
+            0,
+            "u32",
+            320
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unlocked-frame-skips-remap",
+      "entry": "exe.host_070c0",
+      "args": [
+        255
+      ],
+      "writes": {
+        "shade_level": [
+          [
+            0,
+            "u8",
+            32
+          ]
+        ],
+        "pixels_pointer": [
+          [
+            0,
+            "u32",
+            1610612736
+          ]
+        ],
+        "lock": [
+          [
+            0,
+            "u8",
+            0
+          ]
+        ],
+        "pitch": [
+          [
+            0,
+            "u32",
+            320
+          ]
+        ]
+      }
+    },
+    {
+      "name": "non-sentinel-shade-stores-with-frame-active",
+      "entry": "exe.host_070c0",
+      "args": [
+        127
+      ],
+      "writes": {
+        "shade_level": [
+          [
+            0,
+            "u8",
+            32
+          ]
+        ],
+        "pixels_pointer": [
+          [
+            0,
+            "u32",
+            1610612736
+          ]
+        ],
+        "lock": [
+          [
+            0,
+            "u8",
+            1
+          ]
+        ],
+        "pitch": [
+          [
+            0,
+            "u32",
+            320
+          ]
+        ]
+      }
+    }
+  ]
+}
