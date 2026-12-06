@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "finite_effects_with_identified_code_pointer",
+  "scope": "Complete final declared memory and ordered modeled service calls, with exactly one proven function-pointer identity translation. Not strict/masked acceptance or complete ownership.",
+  "raw_receipt_sha256": "f9374a2cc576b7cfe92f47245ec3d9e1dc10b359071e6e6994d61aa361ef6c35",
+  "fixture_sha256": "f9983fc6641ac42a487f3229b394286d51e6e4bdf38b17af24c06dfe0aee31f7",
+  "identity_sha256": "5f40c8bd3fd5f28d00b7e901e25c6c4a797251d2f62ed8e978daaab6c0253615",
+  "normalizer_sha256": "84a40368ef11429c363eae61b8a04ac2a628b6c9c5eb0831993dd9bd3ecb224f",
+  "compilers": {
+    "vc5": {
+      "passed": 21,
+      "cases_run": 21,
+      "pointer_field_offset": 40,
+      "native_pointer": "0x10019440",
+      "candidate_pointer": "0x70001000",
+      "expected_native_table_sha256": "27ae2d4050da25fcded717dacf5c286ff1ee761a5f8ec2aeb1771ba81a728abf",
+      "expected_candidate_table_sha256": "c6265abae7a258cc30d6573482e4bf8347bae58594db2ec7fbbd32f963af77d5"
+    },
+    "modern-msvc": {
+      "passed": 21,
+      "cases_run": 21,
+      "pointer_field_offset": 40,
+      "native_pointer": "0x10019440",
+      "candidate_pointer": "0x70001000",
+      "expected_native_table_sha256": "27ae2d4050da25fcded717dacf5c286ff1ee761a5f8ec2aeb1771ba81a728abf",
+      "expected_candidate_table_sha256": "c6265abae7a258cc30d6573482e4bf8347bae58594db2ec7fbbd32f963af77d5"
+    }
+  },
+  "negative_controls": {
+    "wrong_pointer": "rejected",
+    "wrong_hole": "rejected",
+    "missing_call": "rejected",
+    "data_effect": "rejected"
+  },
+  "passed": 42,
+  "cases_run": 42
+}

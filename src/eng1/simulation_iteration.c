@@ -185,7 +185,10 @@ void __cdecl eng1_native_code_target_0015780(void)
     eng1_12040();
     if (g_eng1_setup_word_6ef90) {
         ++g_eng1_setup_word_6ef90;
-        g_eng1_setup_dword_717b4 = g_eng1_sequence_551e8[(unsigned short)*(unsigned long *)&g_eng1_setup_word_6ef90];
+        /* Native 159b6 reads a DWORD, then 159bc discards its upper WORD.
+         * The typed scalar supplies exactly the observable low WORD without
+         * reading beyond its reconstructed two-byte storage. */
+        g_eng1_setup_dword_717b4 = g_eng1_sequence_551e8[g_eng1_setup_word_6ef90];
         if (!g_eng1_setup_dword_717b4) g_eng1_setup_word_6ef90 = 0;
     }
     used = ~g_native_word_72168;
