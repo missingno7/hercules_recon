@@ -37,11 +37,11 @@
       "source": "src/eng1/actor_handlers_mid.c",
       "function": "eng1_22440",
       "kind": "incomplete_data_read",
-      "condition": "Group-record accesses outside records 0..7 remain guarded, except the native player-cursor top-pointer reads at indices 8 (RVA 0x6fdec) and 22 (RVA 0x6ff74).",
-      "original_context": "The group owner remains 224 bytes at RVA 0x6fd00. Native 22a79..22a87 sign-extends the kind-1 player animation cursor, rather than a group number. Mixed L7 reaches cursor 22 in original stream 53f20 record {49,0}; the resulting separate loader-zero DWORD 6ff74 is inside the bridged original .data image.",
-      "runtime_report": "Mixed password 7 previously completed 548 ticks, then guarded cursor22/top at6ff74. This measured read is now admitted; other unsupported accesses remain fail-before-access.",
-      "evidence": "evidence/gp7_cluster_cursor_2026_12_06.json; evidence/dx1_eng1_data_extents_2026_12_04.json; evidence/lv1_runtime_cells_2026_12_02.json",
-      "verification": "Native, freshly compiled VC5 and modern 15d00 producer replay agrees on root53f20 and cursor21->22. This does not enlarge the group owner or admit other out-of-table fields."
+      "condition": "Group accesses outside records0..7 remain guarded, except kind1/player top reads at cursors8(6fdec),11(6fe40),15(6feb0),22(6ff74).",
+      "original_context": "Native22a79..22a87 sign-extends the player animation cursor, then reads DWORD6fd0c+28*cursor. Cursor11 aliases the independent reset DWORD6fe40; cursor15 reads loader-zero gap6feb0. The group owner remains224 bytes/eight records.",
+      "runtime_report": "Before this admission, P7 idle1735 ticks guarded cursor15 from53830 record{1,6}; mixed2138 guarded cursor11 from53f20 record{39,0}. Both source-runtime values were0.",
+      "evidence": "evidence/gp7i_cluster_reads_2026_12_06.json; evidence/gp7_cluster_cursor_2026_12_06.json; evidence/F1_round10_02_medusa_reset.json",
+      "verification": "Six finite original/VC5/modern producer cases check15d00, provisional16790 and accepted17ba0; seven consumer cases include unmodified loader-zero image and nonzero live-memory controls. No measured upstream defect or added capacity."
     },
     {
       "module": "ENG1.DLL",

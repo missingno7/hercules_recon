@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "base_commit": "10bb48b5ec19e811f7f2df41d3cb85665362c57d",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source": "src/eng1/actor_handlers_mid.c",
+  "before_sha256": "781410e259dfbcdefeb27002359b55b87f65e79cb5cf511fea3848e501e86535",
+  "after_sha256": "9559f5f83ef6f0595392299b0c74179e5649eee98ef1329d0e8181df6b864f94",
+  "question": "Are the P7 idle and mixed out-of-group top reads caused by a reconstructed index defect, or are they native player animation cursor accesses to adjacent memory?",
+  "observations": [
+    {
+      "route": "idle",
+      "ticks": 1735,
+      "index": 15,
+      "field": "top pointer DWORD +0x0c",
+      "instruction_rva": "0x22a87",
+      "address_rva": "0x6feb0",
+      "source_trace": [
+        "GP7I player cursor=15 counter=0 state=0 sprite=1 image_rva=53830 top_rva=6feb0 value=0",
+        "GP7I index=15 line=1093 tick=-1737"
+      ],
+      "stream_rva": "0x53830",
+      "record_hex": "01000600",
+      "layout": {
+        "section": ".data",
+        "raw_end": "0x6e800",
+        "virtual_end": "0x74658",
+        "file_backed": false,
+        "initial_bytes": "00000000",
+        "exact_highlow_references": [],
+        "owner": "Unowned loader-zero gap; no new storage owner claimed"
+      }
+    },
+    {
+      "route": "mixed",
+      "ticks": 2138,
+      "index": 11,
+      "field": "top pointer DWORD +0x0c",
+      "instruction_rva": "0x22a87",
+      "address_rva": "0x6fe40",
+      "source_trace": [
+        "GP7I player cursor=11 counter=0 state=0 sprite=39 image_rva=53f20 top_rva=6fe40 value=0",
+        "GP7I index=11 line=1093 tick=-2140"
+      ],
+      "stream_rva": "0x53f20",
+      "record_hex": "27000000",
+      "layout": {
+        "section": ".data",
+        "raw_end": "0x6e800",
+        "virtual_end": "0x74658",
+        "file_backed": false,
+        "initial_bytes": "00000000",
+        "exact_highlow_references": [
+          "0x2106e"
+        ],
+        "owner": "_g_cluster_unknown_6fe40 (independent four-byte reset cell)"
+      }
+    }
+  ],
+  "producer_chain": [
+    {
+      "id": "eng1.dispatch_local_15d00",
+      "status": "RECONSTRUCTED",
+      "role": "Immediate signed WORD cursor producer at15d26; native14->15 in53830 then six decrement-only calls ends15/timer0/sprite1; native10->11 in53f20 ends11/timer0/sprite39.",
+      "check": "Fresh complete-TU VC5 and modern contributions agree with original actor state, snapshots and state72108 for six finite cases; ordered writes retained in replay."
+    },
+    {
+      "id": "eng1.dispatch_local_15d00",
+      "status": "RECONSTRUCTED",
+      "role": "Idle loop opcode-8 at53830 record16 resets root53820/index-1; opcode-7 at53820 record1 with parameter2 decrements to1 and selects53830 at15ed0. Mixed opcode-35 at53ea0 record16 with held0 sets root53f20 at1641c and recurses, preserving the original additional outer-loop advance.",
+      "check": "Both selections are composed in the native/VC5/modern replay; no discrepancy in measured paths."
+    },
+    {
+      "id": "eng1.dispatch_local_16790",
+      "status": "CODEGEN_SIMILAR",
+      "role": "Idle default-root producer167f4 writes53820; resets timer/index to-1, calls15d00, then parameter2/facing_zff.",
+      "check": "Masked status is provisional, not strict. Original instructions167e6..1682f were reviewed and the composed default branch freshly replayed against both compilers."
+    },
+    {
+      "id": "eng1.17ba0",
+      "status": "FUNCTION_MATCH_RELOCATED",
+      "role": "Mixed held&key70 selection17bc5 supplies root53ea0; resets timer/index, calls15d00.",
+      "check": "Accepted ledger reference/instruction proof freshly protected by1592-row before gate; source/native composition also replayed for held2000/key70=2000."
+    },
+    {
+      "id": "eng1.native_code_target_0021050",
+      "status": "CODEGEN_SIMILAR",
+      "role": "Independent reset-cell writer2106c clears6fe40.",
+      "check": "Existing F1_round10_02_medusa_reset.json proves the sole exact HIGHLOW use2106e and independent four-byte owner; not an extra group record."
+    }
+  ],
+  "table": {
+    "rva": "0x6fd00",
+    "size": 224,
+    "stride": 28,
+    "records": 8,
+    "bridge": "One generated section-image allocation; original RVA offsets retained. Existing groups/reset-cell symbols remain at6fd00/6fe40. No storage or binding added.",
+    "section_image_object_sha256": "9c6c09b8adcd09564deaf36f8fab7ab6a20cfad500b88d9e9b045cce03be7576"
+  },
+  "decision": "Admit indices11 and15 only in the kind1/player top-pointer read. Keep signed cursor and live original-layout DWORD read. All other unsupported accesses stay guarded. No measured upstream defect.",
+  "compiler_steering": "Extend the existing diagnostic preflight arithmetic: subtract4 for11 and8 for15, mapping only the check argument to7. Actual memory index is unchanged. Fresh peer check preserves all38 accepted complete contributions and ordered relocations. No gameplay compiler exception.",
+  "limits": "Original PE instructions ran only in bounded Unicorn fixtures; original modules never launched as processes. The gap value is the original loader-initialized value and measured source-runtime value, not a claim about a complete native gameplay run or every possible dynamic writer. No new match or table capacity accepted.",
+  "receipts": {
+    "native.json": "20f6e1b325fc297992edea19c66f5ddcf5b100757397a7ab95c87d642c284e6c",
+    "producer-replay.json": "392554503737ce8f772f275ff1babdbec75e1b32b67591b6da196fab9aeafad2",
+    "read-replay.json": "2a2984e4b474cb8751e372862840994c6094066034de857d8d0e4dfe9affcc82",
+    "runtime.json": "45bc5699e4a1cf1d5ebefa51ec8482eb259b436984f281f258d17d176175ce6c",
+    "source-producer-trace.json": "8c0612240f26339132c7181295d1de1c191855a11cdd9fed5d1dd93e080d2b3e"
+  },
+  "existing_evidence": [
+    "evidence/gp7_cluster_cursor_2026_12_06.json",
+    "evidence/F1_round10_02_medusa_reset.json",
+    "evidence/dx1_eng1_data_extents_2026_12_04.json"
+  ],
+  "runtime": {
+    "checkpoint": {
+      "passed": false,
+      "failures": [
+        {
+          "route": "password7",
+          "kind": "idle_tape_mismatch",
+          "actual": "728f6322fa5ce263e867b24f36190a50041319f2adbe48077bd766d91cca1c9a",
+          "expected": "778c2542127897ed1d46af1337f40113753e85bcb03c872a43f294b1d2fe0f19"
+        }
+      ]
+    },
+    "routes": [
+      {
+        "route": "training",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password1",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password2",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password3",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password5",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password6",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password7",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": false,
+        "mixed_state_unchanged": false,
+        "mixed_frames_unchanged": false
+      },
+      {
+        "route": "password8",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password9",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password10",
+        "ticks": 1217,
+        "first_stop": {
+          "kind": "runtime_stop",
+          "message": "TITLE host: TITLE script: step budget or window closed before the scripted boundary"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password11",
+        "ticks": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password12",
+        "ticks": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 12,
+          "phase": 207,
+          "engine_ticks": 0
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password100",
+        "ticks": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 100,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password101",
+        "ticks": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 101,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password102",
+        "ticks": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 102,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      },
+      {
+        "route": "password103",
+        "ticks": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 103,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "mixed_state_unchanged": true,
+        "mixed_frames_unchanged": true
+      }
+    ],
+    "l7_pairs_3000": {
+      "idle": {
+        "deterministic": true,
+        "state_deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": true,
+        "runs": [
+          {
+            "ticks": 3000,
+            "first_stop": null,
+            "tape_sha256": "728f6322fa5ce263e867b24f36190a50041319f2adbe48077bd766d91cca1c9a"
+          },
+          {
+            "ticks": 3000,
+            "first_stop": null,
+            "tape_sha256": "728f6322fa5ce263e867b24f36190a50041319f2adbe48077bd766d91cca1c9a"
+          }
+        ]
+      },
+      "mixed": {
+        "deterministic": true,
+        "state_deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": true,
+        "runs": [
+          {
+            "ticks": 3000,
+            "first_stop": null,
+            "tape_sha256": "6f006356538849d205f4edc203badee102a5cf6520c37ba9f0fe46ea26b393d3"
+          },
+          {
+            "ticks": 3000,
+            "first_stop": null,
+            "tape_sha256": "6f006356538849d205f4edc203badee102a5cf6520c37ba9f0fe46ea26b393d3"
+          }
+        ]
+      }
+    },
+    "l7_extended_9600": {
+      "idle": {
+        "deterministic": true,
+        "state_deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": true,
+        "runs": [
+          {
+            "ticks": 3527,
+            "first_stop": {
+              "kind": "eng1_source_guard",
+              "original_rva": "0x22440",
+              "caller": {
+                "name": "require_cluster_group_index",
+                "probe_image_rva": "0x0003793d",
+                "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\actor_handlers_mid.c",
+                "line": 357
+              }
+            },
+            "tape_sha256": "55c5ab0379928cc36f221857755f9726e6ad69a0e8df4122d576464bb4d05b72"
+          },
+          {
+            "ticks": 3527,
+            "first_stop": {
+              "kind": "eng1_source_guard",
+              "original_rva": "0x22440",
+              "caller": {
+                "name": "require_cluster_group_index",
+                "probe_image_rva": "0x0003793d",
+                "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\actor_handlers_mid.c",
+                "line": 357
+              }
+            },
+            "tape_sha256": "55c5ab0379928cc36f221857755f9726e6ad69a0e8df4122d576464bb4d05b72"
+          }
+        ]
+      },
+      "mixed": {
+        "deterministic": true,
+        "state_deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": true,
+        "runs": [
+          {
+            "ticks": 4978,
+            "first_stop": {
+              "kind": "runtime_stop",
+              "message": "TITLE host: TITLE script: step budget or window closed before the scripted boundary"
+            },
+            "tape_sha256": "b60d011b92623f72b16d7075b3dc4fa7144b5f0a4a2f02eae1271818219b0226"
+          },
+          {
+            "ticks": 4978,
+            "first_stop": {
+              "kind": "runtime_stop",
+              "message": "TITLE host: TITLE script: step budget or window closed before the scripted boundary"
+            },
+            "tape_sha256": "b60d011b92623f72b16d7075b3dc4fa7144b5f0a4a2f02eae1271818219b0226"
+          }
+        ]
+      }
+    },
+    "prior_prefixes": {
+      "idle": {
+        "prior_ticks": 1735,
+        "new_ticks": 3000,
+        "prior_prefix_preserved": true,
+        "prior_sha256": "a4d4c8839944e23aacdc64b595e781527457f737a7a94922d7c914f7e87c57f7"
+      },
+      "mixed1": {
+        "prior_ticks": 2138,
+        "new_ticks": 3000,
+        "prior_prefix_preserved": true,
+        "prior_sha256": "9c31ac587799eedf3393cc90e34e8ad26f1d4020311a554c81c3522ec5066a14"
+      },
+      "mixed2": {
+        "prior_ticks": 2138,
+        "new_ticks": 3000,
+        "prior_prefix_preserved": true,
+        "prior_sha256": "9c31ac587799eedf3393cc90e34e8ad26f1d4020311a554c81c3522ec5066a14"
+      }
+    },
+    "source_module_hashes": {
+      "eng1.dll": "20e3ed3ec22bf05487bee59dc2ffbd85266e71d1a8c6c7aa4a353f35c79c9b46",
+      "eng3.dll": "770b170cbf08ea2d5271fa8170fe2bb4d391e9ec33707065f0814089c6970ce2",
+      "hercules_game_smoke.exe": "1e3f7e1c624c1c565a2f3de4276f3cc428f69a2b9dc85ce7a8f461344c567870",
+      "SDL3.dll": "f1bb47248f69cb48c96fd2181063e7aea6a03e2fa852c22a31210c8e037f5e8d",
+      "title.dll": "04b0d5b2bcf0d1deb3aca27481b8cf35bd289dc66defedf77f497e91b87bcd72"
+    },
+    "limit": "State/frame determinism is the existing projected boundary. Texture-upload diagnostics are separate. Mixed4978 is the TITLE host script budget, not an engine diagnostic or complete gameplay certificate.",
+    "checkpoint_sha256": "6234afda12fba3f227f837028a21ff7033a23750bfeef15910ea3f3457c6974a"
+  },
+  "preservation": {
+    "accepted_rows": 1592,
+    "strict_before_profiles": 263,
+    "strict_after_profiles": 263,
+    "same_unit_accepted_peers": 38,
+    "masked_restaged": 8,
+    "masked_verified": 711,
+    "masked_profiles": 176,
+    "title_linked_rows": 43,
+    "title_objects": 36,
+    "provider_counts": {
+      "provider_equal": 2411,
+      "absent_unselected": 168
+    },
+    "provider_failures": 0,
+    "repin_sha256": "e59272e8fb0118784f24a7d5e48786e21972383a63555f06a505462d1f712706",
+    "provider_pin": {
+      "rule": "eng1.26f20 / g_level_actors_6fe78",
+      "before_header_sha256": "781410e259dfbcdefeb27002359b55b87f65e79cb5cf511fea3848e501e86535",
+      "after_header_sha256": "9559f5f83ef6f0595392299b0c74179e5649eee98ef1329d0e8181df6b864f94",
+      "replacement_sha256": "2440919283307f79c49bf271e2ddff6bcc9df108e5b3ab72b73390e3ea1fea46",
+      "reason": "Only the diagnostic guard/comment changed in the pinned source. Macro replacement,26f20 body and its complete accepted COFF contribution/ordered relocations are unchanged; see peers.json and repin/after.json."
+    }
+  },
+  "compiler_calls": {
+    "vc5_object_attempts": 784,
+    "vc5_dependency_preprocess_invocations": 72,
+    "modern_fixture_compiles": 4,
+    "scope": "VC5 events include every recorded attempt, including the rejected fixture binding attempt. Modern fixture calls are the consumer1+producer3 builds recorded in their receipts. Native CMake builds are separate retained logs.",
+    "returncodes": {
+      "0": 856
+    }
+  }
+}

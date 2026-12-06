@@ -1086,7 +1086,13 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                      * Both addresses retain their original section-image bytes;
                      * neither establishes another group record. See
                      * evidence/gp7_cluster_cursor_2026_12_06.json. */
-                    require_cluster_group_index(q->index-(q->index==8)-15*(q->index==22),0x22440UL);
+                    /* Password7 idle cursor15 (53830 record {1,6}) reads
+                     * loader-zero gap6feb0; mixed cursor11 (53f20 {39,0})
+                     * reads the independent reset DWORD6fe40. Native22a87
+                     * reads the live adjacent DWORD in both cases. This
+                     * admits only these kind1/top reads, not extra groups.
+                     * See evidence/gp7i_cluster_reads_2026_12_06.json. */
+                    require_cluster_group_index(q->index-(q->index==8)-4*(q->index==11)-8*(q->index==15)-15*(q->index==22),0x22440UL);
                     RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q->index].top);
                     eng1_native_code_target_00266a0(p,3,0);
                     if(!random_limit(4)) LinkedSoundFx_6da0(0x1c5,0);
