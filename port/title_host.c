@@ -723,12 +723,27 @@ static bool smoke_title_pending;
 void __cdecl native_engine_resolve(void)
 {
     bool was_engine = engine_active;
+    bool returned_eng3 = eng3_active;
     bool eng1 = strstr(g_host_engine_path_91bbd8, "\\eng1.dll") != NULL;
     bool eng3 = strstr(g_host_engine_path_91bbd8, "\\eng3.dll") != NULL;
     probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
     if (was_engine) {
-        printf("{\"smoke_engine_return\":{\"entry\":%lu,\"completed_ticks\":%lu,\"level\":%u}}\n",
-               smoke_entries, eng1_training_tick, (unsigned int)context->unknown_000[0]);
+        unsigned int mode = context->unknown_000[3];
+        unsigned int initial_lives = context->unknown_000[0xb];
+        unsigned int lives = context->unknown_000[0xc];
+        printf("{\"smoke_engine_return\":{\"entry\":%lu,\"engine\":\"%s\",\"completed_ticks\":%lu,\"level\":%u,\"mode\":%u,\"initial_lives\":%u,\"lives\":%u}}\n",
+               smoke_entries, returned_eng3 ? "eng3" : "eng1", eng1_training_tick,
+               (unsigned int)context->unknown_000[0], mode, initial_lives, lives);
+        /* Original ENG3 RVA 0xb059 sends modes above 33 through its default
+         * branch at 0xb20b; when the context callback is null, 0xb2b0..0xb2c0
+         * requests the host engine switch. Capture the observed mode-34,
+         * zero-lives TITLE request as an endpoint before TITLE's idle walk. */
+        if (returned_eng3 && game_input_tape && title_password_level == 10 &&
+            mode == 34 && lives == 0) {
+            printf("{\"smoke_title_endpoint\":{\"password_level\":10,\"module\":\"eng3\",\"reason\":\"game_over_lives_exhausted\",\"engine_ticks\":%lu,\"mode\":%u,\"initial_lives\":%u,\"lives\":%u}}\n",
+                   eng1_training_tick, mode, initial_lives, lives);
+            dispatch_complete = true;
+        }
         report_eng1_boundary();
     }
     engine_active = false;
