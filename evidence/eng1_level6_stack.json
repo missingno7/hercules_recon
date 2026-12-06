@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "base_commit": "69a285095e9a5d1bc8e2d3d526f2385f58b82d4e",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "question": "Does the real level6 equal-color/empty-list path set the original change flag, and which original writes force it?",
+  "conclusion": "EDX is deterministically 1 on the evidenced f180/1e810 deferred tail. It is not ambient-stack randomness on this path.",
+  "original_stack": {
+    "coordinate": "P is 25d00 ESP after saving EBX,EBP,ESI,EDI. 26730 loop ESP is P-0x58.",
+    "target_eighth_lane": {
+      "address": "P-0x28",
+      "last_write_rva": "0xf217",
+      "instruction": "CALL20b50 writes return address1000f21c. A normal return preserves this slot; empty-list299d0 never overwrites it.",
+      "word": "0xf21c"
+    },
+    "current_eighth_lane": {
+      "address": "P-8",
+      "last_write_rva": "0x25f16",
+      "instruction": "Final deferred CALL writes return address10025f1a; 1e810 only pushes/pops ESI at P-0xc. Active kind zero skips25f44.",
+      "word": "0x5f1a"
+    },
+    "decision": "The eighth WORD delta at26b45/26b4a is nonzero (0x6cfe); 26b5a sets EDX=1 and26c71 takes the color-update path. The seventh spare lane cannot change that result.",
+    "independence": "The final two return addresses overwrite relevant prior stack contents. Actor geometry and the grid result cannot affect this flag when714c0 is empty."
+  },
+  "admitted_contract": {
+    "spatial_count_714c0": 0,
+    "deferred_count_71ce0": 2,
+    "first_kind_masked_1ff": 36,
+    "last_kind_masked_1ff": 48,
+    "callbacks": [
+      "eng1_native_code_target_00f180",
+      "follow_attachment_scale"
+    ],
+    "active_kind": 0,
+    "colors": "Six effective target/current bytes equal; empty color list. Existing pending consumption and six argument ordering are retained.",
+    "unproved_histories": "Remain explicit guards; no guessed flag for a different tail."
+  },
+  "ownership": {
+    "changed_game_source": "src/eng1/camera_smoothing_26730.c",
+    "source_sha256": "97d4cf48e798d188fe174037becf752690d2ffc70ce73b694e87b826f90aa9ac",
+    "active_caller": "src/eng1/actor_pipeline_255f0.cpp",
+    "active_caller_sha256": "680b298e03525222014925053b4248c26378c88a3cd6713ed1b7c18d7898bfd7",
+    "omitted_copy": "src/eng1/actor_pipeline.c dispatch_local_25d00 is omitted by config/eng1/sources.json. Neither caller unit is changed.",
+    "regression": "scripts/eng1_level6_stack_replay.py",
+    "regression_sha256": "f3ef67f231ee9bb1b1df3214da389824283da223e7492ac5b6ae34a297d4134a"
+  },
+  "source_trace": {
+    "path": "work/gp6/start-trace2.stderr",
+    "sha256": "19cc1a0c78824aaac61ac65e59cf240c70944b56733a566b5b4565f947a0ce33",
+    "scope": "Source-built isolated-profile password6 tick-zero observation with temporary caller logging removed afterward. Original callback identities resolve through bridged table fields. The diagnostic module binary was not retained or hash-pinned; this is a runtime observation, not strict matching evidence.",
+    "source_marker_verified": true,
+    "active_kind": 0,
+    "spatial_count_714c0": 0,
+    "deferred_kinds": [
+      "0x2024",
+      "0x2030"
+    ],
+    "ordered_original_callback_rvas": [
+      "0x1ed30",
+      "0x1b7f0",
+      "0x1daf0",
+      "0x1db70",
+      "0x1e600",
+      "0x1ebf0",
+      "0x22180",
+      "0xf180",
+      "0x1e810"
+    ]
+  },
+  "data_map": {
+    "schema": 1,
+    "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+    "image_object_sha256": "46b0a9c17e5e8e708e40d4dbb74aef8640ea97c173eaa5c0b942e2ef895f0923",
+    "globals": {
+      "_g_engine_interface": "0x70f20",
+      "_g_camera_z_offset_70d18": "0x70d18",
+      "_g_camera_angle_x_70cd0": "0x70cd0",
+      "_g_camera_angle_y_70cd4": "0x70cd4",
+      "_g_camera_offset_y_70cbc": "0x70cbc",
+      "_g_camera_adjust_y_70d04": "0x70d04",
+      "_g_level6_color_target_5a7b0": "0x5a7b0",
+      "_g_level6_color_current_5a7b8": "0x5a7b8",
+      "_g_eng1_spatial_types_06fe60": "0x6fe60",
+      "_g_actor_pipeline_storage_71440": "0x71440",
+      "_g_configuration_dword_7139c": "0x7139c",
+      "_g_pipeline_actor_7200c": "0x7200c"
+    },
+    "pipeline_views": {
+      "spatial_count": "0x714c0",
+      "deferred_count": "0x71ce0",
+      "first_deferred_pointer": "0x71ce4",
+      "last_deferred_pointer": "0x71ce8"
+    },
+    "code_fields": [
+      {
+        "table_field_rva": "0x586e4",
+        "original_pointer": "0x1000f180",
+        "source_relocations": [
+          {
+            "offset": 362212,
+            "symbol": "_eng1_native_code_target_00f180",
+            "type": 6
+          }
+        ]
+      },
+      {
+        "table_field_rva": "0x58744",
+        "original_pointer": "0x1001e810",
+        "source_relocations": [
+          {
+            "offset": 362308,
+            "symbol": "_follow_attachment_scale",
+            "type": 6
+          }
+        ]
+      }
+    ],
+    "all_global_rvas_equal": true,
+    "refcorr": "work/gp6/refcorr.json",
+    "refcorr_limit": "The whole-function reference multiset remains flagged for pre-existing compiler/reference-shape differences and a diagnostic string. ENG1 supplied map has no drift; this map receipt checks every global used by the changed source, including the two new guard reads. No byte matching claim."
+  },
+  "verification": {
+    "paired_cases_per_compiler": 70,
+    "source_guard_cases_per_compiler": 11,
+    "compilers": [
+      "VC5 RTM /O2",
+      "modern MSVC x86 /O2"
+    ],
+    "all_equal": true,
+    "receipt": {
+      "path": "work/gp6/tail-final2/report.json",
+      "sha256": "f11a22bdb1b64d043ea6c229146276cc61d33d9ddeb753aaba748d414d9bf2a9"
+    },
+    "limits": "Grid lookup is a declared normal cdecl return boundary. Native299d0 runs its actual empty-list path; the source recorder supplies that path result and support-pointer write. Comparisons stop at5a60 entry; no original host/module startup, new matching acceptance or full gameplay equivalence."
+  },
+  "preservation": "evidence/eng1_level6_stack_preservation.json",
+  "runtime": {
+    "password6": {
+      "idle_runs": 2,
+      "mixed_runs": 2,
+      "ticks_requested_per_run": 3000,
+      "ticks_completed_per_run": 0,
+      "next_stop_rva": "0x31a70",
+      "next_stop": "Missing section-image code binding for the render dispatch table target. Candidate eng1_31a70 exists in src/eng1/render_unit_30010.cpp; it remains outside this lane.",
+      "deterministic": true,
+      "receipt": {
+        "path": "work/gp6/password6/report.json",
+        "sha256": "a4a4484b1a1253786d3b77fe3e10847be7014a27fa941ce4397ad0ffe40de699"
+      }
+    },
+    "all_routes": {
+      "count": 16,
+      "all_deterministic": true,
+      "checkpoint": {
+        "passed": true,
+        "failures": []
+      },
+      "canonical_idle_baseline_routes_equal": true,
+      "summary": {
+        "path": "work/gp6/full_smoke_summary.json",
+        "sha256": "8109720431daba2a44798d2af51526137d7447516cb543905ad5f5495b356cfc"
+      },
+      "reached": {
+        "training": 3000,
+        "password1": 3000,
+        "password2": 3000,
+        "password3": 3000,
+        "password5": 3000,
+        "password6": 0,
+        "password7": 548,
+        "password8": 3000,
+        "password9": 3000,
+        "password10": 1217,
+        "password11": 3000,
+        "password12": 0,
+        "password100": 0,
+        "password101": 0,
+        "password102": 0,
+        "password103": 0
+      }
+    }
+  },
+  "compiler_calls": {
+    "scope": "Historical wrapper metrics plus every ReplayToolchain fixture object invocation, including failed diagnostic attempts. Modern CMake/MSBuild smoke compilations were not instrumented and are excluded.",
+    "vc5_wrapper_metrics": 705,
+    "vc5_replay_calls": 38,
+    "vc5_before_one_row_unmetered_call": 1,
+    "vc5_total": 744,
+    "modern_replay_calls": 10,
+    "accounted_proof_and_replay_total": 754
+  },
+  "negative_findings": [
+    "The initial no-callback stack hypothesis was rejected for actual password6: nine callbacks execute. That finite fixture was not promoted.",
+    "The first repin lacked the required TITLE linked-object opt-in and failed before publication. The corrected plan freshly reverified it."
+  ],
+  "prior_evidence": [
+    "evidence/eng1_level6_color.json",
+    "evidence/eng1_camera_chain.json"
+  ],
+  "reproduce": [
+    "python scripts/eng1_level6_stack_replay.py --compiler both --output work/gp6/replay",
+    "python D:/Prog/hercules_ref1/work/ref1/refcorr.py --build <build> --select eng1.eng1_call_26730 --controls-per-module 0 --output work/gp6/refcorr.json",
+    "python -B port/instrumentation/capture_eng1_init.py <build>/smoke/RelWithDebInfo/hercules_game_smoke.exe --assets assets/pc/HERCULES --game-smoke --input-tape mixed --output work/gp6/full_smoke_summary.json"
+  ]
+}

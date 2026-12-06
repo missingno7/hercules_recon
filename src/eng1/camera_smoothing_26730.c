@@ -1,5 +1,5 @@
 /* ENG1 26730, bounded camera and level-6 color update.
- * Equal real colors with no list retain an explicit stack-dependent guard. */
+ * The level-6 callback tail supplies the original residual-stack change flag. */
 #include "../shared/engine_interface.h"
 #include "actor_pipeline_storage.h"
 #include "initial_spatial_roots.h"
@@ -16,6 +16,40 @@ extern unsigned char g_level6_color_current_5a7b8[6];
 extern void __cdecl eng1_color_grid_update_5a60(int,int,int,int,int,int);
 static const unsigned char color_order[6]={0,2,1,3,5,4};
 
+/* Original 25f16's final deferred callbacks are f180 then 1e810 on this
+ * measured level-6 tail. f180's CALL 20b50 at f217 leaves return address
+ * f21c at P-28. With an empty 714c0 list, 299d0 never overwrites that slot.
+ * The final 1e810 leaf leaves 25f16's return address 25f1a at P-8.
+ * In 26730's eighth lane these are WORD f21c and 5f1a, so 26b5a sets
+ * EDX=1 even when all six real colors agree. This is independent of the
+ * prior stack and actor values. Keep other stack histories explicit.
+ * P is 25d00's ESP after its four saved registers. See the bounded replay
+ * and actual password-6 callback trace in evidence/eng1_level6_stack.json. */
+struct SpatialEffectView;
+struct Effect;
+extern void __cdecl eng1_native_code_target_00f180(struct SpatialEffectView *);
+extern void __cdecl follow_attachment_scale(struct Effect *);
+extern unsigned long g_configuration_dword_7139c;
+extern unsigned char *g_pipeline_actor_7200c;
+typedef void (__cdecl *Level6Callback)(void *);
+typedef struct Level6CallbackPair { Level6Callback first, update; } Level6CallbackPair;
+static int level6_tail_changed(void)
+{
+    unsigned char *first, *last;
+    Level6CallbackPair *callbacks=(Level6CallbackPair *)g_configuration_dword_7139c;
+    if(D(714c0)!=0 || D(71ce0)!=2 || !g_pipeline_actor_7200c ||
+       *(unsigned short *)(g_pipeline_actor_7200c+0x2e)!=0 || !callbacks)
+        return 0;
+    first=(unsigned char *)D(71ce4);
+    last=(unsigned char *)D(71ce8);
+    if(!first || !last ||
+       (*(unsigned short *)(first+0x2e)&0x1ffU)!=36U ||
+       (*(unsigned short *)(last+0x2e)&0x1ffU)!=48U)
+        return 0;
+    return callbacks[36].update==(Level6Callback)eng1_native_code_target_00f180 &&
+           callbacks[48].update==(Level6Callback)follow_attachment_scale;
+}
+
 static void validate_level6(void)
 {
     long count=(long)D(71ae0);
@@ -29,8 +63,8 @@ static void validate_level6(void)
         eng1_incomplete_behavior(0x26730UL,"level-6 pending target partially overlaps target storage");
     if(!target)target=g_level6_color_target_5a7b0;
     for(i=0;i<6;++i)changed|=target[i]!=g_level6_color_current_5a7b8[i];
-    if(count==0 && !changed)
-        eng1_incomplete_behavior(0x26730UL,"level-6 equal colors with empty list depend on native stack lanes");
+    if(count==0 && !changed && !level6_tail_changed())
+        eng1_incomplete_behavior(0x26730UL,"level-6 equal colors have an unproved callback stack history");
 }
 static void update_level6(void)
 {
