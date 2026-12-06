@@ -736,11 +736,12 @@ void __cdecl native_engine_resolve(void)
                (unsigned int)context->unknown_000[0], mode, initial_lives, lives);
         /* Original ENG3 RVA 0xb059 sends modes above 33 through its default
          * branch at 0xb20b; when the context callback is null, 0xb2b0..0xb2c0
-         * requests the host engine switch. Capture the observed mode-34,
-         * zero-lives TITLE request as an endpoint before TITLE's idle walk. */
-        if (returned_eng3 && game_input_tape && title_password_level == 10 &&
-            mode == 34 && lives == 0) {
-            printf("{\"smoke_title_endpoint\":{\"password_level\":10,\"module\":\"eng3\",\"reason\":\"game_over_lives_exhausted\",\"engine_ticks\":%lu,\"mode\":%u,\"initial_lives\":%u,\"lives\":%u}}\n",
+         * requests the host engine switch. ENG1 returns with the same mode-34,
+         * zero-lives context in every measured game over (9,600-tick sweep).
+         * Record that TITLE request as an endpoint before TITLE's idle walk. */
+        if (game_input_tape && mode == 34 && lives == 0) {
+            printf("{\"smoke_title_endpoint\":{\"password_level\":%u,\"module\":\"%s\",\"reason\":\"game_over_lives_exhausted\",\"engine_ticks\":%lu,\"mode\":%u,\"initial_lives\":%u,\"lives\":%u}}\n",
+                   (unsigned int)title_password_level, returned_eng3 ? "eng3" : "eng1",
                    eng1_training_tick, mode, initial_lives, lives);
             dispatch_complete = true;
         }
