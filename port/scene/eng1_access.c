@@ -56,6 +56,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     for(i=0;i<32;i++){uint16_t key=g_actor_token_references[i][1];v->palette_cache.keys[i]=key;if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;}
     v->frame=g_dispatch_frame_current_71ec4;v->primitive=(const unsigned char *)(uintptr_t)g_frame_global_73484;
     v->floor_matrix=g_5ce50;
+    {extern short g_actor_stage_table_5a848[];v->sprite_trig=g_actor_stage_table_5a848;}
     /* Screen-projected FT4/floor paths have no slot114 owner notification.
      * Fail closed for all observed submissions while such a live path exists. */
     for(i=0;i<3;i++)if(v->pools[i]){unsigned j;for(j=0;j<v->limits[i];j++){

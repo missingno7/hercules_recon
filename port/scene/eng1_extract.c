@@ -72,6 +72,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     EArray cells={0,0,sizeof(SceneEng1Cell)},actors={0,0,sizeof(SceneActor)},info={0,0,sizeof(SceneActorRenderInfo)};
     EArray resident={0,0,sizeof(SceneEng1Cell)},windows={0,0,sizeof(SceneEng1RetainedRow)};
     EArray draws={0,0,sizeof(SceneSubmission)},draw_parts={0,0,sizeof(SceneSpritePart)};
+    EArray notices={0,0,sizeof(SceneEng1Sprite)};
     SceneSpritePart *parts=NULL;SceneEffects fx;SceneCamera camera;
     s->tick=tick;s->assets_id_lo=assets->assets_id_lo;s->assets_id_hi=assets->assets_id_hi;
     if(identity_epoch!=s->epoch){memset(identities,0,sizeof(identities));identity_epoch=s->epoch;}
@@ -128,6 +129,22 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
         d.state=a;d.first_part=first;d.part_count=a.part_count;push(&draws,&d,1);
     }
     array(&s,SCENE_SUBMISSIONS,&draws);array(&s,SCENE_SUBMISSION_PARTS,&draw_parts);
+    if(host->eng1_notified){
+        for(slot=0;slot<host->eng1_sprite_count;slot++){
+            SceneEng1Sprite n=host->eng1_sprites[slot];SceneActor *all=actors.p;uint32_t k;
+            if((n.draw.flags&5)!=5)continue;
+            if(n.group_parent!=UINT32_MAX){uint32_t p=n.group_parent>>16,index=n.group_parent&65535;
+                for(k=0;k<actors.n;k++)if(all[k].pool==p&&all[k].slot==index)break;
+                if(k==actors.n)continue;n.group_parent=k;n.draw.owner_actor=k;n.draw.state.generation=all[k].generation;
+            }else{
+                for(k=0;k<actors.n;k++)if(all[k].pool==n.draw.state.pool&&all[k].slot==n.draw.state.slot&&all[k].kind==n.draw.state.kind)break;
+                if(k==actors.n)continue;n.draw.owner_actor=k;n.draw.state.generation=all[k].generation;
+            }
+            push(&notices,&n,1);
+        }
+        array(&s,SCENE_ENG1_SPRITES,&notices);
+        section(&s,SCENE_ENG1_SPRITE_PARTS,host->eng1_sprite_parts,host->eng1_sprite_part_count,sizeof(SceneEng1SpritePart));
+    }
     memset(&camera,0,sizeof(camera));camera.center_x=v->state.center_x;camera.center_y=v->state.center_y;camera.focal=v->state.focal;camera.width=320;camera.height_pixels=240;
     section(&s,SCENE_CAMERA,&camera,1,sizeof(camera));section(&s,SCENE_ENG1_STATE,&v->state,1,sizeof(v->state));array(&s,SCENE_ENG1_CELLS,&cells);
     array(&s,SCENE_ENG1_RESIDENT_CELLS,&resident);array(&s,SCENE_ENG1_RETAINED_ROWS,&windows);

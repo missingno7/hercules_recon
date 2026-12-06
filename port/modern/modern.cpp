@@ -57,8 +57,10 @@ O VSMain(I v){O o;if(v.mat.z<.5){float3 d=v.p-camera.xyz;
 Texture2D<uint> indices:register(t0,space2);Texture2D<uint> lookup:register(t1,space2);Texture2D<uint> dst:register(t2,space2);
 uint PSMain(O i,bool front:SV_IsFrontFace):SV_Target0{
  if(i.color.w>.5&&i.color.w<1.5&&!front)discard;
- if(i.color.w>1.5&&front)discard;
- int pg=(int)i.mat.x;int2 uv=(int2)floor(i.uv+.5)&255;
+ if(i.color.w>1.5&&i.color.w<2.5&&front)discard;
+ int pg=(int)i.mat.x;int2 uv;
+ if(i.color.w>3.5)uv=int2(ceil(i.uv.x),floor(i.uv.y));
+ else uv=(int2)floor(i.uv+(i.color.w>2.5?0:.5));uv&=255;
  uint t=pg<0?(uint)uv.x:indices.Load(int3(int2((pg%8)*256,(pg/8)*256)+uv,0));if(t==0)discard;
  // D420/CC50 opaque: CLUT only, no colour-row shading. E680/DD70
  // blended: raw source (no CLUT), optional shade then indexed blend.
@@ -104,6 +106,8 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   float u0=1e9f,u1=-1e9f,v0=u0,v1=u1;
   for(uint32_t i=0;i<b.count;i++){auto v=f.vertices.at(b.first+i);u0=std::min(u0,v.u);u1=std::max(u1,v.u);v0=std::min(v0,v.v);v1=std::max(v1,v.v);}
   int x0=int(std::floor(u0+.5f)),x1=int(std::floor(u1+.5f)),y0=int(std::floor(v0+.5f)),y1=int(std::floor(v1+.5f));
+  if(f.vertices.at(b.first).pad>2.5f){x0=int(std::floor(u0));y0=int(std::floor(v0));x1=int(std::ceil(u1))-1;y1=int(std::ceil(v1))-1;}
+  if(f.vertices.at(b.first).pad>3.5f){x0=int(std::floor(u0))+1;x1=int(std::ceil(u1));}
   x1=std::min(x1,x0+255);y1=std::min(y1,y0+255);bool ready=true;unsigned bad=0;
   for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
    unsigned at=pg*65536+(y&255)*256+(x&255);if(!f.known_bytes[at]){ready=false;bad=at;break;}

@@ -2,6 +2,7 @@
  * Equations: ENG3 20C50/20ED0/21390/21A10, 24A80/24B00, BB00.
  * Canonical range/status/camera state is never modified. */
 #include "scene_mesh.hpp"
+#include "../../renderer_contract/hercules_quad_dispatch.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -129,6 +130,82 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
         }
     }
+    // An empty producer section is authoritative too: it means no admitted
+    // draws this tick, not permission to rebuild endpoint actors.
+    auto sprites=section<SceneEng1Sprite>(tick,SCENE_ENG1_SPRITES);
+    auto sprite_parts=section<SceneEng1SpritePart>(tick,SCENE_ENG1_SPRITE_PARTS);
+    if(sprites.p){
+        auto add32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)+uint32_t(b));};
+        auto sub32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)-uint32_t(b));};
+        auto mul32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)*uint32_t(b));};
+        for(uint32_t si=0;si<sprites.n;si++){
+            const auto &notice=sprites[si];const auto &d=notice.draw;const auto &a=d.state;
+            if((d.flags&5)!=5||d.native_depth<=0||!d.part_count||notice.family<1||notice.family>3)continue;
+            if(uint64_t(d.first_part)+d.part_count>sprite_parts.n)throw std::runtime_error("ENG1 sprite part extent");
+            bool screen=(a.render_flags&0x40000000u)!=0;
+            bool rotated=a.render_mode!=1&&a.rotation[2]!=0;
+            int32_t sx=notice.scale_q8[0],sy=notice.scale_q8[1];
+            // 04650/048B0 negate the facing origin AFTER its SAR8. Local
+            // corners were already mirrored before their independent scale.
+            int32_t ox=notice.origin[0],oy=notice.origin[1];
+            bool flip=(a.render_flags&16)!=0;
+            int32_t raw_ox=flip?-ox:ox;
+            int32_t pivot_x=mul32(raw_ox,sx)>>8,pivot_y=mul32(oy,sy)>>8;
+            if(flip)pivot_x=-pivot_x;
+            float z=screen?d.native_depth*4.f:notice.camera[2];
+            if(notice.family==1&&(!(z>0)||!std::isfinite(z)||s.focal<=0))continue;
+            for(uint32_t pi=0;pi<d.part_count;pi++){
+                const auto &entry=sprite_parts[d.first_part+pi];const auto &p=entry.part;Vec q[4];
+                uint32_t nx[4]{},ny[4]{},nu[4]{},nv[4]{};
+                for(int k=0;k<4;k++){
+                    if(notice.family==1){
+                        int32_t x=mul32(sub32(k&1?p.right:p.left,ox),sx)>>8;
+                        int32_t y=mul32(sub32(k&2?p.bottom:p.top,oy),sy)>>8;
+                        int32_t dx=x,dy=y;
+                        if(rotated){
+                            int32_t sn=notice.rotation_q15[0],cs=notice.rotation_q15[1];
+                            dx=sub32(mul32(cs,x),mul32(sn,y))>>16;
+                            dy=add32(mul32(sn,x),mul32(cs,y))>>16;
+                        }
+                        dx=add32(pivot_x,dx);dy=add32(pivot_y,dy);
+                        // Native stores WORD coordinates. Retain their wrapping
+                        // while lifting model offsets about the observed camera
+                        // point, rather than consuming packet screen geometry.
+                        int32_t px=int16_t(add32(d.screen[0],dx)),py=int16_t(add32(d.screen[1],dy));
+                        int lane=k==2?3:k==3?2:k;nx[lane]=uint32_t(px);ny[lane]=uint32_t(py);
+                        nu[lane]=uint32_t(p.material.uv[k]&255)<<16;nv[lane]=uint32_t(p.material.uv[k]>>8)<<16;
+                        if(screen)q[k]={(px-s.center_x)*z/s.focal,(py-s.center_y)*z/s.focal,z};
+                        else q[k]={notice.camera[0]+(px-d.screen[0])*z/s.focal,
+                            notice.camera[1]+(py-d.screen[1])*z/s.focal,z};
+                    }else{
+                        // 30A20/30790's installed GTE transform already carries
+                        // their scale, rotation and draw-local floor translation.
+                        float x=float(k&1?p.right:p.left),y=float(k&2?p.bottom:p.top);
+                        q[k]={d.translation[0]+(d.rotation_q12[0]*x+d.rotation_q12[1]*y)/4096.f,
+                            d.translation[1]+(d.rotation_q12[3]*x+d.rotation_q12[4]*y)/4096.f,
+                            d.translation[2]+(d.rotation_q12[6]*x+d.rotation_q12[7]*y)/4096.f};
+                    }
+                }
+                quad(f,q,p.material,clut(p.material.clut),0,entry.color&255,2);
+                // D549->CAB0 / E7BB->C8F0 sample [u0,u1) x [v0,v1).
+                // Preserve native UV fields in the snapshot; choose this
+                // sampler only through the original exact shape predicate.
+                bool rect=notice.family==1&&renderer_quad_direct_shape_eligible(4,nx,ny,nu,nv)&&
+                    (!(p.material.flags&1)||(entry.color&255)==128);
+                // Generic D420's exact unit X-flip fetches Umax..Umin+1,
+                // Vmin..Vmax-1 before increments (DC3E..DC9A). Negating X
+                // reuses the contract's axis/unit equations without treating
+                // this as CAB0. Other generic slopes keep their current path.
+                uint32_t reversed_x[4];for(int k=0;k<4;k++)reversed_x[k]=0u-nx[k];
+                bool flip_rect=notice.family==1&&!(p.material.flags&1)&&nx[0]!=nx[1]&&
+                    renderer_i32_bits_le(nx[1],nx[0])&&renderer_quad_direct_shape_eligible(4,reversed_x,ny,nu,nv);
+                auto &batch=f.batches.back();batch.native_bucket=0x4bf-d.native_depth;
+                batch.native_sequence=(uint64_t(d.order)<<16)|pi;
+                std::copy(d.clip,d.clip+4,batch.clip);
+                for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].bias=float(batch.native_bucket);if(rect)f.vertices[j].pad=3;else if(flip_rect)f.vertices[j].pad=4;}
+            }
+        }
+    }else{
     auto actors=section<SceneActor>(tick,SCENE_ACTORS);auto parts=section<SceneSpritePart>(tick,SCENE_SPRITE_PARTS);
     auto info=section<SceneActorRenderInfo>(tick,SCENE_ACTOR_RENDER_INFO);
     for(uint32_t i=0;i<actors.n&&i<info.n;i++){
@@ -167,6 +244,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             std::copy(d.clip,d.clip+4,b.clip);
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++)f.vertices[j].bias=float(b.native_bucket);
         }
+    }
     }
     auto overlays=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);std::vector<SceneOverlayItem> hud;
     for(unsigned i=0;i<overlays.n;i++)if(overlays[i].kind==SCENE_UI_HUD&&(overlays[i].flags&5)==5)hud.push_back(overlays[i]);

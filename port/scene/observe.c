@@ -160,6 +160,7 @@ static void __cdecl draw_area(void *p,const int16_t *rect)
 static void __cdecl screen(short *out)
 {
     SceneEngineView v;const unsigned char *actor=(const unsigned char *)out-12;F(114,void(__cdecl *)(short *))(out);
+    scene_notify_project(out);
     if(started && scene_live_view(&v)){
         uint32_t pool,slot;
         if(locate_actor(&v,actor,&pool,&slot)){current_actor=actor;current_pool=pool;current_slot=slot;}
@@ -197,6 +198,7 @@ static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
 static void __cdecl packet3(unsigned char *p)
 {
     SceneEngineView v;F(117,void(__cdecl *)(unsigned char *))(p);
+    if(started && scene_notify_active()){scene_notify_matrix((uintptr_t)p);return;}
     if(started && current_actor){
         SceneEng1View e;if(scene_live_eng1(&e) && !e.unsafe_submissions && (p[7]&0xfc)==0x2c){
             SceneActor a;uint32_t path=eng1_path,expected=0;const ActorResource *r;SceneSubmission *s;
@@ -300,6 +302,7 @@ void scene_observe_install(void *table)
 }
 void scene_observe_begin(void)
 {
+    scene_notify_begin();
     clear_observed=0;
     eng1_draw_count=0;eng1_path=0;
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
@@ -315,6 +318,7 @@ void scene_observe_engine(void)
 void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView *s)
 {
     uint32_t i;if(!started)return;
+    scene_notify_material(address,s);
     for(i=0;i<item_count;i++)if(item_addresses[i]==address){
         SceneOverlayItem *x=&items[i];x->material.tpage=(uint16_t)(s->page.page_selector|(s->page.page_mode<<5)|(s->page.alternate_bank?0x180:0));
         x->order=s->dispatch_sequence;x->flags|=4;
@@ -389,4 +393,5 @@ void scene_observe_finish_eng1(SceneHostView *host)
     }
     host->overlays=items;host->overlay_count=item_count;host->clear_observed=clear_observed;host->clear_index=clear_index;started=0;
     host->submissions=eng1_draws;host->submission_count=eng1_draw_count;
+    scene_notify_finish(host);
 }

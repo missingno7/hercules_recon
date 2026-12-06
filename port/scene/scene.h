@@ -26,7 +26,8 @@ enum SceneSectionKind {
     SCENE_PALETTE_CACHE, SCENE_PREMOVE_RENDER_INFO, SCENE_SPRITE_PROJECTION,
     SCENE_TEXTURE_VALIDITY,
     SCENE_ENG1_STATE, SCENE_ENG1_CELLS, SCENE_ENG1_BACKDROP, SCENE_ENG1_TILE_WORDS, SCENE_ENG1_CLEAR,
-    SCENE_ENG1_RESIDENT_CELLS, SCENE_ENG1_RETAINED_ROWS
+    SCENE_ENG1_RESIDENT_CELLS, SCENE_ENG1_RETAINED_ROWS,
+    SCENE_ENG1_SPRITES, SCENE_ENG1_SPRITE_PARTS
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -169,6 +170,18 @@ typedef struct SceneSubmission {
     int32_t screen[2], native_depth;
     int32_t model_y_offset;
 } SceneSubmission;
+/* Producer-scoped ENG1 draws, including restored pairs and scratch children.
+ * group_parent indexes final ACTORS, child ordinal indexes its authored spans.
+ * No native pointers survive. Children snap with their parent's sampled ID. */
+typedef struct SceneEng1Sprite {
+    SceneSubmission draw;
+    int32_t origin[2],scale_q8[2],rotation_q15[2];
+    float camera[3];
+    uint32_t family,group_parent,group_child; /* 1 ordinary,2 mode5,3 floor */
+    int32_t group_local[3],group_rotation_q12[9],group_translation[3],group_accumulation;
+    uint32_t group_flags; /* Authored span values + actual child projection basis. */
+} SceneEng1Sprite;
+typedef struct SceneEng1SpritePart {SceneSpritePart part;uint32_t color;} SceneEng1SpritePart;
 typedef struct SceneActorRenderInfo {
     uint32_t actor;int32_t screen[2],native_depth;
     uint32_t simulation_flags,status,shade_scale,shade_weight;

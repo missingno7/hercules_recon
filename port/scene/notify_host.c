@@ -1,0 +1,149 @@
+/* Typed source notices -> owning tick staging. Only private source addresses
+ * correlate observations; no pointer is published. No packet XY/UV is read. */
+#include "scene_internal.h"
+#include "capture.h"
+#include "../../src/shared/scene_notify.h"
+#include <windows.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+typedef struct NoticeGte {short v[3][3];int32_t mac[3][3];short xy[2][3];int32_t cx,cy,focal,mac0;short rot[9];int32_t trans[4];} NoticeGte;
+extern NoticeGte g_host_gte;
+enum { ND=4096,NP=32768,NS=16 };
+typedef struct Point {int valid;float xyz[3];} Point;
+typedef struct Scope {
+    SceneEng1Sprite d;SceneSpritePart *model;uint32_t count;
+    uintptr_t begin,addresses[256];uint32_t packets;int valid,matrix;
+} Scope;
+typedef struct Group {const void *parent,*base;uint32_t key,child;float camera[3];int valid;int32_t local[3],rotation[9],translation[3],accumulation;uint32_t flags;} Group;
+static Scope stack[NS];static uint32_t depth,sequence,draw_count,part_count;
+static Group groups[NS];static uint32_t group_depth;
+static SceneEng1Sprite draws[ND];static SceneEng1SpritePart parts[NP];
+static uintptr_t addresses[NP];static unsigned char seen[NP];
+static Point points[3][4096];static HMODULE bound;static int attached,running;
+static uint16_t word(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
+static uint32_t dword(const void *p){uint32_t v;memcpy(&v,p,4);return v;}
+static void fail(void){fputs("ENG1 scene: notification capacity or scope violation\n",stderr);exit(2);}
+static int locate(const SceneEng1View *v,const void *p,uint32_t *pool,uint32_t *slot)
+{
+    uint32_t i;uintptr_t at=(uintptr_t)p;
+    for(i=0;i<3;i++){uintptr_t b=(uintptr_t)v->pools[i];if(b&&at>=b&&at-b<(uint64_t)v->limits[i]*v->strides[i]&&(at-b)%v->strides[i]==0){*pool=i;*slot=(uint32_t)((at-b)/v->strides[i]);return 1;}}
+    return 0;
+}
+static void camera(float xyz[3]){uint32_t i;for(i=0;i<3;i++)xyz[i]=(float)g_host_gte.mac[i][0];}
+static void __cdecl group_notice(const HercSceneGroupNotice *n)
+{
+    Group *g;SceneEng1View e;if(!running||!scene_live_eng1(&e))return;
+    if(n->phase==1){uint32_t p,s;if(group_depth==NS)fail();g=&groups[group_depth++];memset(g,0,sizeof(*g));g->parent=n->parent;g->base=n->span;
+        if(locate(&e,n->parent,&p,&s)){g->key=(p<<16)|s;g->valid=1;}}
+    else if(n->phase==2){if(!group_depth)fail();g=&groups[group_depth-1];if(g->parent!=n->parent)fail();
+        g->child=(uint32_t)(((uintptr_t)n->span-(uintptr_t)g->base)/16-1);camera(g->camera);
+        memcpy(g->local,n->span,12);{uint32_t i;for(i=0;i<9;i++)g->rotation[i]=g_host_gte.rot[i];}
+        memcpy(g->translation,g_host_gte.trans,12);g->accumulation=n->accumulation;g->flags=n->flags;}
+    else {if(!group_depth||groups[group_depth-1].parent!=n->parent)fail();group_depth--;}
+}
+static void __cdecl sprite_notice(const HercSceneSpriteNotice *n)
+{
+    SceneEng1View e;Scope *q;uint32_t p,s,i,pass,total;
+    if(!running||!scene_live_eng1(&e))return;
+    if(n->entering){SceneActor model;
+        if(depth==NS)fail();q=&stack[depth++];memset(q,0,sizeof(*q));q->d.group_parent=UINT32_MAX;q->d.group_child=UINT32_MAX;
+        q->d.draw.owner_actor=UINT32_MAX;q->d.draw.order=++sequence;q->begin=(uintptr_t)e.primitive;
+        /* 304F0 owns the reserved scratch slot even when the alternate active
+         * prefix is empty. Its parent/ordinal supplies identity, not that count. */
+        if(group_depth&&n->actor==e.pools[2]){p=2;s=0;}
+        else if(!locate(&e,n->actor,&p,&s))return;
+        scene_read_actor(n->actor,p,s,&q->d.draw.state);q->d.draw.flags=1;
+        if(p==2&&s==0){Group *g;if(!group_depth)return;g=&groups[group_depth-1];if(!g->valid)return;
+            q->d.draw.state.pool=3;q->d.draw.state.slot=g->child;q->d.group_parent=g->key;q->d.group_child=g->child;memcpy(q->d.camera,g->camera,12);
+            memcpy(q->d.group_local,g->local,12);memcpy(q->d.group_rotation_q12,g->rotation,36);memcpy(q->d.group_translation,g->translation,12);
+            q->d.group_accumulation=g->accumulation;q->d.group_flags=g->flags;
+        }else if(points[p][s].valid)memcpy(q->d.camera,points[p][s].xyz,12);
+        else if(!(q->d.draw.state.render_flags&0x40000000u)&&n->path!=2&&q->d.draw.state.render_mode!=5)return;
+        q->d.family=n->path==2?3:q->d.draw.state.render_mode==5?2:1;q->d.draw.draw_path=n->path;
+        if(q->d.family==1 && q->d.draw.state.render_mode!=0 && q->d.draw.state.render_mode!=1 && q->d.draw.state.render_mode!=6 && q->d.draw.state.render_mode!=8)return;
+        q->d.origin[0]=(int8_t)n->stream[0];if(q->d.draw.state.render_flags&16)q->d.origin[0]=-q->d.origin[0];q->d.origin[1]=(int8_t)n->stream[1];
+        q->d.draw.screen[0]=(int16_t)word((const unsigned char *)n->actor+12);q->d.draw.screen[1]=(int16_t)word((const unsigned char *)n->actor+14);
+        q->d.draw.native_depth=(int16_t)word((const unsigned char *)n->actor+16);
+        q->d.draw.model_y_offset=(int16_t)word((const unsigned char *)n->actor+0x26);
+        model=q->d.draw.state;model.first_part=model.part_count=0;
+        if(q->d.family==1){model.render_mode=0;scene_eng1_parts(&e,&model,0,&q->model,&q->count);}
+        else scene_eng1_draw_parts(&e,&model,0,&q->model,&q->count,(int16_t)q->d.draw.model_y_offset,n->path);
+        if(!q->count||q->count!=n->count){free(q->model);q->model=NULL;return;}
+        q->d.scale_q8[0]=q->d.scale_q8[1]=256;
+        if(q->d.family==1){SceneActor *a=&q->d.draw.state;int sx=256,sy=256;
+            if(a->render_mode==6){sx=a->scale[0];sy=(a->render_flags&128)?a->scale[1]:sx;}
+            else if(a->render_mode!=1){int z=q->d.draw.native_depth;if(z<=0)return;sx=(int32_t)((uint32_t)a->scale[0]*(uint32_t)(e.state.focal>>1))/z;sy=(a->render_flags&128)?(int32_t)((uint32_t)a->scale[1]*(uint32_t)(e.state.focal>>1))/z:sx;}
+            if((sx|sy)==256)sx=sy=256;q->d.scale_q8[0]=sx;q->d.scale_q8[1]=sy;
+            q->d.rotation_q15[0]=2*e.sprite_trig[a->rotation[2]&1023];q->d.rotation_q15[1]=2*e.sprite_trig[(a->rotation[2]+256)&1023];
+            /* 04010's unit, unrotated sampling endpoints differ from the
+             * scaled/rotated emitters. Derive them from retained model UVs,
+             * never from packet UVs (original04117..042B2). */
+            if((a->render_mode==1||!a->rotation[2])&&sx==256&&sy==256)for(i=0;i<q->count;i++){
+                SceneSpritePart *part=&q->model[i];int u=part->material.uv[0]&255,v=part->material.uv[0]>>8;
+                int w=abs(part->right-part->left),h=part->bottom-part->top,u0,u1,v1;
+                if(a->render_flags&16){if(u==0){u=1;w--;}if(v+h==256)h--;u0=u-1;u1=u+w-1;}
+                else {if(u+w==256)w--;if(v+h==256)h--;u0=u;u1=u+w;}
+                v1=v+h;part->material.uv[0]=(uint8_t)u0|((uint16_t)(uint8_t)v<<8);
+                part->material.uv[1]=(uint8_t)u1|((uint16_t)(uint8_t)v<<8);
+                part->material.uv[2]=(uint8_t)u0|((uint16_t)(uint8_t)v1<<8);
+                part->material.uv[3]=(uint8_t)u1|((uint16_t)(uint8_t)v1<<8);
+            }
+        }
+        q->valid=1;return;
+    }
+    if(!depth)fail();q=&stack[--depth];if(!q->valid){free(q->model);return;}
+    if(q->d.family==1){uintptr_t end=(uintptr_t)e.primitive;if(end<q->begin||(end-q->begin)%40){free(q->model);return;}
+        total=(uint32_t)((end-q->begin)/40);if(total>256||!total||total%q->count){free(q->model);return;}
+        for(i=0;i<total;i++)q->addresses[i]=q->begin+i*40;
+    }else {total=q->packets;if(total!=q->count||!q->matrix){free(q->model);return;}}
+    q->d.draw.native_depth=(int16_t)word((const unsigned char *)n->actor+16);
+    for(pass=0;pass<total/q->count;pass++){
+        SceneEng1Sprite d=q->d;if(draw_count==ND||part_count+q->count>NP)fail();
+        d.draw.order=++sequence;d.draw.first_part=part_count;d.draw.part_count=q->count;d.draw.observed_parts=q->count;
+        for(i=0;i<q->count;i++){
+            const unsigned char *raw=(const unsigned char *)q->addresses[pass*q->count+i];SceneEng1SpritePart part;
+            if((raw[7]&0xfc)!=0x2c)break;
+            part.part=q->model[i];part.part.material.clut=word(raw+14);part.part.material.tpage=word(raw+22);part.part.material.flags=(raw[7]&2)?1:0;part.color=dword(raw+4);
+            parts[part_count+i]=part;addresses[part_count+i]=(uintptr_t)raw;seen[part_count+i]=0;
+        }
+        if(i==q->count){d.draw.color=parts[part_count].color;draws[draw_count++]=d;part_count+=q->count;}
+    }
+    free(q->model);
+}
+void scene_notify_attach(void *module)
+{
+    typedef unsigned int (__cdecl *Bind)(unsigned int,unsigned int,HercSceneSpriteSink,HercSceneGroupSink);Bind bind;
+    if(bound==(HMODULE)module)return;bound=module;attached=0;
+    bind=(Bind)GetProcAddress(bound,"hercules_scene_notify_bind_v1");
+    if(bind)attached=bind(sizeof(HercSceneSpriteNotice),sizeof(HercSceneGroupNotice),sprite_notice,group_notice)!=0;
+}
+int scene_notify_active(void){return attached&&running;}
+void scene_notify_reset(void){bound=NULL;attached=running=0;}
+void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));running=1;}
+void scene_notify_project(const void *out)
+{
+    SceneEng1View e;uint32_t p,s;if(!running||!scene_live_eng1(&e)||!attached)return;
+    if(locate(&e,(const unsigned char *)out-12,&p,&s)){points[p][s].valid=1;camera(points[p][s].xyz);}
+}
+void scene_notify_matrix(uintptr_t address)
+{
+    Scope *q;uint32_t i;if(!scene_notify_active()||!depth)return;q=&stack[depth-1];if(!q->valid||q->d.family==1)return;
+    if(q->packets==256)fail();q->addresses[q->packets++]=address;
+    if(!q->matrix){for(i=0;i<9;i++)q->d.draw.rotation_q12[i]=g_host_gte.rot[i];memcpy(q->d.draw.translation,g_host_gte.trans,12);q->matrix=1;}
+    else {for(i=0;i<9;i++)if(q->d.draw.rotation_q12[i]!=g_host_gte.rot[i])q->valid=0;if(memcmp(q->d.draw.translation,g_host_gte.trans,12))q->valid=0;}
+}
+void scene_notify_material(uintptr_t address,const RendererAc60StateView *s)
+{
+    uint32_t i;if(!scene_notify_active())return;
+    for(i=0;i<part_count;i++)if(addresses[i]==address){uint32_t j;seen[i]=1;for(j=0;j<draw_count;j++){
+        SceneSubmission *d=&draws[j].draw;if(i>=d->first_part&&i-d->first_part<d->part_count){int clip[4]={s->clip_bounds.left,s->clip_bounds.top,s->clip_bounds.right-s->clip_bounds.left,s->clip_bounds.bottom-s->clip_bounds.top};
+            if((d->flags&4)&&memcmp(d->clip,clip,16))d->flags|=8;memcpy(d->clip,clip,16);d->flags|=4;break;}
+    }}
+}
+void scene_notify_finish(SceneHostView *host)
+{
+    uint32_t i,j;if(depth||group_depth)fail();
+    for(i=0;i<draw_count;i++){SceneSubmission *d=&draws[i].draw;for(j=0;j<d->part_count;j++)if(!seen[d->first_part+j])d->flags&=~4u;if(d->flags&8)d->flags&=~4u;}
+    host->eng1_notified=attached;host->eng1_sprites=draws;host->eng1_sprite_count=draw_count;host->eng1_sprite_parts=parts;host->eng1_sprite_part_count=part_count;running=0;
+}

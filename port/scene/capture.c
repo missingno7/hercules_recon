@@ -54,6 +54,7 @@ void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsig
 }
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
+    scene_notify_reset();
     engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
     eng1_pool_keys[0]=eng1_pool_keys[1]=eng1_pool_keys[2]=NULL;
     scene_producer_tick(e,0);
@@ -75,7 +76,8 @@ int scene_live_eng1(SceneEng1View *view)
     if(!m)m=GetModuleHandleA("eng1.dll"); /* source-marker-checked smoke loader */
     if(!m)return 0;
     get=(SceneGetEng1View)GetProcAddress(m,"hercules_scene_eng1_v1");
-    return get && get(sizeof(*view),view) && view->version==SCENE_ENG1_ACCESS_VERSION && view->size==sizeof(*view);
+    if(!get || !get(sizeof(*view),view) || view->version!=SCENE_ENG1_ACCESS_VERSION || view->size!=sizeof(*view))return 0;
+    scene_notify_attach(m);return 1;
 }
 static void host_textures(SceneHostView *host)
 {

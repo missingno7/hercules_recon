@@ -14,6 +14,7 @@ option(HERCULES_BUILD_BOOT_PROBE "Build a separate host with startup tracing" OF
 option(HERCULES_BUILD_ENG1_INIT_PROBE "Enable the separate ENG1 fail-on-entry diagnostic" OFF)
 option(HERCULES_BUILD_SCENE_CAPTURE "Record port-side L1 SceneFrames in the separate diagnostic only" OFF)
 option(HERCULES_BUILD_SCENE_EXTRACTION "Extract read-only engine L2 scenes in the separate diagnostic only" OFF)
+option(HERCULES_BUILD_SCENE_NOTIFICATIONS "Enable narrow ENG1 source scene notices in extraction probes" ON)
 option(HERCULES_BUILD_MODERN_RENDERER "Enable the optional live SDL GPU backend in the engine probe only" OFF)
 if(HERCULES_BUILD_MODERN_RENDERER AND NOT HERCULES_BUILD_SCENE_EXTRACTION)
     message(FATAL_ERROR "Modern renderer requires the read-only L2 scene extraction probe.")

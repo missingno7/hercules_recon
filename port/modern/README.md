@@ -7,6 +7,9 @@ falls back to a complete classic frame because one material is unavailable.
 TITLE retains its indexed-image presenter. ENG1 source probes now consume an
 engine1 L2 scene for Training/password1; see [the ENG1 boundary](../scene/eng1b.md)
 for native composition, backdrop/HUD, submitted floor silhouettes and omissions.
+Enhanced source probes additionally support scoped rotated, paired, screen and
+group sprites through [typed ENG1 notices](../scene/eng1c.md). The normal engine
+archive and release host contain no notification code.
 
 This probe-only SDL3 GPU backend consumes `port/scene/SceneSnapshot`, separately
 from the classic renderer seam. Classic stays the default. The ordinary release

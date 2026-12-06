@@ -17,6 +17,8 @@ typedef struct SceneHostView {
     const SceneActorRenderInfo *pre_render_info;
     SceneSpriteProjection sprite_projection;
     uint32_t clear_observed,clear_index;
+    const SceneEng1Sprite *eng1_sprites;uint32_t eng1_sprite_count,eng1_notified;
+    const SceneEng1SpritePart *eng1_sprite_parts;uint32_t eng1_sprite_part_count;
 } SceneHostView;
 SceneAssets *scene_extract_assets(const SceneEngineView *, uint32_t level, uint32_t epoch);
 SceneSnapshot *scene_extract_tick(const SceneEngineView *, const SceneHostView *,
@@ -30,6 +32,15 @@ int scene_has_consumer(void);
 void scene_dump(const char *, const SceneAssets *, const SceneSnapshot *, int write_tick);
 int scene_live_view(SceneEngineView *);
 int scene_live_eng1(SceneEng1View *);
+void scene_notify_attach(void *);
+void scene_notify_begin(void);
+void scene_notify_reset(void);
+int scene_notify_active(void);
+void scene_notify_project(const void *);
+void scene_notify_matrix(uintptr_t);
+struct RendererAc60StateView;
+void scene_notify_material(uintptr_t,const struct RendererAc60StateView *);
+void scene_notify_finish(SceneHostView *);
 SceneAssets *scene_eng1_assets(const SceneEng1View *,uint32_t,uint32_t);
 SceneSnapshot *scene_eng1_tick(const SceneEng1View *,const SceneHostView *,const SceneAssets *,uint32_t);
 void scene_eng1_parts(const SceneEng1View *,SceneActor *,uint32_t,SceneSpritePart **,uint32_t *);
