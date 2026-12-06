@@ -19,9 +19,13 @@ typedef struct Group {const void *parent,*base;uint32_t key,child;float camera[3
 static Scope stack[NS];static uint32_t depth,sequence,draw_count,part_count;
 static Group groups[NS];static uint32_t group_depth;
 static SceneEng1Sprite draws[ND];static SceneEng1SpritePart parts[NP];
+static uint32_t draw_events[ND];
 static uintptr_t addresses[NP];static unsigned char seen[NP];
 static Point points[3][4096];static HMODULE bound;static int attached,running;
-typedef struct CensusEvent {SceneActor actor;uint32_t path,parent,child,parts;int32_t gate;uint32_t emitted;} CensusEvent;
+typedef struct CensusEvent {
+    SceneActor actor;uint32_t path,parent,child,parts;int32_t gate;uint32_t emitted;
+    uint32_t staged_draws,order_first,order_last,published_draws,published_parts;
+} CensusEvent;
 static CensusEvent events[ND];static uint32_t event_count,mode_begins[256],scope_begins,scope_drops,group_begins,group_children;
 static const char *census_path;
 static uint16_t word(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
@@ -116,7 +120,9 @@ static void __cdecl sprite_notice(const HercSceneSpriteNotice *n)
             part.part=q->model[i];part.part.material.clut=word(raw+14);part.part.material.tpage=word(raw+22);part.part.material.flags=(raw[7]&2)?1:0;part.color=dword(raw+4);
             parts[part_count+i]=part;addresses[part_count+i]=(uintptr_t)raw;seen[part_count+i]=0;
         }
-        if(i==q->count){d.draw.color=parts[part_count].color;draws[draw_count++]=d;part_count+=q->count;if(q->event_index!=UINT32_MAX)events[q->event_index].emitted+=q->count;}
+        if(i==q->count){d.draw.color=parts[part_count].color;draws[draw_count]=d;draw_events[draw_count++]=q->event_index;part_count+=q->count;
+            if(q->event_index!=UINT32_MAX){CensusEvent *ev=&events[q->event_index];ev->emitted+=q->count;
+                if(!ev->staged_draws)ev->order_first=d.draw.order;ev->order_last=d.draw.order;ev->staged_draws++;}}
     }
     free(q->model);
 }
@@ -156,15 +162,32 @@ void scene_notify_finish(SceneHostView *host)
     for(i=0;i<draw_count;i++){SceneSubmission *d=&draws[i].draw;for(j=0;j<d->part_count;j++)if(!seen[d->first_part+j])d->flags&=~4u;if(d->flags&8)d->flags&=~4u;}
     host->eng1_notified=attached;host->eng1_sprites=draws;host->eng1_sprite_count=draw_count;host->eng1_sprite_parts=parts;host->eng1_sprite_part_count=part_count;running=0;
 }
+static int census_draw_matches(const SceneEng1Sprite *staged,const SceneEng1Sprite *published)
+{
+    const SceneSubmission *a=&staged->draw,*b=&published->draw;
+    /* Publication changes generation/owner and maps group_parent to ACTORS.
+     * The unique native staging order joins that exact draw without guessing
+     * the encoded-parent -> final-index mapping. Other state stays copied. */
+    return a->order==b->order&&a->state.pool==b->state.pool&&a->state.slot==b->state.slot&&
+        a->state.kind==b->state.kind&&a->state.resource==b->state.resource&&a->state.frame==b->state.frame&&
+        a->state.next_frame==b->state.next_frame&&a->draw_path==b->draw_path&&a->part_count==b->part_count&&
+        (staged->group_parent==UINT32_MAX)==(published->group_parent==UINT32_MAX)&&staged->group_child==published->group_child;
+}
 void scene_notify_report(const SceneSnapshot *s,uint32_t sequence)
 {
-    FILE *f;uint32_t i,n=0,paired=0,grouped=0,admitted=0;const SceneEng1Sprite *published=scene_section(s,SCENE_ENG1_SPRITES,sizeof(*published),&n);
+    FILE *f;uint32_t i,j=0,n=0,paired=0,grouped=0,admitted=0,join_misses=0;const SceneEng1Sprite *published=scene_section(s,SCENE_ENG1_SPRITES,sizeof(*published),&n);
     if(!census_path||!*census_path)return;f=fopen(census_path,"a");if(!f)fail();
-    for(i=0;i<n;i++){admitted++;if(published[i].group_parent!=UINT32_MAX)grouped++;}
+    for(i=0;i<event_count;i++)events[i].published_draws=events[i].published_parts=0;
+    /* Both staging and final section62 preserve increasing draw.order. This
+     * also distinguishes repeated frames, mode8 passes and group children. */
+    for(i=0;i<n;i++){uint32_t event;admitted++;if(published[i].group_parent!=UINT32_MAX)grouped++;
+        while(j<draw_count&&draws[j].draw.order<published[i].draw.order)j++;
+        if(j==draw_count||!census_draw_matches(&draws[j],&published[i])){join_misses++;continue;}
+        event=draw_events[j];if(event!=UINT32_MAX){events[event].published_draws++;events[event].published_parts+=published[i].draw.part_count;}}
     for(i=0;i<event_count;i++)if(events[i].gate==0&&events[i].actor.next_frame&&(events[i].actor.render_flags&0x8000000u)&&events[i].path==1&&events[i].emitted)paired++;
-    fprintf(f,"{\"tick\":%u,\"sequence\":%u,\"epoch\":%u,\"level\":%u,\"begins\":%u,\"dropped_scopes\":%u,\"group_begins\":%u,\"group_children\":%u,\"published\":%u,\"paired_later_calls\":%u,\"group_draws\":%u,\"modes\":{",s->tick,sequence,s->epoch,s->level,scope_begins,scope_drops,group_begins,group_children,admitted,paired,grouped);
+    fprintf(f,"{\"tick\":%u,\"sequence\":%u,\"epoch\":%u,\"level\":%u,\"begins\":%u,\"dropped_scopes\":%u,\"group_begins\":%u,\"group_children\":%u,\"published\":%u,\"paired_later_calls\":%u,\"group_draws\":%u,\"publication_join_misses\":%u,\"modes\":{",s->tick,sequence,s->epoch,s->level,scope_begins,scope_drops,group_begins,group_children,admitted,paired,grouped,join_misses);
     {int comma=0;for(i=0;i<256;i++)if(mode_begins[i]){fprintf(f,"%s\"%u\":%u",comma?",":"",i,mode_begins[i]);comma=1;}}
     fputs("},\"events\":[",f);for(i=0;i<event_count;i++){CensusEvent *e=&events[i];SceneActor *a=&e->actor;
-        fprintf(f,"%s{\"pool\":%u,\"slot\":%u,\"resource\":%u,\"frame\":%u,\"next\":%u,\"flags\":%u,\"mode\":%u,\"path\":%u,\"parent\":%u,\"child\":%u,\"gate\":%d,\"parts\":%u,\"emitted\":%u}",i?",":"",a->pool,a->slot,a->resource,a->frame,a->next_frame,a->render_flags,a->render_mode,e->path,e->parent,e->child,e->gate,e->parts,e->emitted);}
+        fprintf(f,"%s{\"pool\":%u,\"slot\":%u,\"resource\":%u,\"frame\":%u,\"next\":%u,\"flags\":%u,\"mode\":%u,\"path\":%u,\"parent\":%u,\"child\":%u,\"gate\":%d,\"parts\":%u,\"emitted\":%u,\"staged_draws\":%u,\"order_first\":%u,\"order_last\":%u,\"published_draws\":%u,\"published_parts\":%u}",i?",":"",a->pool,a->slot,a->resource,a->frame,a->next_frame,a->render_flags,a->render_mode,e->path,e->parent,e->child,e->gate,e->parts,e->emitted,e->staged_draws,e->order_first,e->order_last,e->published_draws,e->published_parts);}
     fputs("]}\n",f);fclose(f);
 }

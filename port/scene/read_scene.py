@@ -32,6 +32,9 @@ FORMATS.update({60:FORMATS[56],61:'7i'});LABELS.update({60:'eng1_resident_cells'
 FORMATS.update({62:FORMATS[37]+'6i3f3I16iI',63:FORMATS[23]+'I'});LABELS.update({62:'eng1_sprites',63:'eng1_sprite_parts'})
 FORMATS.update({64:'h',65:'5i2I',66:'I'});LABELS.update({64:'eng1_mesh_selectors',65:'eng1_cell_basis',66:'eng1_colors'})
 FORMATS[67]=FORMATS[34];LABELS[67]='eng1_parallax_items'
+FORMATS[68]='I9iI';LABELS[68]='eng1_backdrop_anchors'
+FORMATS[69]='I3iI';LABELS[69]='eng1_cell_visits'
+FORMATS[70]='4I4i';LABELS[70]='eng1_object_poses'
 
 class Blob:
     def __init__(self,path=None,data=None):

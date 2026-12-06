@@ -19,6 +19,9 @@ extern unsigned char *g_frame_owner_7348c,*g_frame_owner_72870;
 extern uint16_t g_frame_seed_words_4d818[32];
 extern uint32_t g_frame_global_70d24,g_frame_global_70cf8,g_frame_global_73484;
 extern uint32_t g_frame_global_73488;
+extern uint32_t g_frame_global_70cf4;
+extern unsigned char g_frame_global_70cfc;
+extern uint32_t g_frame_owner_list_73490;
 extern unsigned char *g_dispatch_frame_current_71ec4;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
 extern uint16_t g_tile_texture_word_73480;
@@ -34,6 +37,11 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     if(bytes!=sizeof(*v)||!v||!context||!g_resource_root||!g_header_pointer_70d34)return 0;
     memset(v,0,sizeof(*v));v->version=SCENE_ENG1_ACCESS_VERSION;v->size=sizeof(*v);
     v->root=g_resource_root;v->meshes=g_header_pointer_70d34;v->uvs=g_header_pointer_70d30;
+    v->object_topology=g_header_pointer_70d28;v->object_shapes=g_header_pointer_70d2c;v->object_uvs=g_header_pointer_70d30;
+    v->object_head=(const unsigned char *)(uintptr_t)g_frame_owner_list_73490;
+    /* 20670 truncates the decoded root WORD+0E to this owned count byte. */
+    v->object_count=(unsigned char)g_header_byte_70ecd;
+    v->object_colour=g_frame_global_70cf4;v->object_ambient=g_frame_global_70cfc;
     v->cell_info=g_header_pointer_70d54;v->sections=g_header_pointer_70d58;
     /* 20670 publishes this directory count from the retained decoded root. */
     memcpy(&v->mesh_count,v->root+12,2);
@@ -86,6 +94,9 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
         v->backdrop.kind=4;v->backdrop.scroll_x=g_camera_x_70ca0>>2;v->backdrop.scroll_y=(int32_t)((uint32_t)g_camera_y_70ca4-0x250u)/5;
     }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[9].pointer_00c){
         v->backdrop.kind=5;v->parallax_x=g_camera_x_70ca0;v->parallax_color=g_frame_global_73488;
+    }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[6].pointer_00c){
+        /* 1EFA0 owns two gated 1EFE0 screen sprites, not a2FF0 tile grid. */
+        v->backdrop.kind=6;v->parallax_x=g_camera_x_70ca0;v->backdrop.color=g_frame_global_70cf4;
     }
     return 1;
 }

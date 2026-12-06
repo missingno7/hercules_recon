@@ -83,6 +83,55 @@ inline int cylinder_depth(const SceneEng1State &s,const SceneEng1Cell &c,
     return std::max(1,z)>>2;
 }
 
+/* Original 2EF60/2F120, bounded to the proved variant1/pitch0 route.
+ * Caller must prove unique orbit basis, no sentinel/straight collision, and
+ * no nonselector point-producing cell at that key. Empty meshes return before
+ * prep. Under those conditions matrixY=2*(64*cachedColumn-transform1), so
+ * 2*(2*(packedY+32*(column-cachedColumn))+32)+matrixY cancels cachedColumn.
+ * 2F120 always uses64-X and doubles it; winding still owns FACE culling.
+ * Native mode0 forces flat colour even when cell.flags&8 is clear. */
+inline Vec selector1_point(const SceneEng1State &s,const SceneEng1Cell &c,
+                                 int32_t reference_x,int32_t reference_z,
+                                 uint32_t packed,const int16_t *trig){
+    if((s.transform[3]&4095)!=0 || (c.row_variant>>14)!=1)
+        throw std::runtime_error("ENG1 selector1 needs proved variant1 pitch0 basis");
+    auto C=[&](int a){return trig[uint32_t(a)&4095]/4096.0;};
+    auto S=[&](int a){return C(a-1024);};
+    const int theta=s.transform[4],orbit=int((c.angles>>12)&4095)+theta;
+    const int angle=orbit+64*(c.row-int(c.row_variant&16383)+16)+2*(64-int8_t(packed));
+    const double radius=int8_t(packed>>24)+c.height-s.camera_z_base-652;
+    const double dx=(double(reference_x)-s.transform[0])/4096;
+    const double dz=(double(reference_z)-s.transform[2])/4096;
+    return {float(2*C(angle)*radius+2*(dx*C(theta)-dz*S(theta))-1304*S(orbit)),
+            float(4.0*int16_t(packed>>8)+128.0*c.column+64-2.0*s.transform[1]),
+            float(2*S(angle)*radius+2*(s.camera_z_base-s.camera_z+dx*S(theta)+dz*C(theta))+1304*C(orbit))};
+}
+
+/* Exact terminal depth from2F2C6..2F330, not a vertex average or the last
+ * projected point. Native terminal angle is64-a0, localZ=-C(angle-1024)*r0
+ * with low32 negate BEFORE SAR12, then WORD input/output, clamp1, quarterZ.
+ * At pitch0 terminalY (32*(column-cachedColumn)+32) has zero Z coefficient.
+ * Same caller key/basis restrictions as selector1_point apply. */
+inline int selector1_depth(const SceneEng1State &s,const SceneEng1Cell &c,
+                                 int32_t reference_x,int32_t reference_z,
+                                 const int16_t *trig){
+    if((s.transform[3]&4095)!=0 || (c.row_variant>>14)!=1)
+        throw std::runtime_error("ENG1 selector1 needs proved variant1 pitch0 basis");
+    auto C=[&](int a){return int32_t(trig[uint32_t(a)&4095]);};
+    auto S=[&](int a){return C(a-1024);};
+    const int32_t theta=s.transform[4],orbit=add32(int((c.angles>>12)&4095),theta);
+    const int32_t dx=sub32(reference_x,s.transform[0])>>6,dz=sub32(reference_z,s.transform[2])>>6;
+    int32_t tz=add32(mul32(dx,S(theta)),mul32(dz,C(theta)))>>6;
+    tz=add32(tz,mul32(C(orbit),652));
+    tz=mul32(add32(sub32(s.camera_z_base,s.camera_z),tz>>12),2);
+    const int32_t a0=sub32(mul32(sub32(sub32(c.row_variant&16383,c.row),16),64),orbit);
+    const int32_t r0=sub32(652,sub32(c.height,s.camera_z_base));
+    const int32_t angle=sub32(64,a0);
+    const int32_t local_z=int16_t(sub32(0,mul32(S(angle),r0))>>12);
+    const int z=int16_t(add32(mul32(8192,local_z)>>12,tz));
+    return std::max(1,z)>>2;
+}
+
 /* AC60's GT4 path uses only first-vertex red (renderer_contract/closure.md).
  * Supply that face's first PACKED point and live colour owner, not a neutral
  * shade or an interpolation of the later ignored GT4 colour fields.

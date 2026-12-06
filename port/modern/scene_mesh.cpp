@@ -54,6 +54,24 @@ static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<i
     int z=int16_t((add32(add32(mul32(r20,row),mul32(r21,column)),mul32(r22,height))>>12)+tz);
     return std::max(1,z)>>2;
 }
+struct Eng1ObjectTransform {int16_t r[9];int32_t t[3];};
+// 32810 -> host BB00/BC30, then 31D30's unrotated packed-origin translation.
+// Keep installed coefficient narrowing for native order; GPU positions retain
+// continuous subpixel results from those same immutable coefficients.
+static Eng1ObjectTransform eng1_object_transform(const SceneActor &a,const SceneEng1ObjectPose &pose,uint32_t origin,Span<int16_t> trig){
+    using namespace eng1_terrain;
+    auto C=[&](int angle){return int32_t(trig[angle&4095]);};
+    int32_t s0=C(4*a.rotation[0]),c0=C(4*a.rotation[0]-1024),s1=C(4*a.rotation[1]),c1=C(4*a.rotation[1]-1024),s2=C(4*a.rotation[2]),c2=C(4*a.rotation[2]-1024);
+    int32_t t1=int16_t(mul32(c1,c0)>>12),t2=int16_t(mul32(c0,s1)>>12);
+    Eng1ObjectTransform m{{int16_t(add32(mul32(c2,t1),mul32(s2,s1))>>12),int16_t(sub32(mul32(s2,t1),mul32(c2,s1))>>12),int16_t(mul32(c1,s0)>>12),
+        int16_t(mul32(c2,s0)>>12),int16_t(mul32(s2,s0)>>12),int16_t(-c0),
+        int16_t(sub32(mul32(c2,t2),mul32(c1,s2))>>12),int16_t(add32(mul32(s2,t2),mul32(c2,c1))>>12),int16_t(mul32(s1,s0)>>12)}, {pose.camera[0],pose.camera[1],pose.camera[2]}};
+    int32_t scale[3]={a.scale[0],(a.render_flags&128)?a.scale[1]:a.scale[0],(a.render_flags&128)?a.scale[2]:a.scale[0]};
+    for(int i=0;i<9;i++)m.r[i]=int16_t(mul32(m.r[i],scale[i%3]<<5)>>12);
+    int32_t offset[3]={int8_t(origin),int16_t(origin>>8),int8_t(origin>>24)};
+    for(int i=0;i<3;i++)m.t[i]=add32(m.t[i],mul32(offset[i],scale[i])>>7);
+    return m;
+}
 static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     Frame f;f.camera_space=true;f.native_composition=true;
     auto clear=section<std::array<uint32_t,2>>(tick,SCENE_ENG1_CLEAR);if(clear.n){f.clear_canvas=clear[0][0]!=0;f.clear_index=clear[0][1];}
@@ -91,6 +109,20 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     for(unsigned i=0;i<strips.n;i++)strip_order.push_back(strips[i]);
     std::stable_sort(strip_order.begin(),strip_order.end(),[](auto&a,auto&b){if(a.ot_slot!=b.ot_slot)return a.ot_slot<b.ot_slot;return a.order>b.order;});
     for(auto o:strip_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+    // Identified ENG1 1EFA0/1EFE0 2D backdrop writers. Their immutable
+    // upstream anchors are retained separately; rectangles/material/clip
+    // carry the actual authored constant-pixel sprite semantics.
+    auto backdrop_items=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);
+    std::vector<SceneOverlayItem> backdrop_order;
+    for(unsigned i=0;i<backdrop_items.n;i++)if(backdrop_items[i].kind==SCENE_UI_BACKDROP&&(backdrop_items[i].flags&5)==5)backdrop_order.push_back(backdrop_items[i]);
+    std::stable_sort(backdrop_order.begin(),backdrop_order.end(),[](auto&a,auto&b){return a.order<b.order;});
+    for(auto o:backdrop_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);std::copy(o.clip,o.clip+4,f.batches.back().clip);
+        // Native code64 copies one texel per logical pixel (CAB0). Keep
+        // half-open unwrapped UVs so an authored U+width crossing255 wraps
+        // per sample rather than interpolating backwards across the page.
+        float u=o.material.uv[0]&255,v=o.material.uv[0]>>8;
+        for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &vertex=f.vertices[vi];vertex.u=u+vertex.p.x-x;vertex.v=v+vertex.p.y-y;vertex.pad=3;}
+    }
     auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
     auto faces=section<SceneMeshFace>(assets,SCENE_FACES);auto mats=section<SceneMaterial>(assets,SCENE_MATERIALS);
     auto cells=section<SceneEng1Cell>(tick,SCENE_ENG1_CELLS);auto trig=section<int16_t>(assets,SCENE_SINE);
@@ -105,10 +137,12 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     // lack producer-time provenance and are omitted, never guessed.
     auto resident_cells=section<SceneEng1Cell>(tick,SCENE_ENG1_RESIDENT_CELLS);
     std::unordered_map<uint64_t,std::tuple<int,int,uint32_t>> orbit_bases;
-    std::unordered_set<uint64_t> unsafe_orbits,straight_keys;
+    std::unordered_set<uint64_t> unsafe_orbits,straight_keys,normal_orbits;
     auto orbit_key=[&](const SceneEng1Cell &c){int32_t k=(int32_t((c.angles>>12)&4095)+s.transform[4])|0x4000;return(uint64_t(uint32_t(c.layer))<<32)|uint32_t(k);};
     for(unsigned i=0;i<resident_cells.n;i++){auto c=resident_cells[i];if(c.row_variant>>14)continue;int32_t k=-int32_t((c.angles&4095)+s.transform[4]);straight_keys.insert((uint64_t(uint32_t(c.layer))<<32)|uint32_t(k));}
     for(unsigned i=0;i<resident_cells.n;i++){auto c=resident_cells[i];if(!(c.row_variant>>14))continue;auto k=orbit_key(c);auto it=cell_basis.find(key(c.row,c.column,c.layer));
+        unsigned id=(c.packed>>1)&1023;
+        if(id&&id<=meshes.n&&id<=selectors.n&&meshes[id-1].point_count&&selectors[id-1]!=1)normal_orbits.insert(k);
         if(it==cell_basis.end()||uint32_t(k)==UINT32_MAX||straight_keys.count(k)){unsafe_orbits.insert(k);continue;}
         auto b=std::make_tuple(it->second->reference_x,it->second->reference_z,c.row_variant);auto old=orbit_bases.emplace(k,b);if(!old.second&&old.first->second!=b)unsafe_orbits.insert(k);
     }
@@ -120,13 +154,30 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     // transform. Their continuous 3D factoring adds that origin exactly once.
     auto matrix=[&](int pitch,int yaw){float sp=C(pitch),cp=S(pitch),sy=C(yaw),cy=S(yaw);
         return Matrix{{{sy,cy*cp,cy*sp},{0,sp,-cp},{-cy,cp*sy,sy*sp}}};};
-    for(uint32_t ci=0;ci<cells.n;ci++){
-        auto c=cells[ci];unsigned id=(c.packed>>1)&1023;if(!id||id>meshes.n)continue;
+    struct CellVisit {SceneEng1Cell cell;const SceneEng1CellBasis *basis;uint64_t rank;bool ordered;};
+    std::vector<CellVisit> cell_visits;
+    auto wrapped=section<SceneEng1CellVisit>(tick,SCENE_ENG1_CELL_VISITS);
+    if(s.mode==1||s.mode==2){
+        for(unsigned i=0;i<wrapped.n;i++){
+            auto visit=wrapped[i];if(visit.resident_cell>=resident_cells.n)throw std::runtime_error("ENG1 visit owner");
+            auto c=resident_cells[visit.resident_cell];auto it=cell_basis.find(key(c.row,c.column,c.layer));
+            c.row=visit.geometry_row;c.column=visit.geometry_column;
+            cell_visits.push_back({c,it==cell_basis.end()?nullptr:it->second,visit.rank,true});
+        }
+    }else for(unsigned i=0;i<cells.n;i++){
+        auto c=cells[i];auto it=cell_basis.find(key(c.row,c.column,c.layer));uint64_t rank=0;
+        bool ordered=eng1_terrain::native_visit_rank(s,c,rank);
+        cell_visits.push_back({c,it==cell_basis.end()?nullptr:it->second,rank,ordered});
+    }
+    for(auto visit:cell_visits){
+        auto c=visit.cell;unsigned id=(c.packed>>1)&1023;if(!id||id>meshes.n)continue;
         bool curved=(c.row_variant>>14)!=0;const SceneEng1CellBasis *basis=nullptr;
-        auto found=cell_basis.find(key(c.row,c.column,c.layer));if(found!=cell_basis.end())basis=found->second;
-        // Selector1 depends on producer-time cache state which isn't owned by
-        // this boundary yet; no cylindrical substitute is invented for it.
-        if(curved&&(!basis||selectors.n!=meshes.n||selectors[id-1]==1||unsafe_orbits.count(orbit_key(c))))continue;
+        basis=visit.basis;bool selector1=curved&&selectors.n==meshes.n&&selectors[id-1]==1;
+        if(curved&&(!basis||selectors.n!=meshes.n||unsafe_orbits.count(orbit_key(c))))continue;
+        // At zero pitch, a selector1-only orbit cancels its cached column
+        // translation. A nonempty normal-cylinder hit can alter that cached Y
+        // without updating the column owner; refuse that case, never infer it.
+        if(selector1&&((s.transform[3]&4095)||(c.row_variant>>14)!=1||normal_orbits.count(orbit_key(c))))continue;
         auto m=meshes[id-1];int theta=s.transform[4],turn=-int((c.angles&4095)+theta);
         auto r=matrix(s.transform[3],turn-((turn|s.transform[3])?1:0));
         float dx=(c.section_x-double(s.transform[0]))/4096.f,dz=(c.section_z-double(s.transform[2]))/4096.f;
@@ -135,7 +186,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         std::vector<Vec> p;bool winding=(c.packed&1)!=0;
         for(uint32_t i=0;i<m.point_count;i++){
             auto w=points[m.first_point+i];Vec v{winding?s8(w):64-s8(w),s16(w>>8),s8(w>>24)};
-            p.push_back(curved?eng1_terrain::cylinder_point(s,c,basis->reference_x,basis->reference_z,w,trig.p):add(mul(r(add(v,origin)),2),t));
+            p.push_back(selector1?eng1_terrain::selector1_point(s,c,basis->reference_x,basis->reference_z,w,trig.p):curved?eng1_terrain::cylinder_point(s,c,basis->reference_x,basis->reference_z,w,trig.p):add(mul(r(add(v,origin)),2),t));
         }
         if(wide){
             // Private homogeneous frustum test, only over retained points.
@@ -145,14 +196,14 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 top&=s.focal*q.y+s.center_y*q.z<0;bottom&=s.focal*q.y+(s.center_y-240.f)*q.z>0;near&=q.z<4;}
             if(left||right||top||bottom||near)continue;
         }
-        int native_depth=curved?eng1_terrain::cylinder_depth(s,c,basis->reference_x,basis->reference_z,trig.p):eng1_cell_depth(s,c,trig);
+        int native_depth=selector1?eng1_terrain::selector1_depth(s,c,basis->reference_x,basis->reference_z,trig.p):curved?eng1_terrain::cylinder_depth(s,c,basis->reference_x,basis->reference_z,trig.p):eng1_cell_depth(s,c,trig);
         for(uint32_t i=0;i<m.face_count;i++){
             auto face=faces[m.first_face+i];Vec q[4];float z=0;for(int k=0;k<4;k++){q[k]=p.at(face.vertex[k]);z+=q[k].z*.25f;}
             auto mat=mats[face.material];
-            uint8_t red=128;uint64_t visit_rank=0;
+            uint8_t red=128;uint64_t visit_rank=visit.rank;
             if(mat.flags&1){
-                if(!basis||(!(c.flags&8)&&!(basis->flags&1))||!colors.n||!eng1_terrain::native_visit_rank(s,c,visit_rank)||
-                    !eng1_terrain::face_red(c,points[m.first_point+face.vertex[0]],basis->corners,colors.p,colors.n,(c.flags&8)!=0,red))continue;
+                if(!basis||(!selector1&&!(c.flags&8)&&!(basis->flags&1))||!colors.n||!visit.ordered||
+                    !eng1_terrain::face_red(c,points[m.first_point+face.vertex[0]],basis->corners,colors.p,colors.n,selector1||(c.flags&8)!=0,red))continue;
             }
             int fog=std::clamp((native_depth-64)>>std::min(s.fog_shift,30),0,s.fog_limit);
             int row=clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6))));
@@ -160,6 +211,52 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             if(mat.flags&1)f.batches.back().native_sequence=(UINT64_C(1)<<63)|(visit_rank<<8)|i;
             int bucket=0x4ff-native_depth-int(face.material_word>>24);f.batches.back().native_bucket=bucket;
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
+        }
+    }
+    auto object_poses=section<SceneEng1ObjectPose>(tick,SCENE_ENG1_OBJECT_POSES);
+    auto object_actors=section<SceneActor>(tick,SCENE_ACTORS);
+    auto object_shapes=section<SceneObjectShape>(assets,SCENE_OBJECT_SHAPES);
+    auto object_blocks=section<SceneObjectBlock>(assets,SCENE_OBJECT_BLOCKS);
+    auto object_faces=section<SceneObjectFace>(assets,SCENE_OBJECT_FACES);
+    auto object_points=section<uint32_t>(assets,SCENE_OBJECT_POINTS);
+    for(unsigned oi=0;oi<object_poses.n;oi++){
+        auto pose=object_poses[oi];if(!(pose.flags&1)||pose.actor>=object_actors.n)continue;
+        auto a=object_actors[pose.actor];if(!a.frame||a.frame>object_shapes.n||(a.render_mode!=0&&a.render_mode!=4&&a.render_mode!=7))continue;
+        // The anisotropic all-unit branch leaves its native scale temporary
+        // undefined; that producer state has no deterministic matrix proof.
+        if((a.render_flags&128)&&((a.scale[0]|a.scale[1]|a.scale[2])==256))continue;
+        auto transform=eng1_object_transform(a,pose,object_shapes[a.frame-1].origin_packed,trig);
+        Vec cache[64]{};int native_z[64]{};bool known[64]{};
+        for(unsigned bi=0;bi<object_blocks.n;bi++){
+            auto block=object_blocks[bi];if(block.shape!=a.frame)continue;
+            for(unsigned pi=0;pi<block.point_count;pi++){
+                if(pi>=64)throw std::runtime_error("ENG1 profile point index");
+                uint32_t w=object_points[block.first_point+pi];int32_t input[3]={int16_t(w>>8),int8_t(w>>24),int8_t(w)};
+                if(a.render_mode==4||a.render_mode==7){uint32_t pair=uint32_t(int32_t(w)>>8)<<1;input[0]=int16_t(pair);input[1]=int16_t(pair>>16);input[2]=int16_t(input[2]*2);}
+                float out[3];int32_t sum[3]{};
+                for(int row=0;row<3;row++){
+                    for(int k=0;k<3;k++)sum[row]=eng1_terrain::add32(sum[row],eng1_terrain::mul32(transform.r[row*3+k],input[k]));
+                    out[row]=transform.t[row]+sum[row]/4096.f;
+                }
+                cache[pi]={out[0],out[1],out[2]};known[pi]=true;
+                native_z[pi]=a.render_mode==4?0xc00:std::max(1,int(int16_t(eng1_terrain::add32(sum[2]>>12,transform.t[2]))));
+            }
+            for(unsigned fi=0;fi<block.face_count;fi++){
+                auto face=object_faces[block.first_face+fi];Vec q[4];bool valid=true;
+                for(int k=0;k<4;k++){unsigned index=face.vertex[k];if(index>=64||!known[index]){valid=false;break;}q[k]=cache[index];}
+                if(!valid)continue;unsigned flags=face.topology>>24;
+                if((flags&8)&&!(flags&1)&&(flags&4))continue; // unowned script visibility gate
+                int z=native_z[face.vertex[0]]+native_z[face.vertex[2]];
+                if(a.render_flags&64)z=(z+native_z[face.vertex[1]]+native_z[face.vertex[3]])>>4;else z>>=3;
+                z=std::min(z,0x4bf);int bucket=0x4bf-z;
+                auto mat=face.material;mat.flags=(mat.flags&~1u)|((pose.color>>25)&1);
+                int fog=std::clamp(pose.native_depth>>5,1,29);
+                quad(f,q,mat,clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6)))),0,pose.color&255,(mat.flags&1)?2:1);
+                auto &batch=f.batches.back();batch.native_bucket=bucket;batch.native_sequence=(UINT64_C(1)<<62)|(uint64_t(pose.order)<<24)|(uint64_t(bi)<<12)|fi;
+                // 31540 retains nonnegative screen area. Camera-space Y maps
+                // to the same downward screen Y; CLOCKWISE is GPU front here.
+                for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){f.vertices[vi].bias=float(bucket);f.vertices[vi].pad=(flags&8)&&(flags&1)?0.f:1.f;}
+            }
         }
     }
     // An empty producer section is authoritative too: it means no admitted

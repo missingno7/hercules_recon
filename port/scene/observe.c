@@ -49,6 +49,17 @@ static uint32_t old_x[3][65536];
 static uint8_t old_live[3][65536];
 static int installed,started;
 static uint32_t clear_observed,clear_index;
+typedef struct Eng1BackdropCandidate {
+    uintptr_t address,frame;
+    int32_t camera_x;
+    uint32_t color;
+    uint16_t clut;
+    int valid;
+    SceneEng1BackdropAnchor anchor;
+} Eng1BackdropCandidate;
+static Eng1BackdropCandidate eng1_backdrop_candidates[2]; /* B80,580 */
+static SceneEng1BackdropAnchor eng1_backdrop_anchors[2];
+static uint32_t eng1_backdrop_anchor_count;
 static uint32_t read32(const void *p){uint32_t x;memcpy(&x,p,4);return x;}
 static int16_t read16(const void *p){int16_t x;memcpy(&x,p,2);return x;}
 static void overflow(void){fputs("L2 scene: observation capacity exceeded\n",stderr);exit(2);}
@@ -70,6 +81,72 @@ static void sprite_item(uintptr_t address,const unsigned char *frame,uint32_t ki
      * and gauge column C8. The variable-length bar cap stays left-anchored. */
     if(kind==SCENE_UI_HUD)x->anchor=(u==0x88 && v==0 && w==64 && h==31) ||
         (u==0x18 && v==0x38 && w==24 && h==24) || (u==0xc8 && v<0x20 && w==24)?2:1;
+}
+static int eng1_backdrop_gate(int32_t camera_x,int32_t anchor)
+{
+    uint32_t delta=((uint32_t)anchor-(uint32_t)camera_x+64u)&4095u;
+    return delta>=1024 && delta<=3072;
+}
+static void eng1_backdrop_project(const SceneEng1View *e,const short *out)
+{
+    const unsigned char *actor=e->pools[2];Eng1BackdropCandidate *c;
+    int32_t x;uint32_t i;
+    if(e->backdrop.kind!=6 || !actor)return;
+    x=(int32_t)read32(actor);
+    if(x!=0x0b800000 && x!=0x05800000)return;
+    if(read32(actor+4)!=0x03000000 || read32(actor+8)!=0)return;
+    /* 1F04A writes a stack pair, never an owner+0C. A source pose alone is
+     * not provenance: the later exact frame70 prefix must confirm this P. */
+    for(i=0;i<3;i++)if(e->pools[i]){
+        uintptr_t at=(uintptr_t)out,base=(uintptr_t)e->pools[i];
+        if(at>=base && at-base<(uint64_t)e->limits[i]*e->strides[i])return;
+    }
+    if((const unsigned char *)out==actor+12)return; /* reserved alt0 too */
+    c=&eng1_backdrop_candidates[x==0x0b800000?0:1];memset(c,0,sizeof(*c));
+    c->address=(uintptr_t)e->primitive;c->frame=(uintptr_t)e->frame;
+    c->camera_x=e->parallax_x;c->color=e->backdrop.color;c->clut=e->backdrop.clut;
+    c->anchor.source_anchor=x>>16;c->anchor.flags=1;
+    for(i=0;i<3;i++)c->anchor.camera[i]=g_host_gte.mac[i][0];
+    c->anchor.projection[0]=g_host_gte.cx;c->anchor.projection[1]=g_host_gte.cy;c->anchor.projection[2]=g_host_gte.focal;
+    c->anchor.actual_xy[0]=out[0];c->anchor.actual_xy[1]=out[1];c->valid=1;
+}
+static void eng1_backdrop_material(uintptr_t address,const RendererAc60StateView *state)
+{
+    SceneEng1View e;Eng1BackdropCandidate *matched=NULL;uintptr_t node;
+    uint32_t i,j,count=0;uint16_t page;
+    if(!scene_live_eng1(&e) || e.backdrop.kind!=6 || !e.frame)return;
+    /* 1EFA0's final stores make this particular frame-owned E1 the OT1
+     * head. Only its at-most-two-record known writer prefix is inspected. */
+    if(read32(e.frame+0x8c)!=(uintptr_t)(e.frame+0x70) || e.frame[0x77]!=0xe1 ||
+       (read32(e.frame+0x74)&0x1ff)!=0x9c)return;
+    node=read32(e.frame+0x70);
+    for(i=0;i<2;i++){
+        uint32_t index=1-i;int32_t source=index?0x580:0xb80;
+        Eng1BackdropCandidate *c=&eng1_backdrop_candidates[index];const unsigned char *p;
+        int32_t delta;uint8_t u;
+        if(!eng1_backdrop_gate(e.parallax_x,source))continue;
+        if(!c->valid || c->frame!=(uintptr_t)e.frame || c->camera_x!=e.parallax_x ||
+           c->anchor.source_anchor!=source || node!=c->address)return;
+        p=(const unsigned char *)c->address;
+        delta=(int32_t)((uint32_t)c->camera_x-(uint32_t)source);u=(uint8_t)(100-delta/8);
+        if(p[7]!=0x64 || read16(p+8)!=(int16_t)(c->anchor.actual_xy[0]-56) || read16(p+10)!=0 ||
+           read16(p+16)!=80 || read16(p+18)!=204 || p[12]!=u || p[13]!=0 ||
+           (uint16_t)read16(p+14)!=c->clut || (read32(p+4)&0xffffff)!=(c->color&0xffffff))return;
+        if(address==c->address)matched=c;
+        node=read32(p);count++;
+    }
+    if(!matched || !count)return;
+    page=(uint16_t)(state->page.page_selector|(state->page.page_mode<<5)|(state->page.alternate_bank?0x180:0));
+    /* E1 normalizes away unused bit7: source9C becomes selector1C, mode0. */
+    if(page!=0x1c)return;
+    for(j=0;j<eng1_backdrop_anchor_count;j++)if(item_addresses[eng1_backdrop_anchors[j].overlay]==address)return;
+    if(eng1_backdrop_anchor_count==2)overflow();
+    j=eng1_backdrop_anchor_count++;
+    eng1_backdrop_anchors[j]=matched->anchor;eng1_backdrop_anchors[j].overlay=item_count;eng1_backdrop_anchors[j].flags=7;
+    sprite_item(address,e.frame,SCENE_UI_BACKDROP);
+    items[item_count-1].ot_slot=1;items[item_count-1].flags|=1;
+    /* The common material loop immediately below supplies actual page,
+     * clip and dispatch order to this newly identified known2D item. */
 }
 /* Only 33420's identified HUD writer uses this paired CLUT sequence. Its
  * rectangles are source records, not inferred world/projected FT4s. */
@@ -215,6 +292,7 @@ static void __cdecl screen(short *out)
     }else if(started){
         SceneEng1View e;if(scene_live_eng1(&e)){
             uint32_t pool,slot;
+            eng1_backdrop_project(&e,out);
             /* 30A20/30790 ask114 for the fourth corner after117. It is not
              * a new owner projection. Keep only the exact observed FT4 span. */
             if(eng1_draw_count && (uintptr_t)out==eng1_draw_addresses[eng1_draw_count-1]+eng1_draws[eng1_draw_count-1].observed_parts*40-8)return;
@@ -355,11 +433,13 @@ void scene_observe_begin(void)
     eng1_draw_count=0;eng1_path=0;
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
     pending_eng1=pending_hud_second=0;pending_hud_first=0;
+    memset(eng1_backdrop_candidates,0,sizeof(eng1_backdrop_candidates));eng1_backdrop_anchor_count=0;
     signals.reasons=0;signals.lifecycle_samples=0;
 }
 void scene_observe_engine(void)
 {
     pending_hud=0;pending_eng1=pending_hud_second=0;pending_hud_first=0;
+    memset(eng1_backdrop_candidates,0,sizeof(eng1_backdrop_candidates));eng1_backdrop_anchor_count=0;
     memset(&effective,0,sizeof(effective));old_header=old_focus=old_pools[0]=old_pools[1]=old_pools[2]=0;
     memset(old_live,0,sizeof(old_live));
     memset(old_resources,0,sizeof(old_resources));
@@ -369,6 +449,7 @@ void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView 
 {
     uint32_t i;if(!started)return;
     scene_notify_material(address,s);
+    eng1_backdrop_material(address,s);
     for(i=0;i<item_count;i++)if(item_addresses[i]==address){
         SceneOverlayItem *x=&items[i];x->material.tpage=(uint16_t)(s->page.page_selector|(s->page.page_mode<<5)|(s->page.alternate_bank?0x180:0));
         x->order=s->dispatch_sequence;x->flags|=4;
@@ -436,12 +517,14 @@ void scene_observe_finish_eng1(SceneHostView *host)
     uint32_t i;flush_hud();
     for(i=0;i<item_count;i++){
         uintptr_t frame=item_frames[i],target=item_addresses[i];unsigned guard=0;
+        if(items[i].kind==SCENE_UI_BACKDROP)continue; /* known1EFE0 OT1 proven at consumption */
         uintptr_t node=read32((void *)(frame+0x88+0x4bb*4));
         while(node && !(node>=frame+0x88 && node<frame+0x1488) && ++guard<8192){
             if(node==target){items[i].ot_slot=0x4bb;items[i].flags|=1;break;}node=read32((void *)node);
         }
     }
     host->overlays=items;host->overlay_count=item_count;host->clear_observed=clear_observed;host->clear_index=clear_index;started=0;
+    host->eng1_backdrop_anchors=eng1_backdrop_anchors;host->eng1_backdrop_anchor_count=eng1_backdrop_anchor_count;
     host->submissions=eng1_draws;host->submission_count=eng1_draw_count;
     scene_notify_finish(host);
 }

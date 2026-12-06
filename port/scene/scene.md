@@ -374,3 +374,21 @@ such reuse. The sampled-identity flag therefore remains; no engine table or
 matched function is patched. Epoch cuts include the source restart reset call,
 header/pool rebinding, focus/layer/resource changes and authored position-wrap
 crossings. Neutral fixtures do not prove every restart/teleport/wrap path.
+
+ENG1 wrapped modes1/2 retain physical cells and separate section69 potential
+visits (resident index, pre-wrap row, geometry row/column and emission rank).
+The original2DA90 wraps the row to2..65, admits mode-specific logical edge
+columns that may alias an adjacent retained backing row, and repeats some
+rows. Every backing read is bounded by the retained owner. Static selection
+preserves empty stops and selector1 extra column increments; original
+projection/packet builders are never replayed. GPU visibility of these
+potential visits is a private frustum policy, not proof of native admission.
+
+Selector1 terrain is admitted only at zero pitch, variant1, with a unique
+authored orbit basis, no sentinel/straight collision, and no nonempty normal
+cylinder sharing that cache key. Under this proof,2EF60/2F120 cached column
+translation cancels from continuous Y; terminal native depth is retained
+separately for composition. Failed proofs omit draws. Source-selected shared
+03CD0 now emits the same small typed notices as the previous local producer;
+the enhanced private ENG1 archive alone receives scene_notify.h by forced
+include, preserving the historical shared TU include closure.

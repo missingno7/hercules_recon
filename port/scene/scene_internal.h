@@ -19,6 +19,7 @@ typedef struct SceneHostView {
     uint32_t clear_observed,clear_index;
     const SceneEng1Sprite *eng1_sprites;uint32_t eng1_sprite_count,eng1_notified;
     const SceneEng1SpritePart *eng1_sprite_parts;uint32_t eng1_sprite_part_count;
+    const SceneEng1BackdropAnchor *eng1_backdrop_anchors;uint32_t eng1_backdrop_anchor_count;
 } SceneHostView;
 SceneAssets *scene_extract_assets(const SceneEngineView *, uint32_t level, uint32_t epoch);
 SceneSnapshot *scene_extract_tick(const SceneEngineView *, const SceneHostView *,

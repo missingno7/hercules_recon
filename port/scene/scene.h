@@ -29,7 +29,10 @@ enum SceneSectionKind {
     SCENE_ENG1_RESIDENT_CELLS, SCENE_ENG1_RETAINED_ROWS,
     SCENE_ENG1_SPRITES, SCENE_ENG1_SPRITE_PARTS,
     SCENE_ENG1_MESH_SELECTORS, SCENE_ENG1_CELL_BASIS, SCENE_ENG1_COLORS,
-    SCENE_ENG1_PARALLAX_ITEMS /* SceneOverlayItem[], authored 3C600/3C980 strips */
+    SCENE_ENG1_PARALLAX_ITEMS, /* SceneOverlayItem[], authored 3C600/3C980 strips */
+    SCENE_ENG1_BACKDROP_ANCHORS, /* SceneEng1BackdropAnchor[], known 1EFE0 writer */
+    SCENE_ENG1_CELL_VISITS, /* SceneEng1CellVisit[], wrapped source selection */
+    SCENE_ENG1_OBJECT_POSES /* SceneEng1ObjectPose[], ordinary 31330 owner list */
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -74,9 +77,21 @@ typedef struct SceneEng1CellBasis {
     int32_t row,column,layer,reference_x,reference_z;
     uint32_t corners,flags; /* bit0: corner DWORD observed; flat route doesn't need it */
 } SceneEng1CellBasis;
+/* Potential source visits, not a claim of native projection admission. The
+ * retained cell/basis identity is physical; geometry coordinates can alias an
+ * adjacent backing row at the mode1/2 column edges. Repeated visits stay distinct. */
+typedef struct SceneEng1CellVisit {
+    uint32_t resident_cell;
+    int32_t pre_row, geometry_row, geometry_column;
+    uint32_t rank;
+} SceneEng1CellVisit;
+typedef struct SceneEng1ObjectPose {
+    uint32_t actor,order,flags,color;
+    int32_t camera[3],native_depth;
+} SceneEng1ObjectPose;
 typedef struct SceneEng1Backdrop {
     int32_t scroll_x,scroll_y,width,height;
-    uint32_t kind,color; /* Periodic grid: 1:42320,2:2FA0,3:E400,4:36C40;5:3C600 strips. */
+    uint32_t kind,color; /* Grid1..4;5:3C600 strips;6:known1EFA0 screen writer. */
     uint16_t clut,pad;
 } SceneEng1Backdrop;
 typedef struct SceneEng1RetainedRow {
@@ -155,6 +170,16 @@ typedef struct SceneOverlayItem {
     uint32_t color, anchor; /* 0 native, 1 left, 2 right; native canvas 320x240 */
     int32_t clip[4]; /* x,y,w,h, engine display-buffer Y removed */
 } SceneOverlayItem;
+
+/* Known P6 1EFE0 2D producer output plus its actual projection seam. Camera
+ * values retain native GTE MAC scalars; they are not a guessed smooth anchor.
+ * overlay indexes SCENE_OVERLAY_ITEMS in this same owned snapshot. */
+typedef struct SceneEng1BackdropAnchor {
+    uint32_t overlay;
+    int32_t source_anchor, camera[3], projection[3], actual_xy[2];
+    uint32_t flags; /* bit0 slot114 latched, bit1 writer/OT1 proven, bit2 material */
+} SceneEng1BackdropAnchor;
+typedef char scene_eng1_backdrop_anchor_layout[sizeof(SceneEng1BackdropAnchor)==44?1:-1];
 typedef struct SceneEffectiveCamera {
     int32_t view[9], height, active_layer, center_x, center_y, focal;
     int32_t rotation_q12[9]; /* Factored native world-to-camera basis, includes x2. */

@@ -3,6 +3,7 @@
 #include "scene_internal.h"
 #include "producer.h"
 #include "eng1_backdrop.h"
+#include "eng1_objects.h"
 #include <windows.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -66,6 +67,10 @@ SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t ep
     array(&s,SCENE_MESHES,&meshes);array(&s,SCENE_PACKED_POINTS,&points);array(&s,SCENE_FACES,&faces);array(&s,SCENE_MATERIALS,&mats);
     array(&s,SCENE_ENG1_MESH_SELECTORS,&selectors);
     section(&s,SCENE_SINE,v->trig,4096,2);
+    /* This catalog's complete directory was established for the wrapped
+     * profiles. Other profiles contain unproved/unused directory entries;
+     * preserve their existing boundary rather than interpreting those bytes. */
+    if(v->state.mode==1||v->state.mode==2)s=scene_eng1_object_assets(s,v);
     /* Content ID excludes header epoch and pointers. */
     for(i=sizeof(*s);i<s->bytes;i++){h^=((const unsigned char *)s)[i];h*=UINT64_C(1099511628211);}
     s->assets_id_lo=(uint32_t)h;s->assets_id_hi=(uint32_t)(h>>32);s->coverage=SCENE_HAS_STATIC;return s;
@@ -76,6 +81,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     EArray cells={0,0,sizeof(SceneEng1Cell)},actors={0,0,sizeof(SceneActor)},info={0,0,sizeof(SceneActorRenderInfo)};
     EArray resident={0,0,sizeof(SceneEng1Cell)},windows={0,0,sizeof(SceneEng1RetainedRow)};
     EArray basis={0,0,sizeof(SceneEng1CellBasis)};
+    EArray visits={0,0,sizeof(SceneEng1CellVisit)};
     EArray draws={0,0,sizeof(SceneSubmission)},draw_parts={0,0,sizeof(SceneSpritePart)};
     EArray notices={0,0,sizeof(SceneEng1Sprite)};
     SceneSpritePart *parts=NULL;SceneEffects fx;SceneCamera camera;
@@ -94,10 +100,13 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
         for(row=start;row<start+rows;row++){
             /* Respect authored empty-cell stop markers when privately widening
              * columns beyond the classic screen/depth approximation. */
-            int left=v->state.transform[7],right=left;
-            if(left<0||left>=v->state.width)continue;
-            for(col=left;col>=0;col--){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&0x80000000u))break;left=col;}
-            for(col=right+1;col<v->state.width;col++){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&1))break;right=col;}
+            int left=0,right=v->state.width-1;
+            if(v->state.mode==0){
+                left=right=v->state.transform[7];
+                if(left<0||left>=v->state.width)continue;
+                for(col=left;col>=0;col--){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&0x80000000u))break;left=col;}
+                for(col=right+1;col<v->state.width;col++){uint32_t p=v->rows[layer][(row-start)*v->state.width+col];if(!(p&0x7fe)&&(p&1))break;right=col;}
+            }
             for(col=left;col<=right;col++){
                 SceneEng1Cell c;const unsigned char *child,*entry;uint32_t packed=v->rows[layer][(row-start)*v->state.width+col],id=(packed>>1)&1023;
                 if(!id)continue;if(id>v->mesh_count)fail("cell mesh id");memset(&c,0,sizeof(c));c.row=row;c.column=col;c.layer=layer;c.height=v->heights[layer];c.packed=packed;
@@ -107,7 +116,47 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
                     b.row=row;b.column=col;b.layer=layer;b.reference_x=(int32_t)u32(ref);b.reference_z=(int32_t)u32(ref+4);b.corners=b.flags=0;
                     if(v->corners&&!(c.flags&8)){b.corners=u32(v->corners+(c.flags>>4)*4);b.flags=1;}push(&basis,&b,1);}
                 push(&resident,&c,1);
-                if(row>=v->bounds[layer][0]&&row<=v->bounds[layer][1])push(&cells,&c,1);
+                if(v->state.mode?row>=2&&row<=65:row>=v->bounds[layer][0]&&row<=v->bounds[layer][1])push(&cells,&c,1);
+            }
+        }
+    }
+    if(v->state.mode==1||v->state.mode==2){
+        /* Original 2DA90 wraps the geometry row before lookup, but publishes
+         * unwrapped bounds. Enumerate its static row/column selection from
+         * retained owners, including the selector1 extra column increment.
+         * Native projection stops are deliberately not replayed: the modern
+         * frustum decides visibility. No emitter or engine service is called. */
+        int ends[2]={32,32},side,n,rank=0;uint32_t nm=0,ns=0;
+        const SceneMesh *meshes=scene_section(assets,SCENE_MESHES,sizeof(SceneMesh),&nm);
+        const int16_t *selectors=scene_section(assets,SCENE_ENG1_MESH_SELECTORS,2,&ns);
+        for(layer=1;layer>=0;layer--){
+            if(layer>=v->state.group_count||v->bounds[layer][0]==-127)continue;
+            for(side=0;side<2;side++){
+                int begin=(v->state.mode==1?(side?17-2*layer:2*(8-layer)):0)+side;
+                int end=ends[side]+side;
+                for(n=begin;n<end;n++,rank++){
+                    int32_t pre=(int32_t)((uint32_t)v->state.transform[6]+(side?0u-(uint32_t)n:(uint32_t)n));
+                    int geometry_row=(pre&63)+2,cs,counter;
+                    for(cs=0;cs<2;cs++)for(counter=cs;counter<16;counter++){
+                        int column=v->state.transform[7]+(cs?counter:-counter),step=v->state.mode==1?-2:2;
+                        int64_t at=(int64_t)(geometry_row-v->row_starts[layer])*v->state.width+column;
+                        uint32_t packed,id,j;
+                        if((uint32_t)(column+step)>=(uint32_t)v->state.width)break;
+                        if(at<0||at>=(int64_t)v->row_counts[layer]*v->state.width)continue;
+                        packed=v->rows[layer][at];id=(packed>>1)&1023;
+                        if(!id){if(packed&(cs?1u:0x80000000u))break;continue;}
+                        for(j=0;j<resident.n;j++){
+                            const SceneEng1Cell *c=(SceneEng1Cell *)resident.p+j;
+                            if(c->layer==layer&&(int64_t)(c->row-v->row_starts[layer])*v->state.width+c->column==at){
+                                SceneEng1CellVisit visit={j,pre,geometry_row,column,(uint32_t)(rank*32+(cs?15+counter:counter))};
+                                push(&visits,&visit,1);
+                                if((c->row_variant>>14)&&id<=nm&&id<=ns&&meshes[id-1].point_count&&selectors[id-1]==1)counter++;
+                                break;
+                            }
+                        }
+                    }
+                }
+                ends[side]=n+2;
             }
         }
     }
@@ -157,6 +206,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     section(&s,SCENE_CAMERA,&camera,1,sizeof(camera));section(&s,SCENE_ENG1_STATE,&v->state,1,sizeof(v->state));array(&s,SCENE_ENG1_CELLS,&cells);
     array(&s,SCENE_ENG1_RESIDENT_CELLS,&resident);array(&s,SCENE_ENG1_RETAINED_ROWS,&windows);
     array(&s,SCENE_ENG1_CELL_BASIS,&basis);section(&s,SCENE_ENG1_COLORS,v->mesh_colors,512,4);
+    if(v->state.mode==1||v->state.mode==2)array(&s,SCENE_ENG1_CELL_VISITS,&visits);
     array(&s,SCENE_ACTORS,&actors);array(&s,SCENE_ACTOR_RENDER_INFO,&info);section(&s,SCENE_SPRITE_PARTS,parts,nparts,sizeof(*parts));free(parts);
     if(nparts)s->coverage|=SCENE_HAS_SPRITE_PARTS;
     {uint32_t clear[2]={host->clear_observed,host->clear_index};section(&s,SCENE_ENG1_CLEAR,clear,1,sizeof(clear));}
@@ -164,17 +214,22 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
         SceneOverlayItem strips[SCENE_ENG1_PARALLAX_CAPACITY];
         uint32_t n=scene_eng1_parallax_items(v->parallax_x,v->parallax_color,v->backdrop.clut,strips);
         section(&s,SCENE_ENG1_PARALLAX_ITEMS,strips,n,sizeof(*strips));s->coverage&=~SCENE_SKY_UNEXTRACTED;
-    }else if(v->backdrop.kind&&v->tilemap){
+    }else if(v->backdrop.kind && v->backdrop.kind<5 && v->tilemap){
         SceneEng1Backdrop back=v->backdrop;back.width=(int16_t)u16(v->tilemap);back.height=(int16_t)u16(v->tilemap+2);
         if(back.width<=0||back.height<=0||(uint64_t)back.width*back.height>1048576)fail("backdrop grid extent");
         section(&s,SCENE_ENG1_BACKDROP,&back,1,sizeof(back));section(&s,SCENE_ENG1_TILE_WORDS,v->tilemap+4,back.width*back.height,2);
         s->coverage&=~SCENE_SKY_UNEXTRACTED;
     }
     section(&s,SCENE_OVERLAY_ITEMS,host->overlays,host->overlay_count,sizeof(SceneOverlayItem));
+    if(v->backdrop.kind==6){
+        section(&s,SCENE_ENG1_BACKDROP_ANCHORS,host->eng1_backdrop_anchors,host->eng1_backdrop_anchor_count,sizeof(SceneEng1BackdropAnchor));
+        if(host->eng1_backdrop_anchor_count)s->coverage&=~SCENE_SKY_UNEXTRACTED;
+    }
     if(host->overlay_count){s->coverage|=SCENE_HAS_OVERLAYS;s->coverage&=~SCENE_OVERLAYS_UNEXTRACTED;}
     section(&s,SCENE_VRAM,host->vram,host->vram_bytes,1);
     {uint32_t n;const SceneTextureValidity *r=scene_producer_regions(host->scene_epoch,&n);section(&s,SCENE_TEXTURE_VALIDITY,r,n,sizeof(*r));}
     section(&s,SCENE_PALETTE_RGB,host->palette,768,1);section(&s,SCENE_CLUT_REMAP,host->remap,31*256,1);
     section(&s,SCENE_SHADE_LUT,host->shade,65536,1);section(&s,SCENE_BLEND_LUTS,host->blends,4*65536,1);
-    memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=host->shade_known?1:0;section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));return s;
+    memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=host->shade_known?1:0;section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));
+    return (v->state.mode==1||v->state.mode==2)?scene_eng1_object_tick(s,v):s;
 }

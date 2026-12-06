@@ -18,6 +18,15 @@ static uint32_t ne,engine,tick;static uintptr_t arena;static size_t arena_bytes;
 static SceneTextureValidity *regions;static uint32_t capacity;
 static uint32_t row_life[32];static uint16_t row_key[32];static uint8_t row_proof[32];
 static int enabled;
+extern FILE *g_archive_stream;
+size_t __cdecl scene_archive_fread(void *destination,size_t size,size_t count,FILE *stream)
+{
+    size_t read=fread(destination,size,count,stream);
+    /* A sync service can return its requested size after a short member.
+     * Only the actual CRT count is an input certificate. */
+    if(stream==g_archive_stream && read && size && read<=((size_t)-1)/size)scene_producer_read(destination,read*size);
+    return read;
+}
 static void fail(const char *s){fprintf(stderr,"Scene producer: %s\n",s);exit(2);}
 static uint32_t life_id(void){if(next_life==UINT32_MAX)fail("source lifetime version exhausted");return ++next_life;}
 static uint16_t u16(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
