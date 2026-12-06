@@ -1865,6 +1865,7 @@ void eng1_3c980(int x, int y, int w, int h, int u, int v, int layer)
     g_frame_global_73484 = (unsigned char *)(s + 1);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/forest_level_initializer_3ca10.c. */
 void eng1_native_code_target_003ca10(void)
 {
     g_eng1_setup_word_718e0 = 0x360;

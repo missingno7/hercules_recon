@@ -24,12 +24,3 @@ struct Actor {
     unsigned char unknown_60[0x70 - 0x60];
     short speed, step;
 };
-
-void init_title_fields_d410(Actor *p)
-{
-    p->unknown_3e = 0x14;
-    p->render_flags |= 0x2005;
-    p->mode = 6;
-    p->unknown_4a = 0xff;
-    p->sprite = 0xb6;
-}

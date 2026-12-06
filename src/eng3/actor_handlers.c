@@ -159,22 +159,26 @@ void init_defaults_e790(Actor *o)
     o->state = 8;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/handlers_121c0.c. */
 void init_flags_12190(Actor *o)
 {
     o->flags = 0x202;
     o->render_flags = 0x80000000u;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/handlers_121c0.c. */
 void set_field34_121b0(Actor *o)
 {
     o->sprite = 0x119;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/handlers_121c0.c. */
 void set_field34_121f0(Actor *o)
 {
     o->sprite = 0x12;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/handlers_121c0.c. */
 void init_defaults_13840(Actor *o)
 {
     o->flags = 0x202;

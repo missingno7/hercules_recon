@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "../src/eng1/actor_continuation.c"
-ScriptWord g_frame_script[8];
+ScriptWord g_frame_script_58d50_prefix[8];
 unsigned char g_spawn_gate;
 long g_countdown,g_effect_speed,g_effect_phase;
 Actor *g_focus;
@@ -61,7 +61,7 @@ int main(void)
     g_configuration_dword_7139c=alt;g_configuration_dword_71370=normal;
     for(i=-32768;i<=32767;++i)for(j=-1;j<2;++j){
         reset();subject.ticks=(short)i;subject.phase=2;
-        g_frame_script[2].value=(short)j;g_frame_script[3].value=-32768;
+        g_frame_script_58d50_prefix[2].value=(short)j;g_frame_script_58d50_prefix[3].value=-32768;
         expected=subject;expected.ticks=(short)(i-1);
         if(expected.ticks<=0){expected.ticks=(short)j;expected.phase=3;
             if(j>=0){expected.frame=(unsigned short)(-32768+118);expected.phase=4;}}
@@ -84,7 +84,7 @@ int main(void)
         focus.velocity_x=speed?0x10000:65535;focus.direction_x=(unsigned char)direction;
         expected=subject;
         if(!gate){rng(8,path);if(!path){rng(348,17);rng(4096,31);}else rng(speed?32:64,7);}
-        rng(348,11);rng(4096,19);tick_spawn_phase(&subject);
+        rng(348,11);rng(4096,19);eng1_21aa0(&subject);
         CHECK(rng_count==rng_size);CHECK(memcmp(&subject,&expected,sizeof(subject))==0);
         CHECK(spawn_count==(gate?1:2));CHECK(finished==negative);CHECK(g_effect_speed==(negative?0:0x40000));
         k=0;

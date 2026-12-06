@@ -165,6 +165,7 @@ int eng1_2a220(Actor *p, Bounds3D *b);
 #define WORD(p) (((short *)(p)->image)[(p)->frame_state])
 #define TRIPLE(p) (((CommandTriple *)(p)->image)[(p)->frame_state])
 
+/* Duplicate retained for proof; canonical provider: src/eng1/command_table.c. */
 void reset_command_table(void)
 {
     unsigned long index;
@@ -172,6 +173,7 @@ void reset_command_table(void)
         g_command_slot_storage_71320[index] = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/command_table.c. */
 int initialize_command_table(unsigned long bytes, unsigned int opcode, unsigned long count)
 {
     unsigned long index;
@@ -195,6 +197,7 @@ int initialize_command_table(unsigned long bytes, unsigned int opcode, unsigned 
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/command_table.c. */
 unsigned short **allocate_command(unsigned int opcode)
 {
     int index;
@@ -207,6 +210,7 @@ unsigned short **allocate_command(unsigned int opcode)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/object_commands.c. */
 void clear_command_high_bit(Actor *p)
 {
     if (!(p->flags & 0x10000000)) {
@@ -381,6 +385,7 @@ int eng1_interpret_signed_pairs(Actor *p)
     return result;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_services_1e000.c. */
 int eng1_interpret_word_stream(Actor *p)
 {
     short op;
@@ -699,6 +704,7 @@ int eng1_interpret_animation_triples(Actor *p)
 typedef struct Step2 { short x, y; } Step2;
 typedef struct Step3 { short x, y, z; } Step3;
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_motion.c. */
 void apply_frame_motion_2d(Actor *p)
 {
     Step2 *step;
@@ -713,6 +719,7 @@ void apply_frame_motion_2d(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_motion.c. */
 void apply_frame_motion_3d(Actor *p)
 {
     Step3 *step;
@@ -729,11 +736,13 @@ void apply_frame_motion_3d(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void reset_frame_state(Actor *p)
 {
     p->frame_ticks = p->frame_state = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void advance_frame(Actor *p)
 {
     void *image;
@@ -748,6 +757,7 @@ void advance_frame(Actor *p)
     p->image = image;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void restart_steps(Actor *p)
 {
     p->steps = p->initial_steps;
@@ -755,6 +765,7 @@ void restart_steps(Actor *p)
     p->active_step = 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void select_frame(Actor *p, int index)
 {
     p->frame_index = index;
@@ -805,6 +816,7 @@ int create_command(Actor *p)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 int count_chain(Actor *p)
 {
     int count = 0;
@@ -813,6 +825,7 @@ int count_chain(Actor *p)
     return count;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void append_chain(Actor *p, Actor *next)
 {
     if (!((p->kind | next->kind) & 0x6000)) {
@@ -822,12 +835,14 @@ void append_chain(Actor *p, Actor *next)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_12c(Actor *p)
 {
     if (p->prev_chain) p->prev_chain->next_chain = p->next_chain;
     if (p->next_chain) p->next_chain->prev_chain = p->prev_chain;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_attachment(Actor *p)
 {
     Actor *attachment = p->attachment;
@@ -841,6 +856,7 @@ void detach_attachment(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_child(Actor *p)
 {
     Actor *child = p->child;
@@ -852,6 +868,7 @@ void detach_child(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_buffer(Actor *p)
 {
     if (!(p->flags & 0x10000000) && p->buffer) {
@@ -860,6 +877,7 @@ void detach_buffer(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/macro_actor.c. */
 Actor *insert_scene(Actor *p, Actor *after)
 {
     Actor *anchor;
@@ -879,6 +897,7 @@ Actor *insert_scene(Actor *p, Actor *after)
     return anchor;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_0e4(Actor *p)
 {
     if (!(p->flags & 0x80000)) {
@@ -901,6 +920,7 @@ Actor *find_tag(int tag)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical providers: src/shared/macro_actor.c, src/title/r097f0.c. */
 void hide_and_unlink(Actor *p)
 {
     p->render_flags &= 0x7fffffff;
@@ -909,6 +929,7 @@ void hide_and_unlink(Actor *p)
     p->next_chain = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_services_1e000.c. */
 unsigned long eng1_296e0(Actor *p)
 {
     long x = p->x, y = p->y, z = p->z;
@@ -1320,6 +1341,7 @@ void eng1_native_code_target_002a290(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_services_1e000.c. */
 long eng1_2a330(Actor *p, long x, long z)
 {
     Bounds3D b;
@@ -1357,6 +1379,7 @@ int eng1_2a460(Bounds3D *box, Actor *q)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/bounds.c. */
 int planar_bounds_overlap(Bounds3D *a, Bounds3D *b)
 {
     return !((a->max_y < b->min_y) | (b->max_y < a->min_y) |

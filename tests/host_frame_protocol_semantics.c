@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../src/shared/resource_context.h"
+#include "../src/shared/engine_interface.h"
 #include "../src/pc/host_callback_protocol_externs.h"
 
 extern int __cdecl host_frame_close_state(void);
@@ -10,6 +11,7 @@ extern EngineNoArgCallback __cdecl host_set_callback_one(EngineNoArgCallback cal
 extern unsigned long __cdecl host_disable_callback_gate(void);
 
 ResourceCallbackContext *g_resource_context;
+EngineInterface g_host_engine_interface;
 int g_public_file_count;
 int g_public_file_handles[16];
 char g_open_capacity_error[] = "capacity";
@@ -17,6 +19,11 @@ char g_open_mode_error[] = "mode";
 char g_seek_handle_error[] = "seek";
 char g_read_handle_error[] = "read";
 char g_archive_read_mode[] = "rb";
+char g_resource_filename[512];
+char g_resource_filename_format[] = "%s%s";
+char g_resource_sync_open_failure_format[] = "Unable to open %s \n";
+char g_resource_opening_format[] = "Opening %s";
+unsigned long g_resource_prepare_scalar;
 const char g_resource_close_failure_format[] = "- Failed \n";
 const char g_resource_close_success_format[] = "- Closed \n";
 HostCallbackStoragePrefix g_host_callback_prefix;
@@ -37,6 +44,14 @@ static int callback_zero_b_count;
 static int callback_one_count;
 static int callback_zero_a_replaces_itself;
 static int checks;
+
+static void select_context(ResourceCallbackContext *context)
+{
+    g_resource_context = context;
+    g_host_engine_interface.context_004 = context;
+}
+
+void __cdecl empty_host_callback(void) { }
 
 static int expect(int condition, const char *description)
 {
@@ -69,7 +84,7 @@ int __cdecl archive_close(int handle)
     archive_last_handle = handle;
     if (redirect_context_on_close) {
         redirect_context_on_close = 0;
-        g_resource_context = redirect_context;
+        select_context(redirect_context);
     }
     return archive_close_result;
 }
@@ -159,7 +174,7 @@ int main(void)
     failure_context.virtual_handle_0b8 = 1;
     failure_context.unknown_0ac = 0x11223344UL;
     failure_context.mode_09c = 3;
-    g_resource_context = &failure_context;
+    select_context(&failure_context);
     g_public_file_count = 1;
     g_public_file_handles[0] = 41;
     archive_close_result = -7;
@@ -183,7 +198,7 @@ int main(void)
     entry_context.mode_09c = 5;
     replacement_context.unknown_0ac = 0x22222222UL;
     replacement_context.mode_09c = 6;
-    g_resource_context = &entry_context;
+    select_context(&entry_context);
     g_public_file_count = 1;
     g_public_file_handles[0] = 73;
     redirect_context = &replacement_context;
@@ -210,7 +225,7 @@ int main(void)
     failure_context.virtual_handle_0b8 = 2;
     failure_context.unknown_0ac = 0xabcdef01UL;
     failure_context.mode_09c = 9;
-    g_resource_context = &failure_context;
+    select_context(&failure_context);
     g_public_file_count = 1;
     g_public_file_handles[0] = 41;
     result = host_frame_close_state();

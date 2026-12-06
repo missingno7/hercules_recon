@@ -10,12 +10,14 @@ typedef struct LinkNode {
     struct LinkNode *next_130;
 } LinkNode;
 
+/* Duplicate retained for proof; canonical provider: src/title/u06bb0.cpp. */
 void unlink_12c(LinkNode *p)
 {
     if (p->prev_12c) p->prev_12c->next_130 = p->next_130;
     if (p->next_130) p->next_130->prev_12c = p->prev_12c;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/r097f0.c. */
 void unlink_0e4(LinkNode *p)
 {
     if (!(p->flags_050 & 0x80000)) {
@@ -33,6 +35,7 @@ typedef struct ColourInput {
     unsigned long flags_054;
 } ColourInput;
 
+/* Duplicate retained for proof; canonical providers: src/eng3/render_unit_22f00.cpp, src/title/u17cb0.cpp. */
 unsigned long make_colour(ColourInput *p)
 {
     int intensity = p->intensity_04a;
@@ -44,6 +47,7 @@ unsigned long make_colour(ColourInput *p)
     return result;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u0cc90.c. */
 int sentinel_count(short *p)
 {
     int count = 0;

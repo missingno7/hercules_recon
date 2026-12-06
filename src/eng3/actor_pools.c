@@ -143,6 +143,7 @@ extern unsigned short g_alternate_limit_wrap;
 extern unsigned short g_alternate_cursor_alternate;
 extern unsigned short g_alternate_limit_wrap_start;
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pool_allocators.c. */
 ActorCore *allocate_alternate_actor(ActorKind kind)
 {
     ActorCore *pool;
@@ -193,6 +194,7 @@ ActorCore *allocate_alternate_actor(ActorKind kind)
     return &pool[index];
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pool_allocators.c. */
 ActorNormal *allocate_normal_actor(ActorKind kind)
 {
     ActorNormal *pool;
@@ -243,6 +245,7 @@ ActorNormal *allocate_normal_actor(ActorKind kind)
     return &pool[index];
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_base_init.c. */
 void initialize_alternate_actor(void *slot)
 {
     ActorCore *p;
@@ -287,6 +290,7 @@ void initialize_alternate_actor(void *slot)
     p->field_028 = 0;
 }
 
+/* Duplicate retained for proof; canonical providers: src/eng1/actor_middle_init.c, src/eng3/actor_middle_reset.c. */
 void initialize_middle_actor(ActorMiddle *actor)
 {
     initialize_alternate_actor(&actor->base);
@@ -318,6 +322,7 @@ void initialize_middle_actor(ActorMiddle *actor)
     actor->field_0e4 = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u06bb0.cpp. */
 void initialize_normal_actor(ActorNormal *actor)
 {
     initialize_middle_actor(&actor->base);

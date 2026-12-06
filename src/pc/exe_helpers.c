@@ -2,6 +2,7 @@
  * not a recovered original translation unit. */
 typedef struct Slot { long a; unsigned short b; long c; unsigned short d; } Slot;
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_rnc_02530.c. */
 void reset_slots(Slot *slot, unsigned char count)
 {
     while (count--) {
@@ -10,6 +11,7 @@ void reset_slots(Slot *slot, unsigned char count)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_rnc_02530.c. */
 unsigned int reverse_low_bits(unsigned int value, unsigned char count)
 {
     unsigned int result = 0;

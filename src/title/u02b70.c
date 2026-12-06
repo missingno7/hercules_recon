@@ -1198,6 +1198,7 @@ void title_04470(TitleObject *p, int count, int stride)
 
 /* ---- MASKED EQUAL functions, ascending RVA ---- */
 /* f_4610 */
+/* Duplicate retained for proof; canonical provider: src/shared/clear_actor.c. */
 void title_04610(TitleObject *p)
 {
     unsigned int f = p->unknown_054;

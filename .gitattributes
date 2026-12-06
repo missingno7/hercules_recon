@@ -14,6 +14,7 @@ renderer_contract/fixtures/loader_probe/*.def text eol=lf
 renderer_contract/fixtures/early_loader_probe/src/*.def text eol=lf
 renderer_contract/fixtures/preentry_probe/src/*.def text eol=lf
 src/eng1/*.inc text eol=lf
+src/title/behavioral/*.inc text eol=lf
 *.ps1 text eol=crlf
 
 # Preserve the reviewed ENG1 anchor bytes cited by the o8 relocated binding.
@@ -207,3 +208,6 @@ renderer_contract/fixtures/presentation_probe/postentry_adapter/src/*.def text e
 /evidence/fin1_fixture_refresh/dual_runs/eng1_status_panel_update.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 /evidence/fin1_fixture_refresh/dual_runs/eng3_hud_update.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 /evidence/fin1_fixture_refresh/dual_runs/eng3_mode5_movement.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Keep the compiler log's reviewed CRLF pin stable under both autocrlf settings.
+/evidence/n5o_compiler_log_2026_11_02.tsv text eol=crlf

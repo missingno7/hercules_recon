@@ -23,7 +23,7 @@ PREVIOUS_REPORT_SHA256 = hashlib.sha256(PREVIOUS_REPORT.read_bytes()).hexdigest(
 FIXTURE = ROOT / "tests/eng1_actor_list_success_differential.c"
 PRODUCER = ROOT / "src/eng1/actor_list_producer_2b130.c"
 REGISTRY = ROOT / "src/shared/action_registry.c"
-FACTORIES = ROOT / "src/shared/actor_factories.c"
+FACTORIES = ROOT / "src/eng1/coordinate_factories.cpp"
 POOLS = ROOT / "src/shared/actor_pool_reset_repaired.c"
 SPAWN_SERVICES = ROOT / "src/eng1/spawn_services.c"
 TABLE_GUARDS = ROOT / "src/eng1/worklist_read_guards.c"
@@ -279,7 +279,7 @@ report = {
         "producer": {"path": "src/eng1/actor_list_producer_2b130.c", "sha256": digest(PRODUCER)},
         "registry_helpers": {"path": "src/shared/action_registry.c", "sha256": digest(REGISTRY)},
         "pool_allocator_initializer": {"path": "src/shared/actor_pool_reset_repaired.c", "sha256": digest(POOLS)},
-        "normal_and_alternate_factories": {"path": "src/shared/actor_factories.c", "sha256": digest(FACTORIES)},
+        "normal_and_alternate_factories": {"path": "src/eng1/coordinate_factories.cpp", "sha256": digest(FACTORIES)},
         "middle_factory": {"path": "src/eng1/spawn_services.c", "sha256": digest(SPAWN_SERVICES), "function": "spawn_middle_277e0"},
         "bounded_table_guard": {"path": "src/eng1/worklist_read_guards.c", "sha256": digest(TABLE_GUARDS), "build_define": "ENG1_WORKLIST_GUARD_FIXTURE"},
     },

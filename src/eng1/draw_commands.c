@@ -76,41 +76,6 @@ static void link_record(u8 *record)
     write_u32(frame + 0x1374, (u32)(unsigned long)record);
 }
 
-void __cdecl dispatch_local_33620(s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                                  s32 arg5, s32 arg6, s32 arg7)
-{
-    u8 *record;
-    u32 encoded;
-
-    record = (u8 *)(unsigned long)g_frame_global_73484;
-    encoded = call_pack_callback(0x160UL, (u32)arg7 + 0x20UL);
-
-    write_u16(record + 0x08, (u16)arg1);
-    write_u16(record + 0x0a, (u16)arg2);
-    record[0x0c] = (u8)arg3;
-    record[0x0d] = (u8)arg4;
-    write_u16(record + 0x0e, (u16)encoded);
-    write_u32(record + 0x04, g_frame_global_73488);
-    write_u16(record + 0x10, (u16)arg5);
-    write_u16(record + 0x12, (u16)arg6);
-    record[0x07] = 0x64U;
-    if (arg7 == 4)
-        record[0x07] = 0x66U;
-
-    link_record(record);
-    g_frame_global_73484 = (u32)(unsigned long)(record + 0x14);
-
-    if (arg7 == 4) {
-        u8 *extra;
-
-        extra = record + 0x14;
-        dispatch_engine_2c980(extra, 0UL, 0UL, 0x180UL, 0UL);
-        /* Native 0x33620 reloads the global cursor after this callback. */
-        extra = (u8 *)(unsigned long)g_frame_global_73484;
-        link_record(extra);
-        g_frame_global_73484 = (u32)(unsigned long)(extra + 0x0c);
-    }
-}
 
 static u32 pack_coordinate(u32 low, u32 high)
 {

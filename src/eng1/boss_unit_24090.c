@@ -482,6 +482,7 @@ void eng1_25190(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_handlers_mid.c. */
 void reset_render_parameter(Actor *p)
 {
     p->render_flags = 0;

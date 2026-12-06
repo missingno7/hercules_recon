@@ -43,6 +43,7 @@ void __cdecl eng1_resource_reset_mask_128a0(unsigned long action)
 
 /* ENG1 RVA 0x12910: clear selected pending bits once, then cancel resources
  * selected by the cached incoming low byte. The table is reloaded per slot. */
+/* Duplicate retained for proof; canonical provider: src/eng1/pickup_lift_unit_12620.c. */
 void __cdecl eng1_resource_cancel_mask_12910(unsigned long action)
 {
     unsigned long slot;

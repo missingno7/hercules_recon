@@ -639,6 +639,7 @@ struct title_pos {
 unsigned char *resource_metadata_pointer(int index, int key);
 int eng3_24870(TitleObj *o, short *out, int mode);
 
+/* Duplicate retained for proof; canonical provider: src/eng1/render_unit_30010.cpp. */
 int extent_producer_30e40(TitleObj *o, short *out, int mode)
 {
     unsigned char *p;
@@ -850,6 +851,7 @@ unsigned long eng3_23b00(TitleObj *p)
     return c | 0x2c000000;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void title_189e0(TitleObj *arg)
 {
     TitleObj *cur;
@@ -920,6 +922,7 @@ int eng3_23d90(TitleObj *o)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void title_18b20(TitleObj *o)
 {
     unsigned char *q;
@@ -1300,6 +1303,7 @@ void eng3_24570(TitleObj *o, int *vals, int count)
     g_eng3_40524 = src + 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void title_193e0(TitleObj *o, int k)
 {
     int v[4];
@@ -1321,6 +1325,7 @@ void title_193e0(TitleObj *o, int k)
     title_0c7e0(v);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int title_19470(char *obj, int *vec)
 {
     short v[3];
@@ -1336,6 +1341,7 @@ int title_19470(char *obj, int *vec)
     return *(short *)obj > 0x40;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int title_194e0(char *obj, int *vec, int k)
 {
     short v[3];
@@ -1420,6 +1426,7 @@ int eng3_24870(TitleObj *o, short *out, int mode)
     return count;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int title_19570(TitleShape *obj, int k)
 {
     int h = g_eng3_focal_40624 >> 1;

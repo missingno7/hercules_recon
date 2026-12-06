@@ -23,6 +23,7 @@ extern void __cdecl title_0c890(const void *, const void *);
 
 #include "data_views.h"
 
+/* Duplicate retained for proof; canonical provider: src/eng1/sprite_unit_03cd0.c. */
 void __cdecl dispatch_local_05600(void)
 {
     u8 *frame;
@@ -61,6 +62,7 @@ void __cdecl dispatch_local_058b0(void)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_02cb0(void)
 {
     u8 *entry;
@@ -117,6 +119,7 @@ void __cdecl dispatch_local_02cb0(void)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/sprite_unit_03cd0.c. */
 void __cdecl dispatch_local_050d0(void)
 {
     u32 pending;

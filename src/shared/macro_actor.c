@@ -94,11 +94,13 @@ void apply_frame_motion_3d(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void reset_frame_state(Actor *p)
 {
     p->frame_ticks = p->frame_state = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void advance_frame(Actor *p)
 {
     void *image;
@@ -120,6 +122,7 @@ void restart_steps(Actor *p)
     p->active_step = 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void select_frame(Actor *p, int index)
 {
     p->frame_index = index;
@@ -128,6 +131,7 @@ void select_frame(Actor *p, int index)
     p->frame_ticks = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_unit_282e0.cpp. */
 void change_kind(Actor *p, unsigned short kind)
 {
     if (p->kind & 0x6000) {
@@ -152,6 +156,7 @@ void change_kind(Actor *p, unsigned short kind)
     refresh_actor(p);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_unit_282e0.cpp. */
 int create_command(Actor *p)
 {
     unsigned short **handle = allocate_command(0x3781);
@@ -178,6 +183,7 @@ int count_chain(Actor *p)
     return count;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/frame_state.c. */
 void append_chain(Actor *p, Actor *next)
 {
     if (!((p->kind | next->kind) & 0x6000)) {
@@ -187,12 +193,14 @@ void append_chain(Actor *p, Actor *next)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_12c(Actor *p)
 {
     if (p->prev_chain) p->prev_chain->next_chain = p->next_chain;
     if (p->next_chain) p->next_chain->prev_chain = p->prev_chain;
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_attachment(Actor *p)
 {
     Actor *attachment = p->attachment;
@@ -203,6 +211,7 @@ void detach_attachment(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_child(Actor *p)
 {
     Actor *child = p->child;
@@ -213,6 +222,7 @@ void detach_child(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void detach_buffer(Actor *p)
 {
     if (!(p->flags & 0x10000000) && p->buffer) {
@@ -240,6 +250,7 @@ Actor *insert_scene(Actor *p, Actor *after)
     return anchor;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_0e4(Actor *p)
 {
     if (!(p->flags & 0x80000)) {
@@ -250,6 +261,7 @@ void unlink_0e4(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_unit_282e0.cpp. */
 Actor *find_tag(int tag)
 {
     int i, count = g_tag_list[0];
@@ -262,6 +274,7 @@ Actor *find_tag(int tag)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/r097f0.c. */
 void hide_and_unlink(Actor *p)
 {
     p->render_flags &= 0x7fffffff;

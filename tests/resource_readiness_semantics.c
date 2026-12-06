@@ -1,9 +1,22 @@
-#include "../src/shared/resource_readiness.c"
+#include "../src/title/title_engine.h"
+
+typedef struct TitleRecord {
+    char *path_00;
+    unsigned short count_04;
+    unsigned short unknown_06;
+    void *unknown_08;
+    unsigned char *table_0c;
+    unsigned short state_10;
+    unsigned short state_12;
+} TitleRecord;
+
+extern int __cdecl resource_metadata_scan(unsigned long resource_id, int index);
+extern int __cdecl ensure_actor_resource_ready(unsigned long resource_id, int index);
 
 #include <stdio.h>
 
-ActorResource g_actor_resources[81];
-ResourceCallbackContext *g_resource_context;
+TitleRecord g_26110[81];
+TitleEngineInterface g_engine_interface;
 
 static ResourceCallbackContext fixture_context;
 static unsigned long fixture_blob[128];
@@ -16,8 +29,8 @@ void __cdecl resource_reset(int resource_id)
 {
     ++reset_calls;
     reset_resource_id = resource_id;
-    if (g_actor_resources[(unsigned long)resource_id].residency_state == 0U)
-        g_actor_resources[resource_id].residency_state = 1U;
+    if (g_26110[(unsigned long)resource_id].state_10 == 0U)
+        g_26110[resource_id].state_10 = 1U;
 }
 
 static void check(const char *name, int passed)
@@ -34,18 +47,18 @@ static void clear_case(unsigned short count)
     unsigned long i;
     for (i = 0; i < sizeof(fixture_blob) / sizeof(fixture_blob[0]); ++i)
         fixture_blob[i] = 0UL;
-    g_actor_resources[80].entry_count = count;
-    g_actor_resources[80].references = (ActorReference *)fixture_blob;
-    g_actor_resources[80].residency_state = 2U;
-    g_actor_resources[80].unknown_012 = 0U;
-    g_resource_context = &fixture_context;
+    g_26110[80].count_04 = count;
+    g_26110[80].table_0c = (unsigned char *)fixture_blob;
+    g_26110[80].state_10 = 2U;
+    g_26110[80].state_12 = 0U;
+    g_engine_interface.context_004 = &fixture_context;
 }
 
 static unsigned long *descriptor_slot(int slot)
 {
     unsigned char *basis =
-        (unsigned char *)g_actor_resources[80].references +
-        (unsigned long)g_actor_resources[80].entry_count * 4UL + 8UL;
+        (unsigned char *)g_26110[80].table_0c +
+        (unsigned long)g_26110[80].count_04 * 4UL + 8UL;
     return (unsigned long *)(basis + (long)slot * 4L);
 }
 
@@ -62,9 +75,9 @@ static int expected_scan(int index)
 {
     long available = ((long)fixture_context.total_sectors_0a0 -
                       (long)fixture_context.remaining_sectors_09e) * 2048L;
-    unsigned short count = g_actor_resources[80].entry_count;
+    unsigned short count = g_26110[80].count_04;
     unsigned char *basis =
-        (unsigned char *)g_actor_resources[80].references +
+        (unsigned char *)g_26110[80].table_0c +
         (unsigned long)count * 4UL + 8UL;
     long slot;
 
@@ -166,27 +179,27 @@ int main(void)
     fixture_context.total_sectors_0a0 = 3;
     fixture_context.remaining_sectors_09e = 1;
     *descriptor_slot(3) = 4096UL << 8;
-    g_actor_resources[80].residency_state = 2U;
-    g_actor_resources[80].unknown_012 = 0U;
+    g_26110[80].state_10 = 2U;
+    g_26110[80].state_12 = 0U;
     reset_calls = 0;
     check("state two delegates and returns scan EAX",
           ensure_actor_resource_ready(80UL, 2) == 1 && reset_calls == 0 &&
-          g_actor_resources[80].unknown_012 == 0U);
+          g_26110[80].state_12 == 0U);
 
-    g_actor_resources[80].residency_state = 0U;
-    g_actor_resources[80].unknown_012 = 0U;
+    g_26110[80].state_10 = 0U;
+    g_26110[80].state_12 = 0U;
     check("state zero resets then stores unknown_012=3",
           ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1 &&
-          reset_resource_id == 80UL && g_actor_resources[80].residency_state == 1U &&
-          g_actor_resources[80].unknown_012 == 3U);
+          reset_resource_id == 80UL && g_26110[80].state_10 == 1U &&
+          g_26110[80].state_12 == 3U);
 
-    g_actor_resources[80].residency_state = 1U;
-    g_actor_resources[80].unknown_012 = 9U;
+    g_26110[80].state_10 = 1U;
+    g_26110[80].state_12 = 9U;
     check("state one returns zero without reset or field write",
           ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1 &&
-          g_actor_resources[80].unknown_012 == 9U);
+          g_26110[80].state_12 == 9U);
 
-    g_actor_resources[80].residency_state = 3U;
+    g_26110[80].state_10 = 3U;
     check("state three is not a special bypass here", ensure_actor_resource_ready(80UL, 2) == 0 && reset_calls == 1);
 
     printf("resource readiness fixture: %d checks, %d failures\n", check_count, failure_count);

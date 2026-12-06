@@ -207,6 +207,7 @@ void __cdecl engine_shutdown(void)
 /* ENG1 RVA 0x256e0. Visit alternate, middle, normal scan windows. Capture
  * each actor's kind and flags once before its callback pair, as native code
  * reuses those values even if a callback mutates the actor. */
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline_255f0.cpp. */
 void __cdecl dispatch_local_256e0(void)
 {
     unsigned int index;
@@ -284,6 +285,7 @@ void __cdecl dispatch_local_256e0(void)
  * live actor by its observed category byte, and preserve the native list and
  * callback order. These lists are external count+pointer lanes; no capacity
  * or generalized safety claim is made for them here. */
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline_255f0.cpp. */
 void __cdecl dispatch_local_258e0(void)
 {
     unsigned int index;
@@ -474,6 +476,7 @@ void __cdecl dispatch_local_258e0(void)
 /* ENG1 RVA 0x25d00. Capture the current actor independently for each helper
  * call, then gather actor callbacks and deferred alternates before the active
  * actor callback, mode-dependent update, and address-wrap pass. */
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline_255f0.cpp. */
 void __cdecl dispatch_local_25d00(void)
 {
     unsigned int index;
@@ -608,6 +611,7 @@ void __cdecl dispatch_local_25d00(void)
 /* ENG1 RVA 0x262a0. Two passes over the selected kind's 0x14-byte records:
  * submit records with the measured 0xc800 filter, then submit only records
  * that also intersect the native horizontal view window. */
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline_255f0.cpp. */
 void __cdecl dispatch_local_262a0(void)
 {
     unsigned short actor_kind;

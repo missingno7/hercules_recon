@@ -41,37 +41,3 @@ static long actor_update_signed_high_word(actor_u32 value)
 {
     return (long)(short)(actor_u16)(value >> 16);
 }
-
-void __cdecl eng1_native_code_target_002a290(ActorUpdateView *actor)
-{
-    actor_u32 query_result;
-    actor_u8 context_mode;
-
-    query_result = (actor_u32)eng1_native_dep_020b50(
-        actor_update_signed_high_word(actor->x_000),
-        actor_update_signed_high_word(actor->y_004),
-        actor_update_signed_high_word(actor->z_008),
-        (int)actor->query_parameter_038);
-
-    actor->update_state_025 |= 1U;
-
-    /* Native compares AX, then uses all of EAX in the selected arithmetic. */
-    if ((actor_u16)query_result >= 0x0140U) {
-        if ((query_result & 0xffff0000UL) >= 0x01000000UL)
-            return;
-
-        actor->y_004 -= query_result & 0xffff0000UL;
-        actor->update_state_025 &= 0xfeU;
-        return;
-    }
-
-    context_mode = *(actor_u8 *)(void *)g_engine_interface.context_004;
-    if ((context_mode == 2U || context_mode == 8U || context_mode == 10U) &&
-        (actor->flags_054 & 0x10000000UL) != 0) {
-        actor->y_004 += (query_result - 0x20UL) << 16;
-        return;
-    }
-
-    actor->y_004 += query_result << 16;
-    actor->update_state_025 &= 0xfeU;
-}

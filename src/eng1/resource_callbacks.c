@@ -30,6 +30,7 @@ void __cdecl resource_load_complete(void)
         g_actor_resources[g_loading_resource].residency_state = 3;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/r04d80.c. */
 void __cdecl resource_cancel(int resource_id)
 {
     switch (g_actor_resources[resource_id].residency_state) {

@@ -2,6 +2,7 @@
 #include <string.h>
 #include "../src/shared/engine_interface.h"
 #include "../src/shared/engine_dispatch_externs.h"
+#include "../src/eng1/actor_pipeline_storage.h"
 
 extern void __cdecl dispatch_local_1f220(void);
 extern void __cdecl dispatch_local_1f320(void);
@@ -28,6 +29,7 @@ extern int __cdecl title_0c690(void *, unsigned long);
 extern int __cdecl frame_chain_write(void *, unsigned long);
 
 EngineInterface g_engine_interface;
+ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 u32 g_dispatch_callback_flag_71ec0;
 u8 g_dispatch_key_7286c;
 u8 *g_dispatch_frame_current_71ec4;
@@ -35,7 +37,7 @@ u8 *g_dispatch_frame_base_71ec8;
 
 #include "../src/shared/frame_configuration_row.h"
 ConfigurationRow72 g_configuration_rows_68af0[9];
-unsigned char g_configuration_selected_71860;
+#define g_configuration_selected_71860 (g_actor_pipeline_storage_71440.byte_cells[0x420])
 unsigned short g_configuration_word_71378, g_configuration_word_713c4;
 unsigned short g_configuration_word_713aa, g_configuration_word_713b8;
 unsigned short g_configuration_word_7138c, g_configuration_word_71430;
@@ -132,6 +134,8 @@ static void *last_2c8e0;
 static int current_callback_count;
 static void *current_callback_values[2];
 
+void __cdecl title_04760(void);
+
 #define CHECK(c) do { ++checks; if (!(c)) { ++failures; \
     printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
 
@@ -139,6 +143,11 @@ static void record(int event)
 {
     if (event_count < (int)(sizeof(events) / sizeof(events[0])))
         events[event_count++] = event;
+}
+
+void __cdecl title_04760(void)
+{
+    record(40);
 }
 
 static void reset_events(void)
@@ -150,6 +159,11 @@ static void reset_events(void)
 static void expect_events(const int *expected, int count)
 {
     int i;
+    if (event_count != count) {
+        printf("event count: expected %d got %d\n", count, event_count);
+        printf("expected:"); for (i = 0; i < count; ++i) printf(" %d", expected[i]); printf("\nactual:");
+        for (i = 0; i < event_count; ++i) printf(" %d", events[i]); printf("\n");
+    }
     CHECK(event_count == count);
     for (i = 0; i < count && i < event_count; ++i)
         CHECK(events[i] == expected[i]);

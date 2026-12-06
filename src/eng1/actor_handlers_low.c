@@ -105,6 +105,7 @@ void init_defaults_117d0(Actor *p)
     p->unknown_92 = 0xfda8;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/pickup_lift_unit_12620.c. */
 void set_mode_13c90(Actor *p)
 {
     p->flags = 0x41;

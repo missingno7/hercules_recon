@@ -3689,6 +3689,7 @@ extern void eng3_1d050(ForestRecord *, int);
 extern void eng3_1d570(ForestRecord *, int);
 extern void eng3_1db50(unsigned int);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/placements_1c010.c. */
 void eng3_1c010(void)
 {
     SpatialType *types = g_2bf50;

@@ -405,6 +405,7 @@ void dispatch_engine_2cb70(void *a)
 
 /* 0x20120: interface slot 0x388 (recorded twin TITLE 0xc8b0; ENG3 link name _dispatch_engine_2cb80 in the
  * /Od sound unit calibration/eng1/sound_od.c). */
+/* Duplicate retained for proof; canonical provider: src/eng1/audio_host.c. */
 int dispatch_engine_2cb80(int a, int b, int c, int d, int e, int f, int g)
 {
     return g_engine_interface.slot_388(a, b, c, d, e, f, g);
@@ -1743,6 +1744,7 @@ void spawn_actor_with_owner(Actor *owner, long x, long y, long z, int kind)
 }
 
 /* 0x22de0: same source as TITLE 0x17b90 (calibration/title/r17ad0.c) and ENG1 0x303d0. */
+/* Duplicate retained for proof; canonical provider: src/title/r17ad0.c. */
 void title_17b90(Actor *actor)
 {
     long *list;

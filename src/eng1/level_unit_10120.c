@@ -1208,6 +1208,7 @@ void eng1_native_code_target_011df0(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/setup_leaf_dependencies.c. */
 void dispatch_local_11fc0(void)
 {
     ((PanelState *)(void *)g_cold_start_state_bytes_70820)->value_02 = 0xb9;

@@ -70,6 +70,7 @@ extern void release_actor_token(Actor *p);
 extern void clear_actor(Actor *p);
 
 #ifndef CLEANUP_HELPERS_SEMANTIC_FIXTURE
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void release_actor_resource_state(Actor *p)
 {
     ActorReference *references;
@@ -143,6 +144,7 @@ void release_actor_token(Actor *p)
 
 #endif
 
+/* Duplicate retained for proof; canonical provider: src/shared/clear_actor.c. */
 void clear_actor(Actor *p)
 {
     Actor *child;

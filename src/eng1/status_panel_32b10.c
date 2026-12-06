@@ -296,6 +296,7 @@ void dispatch_local_32bd0(void)
     g_frame_global_73484++;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/draw_commands.c. */
 void dispatch_local_33420(int x, int y, unsigned char u, unsigned char v, int w, int h, int mode)
 {
     PanelQuad *p;
@@ -732,6 +733,7 @@ void eng1_33db0(Actor *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/entry_level_initializer.c. */
 void eng1_33e10(Actor *p)
 {
     p->flags |= 0x20800;

@@ -52,11 +52,3 @@ int __cdecl eng1_classify_actor_position_checked(unsigned long value,
 
 /* Native public ABI is one DWORD cdecl, with all reviewed direct callers
  * consuming AL. Incidental upper EAX and transitive propagation are unproved. */
-unsigned char __cdecl eng1_native_code_target_0041fd0(unsigned long value)
-{
-    unsigned char result;
-    if (!eng1_classify_actor_position_checked(value, &result))
-        eng1_incomplete_behavior(0x65678UL,
-            "41fd0 scan exceeds measured 18-row threshold prefix");
-    return result;
-}

@@ -26,6 +26,7 @@ extern short g_host_master_right;       /* 0x43a484 */
 
 short host_0c160(short voice, short left, short right);
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_sfx.c. */
 short __cdecl host_sfx_program_attributes_be60(short bank,short program,HostSfxProgramAttributes *out)
 {
     if (g_host_music_bank_headers_rva_68e790[bank]!=0 && program>=0 && program<=127) {
@@ -36,6 +37,7 @@ short __cdecl host_sfx_program_attributes_be60(short bank,short program,HostSfxP
     return -1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_sfx.c. */
 short __cdecl host_sfx_tone_attributes_bec0(short bank,short program,short ignored,HostSfxToneAttributes *out)
 {
     if (g_host_music_bank_headers_rva_68e790[bank]!=0 && program>=0 && program<=127) {
@@ -79,6 +81,7 @@ void __cdecl host_0bfe0(short bank)
     g_host_music_bank_headers_rva_68e790[bank] = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_music.c. */
 short __cdecl host_music_bank_register_c040(void *header,short slot)
 {
     if (slot < -1 || slot >= 16)
@@ -94,6 +97,7 @@ short __cdecl host_music_bank_register_c040(void *header,short slot)
     return slot;
 }
 
+/* Duplicate retained for proof; canonical provider: src/pc/host_music.c. */
 short __cdecl host_music_bank_preload_c090(void *ignored,short slot)
 {
     int offset;

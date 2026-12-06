@@ -3,9 +3,15 @@
 #include <stdio.h>
 #include <string.h>
 #include <setjmp.h>
-typedef struct ArchiveDirectoryEntry {unsigned long key,offset,length;} ArchiveDirectoryEntry;
+#define HERC_COMPLETE_OWNER_DECLARATIONS_ONLY 1
+#include "../src/pc/archive_array_prefixes.c"
+#undef HERC_COMPLETE_OWNER_DECLARATIONS_ONLY
+#undef g_archive_directory
+#undef g_archive_logical_positions
+typedef ArchiveOwnerDirectoryEntry ArchiveDirectoryEntry;
 ArchiveDirectoryEntry g_archive_directory[1024];
 int g_archive_logical_positions[1024];
+extern ArchiveArrayState g_archive_array_state_5177d0;
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
 int g_archive_last_stream_handle=-1;
@@ -37,6 +43,10 @@ static jmp_buf fatal_jump;
 static const char *fatal_seen;
 static int checks,failures;
 #define EXPECT(x) do {++checks;if(!(x)){++failures;printf("line %d\n",__LINE__);}}while(0)
+static void sync_archive_views(void) {
+    memcpy(g_archive_directory,g_archive_array_state_5177d0.fields.directory,sizeof(g_archive_directory));
+    memcpy(g_archive_logical_positions,g_archive_array_state_5177d0.fields.logical_positions,sizeof(g_archive_logical_positions));
+}
 void __cdecl archive_fatal(const char *message) {fatal_seen=message;longjmp(fatal_jump,1);}
 int main(void) {
     FILE *created;
@@ -55,6 +65,7 @@ int main(void) {
     EXPECT(fclose(created)==0);
     if(setjmp(fatal_jump)) {printf("unexpected fatal: %s\n",fatal_seen);return 3;}
     archive_initialize();
+    sync_archive_views();
     EXPECT(g_archive_directory_count==2);
     EXPECT(g_archive_logical_positions[0]==-1 && g_archive_logical_positions[1023]==-1);
     first=virtual_file_open("A",0,0);second=virtual_file_open("B",0,0);

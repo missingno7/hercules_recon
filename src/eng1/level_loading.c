@@ -70,6 +70,7 @@ extern int __cdecl eng1_target_320d0(void *);             /* 0x320d0 */
 extern void __cdecl eng1_target_03bd0(void *);            /* 0x3bd0 */
 extern unsigned long __cdecl eng1_target_02c290(int);    /* 0x2c290 */
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_02180(void)
 {
     ResourceCallbackContext *context;

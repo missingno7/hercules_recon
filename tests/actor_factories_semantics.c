@@ -1,12 +1,62 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../src/shared/actor_factories.c"
+typedef unsigned short ActorKind;
+typedef struct Actor Actor;
+struct Actor {
+    long x, y, z;
+    unsigned char pad00c[0x22 - 0x0c];
+    unsigned char category, unknown_023;
+    unsigned char pad024[0x2e - 0x24];
+    unsigned short kind;
+    unsigned char pad030[4];
+    unsigned short unknown_034;
+    unsigned char pad036[8];
+    unsigned short unknown_03e;
+    unsigned char pad040[10];
+    unsigned short unknown_04a;
+    unsigned char pad04c[4];
+    unsigned long unknown_050, unknown_054;
+    unsigned char pad058[12];
+    void *image;
+    unsigned char pad068[12];
+    unsigned short unknown_074;
+    unsigned char pad076[0x1e];
+    unsigned char b94, b95, b96, b97;
+    unsigned short w98, w9a;
+    unsigned long unknown_09c, unknown_0a0, unknown_0a4, da8, dac, db0, db4, db8, dbc, dc0;
+    unsigned long dc4, dc8, dcc, dd0, dd4, dd8, ddc, de0, de4, de8;
+    unsigned char pad0ec[2];
+    unsigned short w0ee;
+    unsigned long d0f0, d0f4, d0f8, d0fc, d100, d104, d108, d10c;
+    void **frames;
+    unsigned char pad114[4];
+    void *initial_steps;
+    unsigned short w11c, w11e;
+    unsigned long d120;
+    unsigned short w124, w126;
+    unsigned long d128, d12c, d130;
+};
+typedef struct NormalFactoryAsset {
+    void *image, *field_004, *field_008;
+    unsigned char category, padding[3];
+} NormalFactoryAsset;
+typedef struct AlternateFactoryAsset {
+    void *image;
+    unsigned short unknown_004;
+    unsigned char category, unknown_007;
+} AlternateFactoryAsset;
+extern Actor *spawn_normal(long, long, long, int);
+extern Actor *spawn_kind(long, long, long, int);
+extern Actor *allocate_normal_actor(ActorKind);
+extern Actor *allocate_alternate_actor(ActorKind);
+extern void initialize_normal_actor(Actor *);
+extern void initialize_alternate_actor(Actor *);
+unsigned long g_configuration_dword_71388;
+unsigned long g_configuration_dword_713a4;
 
 static NormalFactoryAsset normal_rows[65536];
 static AlternateFactoryAsset alternate_rows[4096];
-NormalFactoryAsset *g_normal_factory_assets = normal_rows;
-AlternateFactoryAsset *g_alternate_factory_assets = alternate_rows;
 
 static Actor normal_actor;
 static Actor alternate_actor;
@@ -66,6 +116,8 @@ void initialize_alternate_actor(Actor *actor)
 
 static void reset_fixture(void)
 {
+    g_configuration_dword_71388 = (unsigned long)normal_rows;
+    g_configuration_dword_713a4 = (unsigned long)alternate_rows;
     memset(&normal_actor, 0, sizeof(normal_actor));
     memset(&alternate_actor, 0, sizeof(alternate_actor));
     memset(normal_trace, 0, sizeof(normal_trace));

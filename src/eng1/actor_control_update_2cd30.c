@@ -89,6 +89,7 @@ static volatile call_u8 *eng1_call_2cd30_actor_byte(
     return (volatile call_u8 *)actor + byte_offset;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/control_unit_2c030.c. */
 void __cdecl eng1_native_code_target_02cd30(Actor *actor)
 {
     volatile Eng1ActorControlState70ed8 *state;

@@ -4,6 +4,7 @@ extern short g_243e0[1024];
 typedef char angle_long_is_32[sizeof(long) == 4 ? 1 : -1];
 typedef char angle_short_is_16[sizeof(short) == 2 ? 1 : -1];
 
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_services_1e000.c. */
 long __cdecl lookup_tangent_angle(unsigned short a, unsigned short b)
 {
     long ratio;

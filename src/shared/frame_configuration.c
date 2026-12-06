@@ -115,20 +115,3 @@ void __cdecl frame_configuration_280f0(void)
     g_configuration_dword_71398 = row->dword_040;
     g_configuration_dword_713bc = row->dword_044;
 }
-
-void __cdecl frame_context_defaults_15600(void)
-{
-    g_context_default_dword_721a8 = 1;
-    g_context_default_dword_72190 = 0;
-    CURRENT_CONTEXT_DEFAULTS->word_01e = 0x80;
-    CURRENT_CONTEXT_DEFAULTS->word_020 = 0;
-    CURRENT_CONTEXT_DEFAULTS->word_01c = 0;
-    CURRENT_CONTEXT_DEFAULTS->byte_011 = 0;
-    if (CURRENT_CONTEXT_DEFAULTS->signed_byte_00c == 0) {
-        CURRENT_CONTEXT_DEFAULTS->signed_byte_00c = 1;
-    }
-    if (CURRENT_CONTEXT_DEFAULTS->signed_byte_00c > 9) {
-        CURRENT_CONTEXT_DEFAULTS->signed_byte_00c = 9;
-    }
-    ((unsigned char *)g_engine_interface.context_004)[0x0d] = 0;
-}

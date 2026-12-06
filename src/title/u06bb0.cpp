@@ -1374,6 +1374,7 @@ TitleRec *title_08a50(int a1, int a2, int a3, int a4)
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x8ae0 _title_08ae0*/
+/* Duplicate retained for proof; canonical provider: src/shared/remove_actor.c. */
 int title_08ae0(TitleObj *p)
 {
     char *frame;
@@ -1549,6 +1550,7 @@ void *title_08d80(unsigned long flags)
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x8ed0 _title_08ed0*/
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_middle_create.c. */
 TitleRec *title_08ed0(unsigned long a1, unsigned long a2, unsigned long a3, unsigned long a4)
 {
     TitleRec *p = (TitleRec *)title_08d80(a4);
@@ -1569,6 +1571,7 @@ TitleRec *title_08ed0(unsigned long a1, unsigned long a2, unsigned long a3, unsi
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x8f50 _title_08f50*/
+/* Duplicate retained for proof; canonical provider: src/shared/remove_actor.c. */
 int title_08f50(TitleObj *p)
 {
     char *edi;
@@ -1656,6 +1659,7 @@ void title_09090(void)
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x90f0 _title_090f0*/
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_middle_reset.c. */
 void title_090f0(void *pv)
 {
     TitleRec *p;
@@ -1739,6 +1743,7 @@ void *title_091a0(unsigned long flags)
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x92e0 _title_092e0*/
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_kind_create.c. */
 TitleRec *title_092e0(unsigned long a1, unsigned long a2, unsigned long a3, unsigned long a4)
 {
     TitleRec *p = (TitleRec *)title_091a0(a4);
@@ -1890,6 +1895,7 @@ typedef struct TitleHead {
    with the zero runs 0x70..0x76, 0x88..0x8c and 0x8e..0x92 written before the 0x100 scale words
    (lane tC); the same body without the null test matches ENG1 0x27fe0 / ENG3 0x1d8a0. */
 /*@BEGIN_FUNC 0x94c0 _title_094c0*/
+/* Duplicate retained for proof; canonical provider: src/eng3/actor_pools.c. */
 void title_094c0(void *slot)
 {
     TitleHead *p;
@@ -2027,6 +2033,7 @@ typedef struct TlCommandOwner {
     unsigned short **command_128;
 } TlCommandOwner;
 
+/* Duplicate retained for proof; canonical provider: src/shared/object_commands.c. */
 void clear_command_high_bit(TitleObj *o)
 {
     TlCommandOwner *p = (TlCommandOwner *)o;
@@ -2051,6 +2058,7 @@ typedef struct TlLinkNode {
     struct TlLinkNode *next_130;
 } TlLinkNode;
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_12c(TitleObj *o)
 {
     TlLinkNode *p = (TlLinkNode *)o;

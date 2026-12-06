@@ -4,15 +4,17 @@
 #include "../src/shared/engine_interface.h"
 #include "../src/shared/resource_record.h"
 
-int __cdecl runtime_control(void);
+int __cdecl game_state_60f9(void);
+#define runtime_control game_state_60f9
 EngineInterface g_engine_interface;
 ActorResource g_actor_resources[81];
 short g_control_threshold;
 unsigned long g_control_forwarded_value;
 unsigned long g_control_global_71ec0;
-unsigned char g_control_argument_6eef8[1];
-unsigned char g_control_argument_6eefc[1];
-unsigned char g_control_argument_6ef00[1];
+unsigned char g_control_argument_prefix[12];
+#define g_control_argument_6eef8 (g_control_argument_prefix)
+#define g_control_argument_6eefc (g_control_argument_prefix + 4)
+#define g_control_argument_6ef00 (g_control_argument_prefix + 8)
 
 enum {
     EV_DESTROY_1 = 101, EV_DESTROY_3 = 103, EV_CANCEL = 200,

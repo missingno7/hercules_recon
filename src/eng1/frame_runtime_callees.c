@@ -76,6 +76,7 @@ static u32 measured_script_prefix_length(const u8 *script)
     return 0UL;
 }
 
+/* Duplicate retained for proof; canonical providers: src/eng1/control_unit_2c030.c, src/eng3/actor_services_1e000.c. */
 void __cdecl dispatch_local_2c9b0(void *record, const void *rectangle,
                                   u32 mode, u32 key)
 {
@@ -86,6 +87,7 @@ void __cdecl dispatch_local_2c9b0(void *record, const void *rectangle,
     callback(record, rectangle, mode, key);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_2c60(const u16 rectangle[4], u32 mode, u32 key)
 {
     u8 *record;
@@ -115,6 +117,7 @@ void __cdecl dispatch_local_24d0(s32 x, s32 y, s32 operation0,
                          height, mode);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_2450(s32 x, s32 y, u32 script_id, s32 mode)
 {
     const u8 *script;
@@ -157,6 +160,7 @@ void __cdecl dispatch_local_2450(s32 x, s32 y, u32 script_id, s32 mode)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_1f40(void)
 {
     ResourceCallbackContext *context;

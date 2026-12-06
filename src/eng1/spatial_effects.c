@@ -190,6 +190,7 @@ static void project_effect(SpatialEffectView *p, unsigned long projected_bits,
     p->word_072 = 0x40;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_effects_0ef10.c. */
 void __cdecl eng1_native_code_target_00f0a0(SpatialEffectView *p)
 {
     SpatialEffectView *source = p->attachment_05c;
@@ -220,6 +221,7 @@ void __cdecl eng1_native_code_target_00f0a0(SpatialEffectView *p)
     project_effect(p, projected_bits, source->scale_03a, source->word_070);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_effects_0ef10.c. */
 void __cdecl eng1_native_code_target_00f180(SpatialEffectView *p)
 {
     SpatialEffectView *source = p->attachment_05c;
@@ -316,6 +318,7 @@ void __cdecl eng1_native_code_target_00f380(SpatialEffectView *p)
     p->sprite_034 = 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_actors_0c730.c. */
 void __cdecl eng1_native_code_target_00f3b0(SpatialEffectView *p)
 {
     SpatialEffectView *source = p->attachment_05c;
@@ -379,6 +382,7 @@ static unsigned long tile_at(long x, long y, unsigned long plane,
     return eng1_native_dep_02a170(x, y, (long)plane, step);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_actors_0c730.c. */
 void __cdecl eng1_native_code_target_00f4f0(SpatialTaskView *p)
 {
     unsigned long plane;
@@ -475,6 +479,7 @@ void __cdecl eng1_native_code_target_00f4f0(SpatialTaskView *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_actors_0c730.c. */
 void __cdecl eng1_native_code_target_00fd00(SpatialTaskView *p)
 {
     unsigned long value;
@@ -514,6 +519,7 @@ void __cdecl eng1_native_code_target_00fd00(SpatialTaskView *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_actors_0c730.c. */
 void __cdecl eng1_native_code_target_00fe60(SpatialTaskView *p)
 {
     unsigned long collision;
@@ -560,6 +566,7 @@ void __cdecl eng1_native_code_target_00fe60(SpatialTaskView *p)
     p->dword_0a0 = (unsigned long)sub_bits((long)p->dword_0a0, 0x200000UL);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/level_unit_10120.c. */
 void __cdecl eng1_native_code_target_0102c0(SpatialTaskView *p)
 {
     unsigned long collision;

@@ -71,6 +71,7 @@ void __cdecl eng1_color_rgb_forward_5a30(Eng1Call42320Dword red_arg,
     eng1_frame_color_write_5e00(signed_frame_word);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_handlers_high.c. */
 void __cdecl eng1_frame_target_042320(void)
 {
     Eng1Call42320Dword xy[2];

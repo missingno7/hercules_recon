@@ -79,8 +79,8 @@ unsigned long g_configuration_dword_71370;
 unsigned long g_configuration_dword_7137c;
 unsigned long g_configuration_dword_71390;
 unsigned long g_configuration_dword_7139c;
-void *g_normal_factory_assets;
-void *g_alternate_factory_assets;
+unsigned long g_configuration_dword_71388;
+unsigned long g_configuration_dword_713a4;
 void *g_normal_actor_pool;
 void *g_middle_actor_pool;
 void *g_alternate_actor_pool;
@@ -318,8 +318,8 @@ static void initialize_case(unsigned short kind)
     g_configuration_dword_7137c = pointer_bits(eng1_fixture_middle_actions);
     g_configuration_dword_71390 = pointer_bits(eng1_fixture_middle_assets);
     g_configuration_dword_7139c = pointer_bits(eng1_fixture_alternate_actions);
-    g_normal_factory_assets = eng1_fixture_normal_assets;
-    g_alternate_factory_assets = eng1_fixture_alternate_assets;
+    g_configuration_dword_71388 = pointer_bits(eng1_fixture_normal_assets);
+    g_configuration_dword_713a4 = pointer_bits(eng1_fixture_alternate_assets);
 }
 
 static void configure_native(void)

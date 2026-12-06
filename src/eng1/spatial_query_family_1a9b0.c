@@ -119,6 +119,7 @@ unsigned long __cdecl eng1_1a9b0(Query2a170Bounds *query_bounds)
     return eng1_1ab00(query_bounds);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_handlers_mid.c. */
 unsigned long __cdecl eng1_26de0(void *query_actor)
 {
     Query2a170Bounds query_bounds;

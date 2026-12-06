@@ -77,6 +77,7 @@ struct Actor {
     Actor *child_130;
 };
 
+/* Duplicate retained for proof; canonical provider: src/eng1/player_unit_36030.c. */
 void set_mode_flags_36120(Actor *p)
 {
     p->flags = 0x10000;
@@ -85,6 +86,7 @@ void set_mode_flags_36120(Actor *p)
     p->sprite = 0x18;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/player_unit_36030.c. */
 void reset_extent_36b60(Actor *p)
 {
     p->sprite = 0;

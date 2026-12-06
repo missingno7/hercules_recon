@@ -1,15 +1,16 @@
-#include "../src/shared/resource_destroy.c"
+#include "../src/title/title_slots.h"
 #include <stdio.h>
 
-ActorResource g_actor_resources[81];
+TitleRecord g_26110[18];
+void resource_destroy(int index);
 
 static unsigned long watched_index;
 static unsigned long callback_count;
 static void *callback_argument;
-static ActorReference *callback_reference_before;
+static unsigned char *callback_reference_before;
 static unsigned short callback_state_before;
 static unsigned short callback_unknown_before;
-static ActorReference replacement[1];
+static unsigned char replacement[1];
 static int checks;
 static int failures;
 
@@ -19,47 +20,47 @@ static void expect(int condition)
     if (!condition) ++failures;
 }
 
-void __cdecl release_resource_buffer(void *buffer)
+void title_0c330(int encoded_buffer)
 {
-    ActorResource *resource = &g_actor_resources[watched_index];
+    TitleRecord *resource = &g_26110[watched_index];
     ++callback_count;
-    callback_argument = buffer;
-    callback_reference_before = resource->references;
-    callback_state_before = resource->residency_state;
-    callback_unknown_before = resource->unknown_012;
+    callback_argument = (void *)(unsigned long)(unsigned int)encoded_buffer;
+    callback_reference_before = resource->table_0c;
+    callback_state_before = resource->state_10;
+    callback_unknown_before = resource->state_12;
 
     /* Force observable writes that the destroy routine must perform afterward. */
-    resource->references = &replacement[0];
-    resource->residency_state = 0x7171U;
-    resource->unknown_012 = 0x8181U;
+    resource->table_0c = &replacement[0];
+    resource->state_10 = 0x7171U;
+    resource->state_12 = 0x8181U;
 }
 
-static void set_record(unsigned long index, ActorReference *buffer,
+static void set_record(unsigned long index, unsigned char *buffer,
                        unsigned short state, unsigned short unknown)
 {
     static char path[] = "DUMMY_RESOURCE_PATH";
-    ActorResource *resource = &g_actor_resources[index];
-    resource->path = path;
-    resource->entry_count = 0x1234U;
-    resource->unknown_006 = 0x5678U;
-    resource->file_length = 0x89abcdefUL;
-    resource->references = buffer;
-    resource->residency_state = state;
-    resource->unknown_012 = unknown;
+    TitleRecord *resource = &g_26110[index];
+    resource->path_00 = path;
+    resource->count_04 = 0x1234U;
+    resource->unknown_06 = 0x5678U;
+    resource->unknown_08 = (void *)0x89abcdefUL;
+    resource->table_0c = buffer;
+    resource->state_10 = state;
+    resource->state_12 = unknown;
 }
 
 static void expect_preserved(unsigned long index)
 {
-    ActorResource *resource = &g_actor_resources[index];
-    expect(resource->path != 0);
-    expect(resource->entry_count == 0x1234U);
-    expect(resource->unknown_006 == 0x5678U);
-    expect(resource->file_length == 0x89abcdefUL);
+    TitleRecord *resource = &g_26110[index];
+    expect(resource->path_00 != 0);
+    expect(resource->count_04 == 0x1234U);
+    expect(resource->unknown_06 == 0x5678U);
+    expect((unsigned long)resource->unknown_08 == 0x89abcdefUL);
 }
 
 int main(void)
 {
-    ActorReference buffers[4];
+    unsigned char buffers[4][16];
     unsigned long calls_before;
 
     watched_index = 4;
@@ -70,9 +71,9 @@ int main(void)
     expect(callback_reference_before == &buffers[1]);
     expect(callback_state_before == 4U);
     expect(callback_unknown_before == 0xa4a4U);
-    expect(g_actor_resources[watched_index].references == 0);
-    expect(g_actor_resources[watched_index].residency_state == 0);
-    expect(g_actor_resources[watched_index].unknown_012 == 0);
+    expect(g_26110[watched_index].table_0c == 0);
+    expect(g_26110[watched_index].state_10 == 0);
+    expect(g_26110[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     watched_index = 7;
@@ -83,9 +84,9 @@ int main(void)
     expect(callback_reference_before == &buffers[2]);
     expect(callback_state_before == 7U);
     expect(callback_unknown_before == 0xb7b7U);
-    expect(g_actor_resources[watched_index].references == 0);
-    expect(g_actor_resources[watched_index].residency_state == 0);
-    expect(g_actor_resources[watched_index].unknown_012 == 0);
+    expect(g_26110[watched_index].table_0c == 0);
+    expect(g_26110[watched_index].state_10 == 0);
+    expect(g_26110[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     watched_index = 9;
@@ -93,9 +94,9 @@ int main(void)
     calls_before = callback_count;
     resource_destroy(watched_index);
     expect(callback_count == calls_before);
-    expect(g_actor_resources[watched_index].references == 0);
-    expect(g_actor_resources[watched_index].residency_state == 0);
-    expect(g_actor_resources[watched_index].unknown_012 == 0);
+    expect(g_26110[watched_index].table_0c == 0);
+    expect(g_26110[watched_index].state_10 == 0);
+    expect(g_26110[watched_index].state_12 == 0);
     expect_preserved(watched_index);
 
     printf("checks=%d failures=%d\n", checks, failures);

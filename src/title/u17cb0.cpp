@@ -356,6 +356,7 @@ void title_0c800(int *p);
 void title_0c830(TitlePrim *p);
 void title_01dd0(TitleObj *o, unsigned long *ot);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
 {
     unsigned char code;
@@ -583,6 +584,7 @@ void title_181e0(unsigned char *stream, TitleObj *obj, unsigned char count)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_184c0(TitleObj *o, TitleFrameBox *box, int pass)
 {
     int flip;
@@ -643,6 +645,7 @@ struct title_pos {
 };
 unsigned char *title_18680(int index, int key);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_18600(TitleObj *o, struct title_pos *pos)
 {
     unsigned char *p;
@@ -667,6 +670,7 @@ int title_18600(TitleObj *o, struct title_pos *pos)
     return 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 unsigned char *title_18680(int index, int key)
 {
     TitleRecord *rec;
@@ -796,6 +800,7 @@ typedef struct TlColourInput {
     unsigned long flags_054;
 } TlColourInput;
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 unsigned long make_colour(void *pv)
 {
     TlColourInput *p = (TlColourInput *)pv;
@@ -853,6 +858,7 @@ void title_189e0(TitleObj *arg)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_18a90(TitleObj *o)
 {
     unsigned char *q;
@@ -914,6 +920,7 @@ void title_18b20(TitleObj *o)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
 {
     TitleVertex *v1;
@@ -1345,6 +1352,7 @@ typedef struct TitleBox {
     short unknown_010;
 } TitleBox;
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_195f0(TitleObj *o)
 {
     TitleBox *box = (TitleBox *)o;
@@ -1359,6 +1367,7 @@ int title_195f0(TitleObj *o)
     return r;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 void title_19680(TitleRec *rec)
 {
     rec->unknown_076 = (unsigned short)title_196c0(rec);
@@ -1384,6 +1393,7 @@ void title_0ca40(void *a, void *b);
 void title_0ca60(void *a, void *b);
 void title_0c7d0(void *p);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 void title_196f0(TitleObj *o, int v)
 {
     short src[3];

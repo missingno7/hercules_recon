@@ -75,6 +75,7 @@ void title_0a020(void);
 void title_01de0(int a, int b, int c, int d, int e);
 void title_02090(int a, int b, int c, int d, int e, int f, int g, int h);
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void title_097f0(TitleObject *p)
 {
     TitleObject *q = p->unknown_05c;
@@ -88,6 +89,7 @@ void title_097f0(TitleObject *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void title_09830(TitleObject *p)
 {
     void *q = p->unknown_060;
@@ -99,6 +101,7 @@ void title_09830(TitleObject *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/shared/actor_detach_helpers.c. */
 void title_09870(TitleObject *p)
 {
     if (!(p->unknown_050 & 0x10000000)) {
@@ -121,6 +124,7 @@ typedef struct TlLinkNode {
     struct TlLinkNode *next_130;
 } TlLinkNode;
 
+/* Duplicate retained for proof; canonical provider: src/title/pilot.c. */
 void unlink_0e4(TlLinkNode *p)
 {
     if (!(p->flags_050 & 0x80000)) {

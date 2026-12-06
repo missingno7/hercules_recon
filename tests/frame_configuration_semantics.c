@@ -3,13 +3,15 @@
 #include "../src/shared/engine_interface.h"
 
 #include "../src/shared/frame_configuration_row.h"
+#include "../src/eng1/actor_pipeline_storage.h"
 
 extern void __cdecl frame_configuration_280f0(void);
-extern void __cdecl frame_context_defaults_15600(void);
+extern void __cdecl eng1_context_defaults(void);
 
 EngineInterface g_engine_interface;
+ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 ConfigurationRow72 g_configuration_rows_68af0[9];
-unsigned char g_configuration_selected_71860;
+#define g_configuration_selected_71860 (g_actor_pipeline_storage_71440.byte_cells[0x420])
 unsigned short g_configuration_word_713b4, g_configuration_word_71432, g_configuration_word_713ba;
 unsigned short g_configuration_word_71378, g_configuration_word_713c4;
 unsigned short g_configuration_word_713aa, g_configuration_word_713b8;
@@ -99,7 +101,7 @@ static int check_defaults(unsigned char initial, unsigned char expected)
     g_engine_interface.context_004 = &context;
     g_context_default_dword_721a8 = 0xeeeeeeeeUL;
     g_context_default_dword_72190 = 0xddddddddUL;
-    frame_context_defaults_15600();
+    eng1_context_defaults();
     if (failed(g_context_default_dword_721a8 != 1 || g_context_default_dword_72190 != 0)) return 30;
     if (failed(bytes[0x0c] != expected || bytes[0x0d] != 0 || bytes[0x11] != 0)) return 31;
     if (failed(bytes[0x1c] != 0 || bytes[0x1d] != 0 || bytes[0x1e] != 0x80 || bytes[0x1f] != 0)) return 32;
@@ -174,9 +176,9 @@ int main(void)
         first_context.unknown_000[0x0c] = 2;
         second_context.unknown_000[0x0c] = 0xff;
         g_engine_interface.context_004 = &first_context;
-        frame_context_defaults_15600();
+        eng1_context_defaults();
         g_engine_interface.context_004 = &second_context;
-        frame_context_defaults_15600();
+        eng1_context_defaults();
         if (failed(first_context.unknown_000[0x0c] != 2 || second_context.unknown_000[0x0c] != 0xff)) {
             printf("defaults did not follow the current interface context slot\n"); return 20;
         }

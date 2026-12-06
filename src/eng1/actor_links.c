@@ -72,6 +72,7 @@ ActorLinkView *attach_actor(ActorLinkView *actor, int kind)
     return attached;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/sound_od.c. */
 void remove_fx_links(ActorLinkView *owner)
 {
     int i;

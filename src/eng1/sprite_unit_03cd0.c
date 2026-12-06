@@ -272,6 +272,7 @@ void eng1_03bd0(TitleObject *p)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void eng1_03cd0(TitleObject *p)
 {
     unsigned int off;
@@ -392,6 +393,7 @@ void eng1_03cd0(TitleObject *p)
 }
 
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void eng1_03f60(int a1, TitleObject *p, int a3)
 {
     long v1;
@@ -859,6 +861,7 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
     g_frame_global_73484 = prim;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void eng1_04c10(unsigned char *stream, TitleObject *obj, unsigned long count)
 {
     unsigned long edx; unsigned long eax; unsigned long esi;
@@ -892,6 +895,7 @@ extern unsigned char g_frame_decode_scratch_6e660[0x400];
 void title_0c6d0(int a);
 void dispatch_local_050d0(void);
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
 {
     unsigned char *src;
@@ -1079,6 +1083,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
     return first;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void dispatch_local_050d0(void)
 {
     int a;
@@ -1124,6 +1129,7 @@ void dispatch_local_050d0(void)
    uses here (and at the 0x33a7/0x36c9/0x392f/0x3c92/0x18145 loads); indexing g_actor_link_rows[k >> 4] directly
    makes VC5 refactor the address as ((row*6 + j)*2) or fold the table into an lea. */
 
+/* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u02b70.c. */
 void release_actor_resource_state(TitleObject *p)
 {
     unsigned short k;
@@ -1179,6 +1185,7 @@ void release_actor_resource_state(TitleObject *p)
     p->unknown_044 = p->unknown_022;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void eng1_05310(TitleObject *p)
 {
     if (p->unknown_044 == p->unknown_022 && p->unknown_040 == p->unknown_034 && p->unknown_042 == p->unknown_036)
@@ -1296,6 +1303,7 @@ void eng1_05370(TitleObject *p, int count, int stride)
     }
 }
 /* 0x55b0 (TITLE 0x4610) */
+/* Duplicate retained for proof; canonical provider: src/shared/clear_actor.c. */
 void clear_actor(TitleObject *p)
 {
     unsigned int f = p->unknown_054;
@@ -1331,6 +1339,7 @@ void dispatch_local_05600(void)
 }
 
 /* 0x5660 (TITLE 0x46b0) */
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
 {
     unsigned int flag = ((f & 0x80) | 2) >> 1;
@@ -1352,6 +1361,7 @@ unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
     return (unsigned char)(i | 0xff);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 {
     unsigned int v = dispatch_local_05660(b, d);
@@ -1363,6 +1373,7 @@ unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 }
 
 /* 0x5710 (TITLE 0x4760) */
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void title_04760(void)
 {
     TitleTabEntry *p = ((TitleTabEntry *)(void *)g_actor_token_references);
@@ -1376,6 +1387,7 @@ void title_04760(void)
 }
 
 /* 0x5750 (TITLE 0x47a0) */
+/* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u02b70.c. */
 TitleTabEntry *release_actor_token(TitleObject *c)
 {
     TitleTabEntry *entry;
@@ -1389,6 +1401,7 @@ TitleTabEntry *release_actor_token(TitleObject *c)
 }
 
 /* 0x5780 (TITLE 0x47d0) */
+/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void dispatch_local_05780(unsigned short *src, int row, int n)
 {
     unsigned short *dst;
@@ -1439,6 +1452,7 @@ void eng1_05820(unsigned short *src, int row, int n)
 
 
 /* 0x58b0 (TITLE 0x4870) */
+/* Duplicate retained for proof; canonical providers: src/eng1/frame_commands.c, src/title/u02b70.c. */
 void dispatch_local_058b0(void)
 {
     if (g_frame_global_73498) {
@@ -1542,6 +1556,7 @@ void title_0c960(unsigned char level);
 
 /* 0x5a60: base colour (r0, g0, b0) plus per-channel rates scaled by the fade level; builds the current
    colour and the 8 x 64 table of per-step colours (bank bit 0/1/2 selects the stepped r/g/b). */
+/* Duplicate retained for proof; canonical provider: src/eng3/color_fade_targets.c. */
 void eng1_color_grid_update_5a60(int r0, int g0, int b0, int rr, int rg, int rb)
 {
     int r;
@@ -1658,6 +1673,7 @@ void eng1_color_fade_step_5d50(void)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/color.c. */
 void eng1_color_profile_5dc0(int level)
 {
     g_73488 = 0x2c000000 + level * 0x10101;

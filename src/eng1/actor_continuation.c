@@ -153,6 +153,7 @@ void tick_spinning_particle(Actor *p)
         g_effect_phase=3;
     }
 }
+/* Duplicate retained for proof; canonical provider: src/shared/linked_particle.c. */
 void initialize_linked_particle(Actor *p)
 {
     p->field_4a=0;
@@ -160,6 +161,7 @@ void initialize_linked_particle(Actor *p)
     p->frame=25;
     p->render_flags|=0x684;
 }
+/* Duplicate retained for proof; canonical provider: src/shared/linked_particle.c. */
 void follow_owner_scale(Actor *p)
 {
     long scale;

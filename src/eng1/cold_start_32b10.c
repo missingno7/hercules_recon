@@ -23,32 +23,3 @@ extern void __cdecl title_0c890(void *rectangle,
                                            const void *texels);
 extern void __cdecl title_0c6d0(u32 value);
 extern void __cdecl title_0c330(void *allocation);
-
-void __cdecl dispatch_local_32b10(void)
-{
-    u8 *cells;
-    void *allocation;
-
-    cells = g_cold_start_state_bytes_70820;
-    *(u16 *)(void *)(cells + 0x00) = 0;
-    *(u16 *)(void *)(cells + 0x02) = 0;
-    *(u16 *)(void *)(cells + 0x04) = 0xffff;
-    *(u16 *)(void *)(cells + 0x06) = 0xffff;
-    cells[0x08] = 2;
-    cells[0x09] = 3;
-    cells[0x0a] = 2;
-    *(u16 *)(void *)(cells + 0x10) = 0;
-    *(u16 *)(void *)(cells + 0x12) = 0;
-    cells[0x14] = 0;
-    *(u16 *)(void *)(cells + 0x18) = 0x00d0;
-    *(u16 *)(void *)(cells + 0x1a) = 0x00d0;
-
-    allocation = (void *)0;
-    (void)title_0c450(&allocation, 0x21000UL, 0UL);
-    (void)title_0c3f0("", "m:\\language\\srclang\\stpanel1.dat",
-                                allocation, 0x21000UL);
-    title_0c890((void *)g_stpanel1_upload_rectangle_words,
-                          allocation);
-    title_0c6d0(0UL);
-    title_0c330(allocation);
-}

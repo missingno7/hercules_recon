@@ -1,16 +1,17 @@
-/* Private ordinary-C reconstruction of ENG1 cleanup helpers.
+/* Experimental writer-backed ordinary-C reconstruction of ENG1 cleanup helpers.
  * Field names stay conservative where PC evidence establishes offsets only. */
 typedef struct Actor Actor;
 
-typedef struct ActorReference {
-    short count;
-    short unknown_002;
-} ActorReference;
+typedef short ActorReference[2];
 
 typedef struct ActorResource {
+    void *path;
+    unsigned short entry_count;
+    unsigned short unknown_006;
+    unsigned long file_length;
     ActorReference *references;
-    unsigned short release_mode;
-    unsigned char unknown_006[14];
+    unsigned short residency_state;
+    unsigned short unknown_012;
 } ActorResource;
 
 typedef struct ActorResourceLinkRow {
@@ -19,10 +20,11 @@ typedef struct ActorResourceLinkRow {
     unsigned short next[4];
 } ActorResourceLinkRow;
 
-typedef struct ActorTokenReference {
-    short count;
-    short unknown_002;
-} ActorTokenReference;
+typedef short ActorTokenReference[2];
+
+typedef char resource_references_at_00c[(unsigned long)&(((ActorResource *)0)->references) == 0x0c ? 1 : -1];
+typedef char resource_residency_state_at_010[(unsigned long)&(((ActorResource *)0)->residency_state) == 0x10 ? 1 : -1];
+typedef char resource_record_size_014[sizeof(ActorResource) == 0x14 ? 1 : -1];
 
 struct Actor {
     long x, y, z;
@@ -70,36 +72,35 @@ extern void clear_actor(Actor *p);
 #ifndef CLEANUP_HELPERS_SEMANTIC_FIXTURE
 void release_actor_resource_state(Actor *p)
 {
-    ActorResource *resource;
     ActorReference *references;
-    ActorResourceLinkRow *row;
+    ActorReference *reference_row;
     unsigned short key;
-    unsigned short group;
-    unsigned short item;
+    unsigned long group;
+    unsigned long mask;
+    unsigned long residency_state;
     signed char slot;
     int remove_links;
 
     if (p->resource_index == 0xffff) return;
 
-    resource = g_actor_resources + p->resource_index;
-    references = resource->references;
-
     key = (unsigned short)p->link_key_a;
+    residency_state = g_actor_resources[p->resource_index].residency_state;
     if (key != 0xffff) {
         remove_links = 0;
+        references = g_actor_resources[p->resource_index].references;
         if (references) {
-            --references[p->reference_index_a].count;
-            if (references[p->reference_index_a].count == 0) remove_links = 1;
+            reference_row = references + p->reference_index_a;
+            --(*reference_row)[0];
+            if ((*reference_row)[0] == 0) remove_links = 1;
         }
-        if (resource->release_mode == 0) remove_links = 1;
+        if (residency_state == 0) remove_links = 1;
         if (remove_links) {
             while (key != 0xffff) {
-                group = (unsigned short)(key >> 4);
-                item = (unsigned short)(key & 0x0f);
-                row = g_actor_link_rows + group;
-                row->live_mask &= (unsigned short)(0x0f - item);
-                slot = g_actor_link_map[item];
-                key = row->next[slot];
+                group = key >> 4;
+                mask = key & 0x0f;
+                slot = g_actor_link_map[mask];
+                g_actor_link_rows[group].live_mask &= (unsigned short)(0x0f - mask);
+                key = g_actor_link_rows[group].next[slot];
             }
         }
         p->link_key_a = (short)-1;
@@ -108,19 +109,20 @@ void release_actor_resource_state(Actor *p)
     key = (unsigned short)p->link_key_b;
     if (key != 0xffff) {
         remove_links = 0;
+        references = g_actor_resources[p->resource_index].references;
         if (references) {
-            --references[p->reference_index_b].count;
-            if (references[p->reference_index_b].count == 0) remove_links = 1;
+            reference_row = references + p->reference_index_b;
+            --(*reference_row)[0];
+            if ((*reference_row)[0] == 0) remove_links = 1;
         }
-        if (resource->release_mode == 0) remove_links = 1;
+        if (residency_state == 0) remove_links = 1;
         if (remove_links) {
             while (key != 0xffff) {
-                group = (unsigned short)(key >> 4);
-                item = (unsigned short)(key & 0x0f);
-                row = g_actor_link_rows + group;
-                row->live_mask &= (unsigned short)(0x0f - item);
-                slot = g_actor_link_map[item];
-                key = row->next[slot];
+                group = key >> 4;
+                mask = key & 0x0f;
+                slot = g_actor_link_map[mask];
+                g_actor_link_rows[group].live_mask &= (unsigned short)(0x0f - mask);
+                key = g_actor_link_rows[group].next[slot];
             }
         }
         p->link_key_b = (short)-1;
@@ -132,15 +134,13 @@ void release_actor_resource_state(Actor *p)
 
 void release_actor_token(Actor *p)
 {
-    unsigned int token;
-
-    token = p->token_low;
-    if (token != 0xff) {
-        --g_actor_token_references[token].count;
+    if (p->token_low != 0xff) {
+        --g_actor_token_references[p->token_low][0];
         p->token_low = 0xff;
         p->token_high = 0xff;
     }
 }
+
 #endif
 
 void clear_actor(Actor *p)

@@ -75,6 +75,7 @@ void title_0ca40(unsigned short *a, unsigned short *b);
 void title_0c7d0(unsigned short *a);
 void title_0c790(void);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/track_unit_20010.cpp. */
 TitleObject *title_17ad0(int a0, int a1, int a2, int size, int a4)
 {
     TitleObject *obj;

@@ -340,6 +340,7 @@ void dispatch_local_12790(AltActor *a, int i)
         a->render_flags &= ~0x80000000;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/resource_action_masks.c. */
 void eng1_resource_reset_mask_128a0(unsigned char mask)
 {
     int i;

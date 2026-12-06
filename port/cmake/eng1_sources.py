@@ -111,7 +111,10 @@ def shared_views(root, output, config, ledger):
             name = row["symbol"].removeprefix("_")
             mapping[name] = entry["provider"]
             functions.append(function_text(text, name))
-            omissions.setdefault(entry["omit_source"], []).append(entry["omit_function"])
+            omit_source = entry.get("omit_source")
+            omit_function = entry.get("omit_function")
+            if omit_source and omit_function:
+                omissions.setdefault(omit_source, []).append(omit_function)
         for old, binding in bindings.items():
             if recorded.get(old) != int(binding["rva"], 0):
                 raise ValueError(f"review shared code binding {source}: {old}")

@@ -10,6 +10,7 @@ extern "C" {
 /* Explicit typed views preserve each native access width within the established
  * pipeline backing object. The byte offsets identify cells, not list capacities. */
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline.c. */
 void dispatch_local_255f0(void)
 {
     (*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x404]) = 0;
@@ -22,6 +23,7 @@ void dispatch_local_255f0(void)
     eng1_call_27fa0();
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline.c. */
 void dispatch_local_25620(void)
 {
     (*(unsigned short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x860]) = 0;
@@ -47,6 +49,7 @@ void dispatch_local_25620(void)
     g_pipeline_word_71376 = 5;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_pipeline.c. */
 void engine_shutdown(void)
 {
     reset_normal_actor_pool();
@@ -513,6 +516,7 @@ long eng1_native_code_target_00266a0(Actor *p, int priority, int value)
     return g_hit_result_72008;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/actor_handlers_mid.c. */
 void attach_entries(Actor *p, Entry *entries)
 {
     Entry *e;

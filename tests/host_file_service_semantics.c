@@ -1,17 +1,22 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include "../src/pc/host_file_service.c"
+#include "../src/shared/resource_context.h"
+#include "../src/shared/engine_interface.h"
+#include "../src/pc/host_file_callbacks.h"
 
 ResourceCallbackContext *g_resource_context;
+EngineInterface g_host_engine_interface;
 /* Synthetic fixture storage only; this does not claim the shipped capacity. */
 char g_resource_filename[512];
-const char g_resource_filename_format[] = "%s%s";
-const char g_resource_loading_format[] = "Loading %s @ 0x%x,size %d ";
-const char g_resource_async_open_failure_format[] = "Unable to open %s (%d)\n";
-const char g_resource_sync_open_failure_format[] = "Unable to open %s \n";
-const char g_resource_sync_loaded_format[] = "- Loaded \n";
-const char g_resource_close_failure_format[] = "- Failed \n";
+char g_resource_filename_format[] = "%s%s";
+char g_resource_loading_format[] = "Loading %s @ 0x%x,size %d ";
+char g_resource_async_open_failure_format[] = "Unable to open %s (%d)\n";
+char g_resource_sync_open_failure_format[] = "Unable to open %s \n";
+char g_resource_sync_loaded_format[] = "- Loaded \n";
+char g_resource_close_failure_format[] = "- Failed \n";
+char g_resource_close_success_format[] = "- Closed \n";
+char g_resource_opening_format[] = "Opening %s";
 unsigned long g_resource_prepare_scalar;
 
 #define MAX_CALLS 32
@@ -51,6 +56,12 @@ static unsigned short complete_mode_seen;
 static unsigned long complete_countdown_seen;
 static ResourceCallbackContext *callback_redirect;
 
+static void set_context(ResourceCallbackContext *context)
+{
+    g_resource_context = context;
+    g_host_engine_interface.context_004 = context;
+}
+
 static void record_event(char value)
 {
     if (event_count < (int)sizeof(events) - 1) {
@@ -89,7 +100,7 @@ static void reset_fixture(void)
     memset(read_destinations, 0, sizeof(read_destinations));
     memset(read_redirects, 0, sizeof(read_redirects));
     memset(diagnostic_filename, 0, sizeof(diagnostic_filename));
-    g_resource_context = &contexts[0];
+    set_context(&contexts[0]);
     g_resource_filename[0] = '\0';
     g_resource_prepare_scalar = 0x1234UL;
     event_count = empty_calls = 0;
@@ -142,7 +153,7 @@ void __cdecl empty_host_callback(void)
     ++empty_calls;
     record_event('E');
     if (empty_redirect != 0) {
-        g_resource_context = empty_redirect;
+        set_context(empty_redirect);
         empty_redirect = 0;
     }
 }
@@ -172,7 +183,7 @@ void __cdecl host_diagnostic(const char *format, ...)
             loading_filename_rewrite = 0;
         }
         if (loading_redirect != 0) {
-            g_resource_context = loading_redirect;
+            set_context(loading_redirect);
             loading_redirect = 0;
         }
     } else if (format == g_resource_sync_open_failure_format) {
@@ -193,7 +204,7 @@ void __cdecl host_diagnostic(const char *format, ...)
     } else if (format == g_resource_close_failure_format) {
         record_event('X');
         if (close_diag_redirect != 0) {
-            g_resource_context = close_diag_redirect;
+            set_context(close_diag_redirect);
             close_diag_redirect = 0;
         }
     }
@@ -212,7 +223,7 @@ int __cdecl virtual_file_open(const char *path, int mode, int flags)
     result = index < open_count ? open_results[index] : 1;
     redirect = index < open_count ? open_redirects[index] : 0;
     if (redirect != 0)
-        g_resource_context = redirect;
+        set_context(redirect);
     return result;
 }
 
@@ -228,7 +239,7 @@ long __cdecl virtual_file_seek(int handle, long offset, int origin)
     seek_origins[index] = origin;
     redirect = index < seek_count ? seek_redirects[index] : 0;
     if (redirect != 0)
-        g_resource_context = redirect;
+        set_context(redirect);
     return index < seek_count ? seek_results[index] : 0L;
 }
 
@@ -244,7 +255,7 @@ size_t __cdecl virtual_file_read(int handle, void *destination, size_t bytes)
     read_sizes[index] = bytes;
     redirect = index < read_count ? read_redirects[index] : 0;
     if (redirect != 0)
-        g_resource_context = redirect;
+        set_context(redirect);
     return index < read_count ? read_results[index] : 0;
 }
 
@@ -259,7 +270,7 @@ int __cdecl virtual_file_close(int handle)
     result = index < close_count ? close_results[index] : 0;
     redirect = index < close_count ? close_redirects[index] : 0;
     if (redirect != 0)
-        g_resource_context = redirect;
+        set_context(redirect);
     return result;
 }
 
@@ -270,7 +281,7 @@ static void __cdecl failed_callback(int value)
     failed_callback_argument = value;
     failed_status_seen = g_resource_context->transfer_status_0dc;
     if (callback_redirect != 0) {
-        g_resource_context = callback_redirect;
+        set_context(callback_redirect);
         callback_redirect = 0;
     }
 }

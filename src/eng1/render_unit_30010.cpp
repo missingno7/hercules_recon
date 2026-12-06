@@ -153,6 +153,7 @@ int eng1_30050(long x, long y, long z)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/spawn_services.c. */
 TitleObject *spawn_at_group_300c0(int a0, int a1, int a2, unsigned short size, int a4)
 {
     TitleObject *obj;
@@ -178,6 +179,7 @@ TitleObject *spawn_at_group_300c0(int a0, int a1, int a2, unsigned short size, i
     return obj;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/track_unit_20010.cpp. */
 void spawn_actor_with_owner(TitleObject *owner, int a0, int a1, int a2, unsigned short size)
 {
     TitleObject *obj;
@@ -245,6 +247,7 @@ void eng1_30380(TitleObject *obj, int kind)
     eng1_interpret_word_stream(obj);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/r17ad0.c. */
 void eng1_303d0(TitleObject *obj)
 {
     int *list;
@@ -837,6 +840,7 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
     }
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_184c0(TitleObj *o, TitleFrameBox *box, int pass)
 {
     int flip;
@@ -966,6 +970,7 @@ int extent_producer_30e40(TitleObj *o, short *out, int mode)
     return n;
 }
 
+/* Duplicate retained for proof; canonical providers: src/eng3/render_unit_22f00.cpp, src/title/u17cb0.cpp. */
 int eng1_31000(TitleObj *o, struct title_pos *pos)
 {
     unsigned char *p;
@@ -990,6 +995,7 @@ int eng1_31000(TitleObj *o, struct title_pos *pos)
     return 1;
 }
 
+/* Duplicate retained for proof; canonical providers: src/eng1/resource_metadata.c, src/eng3/render_unit_22f00.cpp. */
 unsigned char *resource_metadata_pointer(int index, int key)
 {
     TitleRecord *rec;
@@ -1101,6 +1107,7 @@ unsigned long eng1_311a0(TitleObj *p)
     return c;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31330(TitleObj *arg)
 {
     TitleObj *cur;
@@ -1171,6 +1178,7 @@ int eng1_313e0(TitleObj *o)
     return 0;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31470(TitleObj *o)
 {
     unsigned char *q;
@@ -1376,6 +1384,7 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
     return 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void title_18f80(int a1, int *vals, int count)
 {
     int pair[2];
@@ -1414,6 +1423,7 @@ tail:
     title_0c840(dst);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31990(TitleStream *s, int *vals, int n)
 {
     TitlePair8 *dst = (TitlePair8 *)((char *)g_engine_interface.data_010 + 0x18);
@@ -1439,6 +1449,7 @@ void eng1_31990(TitleStream *s, int *vals, int n)
     } while (--n);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31a20(TitleStream *s)
 {
     TitlePair8 *dst = (TitlePair8 *)((char *)g_engine_interface.data_010 + 0x18);
@@ -1455,6 +1466,7 @@ void eng1_31a20(TitleStream *s)
     } while (--n);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31a70(TitleObj *o, int *vals, int count)
 {
     int t;
@@ -1498,6 +1510,7 @@ void eng1_31a70(TitleObj *o, int *vals, int count)
     g_70c44 = src + 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31bc0(TitleObj *o, int *vals, int count)
 {
     int *src;
@@ -1555,6 +1568,7 @@ void eng1_31bc0(TitleObj *o, int *vals, int count)
     g_70c44 = src + 1;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 void eng1_31d30(TitleObj *o, int k)
 {
     int v[4];
@@ -1576,6 +1590,7 @@ void eng1_31d30(TitleObj *o, int k)
     title_0c7e0(v);
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int eng1_31dc0(char *obj, int *vec)
 {
     short v[3];
@@ -1591,6 +1606,7 @@ int eng1_31dc0(char *obj, int *vec)
     return *(short *)obj > 0x40;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int title_194e0(char *obj, int *vec, int k)
 {
     short v[3];
@@ -1606,6 +1622,7 @@ int title_194e0(char *obj, int *vec, int k)
     return *(short *)obj > 0x40;
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int profile_extent_31ec0(TitleObj *o, short *out, int mode)
 {
     unsigned char *q;
@@ -1675,6 +1692,7 @@ int profile_extent_31ec0(TitleObj *o, short *out, int mode)
     return count;
 }
 
+/* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
 int title_19570(TitleShape *obj, int k)
 {
     int h = g_camera_focal_70ce4 >> 1;
@@ -1696,6 +1714,7 @@ int title_19570(TitleShape *obj, int k)
 
 int eng1_32300(TitleObj *o);
 
+/* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_195f0(TitleObj *o)
 {
     int r;

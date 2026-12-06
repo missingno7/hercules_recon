@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -15,13 +16,13 @@ from refinery_forms import function_text, replace_function
 SUITES = {
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
-    "host_frame_protocol": ["src/pc/host_frame_protocol.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
-    "frame_configuration": ["src/shared/frame_configuration.c", "src/shared/frame_configuration_row.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
+    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
+    "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/shared/frame_configuration_row.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
-    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/frame_configuration_row.h", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c", "src/shared/engine_dispatch_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
+    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/frame_configuration_row.h", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c", "src/shared/engine_dispatch_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_chain_pipeline": ["src/pc/frame_chain_write.c", "src/eng1/frame_chain_bridge.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_chain_writer": ["src/pc/frame_chain_write.c"],
-    "engine_control": ["src/shared/engine_control.c", "src/shared/engine_interface.h", "src/shared/resource_context.h", "src/shared/resource_record.h"],
+    "engine_control": ["src/eng1/sound_od.c", "src/eng1/runtime_views.h", "src/shared/engine_interface.h", "src/shared/resource_context.h", "src/shared/resource_record.h"],
     "callback_pipeline": ["src/eng1/dispatcher_bridges.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "host_callback_protocol": ["src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "dispatcher_bridges": ["src/eng1/dispatcher_bridges.c", "src/eng1/engine_file_bridge.c", "src/eng1/engine_dependency_bridges.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
@@ -29,8 +30,8 @@ SUITES = {
     "resource_pool_pipeline": ['src/eng1/engine_file_bridge.c', 'src/eng1/engine_dependency_bridges.c', 'src/shared/resource_rebind.c', 'src/pc/host_pool_repaired.c', 'src/pc/host_pool_lifecycle_repaired.c', 'src/pc/host_pool_counts.c', 'src/pc/pool_reverse_copy.c', 'src/pc/host_diagnostic.c', 'src/shared/engine_interface.h', 'src/shared/resource_context.h'],
     "resource_rebind": ["src/shared/resource_rebind.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "engine_dependency_bridges": ["src/eng1/engine_dependency_bridges.c", "src/eng1/engine_file_bridge.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
-    "host_archive_pipeline": ["src/pc/host_file_service.c", "src/pc/virtual_file.c", "src/pc/archive_positions.c", "src/pc/archive_backend.c", "src/pc/archive_read.c", "src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c", "src/pc/archive_names.c", "src/pc/exe_helpers.c", "src/pc/interface_callbacks.c", "src/pc/host_diagnostic.c", "src/shared/resource_context.h"],
-    "host_file_service": ["src/pc/host_file_service.c", "src/shared/resource_context.h"],
+    "host_archive_pipeline": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c", "src/pc/archive_array_prefixes.c", "src/pc/virtual_file.c", "src/pc/archive_positions.c", "src/pc/archive_backend.c", "src/pc/archive_read.c", "src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c", "src/pc/archive_names.c", "src/pc/exe_helpers.c", "src/pc/interface_callbacks.c", "src/pc/host_diagnostic.c", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
+    "host_file_service": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
     "engine_file_bridge": ["src/eng1/engine_file_bridge.c", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "pilot": ["src/title/pilot.c"],
     "shared": ["src/shared/object_commands.c", "src/shared/motion.c", "src/shared/relative.c",
@@ -44,26 +45,26 @@ SUITES = {
     "linked_particle": ["src/shared/linked_particle.c"],
     "actor_continuation": ["src/eng1/actor_continuation.c"],
     "release_actor": ["src/shared/release_actor_repaired.c"],
-    "clear_actor": ["src/shared/cleanup_helpers.c"],
-    "state_helpers": ["src/shared/cleanup_helpers.c"],
+    "clear_actor": ["src/shared/clear_actor.c"],
+    "state_helpers": ["src/eng1/cleanup_helpers_writers.c"],
     "remove_actor": ["src/shared/remove_actor.c"],
     "resource_cleanup": ["src/eng1/cleanup_helpers_writers.c"],
     "resource_callbacks": ["src/eng1/resource_callbacks.c", "src/shared/resource_context.h"],
     "resource_metadata": ["src/eng1/resource_metadata.c", "src/shared/resource_record.h"],
-    "resource_destroy": ["src/shared/resource_destroy.c", "src/shared/resource_record.h"],
-    "resource_readiness": ["src/shared/resource_readiness.c", "src/shared/resource_record.h", "src/shared/resource_context.h"],
+    "resource_destroy": ["src/title/r04d80.c", "src/title/title_slots.h"],
+    "resource_readiness": ["src/title/r04d80.c", "src/title/title_engine.h", "src/shared/resource_context.h"],
     "resource_provider": ["src/shared/resource_provider.c", "src/shared/resource_record.h", "src/shared/resource_context.h"],
     "virtual_file": ["src/pc/virtual_file.c"],
     "archive_positions": ["src/pc/archive_positions.c"],
     "archive_backend": ["src/pc/archive_backend.c", "src/pc/archive_read.c"],
     "archive_lifecycle": ["src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c"],
-    "archive_pipeline": ["src/pc/virtual_file.c", "src/pc/archive_positions.c", "src/pc/archive_backend.c", "src/pc/archive_read.c", "src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c", "src/pc/archive_names.c", "src/pc/exe_helpers.c"],
+    "archive_pipeline": ["src/pc/archive_array_prefixes.c", "src/pc/virtual_file.c", "src/pc/archive_positions.c", "src/pc/archive_backend.c", "src/pc/archive_read.c", "src/pc/archive_lifecycle.c", "src/pc/archive_shutdown.c", "src/pc/archive_names.c", "src/pc/exe_helpers.c"],
     "archive_names": ["src/pc/archive_names.c", "src/pc/exe_helpers.c"],
     "token_release": ["src/eng1/cleanup_helpers_writers.c"],
     "action_registry": ["src/shared/action_registry.c"],
-    "action_registry_writers": ["src/shared/action_registry_writers.c"],
+    "action_registry_writers": ["src/eng1/action_group_writers.c"],
     "registry_allocation": ["src/shared/registry_allocation.c"],
-    "actor_factories": ["src/shared/actor_factories.c"],
+    "actor_factories": ["src/eng1/coordinate_factories.cpp"],
     "host_pool": ["src/pc/host_pool_repaired.c"],
     "actor_pool_reset_basic": ["src/shared/actor_pool_reset_repaired.c"],
     "actor_pool_reset": ["src/shared/actor_pool_reset_repaired.c"],
@@ -84,18 +85,23 @@ EXTRA_UNITS = {
     "archive_names": ["src/pc/exe_helpers.c"],
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
-    "host_frame_protocol": ["src/pc/host_frame_protocol.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c"],
-    "frame_configuration": ["src/shared/frame_configuration.c"],
+    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c"],
+    "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c"],
-    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c"],
+    "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c"],
     "frame_chain_pipeline": ["src/pc/frame_chain_write.c", "src/eng1/frame_chain_bridge.c"],
     "frame_chain_writer": ["src/pc/frame_chain_write.c"],
-    "engine_control": ["src/shared/engine_control.c"],
+    "engine_control": ["src/eng1/sound_od.c"],
+    "resource_destroy": ["src/title/r04d80.c"],
+    "resource_readiness": ["src/title/r04d80.c"],
     "callback_pipeline": ["src/eng1/dispatcher_bridges.c", "src/pc/host_callback_protocol.c"],
     "host_callback_protocol": ["src/pc/host_callback_protocol.c"],
     "engine_dispatch": ["src/shared/engine_dispatch.c"],
     "resource_pool_pipeline": [s for s in SUITES["resource_pool_pipeline"] if s.endswith(".c")],
-    "host_archive_pipeline": [s for s in SUITES["host_archive_pipeline"] if s.endswith(".c")],
+    "host_archive_pipeline": [s for s in SUITES["host_archive_pipeline"] if s.endswith(".c") and s != "src/pc/archive_array_prefixes.c"],
+    "host_file_service": ["src/pc/host_file_prepare.c", "src/pc/host_file_callbacks.c", "src/pc/host_file_open_close.c"],
+    "action_registry_writers": ["src/eng1/action_group_writers.c"],
+    "actor_factories": ["src/eng1/coordinate_factories.cpp"],
     "archive_pipeline": SUITES["archive_pipeline"],
 }
 
@@ -132,6 +138,124 @@ def notification_fixture(source, output, toolchain):
                            bytes=left['size'])
 
 
+def engine_control_fixture(source, output):
+    text = source.read_text(encoding='utf-8')
+    # Locate function definitions only at file scope. A regex over lines also sees
+    # nested `if` and `switch` statements as apparent function headers.
+    token_re = re.compile(r'(?m)^[ \t]*\#(?:[^\n]*\\\r?\n)*[^\n]*|//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_]\w*|0[xX][\da-fA-F]+[uUlL]*|\d+[uUlL]*|->|\S')
+    tokens = [(m.group(), m.start(), m.end()) for m in token_re.finditer(text)
+              if not m.group().startswith(('#', '//', '/*', '"', "'"))]
+    definitions = []
+    braces = 0
+    for i, (value, start, _) in enumerate(tokens):
+        if braces == 0 and re.fullmatch(r'[A-Za-z_]\w*', value) and i + 1 < len(tokens) and tokens[i + 1][0] == '(':
+            depth = 1
+            j = i + 2
+            while j < len(tokens) and depth:
+                depth += (tokens[j][0] == '(') - (tokens[j][0] == ')')
+                j += 1
+            k = j
+            while k < len(tokens) and tokens[k][0] not in ('{', ';', '=') and k < j + 8:
+                k += 1
+            if k < len(tokens) and tokens[k][0] == '{':
+                body_depth = 1
+                z = k + 1
+                while z < len(tokens) and body_depth:
+                    body_depth += (tokens[z][0] == '{') - (tokens[z][0] == '}')
+                    z += 1
+                if body_depth == 0:
+                    line_start = text.rfind('\n', 0, start) + 1
+                    definitions.append((value, line_start, tokens[z - 1][2]))
+        if value == '{':
+            braces += 1
+        elif value == '}':
+            braces = max(0, braces - 1)
+    if not any(symbol == 'game_state_60f9' for symbol, _, _ in definitions):
+        raise ValueError('canonical game_state_60f9 body was not found')
+    for symbol, start, end in reversed(definitions):
+        if symbol == 'game_state_60f9':
+            continue
+        removed = text[start:end]
+        text = text[:start] + ''.join('\n' if ch == '\n' else ' ' for ch in removed) + text[end:]
+    macros = '''
+#define title_0c2d0 host_cancel
+#define title_0c280 host_two_argument
+#define title_0c330 host_free_allocation
+#define dispatch_local_1f220 resource_cleanup
+#define demo_title_646c resource_helper_646c
+#define title_0c5c0 host_worker
+#define title_0c3d0 host_two_argument_update
+#define title_0c6e0 host_register_callback_a
+#define dispatch_engine_2cc40 host_register_callback_b
+#define title_0c6d0 host_reset_resource
+#define dispatch_engine_2cc30 host_clean
+#define fx_clear_all_8117 engine_init
+#define title_0c2f0 host_poll
+#define fx_update_666b resource_test
+#define title_0c480 host_busy_callback
+#define title_0c270 host_zero_argument
+#define g_frame_word_6ee84 g_control_threshold
+#define g_dispatch_callback_flag_71ec0 g_control_global_71ec0
+'''
+    anchor = '#include "../shared/vc5_compat.h"'
+    if anchor not in text:
+        raise ValueError('sound_od compatibility include moved')
+    include = '#include "' + (ROOT / 'src/shared/vc5_compat.h').as_posix() + '"'
+    text = text.replace(anchor, include + '\n' + macros, 1)
+    marker = '/* 0x60f9 */'
+    owner_view = '''extern unsigned char g_actor_resources[];
+#undef g_slots_5cef0
+#define g_slots_5cef0 ((SlotState *)((unsigned char *)g_actor_resources + 0x10))
+'''
+    if marker not in text:
+        raise ValueError('game_state_60f9 marker moved')
+    text = text.replace(marker, owner_view + '\n' + marker, 1)
+    projected = output / 'sound_od_engine_control.c'
+    projected.write_text(text, encoding='utf-8', newline='\n')
+    return projected
+
+
+def resource_destroy_fixture(source, output):
+    text = source.read_text(encoding='utf-8')
+    body = function_text(text, 'title_04f00')
+    body = re.sub(r'\btitle_04f00\b', 'resource_destroy', body)
+    slots = ROOT / 'src/title/title_slots.h'
+    projected = output / 'r04d80_resource_destroy.c'
+    projected.write_text(
+        '#include "' + slots.as_posix() + '"\n'
+        'void title_0c330(int a);\n\n' + body + '\n',
+        encoding='utf-8', newline='\n')
+    return projected
+
+
+def resource_readiness_fixture(source, output):
+    text = source.read_text(encoding='utf-8')
+    scan = function_text(text, 'title_04dd0')
+    ready = function_text(text, 'title_04d80')
+    scan = re.sub(r'\btitle_04dd0\b', 'resource_metadata_scan', scan)
+    ready = re.sub(r'\btitle_04d80\b', 'ensure_actor_resource_ready', ready)
+    ready = re.sub(r'\btitle_04dd0\b', 'resource_metadata_scan', ready)
+    ready = re.sub(r'\btitle_04b50\b', 'resource_reset', ready)
+    slots = '''typedef struct TitleRecord {
+    char *path_00;
+    unsigned short count_04;
+    unsigned short unknown_06;
+    void *unknown_08;
+    unsigned char *table_0c;
+    unsigned short state_10;
+    unsigned short state_12;
+} TitleRecord;
+extern TitleRecord g_26110[81];
+'''
+    engine = ROOT / 'src/title/title_engine.h'
+    projected = output / 'r04d80_resource_readiness.c'
+    projected.write_text(
+        '#include "' + engine.as_posix() + '"\n' + slots +
+        'void resource_reset(int resource_id);\n' + scan + '\n' + ready + '\n',
+        encoding='utf-8', newline='\n')
+    return projected
+
+
 def run(toolchain, suite="pilot"):
     identity = verify_toolchain(toolchain)
     parent = ROOT / "build/tests"
@@ -147,6 +271,33 @@ def run(toolchain, suite="pilot"):
     environment["LIB"] = str(toolchain / "lib")
     units = [ROOT / s for s in EXTRA_UNITS.get(suite, [])]
     projections = []
+    if suite == 'engine_control':
+        owner = ROOT / 'src/eng1/sound_od.c'
+        projected = engine_control_fixture(owner, output)
+        units[units.index(owner)] = projected
+        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
+                                source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()),
+                                function='game_state_60f9',
+                                projection='isolated selected provider with fixture collaborator aliases'))
+    if suite == 'resource_destroy':
+        owner = ROOT / 'src/title/r04d80.c'
+        projected = resource_destroy_fixture(owner, output)
+        units[units.index(owner)] = projected
+        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
+                                source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()),
+                                function='title_04f00',
+                                projection='canonical donor body selected as resource_destroy'))
+    if suite == 'resource_readiness':
+        owner = ROOT / 'src/title/r04d80.c'
+        projected = resource_readiness_fixture(owner, output)
+        units[units.index(owner)] = projected
+        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
+                                source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()),
+                                functions=['title_04d80', 'title_04dd0'],
+                                projection='canonical donor bodies selected as readiness providers'))
     if suite == 'host_frame_protocol':
         owner = ROOT / 'src/pc/host_setup.c'
         projected, proof = notification_fixture(owner, output, toolchain)
@@ -154,10 +305,12 @@ def run(toolchain, suite="pilot"):
         projections.append(proof)
     object_output = str(output) + os.sep if units else str(output / "semantics.obj")
     # This shared-text control experiment was diagnosed under /Od without /Gy.
-    flags = ["/Od"] if suite == "engine_control" else ["/O2", "/Gy"]
+    flags = ["/Od", "/Gy"] if suite == "engine_control" else ["/O2", "/Gy"]
     command = [str(toolchain / "bin/cl.exe"), "/nologo", *flags, "/ML",
                "/Fo" + object_output,
                "/Fe" + str(executable), str(source), *map(str, units), "/link", "/INCREMENTAL:NO"]
+    if suite == "engine_control":
+        command.append("/OPT:REF")
     compiled = subprocess.run(command, cwd=output, env=environment, capture_output=True,
                               text=True, timeout=60)
     (output / "compile.log").write_text(compiled.stdout + compiled.stderr)

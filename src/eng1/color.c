@@ -43,6 +43,7 @@ static eng1_u32 eng1_pack_rgb(int red, int green, int blue)
            ((eng1_u32)blue << 16);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng1/sprite_unit_03cd0.c. */
 void __cdecl eng1_color_fade_step_5d50(void)
 {
     int signed_step;
@@ -77,6 +78,7 @@ void __cdecl eng1_color_fade_step_5d50(void)
     title_0c960((eng1_u32)(eng1_u8)next_value);
 }
 
+/* Duplicate retained for proof; canonical provider: src/eng3/color_fade_targets.c. */
 void __cdecl eng1_frame_color_write_5e00(int unused_frame_word)
 {
     int red;
@@ -98,6 +100,7 @@ void __cdecl eng1_frame_color_write_5e00(int unused_frame_word)
     frame[0x1488 + 0x1b] = (eng1_u8)blue;
 }
 
+/* Duplicate retained for proof; canonical providers: src/eng1/sprite_unit_03cd0.c, src/eng3/color_fade_targets.c. */
 void __cdecl eng1_color_grid_update_5a60(int base_red,
                                          int base_green,
                                          int base_blue,

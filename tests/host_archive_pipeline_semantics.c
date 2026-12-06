@@ -3,7 +3,18 @@
 #include <stdio.h>
 #include <string.h>
 #include <setjmp.h>
-typedef struct ArchiveDirectoryEntry {unsigned long key,offset,length;} ArchiveDirectoryEntry;
+typedef struct ArchiveOwnerDirectoryEntry { unsigned long key, offset, length; } ArchiveOwnerDirectoryEntry;
+typedef struct ArchiveArrayFields {
+    ArchiveOwnerDirectoryEntry directory[1024];
+    int logical_positions[1024];
+} ArchiveArrayFields;
+typedef union ArchiveArrayState {
+    ArchiveArrayFields fields;
+    unsigned long dwords[4096];
+    unsigned char bytes[0x4000];
+} ArchiveArrayState;
+ArchiveArrayState g_archive_array_state_5177d0;
+typedef struct ArchiveDirectoryEntry { unsigned long key, offset, length; } ArchiveDirectoryEntry;
 ArchiveDirectoryEntry g_archive_directory[1024];
 int g_archive_logical_positions[1024];
 FILE *g_archive_stream;
@@ -40,8 +51,10 @@ static int checks,failures;
 void __cdecl archive_fatal(const char *message) {fatal_seen=message;longjmp(fatal_jump,1);}
 
 #include "../src/shared/resource_context.h"
+#include "../src/shared/engine_interface.h"
 ResourceCallbackContext context;
 ResourceCallbackContext *g_resource_context=&context;
+EngineInterface g_host_engine_interface;
 /* Test-only capacities; original complete backing declarations remain unknown. */
 char g_resource_filename[512];
 const char g_resource_filename_format[]="%s%s";
@@ -50,6 +63,8 @@ const char g_resource_async_open_failure_format[]="Unable to open %s (%d)\n";
 const char g_resource_sync_open_failure_format[]="Unable to open %s \n";
 const char g_resource_sync_loaded_format[]="- Loaded \n";
 const char g_resource_close_failure_format[]="- Failed \n";
+const char g_resource_close_success_format[]="- Closed \n";
+const char g_resource_opening_format[]="Opening %s";
 unsigned long g_resource_prepare_scalar;
 extern void host_file_prepare(void);
 extern unsigned long host_file_sync(const char*,const char*,void*,unsigned long);
@@ -75,6 +90,7 @@ int main(void) {
     FILE *created;
     unsigned char payload[4]={1,2,3,4},bytes[2048];
     int i;
+    g_host_engine_interface.context_004=&context;
     memset(g_archive_directory,0,sizeof(g_archive_directory));
     g_archive_directory[0].key=name_hash(archive_normalize_name("A"));
     g_archive_directory[0].offset=0x3000;g_archive_directory[0].length=4;
@@ -84,6 +100,8 @@ int main(void) {
     EXPECT(fclose(created)==0);
     if(setjmp(fatal_jump)){printf("unexpected fatal: %s\n",fatal_seen);return 3;}
     archive_initialize();
+    memcpy(g_archive_directory, g_archive_array_state_5177d0.fields.directory, sizeof(g_archive_directory));
+    memcpy(g_archive_logical_positions, g_archive_array_state_5177d0.fields.logical_positions, sizeof(g_archive_logical_positions));
     EXPECT(g_archive_directory_count==1);
     EXPECT(resource_file_length("","A")==4 && g_public_file_count==0);
     context.prepare_state_1b00=9;g_resource_prepare_scalar=8;
