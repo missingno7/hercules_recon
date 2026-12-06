@@ -7,6 +7,9 @@
    0x3540 = 0x4b70, 0x38d0 = 0x4f00). Globals are named by ENG1 RVA. The unit is C with <windows.h> first, as
    decided for the TITLE unit; the colour group may be a separate TU (its rows match here). */
 #include <windows.h>
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+#include "../shared/scene_notify.h"
+#endif
 #include "../title/title_engine.h"
 /* Records shared by the TITLE screen units (sequence screens and their helpers). */
 #ifndef TITLE_SCREEN_H
@@ -363,16 +366,28 @@ void eng1_03cd0(TitleObject *p)
         p->unknown_01f |= 2;
         if (g_engine_interface.context_004->unknown_040)
             return;
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 1, 1)
+#endif
         if (p->unknown_023 == 0)
             eng1_03f60(stream, p, count);
         else
             g_frame_callbacks_4d6f8[p->unknown_023](stream, p, count);
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 1, 0)
+#endif
     }
     if (flags & 8) {
         p->unknown_01f |= 2;
         if (g_engine_interface.context_004->unknown_040)
             return;
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 2, 1)
+#endif
         eng1_30790(stream, p, count);
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 2, 0)
+#endif
     }
 }
 

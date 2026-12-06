@@ -443,6 +443,9 @@ extern TitleTile *g_frame_global_73484;
 void eng1_03bd0(TitleObj *o);
 int title_194e0(char *obj, int *vec, int k);
 
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+#include "../shared/scene_notify.h"
+#endif
 void eng1_304f0(TitleObj *obj)
 {
     unsigned int flags;
@@ -483,6 +486,9 @@ void eng1_304f0(TitleObj *obj)
     }
     z = obj->rot_070.vz;
     ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->w_10];
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+    HERC_SCENE_GROUP(obj, span, flags, count, 0, acc, 1)
+#endif
     while (count--) {
         span++;
         if (span->flags_00e & 0x8000) {
@@ -519,11 +525,17 @@ void eng1_304f0(TitleObj *obj)
                     g_alternate_actor_pool->pos_000.y = span->pos_000.y + obj->pos_000.y;
                 }
                 g_alternate_actor_pool->w_046 = e[1];
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+                HERC_SCENE_GROUP(obj, span, flags, count, id, acc, 2)
+#endif
                 eng1_03bd0(g_alternate_actor_pool);
                 eng1_03cd0(g_alternate_actor_pool);
             }
         }
     }
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+    HERC_SCENE_GROUP(obj, span, flags, count, 0, acc, 0)
+#endif
 }
 
 typedef struct ActorResourceLinkRow {
@@ -678,7 +690,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        /* Native 0x30985 reads 0x72882 + row*12: the texture-page word. */
+        /* Original30985 reads cache row+2 (72882), as the initializer writes. */
         p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
@@ -799,7 +811,7 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        /* Native 0x30c49 reads the same texture-page word, then ORs blend. */
+        /* Original30C49 reads cache row+2 (72882), then ORs blend bits. */
         p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | blend;
         p->tex_004 = colour;
         title_0c820(p);
