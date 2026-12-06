@@ -1090,19 +1090,19 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 q=g_frame_owner_72860+i;
                 if(q->kind==1 && g_frame_owner_72860->y>=0x2d00000 && a->z<g_frame_owner_72860->z+0x80000 && a->x>=q->x-0x100000 && a->x<=q->x+0x100000) {
                     RemoveFxIdLinks_7f8e(0x1c7,0);
-                    /* Native 22a79..22a87 uses the player's animation cursor.
-                     * Cursor 8 reads 6fdec; cursor 22 (53f20 record {49,0})
-                     * reads loader-zero DWORD 6ff74, beyond the 224-byte owner.
-                     * Both addresses retain their original section-image bytes;
-                     * neither establishes another group record. See
-                     * evidence/gp7_cluster_cursor_2026_12_06.json. */
-                    /* Password7 idle cursor15 (53830 record {1,6}) reads
-                     * loader-zero gap6feb0; mixed cursor11 (53f20 {39,0})
-                     * reads the independent reset DWORD6fe40. Native22a87
-                     * reads the live adjacent DWORD in both cases. This
-                     * admits only these kind1/top reads, not extra groups.
-                     * See evidence/gp7i_cluster_reads_2026_12_06.json. */
-                    require_cluster_group_index(q->index-(q->index==8)-4*(q->index==11)-8*(q->index==15)-15*(q->index==22),0x22440UL,
+                    /* Native 22a79..22a87 indexes the eight-record group
+                     * table with the player's +0x32 WORD, which is the
+                     * animation cursor of interpreter 0x15d00, not a group
+                     * index: the original reads the live DWORD at
+                     * 0x6fd0c+28*cursor, beyond record 7 in the adjacent
+                     * independent data objects. The original can hold only
+                     * cursors -1..149 here (every player +0x32 writer and
+                     * the static walk of all 93 player program roots), so
+                     * every read lies in the original .data image at
+                     * 0x6fcf0..0x70d5b. That proven domain maps to record
+                     * 0 for the guard; any other value reports. See
+                     * evidence/own7_player_cursor_2026_12_06.json. */
+                    require_cluster_group_index(q->index*((unsigned long)(q->index+1)>150UL),0x22440UL,
                         &g_cluster_groups_6fd00->top);
                     RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q->index].top);
                     eng1_native_code_target_00266a0(p,3,0);

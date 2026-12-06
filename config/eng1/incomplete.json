@@ -40,12 +40,12 @@
       "source": "src/eng1/actor_handlers_mid.c",
       "function": "eng1_22440",
       "kind": "incomplete_data_read",
-      "condition": "Group accesses outside records0..7 remain guarded, except kind1/player top reads at cursors8(6fdec),11(6fe40),15(6feb0),22(6ff74).",
-      "original_context": "Native22a79..22a87 sign-extends the player animation cursor, then reads DWORD6fd0c+28*cursor. Cursor11 aliases the independent reset DWORD6fe40; cursor15 reads loader-zero gap6feb0. The group owner remains224 bytes/eight records.",
+      "condition": "Group accesses outside records0..7 remain guarded, except the kind1/player top read for the original-proven cursor domain -1..149 (DWORDs 6fcf0..70d58).",
+      "original_context": "Native22a79..22a87 sign-extends the player animation cursor (+0x32 of interpreter15d00), then reads DWORD6fd0c+28*cursor in the adjacent independent objects. All player cursor writers and the93 player program roots bound the cursor to -1..149. The group owner remains224 bytes/eight records.",
       "runtime_report": "Before this admission, P7 idle1735 ticks guarded cursor15 from53830 record{1,6}; mixed2138 guarded cursor11 from53f20 record{39,0}. Both source-runtime values were0.",
-      "evidence": "evidence/gp7i_cluster_reads_2026_12_06.json; evidence/gp7_cluster_cursor_2026_12_06.json; evidence/F1_round10_02_medusa_reset.json",
+      "evidence": "evidence/own7_player_cursor_2026_12_06.json; evidence/gp7i_cluster_reads_2026_12_06.json; evidence/gp7_cluster_cursor_2026_12_06.json; evidence/F1_round10_02_medusa_reset.json",
       "verification": "Six finite original/VC5/modern producer cases check15d00, provisional16790 and accepted17ba0; seven consumer cases include unmodified loader-zero image and nonzero live-memory controls. No measured upstream defect or added capacity.",
-      "read_policy": "playable_unproven_read: bottom/top/phase DWORD reads of an out-of-record group (stride 28, width 4); guards before group pointer stores (and reads of a just-stored pointer) pass no read field and stay strict; cursors 8/11/15/22 stay admitted by the reviewed source expression and are never unproven."
+      "read_policy": "playable_unproven_read: bottom/top/phase DWORD reads of an out-of-record group (stride 28, width 4); guards before group pointer stores (and reads of a just-stored pointer) pass no read field and stay strict; the kind1 top read for cursors -1..149 is admitted by the proven-domain source expression and is never unproven."
     },
     {
       "module": "ENG1.DLL",
