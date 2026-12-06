@@ -634,6 +634,9 @@ int eng1_native_dep_002d3f0(Actor *actor, int selector)
 }
 
 
+static short *eng1_2d440_bounds_row(long row);
+static unsigned short *eng1_2d440_classifier_row(unsigned long row);
+
 void eng1_native_dep_002d440(Actor *actor)
 {
     ControlRecord *record;
@@ -666,8 +669,8 @@ void eng1_native_dep_002d440(Actor *actor)
                 return;
             }
             if ((actor->unknown_01f & 3) == 1) {
-                long lo = ((long)g_resource_group_state_70e4c.bounds_by_row[actor->z >> 24][0] << 22) - 0x400000;
-                long hi = (long)(g_resource_group_state_70e4c.bounds_by_row[actor->z >> 24][1] + 1) << 22;
+                long lo = ((long)eng1_2d440_bounds_row(actor->z >> 24)[0] << 22) - 0x400000;
+                long hi = (long)(eng1_2d440_bounds_row(actor->z >> 24)[1] + 1) << 22;
                 if (x > lo && actor->x < lo)
                     actor->x = lo;
                 if (x < hi && actor->x > hi)
@@ -697,7 +700,7 @@ void eng1_native_dep_002d440(Actor *actor)
         return;
     case 5:
         if (actor->unknown_02a == 0 || actor->unknown_02a == 11) {
-            if (g_eng1_classifier_rows_65678[g_eng1_control_70ef2][2] < 8) {
+            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[2] < 8) {
                 if (g_eng1_control_70f0a != 0) {
                     select_frame(actor, 0x22);
                     g_eng1_control_70f0a = 0;
@@ -705,7 +708,7 @@ void eng1_native_dep_002d440(Actor *actor)
                 }
                 return;
             }
-            if (g_eng1_classifier_rows_65678[g_eng1_control_70ef2][5] == 0) {
+            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[5] == 0) {
                 select_frame(actor, 0x22);
                 actor->direction_x = 0;
                 g_eng1_control_70f0a = 0;
@@ -726,7 +729,7 @@ void eng1_native_dep_002d440(Actor *actor)
         return;
     case 6:
         if (actor->unknown_02a == 0 || actor->unknown_02a == 11) {
-            if (g_eng1_classifier_rows_65678[g_eng1_control_70ef2][2] < 8) {
+            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[2] < 8) {
                 if (g_eng1_control_70f0a != 0) {
                     select_frame(actor, 0x31);
                     g_eng1_control_70f0a = 0;
@@ -734,7 +737,7 @@ void eng1_native_dep_002d440(Actor *actor)
                 }
                 return;
             }
-            if (g_eng1_classifier_rows_65678[g_eng1_control_70ef2][5] == 0) {
+            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[5] == 0) {
                 select_frame(actor, 0x31);
                 actor->direction_x = 0;
                 g_eng1_control_70f0a = 0;
@@ -784,8 +787,8 @@ void eng1_native_dep_002d440(Actor *actor)
         root = *g_collision_context;
         diff = actor->x - root;
         if ((actor->unknown_01f & 3) == 1) {
-            long lo = (long)(g_resource_group_state_70e4c.bounds_by_row[actor->z >> 24][0] - 2) << 22;
-            long hi = (long)(g_resource_group_state_70e4c.bounds_by_row[actor->z >> 24][1] + 2) << 22;
+            long lo = (long)(eng1_2d440_bounds_row(actor->z >> 24)[0] - 2) << 22;
+            long hi = (long)(eng1_2d440_bounds_row(actor->z >> 24)[1] + 2) << 22;
             if (root > lo && actor->x < lo)
                 actor->x = lo;
             if (root < hi && actor->x > hi)
@@ -1241,4 +1244,34 @@ int dispatch_local_2df20(MeshVisit *visit, int layer)
     }
     g_frame_global_73484 = packet;
     return 0;
+}
+
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
+ * declared here so the unit's include closure is unchanged. */
+extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
+    unsigned long,const void *,long,unsigned long,unsigned long,const char *);
+
+/* Native 0x2d440 indexes both tables without a range check. The signed z
+ * class (actor z >> 24) selects a three-WORD bounds row at 0x70e6c, the
+ * bounds_by_row member at +0x20 of the 128-byte 0x70e4c owner; 0x2d440 reads
+ * WORDs 0 and 1. Rows -5..15 lie inside that owner (classes -5..-1 alias its
+ * earlier cumulative WORDs, as the former 0x2d440 guard recorded). */
+static short *eng1_2d440_bounds_row(long row)
+{
+    if (row < -5 || row >= 16)
+        eng1_unproven_read(0x70e6cUL, 0x2d440UL, 0x70e4cUL,
+            g_resource_group_state_70e4c.bounds_by_row, row, 6UL, 4UL,
+            "2d440 z-class bounds row outside the 128-byte 0x70e4c owner");
+    return g_resource_group_state_70e4c.bounds_by_row[row];
+}
+
+/* 0x70ef2 selects a six-WORD classifier row (18 measured rows at 0x65678);
+ * 0x2d440 reads WORDs 2 and 5, the eight bytes at 0x6567c + 12 * row. */
+static unsigned short *eng1_2d440_classifier_row(unsigned long row)
+{
+    if (row >= 18)
+        eng1_unproven_read(0x6567cUL, 0x2d440UL, 0x65678UL,
+            &g_eng1_classifier_rows_65678[0][2], (long)row, 12UL, 8UL,
+            "2d440 classifier row outside the 18 measured rows at 0x65678");
+    return g_eng1_classifier_rows_65678[row];
 }

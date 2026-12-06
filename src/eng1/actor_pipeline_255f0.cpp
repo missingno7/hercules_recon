@@ -302,6 +302,8 @@ void dispatch_local_25d00(void)
     }
 }
 
+static void eng1_26040_group(int group, int store);
+
 void eng1_call_26040(void)
 {
     int count_2019 = 0, count_2018 = 0;
@@ -317,6 +319,7 @@ void eng1_call_26040(void)
     if (!g_pipeline_word_713ae) {
         g_pipeline_word_713ae = g_root_count_70ed0;
         for (group = 0; group < g_pipeline_word_713ae; group++) {
+            eng1_26040_group(group, 1);
             block = g_root_group_rows_70d5c[group];
             g_kind_info[group].owner = 0;
             g_kind_info[group].count = *(unsigned short *)(block + 8);
@@ -352,6 +355,7 @@ void eng1_call_26040(void)
         return;
     }
     for (group = 0; group < g_pipeline_word_713ae; group++) {
+        eng1_26040_group(group, 0);
         if (!g_kind_info[group].owner)
             continue;
         record = (ForestRecord *)(g_kind_info[group].owner + 20);
@@ -525,5 +529,26 @@ void attach_entries(Actor *p, Entry *entries)
     for (e = entries; e->tag != 0xffff; e++)
         count++;
     p->entry_count = count;
+}
+
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
+ * declared here so the unit's include closure is unchanged. */
+extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
+    unsigned long,const void *,long,unsigned long,unsigned long,const char *);
+
+/* Native 0x26040 walks root groups 0..count-1 without a range check: kind-info
+ * rows (8 bytes, one measured row at 0x6fee8) and root-group pointers (the
+ * complete 0x70d5c..0x70ed8 allocation, 95 DWORDs). The cold pass stores the
+ * kind-info row, so a row beyond the measured one always stops. */
+static void eng1_26040_group(int group, int store)
+{
+    if (group >= 1)
+        eng1_unproven_read(0x6fee8UL, 0x26040UL, 0x6fee8UL,
+            store ? (const void *)0 : (const void *)g_kind_info, group, 8UL, 8UL,
+            "26040 root group beyond the one measured kind-info row at 0x6fee8");
+    if (group >= 95)
+        eng1_unproven_read(0x70d5cUL, 0x26040UL, 0x70d5cUL,
+            g_root_group_rows_70d5c, group, 4UL, 4UL,
+            "26040 root group pointer beyond the 0x70d5c..0x70ed8 allocation");
 }
 }

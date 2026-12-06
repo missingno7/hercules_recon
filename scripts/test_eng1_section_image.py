@@ -114,12 +114,23 @@ class SectionImageTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(checks[0]['size'], 4)
 
-    def test_guard_projection_keeps_legacy_fallback(self):
-        text = 'void eng1_guard_initial_read(const void *base, unsigned long index, unsigned long stride, unsigned long width, const char *site)\n{\n    fail_prefix();\n}\n'
+    def test_guard_projection_routes_prefix_failures_through_read_policy(self):
+        text = ('void eng1_guard_initial_read(const void *base, unsigned long index, unsigned long stride, '
+                'unsigned long width, const char *site)\n{\n    if (outside_prefix())\n'
+                '        eng1_incomplete_behavior(0x4fec0UL, site);\n}\n')
         projected = project_guards(text, 'src/eng1/initial_read_guards.c', self.directory/'section_image.h')
-        self.assertIn('if (eng1_section_readable(base, index, stride, width)) return;', projected)
-        self.assertIn('fail_prefix();', projected)
+        # The measured-prefix check still decides; it no longer short-circuits
+        # on image coverage, and its failure reaches the shared read policy.
+        self.assertNotIn('eng1_section_readable', projected)
+        self.assertIn('eng1_image_guard_access(base, (long long)index, stride, width, site);', projected)
+        self.assertIn('if (outside_prefix())\n        eng1_image_guard_failure(0x4fec0UL, site);', projected)
+        self.assertIn('#include "read_policy.h"', projected)
+        self.assertIn('eng1_unproven_read(object_rva, eng1_image_guard_caller, object_rva', projected)
+        self.assertNotIn('eng1_incomplete_behavior(', projected)
         self.assertEqual(project_guards(text, 'src/eng1/actor_control_tail.c', self.directory/'x.h'), text)
+        with self.assertRaises(ValueError):
+            project_guards(text.replace('eng1_incomplete_behavior', 'other'), 'src/eng1/initial_read_guards.c',
+                           self.directory/'section_image.h')
 
     def test_relocated_initializer_checks_exact_target_and_cells(self):
         image = SyntheticImage()

@@ -21,20 +21,78 @@ from pe import PE
 ORACLE_SHA256 = '01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757'
 ORACLE_HASHES = {'eng1': ORACLE_SHA256,
     'eng3': 'aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7'}
+# Generic measured-prefix read guards and the access each one checks:
+# base, index (as declared: signed or unsigned), stride, width, call-site name.
 IMAGE_GUARDS = {
     'src/eng1/read_guard.c': {
-        'eng1_guard_program_read': 'program, index, stride, width',
-        'eng1_guard_frame_slot': 'frames, index, sizeof(void *), sizeof(void *)'},
-    'src/eng1/initial_read_guards.c': {'eng1_guard_initial_read': 'base, index, stride, width'},
-    'src/eng1/spatial_read_guard.c': {'eng1_guard_spatial_read': 'base, index, stride, width'},
+        'eng1_guard_program_read': 'program, (long long)index, stride, width, site',
+        'eng1_guard_frame_slot': 'frames, (long long)index, sizeof(void *), sizeof(void *), site'},
+    'src/eng1/initial_read_guards.c': {'eng1_guard_initial_read': 'base, (long long)index, stride, width, site'},
+    'src/eng1/spatial_read_guard.c': {'eng1_guard_spatial_read': 'base, (long long)index, stride, width, site'},
     'src/eng1/worklist_read_guards.c': {
-        'eng1_guard_worklist_table_read': 'base, index, stride, width',
-        'eng1_guard_worklist_group_owner': 'eng1_section_image_begin + 0x6fee8UL, group_index, 8UL, 8UL'},
+        'eng1_guard_worklist_table_read': 'base, (long long)index, stride, width, site',
+        'eng1_guard_worklist_group_owner':
+            'eng1_section_image_begin + 0x6fee8UL, (long long)group_index, 8UL, 8UL, (const char *)0'},
 }
+
+# Port-only prelude of a projected guard unit. The measured-prefix check keeps
+# deciding; only its failure goes through the shared read policy
+# (src/eng1/read_policy.h): strict fails exactly as the guard did, playable
+# admits a read whose whole byte range lies in the section image and records
+# it as unproven. The original caller RVA comes from the call-site name
+# ("0x<hex>" anywhere, or a leading "<hex>/"); unnamed sites record caller 0.
+GUARD_PRELUDE = r'''#include "read_policy.h"
+static const void *eng1_image_guard_base;
+static long eng1_image_guard_index;
+static unsigned long eng1_image_guard_stride, eng1_image_guard_width;
+static unsigned long eng1_image_guard_caller;
+
+static unsigned long eng1_image_guard_site_rva(const char *site)
+{
+    const char *p = site;
+    unsigned long value = 0;
+    int digits = 0, prefixed = 0;
+    if (!site)
+        return 0;
+    for (; *p; ++p)
+        if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) {
+            p += 2;
+            prefixed = 1;
+            break;
+        }
+    if (!prefixed)
+        p = site;
+    for (; digits < 8; ++p, ++digits) {
+        if (*p >= '0' && *p <= '9') value = value * 16 + (unsigned long)(*p - '0');
+        else if (*p >= 'a' && *p <= 'f') value = value * 16 + (unsigned long)(*p - 'a' + 10);
+        else if (*p >= 'A' && *p <= 'F') value = value * 16 + (unsigned long)(*p - 'A' + 10);
+        else break;
+    }
+    return digits && (prefixed || *p == '/') ? value : 0;
+}
+
+static void eng1_image_guard_access(const void *base, long long index, unsigned long stride,
+                                    unsigned long width, const char *site)
+{
+    /* An index outside the signed 32-bit domain is address overflow: a null
+     * base makes eng1_unproven_read fail in every mode. */
+    eng1_image_guard_base = index < -2147483647LL - 1 || index > 2147483647LL ? 0 : base;
+    eng1_image_guard_index = (long)index;
+    eng1_image_guard_stride = stride;
+    eng1_image_guard_width = width;
+    eng1_image_guard_caller = eng1_image_guard_site_rva(site);
+}
+
+static void eng1_image_guard_failure(unsigned long object_rva, const char *reason)
+{
+    eng1_unproven_read(object_rva, eng1_image_guard_caller, object_rva, eng1_image_guard_base,
+                       eng1_image_guard_index, eng1_image_guard_stride, eng1_image_guard_width, reason);
+}
+'''
 
 
 def project_guards(text, source, header):
-    """Relax only byte/extent preflights, and only for covered image reads."""
+    """Route generic measured-prefix read failures through the read policy."""
     from refinery_forms import function_text, replace_function
     functions = IMAGE_GUARDS.get(source, {})
     if not functions:
@@ -42,9 +100,14 @@ def project_guards(text, source, header):
     for name, arguments in functions.items():
         body = function_text(text, name)
         at = body.index('{')+1
-        body = body[:at] + f'\n    if (eng1_section_readable({arguments})) return;\n' + body[at:]
+        body = body[:at] + f'\n    eng1_image_guard_access({arguments});\n' + body[at:]
         text = replace_function(text, name, body)
-    return '#include "'+header.as_posix()+'"\n' + text
+    # Every failure in these units is reached only from a guard above, after
+    # its access was registered; declarations live in incomplete.h.
+    if text.count('eng1_incomplete_behavior(') == 0:
+        raise ValueError(f'{source}: no measured-prefix failure to project')
+    text = text.replace('eng1_incomplete_behavior(', 'eng1_image_guard_failure(')
+    return '#include "'+header.as_posix()+'"\n' + GUARD_PRELUDE + text
 
 
 def sha(data):

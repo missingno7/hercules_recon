@@ -71,6 +71,17 @@ void __cdecl eng1_incomplete_behavior(unsigned long rva, const char *reason)
     longjmp(incomplete_boundary, 1);
 }
 
+/* Strict read policy (no registered host policy), as src/eng1/incomplete.c. */
+void __cdecl eng1_unproven_read(unsigned long guard_rva, unsigned long caller_rva,
+                                unsigned long object_rva, const void *base,
+                                long index, unsigned long stride,
+                                unsigned long width, const char *reason)
+{
+    (void)caller_rva; (void)object_rva; (void)base; (void)index;
+    (void)stride; (void)width;
+    eng1_incomplete_behavior(guard_rva, reason);
+}
+
 unsigned long __cdecl eng1_native_code_target_0015d00(void)
 {
     ++resource_calls;

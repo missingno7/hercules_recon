@@ -9,7 +9,7 @@
       "condition": "Script58d50 phase outside0..8, beyond observed negative sentinel.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic exception; no fabricatedsuccess.",
       "evidence": "evidence/eng1_token_startup.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/actor_continuation.c tick_scripted_actor (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. A phase past the negative sentinel needs another writer of the phase; not proven either way."
     },
     {
       "module": "ENG1.DLL",
@@ -55,7 +55,7 @@
       "condition": "Actor group index>=1 accesses unproved inline kind-info rows.",
       "evidence": "evidence/eng1_shared_aliases.json",
       "reporting": "eng1_incomplete_behavior(0x6fee8,reason) before access.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/level_actors_0c730.c eng1_native_code_target_00f4f0 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Group index >= 1 reads kind-info rows past the one measured row."
     },
     {
       "module": "ENG1.DLL",
@@ -67,7 +67,7 @@
       "original_context": "Native26093 group records begin6fee8 stride8; native2608e/261c7 root pointers begin70d5c stride4. Seven shipped archive MAPs each produce one group; general capacity unknown.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before unproved kind-info/root-group read; no fabricated rows.",
       "evidence": "evidence/eng1_forest_actor_init.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): canonical provider src/eng1/actor_pipeline_255f0.cpp eng1_call_26040 (RECONSTRUCTED) calls eng1_26040_group: root group >= 1 reads the 0x6fee8 kind-info row (stride 8, width 8) in the warm pass and always stops before the cold-pass kind-info store (null base); group >= 95 also leaves the 0x70d5c..0x70ed8 root-pointer allocation. Caller 0x26040."
     },
     {
       "module": "ENG1.DLL",
@@ -79,7 +79,7 @@
       "original_context": "Native26481..264bc reads6fee8+category*8 owner and6feec+category*8 count. Only index0 owner/count measured; negative category maps655xx.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before unproved kind-info/root-group read; no fabricated rows.",
       "evidence": "evidence/eng1_forest_actor_init.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/actor_pipeline_255f0.cpp eng1_call_26480 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Category 0x70cfe >= 1 reads kind-info rows past the one measured row."
     },
     {
       "module": "ENG1.DLL",
@@ -92,7 +92,7 @@
       "reporting": "eng1_incomplete_behavior before unsupportedtable read, cacheWORD write and2c60call; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_cold_frame_commands.json",
       "verification": "Lastmeasuredrow191 draw and firstunsupportedrow192 fail verified; no native extent beyond prefix claim.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): canonical provider src/eng1/status_panel_32b10.c dispatch_local_32bd0 (RECONSTRUCTED) reads coordinate pairs through eng1_32bd0_coordinate_row: panel WORD >= 192 is an unproven read at 0x5dd80 + 2 * row (width 2). Caller 0x32bd0. The cache store before the read is unchanged native order."
     },
     {
       "module": "ENG1.DLL",
@@ -105,7 +105,7 @@
       "reporting": "eng1_incomplete_behavior before unsupported read or dispatch; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_dialog_frame.json",
       "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/level_frame_01e50.c dispatch_local_2450 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. script >= 15 reads past the measured pointer table at 0x4d720; the selected pointer is then dereferenced."
     },
     {
       "module": "ENG1.DLL",
@@ -118,7 +118,7 @@
       "reporting": "eng1_incomplete_behavior before unsupported read or dispatch; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_dialog_frame.json",
       "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/level_frame_01e50.c dispatch_local_2450 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The NUL scan reads through the selected script pointer."
     },
     {
       "module": "ENG1.DLL",
@@ -131,7 +131,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
       "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/u02b70.c (ENG1 projection eng1_target_04ca0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Decode/queue/link capacities are native array walks without checks."
     },
     {
       "module": "ENG1.DLL",
@@ -144,7 +144,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
       "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/u02b70.c (ENG1 projection eng1_target_04ca0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Decode/queue/link capacities are native array walks without checks."
     },
     {
       "module": "ENG1.DLL",
@@ -157,7 +157,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
       "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/u02b70.c (ENG1 projection eng1_target_04ca0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Decode/queue/link capacities are native array walks without checks."
     },
     {
       "module": "ENG1.DLL",
@@ -170,7 +170,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
       "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/u02b70.c (ENG1 projection eng1_target_04ca0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Decode/queue/link capacities are native array walks without checks."
     },
     {
       "module": "ENG1.DLL",
@@ -183,7 +183,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success return.",
       "evidence": "evidence/eng1_simulation_helpers.json",
       "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/pickup_lift_unit_12620.c dispatch_local_12790 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Reads 0x53800[i] and g_actor_resources[id] unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -196,7 +196,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success return.",
       "evidence": "evidence/eng1_simulation_helpers.json",
       "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/pickup_lift_unit_12620.c dispatch_local_12790 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Reads 0x53800[i] and g_actor_resources[id] unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -209,7 +209,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success result.",
       "evidence": "evidence/eng1_setup_source.json",
       "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): canonical provider src/eng1/setup_source.c dispatch_local_15090 (RECONSTRUCTED) selects the descriptor through eng1_15090_descriptor: signed level outside 0..11 is an unproven read of the root pointer cell 0x5a69c + 24 * level (width 4); a null root always stops; a signed subindex outside the measured child rows of that level (2,8,0,10,2,8,2,2,0,12,0,1) is an unproven read of 5 bytes at root + 24 * subindex (object = the root cell). Caller 0x15090."
     },
     {
       "module": "ENG1.DLL",
@@ -222,7 +222,7 @@
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success result.",
       "evidence": "evidence/eng1_setup_source.json",
       "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): superseded nine-row prefix: evidence/u2_round2_data_2026_12_01.json extends the 0x55278 owner to 12 four-byte rows; canonical dispatch_local_15090 reads the category through eng1_15090_category: signed level outside 0..11 is an unproven read (width 1). Caller 0x15090."
     },
     {
       "module": "ENG1.DLL",
@@ -273,7 +273,7 @@
       "condition": "Attempt to read worklist slot120 or later. Larger counts can return from earlier owned hits.",
       "reporting": "eng1_incomplete_behavior before the first unsupported read; no logicalcapacityclaim.",
       "evidence": "evidence/eng1_query_2a170.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/actor_unit_282e0.cpp dispatch_local_2a170 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Worklist count at 0x71b20 bounds the walk; slot 120 and later are read without a check."
     },
     {
       "module": "ENG1.DLL",
@@ -284,7 +284,7 @@
       "condition": "Nonpositive signed group count",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -295,7 +295,7 @@
       "condition": "Selected layer exceeds measured16-pointer prefix or null row pointer",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -306,7 +306,7 @@
       "condition": "Nonpositive signed row stride after unsigned extent gate",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -317,7 +317,7 @@
       "condition": "Nonzero cell tag with null header pointer",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -328,7 +328,7 @@
       "condition": "First coefficient index>13; diagnostic reports exact requested RVA",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -339,7 +339,7 @@
       "condition": "Fourth coefficient index>12; diagnostic reports exact requested RVA",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
       "evidence": "evidence/eng1_grid_query_20d30.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded canonical body: the active provider of 0x20d30 is src/eng1/actor_handlers_mid.c grid_query_20d30 (config/eng1/sources.json function, reconstructed); it reads 0x70e0c/0x70dcc by the clamped layer, the row pointer, the 0x70d40 header and coefficient rows ix/iy/iz (up to 15/15/255) without checks, as native. Owned by another lane in this wave; proposal: route the layer >= 16 and coefficient reads through eng1_unproven_read as in 0x20b50/0x20990 (lane guard1) and keep the null row/header pointers and the signed count/width domains strict."
     },
     {
       "module": "ENG1.DLL",
@@ -350,7 +350,7 @@
       "condition": "Resource id>=81",
       "reporting": "Central fatal diagnostic before unsupported read.",
       "evidence": "evidence/eng1_extent_producer_30e40.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/render_unit_30010.cpp extent_producer_30e40 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Resource id and mode are used as native indices."
     },
     {
       "module": "ENG1.DLL",
@@ -361,7 +361,7 @@
       "condition": "Null profile-root pointer",
       "reporting": "Central fatal diagnostic before unsupported read.",
       "evidence": "evidence/eng1_extent_producer_30e40.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/render_unit_30010.cpp profile_extent_31ec0 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. A null profile root faults as native (unresolved pointer); a negative mode reads the preceding record."
     },
     {
       "module": "ENG1.DLL",
@@ -372,7 +372,7 @@
       "condition": "Negative mode would select unverified preceding record",
       "reporting": "Central fatal diagnostic before unsupported read.",
       "evidence": "evidence/eng1_extent_producer_30e40.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/render_unit_30010.cpp profile_extent_31ec0 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. A null profile root faults as native (unresolved pointer); a negative mode reads the preceding record."
     },
     {
       "module": "ENG1.DLL",
@@ -383,7 +383,7 @@
       "condition": "Negative mode would select unverified preceding record",
       "reporting": "Central fatal diagnostic before unsupported read.",
       "evidence": "evidence/eng1_extent_producer_30e40.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/render_unit_30010.cpp extent_producer_30e40 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Resource id and mode are used as native indices."
     },
     {
       "module": "ENG1.DLL",
@@ -449,7 +449,7 @@
       "condition": "Unregisterednormalactionpointer or low12 index beyondmeasured12Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
       "evidence": "evidence/eng1_spawn_services.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/r17ad0.c (ENG1 projection spawn_at_group_300c0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The low-12-bit kind indexes the configuration action table and the selected callback is called."
     },
     {
       "module": "ENG1.DLL",
@@ -460,7 +460,7 @@
       "condition": "Unregisteredmiddleactionpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
       "evidence": "evidence/eng1_spawn_services.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/r17ad0.c (ENG1 projection spawn_at_group_300c0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The low-12-bit kind indexes the configuration action table and the selected callback is called."
     },
     {
       "module": "ENG1.DLL",
@@ -471,7 +471,7 @@
       "condition": "Unregisteredalternateactionpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
       "evidence": "evidence/eng1_spawn_services.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/title/r17ad0.c (ENG1 projection spawn_at_group_300c0 of the shared TITLE row; CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The low-12-bit kind indexes the configuration action table and the selected callback is called."
     },
     {
       "module": "ENG1.DLL",
@@ -482,7 +482,7 @@
       "condition": "Unregisteredmiddleassetpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
       "evidence": "evidence/eng1_spawn_services.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/middle_actor_factory.cpp spawn_middle_277e0 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. middle_descriptors[a4 & 0xfff] is read unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -492,7 +492,7 @@
       "condition": "200b frame-group index outside the single measured kind-info row, null owner, or relative WORD read outside the 448-byte 53620 owner.",
       "evidence": "evidence/eng1_startup_actor_callback_12c00.json",
       "reporting": "Explicit incomplete diagnostic reports original 12c00 before unsupported read; no invented result.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/pickup_lift_unit_12620.c eng1_native_code_target_012c00 (CODEGEN_SIMILAR) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. Kind 0x200b reads g_kind_info[profile].owner + record_offset + 0xc unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -502,7 +502,7 @@
       "condition": "Classifier scan exceeds measured 18 rows because no sentinel or larger positive key was encountered.",
       "evidence": "evidence/eng1_actor_position_classifier_41fd0.json",
       "reporting": "Reports original data identity and aborts; no invented classifier result or pointee.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/actor_handlers_high.c eng1_native_code_target_0041fd0 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The scan stops only at a 0xffff key or a larger positive key."
     },
     {
       "module": "ENG1.DLL",
@@ -512,7 +512,7 @@
       "condition": "Actor-control collision pointer is null before required first-DWORD read.",
       "evidence": "evidence/eng1_actor_control_update_2cd30.json",
       "reporting": "Reports original data identity and aborts; no invented classifier result or pointee.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "strict: null collision pointer (unresolved pointer), not an out-of-object read. The canonical provider src/eng1/control_unit_2c030.c eng1_native_code_target_02cd30 (RECONSTRUCTED) dereferences 0x7217c unchecked as native, so a null pointer faults (reported by the diagnostic host) in every mode."
     },
     {
       "module": "ENG1.DLL",
@@ -522,7 +522,7 @@
       "condition": "Transition-row index outside 18 measured classifier rows, or arithmetic over/underflow.",
       "evidence": "evidence/eng1_actor_control_tail.json",
       "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): canonical provider src/eng1/control_unit_2c030.c eng1_native_dep_002d440 (RECONSTRUCTED) reads classifier WORDs 2 and 5 through eng1_2d440_classifier_row: 0x70ef2 >= 18 is an unproven read of 8 bytes at 0x6567c + 12 * row (object 0x65678). Caller 0x2d440."
     },
     {
       "module": "ENG1.DLL",
@@ -532,7 +532,7 @@
       "condition": "Signed z-class bounds interval exceeds existing 128-byte group owner; native has no such capacity clamp.",
       "evidence": "evidence/eng1_actor_control_tail.json",
       "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "playable_unproven_read (lane rec2): canonical provider src/eng1/control_unit_2c030.c eng1_native_dep_002d440 (RECONSTRUCTED) reads bounds WORDs 0 and 1 through eng1_2d440_bounds_row: a signed z class outside -5..15 (the 128-byte 0x70e4c owner) is an unproven read of 4 bytes at 0x70e6c + 6 * row. Caller 0x2d440."
     },
     {
       "module": "ENG1.DLL",
@@ -542,7 +542,7 @@
       "condition": "41000 category>=18 exceeds existing measured classifier owner.",
       "evidence": "evidence/eng1_classifier_child_41000.json",
       "reporting": "Reports native owner and stops before unsupported read.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/classifier_child_41000.c eng1_native_code_target_0041000 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. The category argument indexes 0x65678 rows unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -552,7 +552,7 @@
       "condition": "3ca80 category>=18 exceeds measured classifier row owner.",
       "evidence": "evidence/eng1_forest_actor_callback_3ca80.json",
       "reporting": "Native dependency identity reported; terminates before unsupported dereference.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/player_scene_3a040.c eng1_3ca80 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. counter_021 from 0x41fd0 (0..17 or 0xff) indexes 0x65678 rows unchecked."
     },
     {
       "module": "ENG1.DLL",
@@ -562,7 +562,7 @@
       "condition": "Source list producer success without group, or null child before live count.",
       "evidence": "evidence/eng1_forest_actor_callback_3ca80.json",
       "reporting": "Native dependency identity reported; terminates before unsupported dereference.",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/eng1/player_scene_3a040.c eng1_3ca80 (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. A null group or child faults as native (unresolved pointer); not an out-of-object read."
     },
     {
       "module": "ENG1.DLL",
@@ -1312,7 +1312,7 @@
       "original_context": "Native reads owner from g_kind_info[profile], adds record_offset, then accesses WORD +0x0c; it has no native range check. The 27410 remove_actor call remains unconditional after supported updates/skip paths.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before any unowned owner-row read; no guessed rows.",
       "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/shared/remove_actor.c remove_actor_preserving_resource (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. profile >= 1 reads kind-info rows past the one measured row; the sidecar update is a store through that pointer."
     },
     {
       "module": "ENG1.DLL",
@@ -1324,7 +1324,7 @@
       "original_context": "Native reads owner from g_kind_info[profile], adds record_offset, then accesses WORD +0x0c; it has no native range check.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before any unowned owner-row read; no guessed rows.",
       "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json",
-      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
+      "read_policy": "unguarded accepted body: the canonical provider src/shared/remove_actor.c mark_actor_resource_for_release (FUNCTION_MATCH_RELOCATED) performs this read exactly as native, without a range check; with the section image it reads original storage at the original RVA but is not recorded and does not stop in strict mode. An in-body guard would change the accepted VC5 contribution; the former guarded body is not linked. profile >= 1 reads kind-info rows past the one measured row; the sidecar update is a store through that pointer."
     },
     {
       "module": "ENG1.DLL",
@@ -1412,7 +1412,7 @@
   ],
   "diagnostic_read_policy": {
     "ruling": "Owner ruling 2026-12-06: strict verification keeps every per-value guard; the playable diagnostic host (HERCULES_ENG1_READ_POLICY=playable, game-smoke default) may admit an out-of-object READ only when the complete byte range lies in valid original section-image storage and the address arithmetic does not overflow.",
-    "helper": "src/eng1/read_policy.h, src/eng1/incomplete.c (eng1_unproven_read, eng1_reviewed_read); intervals from the generated section image (scripts/eng1_section_image.py section_traps.c) registered by port/instrumentation/eng1_diag_traps.c.",
+    "helper": "src/eng1/read_policy.h, src/eng1/incomplete.c (eng1_unproven_read); the generic measured-prefix guards (read_guard.c, initial/spatial/worklist read guards) reach it through the section-image projection (scripts/eng1_section_image.py IMAGE_GUARDS); intervals from the generated section image (section_traps.c) registered by port/instrumentation/eng1_diag_traps.c.",
     "records": "Each distinct access (caller RVA, object RVA, index, effective RVA, width) is printed once with its first tick; counts are summed by port/instrumentation/capture_eng1_init.py. Reviewed reads are a separate class.",
     "never_permitted": "out-of-object writes, unresolved or null pointers, indirect calls through unproven cells, address overflow, reads outside the image intervals, missing functions.",
     "evidence": "A permitted read is not evidence of correctness; routes with unproven reads are reported as ran with unproven reads."

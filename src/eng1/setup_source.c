@@ -108,13 +108,15 @@ void __cdecl dispatch_local_16790(void)
     ((PlayerActor *)g_normal_actor_pool)->facing_z = 0xff;
 }
 
+static void *eng1_15090_descriptor(int level, int subindex);
+static unsigned char *eng1_15090_category(int level);
+
 void __cdecl dispatch_local_15090(void)
 {
     ResourceCallbackContext *context;
     eng1_setup_u8 *actor_at_entry;
     eng1_setup_u8 *actor;
     Eng1SetupDescriptorFields24 *descriptor;
-    void *descriptor_root;
     unsigned long flags;
     int level;
     int subindex;
@@ -225,9 +227,7 @@ void __cdecl dispatch_local_15090(void)
     context = (ResourceCallbackContext *)g_engine_interface.context_004;
     level = (int)(signed char)((eng1_setup_u8 *)context)[0];
     subindex = (int)(signed char)((eng1_setup_u8 *)context)[1];
-    descriptor_root = eng1_descriptor_rows_5a690[level].pointer_00c;
-    descriptor = (Eng1SetupDescriptorFields24 *)
-        ((eng1_setup_u8 *)descriptor_root + (unsigned long)subindex * 24UL);
+    descriptor = (Eng1SetupDescriptorFields24 *)eng1_15090_descriptor(level, subindex);
 
     *(unsigned long *)(void *)(actor_at_entry + 0x00) =
         ((unsigned long)descriptor->word_000 - 0x20UL) << 16;
@@ -268,7 +268,7 @@ void __cdecl dispatch_local_15090(void)
     context = (ResourceCallbackContext *)g_engine_interface.context_004;
     level = (int)(signed char)((eng1_setup_u8 *)context)[0];
     ((eng1_setup_u8 *)g_collision_context)[0x1c] =
-        g_eng1_setup_categories_55278[level][0];
+        eng1_15090_category(level)[0];
 
     slot = (unsigned long)(eng1_sim_state_72108 & 0x7fffU);
     g_eng1_setup_handlers_72040[slot]();
@@ -294,4 +294,49 @@ void __cdecl dispatch_local_15090(void)
         actor = (eng1_setup_u8 *)g_collision_context;
         *(unsigned long *)(void *)(actor + 0x54) &= 0xff7fffffUL;
     }
+}
+
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
+ * declared here so the unit's include closure is unchanged. */
+extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
+    unsigned long,const void *,long,unsigned long,unsigned long,const char *);
+
+/* Native 0x15090 indexes the 12-row descriptor table 0x5a690 (root pointer at
+ * +12) and the 12-row category table 0x55278 (evidence/u2_round2_data_2026_12_01.json)
+ * by the signed context level, and the selected root's 24-byte child rows by
+ * the signed context subindex, without range checks. Measured child-row
+ * prefixes per level: evidence/eng1_setup_source.json known_limits (the
+ * former guarded 0x15090 body). Reads five bytes of the child row. */
+static void *eng1_15090_descriptor(int level, int subindex)
+{
+    unsigned char *root;
+    unsigned long rows;
+
+    if (level < 0 || level >= 12)
+        eng1_unproven_read(0x5a69cUL, 0x15090UL, 0x5a690UL,
+            &eng1_descriptor_rows_5a690[0].pointer_00c, level, 24UL, 4UL,
+            "15090 signed level outside the 12 descriptor rows at 0x5a690");
+    root = (unsigned char *)eng1_descriptor_rows_5a690[level].pointer_00c;
+    switch (level) {
+    case 0: case 4: case 6: case 7: rows = 2; break;
+    case 1: case 5: rows = 8; break;
+    case 3: rows = 10; break;
+    case 9: rows = 12; break;
+    case 11: rows = 1; break;
+    default: rows = 0; break;
+    }
+    if (subindex < 0 || (unsigned long)subindex >= rows)
+        eng1_unproven_read(0x5a69cUL, 0x15090UL, 0x5a69cUL + 24UL * (unsigned long)level,
+            root, subindex, 24UL, 5UL,
+            "15090 signed subindex outside the measured child rows of the selected root");
+    return root + (unsigned long)subindex * 24UL;
+}
+
+static unsigned char *eng1_15090_category(int level)
+{
+    if (level < 0 || level >= 12)
+        eng1_unproven_read(0x55278UL, 0x15090UL, 0x55278UL,
+            g_eng1_setup_categories_55278, level, 4UL, 1UL,
+            "15090 signed level outside the 12 category rows at 0x55278");
+    return g_eng1_setup_categories_55278[level];
 }
