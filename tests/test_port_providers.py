@@ -79,6 +79,29 @@ class PortProviderTests(unittest.TestCase):
         self.assertFalse(report['passed'])
         self.assertEqual(self.result(report), 'body_mismatch')
 
+    def write_adapter_exception(self):
+        path = self.root / 'config/port_provider_exceptions.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({'schema': 1, 'projection_rules': [
+            {'kind': 'adapter_alias', 'ids': ['eng1.sample'], 'before': 'fread', 'after': 'scene_fread',
+             'reason': 'probe-only edge adapter'}]}))
+
+    def test_inactive_edge_adapter_checks_unadapted_body(self):
+        self.source.write_text('int sample(void) { return fread(0); }\n')
+        self.row['proof']['source_sha256'] = providers.sha(self.source)
+        self.write_adapter_exception()
+        self.add_unit()
+        self.assertEqual(self.result(self.audit()), 'provider_equal')
+
+    def test_active_edge_adapter_with_other_binding_fails(self):
+        self.source.write_text('int sample(void) { return fread(0); }\n')
+        self.row['proof']['source_sha256'] = providers.sha(self.source)
+        self.write_adapter_exception()
+        self.add_unit(definitions='fread=other_fread')
+        report = self.audit()
+        self.assertFalse(report['passed'])
+        self.assertNotEqual(self.result(report), 'provider_equal')
+
     def test_wrong_provider_even_equal_body_fails(self):
         self.add_unit(self.root / 'src/eng1/other.c', 'int sample(void) { return 0; }\n')
         self.assertEqual(self.result(self.audit()), 'source_mismatch')

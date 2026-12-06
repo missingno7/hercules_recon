@@ -481,6 +481,11 @@ def body_check(root, row, provider, selection, aliases, exceptions, cache):
             if rule.get('generator') and sha(root / rule['generator']) != rule['generator_sha256']:
                 raise ValueError('reviewed edge adapter generator hash drift')
             old, new = rule['before'], rule['after']
+            if old not in actual_macros:
+                # The adapter is not active in this build profile (e.g. the
+                # probe-only scene archive certificate in an ordinary build):
+                # the provider is then checked against the unadapted body.
+                continue
             if actual_macros.get(old) != (None, new):
                 raise ValueError('reviewed edge adapter binding drift: ' + old)
             expected_macros[old] = (None, new)
