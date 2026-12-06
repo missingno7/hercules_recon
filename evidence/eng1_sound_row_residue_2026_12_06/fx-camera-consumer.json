@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "cases": [
+    {
+      "prefix": [
+        0,
+        0
+      ],
+      "reads": [
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e0",
+          "size": 4
+        },
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e4",
+          "size": 4
+        }
+      ],
+      "camera_y_offset": 0
+    },
+    {
+      "prefix": [
+        1073741824,
+        0
+      ],
+      "reads": [
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e0",
+          "size": 4
+        },
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e4",
+          "size": 4
+        }
+      ],
+      "camera_y_offset": 768208
+    },
+    {
+      "prefix": [
+        0,
+        1073741824
+      ],
+      "reads": [
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e0",
+          "size": 4
+        },
+        {
+          "reader_rva": "0x269df",
+          "address_rva": "0x721e4",
+          "size": 4
+        }
+      ],
+      "camera_y_offset": 768208
+    }
+  ],
+  "verdict": "Original269df is a real indirect consumer of FX row+0/+4 when the71680 count is729. The values affect observable camera state before normal return. A global no-observable-consumer assertion is false for arbitrary engine states.",
+  "reachability_limit": "Count729 is a synthetic dependency probe, not proof this count is reachable in a valid original game. Existing source guard rejects count>415. The prov1 base stops at22440 before any measured actor-count overflow; valid original reachability of count729 remains unproved. Because relevance beyond admitted extents is uncertain, the owner policy requires retaining75e3 diagnostics for unproved caller residues.",
+  "scope": "Only original26730 runs in bounded Unicorn, with mapped original data and declared context/stack. No original host/module process; no original gameplay reachability claim."
+}

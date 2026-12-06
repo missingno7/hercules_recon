@@ -171,9 +171,9 @@ class EvaluationOrderExceptions(unittest.TestCase):
             if not line.startswith("|"):
                 continue
             cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if len(cells) == 6 and cells[0].startswith("`"):
+            if len(cells) == 6 and cells[0].startswith("`") and "tests/test_eval_order_exceptions.py" in cells[4]:
                 rows.append(cells)
-        self.assertEqual(len(rows), len(SITE_COVERAGE), "inventory needs one row per HERC_VC5 site")
+        self.assertEqual(len(rows), len(SITE_COVERAGE), "inventory needs one row per evaluation-order HERC_VC5 site")
         actual = {(row[0].strip("`"), row[1], row[2]) for row in rows}
         expected = {(source, function, evidence) for source, function, evidence, _ in SITE_COVERAGE}
         self.assertEqual(actual, expected)

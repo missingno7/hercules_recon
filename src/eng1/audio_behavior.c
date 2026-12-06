@@ -3,17 +3,8 @@
 #include "../shared/engine_interface.h"
 #include "../shared/engine_fx_record.h"
 #include "../shared/resource_record.h"
-#include "incomplete.h"
 
 extern ActorResource g_actor_resources[81];
-
-/* Native 25d00 normal callback history used by the measured L7 SFX path. */
-extern void *g_normal_actor_pool;
-extern unsigned short g_configuration_word_71378, g_configuration_word_713a8;
-extern void *g_configuration_dword_71370;
-extern void __cdecl tick_spinning_particle(void *);
-
-
 
 typedef struct FxActorView FxActorView;
 struct FxActorView {
@@ -283,116 +274,9 @@ done:
     title_0c700();
 }
 
-void __cdecl play_actor_sound(unsigned short effect_id, FxActorView *owner,
-                              FxActorView *source)
-{
-    ResourceCallbackContext *context;
-    unsigned long effect_index;
-    unsigned long bank;
-    unsigned long sample;
-    unsigned long volume_scale;
-    long channel;
-    long smooth_left;
-    long smooth_right;
-    long left_volume;
-    long right_volume;
-    long default_volume;
-    long row_left_volume, row_right_volume;
-    unsigned long opaque_first, opaque_second;
-    unsigned long source_offset;
-    unsigned long *normal_callbacks;
-
-    title_0c6f0();
-    context = g_engine_interface.context_004;
-    effect_index = effect_id & 0x07ff;
-    bank = context->sound_2f0[effect_index][0];
-    sample = context->sound_2f0[effect_index][1];
-    if (bank == 0xff || sample == 0xff) goto done;
-    if (owner == 0 && (effect_id & 0xf800) != 0) goto done;
-    if (source == 0 && (effect_id & 0xf800) != 0) goto done;
-    if ((effect_id & 0x4000) != 0 && source != 0 && source->guard_068 == 0) {
-        FX_SPECIAL_SOURCE_GUARD(source, done);
-    }
-    if (count_active_fx_id(effect_index) > 5) goto done;
-
-    if ((effect_id & 0x4000) != 0) {
-        /* Original 21d10 is the normal kind-34 callback at 59720+278.
-         * Its 200e0 -> 2a880 -> 30e40 query spills driver EBP=0 at
-         * 30e46 and EBX=2 at 30e45. Those become this native frame's
-         * EBP-50/EBP-4c; all later calls stay below them. Native 7ae3
-         * and 7af2 copy the live residues to row+0/+4. Preserve only
-         * this measured history; see evidence/eng1_level7_audio_stack.json. */
-        source_offset = (unsigned long)source - (unsigned long)g_normal_actor_pool;
-        normal_callbacks = (unsigned long *)g_configuration_dword_71370;
-        if (context->unknown_000[0] != 7 ||
-            effect_id < 0xd1cf || effect_id > 0xd1d2 ||
-            !g_normal_actor_pool || (unsigned long)source < (unsigned long)g_normal_actor_pool ||
-            source_offset % 0x134UL != 0 ||
-            source_offset / 0x134UL < g_configuration_word_71378 ||
-            source_offset / 0x134UL >= g_configuration_word_713a8 ||
-            *(unsigned short *)((unsigned char *)source + 0x2e) != 0x34 ||
-            !(*(unsigned long *)((unsigned char *)source + 0x50) & 2UL) ||
-            *(unsigned short *)((unsigned char *)owner + 0x2e) != 0x202b ||
-            !normal_callbacks || normal_callbacks[0x34*3+2] != (unsigned long)tick_spinning_particle)
-            eng1_incomplete_behavior(0x75e3UL, "actor4000 opaque row words: unproved caller stack history");
-        opaque_first = 0;
-        opaque_second = 2;
-        volume_scale = context->sound_2f0[effect_index][2];
-        FX_CALCULATE_PAN(source, effect_id, smooth_left, smooth_right,
-                         volume_scale, row_left_volume, row_right_volume, context);
-        if (context->unknown_1b24 == 0) {
-            default_volume = ((smooth_left + smooth_right) * context->unknown_1b18) >> 8;
-            channel = dispatch_engine_2cb80(bank, sample, 0, 0x3c, 0,
-                                             (short)default_volume,
-                                             (short)default_volume);
-        } else {
-            left_volume = (smooth_left * context->unknown_1b18) >> 7;
-            right_volume = (smooth_right * context->unknown_1b18) >> 7;
-            channel = dispatch_engine_2cb80(bank, sample, 0, 0x3c, 0,
-                                             (short)left_volume,
-                                             (short)right_volume);
-        }
-        if (channel >= 0) {
-            g_fx_rows_view[channel].unknown_000 = opaque_first;
-            g_fx_rows_view[channel].unknown_004 = opaque_second;
-            g_fx_rows_view[channel].pan_left_010 = smooth_left;
-            g_fx_rows_view[channel].pan_right_014 = smooth_right;
-            g_fx_rows_view[channel].volume_left_018 = row_left_volume;
-            g_fx_rows_view[channel].volume_right_01c = row_right_volume;
-        }
-        effect_id &= (unsigned short)~0x4000;
-    } else if ((effect_id & 0x0800) != 0) {
-        channel = dispatch_engine_2cb80(bank, sample, 0, 0x3c, 0, 0, 0);
-        if (channel >= 0) {
-            g_fx_rows_view[channel].pan_left_010 = 0;
-            g_fx_rows_view[channel].pan_right_014 = 0;
-        }
-    } else {
-        default_volume = (context->unknown_1b18 * 0x7f) >> 7;
-        channel = dispatch_engine_2cb80(bank, sample, 0, 0x3c, 0,
-                                         (short)default_volume,
-                                         (short)default_volume);
-        if (channel >= 0) {
-            g_fx_rows_view[channel].pan_left_010 = default_volume;
-            g_fx_rows_view[channel].pan_right_014 = default_volume;
-        }
-    }
-
-    if (channel >= 0) {
-        g_fx_rows_view[channel].target_left_020 = g_fx_rows_view[channel].pan_left_010;
-        g_fx_rows_view[channel].target_right_024 = g_fx_rows_view[channel].pan_right_014;
-        g_fx_rows_view[channel].bank_00c = bank;
-        g_fx_rows_view[channel].sample_00e = sample;
-        g_fx_rows_view[channel].owner_030 = owner;
-        g_fx_rows_view[channel].id_008 = (unsigned short)effect_index;
-        g_fx_rows_view[channel].flags_034 = effect_id;
-        g_fx_rows_view[channel].zero_00a = 0;
-        g_fx_rows_view[channel].scale_038 = context->sound_2f0[effect_index][2];
-        if (owner != 0) owner->linked_06c = 1;
-    }
-done:
-    title_0c700();
-}
+/* The sole75e3 implementation is sound_od.c:LinkedSoundFxAt_75e3.
+ * config/eng1/sources.json binds this legacy spelling to that provider. */
+void __cdecl play_actor_sound(unsigned short effect_id,FxActorView *owner,FxActorView *source);
 
 /* 0x6613: count matching effect IDs among the active 24-row prefix. */
 int __cdecl count_active_fx_id(int effect_id)

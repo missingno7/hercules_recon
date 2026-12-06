@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "eng1_exports": [
+    {
+      "name": "PC_DLLEngineMain",
+      "rva": "0x2c180"
+    }
+  ],
+  "host_module_handle_operand_sites": [
+    "0x5c21",
+    "0x5c35",
+    "0x5c42",
+    "0x5c7c",
+    "0x5c81",
+    "0x5c8b"
+  ],
+  "host_loader_span": {
+    "rva": "0x5c20",
+    "size": 170,
+    "sha256": "83789132ba26c1b816a56f39b77a2ee73b36595319f01b3c90b2b4be782cd053"
+  },
+  "loader_verdict": "All module-handle operands belong to host_engine_resolve: test/store the handle, FreeLibrary it, or pass it to GetProcAddress for the sole PC_DLLEngineMain export. No module-base arithmetic exposes FX data. The fixed-base EXE has no base-relocation directory; all byte positions, not just relocations, were scanned for this handle address and for FX absolute/RVA literals.",
+  "grid_write_audit": [
+    {
+      "rva": "0x20990",
+      "size": 448,
+      "sha256": "08fdaf5d9f098b7f89a32ab937edc9560b6612c2a35681679c7b78db4b1df320",
+      "memory_writes": [],
+      "calls": []
+    },
+    {
+      "rva": "0x20b50",
+      "size": 480,
+      "sha256": "3e1e18b11617907635bedb66c67108988247d4643025a50b4c54edb97f96c7b1",
+      "memory_writes": [
+        {
+          "rva": "0x20bd4",
+          "instruction": "mov dword ptr [esp + 0x1c], edi",
+          "base": "esp",
+          "disp": 28,
+          "size": 4
+        },
+        {
+          "rva": "0x20bf5",
+          "instruction": "mov dword ptr [esp + 0x18], 0x7fff",
+          "base": "esp",
+          "disp": 24,
+          "size": 4
+        },
+        {
+          "rva": "0x20bff",
+          "instruction": "mov dword ptr [esp + 0x20], edx",
+          "base": "esp",
+          "disp": 32,
+          "size": 4
+        },
+        {
+          "rva": "0x20c13",
+          "instruction": "mov dword ptr [esp + 0x10], edx",
+          "base": "esp",
+          "disp": 16,
+          "size": 4
+        },
+        {
+          "rva": "0x20c99",
+          "instruction": "mov dword ptr [esp + 0x18], ecx",
+          "base": "esp",
+          "disp": 24,
+          "size": 4
+        }
+      ],
+      "calls": [
+        {
+          "rva": "0x20c69",
+          "target": "0x10020990"
+        },
+        {
+          "rva": "0x20ced",
+          "target": "0x10020990"
+        }
+      ]
+    }
+  ],
+  "unaligned_rva_coincidence": {
+    "at": "0x57581",
+    "bytes_from_57580": "0000220700000003",
+    "words_from_57580": [
+      0,
+      1826,
+      0,
+      768
+    ],
+    "classification": "Unaligned coincidence inside placement row2 X=0x07220000 at57580, loaded as a complete fixed-position DWORD by native1c51e; no pointer relocation or address operand."
+  }
+}

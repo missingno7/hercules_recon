@@ -1,14 +1,19 @@
 # Compiler exception inventory
 
 Each `HERC_VC5` region below preserves its VC5 contribution while the non-VC5
-arm sequences the same draws in the order observed in the original PE. The
+arm computes the same proved behavior independently of modern compiler choices.
+The sound-row entry documents replacement of unobserved indeterminate words; the other entries
+sequence the same draws in the order observed in the original PE. The
 `eng3_29ea0` entry preserves its existing CODEGEN_SIMILAR masked equality; this
 is not a FUNCTION_MATCH acceptance.
 The paired VC5 and modern MSVC x86 regressions run against the original function
 and the declared fixture state. MinGW evidence remains disassembly-only.
+The sound include shifts VC5's private string/branch label numbers; its 34
+masked rows retain every ordered original reference destination and literal byte,
+as checked in `evidence/eng1_sound_row_residue_2026_12_06/sound-bindings.json`.
 
 `tests/test_compiler_exceptions.py` checks this inventory against all
-`HERC_VC5` uses. `tests/test_eval_order_exceptions.py` runs every listed fixture
+`HERC_VC5` uses. The behavioral test named in each row runs its fixture
 in both compiler modes. The eoB `eng3.26550` and `eng3.26770` fixtures also check the portable
 single-form correction in `handlers_25040.c`; that function has no HERC region.
 
@@ -33,3 +38,4 @@ single-form correction in `handlers_25040.c`; that function has no HERC region.
 | `src/title/u197f0.c` | title_1beb0 state 3 | TITLE.DLL+0x1c051, +0x1c05e, +0x1c080 | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X and retains the limit-one RNG draw. | `tests/test_eval_order_exceptions.py`, fixture `title_1beb0.json` | The all-HERC candidate passed its package rehearsal; the fixture also covers states 2 and 4. |
 | `src/title/u197f0.c` | title_1beb0 state 4 | TITLE.DLL+0x1c1ad, +0x1c1ba, +0x1c1dc | The HERC_VC5 arm keeps the accepted expression; the other arm sequences frame, Y, then X and retains the limit-one RNG draw. | `tests/test_eval_order_exceptions.py`, fixture `title_1beb0.json` | The all-HERC candidate passed its package rehearsal; the fixture also covers states 2 and 3. |
 | `src/eng3/handlers_121c0.c` | eng3.133b0 | ENG3.DLL 0x1360c, 0x1361b, 0x13633 | Modern C operand evaluation reverses the two Z RNG samples. The central HERC_VC5 region preserves the accepted contribution; the other arm sequences the same arithmetic and effects. | `tests/test_eval_order_exceptions.py`, fixture `eng3_133b0.json` | Fifteen natural sequenced forms did not preserve the accepted contribution; the central macro passed its package checks. |
+| `src/eng1/sound_od.c` | LinkedSoundFxAt_75e3 | ENG1.DLL 0x7ae3, 0x7af2; camera 0x26765, 0x26811, 0x268df, 0x269df | Original prefix words are indeterminate across callers. Under the owner's residue policy modern ENG1 writes documented zeros; these are not original values. All ordinary audio/host state, arithmetic and calls remain identical. Every camera read of these words is outside retained26730 guards, so the state difference has no observable consumer in the admitted domain. Native counter-corruption reachability outside that frontier remains unproved. ENG3 remains unchanged. | `tests/test_sound_residue_exception.py`, `scripts/eng1_sound_row_residue_replay.py`, `scripts/eng1_fx_camera_guard_replay.py` | Unconditional assignments add VC5 instructions to the1787-byte masked contribution. The narrow HERC_VC5 region preserves its historical loads. See evidence/eng1_fx_camera_alias_2026_12_06.json. |

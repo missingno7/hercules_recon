@@ -1,3 +1,5 @@
+#include "../shared/vc5_compat.h"
+
 /* ENG1 /Od translation unit 0x5ea0..0x83d8 (one non-/Gy .text contribution), ascending RVA.
  * Demo playback / game-state helpers followed by the sound-effect module whose optimized TITLE
  * copies are title_05080..title_05c60 (calibration/title/r04d80.c). Candidate source; names are
@@ -703,6 +705,21 @@ void LinkedSoundFxAt_75e3(unsigned short id, FxOwner *owner, FxOwner *source)
     if (fx_count_6613(fxid) > 5)
         goto done;
     if (id & 0x4000) {
+#if !HERC_VC5 && !defined(ENGINE3)
+        /* Native7ae3/7af2 copy unwritten local DWORDs. Their original
+         * values are indeterminate across callers; these zeros are NOT
+         * claimed to be original values. Ordinary FX/audio/host consumers
+         * do not read either word. Native camera aliases are possible,
+         * but every such read is outside the explicit26730 extent guards.
+         * Retain those consumer guards until original alias reachability
+         * and the residual dependencies are recovered. Within that guarded
+         * domain these deterministic replacements have no observable use.
+         * See evidence/eng1_fx_camera_alias_2026_12_06.json. VC5 retains
+         * its original masked-equal frame loads, per the owner's residue
+         * policy; no level/caller-history recogniser is needed here. */
+        fx_rec.unknown_00=0;
+        fx_rec.unknown_04=0;
+#endif
         fx_rec.bank_0c = (short)snd_bank;
         fx_rec.sample_0e = (short)snd_sample;
         fx_rec.scale_38 = CTX->sound_2f0[fxid][2];

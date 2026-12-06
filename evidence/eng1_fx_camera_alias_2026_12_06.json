@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "0x75e3 only. Modern replacement of two indeterminate local DWORDs under the owner residue policy; masked codegen equality is diagnostic, not function matching acceptance.",
+  "original_addresses": [
+    "ENG1.DLL+0x7ae3",
+    "ENG1.DLL+0x7af2"
+  ],
+  "policy": "Modern ENG1 writes zero to row+0 and row+4. These documented constants are not claimed to be original values. Historical VC5 and ENGINE3 keep their frame loads.",
+  "no_reader_result": {
+    "ordinary_audio": "All 105 HIGHLOW references into 0x721e0..0x727e0 belong to the sound family. Prefix words have stores but no direct reads; the privately spilled row pointer reloads only fields >=0x10. See fx-static.json.",
+    "host": "Host callbacks receive scalar channel/bank/sample/volume or caller-owned outputs, never the FX row pointer. Loader and export evidence does not expose the row. See image-inventory.json and loader-grid.json.",
+    "alias_limit": "Computed camera aliases exist in original code. Counts reaching FX prefix bytes at original 0x26765/0x26811/0x268df/0x269df are rejected before reads and camera writes by the retained main camera_smoothing_26730.c table checks. The no-reader result DEPENDS on retaining those checks. It is not a global original-game no-reader proof.",
+    "frontier": "Do not relax 0x26730 table checks without recovering original alias reachability and caller dependencies. No claim that corrupt counters are unreachable."
+  },
+  "deferred": "The failed general 0x26730 color-change rewrite, replay, records and camera-only evidence are privately saved under work/gp7h/deferred_26730. Active camera and replay are exactly main.",
+  "regression": "Paired VC5/modern Unicorn replay compares declared state and service calls, excluding exactly the successful-channel eight-byte prefix; separate camera guard replay verifies all four original alias sites. No original module is loaded or executed as a host process.",
+  "sources": {
+    "src/eng1/sound_od.c": "d1764efcae9162b37f7b223ce82ebe104eed611604ebe87dd50798acdcdcb813",
+    "src/eng1/audio_behavior.c": "35ce952664d8c6011e81bff73b8b5236a2a484e7194849f31996799c6ed0d7fd",
+    "src/eng1/camera_smoothing_26730.c": "0a891d9e81f1ae44838033e2704eebd0489baf372c60fde8618c640c10016d7c",
+    "scripts/eng1_sound_row_residue_replay.py": "e25c1f563aafa2b67c35900c653ff65e38e5bf7095f4fcec05bfacef21059fb5",
+    "scripts/eng1_fx_camera_guard_replay.py": "e0c9a3128d0f0599a827c5c121d5b15bd6a4db96267c63c9eca69944770731d0"
+  },
+  "receipts": {
+    "audio-modern.json": "27d4a23ec8aa66256bd8d7978450f89d91810d264b7e1c4ac0e18b25a8636bc0",
+    "audio-vc5.json": "6fa965cfea05d1702bad00c210786f341bee6578f24e5ff598aefb85477be906",
+    "camera-guard-modern.json": "002a98c188235e8034737fd704826d88bbc5ceeb24baace55a779a1dcaad0259",
+    "camera-guard-vc5.json": "5c34df73846fc9a21be9a62d94aaf0e49196b8e1120ce721fbd5cefaf969113b",
+    "fx-aliases.json": "37e5651928589ad633fa74b3bae6d5bfb8943f776d67fe57ca18c1dd78a30dd0",
+    "fx-camera-consumer.json": "ec20c725f825852f9e32537ae954af00f64c0a1fdcf60e8b2ad046cace147354",
+    "fx-static.json": "092d4e55ba7a7b11e780d9985f32e664f636b0fad398eb7521c2a9a4049ceea4",
+    "game-smoke.json": "8347886cf07fd63723f6dcea08ac78d017ea93b4655ce1d66091639d3fd9045d",
+    "image-inventory.json": "dea82a6426bc4d6741829a60358e5f3ec683c7886c8762a789cb1de58f9548be",
+    "literal-scan.json": "760e1f8e4f813395ff9b37f48758288a8ec1cb9466a329728af1822df03122a2",
+    "loader-grid.json": "36a9f9801da6765c76c3f552127bc7b61aa02fe54b29523936a39c52c983953e",
+    "single-form.json": "4e1dc3dc3fbab8774d94f7ad0390014358aa007f7543ce5d22415b802f47d67b",
+    "sound-bindings.json": "61ebf73747c872c541b632977bb4eda038dc777c4094ce78a39a7450584d881a"
+  },
+  "actual_checkout_head": "982b7bdc1d954027f99d3a888b4224b30cb29520",
+  "original_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "verification": {
+    "strict_rows_preserved": 1592,
+    "fresh_baseline_compiler_calls": 263,
+    "fresh_repin_compiler_calls": 263,
+    "masked_sound_rows_restaged": 34,
+    "masked_global_verification": "711 rows, 176 source profiles, zero failures",
+    "tests": "6 compiler-inventory/evaluation tests and 2 sound tests pass; paired sound fixture 72 composed cases + 126 caller cases per compiler, 15 consumer-frontier cases per compiler",
+    "single_form_control": "Unconditional zeros compile to 1801 bytes versus original 1787, with pinned VC5 /Od.",
+    "checkout_pins": "scripts/checkout_pins.py passes both core.autocrlf settings against actual HEAD (1590 function proofs, 87488 pins, 600 snapshots each). Also check_tree(current uncommitted root) passes with the two new sound/audio snapshots (602 total).",
+    "provider_gate": "census.py --port-build work/gp7h/build --configuration RelWithDebInfo: 2411 provider_equal, 168 absent_unselected, zero failures.",
+    "game_smoke": "Official run_game_smoke_checkpoint.ps1 passes all 16 routes, idle once/mixed twice, serialized builds. No idle baseline changes; every idle tape retains its main hash. Known route stops remain report data.",
+    "affected_tests": "8 tests passed against gp7h build; explicit subprocess exit 0. Fixture section-image object SHA-256 9c6c09b8adcd09564deaf36f8fab7ab6a20cfad500b88d9e9b045cce03be7576."
+  }
+}
