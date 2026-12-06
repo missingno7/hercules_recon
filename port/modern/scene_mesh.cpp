@@ -2,11 +2,15 @@
  * Equations: ENG3 20C50/20ED0/21390/21A10, 24A80/24B00, BB00.
  * Canonical range/status/camera state is never modified. */
 #include "scene_mesh.hpp"
+#include "eng1_terrain.hpp"
 #include "../../renderer_contract/hercules_quad_dispatch.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <stdexcept>
+#include <unordered_map>
+#include <unordered_set>
+#include <tuple>
 namespace modern {
 constexpr double tau=6.2831853071795864769;
 template<class T> struct Span {const T *p;uint32_t n;const T& operator[](size_t i)const{if(i>=n)throw std::runtime_error("modern scene index");return p[i];}};
@@ -82,9 +86,32 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         std::stable_sort(tiles.begin(),tiles.end(),[](auto&a,auto&b){if(a.second!=b.second)return a.second<b.second;return a.first.order>b.first.order;});
         for(auto pair:tiles){auto o=pair.first;float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]);Vec q[]={{x,y,0},{x+w,y,0},{x,y+16,0},{x+w,y+16,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
     }
+    auto strips=section<SceneOverlayItem>(tick,SCENE_ENG1_PARALLAX_ITEMS);
+    std::vector<SceneOverlayItem> strip_order;
+    for(unsigned i=0;i<strips.n;i++)strip_order.push_back(strips[i]);
+    std::stable_sort(strip_order.begin(),strip_order.end(),[](auto&a,auto&b){if(a.ot_slot!=b.ot_slot)return a.ot_slot<b.ot_slot;return a.order>b.order;});
+    for(auto o:strip_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
     auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
     auto faces=section<SceneMeshFace>(assets,SCENE_FACES);auto mats=section<SceneMaterial>(assets,SCENE_MATERIALS);
     auto cells=section<SceneEng1Cell>(tick,SCENE_ENG1_CELLS);auto trig=section<int16_t>(assets,SCENE_SINE);
+    auto selectors=section<int16_t>(assets,SCENE_ENG1_MESH_SELECTORS);
+    auto bases=section<SceneEng1CellBasis>(tick,SCENE_ENG1_CELL_BASIS);
+    auto colors=section<uint32_t>(tick,SCENE_ENG1_COLORS);
+    auto key=[](int row,int column,int layer){return(uint64_t(uint16_t(layer))<<32)|(uint64_t(uint16_t(row))<<16)|uint16_t(column);};
+    std::unordered_map<uint64_t,const SceneEng1CellBasis*> cell_basis;
+    for(unsigned i=0;i<bases.n;i++)cell_basis.emplace(key(bases[i].row,bases[i].column,bases[i].layer),&bases[i]);
+    // Original visit cache is reset per layer. Prove a unique authored basis
+    // for every retained cylinder key; sentinel and straight-key collisions
+    // lack producer-time provenance and are omitted, never guessed.
+    auto resident_cells=section<SceneEng1Cell>(tick,SCENE_ENG1_RESIDENT_CELLS);
+    std::unordered_map<uint64_t,std::tuple<int,int,uint32_t>> orbit_bases;
+    std::unordered_set<uint64_t> unsafe_orbits,straight_keys;
+    auto orbit_key=[&](const SceneEng1Cell &c){int32_t k=(int32_t((c.angles>>12)&4095)+s.transform[4])|0x4000;return(uint64_t(uint32_t(c.layer))<<32)|uint32_t(k);};
+    for(unsigned i=0;i<resident_cells.n;i++){auto c=resident_cells[i];if(c.row_variant>>14)continue;int32_t k=-int32_t((c.angles&4095)+s.transform[4]);straight_keys.insert((uint64_t(uint32_t(c.layer))<<32)|uint32_t(k));}
+    for(unsigned i=0;i<resident_cells.n;i++){auto c=resident_cells[i];if(!(c.row_variant>>14))continue;auto k=orbit_key(c);auto it=cell_basis.find(key(c.row,c.column,c.layer));
+        if(it==cell_basis.end()||uint32_t(k)==UINT32_MAX||straight_keys.count(k)){unsafe_orbits.insert(k);continue;}
+        auto b=std::make_tuple(it->second->reference_x,it->second->reference_z,c.row_variant);auto old=orbit_bases.emplace(k,b);if(!old.second&&old.first->second!=b)unsafe_orbits.insert(k);
+    }
     if(wide){auto resident=section<SceneEng1Cell>(tick,SCENE_ENG1_RESIDENT_CELLS);if(resident.n)cells=resident;}
     if(trig.n!=4096)throw std::runtime_error("ENG1 camera trig missing");
     auto C=[&](int angle){return trig[angle&4095]/4096.f;};auto S=[&](int angle){return C(angle-1024);};
@@ -95,9 +122,11 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         return Matrix{{{sy,cy*cp,cy*sp},{0,sp,-cp},{-cy,cp*sy,sy*sp}}};};
     for(uint32_t ci=0;ci<cells.n;ci++){
         auto c=cells[ci];unsigned id=(c.packed>>1)&1023;if(!id||id>meshes.n)continue;
-        // Cylindrical variants and selector1 need their own proven factoring;
-        // no straight substitute is admitted for those surfaces.
-        if(c.row_variant>>14)continue;
+        bool curved=(c.row_variant>>14)!=0;const SceneEng1CellBasis *basis=nullptr;
+        auto found=cell_basis.find(key(c.row,c.column,c.layer));if(found!=cell_basis.end())basis=found->second;
+        // Selector1 depends on producer-time cache state which isn't owned by
+        // this boundary yet; no cylindrical substitute is invented for it.
+        if(curved&&(!basis||selectors.n!=meshes.n||selectors[id-1]==1||unsafe_orbits.count(orbit_key(c))))continue;
         auto m=meshes[id-1];int theta=s.transform[4],turn=-int((c.angles&4095)+theta);
         auto r=matrix(s.transform[3],turn-((turn|s.transform[3])?1:0));
         float dx=(c.section_x-double(s.transform[0]))/4096.f,dz=(c.section_z-double(s.transform[2]))/4096.f;
@@ -106,7 +135,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         std::vector<Vec> p;bool winding=(c.packed&1)!=0;
         for(uint32_t i=0;i<m.point_count;i++){
             auto w=points[m.first_point+i];Vec v{winding?s8(w):64-s8(w),s16(w>>8),s8(w>>24)};
-            p.push_back(add(mul(r(add(v,origin)),2),t));
+            p.push_back(curved?eng1_terrain::cylinder_point(s,c,basis->reference_x,basis->reference_z,w,trig.p):add(mul(r(add(v,origin)),2),t));
         }
         if(wide){
             // Private homogeneous frustum test, only over retained points.
@@ -116,16 +145,19 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 top&=s.focal*q.y+s.center_y*q.z<0;bottom&=s.focal*q.y+(s.center_y-240.f)*q.z>0;near&=q.z<4;}
             if(left||right||top||bottom||near)continue;
         }
-        int native_depth=eng1_cell_depth(s,c,trig);
+        int native_depth=curved?eng1_terrain::cylinder_depth(s,c,basis->reference_x,basis->reference_z,trig.p):eng1_cell_depth(s,c,trig);
         for(uint32_t i=0;i<m.face_count;i++){
             auto face=faces[m.first_face+i];Vec q[4];float z=0;for(int k=0;k<4;k++){q[k]=p.at(face.vertex[k]);z+=q[k].z*.25f;}
             auto mat=mats[face.material];
-            // E680 needs the producer's flat/per-vertex colour, which is not
-            // in the initial ENG1 catalog. Opaque D420 ignores that colour.
-            if(mat.flags&1)continue;
-            int fog=std::clamp((int(z/4)-64)>>std::min(s.fog_shift,30),0,s.fog_limit);
+            uint8_t red=128;uint64_t visit_rank=0;
+            if(mat.flags&1){
+                if(!basis||(!(c.flags&8)&&!(basis->flags&1))||!colors.n||!eng1_terrain::native_visit_rank(s,c,visit_rank)||
+                    !eng1_terrain::face_red(c,points[m.first_point+face.vertex[0]],basis->corners,colors.p,colors.n,(c.flags&8)!=0,red))continue;
+            }
+            int fog=std::clamp((native_depth-64)>>std::min(s.fog_shift,30),0,s.fog_limit);
             int row=clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6))));
-            quad(f,q,mat,row,0,128,(mat.flags&1)?2:1);f.batches.back().depth=z;
+            quad(f,q,mat,row,0,red,(mat.flags&1)?2:1);f.batches.back().depth=z;
+            if(mat.flags&1)f.batches.back().native_sequence=(UINT64_C(1)<<63)|(visit_rank<<8)|i;
             int bucket=0x4ff-native_depth-int(face.material_word>>24);f.batches.back().native_bucket=bucket;
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
         }

@@ -18,10 +18,14 @@ extern uint16_t g_actor_token_references[32][2];
 extern unsigned char *g_frame_owner_7348c,*g_frame_owner_72870;
 extern uint16_t g_frame_seed_words_4d818[32];
 extern uint32_t g_frame_global_70d24,g_frame_global_70cf8,g_frame_global_73484;
+extern uint32_t g_frame_global_73488;
 extern unsigned char *g_dispatch_frame_current_71ec4;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
 extern uint16_t g_tile_texture_word_73480;
 extern int32_t g_5ce50[8];
+extern unsigned char *g_header_pointer_70d50;
+extern uint32_t g_mesh_colors_6f4e8[512];
+extern int g_frame_setup_gate_72868;
 typedef char eng1_scene_x86[sizeof(void *)==4 && sizeof(long)==4?1:-1];
 __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng1View *v)
 {
@@ -56,6 +60,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     for(i=0;i<32;i++){uint16_t key=g_actor_token_references[i][1];v->palette_cache.keys[i]=key;if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;}
     v->frame=g_dispatch_frame_current_71ec4;v->primitive=(const unsigned char *)(uintptr_t)g_frame_global_73484;
     v->floor_matrix=g_5ce50;
+    v->corners=g_header_pointer_70d50;v->mesh_colors=g_mesh_colors_6f4e8;v->paired_gate=g_frame_setup_gate_72868;
     {extern short g_actor_stage_table_5a848[];v->sprite_trig=g_actor_stage_table_5a848;}
     /* Screen-projected FT4/floor paths have no slot114 owner notification.
      * Fail closed for all observed submissions while such a live path exists. */
@@ -73,6 +78,14 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
         v->backdrop.scroll_y=(int32_t)((uint32_t)g_camera_y_70ca4-0x250u)/3;
     }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[11].pointer_00c){
         v->backdrop.kind=2;v->backdrop.scroll_x=g_camera_x_70ca0/8;v->backdrop.scroll_y=g_camera_y_70ca4/4-(context[0]==11?64:0);
+    }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[3].pointer_00c){
+        /* E400: signed truncating division, not arithmetic shift. */
+        v->backdrop.kind=3;v->backdrop.scroll_x=g_camera_x_70ca0/4;v->backdrop.scroll_y=g_camera_y_70ca4/4-0x30;
+    }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[5].pointer_00c){
+        /* 36C40: SAR2 X; low-DWORD wrap before signed /5 Y. */
+        v->backdrop.kind=4;v->backdrop.scroll_x=g_camera_x_70ca0>>2;v->backdrop.scroll_y=(int32_t)((uint32_t)g_camera_y_70ca4-0x250u)/5;
+    }else if(g_frame_global_70d24 && g_frame_global_70d24==(uintptr_t)eng1_profile_rows_5df08[9].pointer_00c){
+        v->backdrop.kind=5;v->parallax_x=g_camera_x_70ca0;v->parallax_color=g_frame_global_73488;
     }
     return 1;
 }

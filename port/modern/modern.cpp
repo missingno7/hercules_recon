@@ -21,7 +21,9 @@
 #include <vector>
 namespace {
 bool enabled=false,wide=false,smoke=false,size_set=false;unsigned width=1920,height=1080,engine=0;
+bool capture_sequence=false;
 std::string capture_directory,motion_directory;
+std::vector<unsigned> capture_ticks{100,300,600};
 uint64_t motion_start=0,motion_next=0;unsigned motion_frames=0;float display_alpha=1;std::array<float,4> display_camera{};std::array<float,2> display_yaw{};
 SceneAssets *assets=nullptr;SceneSnapshot *current=nullptr,*previous=nullptr;
 Uint64 snapshot_time=0;uint64_t received=0,presented=0,scene_presented=0,fallback_presented=0,material_refusals=0;
@@ -186,6 +188,12 @@ extern "C" int modern_option(int argc,char **argv,int *index){
  if(!strcmp(arg,"--modern-aspect")&&*index+1<argc){const char *name=argv[++*index];if(!strcmp(name,"16:9"))wide=true;else if(!strcmp(name,"4:3"))wide=false;else return -1;return 1;}
  if(!strcmp(arg,"--modern-size")&&*index+1<argc){char rest;size_set=true;return sscanf(argv[++*index],"%ux%u%c",&width,&height,&rest)==2&&width>=320&&height>=240&&width<=8192&&height<=8192?1:-1;}
  if(!strcmp(arg,"--modern-capture")&&*index+1<argc){capture_directory=argv[++*index];return 1;}
+ if(!strcmp(arg,"--modern-capture-sequence")){capture_sequence=true;return 1;}
+ if(!strcmp(arg,"--modern-capture-ticks")&&*index+1<argc){
+  std::vector<unsigned> ticks;const char *p=argv[++*index];
+  while(*p){if(*p<'0'||*p>'9')return -1;char *end=nullptr;unsigned long long n=strtoull(p,&end,10);if(end==p||n>0xffffffffull||(*end&&*end!=','))return -1;ticks.push_back(unsigned(n));if(!*end)break;p=end+1;if(!*p)return -1;}
+  if(ticks.empty())return -1;capture_ticks=std::move(ticks);return 1;
+ }
  if(!strcmp(arg,"--modern-motion")&&*index+1<argc){motion_directory=argv[++*index];return 1;}
  if(!strcmp(arg,"--modern-input-smoke")){smoke=true;return 1;}return 0;
 }
@@ -314,15 +322,16 @@ extern "C" bool modern_draw(void){try{
   }while(bi<f.batches.size());
  }
  int shade=scene?f.final_shade:128;palette_pass(cmd,rgba,resolve,target_width,target_height,shade,!wide||!scene);if(swap)palette_pass(cmd,swap,window_resolve,ww,wh,shade,!wide||!scene);
- bool capture=have_scene&&!capture_directory.empty()&&(current->tick==100||current->tick==300||current->tick==600);
- if(capture)fprintf(stderr,"modern capture tick=%u vertices=%u batches=%u accepted_draws=%u refused_draws=%u focal=%d shade=%d\n",current->tick,(unsigned)f.vertices.size(),(unsigned)f.batches.size(),f.accepted_draws,f.refused_draws,f.camera.focal,shade);
- static unsigned captured_epoch=0,captured_tick=0;if(capture&&captured_epoch==current->epoch&&captured_tick==current->tick)capture=false;
+ unsigned capture_tick=capture_sequence?unsigned(received):(current?current->tick:0);
+ bool capture=have_scene&&!capture_directory.empty()&&std::find(capture_ticks.begin(),capture_ticks.end(),capture_tick)!=capture_ticks.end();
+ if(capture)fprintf(stderr,"modern capture tick=%u source_tick=%u epoch=%u vertices=%u batches=%u accepted_draws=%u refused_draws=%u focal=%d shade=%d\n",capture_tick,current->tick,current->epoch,(unsigned)f.vertices.size(),(unsigned)f.batches.size(),f.accepted_draws,f.refused_draws,f.camera.focal,shade);
+ static unsigned captured_epoch=0,captured_tick=0;if(capture&&captured_epoch==current->epoch&&captured_tick==capture_tick)capture=false;
  bool motion=scene&&window&&!motion_directory.empty()&&current->tick>=90&&current->tick<180&&motion_frames<90&&SDL_GetTicksNS()>=motion_next;
  if(capture||motion){copy=SDL_BeginGPUCopyPass(cmd);tr={rgba,0,0,0,0,0,target_width,target_height,1};ti={download,0,target_width,target_height};SDL_DownloadFromGPUTexture(copy,&tr,&ti);SDL_EndGPUCopyPass(copy);}
  auto fence=SDL_SubmitGPUCommandBufferAndAcquireFence(cmd);check(fence,"GPU submit");
  // Bound resource history and keep completed tick screenshots deterministic.
  check(SDL_WaitForGPUFences(device,true,&fence,1),"GPU fence");SDL_ReleaseGPUFence(device,fence);presented++;if(scene)scene_presented++;else fallback_presented++;
- if(capture){auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"capture map");auto surface=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);check(surface,"capture surface");char name[96];snprintf(name,sizeof(name),"/%stick%u_%ux%u.png",scene?"":"fallback_",current->tick,target_width,target_height);bool ok=SDL_SavePNG(surface,(capture_directory+name).c_str());SDL_DestroySurface(surface);SDL_UnmapGPUTransferBuffer(device,download);check(ok,"capture PNG");captured_epoch=current->epoch;captured_tick=current->tick;}
+ if(capture){auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"capture map");auto surface=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);check(surface,"capture surface");char name[96];snprintf(name,sizeof(name),"/%stick%u_%ux%u.png",scene?"":"fallback_",capture_tick,target_width,target_height);bool ok=SDL_SavePNG(surface,(capture_directory+name).c_str());SDL_DestroySurface(surface);SDL_UnmapGPUTransferBuffer(device,download);check(ok,"capture PNG");captured_epoch=current->epoch;captured_tick=capture_tick;}
  if(motion){
   uint64_t now=SDL_GetTicksNS();if(!motion_start)motion_start=now;motion_next=now+40000000;
   auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"motion map");

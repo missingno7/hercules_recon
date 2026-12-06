@@ -35,6 +35,9 @@ static uint32_t current_path;
 static uintptr_t pending_hud;
 static int pending_eng1;
 static const unsigned char *pending_frame;
+static int pending_hud_second;
+static uintptr_t pending_hud_first;
+static uint16_t pending_hud_clut,pending_hud_first_clut;
 static SceneEffectiveCamera effective;
 static SceneEpoch signals;
 static SceneBackdropState backdrop;
@@ -68,16 +71,49 @@ static void sprite_item(uintptr_t address,const unsigned char *frame,uint32_t ki
     if(kind==SCENE_UI_HUD)x->anchor=(u==0x88 && v==0 && w==64 && h==31) ||
         (u==0x18 && v==0x38 && w==24 && h==24) || (u==0xc8 && v<0x20 && w==24)?2:1;
 }
-static void flush_hud(void)
+/* Only 33420's identified HUD writer uses this paired CLUT sequence. Its
+ * rectangles are source records, not inferred world/projected FT4s. */
+static int hud_fade_quad(const unsigned char *p,uint16_t page,uint16_t clut)
 {
+    int x0=read16(p+8),y0=read16(p+10),x1=read16(p+16),y1=read16(p+26);
+    return p[7]==0x2e && (uint16_t)read16(p+22)==page &&
+        (uint16_t)read16(p+14)==clut && x1>x0 && y1>y0 &&
+        read16(p+24)==x0 && read16(p+32)==x1 &&
+        read16(p+18)==y0 && read16(p+34)==y1;
+}
+static void hud_fade_item(uintptr_t address,const unsigned char *frame)
+{
+    const unsigned char *p=(const unsigned char *)address;unsigned i;
+    SceneOverlayItem *x=item(address,frame,SCENE_UI_HUD);
+    x->xywh[0]=read16(p+8);x->xywh[1]=read16(p+10);
+    x->xywh[2]=read16(p+16)-x->xywh[0];x->xywh[3]=read16(p+26)-x->xywh[1];
+    x->color=read32(p+4)&0xffffff;x->anchor=x->xywh[0]>=160?2:1;
+    x->material.clut=(uint16_t)read16(p+14);x->material.tpage=(uint16_t)read16(p+22);x->material.flags=1;
+    /* FT4 endpoint UVs are U+width/V+height, unlike SPRT's last texel. */
+    for(i=0;i<4;i++)x->material.uv[i]=(uint16_t)read16(p+12+i*8);
+}
+static int flush_hud(void)
+{
+    int result=0;
     if(pending_hud){
         const unsigned char *p=(const unsigned char *)pending_hud;
-        if(!pending_eng1 || (p[7]&0xfd)==0x64){
+        if(pending_eng1 && pending_hud_second){
+            const unsigned char *first=(const unsigned char *)pending_hud_first;unsigned i;
+            if(first && hud_fade_quad(first,0x1a0,pending_hud_first_clut) && hud_fade_quad(p,0x1c0,pending_hud_clut)){
+                /* Both passes share the exact authored rectangle/UVs. Admit
+                 * them together, then require actual OT/material observation. */
+                for(i=0;i<4;i++)if(memcmp(first+8+i*8,p+8+i*8,6))break;
+                if(i==4){hud_fade_item(pending_hud_first,pending_frame);hud_fade_item(pending_hud,pending_frame);result=2;}
+            }
+        }else if(!pending_eng1 || (p[7]&0xfd)==0x64){
             sprite_item(pending_hud,pending_frame,SCENE_UI_HUD);
             if(pending_eng1)items[item_count-1].anchor=read16(p+8)>=160?2:1;
+        }else if(hud_fade_quad(p,0x1a0,pending_hud_clut)){
+            result=1; /* Hold first pass until the next known CLUT boundary. */
         }
         pending_hud=0;pending_eng1=0;
     }
+    pending_hud_second=0;pending_hud_first=0;return result;
 }
 static int locate_actor(const SceneEngineView *v,const unsigned char *p,uint32_t *pool,uint32_t *slot)
 {
@@ -124,11 +160,22 @@ static void __cdecl focal(int32_t value)
 }
 static int __cdecl clut(int x,int y)
 {
-    SceneEngineView v;int result;flush_hud();result=F(122,int(__cdecl *)(int,int))(x,y);
+    SceneEngineView v;int result,flushed;uintptr_t previous=pending_hud;
+    const unsigned char *frame=pending_frame;uint16_t previous_clut=pending_hud_clut;
+    flushed=flush_hud();result=F(122,int(__cdecl *)(int,int))(x,y);
+    if(started && x==0x160 && y==0x26 && flushed==1){
+        SceneEng1View e;if(scene_live_eng1(&e) && (uintptr_t)e.primitive==previous && e.frame==frame){
+            /* 335F1 is called after each pass. 73484 stays at the first
+             * record until 3360E; the final CLUT26 must not arm a third. */
+            pending_hud_first=previous;pending_hud_first_clut=previous_clut;
+            pending_hud=previous+0x28;pending_frame=frame;pending_eng1=1;pending_hud_second=1;pending_hud_clut=(uint16_t)result;
+        }
+        return result;
+    }
     if(started && x==0x160 && y>=0x20 && y<=0x24 && scene_live_view(&v)){
         pending_hud=(uintptr_t)v.primitive;pending_frame=v.frame;
     }else if(started && x==0x160 && y>=0x20 && y<=0x25){
-        SceneEng1View e;if(scene_live_eng1(&e)){pending_hud=(uintptr_t)e.primitive;pending_frame=e.frame;pending_eng1=1;}
+        SceneEng1View e;if(scene_live_eng1(&e)){pending_hud=(uintptr_t)e.primitive;pending_frame=e.frame;pending_eng1=1;pending_hud_clut=(uint16_t)result;}
     }return result;
 }
 static void __cdecl sprite(void *p)
@@ -286,6 +333,7 @@ static int __cdecl reset(int value)
     if(started && value==4 && scene_live_view(&v) && read32(v.context+0x38)==0){
         signals.reasons|=SCENE_EPOCH_RESTART;
         item_count=draw_count=pre_actor_count=0;pending_hud=last_draw_primitive=0;current_actor=NULL;memset(&effective,0,sizeof(effective));
+        pending_eng1=pending_hud_second=0;pending_hud_first=0;
     }
     return r;
 }
@@ -306,10 +354,12 @@ void scene_observe_begin(void)
     clear_observed=0;
     eng1_draw_count=0;eng1_path=0;
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
+    pending_eng1=pending_hud_second=0;pending_hud_first=0;
     signals.reasons=0;signals.lifecycle_samples=0;
 }
 void scene_observe_engine(void)
 {
+    pending_hud=0;pending_eng1=pending_hud_second=0;pending_hud_first=0;
     memset(&effective,0,sizeof(effective));old_header=old_focus=old_pools[0]=old_pools[1]=old_pools[2]=0;
     memset(old_live,0,sizeof(old_live));
     memset(old_resources,0,sizeof(old_resources));

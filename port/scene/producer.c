@@ -164,9 +164,14 @@ void scene_producer_upload(const void *rectangle,const void *source)
     const int16_t *r=rectangle;SceneProducerView v;uint32_t n,i,id;int row,b;
     HERC_TEX_ROW_MAPPING mapping;if(!enabled)return;if(r[2]<=0 || r[3]<=0)return;
     n=(uint32_t)r[2]*r[3]*2;if(n>VRAM)fail("upload source extent");refresh();memset(input,0,n);
-    {Life *l=span(source,n);if(l && l->observed){uint32_t start=(uint32_t)((uintptr_t)source-l->base);
+    /* 1FC90 uploads a fixed128KiB even when the archive member/owner ends
+     * earlier (FOREST/VORTEX). Preserve only the proven owned/read prefix;
+     * rejecting the whole span loses valid artwork, certifying its tail
+     * would invent bytes. Other producer classes retain their full bounds. */
+    {Life *l=span(source,1);if(l && l->observed){uint32_t start=(uint32_t)((uintptr_t)source-l->base),limit=l->bytes-start;
+        if(limit>n)limit=n;
         for(i=0;i<nr;i++)if(ranges[i].life==l->id){uint32_t a=ranges[i].offset,z=a+ranges[i].bytes;
-            if(a<start)a=start;if(z>start+n)z=start+n;if(z>a)memset(input+a-start,ARCHIVE,z-a);}
+            if(a<start)a=start;if(z>start+limit)z=start+limit;if(z>a)memset(input+a-start,ARCHIVE,z-a);}
     }}
     if(view(&v)){
         uintptr_t s=(uintptr_t)source;

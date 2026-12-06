@@ -23,6 +23,8 @@ static const void *map_key;
 static const void *eng1_pool_keys[3];
 static unsigned long engine,level,previous_tick,epoch;
 static int started;
+static uint32_t completed_sequence;
+static int sequence_labels;
 static const char *directory;
 static int (__cdecl *real_shade)(int);
 static int shade_level=0x80;
@@ -42,7 +44,7 @@ static int save_tick(unsigned long tick)
 }
 void scene_l2_install(void *table)
 {
-    uintptr_t *slots=table;directory=getenv("HERCULES_L2_DUMP");
+    uintptr_t *slots=table;directory=getenv("HERCULES_L2_DUMP");sequence_labels=getenv("HERCULES_L2_SEQUENCE")!=NULL;
     if((directory && *directory) || scene_has_consumer()){
         real_shade=(int (__cdecl *)(int))slots[143];slots[143]=(uintptr_t)observe_shade;
         scene_observe_install(table);
@@ -54,6 +56,8 @@ void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsig
 }
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
+    /* Diagnostic ordinal has host-session lifetime, including DLL rebinds.
+     * Snapshot simulation tick/epoch retain their separate native identity. */
     scene_notify_reset();
     engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
     eng1_pool_keys[0]=eng1_pool_keys[1]=eng1_pool_keys[2]=NULL;
@@ -101,9 +105,10 @@ static void end_eng1(unsigned long tick)
     if(!assets)assets=scene_eng1_assets(&v,level,epoch);
     memset(&host,0,sizeof(host));scene_observe_finish_eng1(&host);host_textures(&host);
     snapshot=scene_eng1_tick(&v,&host,assets,tick);
+    completed_sequence++;scene_notify_report(snapshot,completed_sequence);
     if(!scene_validate(assets,assets->bytes)||!scene_validate(snapshot,snapshot->bytes)){fputs("ENG1 scene: invalid snapshot\n",stderr);exit(2);}
     scene_publish(assets,snapshot);
-    if(directory && *directory)scene_dump(directory,assets,snapshot,save_tick(tick));
+    if(directory && *directory){uint32_t label=sequence_labels?completed_sequence:tick;scene_dump(directory,assets,snapshot,save_tick(label),label);}
     scene_free(snapshot);previous_tick=tick;
 }
 void scene_l2_end(unsigned long tick)
@@ -136,7 +141,7 @@ void scene_l2_end(unsigned long tick)
     if(!scene_validate(assets,assets->bytes) || !scene_validate(snapshot,snapshot->bytes)){
         fprintf(stderr,"L2 scene: invalid snapshot\n");exit(2);
     }
-    scene_publish(assets,snapshot);
-    if(directory && *directory)scene_dump(directory,assets,snapshot,save_tick(tick));
+    scene_publish(assets,snapshot);completed_sequence++;
+    if(directory && *directory){uint32_t label=sequence_labels?completed_sequence:tick;scene_dump(directory,assets,snapshot,save_tick(label),label);}
     scene_free(snapshot);previous_tick=tick;
 }

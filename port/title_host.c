@@ -1347,10 +1347,12 @@ int main(int argc, char **argv)
                 stop_host("oracle detail", "expected a zero-based Training tick through 9599", 1);
         } else if (strcmp(argv[arg], "--eng1-checkpoint") == 0 && arg + 1 < argc) {
             char *end;
-            unsigned long tick = strtoul(argv[++arg], &end, 10);
-            if (*end || tick == 0 || tick >= sizeof(eng1_extra_checkpoints) / sizeof(eng1_extra_checkpoints[0]))
-                stop_host("ENG1 checkpoint", "expected a positive tick through 9600", 1);
-            eng1_extra_checkpoints[tick] = true;
+            const char *value=argv[++arg];
+            if(strcmp(value,"all")==0){unsigned long tick;for(tick=1;tick<sizeof(eng1_extra_checkpoints)/sizeof(eng1_extra_checkpoints[0]);tick++)eng1_extra_checkpoints[tick]=true;}
+            else {unsigned long tick = strtoul(value, &end, 10);
+                if (*end || tick == 0 || tick >= sizeof(eng1_extra_checkpoints) / sizeof(eng1_extra_checkpoints[0]))
+                    stop_host("ENG1 checkpoint", "expected all or a positive tick through 9600", 1);
+                eng1_extra_checkpoints[tick] = true;}
         } else if (strcmp(argv[arg], "--eng1-sweep-seed") == 0 && arg + 1 < argc) {
             char *end;
             errno = 0;

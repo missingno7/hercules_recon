@@ -5,11 +5,13 @@ renderer checks each draw's conservative wrapped UV rectangle and omits only
 draws that could sample UNKNOWN bytes. Valid draws continue; ENG3 no longer
 falls back to a complete classic frame because one material is unavailable.
 TITLE retains its indexed-image presenter. ENG1 source probes now consume an
-engine1 L2 scene for Training/password1; see [the ENG1 boundary](../scene/eng1b.md)
+engine1 L2 scene; see [the ENG1 boundary](../scene/eng1b.md)
 for native composition, backdrop/HUD, submitted floor silhouettes and omissions.
 Enhanced source probes additionally support scoped rotated, paired, screen and
 group sprites through [typed ENG1 notices](../scene/eng1c.md). The normal engine
 archive and release host contain no notification code.
+Campaign route coverage, additional backdrop/colour data and retained-data
+frontiers are described in [the sc1d extension](../scene/eng1d.md).
 
 This probe-only SDL3 GPU backend consumes `port/scene/SceneSnapshot`, separately
 from the classic renderer seam. Classic stays the default. The ordinary release
@@ -27,15 +29,35 @@ it rebuilds the host from port sources and retains source-built rX engine DLLs.
 SDL is pinned to 3.4.16. The GPU driver is SDL's D3D12 backend, with DXBC compiled
 by the system `d3dcompiler_47.dll`; no new external shader dependency is needed.
 
-From the repository root, launch the retained native probe:
+For source DLL switching and keyboard play, build the source smoke host. From
+the repository root in PowerShell (MSVC2022 Win32, SDL3.4.16):
 
 ```powershell
-New-Item -ItemType Directory -Force work/campaign_r/rL2/live/play-profile | Out-Null
-work/campaign_r/rL2/live/bin-msvc/hercules_eng1_probe.exe --windowed --assets assets/pc/HERCULES --profile work/campaign_r/rL2/live/play-profile --renderer modern
+$cmake = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'
+& $cmake -S port -B work/sc1/d/build -G 'Visual Studio 17 2022' -A Win32 -DSDL3_DIR=C:/tools/sdl3-3.4.16-i686/lib/cmake/SDL3 -DHERCULES_BUILD_GAME_SMOKE=ON -DHERCULES_BUILD_SCENE_EXTRACTION=ON -DHERCULES_BUILD_SCENE_NOTIFICATIONS=ON -DHERCULES_BUILD_MODERN_RENDERER=ON -DHERCULES_ENG1_GAP_LINK_LOG=D:/Prog/hercules_scene1/work/sc1/d/eng1-link.log
+& $cmake --build work/sc1/d/build --config RelWithDebInfo --target hercules_eng1_probe_link_audit -- /m:1 /nodeReuse:false
+& $cmake --build work/sc1/d/build --config RelWithDebInfo --target hercules_game_smoke -- /m:1 /nodeReuse:false
+```
+
+`python -B work/sc1/d/build.py --notices on` records these build inputs and
+copies the complete source bundle to `work/sc1/d/bin-play`. The CMake smoke
+output is `work/sc1/d/build/smoke/RelWithDebInfo`. Keep the source `title.dll`,
+`eng1.dll`, `eng3.dll`, SDL3 and their matching PDBs beside the executable.
+The host verifies source DLL markers and the host directory before loading.
+It is a probe build; the release host remains independent of this renderer.
+
+Launch the retained source game host:
+
+```powershell
+New-Item -ItemType Directory -Force work/sc1/d/play/manual-profile | Out-Null
+& .\work\sc1\d\bin-play\hercules_game_smoke.exe --windowed --assets .\assets\pc\HERCULES --profile .\work\sc1\d\play\manual-profile --renderer modern --modern-size 960x720 --steps 10000
 ```
 
 Navigate the normal TITLE menu/password UI and play with the existing configured
-keyboard controls. Alt+Enter toggles desktop fullscreen. The window is resizable;
+keyboard controls: arrows move, Z jumps, X swings the sword, C punches, D
+power-punches and S changes weapon. Omit script-walk, tape and engine-idle
+options for keyboard play. The 10000-dispatch limit is a finite probe cap.
+Alt+Enter toggles desktop fullscreen. The window is resizable;
 the GPU target follows actual swapchain pixels. Add `--modern-aspect 16:9` for
 private horizontal widening, or `--modern-size 1920x1080` to choose initial client
 size. Default modern framing is 4:3 with black bars. TITLE uses its completed
@@ -116,7 +138,13 @@ panel's intra-group order and alternate texture bank are retained.
 
 Finite regression/captures and remaining limitations are recorded in
 `work/campaign_r/rL2/live/handoff.md`. `--modern-capture DIR` saves actually
-rendered ticks 100/300/600 as PNGs; headless finite probes render every snapshot.
+rendered ticks 100/300/600 as PNGs. `--modern-capture-ticks
+100,300,600,1500,3000` selects other completed ticks; headless finite probes
+render every snapshot.
+Add `--modern-capture-sequence` to select by completed-snapshot ordinal since
+host launch. This keeps captures aligned with a finite input tape when native
+level ticks reset after death; the PNG label is the ordinal and the log retains
+the source tick/epoch. Snapshot simulation identity is unchanged.
 `--modern-input-smoke` is diagnostic only: RIGHT at ticks120-180, and in a window
 resize/fullscreen/restore at ticks200/240/280. Scripted fixtures consume synthetic
 keys; use the normal launch above for live keyboard play.

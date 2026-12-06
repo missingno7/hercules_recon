@@ -2,6 +2,7 @@
  * it does not traverse the renderer, project, interpret animation or read files. */
 #include "scene_internal.h"
 #include "producer.h"
+#include "eng1_backdrop.h"
 #include <windows.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -44,10 +45,12 @@ SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t ep
 {
     SceneAssets *s=begin(SCENE_ASSETS,level,epoch);uint32_t i,k;uint64_t h=UINT64_C(14695981039346656037);
     EArray meshes={0,0,sizeof(SceneMesh)},points={0,0,4},faces={0,0,sizeof(SceneMeshFace)},mats={0,0,sizeof(SceneMaterial)};
+    EArray selectors={0,0,2};
     if(v->mesh_count>1024)fail("mesh directory count");
     for(i=1;i<=v->mesh_count;i++){
         const unsigned char *entry=v->meshes+(i-1)*4,*p=entry+4*(int16_t)u16(entry);SceneMesh m;
         require(p,4);memset(&m,0,sizeof(m));m.id=i;m.first_point=points.n;m.point_count=p[2];m.first_face=faces.n;m.face_count=p[2]?p[3]:0;
+        push(&selectors,p,1);
         if(m.point_count>64)fail("mesh vertex index extent");push(&points,p+4,m.point_count);
         for(k=0;k<m.face_count;k++){
             const unsigned char *f=p+8+m.point_count*4+k*8;SceneMeshFace face;SceneMaterial mat;uint32_t j;
@@ -61,6 +64,7 @@ SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t ep
         }push(&meshes,&m,1);
     }
     array(&s,SCENE_MESHES,&meshes);array(&s,SCENE_PACKED_POINTS,&points);array(&s,SCENE_FACES,&faces);array(&s,SCENE_MATERIALS,&mats);
+    array(&s,SCENE_ENG1_MESH_SELECTORS,&selectors);
     section(&s,SCENE_SINE,v->trig,4096,2);
     /* Content ID excludes header epoch and pointers. */
     for(i=sizeof(*s);i<s->bytes;i++){h^=((const unsigned char *)s)[i];h*=UINT64_C(1099511628211);}
@@ -71,6 +75,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     SceneSnapshot *s=begin(SCENE_TICK,assets->level,host->scene_epoch);int layer,row,col;uint32_t pool,slot,nparts=0;
     EArray cells={0,0,sizeof(SceneEng1Cell)},actors={0,0,sizeof(SceneActor)},info={0,0,sizeof(SceneActorRenderInfo)};
     EArray resident={0,0,sizeof(SceneEng1Cell)},windows={0,0,sizeof(SceneEng1RetainedRow)};
+    EArray basis={0,0,sizeof(SceneEng1CellBasis)};
     EArray draws={0,0,sizeof(SceneSubmission)},draw_parts={0,0,sizeof(SceneSpritePart)};
     EArray notices={0,0,sizeof(SceneEng1Sprite)};
     SceneSpritePart *parts=NULL;SceneEffects fx;SceneCamera camera;
@@ -98,6 +103,9 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
                 if(!id)continue;if(id>v->mesh_count)fail("cell mesh id");memset(&c,0,sizeof(c));c.row=row;c.column=col;c.layer=layer;c.height=v->heights[layer];c.packed=packed;
                 entry=v->cell_info+((packed>>11)&8191)*4;c.section_index=u16(entry);c.flags=u16(entry+2);child=v->sections+c.section_index*16;
                 c.section_x=(int32_t)u32(child);c.section_z=(int32_t)u32(child+4);c.angles=u32(child+8);c.reference=u16(child+12);c.row_variant=u16(child+14);
+                {SceneEng1CellBasis b;const unsigned char *ref=v->sections+c.reference*16;
+                    b.row=row;b.column=col;b.layer=layer;b.reference_x=(int32_t)u32(ref);b.reference_z=(int32_t)u32(ref+4);b.corners=b.flags=0;
+                    if(v->corners&&!(c.flags&8)){b.corners=u32(v->corners+(c.flags>>4)*4);b.flags=1;}push(&basis,&b,1);}
                 push(&resident,&c,1);
                 if(row>=v->bounds[layer][0]&&row<=v->bounds[layer][1])push(&cells,&c,1);
             }
@@ -148,10 +156,15 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     memset(&camera,0,sizeof(camera));camera.center_x=v->state.center_x;camera.center_y=v->state.center_y;camera.focal=v->state.focal;camera.width=320;camera.height_pixels=240;
     section(&s,SCENE_CAMERA,&camera,1,sizeof(camera));section(&s,SCENE_ENG1_STATE,&v->state,1,sizeof(v->state));array(&s,SCENE_ENG1_CELLS,&cells);
     array(&s,SCENE_ENG1_RESIDENT_CELLS,&resident);array(&s,SCENE_ENG1_RETAINED_ROWS,&windows);
+    array(&s,SCENE_ENG1_CELL_BASIS,&basis);section(&s,SCENE_ENG1_COLORS,v->mesh_colors,512,4);
     array(&s,SCENE_ACTORS,&actors);array(&s,SCENE_ACTOR_RENDER_INFO,&info);section(&s,SCENE_SPRITE_PARTS,parts,nparts,sizeof(*parts));free(parts);
     if(nparts)s->coverage|=SCENE_HAS_SPRITE_PARTS;
     {uint32_t clear[2]={host->clear_observed,host->clear_index};section(&s,SCENE_ENG1_CLEAR,clear,1,sizeof(clear));}
-    if(v->backdrop.kind&&v->tilemap){
+    if(v->backdrop.kind==5){
+        SceneOverlayItem strips[SCENE_ENG1_PARALLAX_CAPACITY];
+        uint32_t n=scene_eng1_parallax_items(v->parallax_x,v->parallax_color,v->backdrop.clut,strips);
+        section(&s,SCENE_ENG1_PARALLAX_ITEMS,strips,n,sizeof(*strips));s->coverage&=~SCENE_SKY_UNEXTRACTED;
+    }else if(v->backdrop.kind&&v->tilemap){
         SceneEng1Backdrop back=v->backdrop;back.width=(int16_t)u16(v->tilemap);back.height=(int16_t)u16(v->tilemap+2);
         if(back.width<=0||back.height<=0||(uint64_t)back.width*back.height>1048576)fail("backdrop grid extent");
         section(&s,SCENE_ENG1_BACKDROP,&back,1,sizeof(back));section(&s,SCENE_ENG1_TILE_WORDS,v->tilemap+4,back.width*back.height,2);

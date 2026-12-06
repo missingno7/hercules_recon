@@ -27,7 +27,9 @@ enum SceneSectionKind {
     SCENE_TEXTURE_VALIDITY,
     SCENE_ENG1_STATE, SCENE_ENG1_CELLS, SCENE_ENG1_BACKDROP, SCENE_ENG1_TILE_WORDS, SCENE_ENG1_CLEAR,
     SCENE_ENG1_RESIDENT_CELLS, SCENE_ENG1_RETAINED_ROWS,
-    SCENE_ENG1_SPRITES, SCENE_ENG1_SPRITE_PARTS
+    SCENE_ENG1_SPRITES, SCENE_ENG1_SPRITE_PARTS,
+    SCENE_ENG1_MESH_SELECTORS, SCENE_ENG1_CELL_BASIS, SCENE_ENG1_COLORS,
+    SCENE_ENG1_PARALLAX_ITEMS /* SceneOverlayItem[], authored 3C600/3C980 strips */
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -68,9 +70,13 @@ typedef struct SceneEng1Cell {
     int32_t section_x, section_z;
     uint32_t angles, reference, row_variant;
 } SceneEng1Cell;
+typedef struct SceneEng1CellBasis {
+    int32_t row,column,layer,reference_x,reference_z;
+    uint32_t corners,flags; /* bit0: corner DWORD observed; flat route doesn't need it */
+} SceneEng1CellBasis;
 typedef struct SceneEng1Backdrop {
     int32_t scroll_x,scroll_y,width,height;
-    uint32_t kind,color; /* 1:42320, 2:2FA0. A decoded periodic 16-pixel grid. */
+    uint32_t kind,color; /* Periodic grid: 1:42320,2:2FA0,3:E400,4:36C40;5:3C600 strips. */
     uint16_t clut,pad;
 } SceneEng1Backdrop;
 typedef struct SceneEng1RetainedRow {

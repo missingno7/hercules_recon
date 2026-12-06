@@ -8,7 +8,7 @@ static void write_blob(const char *p,const SceneSnapshot *s)
         fprintf(stderr,"L2 scene: cannot write %s\n",p);exit(2);
     }
 }
-void scene_dump(const char *dir,const SceneAssets *a,const SceneSnapshot *s,int tick)
+void scene_dump(const char *dir,const SceneAssets *a,const SceneSnapshot *s,int tick,uint32_t label)
 {
     static uint32_t previous_lo,previous_hi;static int wrote_assets;
     char path[2048];uint32_t actors,parts;
@@ -17,7 +17,7 @@ void scene_dump(const char *dir,const SceneAssets *a,const SceneSnapshot *s,int 
         write_blob(path,a);wrote_assets=1;previous_lo=a->assets_id_lo;previous_hi=a->assets_id_hi;
     }
     if(tick){
-        if(snprintf(path,sizeof(path),"%s/tick_%08u.hsc",dir,s->tick)>=(int)sizeof(path))exit(2);
+        if(snprintf(path,sizeof(path),"%s/tick_%08u.hsc",dir,label)>=(int)sizeof(path))exit(2);
         write_blob(path,s);
     }
     scene_section(s,SCENE_ACTORS,sizeof(SceneActor),&actors);scene_section(s,SCENE_SPRITE_PARTS,sizeof(SceneSpritePart),&parts);
