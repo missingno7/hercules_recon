@@ -160,7 +160,9 @@ extern long g_raster_clip_y1;       /* 0x43a48c */
 extern unsigned long g_tpage_page;           /* 0xa8e6f4 */
 extern long g_tpage_abr;            /* 0xa8e6f8 */
 extern long g_tpage_direct;         /* 0xa8e6fc */
-extern unsigned char g_exe_ba01fc;  /* render suppression */
+/* Original 0x5f91/0x5fb3 writes and 0xac60 reads share RVA 0x7a01fc.
+ * The timing owner supplies this same byte to GPU dispatch. */
+extern unsigned char g_host_engine_call_flag_7a01fc;
 extern unsigned char g_exe_96e698, g_exe_96e699, g_exe_96e69a, g_exe_96e69b;
 
 extern void __cdecl graphics_native_06ee0(unsigned char, unsigned char, unsigned char);
@@ -182,7 +184,7 @@ void __cdecl host_0ac60(unsigned long *ot)
     unsigned long *p, *next;
     unsigned int code;
 
-    if (!g_exe_ba01fc) {
+    if (!g_host_engine_call_flag_7a01fc) {
         if (g_exe_96e698)
             graphics_native_06ee0(g_exe_96e699, g_exe_96e69a, g_exe_96e69b);
         graphics_native_06ff0();
@@ -199,7 +201,7 @@ void __cdecl host_0ac60(unsigned long *ot)
             break;
         code = PB(7);
         if ((code & 0xe0) == 0x20) {
-            if (g_exe_ba01fc)
+            if (g_host_engine_call_flag_7a01fc)
                 continue;
             code &= ~2;
             if (code == 0x2c) {
@@ -281,7 +283,7 @@ void __cdecl host_0ac60(unsigned long *ot)
             else
                 host_0d420();
         } else if ((code & 0xe0) == 0x60) {
-            if (g_exe_ba01fc)
+            if (g_host_engine_call_flag_7a01fc)
                 continue;
             g_raster_texture = VRAM_PAGE(g_tpage_page >> 1);
             if (g_tpage_direct)
@@ -313,7 +315,7 @@ void __cdecl host_0ac60(unsigned long *ot)
             else
                 host_0cab0();
         } else if ((code & 0xe0) == 0x40) {
-            if (g_exe_ba01fc)
+            if (g_host_engine_call_flag_7a01fc)
                 continue;
         } else if ((code & 0xe0) == 0xe0 || (code & 0xe0) == 0) {
             if (code == 0xe1) {
@@ -348,7 +350,7 @@ void __cdecl host_0ac60(unsigned long *ot)
             }
         }
     }
-    if (!g_exe_ba01fc) {
+    if (!g_host_engine_call_flag_7a01fc) {
         host_070c0(0xff);
         graphics_native_07140();
         graphics_native_06620();

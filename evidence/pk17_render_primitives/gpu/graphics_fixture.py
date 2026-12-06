@@ -56,7 +56,7 @@ SERVICES = {
 }
 DATA = {
     '_g_host_vram': VRAM,
-    '_g_exe_ba01fc': 0xBA01FC,
+    '_g_host_engine_call_flag_7a01fc': 0xBA01FC,
     '_g_exe_96e698': 0x96E698,
     '_g_exe_96e699': 0x96E699,
     '_g_exe_96e69a': 0x96E69A,

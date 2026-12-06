@@ -17,7 +17,8 @@ void __cdecl host_cd_unpause_9db0(void)
     if (g_exe_96e62c != 0 && cleanup_native_9c30() != 0)
         mciSendStringA(audio_stop_command, 0, 0, 0);
     if (g_exe_96e628 != 0) {
-        g_exe_96e624 += timeGetTime() - g_exe_96e628;
+        DWORD now = timeGetTime();
+        g_exe_96e624 += now - g_exe_96e628;
         g_exe_96e628 = 0;
     }
     g_exe_96e62c = 0;
@@ -45,7 +46,8 @@ void __cdecl host_cd_resume_9f60(void)
             g_exe_96e62c = mciSendStringA(command, 0, 0, 0) == 0;
         }
         if (g_exe_96e628 != 0) {
-            g_exe_96e624 += timeGetTime() - g_exe_96e628;
+            tick = timeGetTime();
+            g_exe_96e624 += tick - g_exe_96e628;
             g_exe_96e628 = 0;
         }
     }
