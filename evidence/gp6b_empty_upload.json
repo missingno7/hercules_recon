@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "base_commit": "448c327192f39778471d225b3231fc5eec4363dd",
+  "oracle_sha256": "b3ab3ee9e5c973bb245d8eed795e8e7065d7dfc371e412e602b2059af894a551",
+  "source": "port/title_host.c",
+  "source_sha256": "5d82fc8363ec0f34d18d2308a49a64f634704031750c9f1da3f0101915dcb281",
+  "harness": "scripts/eng1_empty_upload_replay.py",
+  "harness_sha256": "547010a1f79fbce212e08c89b24e9c5720e81e154e6469ff16436393b3d461ff",
+  "trigger": {
+    "route": "password6",
+    "tape": "mixed",
+    "completed_ticks": 741,
+    "rectangle": [
+      127,
+      512,
+      1,
+      0
+    ],
+    "caller": "ENG1 027a0, src/eng1/level_frame_01e50.c:589",
+    "call_chain": [
+      "eng1_027a0",
+      "dispatch_local_03a50",
+      "native_scheduled_dispatch"
+    ]
+  },
+  "original": "EXE A73A andA810 compare signed startY against startY+signedHeight; nonpositive height branches toA8DB CALLBD80 without pixel or VRAM access. Existing canonical src/pc/host_gpu_0a3a0.c host_0a710 already implements this; the host upload guard prevented it.",
+  "change": "Forward signed-nonpositive-height rectangles directly through existing renderer backend and return ignored zero, preserving BD80. Pixel/VRAM span checks apply to positive-height uploads.",
+  "new_globals": "None; no original data identity changes. The existing backend uses original EXE absolute VRAM96e6e0 only inside skipped loops.",
+  "fixtures": [
+    {
+      "compiler": "vc5",
+      "path": "work/gp6b/package/findings/empty-upload-vc5.json",
+      "sha256": "916f65219faf5be60ca043c0000e5a7fcb95a3ee7252264e7b5f2772a0fa6bc8",
+      "paired_cases": 72
+    },
+    {
+      "compiler": "modern",
+      "path": "work/gp6b/package/findings/empty-upload-modern.json",
+      "sha256": "62428cc98abb309be1969ddc86a00801b34f5ad8c1735f5a4536f9d0e215f62c",
+      "paired_cases": 72
+    }
+  ],
+  "limit": "Finite zero/negative height cases with an unmapped pixel pointer; BD80 is a recording boundary. Source fixture changes static linkage only, preserving wrapper body and compiling canonical backend. Dead cdecl argument slots and ignored EAX are outside comparison; no matching promotion or original OS module startup."
+}

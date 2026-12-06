@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "base_commit": "448c327192f39778471d225b3231fc5eec4363dd",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "source": "src/eng1/camera_smoothing_26730.c",
+  "source_sha256": "0a891d9e81f1ae44838033e2704eebd0489baf372c60fde8618c640c10016d7c",
+  "harness": "scripts/eng1_level6_stack_replay.py",
+  "harness_sha256": "a29874e2337a27670197e1af3511d23419bd7559702ba537b770b21efe96821a",
+  "scope": "Bounded residual-stack derivation for empty equal-color level6 lists; no new function acceptance or general uninitialized-memory claim.",
+  "original_instructions": [
+    {
+      "rva": "0x25f16",
+      "effect": "Deferred CALL leaves return10025f1a at P-8; low WORD5f1a is the current eighth lane."
+    },
+    {
+      "rva": "0xf217",
+      "effect": "F180 CALL20b50 leaves return1000f21c at P-28, proving unequal eighth lane even when all six color bytes agree."
+    },
+    {
+      "rva": "0xf12a",
+      "effect": "F0a0 CALL20b50: its entry PUSH ECX at20b50 writes pre-query integer Y at P-28."
+    },
+    {
+      "rva": "0x20c13",
+      "effect": "In-bounds query replaces P-28 with63-(((z+63)&ffff)>>1&63), in0..63. Early flag/X/Y exits retain the saved integer Y. No later20b50 local write; nested20990 receives values and a grid stream pointer, not this caller-local address."
+    },
+    {
+      "rva": "0x1e810",
+      "effect": "Leaf following-attachment callback does not write P-28; trailing leaves only preserve the most recent decisive value."
+    },
+    {
+      "rva": "0x26b45..0x26b5a",
+      "effect": "Eighth-lane WORD inequality sets EDX1 independently of incoming registers and uncleared stack;26730 dispatches5a60 even for six equal real bytes."
+    }
+  ],
+  "measured_idle_paths": [
+    {
+      "completed_ticks": 40,
+      "deferred_kinds": [
+        "0x2024",
+        "0x2023"
+      ],
+      "spatial_count": 0,
+      "active_kind": 0,
+      "parent_xyz": [
+        146935808,
+        64167033,
+        8388608
+      ],
+      "parent_flags": 2,
+      "parent_distinct": true,
+      "pre_query_integer_y": 977,
+      "grid_flag": 0,
+      "row_count": 2,
+      "grid_height": 18,
+      "row_start": [
+        0,
+        0
+      ],
+      "row_width": [
+        80,
+        80
+      ],
+      "row": 1,
+      "x_cell": 35,
+      "y_cell": 14,
+      "eighth_target_word": 32,
+      "eighth_current_word": "0x5f1a",
+      "change_flag": 1
+    },
+    {
+      "completed_ticks": 98,
+      "deferred_kinds": [
+        "0x2024",
+        "0x2023",
+        "0x2030"
+      ],
+      "spatial_count": 0,
+      "active_kind": 0,
+      "f0a0_parent_xyz": [
+        139927552,
+        64930322,
+        8388608
+      ],
+      "parent_flags": 2,
+      "parent_distinct_from_trailing_leaf": true,
+      "pre_query_integer_y": 988,
+      "eighth_target_word": 32,
+      "eighth_current_word": "0x5f1a",
+      "change_flag": 1
+    }
+  ],
+  "admitted_history": "Empty spatial list, active kind0,1..7 deferred pointers inside original bridged71440..71d00 owner, first callback originalF180. Walk original1e810 tail leaves backward to decisive originalF180/F0a0. F0a0 requires distinct non-null parent, parent bit8 clear, no alias to a trailing leaf, and saved integer-Y WORD!=5f1a; both the saved value and possible grid weight then prove flag1.",
+  "retained_guards": "Other histories, deferred extent outside1..7, unknown callback, parent alias/flags or exceptional saved WORD remain guarded. Existing camera/color extents and partial pending/target overlap remain guarded.",
+  "data_map": {
+    "path": "work/gp6b/package/findings/data-references.json",
+    "sha256": "013fc5ec25507ec708bdb4daad7d8e2eb4125359fe528648e7399765ebcc6843",
+    "kind35_cell": "0x586dc",
+    "original_pointer": "0x1000f0a0"
+  },
+  "fixtures": [
+    {
+      "compiler": "vc5",
+      "path": "work/gp6b/package/findings/stack-vc5.json",
+      "sha256": "edea179feb30d296cf1abb3227c87d6235ad83ef1587347a33563a186d4163cd",
+      "paired_cases": 120,
+      "source_only_guards": 16
+    },
+    {
+      "compiler": "modern",
+      "path": "work/gp6b/package/findings/stack-modern.json",
+      "sha256": "3868ba62a7e78b3f9c85d689259b2639429e8d8a1758665fcf4329968a1f7dfa",
+      "paired_cases": 120,
+      "source_only_guards": 16
+    }
+  ],
+  "fixture_limit": "F0a0 native20b50 executes real early exits and in-bounds scans over explicitly allocated zero-cell fixture rows, including actual tick40 geometry. Native25d00/299d0/callbacks/26730 execute. F180 grid/bounds and source empty-spatial query are declared recording boundaries; ordered arguments, all module writes, parent/actor buffers and5a60 arguments compare. This does not claim complete grid/render equivalence.",
+  "caller_reload_evidence": "25f04 reloads original7139c for each deferred CALL25f16;25f1a reloads71ce0. Known decisive/tail callbacks preserve callback-table identity, deferred list and count, so their post-call identities describe the actual last calls."
+}

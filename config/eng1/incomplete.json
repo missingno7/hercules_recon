@@ -536,9 +536,9 @@
       "symbol": "_eng1_call_26730",
       "source": "src/eng1/camera_smoothing_26730.c",
       "kind": "incomplete_branch",
-      "condition": "Empty level6 color list with equal effective bytes outside the evidenced f180/1e810 deferred tail (two entries, empty 714c0 spatial list, active kind zero, original callbacks); unsupported camera/color list extents or partial pending/target overlap.",
+      "condition": "Empty level6 color list with equal effective bytes outside evidenced deferred tails: spatial list empty, active kind zero, 1..7 deferred entries starting with original f180, final decisive f180/f0a0 optionally followed by original 1e810 leaves, f0a0 distinct unchanged parent with bit8 clear and pre-query Y WORD unequal5f1a; unsupported camera/color list extents or partial pending/target overlap.",
       "runtime_report": "Existing eng1_incomplete_behavior reports RVA 0x26730 and terminates before camera writes.",
-      "evidence": "evidence/eng1_level6_stack.json",
+      "evidence": "evidence/gp6b_level6_stack_tail.json",
       "consumers": [
         {
           "source": "src/eng1/actor_pipeline.c",
@@ -1335,5 +1335,40 @@
     "provisional_generation_is_prior_generation_provenance": true,
     "scope": "Source replaces the all-entry marker for supported non-level-6 paths. Level 6 and storage-prefix guards remain explicit incomplete branches."
   },
-  "diagnostic_generation": "Generated bodies exist only in ignored work/ under explicit --include-incomplete; no canonical source provider or completion claim."
+  "diagnostic_generation": "Generated bodies exist only in ignored work/ under explicit --include-incomplete; no canonical source provider or completion claim.",
+  "resolved_section_bindings": [
+    {
+      "rva": "0x31a70",
+      "symbol": "eng1_31a70",
+      "kind": "existing_code_provider_identity",
+      "original_pointer_cell": "0x5cecc",
+      "evidence": "evidence/gp6b_level6_render_bindings.json",
+      "scope": "Existing unchanged ENG1 provider now bound by its original HIGHLOW dispatch cell; legacy shared ledger symbol title_19120 was not defined in the active ENG1 link. No new function matching claim."
+    },
+    {
+      "rva": "0x31a20",
+      "symbol": "eng1_31a20",
+      "kind": "existing_code_provider_identity",
+      "original_pointer_cell": "0x5ced4",
+      "evidence": "evidence/gp6b_level6_render_bindings.json",
+      "scope": "Existing unchanged ENG1 provider now bound by original HIGHLOW dispatch cell; legacy shared ledger symbol title_190d0 absent from active ENG1 link. No new function matching claim."
+    },
+    {
+      "rva": "0x31bc0",
+      "symbol": "eng1_31bc0",
+      "kind": "existing_code_provider_identity",
+      "original_pointer_cell": "0x5ced8",
+      "evidence": "evidence/gp6b_level6_render_bindings.json",
+      "scope": "Existing unchanged ENG1 provider now bound by original HIGHLOW dispatch cell; legacy shared ledger symbol title_19270 absent from active ENG1 link. No new function matching claim."
+    }
+  ],
+  "resolved_host_boundaries": [
+    {
+      "module": "HERCULES.EXE",
+      "rva": "0xa710",
+      "service": "texture upload slot129 (+0x204)",
+      "evidence": "evidence/gp6b_empty_upload.json",
+      "scope": "Host guard now admits signed nonpositive height through the existing canonical backend, which skips all pixel/VRAM access and still invokes BD80. Password6 mixed reaches height0 from ENG1 027a0."
+    }
+  ]
 }

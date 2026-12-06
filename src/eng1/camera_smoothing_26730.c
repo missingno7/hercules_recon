@@ -28,6 +28,7 @@ static const unsigned char color_order[6]={0,2,1,3,5,4};
 struct SpatialEffectView;
 struct Effect;
 extern void __cdecl eng1_native_code_target_00f180(struct SpatialEffectView *);
+extern void __cdecl eng1_native_code_target_00f0a0(struct SpatialEffectView *);
 extern void __cdecl follow_attachment_scale(struct Effect *);
 extern unsigned long g_configuration_dword_7139c;
 extern unsigned char *g_pipeline_actor_7200c;
@@ -35,19 +36,50 @@ typedef void (__cdecl *Level6Callback)(void *);
 typedef struct Level6CallbackPair { Level6Callback first, update; } Level6CallbackPair;
 static int level6_tail_changed(void)
 {
-    unsigned char *first, *last;
+    unsigned char *first, *last, *parent;
+    unsigned long deferred=D(71ce0),index,j;
+    unsigned last_kind;
+    unsigned long before_y;
     Level6CallbackPair *callbacks=(Level6CallbackPair *)g_configuration_dword_7139c;
-    if(D(714c0)!=0 || D(71ce0)!=2 || !g_pipeline_actor_7200c ||
+    if(D(714c0)!=0 || deferred<1 || deferred>7 || !g_pipeline_actor_7200c ||
        *(unsigned short *)(g_pipeline_actor_7200c+0x2e)!=0 || !callbacks)
         return 0;
     first=(unsigned char *)D(71ce4);
-    last=(unsigned char *)D(71ce8);
-    if(!first || !last ||
-       (*(unsigned short *)(first+0x2e)&0x1ffU)!=36U ||
-       (*(unsigned short *)(last+0x2e)&0x1ffU)!=48U)
+    if(!first || (*(unsigned short *)(first+0x2e)&0x1ffU)!=36U ||
+       callbacks[36].update!=(Level6Callback)eng1_native_code_target_00f180)
         return 0;
-    return callbacks[36].update==(Level6Callback)eng1_native_code_target_00f180 &&
-           callbacks[48].update==(Level6Callback)follow_attachment_scale;
+    index=deferred;
+    while(index!=0) {
+        --index;
+        last=(unsigned char *)g_actor_pipeline_storage_71440.dword_cells[0x8a4/4+index];
+        if(!last)return 0;
+        last_kind=*(unsigned short *)(last+0x2e)&0x1ffU;
+        if(last_kind==48U) {
+            if(callbacks[48].update!=(Level6Callback)follow_attachment_scale)return 0;
+            continue;
+        }
+        if(last_kind==36U)
+            return callbacks[36].update==(Level6Callback)eng1_native_code_target_00f180;
+        if(last_kind!=35U ||
+           callbacks[35].update!=(Level6Callback)eng1_native_code_target_00f0a0)
+            return 0;
+        /* F0a0's f12a CALL20b50 saves pre-query integer Y at P-28
+         * (20b50 PUSH ECX). At20c13 an in-bounds query replaces it with
+         * a weight in0..63; early exits retain integer Y. Following
+         * 1e810 leaves never write P-28. Their actor buffers must not
+         * alias this parent, whose post-call Y proves the copied input.
+         * Current lane P-8 remains25f16's return WORD5f1a. See
+         * evidence/gp6b_level6_stack_tail.json and native grid replay. */
+        parent=*(unsigned char **)(void *)(last+0x5c);
+        if(!parent || parent==last || (*(unsigned long *)(parent+0x50)&8UL))
+            return 0;
+        for(j=index+1;j<deferred;++j)
+            if((unsigned char *)g_actor_pipeline_storage_71440.dword_cells[0x8a4/4+j]==parent)
+                return 0;
+        before_y=(unsigned long)*(long *)(parent+4)-0x20000UL;
+        return ((before_y>>16)&0xffffUL)!=0x5f1aUL;
+    }
+    return 0;
 }
 
 static void validate_level6(void)

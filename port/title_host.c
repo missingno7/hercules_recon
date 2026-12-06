@@ -531,6 +531,15 @@ static int __cdecl upload_title_rect(int rect_address, int pixels)
     unsigned long bytes;
 
     memcpy(&rect, (const void *)(uintptr_t)rect_address, sizeof(rect));
+    /* EXE A710: A73A/A810 skip all pixel access for signed height<=0,
+     * then A8DB still invokes BD80. ENG1 027A0 reaches height zero.
+     * Keep the backend callback; no source or VRAM span is accessed.
+     * Evidence: evidence/gp6b_empty_upload.json. */
+    if (rect.height <= 0) {
+        memcpy(&native_rect, &rect, sizeof(native_rect));
+        port_renderer_upload_rect(&native_rect, (unsigned long *)(uintptr_t)pixels);
+        return 0;
+    }
     if (!upload_rect_supported(&rect))
         stop_host("texture upload slot 129 (+0x204)", "unsupported texture rectangle", unsupported_service_exit);
     bytes = (unsigned long)rect.width * rect.height * 2;

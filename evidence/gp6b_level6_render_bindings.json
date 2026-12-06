@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "base_commit": "448c327192f39778471d225b3231fc5eec4363dd",
+  "scope": "Original-backed code identities for existing unchanged active ENG1 renderer providers; no source or matching status change.",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "bindings": [
+    {
+      "rva": "0x31a70",
+      "symbol": "eng1_31a70",
+      "original_pointer_cell": "0x5cecc",
+      "original_dispatch_index": 3,
+      "existing_ledger_id": "eng1.shared_31a70",
+      "legacy_symbol": "_title_19120",
+      "active_source": "src/eng1/render_unit_30010.cpp",
+      "source_sha256": "79fba52fa9696bec3bbe06bb21baac6a35fc3f35060e5a3d118e8047181c1b4f",
+      "fresh_masked_equal": true,
+      "native_extent": 336,
+      "paired_cases_per_compiler": 84,
+      "limit": "Code binding and bounded behavior only; masked equality is not strict acceptance.",
+      "fixture_receipts": [
+        {
+          "path": "work/gp6b/package/findings/render-vc5.json",
+          "sha256": "e8352836bddda318d5c523965c8b41a38870f53e1f5b09ae2169ea2f35ac1195"
+        },
+        {
+          "path": "work/gp6b/package/findings/render-modern.json",
+          "sha256": "ed2302f8e669a1b250f5a0e49b1d4c55b958b02427c1bb2836149446ace1fc83"
+        }
+      ]
+    },
+    {
+      "rva": "0x31a20",
+      "symbol": "eng1_31a20",
+      "original_pointer_cell": "0x5ced4",
+      "original_dispatch_index": 5,
+      "existing_ledger_id": "eng1.shared_31a20",
+      "legacy_symbol": "_title_190d0",
+      "active_source": "src/eng1/render_unit_30010.cpp",
+      "source_sha256": "79fba52fa9696bec3bbe06bb21baac6a35fc3f35060e5a3d118e8047181c1b4f",
+      "fresh_masked_equal": true,
+      "native_extent": 80,
+      "paired_cases_per_compiler": 6,
+      "limit": "Code binding and finite cache-copy behavior only; masked equality is not strict acceptance.",
+      "fixture_receipts": [
+        {
+          "path": "work/gp6b/package/findings/render-vc5.json",
+          "sha256": "e8352836bddda318d5c523965c8b41a38870f53e1f5b09ae2169ea2f35ac1195"
+        },
+        {
+          "path": "work/gp6b/package/findings/render-modern.json",
+          "sha256": "ed2302f8e669a1b250f5a0e49b1d4c55b958b02427c1bb2836149446ace1fc83"
+        }
+      ]
+    },
+    {
+      "rva": "0x31bc0",
+      "symbol": "eng1_31bc0",
+      "original_pointer_cell": "0x5ced8",
+      "original_dispatch_index": 6,
+      "existing_ledger_id": "eng1.shared_31bc0",
+      "legacy_symbol": "_title_19270",
+      "active_source": "src/eng1/render_unit_30010.cpp",
+      "source_sha256": "79fba52fa9696bec3bbe06bb21baac6a35fc3f35060e5a3d118e8047181c1b4f",
+      "fresh_masked_equal": true,
+      "native_extent": 368,
+      "paired_cases_per_compiler": 168,
+      "limit": "Code binding and finite skip/interpolation behavior only; masked equality is not strict acceptance.",
+      "fixture_receipts": [
+        {
+          "path": "work/gp6b/package/findings/render-vc5.json",
+          "sha256": "e8352836bddda318d5c523965c8b41a38870f53e1f5b09ae2169ea2f35ac1195"
+        },
+        {
+          "path": "work/gp6b/package/findings/render-modern.json",
+          "sha256": "ed2302f8e669a1b250f5a0e49b1d4c55b958b02427c1bb2836149446ace1fc83"
+        }
+      ]
+    }
+  ],
+  "data_reference_receipt": {
+    "path": "work/gp6b/package/findings/data-references.json",
+    "sha256": "013fc5ec25507ec708bdb4daad7d8e2eb4125359fe528648e7399765ebcc6843"
+  },
+  "data_reference_review": "Refcorr exact data-site multisets for31a70/31bc0. In31a20 the modern load cache+index*8+4 folds native LEA(cache+index*8),load+4; both use original70840 eight-byte pairs. Pointer cells independently verify original HIGHLOW and compiled zero-addend initializer."
+}
