@@ -140,7 +140,7 @@ static void set_resource(int id, unsigned short count, unsigned long length,
     g_actor_resources[id].unknown_012 = auxiliary;
 }
 
-void __cdecl engine_diagnostic(const char *format, ...)
+void __cdecl dbg_printf(const char *format, ...)
 {
     va_list args;
     ++diagnostic_calls;

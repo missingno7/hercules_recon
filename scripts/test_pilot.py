@@ -256,6 +256,27 @@ extern TitleRecord g_26110[81];
     return projected
 
 
+def resource_pool_dependency_fixture(source, output):
+    """Name the standalone g_resource_root extern as the 70d5c aggregate member.
+
+    The canonical bridge declares the section-image symbol _g_resource_root
+    while resource_rebind.c reaches the same storage through the 70d5c state
+    object. Link only this fixture's declaration to the aggregate so both
+    translation units observe one cell, as they do at the original address.
+    """
+    text = source.read_text(encoding='utf-8')
+    declaration = 'extern unsigned char *g_resource_root;'
+    if declaration not in text:
+        raise ValueError('engine_dependency_bridges g_resource_root declaration moved')
+    header = ROOT / 'src/eng1/resource_runtime_data.h'
+    text = text.replace(declaration, '#include "' + header.as_posix() + '"', 1)
+    text = text.replace('#include "../shared/engine_interface.h"',
+                        '#include "' + (ROOT / 'src/shared/engine_interface.h').as_posix() + '"')
+    projected = output / 'engine_dependency_bridges_pool.c'
+    projected.write_text(text, encoding='utf-8', newline='\n')
+    return projected
+
+
 def run(toolchain, suite="pilot"):
     identity = verify_toolchain(toolchain)
     parent = ROOT / "build/tests"
@@ -298,6 +319,14 @@ def run(toolchain, suite="pilot"):
                                 projection_sha256=digest(projected.read_bytes()),
                                 functions=['title_04d80', 'title_04dd0'],
                                 projection='canonical donor bodies selected as readiness providers'))
+    if suite == 'resource_pool_pipeline':
+        owner = ROOT / 'src/eng1/engine_dependency_bridges.c'
+        projected = resource_pool_dependency_fixture(owner, output)
+        units[units.index(owner)] = projected
+        projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
+                                source_sha256=digest(owner.read_bytes()),
+                                projection_sha256=digest(projected.read_bytes()),
+                                projection='g_resource_root declaration bound to the 70d5c aggregate member'))
     if suite == 'host_frame_protocol':
         owner = ROOT / 'src/pc/host_setup.c'
         projected, proof = notification_fixture(owner, output, toolchain)

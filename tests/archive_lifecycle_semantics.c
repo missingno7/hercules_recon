@@ -5,8 +5,7 @@
 #include "../src/pc/archive_lifecycle.c"
 extern void __cdecl archive_shutdown(void);
 
-ArchiveDirectoryEntry g_archive_directory[1024];
-int g_archive_logical_positions[1024];
+ArchiveArrayState g_archive_array_state_5177d0;
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
 char g_archive_read_mode[] = "rb";
@@ -42,7 +41,7 @@ static void check(const char *name, int passed)
 
 static int make_archive(const unsigned long *keys, int key_count, int complete)
 {
-    ArchiveDirectoryEntry rows[1024];
+    ArchiveOwnerDirectoryEntry rows[1024];
     FILE *file;
     int i;
     size_t bytes;

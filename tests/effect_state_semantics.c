@@ -6,6 +6,18 @@
 typedef char layout[(offsetof(Effect,render_flags)==0x54 && offsetof(Effect,scale)==0x3a && offsetof(Effect,ticks)==0x30 && offsetof(Effect,step)==0x72)?1:-1];
 static unsigned checks,failures;
 #define CHECK(c) do {++checks; if(!(c)){++failures;printf("FAIL line %d\n",__LINE__);}}while(0)
+/* The tick/script callbacks declared by effect_state.c belong to other
+ * providers; this fixture drives only the initializers and wrapped_delta, so
+ * any call into them is a failure. */
+Effect *g_normal_actor_pool;
+unsigned long eng1_sim_state_72110;
+long g_cluster_tick_6fe30, g_busy, g_cluster_unknown_6fe28;
+long *g_cluster_script_cursor_6fcf0, *g_cluster_script_start_6fe0c;
+void release_actor(Effect *p) { (void)p; CHECK(0); }
+int remove_actor(Effect *p) { (void)p; CHECK(0); return 0; }
+unsigned int random_limit(int n) { (void)n; CHECK(0); return 0; }
+void select_frame(Effect *p, int n) { (void)p; (void)n; CHECK(0); }
+void LinkedSoundFx_6da0(int a, void *b) { (void)a; (void)b; CHECK(0); }
 int main(void)
 {
     Effect p,expected;int i,j,d;long x,y;

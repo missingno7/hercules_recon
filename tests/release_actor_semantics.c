@@ -2,7 +2,8 @@
 #include <string.h>
 #include "../src/shared/release_actor_repaired.c"
 KindInfo g_kind_info[65536];
-signed char g_special_kind;
+signed char g_active_category_70cfe;
+#define g_special_kind g_active_category_70cfe
 static unsigned checks, failures;
 static int calls, order[4], mutate;
 static Actor snapshots[4];

@@ -8,7 +8,8 @@ enum {
 };
 
 KindInfo g_kind_info[8];
-signed char g_special_kind;
+signed char g_active_category_70cfe;
+#define g_special_kind g_active_category_70cfe
 static int events[32];
 static int event_count;
 static int checks;
@@ -60,7 +61,7 @@ void detach_attachment(Actor *p) { record_event(EV_ATTACHMENT, p); }
 void detach_buffer(Actor *p) { record_event(EV_BUFFER, p); }
 void unlink_12c(Actor *p) { record_event(EV_CLEAN_294B0, p); }
 void unlink_0e4(Actor *p) { record_event(EV_CLEAN_29620, p); }
-void actor_refusal_296b0(Actor *p) { record_event(EV_REFUSAL, p); }
+void hide_and_unlink(Actor *p) { record_event(EV_REFUSAL, p); }
 void release_pending_action(void *p)
 {
     record_event(EV_PENDING, current_actor);

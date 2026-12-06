@@ -1,20 +1,16 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "../src/shared/resource_rebind.c"
 
 EngineInterface g_engine_interface;
-u8 *g_resource_root;
-u8 g_root_count_70ed0;
-u8 g_root_count_70ed1;
-u8 g_root_count_70ed2;
-u8 g_root_count_70ed3;
 u8 g_packed_byte_70cf0;
 u8 g_packed_byte_70cf1;
 u8 g_packed_byte_70cf2;
-u8 g_active_category_70cfe;
+signed char g_active_category_70cfe;
 u8 g_mode_table_value_70d00;
-u8 g_active_row_70d01;
-u16 g_selected_width_70d12;
+signed char g_active_row_70d01;
+short g_selected_width_70d12;
 s16 g_element_width_70d14;
 u8 *g_header_pointer_70d28;
 u8 *g_header_pointer_70d2c;
@@ -28,20 +24,15 @@ u8 *g_header_pointer_70d4c;
 u8 *g_header_pointer_70d50;
 u8 *g_header_pointer_70d54;
 u8 *g_header_pointer_70d58;
-u8 *g_header_pointer_70d6c;
 u8 *g_header_pointer_70d48;
-u8 g_clear_byte_70ecc;
-u8 g_header_byte_70ecd;
-u8 g_group_count_70ece;
-u8 g_group_flag_70ecf;
-u8 *g_root_group_rows_70d5c[4];
-u16 g_group_reset_count_70dac;
-u32 g_reset_dwords_70d70[15];
-u16 g_reset_words_70dae[15];
-u16 g_group_cumulative_70e4c[16];
-u8 *g_rebuilt_row_pointers_70dcc[16];
-u16 g_rebuilt_row_offsets_70e0c[32];
 u8 *g_allocated_row_slots_71e40[32];
+ResourceRebindState g_resource_rebind_state_70d5c;
+
+void __cdecl eng1_incomplete_behavior(unsigned long rva, const char *reason)
+{
+    printf("unexpected incomplete behavior 0x%lx: %s\n", rva, reason);
+    exit(0xe1);
+}
 u8 g_mode_lookup_5df0b[256];
 
 static ResourceCallbackContext context;
@@ -144,9 +135,9 @@ int main(void)
           g_selected_width_70d12 == 0x1234 && g_element_width_70d14 == 6);
     check("selected row establishes cumulative lengths and exact reset prefix",
           g_group_reset_count_70dac == 0 &&
-          g_group_cumulative_70e4c[0] == 5 &&
-          g_group_cumulative_70e4c[1] == 12 &&
-          g_group_cumulative_70e4c[2] == 21 &&
+          g_resource_group_state_70e4c.cumulative_by_row[0] == 5 &&
+          g_resource_group_state_70e4c.cumulative_by_row[1] == 12 &&
+          g_resource_group_state_70e4c.cumulative_by_row[2] == 21 &&
           g_header_pointer_70d6c == blob + 0x116 &&
           g_header_pointer_70d48 == blob + 0x118);
     for (i = 0; i < 15; ++i) {
@@ -179,7 +170,7 @@ int main(void)
     check("selector accepts the signed upper boundary row table slot",
           g_group_count_70ece == 1 && g_group_flag_70ecf == 0x66 &&
           g_selected_width_70d12 == 0x3456 &&
-          g_group_cumulative_70e4c[0] == 11);
+          g_resource_group_state_70e4c.cumulative_by_row[0] == 11);
     resource_select_group(3);
     check("selector above signed upper boundary leaves current row state",
           g_group_count_70ece == 1 && g_group_flag_70ecf == 0x66 &&
