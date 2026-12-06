@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "module": "ENG1.DLL",
+  "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "base_commit": "69a285095e9a5d1bc8e2d3d526f2385f58b82d4e",
+  "source": "src/eng1/actor_handlers_mid.c",
+  "before_sha256": "d899cd30b3f58b15c2abf63c73e2e93e57aa8dcad2d93f01175e23d8ccf08c56",
+  "after_sha256": "781410e259dfbcdefeb27002359b55b87f65e79cb5cf511fea3848e501e86535",
+  "observed_failure": {
+    "tape": "mixed",
+    "completed_ticks": 548,
+    "index": 22,
+    "actor_kind": 1,
+    "field": "top pointer DWORD, +0x0c",
+    "instruction_rva": "0x22a87",
+    "address_rva": "0x6ff74",
+    "stream_rva": "0x53f20",
+    "stream_record": [
+      49,
+      0
+    ],
+    "diagnostic": "GP7 player cursor=22 ticks=0 state=0 image_rva=53f20 top_rva=6ff74; GP7 index=22 line=1089 tick=-549"
+  },
+  "producer": {
+    "function_rva": "0x15d00",
+    "status": "RECONSTRUCTED; finite native/VC5/modern replay, not an accepted match",
+    "selection_instruction_rva": "0x1641c",
+    "increment_instruction_rva": "0x15d26",
+    "scope": "Native -35/held0 root selection and cursor21/ticks0 -> cursor22/sprite49/ticks0 agree with both fresh compilers. The prior tick reports sprite48. No upstream defect on these measured paths."
+  },
+  "layout": {
+    "table_rva": "0x6fd00",
+    "table_size": 224,
+    "stride": 28,
+    "records": 8,
+    "target_rva": "0x6ff74",
+    "initial_bytes": "00000000",
+    "section": ".data",
+    "raw_end": "0x6e800",
+    "virtual_end": "0x74658",
+    "file_backed": false,
+    "ownership": "Unowned loader-zero gap. 6ff74 equals 6fee8+17*8+4 arithmetically; the existing kind-info owner proves only the eight-byte prefix6fee8..6fef0. No row17 or ninth cluster record is claimed.",
+    "following_table_owners": {
+      "_g_cluster_groups_6fd00": "0x6fd00",
+      "_g_cluster_effect_6fde0": "0x6fde0",
+      "_g_cluster_spawn_timer_6fde4": "0x6fde4",
+      "_g_cluster_bosses_6fde8": "0x6fde8",
+      "_g_cluster_read_pointer_6fdec": "0x6fdec",
+      "_g_cluster_left_6fdf0": "0x6fdf0",
+      "_g_cluster_right_6fdfc": "0x6fdfc",
+      "_g_kind_info": "0x6fee8",
+      "_g_mesh_cached_column_6ffb8": "0x6ffb8",
+      "_g_scene_cell_6ffbc": "0x6ffbc",
+      "_g_panel_prefix_6ffc0": "0x6ffc0",
+      "_g_normal_actor_pool": "0x72860"
+    },
+    "bridge": "One generated section-image allocation; COFF symbols retain original RVA offsets. The group table and all measured neighbours are bridged. No new storage or bridge binding was added.",
+    "section_image_object_sha256": "46b0a9c17e5e8e708e40d4dbb74aef8640ea97c173eaa5c0b942e2ef895f0923",
+    "eng1_refcorr_map_drift": []
+  },
+  "change": "Admit cursor22 only at the native kind1/player top-pointer read, alongside the prior cursor8 allowance. Other out-of-record accesses remain guarded. The original signed index and live DWORD read are unchanged.",
+  "compiler_steering": "Extending the existing arithmetic preflight argument maps cursor22 to7 solely for validation. A separate if branch shifted VC5 private label identities and was rejected by repin. The arithmetic form freshly preserves all38 accepted complete contributions and ordered relocations. This is diagnostic-guard steering, not a compiler-dependent gameplay exception.",
+  "preservation": {
+    "accepted_rows": 1592,
+    "changed_unit_accepted_peers": 38,
+    "masked_rows": 8,
+    "masked_identity_and_symbols_unchanged": true,
+    "title_linked_rows": 43,
+    "title_complete_objects": 36,
+    "repin_receipt_sha256": "b77145e29d2dbf05f370bfed6010edabcb283ef07a33d6e8fecbf15e789a4b79"
+  },
+  "compiler_calls": {
+    "object_attempts": 822,
+    "dependency_preprocess_invocations": 180,
+    "scope": "Historical verification/steering and dual-compiler fixture attempts, including rejected attempts; native CMake builds are separate retained logs."
+  },
+  "runtime": {
+    "checkpoint_sha256": "31130bf01c7105a8bb1091273c4e14db1292d1736540be9addcc89eaa5039537",
+    "prior_checkpoint_sha256": "6dc1880529a53b5dabc73f5886fea18c69ca6f5273681f8c7c01c286cb95057b",
+    "checkpoint_passed": true,
+    "routes": [
+      {
+        "route": "training",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "6a2941bfc11fa60f575f83f9dfaff9292ce6c1f248d2e41c9fd18eda64636d91",
+          "6a2941bfc11fa60f575f83f9dfaff9292ce6c1f248d2e41c9fd18eda64636d91"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password1",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "6a2941bfc11fa60f575f83f9dfaff9292ce6c1f248d2e41c9fd18eda64636d91",
+          "6a2941bfc11fa60f575f83f9dfaff9292ce6c1f248d2e41c9fd18eda64636d91"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password2",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "b0b21c6f00c3874297268e40a33f4c030263eef5cded392ed4c42e12af79cabb",
+          "b0b21c6f00c3874297268e40a33f4c030263eef5cded392ed4c42e12af79cabb"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password3",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "26778b3b07f99a2dff92ef107b96c69ec87293c13d2b1ba63339b32e9a8fb6e1",
+          "26778b3b07f99a2dff92ef107b96c69ec87293c13d2b1ba63339b32e9a8fb6e1"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password5",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "fc7212715f51c0918ea42996e1b04759964352ce5ea61f6d4839d34459749c9f",
+          "fc7212715f51c0918ea42996e1b04759964352ce5ea61f6d4839d34459749c9f"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password6",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "eng1_source_guard",
+          "original_rva": "0x26730",
+          "caller": {
+            "name": "validate_level6",
+            "probe_image_rva": "0x0000b1ba",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\camera_smoothing_26730.c",
+            "line": 33
+          }
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password7",
+        "ticks_reached": 658,
+        "first_stop": {
+          "kind": "eng1_source_guard",
+          "original_rva": "0x75e3",
+          "caller": {
+            "name": "play_actor_sound",
+            "probe_image_rva": "0x0000966f",
+            "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\audio_behavior.c",
+            "line": 310
+          }
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "3a1ce8e4688fbb2ae6641429488794dd0da3635ba5fab9f4005529e05f9b92ac",
+          "3a1ce8e4688fbb2ae6641429488794dd0da3635ba5fab9f4005529e05f9b92ac"
+        ],
+        "unchanged_from_prior_mixed": false,
+        "frames_unchanged_from_prior_mixed": false
+      },
+      {
+        "route": "password8",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "1b1765c9028abd2d91f3acbfde81337044f6a9f3e56660850c5ea109f4f7e2ff",
+          "1b1765c9028abd2d91f3acbfde81337044f6a9f3e56660850c5ea109f4f7e2ff"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password9",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "2d56d106f81d96925264e35bcdb3412eacac129fa16e6fc4146587e92f0f69de",
+          "2d56d106f81d96925264e35bcdb3412eacac129fa16e6fc4146587e92f0f69de"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password10",
+        "ticks_reached": 1217,
+        "first_stop": {
+          "kind": "runtime_stop",
+          "message": "TITLE host: TITLE script: step budget or window closed before the scripted boundary"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "fd1b8bff7565f9457c54e0320ae6745943948bf7b512372cbf23fd66339fb398",
+          "fd1b8bff7565f9457c54e0320ae6745943948bf7b512372cbf23fd66339fb398"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password11",
+        "ticks_reached": 3000,
+        "first_stop": null,
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "3f9d3519008923ed7b8aa417450fc58d4fce742c8cdd4c15f860b427037a2055",
+          "3f9d3519008923ed7b8aa417450fc58d4fce742c8cdd4c15f860b427037a2055"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password12",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 12,
+          "phase": 207,
+          "engine_ticks": 0
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password100",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 100,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password101",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 101,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password102",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 102,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      },
+      {
+        "route": "password103",
+        "ticks_reached": 0,
+        "first_stop": {
+          "kind": "title_endpoint",
+          "password_level": 103,
+          "phase": 230,
+          "engine_ticks": 0,
+          "module": "title"
+        },
+        "deterministic": true,
+        "idle_matches_baseline": true,
+        "state_tape_sha256": [
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "unchanged_from_prior_mixed": true,
+        "frames_unchanged_from_prior_mixed": true
+      }
+    ],
+    "l7_pairs": {
+      "idle": {
+        "ticks": [
+          719,
+          719
+        ],
+        "tape_sha256": [
+          "12a1a1fa80c9d356e91afa2a0bb2ba25c7e374eb743faf6609045ac11921e247",
+          "12a1a1fa80c9d356e91afa2a0bb2ba25c7e374eb743faf6609045ac11921e247"
+        ],
+        "deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": false
+      },
+      "mixed": {
+        "ticks": [
+          658,
+          658
+        ],
+        "tape_sha256": [
+          "3a1ce8e4688fbb2ae6641429488794dd0da3635ba5fab9f4005529e05f9b92ac",
+          "3a1ce8e4688fbb2ae6641429488794dd0da3635ba5fab9f4005529e05f9b92ac"
+        ],
+        "deterministic": true,
+        "frame_deterministic": true,
+        "texture_uploads_deterministic": false
+      }
+    },
+    "source_module_hashes": {
+      "eng1.dll": "130be77f55cd3e2636bba476c6a086bfb841c705f57c3e2e06dcb9fde1703279",
+      "eng3.dll": "136e19a990ec4dcb3dc7d6f3cec3477785ef58bec8f99a3a2b52a812445e2b5a",
+      "hercules_game_smoke.exe": "f953c7fb904095f92a82fc355584fc1c5fd7cad3255087d8b32cbea41251431c",
+      "SDL3.dll": "f1bb47248f69cb48c96fd2181063e7aea6a03e2fa852c22a31210c8e037f5e8d",
+      "title.dll": "ee573ab2eba6bbefe3792c926a04a6679ec5cb39333fb40cd124683209911b20"
+    },
+    "limit": "Determinism is the existing state/frame projection. Final paired texture-upload diagnostic hashes vary; original uncleared caches were retained.",
+    "next_stop": {
+      "rva": "0x75e3",
+      "function": "play_actor_sound",
+      "source": "src/eng1/audio_behavior.c",
+      "reason": "actor4000 opaque row words"
+    }
+  },
+  "receipts": {
+    "cursor-replay.json": "be9b5fefab1e72f2f8862cb2cdd992ca49b49ea3dc3c7adaa662512081266afa",
+    "read-replay.json": "63a50d1bcc5f8b34cd3b7094c33c7552d52c3a299a6686c6c058491a15ea5e75",
+    "runtime.json": "bcede9e208dcf3440abe3b30e5663d011ee40cfc600a248a43b4b66980906de4"
+  },
+  "limits": "No original executable or DLL was launched as a process. Original instructions ran only in bounded Unicorn fixtures. No new matching acceptance, table capacity, whole-image equality or complete original gameplay claim.",
+  "measured_source_runtime_read": {
+    "scope": "Temporary logging in the generated modern build input only; canonical source and config unchanged. Mixed password7 at the admitted cursor22 read.",
+    "generated_input_before_sha256": "5afe69f373402ecd35857a2a4b9d6fa749b712d5152b9f4e4f068bc347ab6e62",
+    "generated_probe_sha256": "61165e358d80e4e529fda3550614d8152d68dbf3de3fd111ba17978f5cbfdd44",
+    "observations": [
+      "GP7_VALUE index=22 address_rva=6ff74 value=0",
+      "GP7_VALUE index=22 address_rva=6ff74 value=0"
+    ],
+    "ticks_requested": 600,
+    "ticks_completed": 600,
+    "first_stop": []
+  }
+}

@@ -1080,7 +1080,13 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 q=g_frame_owner_72860+i;
                 if(q->kind==1 && g_frame_owner_72860->y>=0x2d00000 && a->z<g_frame_owner_72860->z+0x80000 && a->x>=q->x-0x100000 && a->x<=q->x+0x100000) {
                     RemoveFxIdLinks_7f8e(0x1c7,0);
-                    require_cluster_group_index(q->index-(q->index==8),0x22440UL);
+                    /* Native 22a79..22a87 uses the player's animation cursor.
+                     * Cursor 8 reads 6fdec; cursor 22 (53f20 record {49,0})
+                     * reads loader-zero DWORD 6ff74, beyond the 224-byte owner.
+                     * Both addresses retain their original section-image bytes;
+                     * neither establishes another group record. See
+                     * evidence/gp7_cluster_cursor_2026_12_06.json. */
+                    require_cluster_group_index(q->index-(q->index==8)-15*(q->index==22),0x22440UL);
                     RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q->index].top);
                     eng1_native_code_target_00266a0(p,3,0);
                     if(!random_limit(4)) LinkedSoundFx_6da0(0x1c5,0);

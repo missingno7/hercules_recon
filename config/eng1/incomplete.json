@@ -49,11 +49,11 @@
       "source": "src/eng1/actor_handlers_mid.c",
       "function": "eng1_22440",
       "kind": "incomplete_data_read",
-      "condition": "Before every group-record read/write outside records 0..7, and before any index-8 field except the measured q->index top-pointer read at RVA 0x6fdec: signed index < 0 or > 8.",
-      "original_context": "The original group owner is 224 bytes (eight 28-byte records). The L7 path reaches index 8 at native 0x22a79..0x22a87, reading the separate zero-fill DWORD at 0x6fdec; no ninth record or higher reachable index is established.",
-      "runtime_report": "The one index-8 top-pointer read uses the provisional loader-zero cell at 0x6fdec. All other out-of-table reads remain fail-before-read; higher indices remain guarded.",
-      "evidence": "evidence/dx1_eng1_data_extents_2026_12_04.json; original 224-byte owner evidence in evidence/lv1_runtime_cells_2026_12_02.json; native random call order at 0x225cc..0x225f4. See work/m1/audit_22440.md.",
-      "verification": "Only the measured index-8 top-pointer read is admitted. Eight-record extent remains 224 bytes; wider capacity and semantic ownership remain provisional. Y-then-X source calls follow native order."
+      "condition": "Group-record accesses outside records 0..7 remain guarded, except the native player-cursor top-pointer reads at indices 8 (RVA 0x6fdec) and 22 (RVA 0x6ff74).",
+      "original_context": "The group owner remains 224 bytes at RVA 0x6fd00. Native 22a79..22a87 sign-extends the kind-1 player animation cursor, rather than a group number. Mixed L7 reaches cursor 22 in original stream 53f20 record {49,0}; the resulting separate loader-zero DWORD 6ff74 is inside the bridged original .data image.",
+      "runtime_report": "Mixed password 7 previously completed 548 ticks, then guarded cursor22/top at6ff74. This measured read is now admitted; other unsupported accesses remain fail-before-access.",
+      "evidence": "evidence/gp7_cluster_cursor_2026_12_06.json; evidence/dx1_eng1_data_extents_2026_12_04.json; evidence/lv1_runtime_cells_2026_12_02.json",
+      "verification": "Native, freshly compiled VC5 and modern 15d00 producer replay agrees on root53f20 and cursor21->22. This does not enlarge the group owner or admit other out-of-table fields."
     },
     {
       "module": "ENG1.DLL",
