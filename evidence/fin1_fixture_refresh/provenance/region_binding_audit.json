@@ -1,0 +1,2407 @@
+{
+  "schema": 1,
+  "scope": "Fixture region and direct binding audit against original PE section maps and current build section-image COFF maps; no semantic equivalence claim.",
+  "fixtures": [
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/78f0.json",
+      "fixture_sha256": "0dfed4131f0e0e184ec362285459f4a866e67a992972090c313c0fb077bb636a",
+      "family": "e3g78f0",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "owner",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 320,
+          "initial": {
+            "fill": 85
+          },
+          "valid": true
+        },
+        {
+          "name": "descriptor",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 64,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "buffer",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 2048,
+          "initial": {
+            "fill": 204
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/7b90.json",
+      "fixture_sha256": "0673a8d4c84c2b652740fa4bc2a1ce95da873c71400210414903fbd671eead64",
+      "family": "e3g7b90",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "key",
+          "kind": "original_image",
+          "va": "0x1004254c",
+          "rva": "0x4254c",
+          "size": 1,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "level",
+          "kind": "original_image",
+          "va": "0x1003fa24",
+          "rva": "0x3fa24",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "counter",
+          "kind": "original_image",
+          "va": "0x1003fa28",
+          "rva": "0x3fa28",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "rect",
+          "kind": "original_image",
+          "va": "0x10035100",
+          "rva": "0x35100",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 1000,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "context",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "owner",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 320,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_4254c",
+          "expected_va": "0x1004254c",
+          "section_image_va_candidates": [
+            "0x1004254c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_effect_level_6ee64",
+          "expected_va": "0x1003fa24",
+          "section_image_va_candidates": [
+            "0x1003fa24"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_draw_count_3fa28",
+          "expected_va": "0x1003fa28",
+          "section_image_va_candidates": [
+            "0x1003fa28"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_rect_35100",
+          "expected_va": "0x10035100",
+          "section_image_va_candidates": [
+            "0x10035100"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/7d10.json",
+      "fixture_sha256": "5f21a30c13bd794a5d645f38d1c9913de146eb57a5e35fb5428225ff414ab805",
+      "family": "e3g7d10",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "globals",
+          "kind": "original_image",
+          "va": "0x10041448",
+          "rva": "0x41448",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "owner",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "primitives",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 256,
+          "initial": {
+            "fill": 165
+          },
+          "valid": true
+        },
+        {
+          "name": "commands",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 64,
+          "initial": {
+            "fill": 85
+          },
+          "valid": true
+        },
+        {
+          "name": "frame",
+          "kind": "fixture_synthetic",
+          "va": "0x51003000",
+          "size": 12288,
+          "initial": {
+            "fill": 51
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_frame_41448",
+          "expected_va": "0x10041448",
+          "section_image_va_candidates": [
+            "0x10041448"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_frame_4144c",
+          "expected_va": "0x1004144c",
+          "section_image_va_candidates": [
+            "0x1004144c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/8050.json",
+      "fixture_sha256": "adb638e1bf53c70fa5b78a71ef53d5921911dc06e63eb736628f16917c847d95",
+      "family": "e3g8050",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "tablecell",
+          "kind": "original_image",
+          "va": "0x10040660",
+          "rva": "0x40660",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "count",
+          "kind": "original_image",
+          "va": "0x10040789",
+          "rva": "0x40789",
+          "size": 1,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 1000,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "context",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "table",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "stream",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 1024,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "cookie",
+          "kind": "fixture_synthetic",
+          "va": "0x52000000",
+          "size": 4,
+          "initial": null,
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_header_pointer_70d38",
+          "expected_va": "0x10040660",
+          "section_image_va_candidates": [
+            "0x10040660"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_root_count_70ed1",
+          "expected_va": "0x10040789",
+          "section_image_va_candidates": [
+            "0x10040789"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "___security_cookie",
+          "expected_va": "0x52000000",
+          "section_image_va_candidates": [],
+          "synthetic_runtime_cookie": true,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/8120.json",
+      "fixture_sha256": "bf5a4b2297ea2523542ff8192fd3ca344485b67277676d89cdeb6c15bb81ea4d",
+      "family": "e3g8120",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "tablecell",
+          "kind": "original_image",
+          "va": "0x10040664",
+          "rva": "0x40664",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "count",
+          "kind": "original_image",
+          "va": "0x1004078a",
+          "rva": "0x4078a",
+          "size": 1,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "cellptr",
+          "kind": "original_image",
+          "va": "0x10040584",
+          "rva": "0x40584",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "table",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 64,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "stream",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "cells",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 64,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "cookie",
+          "kind": "fixture_synthetic",
+          "va": "0x52000000",
+          "size": 4,
+          "initial": null,
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_e3g_table_40664",
+          "expected_va": "0x10040664",
+          "section_image_va_candidates": [
+            "0x10040664"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_cell_count_4078a",
+          "expected_va": "0x1004078a",
+          "section_image_va_candidates": [
+            "0x1004078a"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_cells_40584",
+          "expected_va": "0x10040584",
+          "section_image_va_candidates": [
+            "0x10040584"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "___security_cookie",
+          "expected_va": "0x52000000",
+          "section_image_va_candidates": [],
+          "synthetic_runtime_cookie": true,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/8340.json",
+      "fixture_sha256": "c5c999b5c918d9f5b92cd21edb33edd2beb31eda6b92ceebfc62bab87ce0fa1d",
+      "family": "e3g",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "records",
+          "kind": "original_image",
+          "va": "0x10039548",
+          "rva": "0x39548",
+          "size": 200,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "counts",
+          "kind": "original_image",
+          "va": "0x1003fa38",
+          "rva": "0x3fa38",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "shape",
+          "kind": "original_image",
+          "va": "0x10040788",
+          "rva": "0x40788",
+          "size": 1,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 1000,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "payload",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 2048,
+          "initial": {
+            "fill": 165
+          },
+          "valid": true
+        },
+        {
+          "name": "scratch",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 16,
+          "initial": {
+            "fill": 204
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_records_39548",
+          "expected_va": "0x10039548",
+          "section_image_va_candidates": [
+            "0x10039548"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d90",
+          "expected_va": "0x1003fa38",
+          "section_image_va_candidates": [
+            "0x1003fa38"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d94",
+          "expected_va": "0x1003fa3c",
+          "section_image_va_candidates": [
+            "0x1003fa3c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_shape_count_40788",
+          "expected_va": "0x10040788",
+          "section_image_va_candidates": [
+            "0x10040788"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/8610.json",
+      "fixture_sha256": "c071909043eb62d76b77d07559e7e8e9f0c0f6f4cc089bfb04dcc59fcc0c80df",
+      "family": "e3g8610",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "records",
+          "kind": "original_image",
+          "va": "0x10039548",
+          "rva": "0x39548",
+          "size": 200,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "selected",
+          "kind": "original_image",
+          "va": "0x10042544",
+          "rva": "0x42544",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "end_tick",
+          "kind": "original_image",
+          "va": "0x1003fa2c",
+          "rva": "0x3fa2c",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "index",
+          "kind": "original_image",
+          "va": "0x10035108",
+          "rva": "0x35108",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 1000,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "context",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 256,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "buffer",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 1024,
+          "initial": {
+            "fill": 204
+          },
+          "valid": true
+        },
+        {
+          "name": "strings",
+          "kind": "original_image",
+          "va": "0x10035224",
+          "rva": "0x35224",
+          "size": 36,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x35224",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "previous_record",
+          "kind": "original_image",
+          "va": "0x10039534",
+          "rva": "0x39534",
+          "size": 20,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_records_39548",
+          "expected_va": "0x10039548",
+          "section_image_va_candidates": [
+            "0x10039548"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_2d324",
+          "expected_va": "0x10042544",
+          "section_image_va_candidates": [
+            "0x10042544"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d98",
+          "expected_va": "0x1003fa2c",
+          "section_image_va_candidates": [
+            "0x1003fa2c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d9c",
+          "expected_va": "0x1003fa30",
+          "section_image_va_candidates": [
+            "0x1003fa30"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_22148",
+          "expected_va": "0x10035108",
+          "section_image_va_candidates": [
+            "0x10035108"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "??_C@_0BD@LIIE@Illegal?5Dbase?5?$CFd?5?6?$AA@",
+          "expected_va": "0x10035234",
+          "section_image_va_candidates": [
+            "0x10035234"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "??_C@_0N@EINK@?2ANIMPSX?4BIN?$AA@",
+          "expected_va": "0x10035224",
+          "section_image_va_candidates": [
+            "0x10035224"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "??_C@_0BD@NHFPLAIA@Illegal?5Dbase?5?$CFd?5?6@",
+          "expected_va": "0x10035234",
+          "section_image_va_candidates": [],
+          "synthetic_runtime_cookie": false,
+          "valid": false
+        },
+        {
+          "symbol": "??_C@_0N@PIKKGJNK@?2ANIMPSX?4BIN@",
+          "expected_va": "0x10035224",
+          "section_image_va_candidates": [],
+          "synthetic_runtime_cookie": false,
+          "valid": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/8b20.json",
+      "fixture_sha256": "71d9b412204bf777fa23713c4e148ec3a818bf4c6d7095025ce5e1f27ac1ac8a",
+      "family": "e3g8b20",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "globals",
+          "kind": "original_image",
+          "va": "0x10043000",
+          "rva": "0x43000",
+          "size": 512,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "frame",
+          "kind": "original_image",
+          "va": "0x10041448",
+          "rva": "0x41448",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "counts",
+          "kind": "original_image",
+          "va": "0x10040bb8",
+          "rva": "0x40bb8",
+          "size": 24,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "pool",
+          "kind": "original_image",
+          "va": "0x10042540",
+          "rva": "0x42540",
+          "size": 16,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "zeros",
+          "kind": "original_image",
+          "va": "0x10040528",
+          "rva": "0x40528",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "rect",
+          "kind": "original_image",
+          "va": "0x10035110",
+          "rva": "0x35110",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "draw",
+          "kind": "original_image",
+          "va": "0x1003fa38",
+          "rva": "0x3fa38",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "callbacks",
+          "kind": "original_image",
+          "va": "0x10035010",
+          "rva": "0x35010",
+          "size": 32,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 1000,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "context",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 128,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "nodes",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 1280,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "effect_state",
+          "kind": "original_image",
+          "va": "0x1003fa24",
+          "rva": "0x3fa24",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "effect_rect",
+          "kind": "original_image",
+          "va": "0x10035100",
+          "rva": "0x35100",
+          "size": 8,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_alternate_actor_pool",
+          "expected_va": "0x100431c0",
+          "section_image_va_candidates": [
+            "0x100431c0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_middle_actor_pool",
+          "expected_va": "0x10043174",
+          "section_image_va_candidates": [
+            "0x10043174"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_actor_42540",
+          "expected_va": "0x10042540",
+          "section_image_va_candidates": [
+            "0x10042540"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_2bf6e",
+          "expected_va": "0x10040bce",
+          "section_image_va_candidates": [
+            "0x10040bce"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_2bf58",
+          "expected_va": "0x10040bb8",
+          "section_image_va_candidates": [
+            "0x10040bb8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_2bf60",
+          "expected_va": "0x10040bc0",
+          "section_image_va_candidates": [
+            "0x10040bc0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_40528",
+          "expected_va": "0x10040528",
+          "section_image_va_candidates": [
+            "0x10040528"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_4052c",
+          "expected_va": "0x1004052c",
+          "section_image_va_candidates": [
+            "0x1004052c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_42548",
+          "expected_va": "0x10042548",
+          "section_image_va_candidates": [
+            "0x10042548"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_resource_list_734e4",
+          "expected_va": "0x100431c4",
+          "section_image_va_candidates": [
+            "0x100431c4"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_owner_list_73490",
+          "expected_va": "0x10043170",
+          "section_image_va_candidates": [
+            "0x10043170"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_actor_list_734f8",
+          "expected_va": "0x100431d8",
+          "section_image_va_candidates": [
+            "0x100431d8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_frame_41448",
+          "expected_va": "0x10041448",
+          "section_image_va_candidates": [
+            "0x10041448"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_frame_4144c",
+          "expected_va": "0x1004144c",
+          "section_image_va_candidates": [
+            "0x1004144c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_rect_35110",
+          "expected_va": "0x10035110",
+          "section_image_va_candidates": [
+            "0x10035110"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d90",
+          "expected_va": "0x1003fa38",
+          "section_image_va_candidates": [
+            "0x1003fa38"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_29d94",
+          "expected_va": "0x1003fa3c",
+          "section_image_va_candidates": [
+            "0x1003fa3c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_callbacks_4d6f8",
+          "expected_va": "0x10035010",
+          "section_image_va_candidates": [
+            "0x10035010"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_4254c",
+          "expected_va": "0x1004254c",
+          "section_image_va_candidates": [
+            "0x1004254c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_effect_level_6ee64",
+          "expected_va": "0x1003fa24",
+          "section_image_va_candidates": [
+            "0x1003fa24"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_draw_count_3fa28",
+          "expected_va": "0x1003fa28",
+          "section_image_va_candidates": [
+            "0x1003fa28"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_e3g_rect_35100",
+          "expected_va": "0x10035100",
+          "section_image_va_candidates": [
+            "0x10035100"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/1c010.json",
+      "fixture_sha256": "b41dcc843b8686b76a7ec29dd930b38537d1181d117f9a5e67788adfabdf4dbc",
+      "family": "e3g1c010",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "typeptr",
+          "kind": "original_image",
+          "va": "0x10040c34",
+          "rva": "0x40c34",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "groupcount",
+          "kind": "original_image",
+          "va": "0x10040bc6",
+          "rva": "0x40bc6",
+          "size": 2,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "layercount",
+          "kind": "original_image",
+          "va": "0x10040786",
+          "rva": "0x40786",
+          "size": 1,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "headerptr",
+          "kind": "original_image",
+          "va": "0x10040674",
+          "rva": "0x40674",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "groups",
+          "kind": "original_image",
+          "va": "0x1003fbd0",
+          "rva": "0x3fbd0",
+          "size": 256,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "counters",
+          "kind": "original_image",
+          "va": "0x10040c40",
+          "rva": "0x40c40",
+          "size": 256,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "types",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 256,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "headers",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 2048,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "output",
+          "kind": "fixture_synthetic",
+          "va": "0x51002000",
+          "size": 4096,
+          "initial": {
+            "fill": 165
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_2bf50",
+          "expected_va": "0x10040c34",
+          "section_image_va_candidates": [
+            "0x10040c34"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_40bc6",
+          "expected_va": "0x10040bc6",
+          "section_image_va_candidates": [
+            "0x10040bc6"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_layer_count_40786",
+          "expected_va": "0x10040786",
+          "section_image_va_candidates": [
+            "0x10040786"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_layers_40674",
+          "expected_va": "0x10040674",
+          "section_image_va_candidates": [
+            "0x10040674"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_kind_info",
+          "expected_va": "0x1003fbd0",
+          "section_image_va_candidates": [
+            "0x1003fbd0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_offsets_40c40",
+          "expected_va": "0x10040c40",
+          "section_image_va_candidates": [
+            "0x10040c40"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/e3g_guarded_entry_fixtures/22070.json",
+      "fixture_sha256": "24b95744c7766c1e5dc59ce0f53e9e7bae973ff5b80a064c6029494940322d76",
+      "family": "e3g22070",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "state",
+          "kind": "original_image",
+          "va": "0x10040580",
+          "rva": "0x40580",
+          "size": 192,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "cellptrs",
+          "kind": "original_image",
+          "va": "0x10040540",
+          "rva": "0x40540",
+          "size": 16,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "interface",
+          "kind": "original_image",
+          "va": "0x100407a0",
+          "rva": "0x407a0",
+          "size": 704,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "angle",
+          "kind": "original_image",
+          "va": "0x1003fc78",
+          "rva": "0x3fc78",
+          "size": 4,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "damper",
+          "kind": "original_image",
+          "va": "0x10039a18",
+          "rva": "0x39a18",
+          "size": 34,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x39a18",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "cells",
+          "kind": "fixture_synthetic",
+          "va": "0x51000000",
+          "size": 1024,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "sine",
+          "kind": "fixture_synthetic",
+          "va": "0x51001000",
+          "size": 8192,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_cells_40540",
+          "expected_va": "0x10040540",
+          "section_image_va_candidates": [
+            "0x10040540"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_view_405a0",
+          "expected_va": "0x100405a0",
+          "section_image_va_candidates": [
+            "0x100405a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_camera_x_405e0",
+          "expected_va": "0x100405e0",
+          "section_image_va_candidates": [
+            "0x100405e0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_camera_y_405e4",
+          "expected_va": "0x100405e4",
+          "section_image_va_candidates": [
+            "0x100405e4"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_camera_z_405e8",
+          "expected_va": "0x100405e8",
+          "section_image_va_candidates": [
+            "0x100405e8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_layer_40638",
+          "expected_va": "0x10040638",
+          "section_image_va_candidates": [
+            "0x10040638"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_unknown_40580",
+          "expected_va": "0x10040580",
+          "section_image_va_candidates": [
+            "0x10040580"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_offset_x_405f8",
+          "expected_va": "0x100405f8",
+          "section_image_va_candidates": [
+            "0x100405f8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_offset_y_405fc",
+          "expected_va": "0x100405fc",
+          "section_image_va_candidates": [
+            "0x100405fc"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_offset_z_40600",
+          "expected_va": "0x10040600",
+          "section_image_va_candidates": [
+            "0x10040600"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_damp_y_39a18",
+          "expected_va": "0x10039a18",
+          "section_image_va_candidates": [
+            "0x10039a18"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_angle_3fc78",
+          "expected_va": "0x1003fc78",
+          "section_image_va_candidates": [
+            "0x1003fc78"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_view_angle_40614",
+          "expected_va": "0x10040614",
+          "section_image_va_candidates": [
+            "0x10040614"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_center_x_4061c",
+          "expected_va": "0x1004061c",
+          "section_image_va_candidates": [
+            "0x1004061c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_center_y_40620",
+          "expected_va": "0x10040620",
+          "section_image_va_candidates": [
+            "0x10040620"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_focal_40624",
+          "expected_va": "0x10040624",
+          "section_image_va_candidates": [
+            "0x10040624"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/behavior/differential_v4_2026_12_01/fixtures/eng1_control_record_dispatch.json",
+      "fixture_sha256": "956f5fcc5d93596831af85140fd59016a5314e387732e47c04af9b0350886a97",
+      "family": "eng1_control_record_dispatch",
+      "target": "ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "section_image_object": "work/fin1/game-smoke/eng1-compat/section-image/section_image.obj",
+      "section_image_sha256": "9c6c09b8adcd09564deaf36f8fab7ab6a20cfad500b88d9e9b045cce03be7576",
+      "section_binding": "work/fin1/game-smoke/eng1-compat/section-image/section_binding.json",
+      "section_binding_sha256": "ca7020f6226249a4a5eaa88785d9de469dca478d1876bd6a24932bc4574ed590",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        476760
+      ],
+      "regions": [
+        {
+          "name": "eng1_globals",
+          "kind": "original_image",
+          "va": "0x10070e4c",
+          "rva": "0x70e4c",
+          "size": 4916,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "classifier_table",
+          "kind": "original_image",
+          "va": "0x10065678",
+          "rva": "0x65678",
+          "size": 256,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x65678",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "actor",
+          "kind": "fixture_synthetic",
+          "va": "0x61010000",
+          "size": 296,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "step_records",
+          "kind": "fixture_synthetic",
+          "va": "0x61011000",
+          "size": 12,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_collision_context",
+          "expected_va": "0x1007217c",
+          "section_image_va_candidates": [
+            "0x1007217c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_classifier_rows_65678",
+          "expected_va": "0x10065678",
+          "section_image_va_candidates": [
+            "0x10065678"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_70ede",
+          "expected_va": "0x10070ede",
+          "section_image_va_candidates": [
+            "0x10070ede"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_70eea",
+          "expected_va": "0x10070eea",
+          "section_image_va_candidates": [
+            "0x10070eea"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_70ef2",
+          "expected_va": "0x10070ef2",
+          "section_image_va_candidates": [
+            "0x10070ef2"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_70f06",
+          "expected_va": "0x10070f06",
+          "section_image_va_candidates": [
+            "0x10070f06"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_70f0a",
+          "expected_va": "0x10070f0a",
+          "section_image_va_candidates": [
+            "0x10070f0a"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_actor_70eec",
+          "expected_va": "0x10070eec",
+          "section_image_va_candidates": [
+            "0x10070eec"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng1_control_actor_70ef8",
+          "expected_va": "0x10070ef8",
+          "section_image_va_candidates": [
+            "0x10070ef8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_resource_group_state_70e4c",
+          "expected_va": "0x10070e4c",
+          "section_image_va_candidates": [
+            "0x10070e4c"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/behavior/differential_v4_2026_12_01/fixtures/eng1_status_panel_update.json",
+      "fixture_sha256": "f6e8dbe930628247f0ac47ebf9159f637f94e22c27fe7abf5bbdca2c88791918",
+      "family": "eng1_status_panel_update",
+      "target": "ENG1.DLL",
+      "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+      "section_image_object": "work/fin1/game-smoke/eng1-compat/section-image/section_image.obj",
+      "section_image_sha256": "9c6c09b8adcd09564deaf36f8fab7ab6a20cfad500b88d9e9b045cce03be7576",
+      "section_binding": "work/fin1/game-smoke/eng1-compat/section-image/section_binding.json",
+      "section_binding_sha256": "ca7020f6226249a4a5eaa88785d9de469dca478d1876bd6a24932bc4574ed590",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        476760
+      ],
+      "regions": [
+        {
+          "name": "status_globals",
+          "kind": "original_image",
+          "va": "0x1006eee8",
+          "rva": "0x6eee8",
+          "size": 17824,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "panel_coordinate_table",
+          "kind": "original_image",
+          "va": "0x1005dd80",
+          "rva": "0x5dd80",
+          "size": 256,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x5dd80",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "panel_context",
+          "kind": "fixture_synthetic",
+          "va": "0x61010000",
+          "size": 40,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "frame_current",
+          "kind": "fixture_synthetic",
+          "va": "0x61011000",
+          "size": 4984,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "frame_packet",
+          "kind": "fixture_synthetic",
+          "va": "0x61013000",
+          "size": 24,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_context_sequence_index",
+          "expected_va": "0x1006eee8",
+          "section_image_va_candidates": [
+            "0x1006eee8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_dispatch_frame_current_71ec4",
+          "expected_va": "0x10071ec4",
+          "section_image_va_candidates": [
+            "0x10071ec4"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x10070f20",
+          "section_image_va_candidates": [
+            "0x10070f20"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_color_state_prefix_6ffc8",
+          "expected_va": "0x1006ffc8",
+          "section_image_va_candidates": [
+            "0x1006ffc8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_coordinate_prefix_5dd80",
+          "expected_va": "0x1005dd80",
+          "section_image_va_candidates": [
+            "0x1005dd80"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_global_6ffd0",
+          "expected_va": "0x1006ffd0",
+          "section_image_va_candidates": [
+            "0x1006ffd0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_frame_global_73484",
+          "expected_va": "0x10073484",
+          "section_image_va_candidates": [
+            "0x10073484"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_panel_70820",
+          "expected_va": "0x10070820",
+          "section_image_va_candidates": [
+            "0x10070820"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/behavior/differential_v4_2026_12_01/fixtures/eng3_mode5_movement.json",
+      "fixture_sha256": "3ddbfe541255a73fc717c369a2d8cd6dc64f25ca96b6a615fea80a75f90c85f5",
+      "family": "eng3_mode5_movement",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "eng3_data",
+          "kind": "original_image",
+          "va": "0x10033000",
+          "rva": "0x33000",
+          "size": 50176,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x33000",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "eng3_bss",
+          "kind": "original_image",
+          "va": "0x1003f400",
+          "rva": "0x3f400",
+          "size": 20276,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "focus",
+          "kind": "fixture_synthetic",
+          "va": "0x61010000",
+          "size": 308,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "target",
+          "kind": "fixture_synthetic",
+          "va": "0x61010200",
+          "size": 308,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "level_actor",
+          "kind": "fixture_synthetic",
+          "va": "0x61010400",
+          "size": 308,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_actor_42540",
+          "expected_va": "0x10042540",
+          "section_image_va_candidates": [
+            "0x10042540"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_focus",
+          "expected_va": "0x10041d54",
+          "section_image_va_candidates": [
+            "0x10041d54"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_3fae4",
+          "expected_va": "0x1003fae4",
+          "section_image_va_candidates": [
+            "0x1003fae4"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_3fb78",
+          "expected_va": "0x1003fb78",
+          "section_image_va_candidates": [
+            "0x1003fb78"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_3fba0",
+          "expected_va": "0x1003fba0",
+          "section_image_va_candidates": [
+            "0x1003fba0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_41cb8",
+          "expected_va": "0x10041cb8",
+          "section_image_va_candidates": [
+            "0x10041cb8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_image_37fb8",
+          "expected_va": "0x10037fb8",
+          "section_image_va_candidates": [
+            "0x10037fb8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "fixture": "evidence/behavior/differential_v4_2026_12_01/fixtures/eng3_hud_update.json",
+      "fixture_sha256": "1a597f5925e2ce16d50f51e0ec0b36ed46944c3a92c7bff93b070161bf87f2f3",
+      "family": "eng3_hud_update",
+      "target": "ENG3.DLL",
+      "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+      "section_image_object": "work/fin1/game-smoke/eng3-sweep/section-image/section_image.obj",
+      "section_image_sha256": "1ad0080c0166c7334d14a2fc059bfb206256ffcafc4ba4a0f33369047e2a2e47",
+      "section_binding": "work/fin1/game-smoke/eng3-sweep/section-image/section_binding.json",
+      "section_binding_sha256": "00b21054e480d49d7d16dacf464dd5d0b1ee702a8b854d10cad09936233eda86",
+      "section_binding_passed": true,
+      "image_base": "0x10000000",
+      "hdata_rva_coverage": [
+        0,
+        279348
+      ],
+      "regions": [
+        {
+          "name": "eng3_globals",
+          "kind": "original_image",
+          "va": "0x1003faa8",
+          "rva": "0x3faa8",
+          "size": 14020,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": false,
+          "initializer_pe_rva": null,
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "hud_coordinate_table",
+          "kind": "original_image",
+          "va": "0x100396e8",
+          "rva": "0x396e8",
+          "size": 256,
+          "pe_section": ".data",
+          "range_in_original_section": true,
+          "range_in_current_section_image": true,
+          "raw_backed": true,
+          "initializer_pe_rva": "0x396e8",
+          "initializer_valid": true,
+          "valid": true
+        },
+        {
+          "name": "context",
+          "kind": "fixture_synthetic",
+          "va": "0x61010000",
+          "size": 40,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "frame",
+          "kind": "fixture_synthetic",
+          "va": "0x61011000",
+          "size": 8308,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        },
+        {
+          "name": "prim_buffer",
+          "kind": "fixture_synthetic",
+          "va": "0x61014000",
+          "size": 1024,
+          "initial": {
+            "fill": 0
+          },
+          "valid": true
+        }
+      ],
+      "bindings": [
+        {
+          "symbol": "_g_eng3_frame_41448",
+          "expected_va": "0x10041448",
+          "section_image_va_candidates": [
+            "0x10041448"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_hud_40110",
+          "expected_va": "0x10040110",
+          "section_image_va_candidates": [
+            "0x10040110"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_hud_cells_396e8",
+          "expected_va": "0x100396e8",
+          "section_image_va_candidates": [
+            "0x100396e8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_prim_43164",
+          "expected_va": "0x10043164",
+          "section_image_va_candidates": [
+            "0x10043164"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_timer_3faa8",
+          "expected_va": "0x1003faa8",
+          "section_image_va_candidates": [
+            "0x1003faa8"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_engine_interface",
+          "expected_va": "0x100407a0",
+          "section_image_va_candidates": [
+            "0x100407a0"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        },
+        {
+          "symbol": "_g_eng3_color_43168",
+          "expected_va": "0x10043168",
+          "section_image_va_candidates": [
+            "0x10043168"
+          ],
+          "synthetic_runtime_cookie": false,
+          "valid": true
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "passed": false,
+  "fixture_count": 14
+}

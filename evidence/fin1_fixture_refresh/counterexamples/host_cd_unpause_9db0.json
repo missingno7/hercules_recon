@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "exe.host_cd_unpause_9db0",
+  "rva": "0x9db0",
+  "class": "DISCREPANT",
+  "fixture": "scripts/host_cd_resume_differential.py scenarios(): unpause_time_mutates",
+  "source_sha256": "41e76ea303aeea0760ab5611f6036f4228c6bb649fe1fea2429f935bcc47b664",
+  "inputs": {
+    "entry": "unpause",
+    "paused": 20,
+    "timeGetTime_return": "0xffffffff",
+    "timeGetTime_mutates": {
+      "previous": "0x89abcdef",
+      "paused": 17
+    }
+  },
+  "observed_state_difference": {
+    "field": "previous timestamp (cells[2])",
+    "native_expected": "0x89abcddd",
+    "modern_msvc_port": "0x000003d3",
+    "other_cells_registry_reset_call_order": "equal in the captured assertion",
+    "stack_nonvolatiles_arguments_guards_execution_write_whitelist": "passed in the captured assertion"
+  },
+  "runner_outcome": {
+    "vc5": "full suite passed in the dual runner",
+    "modern_msvc": "compiled, then aborted on this first full-state mismatch; 11 compiler calls",
+    "dual_receipt": "evidence/fin1_fixture_refresh/legacy_runs/host_cd_resume_dual.json",
+    "modern_input_pins": "evidence/fin1_fixture_refresh/legacy_runs/host_cd_resume_modern_inputs.json",
+    "direct_assertion": "AssertionError: ('source', scenario, checks, actual, expected, illegal, writes); full_state_equal false"
+  },
+  "scope": "One fresh finite callback-mutation case; this does not generalize to all CD unpause inputs or runtime behavior."
+}

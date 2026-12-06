@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "scope": "Fixture and replay compiler invocations only; the serial game-smoke MSBuild is a separate build checkpoint.",
+  "generic_dual_reports": [
+    {
+      "selector": "e3g78f0",
+      "compiler_calls": 2,
+      "passed": 20,
+      "cases_run": 20
+    },
+    {
+      "selector": "e3g7b90",
+      "compiler_calls": 2,
+      "passed": 24,
+      "cases_run": 24
+    },
+    {
+      "selector": "e3g7d10",
+      "compiler_calls": 2,
+      "passed": 36,
+      "cases_run": 36
+    },
+    {
+      "selector": "e3g8050",
+      "compiler_calls": 2,
+      "passed": 42,
+      "cases_run": 42
+    },
+    {
+      "selector": "e3g8120",
+      "compiler_calls": 2,
+      "passed": 26,
+      "cases_run": 26
+    },
+    {
+      "selector": "e3g",
+      "compiler_calls": 2,
+      "passed": 18,
+      "cases_run": 18
+    },
+    {
+      "selector": "e3g8b20",
+      "compiler_calls": 2,
+      "passed": 10,
+      "cases_run": 10
+    },
+    {
+      "selector": "e3g1c010",
+      "compiler_calls": 2,
+      "passed": 38,
+      "cases_run": 38
+    },
+    {
+      "selector": "e3g22070",
+      "compiler_calls": 2,
+      "passed": 128,
+      "cases_run": 128
+    },
+    {
+      "selector": "eng1_control_record_dispatch",
+      "compiler_calls": 2,
+      "passed": 0,
+      "cases_run": 0
+    },
+    {
+      "selector": "eng1_status_panel_update",
+      "compiler_calls": 2,
+      "passed": 0,
+      "cases_run": 0
+    },
+    {
+      "selector": "eng3_mode5_movement",
+      "compiler_calls": 2,
+      "passed": 4,
+      "cases_run": 4
+    },
+    {
+      "selector": "eng3_hud_update",
+      "compiler_calls": 2,
+      "passed": 4,
+      "cases_run": 4
+    }
+  ],
+  "legacy_dual_reports": [
+    {
+      "runner": "scripts/host_cd_resume_differential.py",
+      "compiler_calls": 22,
+      "all_equal": false
+    },
+    {
+      "runner": "scripts/host_sound_startup_differential.py",
+      "compiler_calls": 13,
+      "all_equal": false
+    },
+    {
+      "runner": "scripts/host_sound_bank_differential.py",
+      "compiler_calls": 11,
+      "all_equal": false
+    }
+  ],
+  "failed_first_diagnostic_overlay_attempt": {
+    "command": "python -B work/fin1/run_fixture.py e3g1c010 ... diagnostic_rows.json",
+    "compiler_calls": 2,
+    "disposition": "discarded: harness pin-check rejected the in-memory overlay receipt; corrected wrapper rerun then passed and is the retained receipt"
+  },
+  "direct_diagnostic_reruns": [
+    {
+      "runner": "scripts/host_cd_resume_differential.py --compiler modern",
+      "compiler_calls": 11,
+      "outcome": "captured the unpause_time_mutates counterexample"
+    },
+    {
+      "runner": "scripts/host_sound_startup_differential.py --compiler modern",
+      "compiler_calls": 1,
+      "outcome": "compile failed before replay; C2118/C2148"
+    }
+  ],
+  "zero_compiler_call_attempts": [
+    {
+      "command": "scripts/differential.py e3g78f0 ... --compiler both",
+      "compiler_calls": 0,
+      "reason": "CLI rejected read-only asset junction path before invoking a compiler"
+    }
+  ],
+  "total_fixture_compiler_invocations": 86
+}

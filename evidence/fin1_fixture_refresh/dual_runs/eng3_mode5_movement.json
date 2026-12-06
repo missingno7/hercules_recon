@@ -1,0 +1,1943 @@
+{
+  "schema": 1,
+  "kind": "dual_compiler_bounded_function_differential",
+  "selector": "eng3_mode5_movement",
+  "compilers": {
+    "vc5": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "eng3_mode5_movement",
+      "selector": "eng3_mode5_movement",
+      "scope": "ENG3.DLL 0x195d0 with original file-backed .data at RVAs 0x33000..0x3f3ff, loader-zero BSS at 0x3f400..0x44333 and three synthetic 0x134-byte Actor records. Calls to eng1_29c20, eng3_1a110 and the common-tail eng3_18370 are recorded; the movement case sets both eng1_29c20 returns to 1 and eng3_18370 to 0 so later actor-spawn and completion paths are excluded. Cases cover state 2 with a negative target z (leftward x/z movement and render bit 0x10 set), and state 0 as the negative control. Other switch states, vector difference, RNG, actor creation, collision and rendering are excluded. No game process is executed.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "982b7bdc1d954027f99d3a888b4224b30cb29520",
+        "recovery_sha256": "23785992bd696f05efcf529f8247e240fff4830eb6f51850d013fa4a5210df2a",
+        "fixture_sha256": "3ddbfe541255a73fc717c369a2d8cd6dc64f25ca96b6a615fea80a75f90c85f5",
+        "harness_sha256": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+        "target": "assets/pc/HERCULES/ENG3.DLL",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "toolchain": "msvc5_rtm",
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/eng3/handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+          "toolchain/include/string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\recovery.json": "23785992bd696f05efcf529f8247e240fff4830eb6f51850d013fa4a5210df2a",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\evidence\\behavior\\differential_v4_2026_12_01\\fixtures\\eng3_mode5_movement.json": "3ddbfe541255a73fc717c369a2d8cd6dc64f25ca96b6a615fea80a75f90c85f5",
+          "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\differential.py": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+          "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\string.h": "92d11aac755a3a7e633bb13f5af986ec7df57db9c1e5a02b5eb48ce876a796ec"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/eng3/handlers_16240.cpp",
+          "compiled_source": "src/eng3/handlers_16240.cpp",
+          "source_sha256": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+          "compiler": "vc5",
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp"
+          ],
+          "flags": [
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3"
+          ],
+          "object_sha256": "0458c987342d92f6316b845db024b0a00a98e4195a81d68677c46375a7f0d3e1"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "eng3.eng3_195d0",
+          "status": "RECONSTRUCTED",
+          "rva": "0x195d0",
+          "size": 1120,
+          "source": "src/eng3/handlers_16240.cpp",
+          "symbol": "_eng3_195d0",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "4f4615f3961dda3939004f1356a3c181d17eeeb74f8feff72af0a715918a154c",
+          "candidate_va": 1879048192,
+          "candidate_size": 1120,
+          "candidate_sha256": "142db7cb98c416457195a483881c97189f5b67343437e96634916807a6e40494"
+        }
+      ],
+      "regions": {
+        "eng3_data": {
+          "va": 268644352,
+          "size": 50176,
+          "kind": "global",
+          "initial": {
+            "pe_rva": "0x33000"
+          },
+          "initial_sha256": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "eng3_bss": {
+          "va": 268694528,
+          "size": 20276,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "5ee958e27ccc0d54c358fe2a00ddb0d9a9125536816bf369c50157c6c4fe8e60",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "focus": {
+          "va": 1627455488,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": true,
+          "writes": []
+        },
+        "target": {
+          "va": 1627456000,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "level_actor": {
+          "va": 1627456512,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {},
+      "bindings": {
+        "_g_eng3_actor_42540": 268707136,
+        "_g_focus": 268705108,
+        "_g_eng3_3fae4": 268696292,
+        "_g_eng3_3fb78": 268696440,
+        "_g_eng3_3fba0": 268696480,
+        "_g_eng3_41cb8": 268704952,
+        "_g_eng3_image_37fb8": 268664760,
+        "_eng1_29c20": 268560608,
+        "_eng3_1a110": 268542224,
+        "_eng3_19f30": 1627652128,
+        "_eng3_1a180": 1627652144,
+        "_eng3_18370": 268534640,
+        "_eng3_18690": 1627652176,
+        "_vec_diff_fixed_1420": 1627652192
+      },
+      "stubs": {
+        "eng1_29c20": {
+          "rva": "0x1e8e0",
+          "symbols": [
+            "_eng1_29c20"
+          ],
+          "args": [
+            "u32"
+          ],
+          "default": {
+            "eax": 1
+          },
+          "resolved_va": 268560608
+        },
+        "eng3_1a110": {
+          "rva": "0x1a110",
+          "symbols": [
+            "_eng3_1a110"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 268542224
+        },
+        "eng3_19f30": {
+          "va": "0x61040020",
+          "symbols": [
+            "_eng3_19f30"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652128
+        },
+        "eng3_1a180": {
+          "va": "0x61040030",
+          "symbols": [
+            "_eng3_1a180"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652144
+        },
+        "eng3_18370": {
+          "rva": "0x18370",
+          "symbols": [
+            "_eng3_18370"
+          ],
+          "args": [],
+          "default": {
+            "eax": 0
+          },
+          "resolved_va": 268534640
+        },
+        "eng3_18690": {
+          "va": "0x61040050",
+          "symbols": [
+            "_eng3_18690"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652176
+        },
+        "vec_diff": {
+          "va": "0x61040060",
+          "symbols": [
+            "_vec_diff_fixed_1420"
+          ],
+          "args": [
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "default": {},
+          "resolved_va": 1627652192
+        }
+      },
+      "trace_helpers": {},
+      "constants": {
+        "eng3_data": 268644352,
+        "eng3_bss": 268694528,
+        "focus": 1627455488,
+        "target": 1627456000,
+        "level_actor": 1627456512
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 2,
+      "passed": 2,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "mode2_negative_target_z_sets_render_bit_and_moves",
+          "entry": "eng3.eng3_195d0",
+          "inputs": {
+            "name": "mode2_negative_target_z_sets_render_bit_and_moves",
+            "entry": "eng3.eng3_195d0",
+            "args": [],
+            "writes": {
+              "eng3_bss": [
+                [
+                  "0x3140",
+                  "u32",
+                  "$level_actor"
+                ],
+                [
+                  "0x2954",
+                  "u32",
+                  "$focus"
+                ]
+              ],
+              "focus": [
+                [
+                  0,
+                  "u32",
+                  5242880
+                ],
+                [
+                  4,
+                  "u32",
+                  3145728
+                ],
+                [
+                  8,
+                  "u32",
+                  1048576
+                ],
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  236,
+                  "u8",
+                  0
+                ],
+                [
+                  272,
+                  "u32",
+                  "$target"
+                ],
+                [
+                  278,
+                  "u16",
+                  2
+                ]
+              ],
+              "target": [
+                [
+                  8,
+                  "u32",
+                  -2097152
+                ]
+              ]
+            }
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "eng3_data": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+            "eng3_bss": "721bb3c44e6814cdbb1ea7ca43df02168b1a9f75ad170c4458e1ec6bcc1cddbf",
+            "focus": "ca5a3a4b0a5229b742d700422671e410810bbb28c8f72af888d97e4cb1d685aa",
+            "target": "4130bf2d634d803e797168caf1bcb85fefc9cc98908c74992d17e3b68a0afd0a",
+            "level_actor": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [
+              {
+                "region": "focus",
+                "offset": 84,
+                "before": "00000000",
+                "after": "10000000",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 0,
+                "before": "00005000",
+                "after": "00004f00",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 8,
+                "before": "00001000",
+                "after": "00001300",
+                "origin": "machine",
+                "calls_entered": 2
+              }
+            ],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [
+              {
+                "region": "focus",
+                "offset": 84,
+                "before": "00000000",
+                "after": "10000000",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 0,
+                "before": "00005000",
+                "after": "00004f00",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 8,
+                "before": "00001000",
+                "after": "00001300",
+                "origin": "machine",
+                "calls_entered": 2
+              }
+            ],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "eng3_data": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "eng3_bss": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "focus": {
+              "original": [
+                {
+                  "offset": 2,
+                  "before": "50",
+                  "after": "4f"
+                },
+                {
+                  "offset": 10,
+                  "before": "10",
+                  "after": "13"
+                },
+                {
+                  "offset": 84,
+                  "before": "00",
+                  "after": "10"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 2,
+                  "before": "50",
+                  "after": "4f"
+                },
+                {
+                  "offset": 10,
+                  "before": "10",
+                  "after": "13"
+                },
+                {
+                  "offset": 84,
+                  "before": "00",
+                  "after": "10"
+                }
+              ],
+              "equal": true
+            },
+            "target": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "level_actor": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "state0_out_of_switch_negative_control",
+          "entry": "eng3.eng3_195d0",
+          "inputs": {
+            "name": "state0_out_of_switch_negative_control",
+            "entry": "eng3.eng3_195d0",
+            "args": [],
+            "writes": {
+              "eng3_bss": [
+                [
+                  "0x3140",
+                  "u32",
+                  "$level_actor"
+                ],
+                [
+                  "0x2954",
+                  "u32",
+                  "$focus"
+                ]
+              ],
+              "focus": [
+                [
+                  0,
+                  "u32",
+                  5242880
+                ],
+                [
+                  4,
+                  "u32",
+                  3145728
+                ],
+                [
+                  8,
+                  "u32",
+                  1048576
+                ],
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  236,
+                  "u8",
+                  0
+                ],
+                [
+                  272,
+                  "u32",
+                  "$target"
+                ],
+                [
+                  278,
+                  "u16",
+                  0
+                ]
+              ],
+              "target": [
+                [
+                  8,
+                  "u32",
+                  -2097152
+                ]
+              ]
+            }
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "eng3_data": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+            "eng3_bss": "721bb3c44e6814cdbb1ea7ca43df02168b1a9f75ad170c4458e1ec6bcc1cddbf",
+            "focus": "c04ed7b3da79d3d0e1cadf1850b6e61054371a768b33026ccbca407490fb2702",
+            "target": "4130bf2d634d803e797168caf1bcb85fefc9cc98908c74992d17e3b68a0afd0a",
+            "level_actor": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "eng3_data": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "eng3_bss": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "focus": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "level_actor": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\bin\\cl.exe",
+            "/nologo",
+            "/c",
+            "/Gy",
+            "/O2",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\vc5\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp"
+          ]
+        }
+      ]
+    },
+    "modern-msvc": {
+      "schema": 1,
+      "kind": "bounded_function_differential",
+      "family": "eng3_mode5_movement",
+      "selector": "eng3_mode5_movement",
+      "scope": "ENG3.DLL 0x195d0 with original file-backed .data at RVAs 0x33000..0x3f3ff, loader-zero BSS at 0x3f400..0x44333 and three synthetic 0x134-byte Actor records. Calls to eng1_29c20, eng3_1a110 and the common-tail eng3_18370 are recorded; the movement case sets both eng1_29c20 returns to 1 and eng3_18370 to 0 so later actor-spawn and completion paths are excluded. Cases cover state 2 with a negative target z (leftward x/z movement and render bit 0x10 set), and state 0 as the negative control. Other switch states, vector difference, RNG, actor creation, collision and rendering are excluded. No game process is executed.",
+      "limit": "Finite observed function behavior under the declared initial state, ABI and stubs.",
+      "execution": "x86 Unicorn at reviewed RVAs and relocated fresh COFF entries, without OS module startup",
+      "provenance": {
+        "head": "982b7bdc1d954027f99d3a888b4224b30cb29520",
+        "recovery_sha256": "23785992bd696f05efcf529f8247e240fff4830eb6f51850d013fa4a5210df2a",
+        "fixture_sha256": "3ddbfe541255a73fc717c369a2d8cd6dc64f25ca96b6a615fea80a75f90c85f5",
+        "harness_sha256": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+        "target": "assets/pc/HERCULES/ENG3.DLL",
+        "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+        "toolchain": {
+          "kind": "modern-msvc-x86",
+          "version": "19.44.35225.0",
+          "origin": "Installed Visual Studio 2022 Community; eo/measure.py and n1/build_notes.md",
+          "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+          "compiler_sha256": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "tools_sha256": {
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857"
+          },
+          "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0"
+        },
+        "emulator": {
+          "engine": "Unicorn CPU emulator",
+          "unicorn_version": "2.1.4",
+          "unicorn_module_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\__init__.py",
+          "native_dll_path": "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll",
+          "native_dll_sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "dependency_origin": {
+            "package_page": "https://pypi.org/project/unicorn/2.1.4/",
+            "wheel_url": "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+            "wheel_sha256_expected_and_downloaded": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+          }
+        },
+        "python": "3.11.9",
+        "source_sha256": {
+          "src/eng3/handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51"
+        },
+        "support_sha256": {
+          "scripts/coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "scripts/env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "scripts/match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "scripts/pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "scripts/fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "renderer_contract/tests/oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "toolchains/manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d"
+        },
+        "input_sha256": {
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\coff.py": "459dded9c557b037ec1d541ef7a8348d6b30a7b1b7fa425121d576cd22572a9f",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\env.py": "1b743fc8adbb5df32b167fd44c39b8026bb66115ad81d68a32979c38e45047e4",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\match.py": "648245c3a7e06be78b2c5a076b917b604dea59b8fddb89a6660dfe93a038d11c",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\pe.py": "bb762af24b261ad727c636a344be5eac9d6a9fe9c6f01d40acb35bbdb6852ffe",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\fixture_scaffolding.py": "2de412558cc0c108d6df25c08292157062b576ab2e8caeeaedf83d7bf5f88e65",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\renderer_contract\\tests\\oracle_common.py": "a024048d9acc6e18197e10a82427cd84351a90666e1626e610bf60c6105f1357",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\toolchains\\manifest.json": "d52d560ef78589b6008df0fd3ca42f8d258a34248015398158716e9a811e063d",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\recovery.json": "23785992bd696f05efcf529f8247e240fff4830eb6f51850d013fa4a5210df2a",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\evidence\\behavior\\differential_v4_2026_12_01\\fixtures\\eng3_mode5_movement.json": "3ddbfe541255a73fc717c369a2d8cd6dc64f25ca96b6a615fea80a75f90c85f5",
+          "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES\\ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\scripts\\differential.py": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+          "C:\\tools\\hercules\\renderer-oracle-python\\unicorn\\lib\\unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe": "462714b433d56b4fa674f99d22afbb0f574721195a2e9963ec2684ca710dd957",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\atlprov.dll": "82efcef24fe6e2083354e774af9c625b5a7beb5c2e1179b50030ad1c64b222d0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1.dll": "a6b13b6e43c5341dbbaffdef5ea1b9bca2addb95fdbec0f3f4d418d7688855a0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c1xx.dll": "dc5f08194c13c135226863495c817a2ed6760aa89b542c59ba8b7f39ad0cd7b6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\c2.dll": "d4712cbb1f86f784b3ee2a1d2b93a8db42d448d7cf44db9b171d92fb94351c03",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cfgpersist.dll": "12b0ba2977b3df21b3399e34af95b9bc151490d9ddec6f42bb23a5fdd9818214",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dbg_dynamic-i386.dll": "d964afb531662e0a2be01d6f4b79bfff4773d29b6014bc10a4a592bba553bda4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\clang_rt.asan_dynamic-i386.dll": "b7086ec8c7ca806ddb49dd76f90e238c098bfcd897c623912ff00f3399ee29b0",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\ConcurrencyCheck.dll": "6d42cd490c56d11e640d7524d8ca701a129bb5a4de2c97150862fc7f5e0fa303",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\CppCoreCheck.dll": "68af7ec79d86d2d69d86b83b2a317f1d5ec2b64120c2f55ed11ac45260fed187",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\d3dcompiler_47.dll": "8c88c162010a8d6b80f2c0433d4ce973ce626afcbc8da5be68bfa2ba68341eba",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\dpcmi.dll": "7e7485b4f42a3335221a51f2bddd90d28ba85785380e7ade91a6356e21199084",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EnumIndex.dll": "75e2511ab5d6b035f8a40878609774f4b228ec523d25dd38e189896a508044ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\EspXEngine.dll": "18a6ac873124a291ae22be9f0d1729fdb6a784478efb428c8df7d66184b1bbb2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\HResultCheck.dll": "c5bf47ad49cef86638bc24d979ccc1a5249725d0a8872a29f7ff89cf0c939980",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.Diagnostics.Tracing.EventSource.dll": "a20f6d6c0dae7ac9c7c295b819d085bdfc7cfab123e8fc4ca4ddfd0a88701d04",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.RemoteControl.dll": "cc52e19735d6152702672feb5911c8ba77f60fdc73df5ed0d601b37415f3a7ed",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Telemetry.dll": "c6b09bdb01fb84406fb95f77befd68b4f8f0b5d715bb00df817b5e691501c50d",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Microsoft.VisualStudio.Utilities.Internal.dll": "4d1d5efd28d72c332ba87e1993cb35e46404753543c5563700b98a97aa3c42a6",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msobj140.dll": "8f4924d70b5c2de25e5299a02dc61339b79c6742448344fc3c952921d6db9bc4",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdb140.dll": "273cd7178b55854355db30d0bc3d3010aa7aa13c41247a71c1ca2902a67b5ede",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbcore.dll": "7a0265ef0551fe5da99fb8561d3a2b9c6662c4270326cd6caf443fd84d1333eb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspdbst.dll": "52b52997454dd409dd0b9e20e8cb4b550a8969d4b961dd6c60481c35cd645595",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\mspft140.dll": "f1ee52119bd50b4dc294a9fec059db1c83e25efaab2ab44aec14783a918bcd72",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcdis140.dll": "994b9f1f2077b89882902cd11cb3764b2f5e8d4d31005194ea487a07421c3d48",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140.dll": "6e7bcb4ffac2ac140bf7bcc6de529ee196dc377bbdb44bbd15e96184a219444b",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_1.dll": "339eb910b6bbb9601c7ef37af066bdab72560f6a1af6e0a808830fd680034d41",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_2.dll": "150e836292cdd24b50fa7d4d4d8f5ddd9b77230e5398c1773b3b2eabe9663f63",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_atomic_wait.dll": "0ea8db840b09e0a07ad94bb9fb3be67ee36f075c74d9501207a0cf78e2aa55b2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\msvcp140_codecvt_ids.dll": "fc8bc067527f54115159a04d38cb6900fc59ac85027d5d262a8a7f332829cefb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\Newtonsoft.Json.dll": "9de809e64b976279d8ea98ef76b9569d4eafd20a09b3aaa92090a3b9f30b767f",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\pgodb140.dll": "65a0d3fb134ba6a461a2d307627743940e3a0031fb2b751a7b160b0d266621ea",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\SecurityChecks.dll": "2452cb217044522553fda785f2ce5aba786964bfdecab7a8adb1f33c5007b386",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Memory.dll": "06ea95f8388a6b031acb2449fd5663d9d26d720ae13df80c800805f896734430",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\System.Runtime.CompilerServices.Unsafe.dll": "3cadcb6b8a7335141c7c357a1d77af1ff49b59b872df494f5025580191d1c0d5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\tbbmalloc.dll": "ed3aeab011e46a3f05068d5eeb6102794d0794dde8e9313c95cb429077b7c342",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\VariantClear.dll": "7dd21e35b22c2165f73e8a9f99ecc48a6a0b28406ac02b2dc4e5c446246b78cb",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcmeta.dll": "ab72c39e52182caf00fffa78cdb316e09ed9467cce631f06bc9ecbb65ce536c5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140.dll": "b5d987e71a38f752b5507e454782d01fecc02e05616779e1938125ae4593cfa2",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_1.dll": "c030847413cafac126b0b47eca9aac64ce6311577ab7c8b32f80c249cb8a2f73",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\vcruntime140_threads.dll": "21dded719c97a5716658189456ec757d4fd0a3bbcd06f2d368d86875988db857",
+          "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\string.h": "39767b2e1963b8ef679b62d5e27cb2d0ca1de6a6173b75389b79c9d575da92fc",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt.h": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime.h": "a2fe9117dc2640e243f91fa94e1d05fc35083218c2a67a446db9e34cece779b5",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\sal.h": "cda06459ca38681800ce5e98703c66534c74a803aa652bd4bc2b3407dd45ed46",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\concurrencysal.h": "1ea9a2e32a6ff298ad7904610cc71028caa9b172399a579ca90a120d1b1aec12",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vadefs.h": "200b49c2efd26bc7a92e9dfa3b847cc612b237dff5c7291d9f901d39b4a5e52e",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memory.h": "18ca520416579183bc369c0a8e555914db5c7577075b9359173fc6bc45595560",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_memcpy_s.h": "359f3ce9e84bc00c983f01d9c3375d0ca9e0ef6a42e797d16e119c62b2ef333b",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\errno.h": "c64e8df96f057fdebc0474bd765cee3ae17de34a2b1fc9d197597321f2d1e447",
+          "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vcruntime_string.h": "b05204f6814d1d7b7ca729b41d4192d0e47722f162c0b1d322f994bf9650af63",
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt\\corecrt_wstring.h": "c485f918d43f0f846d77a36eaee9e111f57bf2eec32db7d9719ff924771744c6"
+        }
+      },
+      "builds": [
+        {
+          "source": "src/eng3/handlers_16240.cpp",
+          "compiled_source": "src/eng3/handlers_16240.cpp",
+          "source_sha256": "8a201cec1d2f9635f96fec07948e3b61f1b855991c11ef5194f920891d8cfe51",
+          "compiler": "modern-msvc",
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp"
+          ],
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.obj"
+          ],
+          "object_sha256": "aca91224215b22168b2083896b50bbcf271e77a64a915af8e5b9261abbe33d15"
+        }
+      ],
+      "compiler_calls": 1,
+      "compiler_readonly": {},
+      "compiler_blocked_sections": [],
+      "compiler_clones": {},
+      "compiler_unbound_externals": {},
+      "compiler_mapped_code": {},
+      "functions": [
+        {
+          "id": "eng3.eng3_195d0",
+          "status": "RECONSTRUCTED",
+          "rva": "0x195d0",
+          "size": 1120,
+          "source": "src/eng3/handlers_16240.cpp",
+          "symbol": "_eng3_195d0",
+          "flags": [
+            "/O2"
+          ],
+          "native_extent_sha256": "4f4615f3961dda3939004f1356a3c181d17eeeb74f8feff72af0a715918a154c",
+          "candidate_va": 1879048192,
+          "candidate_size": 1051,
+          "candidate_sha256": "534de3b0b8f03ced57eef390bc5b43f2cc9829d31ddb54c720b86aa258bf317c"
+        }
+      ],
+      "regions": {
+        "eng3_data": {
+          "va": 268644352,
+          "size": 50176,
+          "kind": "global",
+          "initial": {
+            "pe_rva": "0x33000"
+          },
+          "initial_sha256": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "eng3_bss": {
+          "va": 268694528,
+          "size": 20276,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "5ee958e27ccc0d54c358fe2a00ddb0d9a9125536816bf369c50157c6c4fe8e60",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "focus": {
+          "va": 1627455488,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": true,
+          "writes": []
+        },
+        "target": {
+          "va": 1627456000,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        },
+        "level_actor": {
+          "va": 1627456512,
+          "size": 308,
+          "kind": "global",
+          "initial": {
+            "fill": 0
+          },
+          "initial_sha256": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868",
+          "writable": true,
+          "trace_writes": false,
+          "writes": []
+        }
+      },
+      "entry_defaults": {
+        "registers": {
+          "ebx": 305419896,
+          "esi": 591751049,
+          "edi": 878082202,
+          "ebp": 1164413355,
+          "eax": 0,
+          "ecx": 0,
+          "edx": 0,
+          "eflags": 514
+        },
+        "stack_va": 1644167168,
+        "stack_size": 65536,
+        "esp": 1644199936,
+        "return_sentinel": 1644228608,
+        "stack_fill": 0
+      },
+      "fixture_scaffolding": {},
+      "bindings": {
+        "_g_eng3_actor_42540": 268707136,
+        "_g_focus": 268705108,
+        "_g_eng3_3fae4": 268696292,
+        "_g_eng3_3fb78": 268696440,
+        "_g_eng3_3fba0": 268696480,
+        "_g_eng3_41cb8": 268704952,
+        "_g_eng3_image_37fb8": 268664760,
+        "_eng1_29c20": 268560608,
+        "_eng3_1a110": 268542224,
+        "_eng3_19f30": 1627652128,
+        "_eng3_1a180": 1627652144,
+        "_eng3_18370": 268534640,
+        "_eng3_18690": 1627652176,
+        "_vec_diff_fixed_1420": 1627652192
+      },
+      "stubs": {
+        "eng1_29c20": {
+          "rva": "0x1e8e0",
+          "symbols": [
+            "_eng1_29c20"
+          ],
+          "args": [
+            "u32"
+          ],
+          "default": {
+            "eax": 1
+          },
+          "resolved_va": 268560608
+        },
+        "eng3_1a110": {
+          "rva": "0x1a110",
+          "symbols": [
+            "_eng3_1a110"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 268542224
+        },
+        "eng3_19f30": {
+          "va": "0x61040020",
+          "symbols": [
+            "_eng3_19f30"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652128
+        },
+        "eng3_1a180": {
+          "va": "0x61040030",
+          "symbols": [
+            "_eng3_1a180"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652144
+        },
+        "eng3_18370": {
+          "rva": "0x18370",
+          "symbols": [
+            "_eng3_18370"
+          ],
+          "args": [],
+          "default": {
+            "eax": 0
+          },
+          "resolved_va": 268534640
+        },
+        "eng3_18690": {
+          "va": "0x61040050",
+          "symbols": [
+            "_eng3_18690"
+          ],
+          "args": [],
+          "default": {},
+          "resolved_va": 1627652176
+        },
+        "vec_diff": {
+          "va": "0x61040060",
+          "symbols": [
+            "_vec_diff_fixed_1420"
+          ],
+          "args": [
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "default": {},
+          "resolved_va": 1627652192
+        }
+      },
+      "trace_helpers": {},
+      "constants": {
+        "eng3_data": 268644352,
+        "eng3_bss": 268694528,
+        "focus": 1627455488,
+        "target": 1627456000,
+        "level_actor": 1627456512
+      },
+      "random_cases": [],
+      "instruction_limit": 50000,
+      "observation_budget_bytes_per_side": 4194304,
+      "cases_run": 2,
+      "passed": 2,
+      "first_divergence": null,
+      "cases": [
+        {
+          "case": "mode2_negative_target_z_sets_render_bit_and_moves",
+          "entry": "eng3.eng3_195d0",
+          "inputs": {
+            "name": "mode2_negative_target_z_sets_render_bit_and_moves",
+            "entry": "eng3.eng3_195d0",
+            "args": [],
+            "writes": {
+              "eng3_bss": [
+                [
+                  "0x3140",
+                  "u32",
+                  "$level_actor"
+                ],
+                [
+                  "0x2954",
+                  "u32",
+                  "$focus"
+                ]
+              ],
+              "focus": [
+                [
+                  0,
+                  "u32",
+                  5242880
+                ],
+                [
+                  4,
+                  "u32",
+                  3145728
+                ],
+                [
+                  8,
+                  "u32",
+                  1048576
+                ],
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  236,
+                  "u8",
+                  0
+                ],
+                [
+                  272,
+                  "u32",
+                  "$target"
+                ],
+                [
+                  278,
+                  "u16",
+                  2
+                ]
+              ],
+              "target": [
+                [
+                  8,
+                  "u32",
+                  -2097152
+                ]
+              ]
+            }
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "eng3_data": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+            "eng3_bss": "721bb3c44e6814cdbb1ea7ca43df02168b1a9f75ad170c4458e1ec6bcc1cddbf",
+            "focus": "ca5a3a4b0a5229b742d700422671e410810bbb28c8f72af888d97e4cb1d685aa",
+            "target": "4130bf2d634d803e797168caf1bcb85fefc9cc98908c74992d17e3b68a0afd0a",
+            "level_actor": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [
+              {
+                "region": "focus",
+                "offset": 84,
+                "before": "00000000",
+                "after": "10000000",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 0,
+                "before": "00005000",
+                "after": "00004f00",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 8,
+                "before": "00001000",
+                "after": "00001300",
+                "origin": "machine",
+                "calls_entered": 2
+              }
+            ],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [
+              {
+                "region": "focus",
+                "offset": 84,
+                "before": "00000000",
+                "after": "10000000",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 0,
+                "before": "00005000",
+                "after": "00004f00",
+                "origin": "machine",
+                "calls_entered": 2
+              },
+              {
+                "region": "focus",
+                "offset": 8,
+                "before": "00001000",
+                "after": "00001300",
+                "origin": "machine",
+                "calls_entered": 2
+              }
+            ],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "eng3_data": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "eng3_bss": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "focus": {
+              "original": [
+                {
+                  "offset": 2,
+                  "before": "50",
+                  "after": "4f"
+                },
+                {
+                  "offset": 10,
+                  "before": "10",
+                  "after": "13"
+                },
+                {
+                  "offset": 84,
+                  "before": "00",
+                  "after": "10"
+                }
+              ],
+              "candidate": [
+                {
+                  "offset": 2,
+                  "before": "50",
+                  "after": "4f"
+                },
+                {
+                  "offset": 10,
+                  "before": "10",
+                  "after": "13"
+                },
+                {
+                  "offset": 84,
+                  "before": "00",
+                  "after": "10"
+                }
+              ],
+              "equal": true
+            },
+            "target": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "level_actor": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        },
+        {
+          "case": "state0_out_of_switch_negative_control",
+          "entry": "eng3.eng3_195d0",
+          "inputs": {
+            "name": "state0_out_of_switch_negative_control",
+            "entry": "eng3.eng3_195d0",
+            "args": [],
+            "writes": {
+              "eng3_bss": [
+                [
+                  "0x3140",
+                  "u32",
+                  "$level_actor"
+                ],
+                [
+                  "0x2954",
+                  "u32",
+                  "$focus"
+                ]
+              ],
+              "focus": [
+                [
+                  0,
+                  "u32",
+                  5242880
+                ],
+                [
+                  4,
+                  "u32",
+                  3145728
+                ],
+                [
+                  8,
+                  "u32",
+                  1048576
+                ],
+                [
+                  84,
+                  "u32",
+                  0
+                ],
+                [
+                  236,
+                  "u8",
+                  0
+                ],
+                [
+                  272,
+                  "u32",
+                  "$target"
+                ],
+                [
+                  278,
+                  "u16",
+                  0
+                ]
+              ],
+              "target": [
+                [
+                  8,
+                  "u32",
+                  -2097152
+                ]
+              ]
+            }
+          },
+          "resolved_variables": {},
+          "stack_args": [],
+          "entry_registers": {
+            "ebx": 305419896,
+            "esi": 591751049,
+            "edi": 878082202,
+            "ebp": 1164413355,
+            "eax": 0,
+            "ecx": 0,
+            "edx": 0,
+            "eflags": 514
+          },
+          "initial_sha256": {
+            "eng3_data": "ee1c80383cf3bde187c22a5390c5ab41304dc16ec47b3e5f6f317a7c35034298",
+            "eng3_bss": "721bb3c44e6814cdbb1ea7ca43df02168b1a9f75ad170c4458e1ec6bcc1cddbf",
+            "focus": "c04ed7b3da79d3d0e1cadf1850b6e61054371a768b33026ccbca407490fb2702",
+            "target": "4130bf2d634d803e797168caf1bcb85fefc9cc98908c74992d17e3b68a0afd0a",
+            "level_actor": "9575b2125169377b2ade7b401ea36c81228331d971f49664d9648d4f255d4868"
+          },
+          "original": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "candidate": {
+            "outcome": {
+              "kind": "returned"
+            },
+            "abi": {
+              "esp_delta": 4,
+              "nonvolatile": {
+                "ebx": 305419896,
+                "esi": 591751049,
+                "edi": 878082202,
+                "ebp": 1164413355
+              }
+            },
+            "returns": {},
+            "calls": [
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_1a110",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {},
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng1_29c20",
+                "stubbed": true,
+                "arguments": [
+                  1627456512
+                ],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 1
+                },
+                "after": {},
+                "response_index": "default"
+              },
+              {
+                "callee": "eng3_18370",
+                "stubbed": true,
+                "arguments": [],
+                "before": {},
+                "writes": [],
+                "register_outputs": {
+                  "eax": 0
+                },
+                "after": {},
+                "response_index": "default"
+              }
+            ],
+            "state_transitions": [],
+            "compiler_checks": [],
+            "scratch_addresses": []
+          },
+          "first_divergence": null,
+          "memory": {
+            "eng3_data": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "eng3_bss": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "focus": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "target": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            },
+            "level_actor": {
+              "original": [],
+              "candidate": [],
+              "equal": true
+            }
+          }
+        }
+      ],
+      "compile_attempts": [
+        {
+          "command": [
+            "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x86\\cl.exe",
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Gy",
+            "/GS-",
+            "/D_NO_CRT_STDIO_INLINE",
+            "/TP",
+            "/std:c++17",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include",
+            "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\atlmfc\\include",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared",
+            "/IC:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt",
+            "/ID:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3",
+            "/sourceDependencies",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.deps.json",
+            "/FoD:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\work\\fin1\\fixture-builds\\fixture-run-bz8ndf9b\\modern-msvc\\unit-0.obj",
+            "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng3\\handlers_16240.cpp"
+          ]
+        }
+      ]
+    }
+  },
+  "compiler_calls": 2,
+  "passed": 4,
+  "cases_run": 4,
+  "first_divergence": null,
+  "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only."
+}

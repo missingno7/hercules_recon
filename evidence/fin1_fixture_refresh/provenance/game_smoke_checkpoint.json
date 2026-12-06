@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "command": "port/instrumentation/run_game_smoke_checkpoint.ps1 -BuildDirectory work/fin1/game-smoke -Assets assets/pc/HERCULES --parallel 1",
+  "checkpoint_passed": true,
+  "checkpoint_failures": [],
+  "routes": 16,
+  "deterministic_routes": 16,
+  "idle_baseline_matches": "16/16",
+  "idle_baseline_changed": false,
+  "idle_baseline_path": "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\port\\instrumentation\\game_smoke_baseline.json",
+  "idle_baseline_sha256": "266e56e9176e8695e4f433006aa33a7b9f372a0670d2f9b0f1e8966d0b0c013a",
+  "input_tape_sha256": "98ef9fa4f632112b7734044ebea5dab5335cf063ad058f12e0208723df45a967",
+  "route_stops": [
+    {
+      "route": "password7",
+      "ticks_reached": 2138,
+      "first_stop": {
+        "kind": "eng1_source_guard",
+        "original_rva": "0x22440",
+        "caller": {
+          "name": "require_cluster_group_index",
+          "probe_image_rva": "0x0003791d",
+          "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\fin1\\wt\\src\\eng1\\actor_handlers_mid.c",
+          "line": 357
+        }
+      }
+    },
+    {
+      "route": "password10",
+      "ticks_reached": 1217,
+      "first_stop": {
+        "kind": "runtime_stop",
+        "message": "TITLE host: TITLE script: step budget or window closed before the scripted boundary"
+      }
+    },
+    {
+      "route": "password12",
+      "ticks_reached": 0,
+      "first_stop": {
+        "kind": "title_endpoint",
+        "password_level": 12,
+        "phase": 207,
+        "engine_ticks": 0
+      }
+    },
+    {
+      "route": "password100",
+      "ticks_reached": 0,
+      "first_stop": {
+        "kind": "title_endpoint",
+        "password_level": 100,
+        "phase": 230,
+        "engine_ticks": 0,
+        "module": "title"
+      }
+    },
+    {
+      "route": "password101",
+      "ticks_reached": 0,
+      "first_stop": {
+        "kind": "title_endpoint",
+        "password_level": 101,
+        "phase": 230,
+        "engine_ticks": 0,
+        "module": "title"
+      }
+    },
+    {
+      "route": "password102",
+      "ticks_reached": 0,
+      "first_stop": {
+        "kind": "title_endpoint",
+        "password_level": 102,
+        "phase": 230,
+        "engine_ticks": 0,
+        "module": "title"
+      }
+    },
+    {
+      "route": "password103",
+      "ticks_reached": 0,
+      "first_stop": {
+        "kind": "title_endpoint",
+        "password_level": 103,
+        "phase": 230,
+        "engine_ticks": 0,
+        "module": "title"
+      }
+    }
+  ],
+  "full_summary_path": "work/sit1/smoke_summary.json",
+  "full_summary_sha256": "3febc75536ceeddddce9514984f7e445ad731e2a406c6dd4b2ce404693a6b637",
+  "production": false
+}

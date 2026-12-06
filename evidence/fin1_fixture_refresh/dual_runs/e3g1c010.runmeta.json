@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "runner": "scripts/differential.py:run",
+  "runner_sha256": "3416683c5c55263833f16482447b1e87e56dcd1669fff83bf47f5d7c9902466d",
+  "path_adapter": "In-memory repo_path wrapper permits only targets resolving inside this worktree's read-only assets/pc/HERCULES junction; all other paths retain the original input-root guard.",
+  "input_fixture": "evidence/e3g_guarded_entry_fixtures/1c010.json",
+  "output": "work/fin1/fixture-builds/e3g1c010.json",
+  "report_sha256": "362d5c3d0f1cf86b4f2d770fa70c0358376b58a6d9a69cd5d3fe9f587ec0a1e0",
+  "canonical_recovery_sha256": "23785992bd696f05efcf529f8247e240fff4830eb6f51850d013fa4a5210df2a",
+  "diagnostic_overlay_row": {
+    "id": "eng3.1c010",
+    "status": "RECONSTRUCTED",
+    "name_status": "provisional address label",
+    "target": "assets/pc/HERCULES/ENG3.DLL",
+    "target_sha256": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+    "rva": "0x1c010",
+    "size": 640,
+    "source": "src/eng3/placements_1c010.c",
+    "symbol": "_eng3_1c010",
+    "flags": [
+      "/O2"
+    ],
+    "evidence": "evidence/e3g_guarded_entries.json",
+    "boundary": "Native decode through final RET 0x1c282 and alignment NOPs to 0x1c28f; no strict acceptance claimed."
+  },
+  "diagnostic_overlay_sha256": "66e909e4e2ae98b48c924205e4fd848967829b21e33b2df2308ca34c114895a6",
+  "compiler_calls": 2,
+  "passed": 38,
+  "cases_run": 38,
+  "first_divergence": null,
+  "archived_as": "evidence/fin1_fixture_refresh/dual_runs/e3g1c010.json"
+}
