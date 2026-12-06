@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "base_commit": "448c327192f39778471d225b3231fc5eec4363dd",
+  "oracle_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "host_rng_oracle_sha256": "b3ab3ee9e5c973bb245d8eed795e8e7065d7dfc371e412e602b2059af894a551",
+  "question": "Which original writes supply75e3 EBP-50/EBP-4c on the measured L7 spinning-particle callback, and are those row words consumed?",
+  "conclusion": "The admitted25d00->21d10 history deterministically supplies0 and2. This depends on known saved registers, not the prior stack fill.",
+  "source": {
+    "path": "src/eng1/audio_behavior.c",
+    "before_sha256": "ef6b9351617f35c425540fd0631ebf8d582341068a47ded3722ff71eed36c1cb",
+    "after_sha256": "65b8ccdfa07daf94520dbf53236992e80c36c231ee26cfda46cb21f0a411482d",
+    "regression": "scripts/eng1_level7_audio_stack_replay.py",
+    "regression_sha256": "050eb139b200928e6f6c29733ef799a3b86350032055cd5b9dbee532da09d1e8"
+  },
+  "stack": {
+    "coordinate": "P is original25d00 ESP after saving EBX/EBP/ESI/EDI. In21d10 C=P-16; future75e3 EBP=C-20. EBP-50=P-116; EBP-4c=P-112.",
+    "driver_registers": [
+      {
+        "rva": "0x25d11",
+        "instruction": "XOR EBP,EBP",
+        "value": 0
+      },
+      {
+        "rva": "0x25d35",
+        "instruction": "MOV EBX,2",
+        "value": 2
+      }
+    ],
+    "call_chain": [
+      "0x25d00",
+      "normal table59720, kind34 third slot59998 ->21d10",
+      "0x200e0",
+      "0x2a880",
+      "0x30e40"
+    ],
+    "last_writes": [
+      {
+        "rva": "0x30e46",
+        "instruction": "PUSH EBP",
+        "slot": "future EBP-50",
+        "value": 0
+      },
+      {
+        "rva": "0x30e45",
+        "instruction": "PUSH EBX",
+        "slot": "future EBP-4c",
+        "value": 2
+      }
+    ],
+    "copy_reads": [
+      "0x7ae3",
+      "0x7af2"
+    ],
+    "copy_stores": [
+      "0x7ae6 row+0",
+      "0x7af5 row+4"
+    ],
+    "preservation": "Native saved-register words survive the rest of the extent producer, optional266a0/2ab30 damage path, factories27db0/27b00/27fe0, debris initializers22b90/22d20 and original EXE4260/4280 RNG. Calls made inside75e3 use deeper stack. Three deliberately different initial stack/register fills and all4 sound IDs confirm the last writes."
+  },
+  "admitted_contract": {
+    "level": 7,
+    "effect_ids": [
+      "0xd1cf",
+      "0xd1d0",
+      "0xd1d1",
+      "0xd1d2"
+    ],
+    "source": "Aligned normal-pool actor in the configured active range, kind0x34, flags bit2; kind0x34 callback third slot resolves to tick_spinning_particle.",
+    "owner": "Non-null alternate kind0x202b; existing valid sound table/source-guard preconditions retained.",
+    "unproved_histories": "Remain explicit75e3 guards; no generalized stack initialization."
+  },
+  "runtime_call_trace": {
+    "path": "work/gp7b/capture_trace.log",
+    "sha256": "a8e34929300cdbdd204385c1dd93a1feae6456418064b19ea970c568bf61dd42",
+    "observations": [
+      "idle 719 ['GP7B effect=d1d0 ownerkind=202b sourcekind=34 sourceguard=b7bba8 owner=00B73BD0 source=00B7BA74 normal_callbacks_rva=59720 alt_callbacks_rva=59de8 source_xyz=3b00000,29a0000,4c0000 owner_xyz=3b00000,2aa0000,4c0000']",
+      "mixed 658 ['GP7B effect=d1d2 ownerkind=202b sourcekind=34 sourceguard=b7b940 owner=00B730D4 source=00B7B80C normal_callbacks_rva=59720 alt_callbacks_rva=59de8 source_xyz=5870000,2dc0000,ffec0000 owner_xyz=5870000,2ec0000,ffec0000']"
+    ],
+    "scope": "Temporary source-only logging removed before the canonical fix/replays; original callback identities resolve via bridged table fields. Observed idle initial stop719/D1D0, mixed658/D1D2. This is measured path identification, not original-host execution or full native-prefix equivalence."
+  },
+  "consumer": {
+    "row_rva": "0x721e0",
+    "stride": "0x40",
+    "rows": 24,
+    "original_tick": "0x666b..0x6da0",
+    "result": "No later reader of row+0/+4 was found in the recovered native audio family. Direct-table reference inventory finds writes in6da0/75e3 and row-address formation6760; the latter uses owner+30 and subsequent fields. Channel-info output is ignored after XOR EAX,EAX66be / TEST66c0 / JE66c2. The complete native tick reads neither opaque DWORD in96 branch combinations, and changing both plus host-info output leaves downstream state/calls unchanged.",
+    "limit": "Focused static inventory plus finite native read-watch; not an exhaustive computed-alias proof across the game. The port faithfully writes0,2 regardless of this lack of observed consumption."
+  },
+  "adjacent_corrections": [
+    {
+      "native": "0x79f5..0x7a33 and0x7b1f..0x7b31",
+      "change": "Keep raw volume intermediates in locals corresponding to EBP-38/-34 and write row18/1c. Do not clobber globals6eeb8/bc.",
+      "test": "Sentinel global volume DWORDs retained in every paired replay."
+    },
+    {
+      "native": "0x7c04 conditional successful-channel tail",
+      "change": "Set owner+6c only when channel>=0.",
+      "test": "Channel-1/0/23 controls; the initial candidate negative-channel case was rejected and corrected."
+    }
+  ],
+  "verification": {
+    "paired_cases_per_compiler": 72,
+    "compilers": [
+      "VC5 RTM /O2",
+      "modern MSVC x86 /O2"
+    ],
+    "source_only_guard_cases_per_compiler": 7,
+    "all_equal": true,
+    "scope": "Composed native caller/bounds/factory/RNG prefix, then native or compiled75e3. Compare full ENG1 .data, all declared actor/resource/context buffers, ordered lock/unlock/channel calls. No audio decoding/device equivalence claim.",
+    "regression_command": "python scripts/eng1_level7_audio_stack_replay.py --compiler both --build <source-smoke-build> --output work/gp7b/replay"
+  },
+  "runtime": {
+    "idle": {
+      "runs": 2,
+      "ticks_requested": 3000,
+      "ticks_completed": 727,
+      "state_deterministic": true,
+      "frame_deterministic": true,
+      "state_tape_sha256": [
+        "c939cc9572a4609eacda1952e7eab018a05613af1c75e4760a358562b4447558",
+        "c939cc9572a4609eacda1952e7eab018a05613af1c75e4760a358562b4447558"
+      ],
+      "frames": [
+        {
+          "boundary": "interactive_menu",
+          "ordinal": 56,
+          "sha256": "bc66d3fcc968d8b9f3148b6bdc509f4604387c79ea8fe6af93703ced621a0445"
+        },
+        {
+          "boundary": "eng1_tick_30",
+          "ordinal": 1272,
+          "sha256": "c6dddd7aac6cf20635814ffc68b317cc1a1baa92c02f94df73666d43f05899d9",
+          "tick": 30
+        },
+        {
+          "boundary": "eng1_tick_60",
+          "ordinal": 1302,
+          "sha256": "cac60933266a6a8f56e292d269f99f219eb166bcaff42e8bcb65838b36dede76",
+          "tick": 60
+        },
+        {
+          "boundary": "eng1_tick_120",
+          "ordinal": 1362,
+          "sha256": "8627a14914928c3ada5c9015ef001ecbd46301365b573e94ad80e403f60e41a7",
+          "tick": 120
+        },
+        {
+          "boundary": "eng1_tick_250",
+          "ordinal": 1492,
+          "sha256": "93ad57319419e9cfe63a235870c671bc072866182e7de12f3125aba65111d50b",
+          "tick": 250
+        },
+        {
+          "boundary": "eng1_tick_300",
+          "ordinal": 1542,
+          "sha256": "653aecc06135fbbe53b92033d2c5f5cc5aaf57cf66f0a35fcabeff360b1c8682",
+          "tick": 300
+        },
+        {
+          "boundary": "eng1_tick_500",
+          "ordinal": 1742,
+          "sha256": "0cd5ae1b498c9b5e8416150a17907cb38a377ec0c81fce81256f9e476ef079e4",
+          "tick": 500
+        },
+        {
+          "boundary": "eng1_last_good",
+          "ordinal": 1969,
+          "sha256": "3b92708bdff7ae97f5aba3abf37553a5b6851317f1d1b2d106d74eddd437c21e",
+          "tick": 727
+        }
+      ],
+      "stop": {
+        "kind": "eng1_source_guard",
+        "original_rva": "0x26730",
+        "caller": {
+          "name": "eng1_call_26730",
+          "probe_image_rva": "0x0000affb",
+          "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\camera_smoothing_26730.c",
+          "line": 141
+        }
+      },
+      "diagnostics": [
+        "ENG1 incomplete behavior at RVA 0x26730: camera lists exceed measured pipeline storage prefix"
+      ]
+    },
+    "mixed": {
+      "runs": 2,
+      "ticks_requested": 3000,
+      "ticks_completed": 667,
+      "state_deterministic": true,
+      "frame_deterministic": true,
+      "state_tape_sha256": [
+        "f06f2d14d4b463bd3a5acd96b6e713e42f5672a7558bdb03083612564ed92c7e",
+        "f06f2d14d4b463bd3a5acd96b6e713e42f5672a7558bdb03083612564ed92c7e"
+      ],
+      "frames": [
+        {
+          "boundary": "interactive_menu",
+          "ordinal": 56,
+          "sha256": "bc66d3fcc968d8b9f3148b6bdc509f4604387c79ea8fe6af93703ced621a0445"
+        },
+        {
+          "boundary": "eng1_tick_30",
+          "ordinal": 1272,
+          "sha256": "610bee19d6b6eab802724d7dedae1d9e813fc812ee0b1c6ab01cc457a6f91b51",
+          "tick": 30
+        },
+        {
+          "boundary": "eng1_tick_60",
+          "ordinal": 1302,
+          "sha256": "d1fd9918524308dddf025c98d6edc64b3a70d45a3cbc85a88877851c205579d4",
+          "tick": 60
+        },
+        {
+          "boundary": "eng1_tick_120",
+          "ordinal": 1362,
+          "sha256": "d309bba5146811ad501015c107f60a1d2368d751e61922f7288edef8ea254b12",
+          "tick": 120
+        },
+        {
+          "boundary": "eng1_tick_250",
+          "ordinal": 1492,
+          "sha256": "7a95f4767da0cc35a7d2dfe600c6a97b259dc3ee92817e6861934aa22aa1f2dd",
+          "tick": 250
+        },
+        {
+          "boundary": "eng1_tick_300",
+          "ordinal": 1542,
+          "sha256": "8f406b7c07c9b5ea02e4dd3eff8e305a894bca82715b0b3be0f0444fa3282bd2",
+          "tick": 300
+        },
+        {
+          "boundary": "eng1_tick_500",
+          "ordinal": 1742,
+          "sha256": "9900c9156a5512b46d99d39a639d75afb6cc39dbc8d2809541bd32f0970b8624",
+          "tick": 500
+        },
+        {
+          "boundary": "eng1_last_good",
+          "ordinal": 1909,
+          "sha256": "1093d89311bc9a3a944e7a78e875312c21f3b1d4e58f1cf16855a9593993e022",
+          "tick": 667
+        }
+      ],
+      "stop": {
+        "kind": "eng1_source_guard",
+        "original_rva": "0x26730",
+        "caller": {
+          "name": "eng1_call_26730",
+          "probe_image_rva": "0x0000affb",
+          "source": "D:\\Prog\\hercules_recon\\work\\campaign_s\\gp7\\wt\\src\\eng1\\camera_smoothing_26730.c",
+          "line": 141
+        }
+      },
+      "diagnostics": [
+        "ENG1 incomplete behavior at RVA 0x26730: camera lists exceed measured pipeline storage prefix"
+      ]
+    }
+  },
+  "next_blocker": {
+    "rva": "0x26730",
+    "function": "eng1_call_26730",
+    "reason": "camera lists exceed measured pipeline storage prefix",
+    "idle": {
+      "tick": 727,
+      "count_71680": "0x00b76164",
+      "list_count_71580": 64,
+      "entry64_kind": "0x202a"
+    },
+    "mixed": {
+      "tick": 667,
+      "count_71680": "0x00b75f14",
+      "list_count_71580": 67,
+      "entry64_kind": "0x202a"
+    },
+    "producer": "Original258e0 flags0x20000 arm at25a35/25a3c/25a42 appends actor pointers at71580+4*index; index64 aliases71680. Native269c7 treats that pointer as a positive count and269df would traverse71684 onward. Immediate producer is provisional CODEGEN_SIMILAR, not strictly accepted.",
+    "boundary_proof": "Native one-append probes at indices63,64,65 establish the alias. The shared71440..71d00 section-image object preserves both addresses. No ninth-list capacity or huge camera read is admitted.",
+    "decision": "Natural stop: establish the upstream actor population/lifetime/spawn history before treating an actor address as a camera-list count. The current level contains23 fixed flagged alternates plus growing202a/202b debris; the immediate append instruction is original-backed, but legitimacy of the full preceding actor population is unproved. Camera guard and source stay unchanged.",
+    "trace": "work/gp7b/camera-trace2.log",
+    "trace_sha256": "2f1823a8e7c88e03d01ddd595ede9f041e04d975a6ecff825e5816f7ec44fbfb"
+  },
+  "preservation": "evidence/eng1_level7_audio_stack/preservation.json",
+  "receipts": {
+    "audio-modern.json": "670799dc9fdfb65cbfa79faac526c2cbcd8a80b9c08093761073aa28ac3e15e9",
+    "audio-vc5.json": "d5c28596f397a43a4ad28a196ab0e47c9b015d62260e4de8858325f77fd78900",
+    "consumer.json": "099cb1fdbc56d7a3b4a5e31de0feefa9b406edcea1c7bf9e6044b12c39062f8c",
+    "data-map.json": "9050ceb3169856219d3b0476b51a2a0dd1de6ffbcf999f682e3abc34297de31f",
+    "pipeline-overlap.json": "f5faa182c158fc426866b692ecea25387476d2924432a31773dbd34bc75023fb",
+    "preservation.json": "1db4e508e426706906258b2cd838fab608830899d251d3ebc5782101b88dddc2",
+    "runtime.json": "bc11b35e23c501b6856d78c99c74516b3f2dca4b912dce72ebbf5140985bf680"
+  },
+  "limits": "No original executable or DLL ran as a process. Original instructions executed only in bounded Unicorn fixtures. No compiler-dependent exception, new acceptance, whole-image equality or complete-gameplay claim.",
+  "all_routes": "evidence/eng1_level7_audio_stack/runtime.json",
+  "compiler_calls": {
+    "object_calls": 604,
+    "vc5_object_calls": 601,
+    "modern_object_calls": 3,
+    "vc5_dependency_preprocess_calls": 72,
+    "object_breakdown": {
+      "before_gate": 263,
+      "after_gate": 263,
+      "title_before": 36,
+      "title_after": 36,
+      "vc5_fixtures_including_rejected": 3,
+      "modern_fixtures_including_rejected": 3
+    },
+    "scope": "Every historical match/linked object invocation and dual-compiler fixture attempt, including rejected diagnostics.72 VC5 /E calls are listed separately. Modern CMake/MSBuild smoke compilations were not metered and are excluded."
+  }
+}

@@ -7,6 +7,14 @@
 
 extern ActorResource g_actor_resources[81];
 
+/* Native 25d00 normal callback history used by the measured L7 SFX path. */
+extern void *g_normal_actor_pool;
+extern unsigned short g_configuration_word_71378, g_configuration_word_713a8;
+extern void *g_configuration_dword_71370;
+extern void __cdecl tick_spinning_particle(void *);
+
+
+
 typedef struct FxActorView FxActorView;
 struct FxActorView {
     unsigned char unknown_000[0x0c];
@@ -143,7 +151,7 @@ unsigned long g_setup_previous_mute_6ee98;
 } while (0)
 
 
-#define FX_CALCULATE_PAN(source, effect_flags, left_state, right_state, scale_value, context_value) do { \
+#define FX_CALCULATE_PAN(source, effect_flags, left_state, right_state, scale_value, volume_left_state, volume_right_state, context_value) do { \
     g_fx_x_721b8 = (long)(source)->spatial_x_00c - 160; \
     if (g_fx_x_721b8 > -20 && g_fx_x_721b8 < 20) { \
         g_fx_target_left_721bc = 0; \
@@ -183,8 +191,8 @@ unsigned long g_setup_previous_mute_6ee98;
     g_fx_square_left_721cc *= g_fx_square_left_721cc; \
     g_fx_square_right_721d0 = (long)(scale_value) * (right_state); \
     g_fx_square_right_721d0 *= g_fx_square_right_721d0; \
-    g_fx_volume_left_6eeb8 = g_fx_square_left_721cc / 0x4000 * 129 / 128; \
-    g_fx_volume_right_6eebc = g_fx_square_right_721d0 / 0x4000 * 129 / 128; \
+    (volume_left_state) = g_fx_square_left_721cc / 0x4000 * 129 / 128; \
+    (volume_right_state) = g_fx_square_right_721d0 / 0x4000 * 129 / 128; \
 } while (0)
 void __cdecl play_sound(unsigned short effect_id, FxActorView *actor)
 {
@@ -289,6 +297,10 @@ void __cdecl play_actor_sound(unsigned short effect_id, FxActorView *owner,
     long left_volume;
     long right_volume;
     long default_volume;
+    long row_left_volume, row_right_volume;
+    unsigned long opaque_first, opaque_second;
+    unsigned long source_offset;
+    unsigned long *normal_callbacks;
 
     title_0c6f0();
     context = g_engine_interface.context_004;
@@ -304,11 +316,30 @@ void __cdecl play_actor_sound(unsigned short effect_id, FxActorView *owner,
     if (count_active_fx_id(effect_index) > 5) goto done;
 
     if ((effect_id & 0x4000) != 0) {
+        /* Original 21d10 is the normal kind-34 callback at 59720+278.
+         * Its 200e0 -> 2a880 -> 30e40 query spills driver EBP=0 at
+         * 30e46 and EBX=2 at 30e45. Those become this native frame's
+         * EBP-50/EBP-4c; all later calls stay below them. Native 7ae3
+         * and 7af2 copy the live residues to row+0/+4. Preserve only
+         * this measured history; see evidence/eng1_level7_audio_stack.json. */
+        source_offset = (unsigned long)source - (unsigned long)g_normal_actor_pool;
+        normal_callbacks = (unsigned long *)g_configuration_dword_71370;
+        if (context->unknown_000[0] != 7 ||
+            effect_id < 0xd1cf || effect_id > 0xd1d2 ||
+            !g_normal_actor_pool || (unsigned long)source < (unsigned long)g_normal_actor_pool ||
+            source_offset % 0x134UL != 0 ||
+            source_offset / 0x134UL < g_configuration_word_71378 ||
+            source_offset / 0x134UL >= g_configuration_word_713a8 ||
+            *(unsigned short *)((unsigned char *)source + 0x2e) != 0x34 ||
+            !(*(unsigned long *)((unsigned char *)source + 0x50) & 2UL) ||
+            *(unsigned short *)((unsigned char *)owner + 0x2e) != 0x202b ||
+            !normal_callbacks || normal_callbacks[0x34*3+2] != (unsigned long)tick_spinning_particle)
+            eng1_incomplete_behavior(0x75e3UL, "actor4000 opaque row words: unproved caller stack history");
+        opaque_first = 0;
+        opaque_second = 2;
         volume_scale = context->sound_2f0[effect_index][2];
         FX_CALCULATE_PAN(source, effect_id, smooth_left, smooth_right,
-                         volume_scale, context);
-        eng1_incomplete_behavior(0x75e3UL, "actor4000 opaque row words");
-        return;
+                         volume_scale, row_left_volume, row_right_volume, context);
         if (context->unknown_1b24 == 0) {
             default_volume = ((smooth_left + smooth_right) * context->unknown_1b18) >> 8;
             channel = dispatch_engine_2cb80(bank, sample, 0, 0x3c, 0,
@@ -322,10 +353,12 @@ void __cdecl play_actor_sound(unsigned short effect_id, FxActorView *owner,
                                              (short)right_volume);
         }
         if (channel >= 0) {
+            g_fx_rows_view[channel].unknown_000 = opaque_first;
+            g_fx_rows_view[channel].unknown_004 = opaque_second;
             g_fx_rows_view[channel].pan_left_010 = smooth_left;
             g_fx_rows_view[channel].pan_right_014 = smooth_right;
-            g_fx_rows_view[channel].volume_left_018 = g_fx_volume_left_6eeb8;
-            g_fx_rows_view[channel].volume_right_01c = g_fx_volume_right_6eebc;
+            g_fx_rows_view[channel].volume_left_018 = row_left_volume;
+            g_fx_rows_view[channel].volume_right_01c = row_right_volume;
         }
         effect_id &= (unsigned short)~0x4000;
     } else if ((effect_id & 0x0800) != 0) {
@@ -355,8 +388,8 @@ void __cdecl play_actor_sound(unsigned short effect_id, FxActorView *owner,
         g_fx_rows_view[channel].flags_034 = effect_id;
         g_fx_rows_view[channel].zero_00a = 0;
         g_fx_rows_view[channel].scale_038 = context->sound_2f0[effect_index][2];
+        if (owner != 0) owner->linked_06c = 1;
     }
-    if (owner != 0) owner->linked_06c = 1;
 done:
     title_0c700();
 }
