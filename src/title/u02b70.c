@@ -9,6 +9,8 @@
    Lane tA (2026-10-20): the four primitive emitters 0x3100/0x3420/0x3740/0x39b0 are inserted in address
    order; with them all rows stay masked equal under <windows.h> (WIN32_LEAN_AND_MEAN also works). */
 #include <windows.h>
+/* The enhanced ENG1 projection supplies the typed scene_notify.h interface as a
+   forced include. Historical and ordinary builds do not load that interface. */
 #include "title_engine.h"
 #include "title_screen.h"
 #include "title_slots.h"
@@ -305,16 +307,28 @@ void title_02dc0(TitleObject *p)
         p->unknown_01f |= 2;
         if (g_engine_interface.context_004->unknown_040)
             return;
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 1, 1)
+#endif
         if (p->unknown_023 == 0)
             title_03050(stream, p, count);
         else
             g_220d0[p->unknown_023](stream, p, count);
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 1, 0)
+#endif
     }
     if (flags & 8) {
         p->unknown_01f |= 2;
         if (g_engine_interface.context_004->unknown_040)
             return;
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 2, 1)
+#endif
         title_17f50(stream, p, count);
+#if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
+        HERC_SCENE_SPRITE(p, stream, count, flags, 2, 0)
+#endif
     }
 }
 

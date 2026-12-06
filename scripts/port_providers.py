@@ -450,6 +450,10 @@ def body_check(root, row, provider, selection, aliases, exceptions, cache):
             continue
         if rule.get('host_profiles') and provider.get('_host_profile') not in rule['host_profiles']:
             continue
+        if rule.get('when_macro'):
+            condition = rule['when_macro']
+            if actual_macros.get(condition['name']) != (None, condition['replacement']):
+                continue
         if not rule.get('reason'):
             raise ValueError('exception has no reviewed reason')
         for pinned, digest in rule.get('pins', {}).items():
@@ -554,6 +558,20 @@ def audit(root, build, state, configuration='RelWithDebInfo', exceptions_path=No
                         'title-host' if built('hercules_title_host') else 'unbuilt')
     report['host_profile'] = host_profile
     projects_by_module = dict(PROJECTS)
+    # Enhanced scene probes compile a separate archive so the ordinary engine
+    # stays notice-free. Follow the actual linked archive, not a CMake option
+    # or the mere presence of stale enhanced objects. All subsequent member,
+    # executable-byte, source-body and ambiguity checks remain identical.
+    eng1_projection, eng1_archive = 'eng1-compat', 'hercules_eng1'
+    _, eng1_public = map_publics(build, 'eng1', configuration, root, host_profile)
+    eng1_archives = {Path(origin.rpartition(':')[0]).stem.lower()
+                     for origins in eng1_public.values() for origin in origins if ':' in origin}
+    if {'hercules_eng1', 'hercules_eng1_probe_archive'} <= eng1_archives:
+        report['errors'].append(dict(module='eng1', reason='mixed ordinary/enhanced linked archives'))
+    if 'hercules_eng1_probe_archive' in eng1_archives:
+        projects_by_module['eng1'] = ('hercules_eng1_probe_archive_objects',)
+        eng1_projection, eng1_archive = 'eng1-overlay', 'hercules_eng1_probe_archive'
+    report['eng1_projection'] = eng1_projection
     projects_by_module['exe'] = ('hercules_title_host_services', 'hercules_game_smoke' if host_profile == 'game-smoke' else 'hercules_title_host')
     if host_profile == 'title-host':
         projects_by_module['title'] = ('hercules_title',)
@@ -576,7 +594,7 @@ def audit(root, build, state, configuration='RelWithDebInfo', exceptions_path=No
         if selection_path.is_file():
             report['inputs'][relative(selection_path, root)] = sha(selection_path)
         aliases = {old: value['provider'] for old, value in selection.get('symbol_aliases', {}).items()}
-        aliasfile = build / {'eng1': 'eng1-compat', 'eng3': 'eng3-sweep'}.get(module, '') / 'aliases.h'
+        aliasfile = build / {'eng1': eng1_projection, 'eng3': 'eng3-sweep'}.get(module, '') / 'aliases.h'
         if aliasfile.is_file():
             actual_aliases = dict(re.findall(r'^\s*#define\s+(\w+)\s+(\w+)\s*$', aliasfile.read_text(), re.M))
             # ENG3 reviewed bridge aliases are separate canonical metadata.
@@ -598,7 +616,7 @@ def audit(root, build, state, configuration='RelWithDebInfo', exceptions_path=No
         definitions = []
         bound_members = {}
         if module in ('eng1', 'eng3'):
-            binding_path = build / ('eng1-compat' if module == 'eng1' else 'eng3-sweep') / 'section-image/section_binding.json'
+            binding_path = build / (eng1_projection if module == 'eng1' else 'eng3-sweep') / 'section-image/section_binding.json'
             if binding_path.is_file():
                 binding = json.loads(binding_path.read_bytes())
                 report['inputs'][relative(binding_path, root)] = sha(binding_path)
@@ -618,7 +636,7 @@ def audit(root, build, state, configuration='RelWithDebInfo', exceptions_path=No
                         report['errors'].append(dict(module=module, reason='linked member executable bytes differ from raw object', object=str(raw)))
                         continue
                     bound_members[raw] = dict(linked_object=relative(member, root), linked_object_sha256=sha(member),
-                                               linked_archive='hercules_eng1' if module == 'eng1' else 'hercules_eng3_sweep_archive')
+                                               linked_archive=eng1_archive if module == 'eng1' else 'hercules_eng3_sweep_archive')
         for project in projects:
             project_file = build / (project + '.vcxproj')
             if not project_file.is_file():

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Reviewed exact per-row identifier/storage/ABI projection rules only. No whole-file, whole-body hash, #line, or matching acceptance exemptions. Existing canonical source proof pins and core operation token equality remain required.",
+  "scope": "Reviewed exact per-row identifier/storage/ABI projections and owner-approved probe scene notices. No whole-file, whole-body hash, #line, or matching acceptance exemptions. Existing canonical source proof pins and core operation token equality remain required.",
   "projection_rules": [
     {
       "kind": "body_transform",
@@ -648,6 +648,122 @@
         "exe.archive_seek_52c0"
       ],
       "reason": "Complete archive allocation member view: directory then logical positions at byte0x3000 of the same original 0x4000-byte owner. Exact member macro only; source body/control order remains checked."
+    },
+    {
+      "kind": "body_transform",
+      "ids": [
+        "eng1.shared_03cd0"
+      ],
+      "before": "if (p->unknown_023 == 0) title_03050(stream, p, count); else g_220d0[p->unknown_023](stream, p, count);",
+      "after": "HERC_SCENE_SPRITE(p, stream, count, flags, 1, 1) if (p->unknown_023 == 0) title_03050(stream, p, count); else g_220d0[p->unknown_023](stream, p, count); HERC_SCENE_SPRITE(p, stream, count, flags, 1, 0)",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "body_transform",
+      "ids": [
+        "eng1.shared_03cd0"
+      ],
+      "before": "title_17f50(stream, p, count);",
+      "after": "HERC_SCENE_SPRITE(p, stream, count, flags, 2, 1) title_17f50(stream, p, count); HERC_SCENE_SPRITE(p, stream, count, flags, 2, 0)",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "body_transform",
+      "ids": [
+        "eng1.304f0"
+      ],
+      "before": "while (count--) {",
+      "after": "HERC_SCENE_GROUP(obj, span, flags, count, 0, acc, 1) while (count--) {",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "body_transform",
+      "ids": [
+        "eng1.304f0"
+      ],
+      "before": "eng1_03bd0(g_alternate_actor_pool);",
+      "after": "HERC_SCENE_GROUP(obj, span, flags, count, id, acc, 2) eng1_03bd0(g_alternate_actor_pool);",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "body_transform",
+      "ids": [
+        "eng1.304f0"
+      ],
+      "before": "eng1_03cd0(g_alternate_actor_pool); } } } }",
+      "after": "eng1_03cd0(g_alternate_actor_pool); } } } HERC_SCENE_GROUP(obj, span, flags, count, 0, acc, 0) }",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "macro",
+      "ids": [
+        "eng1.shared_03cd0"
+      ],
+      "name": "HERC_SCENE_SPRITE",
+      "header": "src/shared/scene_notify.h",
+      "header_sha256": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8",
+      "replacement_sha256": "99afbe7319b6298fdb4b5a07693c57cc2ea0f91a4a78d48e2efc8104fdef6a48",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
+    },
+    {
+      "kind": "macro",
+      "ids": [
+        "eng1.304f0"
+      ],
+      "name": "HERC_SCENE_GROUP",
+      "header": "src/shared/scene_notify.h",
+      "header_sha256": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8",
+      "replacement_sha256": "7454a39ff3c9e2fefc90e72a06a775ade1112f044e2831f7feb02f3c46be15a5",
+      "when_macro": {
+        "name": "HERCULES_SCENE_NOTIFICATIONS",
+        "replacement": "1"
+      },
+      "reason": "Owner-approved optional scene notification: exact existing values copied one-way at this site; original statements and their order remain unchanged. VC5 off/defined-on byte identity and stock re-pin are recorded in evidence/sc1e_shared_notice_repin.json.",
+      "pins": {
+        "src/shared/scene_notify.h": "7fd38cbf77c0c31cc0f673872da31eab78df215aa05a372e69bd65fc0b6694b8"
+      }
     }
   ],
   "platform_edges": [
@@ -964,6 +1080,20 @@
       "reason": "TITLE card open uses the host platform I/O edge while canonical body statements remain unchanged.",
       "generator": "port/compat/title_card_io.h",
       "generator_sha256": "0268300820f96e89be900ab51d81e038ff8b72b321a13a0a849efa53c3cb2ff4"
+    },
+    {
+      "kind": "adapter_alias",
+      "before": "fread",
+      "after": "scene_archive_fread",
+      "ids": [
+        "exe.archive_read"
+      ],
+      "reason": "Probe-only observational archive certificate: call real fread exactly once with unchanged arguments and return count, then certify only actual returned bytes. No canonical control flow change.",
+      "generator": "port/scene/archive_view.py",
+      "generator_sha256": "384bc0e912a295cc803bc356debef03ed5db4de70929c5befc5bd03f44be4a9f",
+      "host_profiles": [
+        "game-smoke"
+      ]
     }
   ],
   "body_exceptions": [
