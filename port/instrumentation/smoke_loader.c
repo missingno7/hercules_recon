@@ -131,5 +131,4 @@ void smoke_loader_shutdown(void)
 
 #define FreeLibrary smoke_free_library
 #define LoadLibraryA smoke_load_library
-#define host_engine_resolve smoke_canonical_resolve
 #include "../../src/pc/host_engine_loader.c"

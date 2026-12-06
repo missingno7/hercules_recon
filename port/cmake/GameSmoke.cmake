@@ -29,14 +29,12 @@ target_compile_definitions(hercules_smoke_title PRIVATE
 set_target_properties(hercules_smoke_title PROPERTIES PREFIX "" OUTPUT_NAME title
     RUNTIME_OUTPUT_DIRECTORY "${smoke_output}" LIBRARY_OUTPUT_DIRECTORY "${smoke_output}")
 if(MSVC)
-    target_link_options(hercules_smoke_title PRIVATE /INCREMENTAL:NO)
+    target_link_options(hercules_smoke_title PRIVATE /INCREMENTAL:NO /MAP)
 else()
     target_link_options(hercules_smoke_title PRIVATE -static-libgcc -static-libstdc++)
 endif()
-foreach(engine eng1 eng3)
-    target_sources(hercules_${engine}_diagnostic PRIVATE instrumentation/source_build_marker.c)
-    # Keep the existing probe filenames; smoke gets private copies beside its EXE.
-endforeach()
+# Diagnostic modules always carry their source marker; smoke keeps private copies
+# beside its EXE using the existing probe filenames.
 add_title_host(hercules_game_smoke MODULES)
 set_target_properties(hercules_game_smoke PROPERTIES EXCLUDE_FROM_ALL TRUE
     RUNTIME_OUTPUT_DIRECTORY "${smoke_output}")

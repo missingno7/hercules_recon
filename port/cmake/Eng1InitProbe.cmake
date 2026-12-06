@@ -85,11 +85,11 @@ target_link_libraries(hercules_eng1_probe_link_audit PRIVATE "$<LINK_LIBRARY:WHO
 target_link_options(hercules_eng1_probe_link_audit PRIVATE /OPT:NOREF /INCREMENTAL:NO)
 
 add_library(hercules_eng1_diagnostic MODULE EXCLUDE_FROM_ALL
-    "${probe_obj}" "${probe_inc}" instrumentation/eng1_diag_traps.c "${probe_exports}")
+    "${probe_obj}" "${probe_inc}" instrumentation/eng1_diag_traps.c instrumentation/source_build_marker.c "${probe_exports}")
 set_target_properties(hercules_eng1_diagnostic PROPERTIES LINKER_LANGUAGE CXX)
 target_include_directories(hercules_eng1_diagnostic PRIVATE "${probe_dir}")
 target_link_libraries(hercules_eng1_diagnostic PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,${probe_archive}>" dbghelp)
-target_link_options(hercules_eng1_diagnostic PRIVATE /OPT:NOREF /INCREMENTAL:NO /SAFESEH:NO /DEBUG:FULL ${alias_options})
+target_link_options(hercules_eng1_diagnostic PRIVATE /OPT:NOREF /INCREMENTAL:NO /SAFESEH:NO /DEBUG:FULL /MAP ${alias_options})
 
 add_title_host(hercules_eng1_probe)
 set_target_properties(hercules_eng1_probe PROPERTIES EXCLUDE_FROM_ALL TRUE)

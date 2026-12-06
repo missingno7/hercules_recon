@@ -29,8 +29,8 @@ typedef struct AudioBank {
     AudioLane lanes[lanes_per_bank];
 } AudioBank;
 
-/* Diagnostic PCM fixture. Windowed gameplay uses the canonical DirectSound
- * bank and voice providers, which own their buffers and cursors. */
+/* Explicit bounded PCM fixture helpers. The gameplay graph always uses the
+ * canonical public DirectSound providers; it never binds these fixture names. */
 static AudioBank banks[bank_count];
 static SDL_AudioDeviceID audio_device;
 static SDL_AudioStream *mix_stream;
@@ -59,16 +59,16 @@ extern HWND g_fatal_owner_window;
 extern IDirectSound *g_exe_79e440;
 extern IDirectSoundBuffer *g_exe_79e444;
 extern void __cdecl host_service_fdf0(void);
-extern void __cdecl directsound_host_sound_bank_initialize_f3d0(unsigned int);
-extern void __cdecl directsound_host_audio_poll_f820(void);
-extern int __cdecl directsound_host_0f7c0(unsigned int);
-extern short __cdecl directsound_host_0f940(unsigned int);
-extern void __cdecl directsound_audio_native_fa10(int, short);
-extern void __cdecl directsound_host_0fbf0(int, short, short, short);
-extern void __cdecl directsound_cleanup_native_f710(unsigned int);
+extern void __cdecl host_sound_bank_initialize_f3d0(unsigned int);
+extern void __cdecl host_audio_poll_f820(void);
+extern int __cdecl host_0f7c0(unsigned int);
+extern short __cdecl host_0f940(unsigned int);
+extern void __cdecl audio_native_fa10(int, short);
+extern void __cdecl host_0fbf0(int, short, short, short);
+extern void __cdecl cleanup_native_f710(unsigned int);
 extern unsigned char g_audio_cleanup_iteration_flag;
 
-void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
+void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
 {
     char name[256];
     AudioBank *bank;
@@ -82,7 +82,7 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     int decoder_state = 0;
 
     if (original_sound) {
-        directsound_host_sound_bank_initialize_f3d0(index);
+        host_sound_bank_initialize_f3d0(index);
         return;
     }
     /* EXE 0xf3d0, host_sound_bank.cpp. Decode the ESF payload via EXE 2410. */
@@ -118,19 +118,6 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     }
     g_host_sound_bank_counters_698ed8[index] = 0;
     g_host_sound_loop_flags_698a18[index] = (unsigned char)header->flags;
-}
-
-extern void __cdecl cleanup_native_9e10(void);
-extern void __cdecl canonical_cd_play_9e60(DWORD, DWORD);
-
-void __cdecl host_cd_play_9e60(unsigned long start, unsigned long end)
-{
-    static bool gap_reported;
-    if (g_registry_config[13] == 1 && !native_cd_ready() && !gap_reported) {
-        SDL_Log("CD audio unavailable. No original optical audio track is mounted.");
-        gap_reported = true;
-    }
-    canonical_cd_play_9e60(start, end);
 }
 
 void initialize_headless_audio(void)
@@ -195,28 +182,6 @@ void close_native_audio_device(void)
         SDL_CloseAudioDevice(audio_device);
     mix_stream = NULL;
     audio_device = 0;
-}
-
-/* EXE FF70 releases the sound voices before A120 shuts down CD audio. */
-void __cdecl cleanup_native_ff70(void)
-{
-    cleanup_native_ff40(1);
-    if (g_exe_79e444) {
-        g_exe_79e444->lpVtbl->Release(g_exe_79e444);
-        g_exe_79e444 = NULL;
-    }
-    if (g_exe_79e440) {
-        g_exe_79e440->lpVtbl->Release(g_exe_79e440);
-        g_exe_79e440 = NULL;
-    }
-    SDL_DestroyAudioStream(mix_stream);
-    mix_stream = NULL;
-}
-
-void __cdecl cleanup_native_a120(void)
-{
-    cleanup_native_9e10();
-    close_native_audio_device();
 }
 
 static AudioLane *voice_lane(unsigned long id)
@@ -322,12 +287,12 @@ unsigned long native_audio_submitted_frames(void)
 }
 #endif
 
-void __cdecl host_audio_poll_f820(void)
+void __cdecl fixture_host_audio_poll_f820(void)
 {
     unsigned int voice;
 
     if (original_sound) {
-        directsound_host_audio_poll_f820();
+        host_audio_poll_f820();
         return;
     }
     /* EXE 0xf820, host_warm_delivery.cpp. Publish status and cursors to
@@ -346,11 +311,11 @@ void __cdecl host_audio_poll_f820(void)
 }
 
 /* EXE 0xf7c0, host_sound_voice_0f7c0.cpp. */
-int __cdecl host_0f7c0(unsigned int bank)
+int __cdecl fixture_host_0f7c0(unsigned int bank)
 {
     unsigned int lane;
     if (original_sound)
-        return directsound_host_0f7c0(bank);
+        return host_0f7c0(bank);
     if (bank < bank_count && banks[bank].pcm) {
         for (lane = 0; lane < lanes_per_bank; ++lane) {
             if (banks[bank].lanes[lane].playing)
@@ -360,13 +325,13 @@ int __cdecl host_0f7c0(unsigned int bank)
     return 0;
 }
 
-short __cdecl host_0f940(unsigned int bank)
+short __cdecl fixture_host_0f940(unsigned int bank)
 {
     short voice;
     unsigned int lane;
 
     if (original_sound)
-        return directsound_host_0f940(bank);
+        return host_0f940(bank);
     /* EXE 0xf940, host_sound_voice_0f7c0.cpp. F900 owns voice selection. */
     if (bank >= bank_count || !banks[bank].pcm ||
         (!g_registry_config[14] && !g_host_sound_loop_flags_698a18[bank]))
@@ -402,10 +367,10 @@ static void stop_lane(AudioLane *lane)
     lane->phase = 0;
 }
 
-void __cdecl audio_native_fa10(int bank, short voice)
+void __cdecl fixture_audio_native_fa10(int bank, short voice)
 {
     if (original_sound) {
-        directsound_audio_native_fa10(bank, voice);
+        audio_native_fa10(bank, voice);
         return;
     }
     /* EXE 0xfa10, host_sound_channels.cpp. Treat bank 824 as reserved
@@ -428,11 +393,11 @@ void __cdecl audio_native_fa10(int bank, short voice)
     }
 }
 
-void __cdecl host_0fbf0(int bank, short voice, short left, short right)
+void __cdecl fixture_host_0fbf0(int bank, short voice, short left, short right)
 {
     long packed;
     if (original_sound) {
-        directsound_host_0fbf0(bank, voice, left, right);
+        host_0fbf0(bank, voice, left, right);
         return;
     }
     if (bank == -1) {
@@ -464,11 +429,11 @@ void __cdecl host_0fbf0(int bank, short voice, short left, short right)
 
 /* EXE 0xf710, src/pc/audio_bank_release.cpp. The reserved index 824 is
  * kept for ordinary resets. Mix output already submitted remains queued. */
-void __cdecl cleanup_native_f710(unsigned int bank)
+void __cdecl fixture_cleanup_native_f710(unsigned int bank)
 {
     AudioBank *sample;
     if (original_sound) {
-        directsound_cleanup_native_f710(bank);
+        cleanup_native_f710(bank);
         return;
     }
     if (bank >= bank_count || (bank == 824 && g_audio_cleanup_iteration_flag == 0))

@@ -11,10 +11,6 @@ static SDL_IOStream *disc;
 static SDL_AudioStream *stream;
 static Sint64 audio_first_sector, disc_sectors, next_sector, end_sector;
 
-/* Adapter only for the commands used by the canonical 9D60/9DB0/9E10/
- * 9E60/9F60 bodies. Their request cells, retry and timing stay canonical. */
-int __cdecl cleanup_native_9c30(void) { return native_cd_ready(); }
-
 static DWORD cd_endpoint(DWORD tmsf)
 {
     return (DWORD)MCI_TMSF_TRACK(tmsf) << 16 | (DWORD)MCI_TMSF_MINUTE(tmsf) << 8 |
@@ -24,10 +20,23 @@ static DWORD cd_endpoint(DWORD tmsf)
 MCIERROR __cdecl native_mci_cd_command(LPCSTR command, LPSTR reply, UINT bytes, HWND notify)
 {
     int from, to, end = 0;
-    if (reply || bytes || notify)
+    if (notify)
         return MCIERR_UNSUPPORTED_FUNCTION;
+    if (strcmp(command, "close cdaudio wait") == 0 && !reply && !bytes) {
+        native_cd_close();
+        return 0;
+    }
     if (!native_cd_ready())
         return MCIERR_DEVICE_NOT_READY;
+    if (strcmp(command, "open cdaudio shareable wait") == 0 && !reply && !bytes)
+        return 0;
+    if ((strcmp(command, "status cdaudio media present") == 0 ||
+         strcmp(command, "status cdaudio ready") == 0) && reply && bytes >= sizeof("true")) {
+        memcpy(reply, "true", sizeof("true"));
+        return 0;
+    }
+    if (reply || bytes)
+        return MCIERR_UNSUPPORTED_FUNCTION;
     if (strcmp(command, "set cdaudio time format tmsf") == 0)
         return 0;
     if (strcmp(command, "stop cdaudio wait") == 0) {

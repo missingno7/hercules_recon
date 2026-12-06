@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -60,6 +61,70 @@ def write_changed(path, text):
     data = text.encode("utf-8")
     if not path.is_file() or path.read_bytes() != data:
         path.write_bytes(data)
+
+
+def shared_views(root, output, config, ledger):
+    """Project only ledger-owned shared functions, retaining their donor views."""
+    from refinery_forms import function_text
+    rows = {row["id"]: row for row in ledger["functions"]}
+    paths = []
+    omissions = {}
+    for source, unit in config.get("shared_function_projections", {}).items():
+        path = root / source
+        text = path.read_text(encoding="utf-8")
+        prefix = ""
+        if unit.get("context_before_function"):
+            first = function_text(text, unit["context_before_function"])
+            prefix = text[:text.index(first)]
+            # Retain declarations and type context, never the donor's storage.
+            for name in unit.get("extern_storage", []):
+                pattern = re.compile(r"^(?!extern\b)(?:static\s+)?[A-Za-z_][\w \t*]*\b" + re.escape(name)
+                                     + r"\b[^;]*;", re.M)
+                found = list(pattern.finditer(prefix))
+                if len(found) != 1:
+                    raise ValueError(f"review shared storage declaration {source}: {name}")
+                old = found[0].group()
+                declaration = old.split("=", 1)[0].strip().removeprefix("static ").rstrip(";")
+                prefix = prefix[:found[0].start()] + "extern " + declaration + ";" + prefix[found[0].end():]
+        for include in unit.get("includes", []):
+            prefix += f'#include "{include}"\n'
+        if path.suffix == ".cpp" and 'extern "C" {' not in prefix:
+            prefix += '\nextern "C" {\n'
+        for name in unit.get("types", []):
+            start = text.index("typedef struct " + name + " {")
+            end = text.index("} " + name + ";", start) + len("} " + name + ";")
+            prefix += "\n" + text[start:end] + "\n"
+        prefix += "\n" + unit.get("declarations", "")
+        for edit in unit.get("context_edits", []):
+            if prefix.count(edit["before"]) != 1:
+                raise ValueError(f"review shared context in {source}")
+            prefix = prefix.replace(edit["before"], edit["after"])
+        bindings = unit.get("code_bindings", {})
+        mapping = {old: value["provider"] for old, value in bindings.items()}
+        functions = []
+        recorded = {}
+        for entry in unit["functions"]:
+            row = rows[entry["id"]]
+            if row["source"] != source or not row["id"].startswith("eng1.shared_"):
+                raise ValueError(f"review shared source selection {entry['id']}")
+            recorded.update({old.lstrip("_"): int(rva, 0) for old, rva in row["link_symbols"].items()})
+            name = row["symbol"].removeprefix("_")
+            mapping[name] = entry["provider"]
+            functions.append(function_text(text, name))
+            omissions.setdefault(entry["omit_source"], []).append(entry["omit_function"])
+        for old, binding in bindings.items():
+            if recorded.get(old) != int(binding["rva"], 0):
+                raise ValueError(f"review shared code binding {source}: {old}")
+        projected = prefix + "\n\n" + "\n\n".join(functions)
+        if path.suffix == ".cpp":
+            projected += '\n\n} /* extern "C" */\n'
+        # Replace identifiers, preserving strings, comments and function logic.
+        projected = re.sub(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|\b[A-Za-z_]\w*\b',
+                           lambda match: mapping.get(match[0], match[0]), projected)
+        view = output / ("shared__" + source.replace("/", "__"))
+        write_changed(view, f'#line 1 "{path.as_posix()}"\n' + projected)
+        paths.append((view, path))
+    return paths, omissions
 
 
 def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_panel=False, section_image=False):
@@ -156,6 +221,7 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
         write_changed(output / "train_effect_data_native.h",
                       text.replace(declaration, "_Alignas(8) " + declaration))
         lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{train_header.as_posix()}")')
+    shared, shared_omissions = shared_views(root, output, config, ledger)
     for source in sources:
         path = root / source
         candidate = overlay.get(source)
@@ -169,7 +235,8 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             declarations = ()  # L1's source selection already opens the compatible owner view.
         if mingw:
             declarations += GNU_DECLARATIONS.get(source, ())
-        if edits or omissions or extensions or declarations or candidate or (section_image and source in IMAGE_GUARDS):
+        borrowed = shared_omissions.get(source, ())
+        if edits or omissions or extensions or declarations or candidate or borrowed or (section_image and source in IMAGE_GUARDS):
             input_path = candidate or path
             text = input_path.read_text(encoding="utf-8")
             for entry in omissions:
@@ -204,6 +271,13 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
                 if present != count:
                     raise ValueError(f"review changed native declaration in {source}: {before}")
                 text = text.replace(before, after)
+            # Shared cuts replace the fully adapted native duplicate. Applying
+            # this after adaptations preserves their existing snapshot inputs.
+            for function in borrowed:
+                if any(entry["function"] == function for entry in omissions):
+                    continue
+                old = function_text(text, function)
+                text = replace_function(text, function, old[:old.index("{")].rstrip() + ";")
             for fragment in extensions:
                 text += f'\n#include "{(root / fragment).as_posix()}"\n'
                 lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{(root / fragment).as_posix()}")')
@@ -218,6 +292,10 @@ def main(root, output, mingw, l1_selection=None, probe_overlay=None, alternate_p
             lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{input_path.as_posix()}")')
             path = native
         lines.append(f'list(APPEND eng1_sources "{path.as_posix()}")')
+    for view, donor in shared:
+        lines.append(f'list(APPEND eng1_sources "{view.as_posix()}")')
+        lines.append(f'set_source_files_properties("{view.as_posix()}" PROPERTIES INCLUDE_DIRECTORIES "{donor.parent.as_posix()}")')
+        lines.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{donor.as_posix()}")')
     write_changed(output / "sources.cmake", "\n".join(lines) + "\n")
     aliases = config.get("symbol_aliases", {})
     write_changed(output / "aliases.h", "".join(f'#define {old} {value["provider"]}\n'

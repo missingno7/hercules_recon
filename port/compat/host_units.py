@@ -7,6 +7,22 @@ from pathlib import Path
 # Preserve declarations and bodies. Discarded definitions require platform
 # services that are outside the current slice.
 SELECTIONS = {
+    "host_rnc_02530.c": ("rnc_bits1", ("reset_slots", "reverse_low_bits")),
+    "exe_helpers.c": ("reset_slots", ("name_hash", "identity_value", "return_true", "return_false")),
+    "archive_lifecycle.c": ("archive_initialize", ("archive_initialize",)),
+    "archive_fatal.c": ("archive_fatal", ("archive_fatal",)),
+    "mci_readiness.cpp": ("cleanup_native_9c30", ("cleanup_native_9c30",)),
+    "cleanup_services.c": ("cleanup_native_74c0", ("cleanup_native_74c0", "cleanup_native_a120", "cleanup_native_ff70")),
+    "host_palette_entries.cpp": ("graphics_native_06780", ("graphics_native_06780", "host_palette_get_rgb_6810")),
+    "graphics_palette.cpp": ("graphics_native_069a0", ("graphics_native_069a0",)),
+    "graphics_palette_helpers.cpp": ("graphics_native_06700", ("graphics_native_06700",)),
+    "host_color_fill.cpp": ("graphics_native_06850", ("graphics_native_06850", "graphics_native_06ee0")),
+    "graphics_lock.cpp": ("graphics_native_06ff0", ("graphics_native_06ff0",)),
+    "graphics_unlock.cpp": ("graphics_native_07140", ("graphics_native_07140",)),
+    "graphics_update.cpp": ("graphics_native_06620", ("graphics_native_06620",)),
+    "display_mode_setter.c": ("cleanup_native_6ec0", ("cleanup_native_6ec0",)),
+    "host_engine_select.c": ("host_engine_select", ("host_engine_select",)),
+    "host_engine_dispatch.c": ("host_engine_dispatch_5ec0", ("host_engine_dispatch_5ec0",)),
     "host_psx_shim_01bd0.c": ("host_01bd0", ("host_01bd0", "host_01d00", "host_01d30", "host_01d80",
                                             "host_01dd0", "host_01e90", "host_01ee0", "host_01f40", "host_01f50")),
     "host_setup.c": ("host_input_packets_initialize_4180",
@@ -34,7 +50,8 @@ SELECTIONS = {
     "host_sound_channels.cpp": ("host_sound_bank_restore_f760", ("host_sound_bank_restore_f760", "audio_native_fa10",
                                 "host_sound_pause_ffb0", "host_sound_resume_10030")),
     "audio_bank_release.cpp": ("cleanup_native_f710", ("cleanup_native_f710",)),
-    "host_input.c": ("host_input_initialize_7bb0", ("host_input_joystick_7e90", "host_input_set_last_state_7f10",
+    "host_input.c": ("host_input_initialize_7bb0", ("host_input_initialize_7bb0", "host_input_sample_7c50",
+                                                   "host_input_joystick_7e90", "host_input_set_last_state_7f10",
                                                    "host_input_keyboard_7f30", "host_input_collect_8040")),
     "audio_small_helpers.c": ("audio_native_10010", ("audio_native_fdd0",)),
     "audio_cleanup_dependencies.c": ("cleanup_native_9e10", ("cleanup_native_9e10", "cleanup_native_ff40")),
@@ -48,12 +65,13 @@ SELECTIONS = {
                                                     "cleanup_native_4cc0", "cleanup_native_4da0")),
 }
 
-# The unmodified DirectSound bodies and the deterministic PCM fixture
-# coexist. Rename only these definitions so shared calls go through the
-# native host's explicit backend selection.
-DIRECT_SOUND_ROUTES = {
-    "host_sound_bank_initialize_f3d0", "host_0f7c0", "host_0f940", "host_0fbf0",
-    "host_audio_poll_f820", "audio_native_fa10", "cleanup_native_f710",
+GRAPHICS_LEAVES = {
+    "graphics_palette.cpp": {"SetPaletteEntries": "native_video_set_palette_entries"},
+    "graphics_palette_helpers.cpp": {"RealizePalette": "native_video_realize_palette"},
+    "graphics_update.cpp": {"StretchDIBits": "native_video_stretch_dibits", "GdiFlush": "native_video_gdi_flush"},
+    "cleanup_services.c": {"ReleaseDC": "native_video_release_dc", "InvalidateRect": "native_video_invalidate_rect",
+                           "cleanup_native_6bb0": "native_video_return_windowed"},
+    "graphics_lock.cpp": {"cleanup_native_6bb0": "native_video_return_windowed"},
 }
 
 
@@ -84,6 +102,17 @@ def main():
         prefix = prefix[:prefix.index(b"typedef unsigned char BYTE;")] + prefix[prefix.index(b"extern BYTE g_registry_config") :]
         prefix = b"#include <windows.h>\n" + prefix
     selected = [f'#line 1 "{path}"\n'.encode("utf-8"), prefix]
+    if args.source.name in GRAPHICS_LEAVES:
+        header = (Path(__file__).resolve().parent / "native_graphics.h").as_posix()
+        selected.append(f'\n#include "{header}"\n'.encode("utf-8"))
+        for before, after in GRAPHICS_LEAVES[args.source.name].items():
+            selected.append(f"#define {before} {after}\n".encode("ascii"))
+    if args.source.name == "archive_lifecycle.c":
+        selected.append(b"\nextern FILE *__cdecl native_archive_fopen(const char *, const char *);\n"
+                        b"#define fopen native_archive_fopen\n")
+    if args.source.name == "archive_fatal.c":
+        selected.append(b"\nextern int __cdecl native_archive_message(FatalWindow, const char *, const char *, FatalUINT);\n"
+                        b"#define MessageBoxA native_archive_message\n")
     if args.source.name in {"host_config_readers.c", "cleanup_registry.c"}:
         selected.append(b'\n#include "native_profile.h"\n'
                         b"#define RegOpenKeyExA native_profile_open_key\n"
@@ -95,27 +124,28 @@ def main():
                             "mci_pause.c", "host_cd_resume.c"}:
         selected.append(b"\nextern DWORD __cdecl native_clock_milliseconds(void);\n"
                         b"#define timeGetTime native_clock_milliseconds\n")
-    if args.source.name in {"host_cd_play.c", "mci_pause.c", "host_cd_resume.c", "audio_cleanup_dependencies.c"}:
+    if args.source.name in {"host_cd_play.c", "mci_pause.c", "host_cd_resume.c", "audio_cleanup_dependencies.c",
+                            "mci_readiness.cpp", "cleanup_services.c"}:
         selected.append(b"\nextern MCIERROR __cdecl native_mci_cd_command(LPCSTR, LPSTR, UINT, HWND);\n"
                         b"#define mciSendStringA native_mci_cd_command\n")
     if args.source.name == "host_timing_dispatch_5f20.c":
         selected.append(b"extern void __cdecl native_scheduled_dispatch(void);\n"
                         b"#define host_engine_dispatch_5ec0 native_scheduled_dispatch\n")
+    if args.source.name in {"host_engine_select.c", "host_engine_dispatch.c"}:
+        selected.append(b"\nextern void __cdecl native_engine_resolve(void);\n"
+                        b"#define host_engine_resolve native_engine_resolve\n")
+    if args.source.name == "host_warm_delivery.cpp":
+        selected.append(b"\nextern DWORD __cdecl native_input_poll(void);\n"
+                        b"#define host_input_collect_8040 native_input_poll\n")
     if args.source.name == "host_psx_shim_01bd0.c":
         selected.append(b"\nextern int __cdecl host_crt_rand(void);\n#define rand host_crt_rand\n")
     if args.source.name == "host_input.c":
         selected.append(b"\nextern SHORT __cdecl window_virtual_key(int);\n"
-                        b"extern DWORD host_input_sample_7c50(int);\n"
-                        b"#define GetAsyncKeyState window_virtual_key\n"
-                        b"#define host_input_collect_8040 native_input_collect\n")
+                        b"#define GetAsyncKeyState window_virtual_key\n")
     for name in names:
         begin, end = definition(source, name)
         line = source.count(b"\n", 0, begin) + 1
         body = source[begin:end]
-        if name in DIRECT_SOUND_ROUTES:
-            body = body.replace(name.encode("ascii") + b"(", b"directsound_" + name.encode("ascii") + b"(", 1)
-        if name == "host_cd_play_9e60":
-            body = body.replace(b"host_cd_play_9e60(", b"canonical_cd_play_9e60(", 1)
         if name == "host_068c0":
             # The last comparison deliberately reads through the bytes after
             # the 31-row remap member. Address those bytes via their full owner.
@@ -127,7 +157,8 @@ def main():
                 body = body.replace(before, b"((const unsigned char *)&g_host_graphics_tables_52c490)[(" +
                                     row + b") * 256 + i]")
         selected.extend((f'\n#line {line} "{path}"\n'.encode("utf-8"), body))
-    if args.source.suffix == ".cpp" and args.source.name not in {"host_movie_05350.cpp", "host_graphics_06440.cpp"}:
+    if args.source.suffix == ".cpp" and args.source.name not in {"host_movie_05350.cpp", "host_graphics_06440.cpp",
+                                                              "graphics_palette.cpp"}:
         selected.append(b"\n} /* extern C */\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(b"".join(selected))

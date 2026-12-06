@@ -1,15 +1,17 @@
 #include "cpu_video.h"
+#include "window_video.h"
+#include "compat/native_graphics.h"
 #include "render/renderer.h"
 #include "render/scene_capture.h"
 #include "indexed_texture.h"
 #include "hercules_sprite_geometry.h"
 #include "hercules_staging.h"
 #include "../src/pc/host_graphics_table_storage.h"
-#include "../src/pc/host_color_cache.h"
 
 #include <SDL3/SDL.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 extern void __cdecl graphics_native_071a0(void);
@@ -21,7 +23,22 @@ extern unsigned long g_host_frame_prefix[23];
 extern unsigned char g_exe_ba01f0, g_exe_43a590;
 extern unsigned char *g_exe_ba0210;
 extern unsigned long g_exe_ba0214;
-extern int g_exe_91c46c;
+extern HWND g_fatal_owner_window;
+extern BYTE g_fatal_suppress_dialog;
+extern BYTE *g_exe_96e3d8;
+extern BYTE g_exe_96e3d0;
+extern HDC g_exe_96e400;
+extern HPALETTE g_exe_96e3dc, g_exe_96e3fc;
+extern BITMAPINFO *g_exe_96e3f4;
+extern LOGPALETTE *g_exe_96e3f8;
+extern int g_exe_ba0220, g_exe_ba0224;
+extern void __cdecl graphics_native_06ff0(void);
+extern void __cdecl graphics_native_07140(void);
+extern void __cdecl graphics_native_06620(void);
+extern void __cdecl graphics_native_06ee0(int, int, int);
+extern void __cdecl graphics_native_06780(short, BYTE, BYTE, BYTE);
+extern void window_video_return_windowed(void);
+extern bool window_video_invalidate(void);
 extern long g_raster_clip_x0, g_raster_clip_y0, g_raster_clip_x1, g_raster_clip_y1;
 extern long g_raster_x[4], g_raster_y[4], g_raster_u[4], g_raster_v[4];
 extern long g_raster_count, g_raster_color, g_raster_clut;
@@ -45,7 +62,6 @@ enum { surface_bytes = cpu_video_width * cpu_video_height, region_limit = 16 };
 
 static unsigned char pixels[surface_bytes];
 static unsigned char palette[256 * 3];
-static unsigned char next_palette[sizeof(palette)];
 static unsigned long frames;
 static bool (*present_frame)(const unsigned char *, const unsigned char *);
 static RendererAc60StateView staging;
@@ -81,68 +97,36 @@ static void video_event(const char *event)
 #define video_event(event) ((void)0)
 #endif
 
-/* Windowed 6FF0/7140 expose the same DIB view even across reentry. */
+/* Tracing wrappers retain the canonical surface-state bodies. */
 static void lock_frame(void)
 {
-    if (g_exe_ba01f0)
-        return;
-    g_exe_ba0210 = pixels;
-    g_exe_ba0214 = cpu_video_width;
-    g_exe_ba01f0 = 1;
-    video_event("lock");
+    const bool was_locked = g_exe_ba01f0 != 0;
+    graphics_native_06ff0();
+    if (!was_locked && g_exe_ba01f0)
+        video_event("lock");
 }
 
 static void unlock_frame(void)
 {
-    if (g_exe_ba01f0) {
-        g_exe_ba01f0 = 0;
+    const bool was_locked = g_exe_ba01f0 != 0;
+    graphics_native_07140();
+    if (was_locked && !g_exe_ba01f0)
         video_event("unlock");
-    }
 }
 
-/* 6620 consumes the same dirty cell written by the canonical raster. */
 static bool present_surface(void)
 {
-    if (!g_exe_43a590)
-        return false;
-    g_exe_43a590 = 0;
-    video_event("present");
-    if (!port_renderer_present(present_frame, pixels, palette))
-        archive_fatal(SDL_GetError());
-    return true;
+    const bool was_dirty = g_exe_43a590 != 0;
+    graphics_native_06620();
+    return was_dirty;
 }
 
 static void classic_clear_color(unsigned char red, unsigned char green, unsigned char blue)
 {
-    HostColorCache *cache = &g_host_color_cache_56e418;
-    unsigned int best_distance = 3 * 256 * 256;
-    unsigned int index;
-
-    /* 6EE0 skips an already locked view. 6850 searches LOGPALETTE, which
-     * 6780 updates before 69A0 realizes the window palette. */
-    if (g_exe_ba01f0)
-        return;
-    if (cache->red != red || cache->green != green || cache->blue != blue) {
-        cache->red = red;
-        cache->green = green;
-        cache->blue = blue;
-        for (index = 0; index < 256; ++index) {
-            const unsigned char *rgb = &next_palette[index * 3];
-            int r = red - rgb[0];
-            int g = green - rgb[1];
-            int b = blue - rgb[2];
-            unsigned int distance = (unsigned int)(r * r + g * g + b * b);
-            if (distance < best_distance) {
-                best_distance = distance;
-                cache->index = (unsigned char)index;
-            }
-        }
-    }
-    g_exe_ba0210 = pixels;
-    g_exe_ba0214 = cpu_video_width;
-    memset(pixels, cache->index, sizeof(pixels));
-    g_exe_43a590 = 1;
-    video_event("clear");
+    const bool was_locked = g_exe_ba01f0 != 0;
+    graphics_native_06ee0(red, green, blue);
+    if (!was_locked)
+        video_event("clear");
 }
 
 static void clear_color(unsigned char red, unsigned char green, unsigned char blue)
@@ -150,36 +134,91 @@ static void clear_color(unsigned char red, unsigned char green, unsigned char bl
     port_renderer_clear(classic_clear_color, red, green, blue);
 }
 
-/* EXE 0x6780, renderer_contract/hercules_cif.h. The pending palette is
- * applied after the clear/present prefix (screen_ownership.md). */
+/* Backend routing preserves the ledger 6780 body and its two palette views. */
 void __cdecl cpu_video_palette_entry(short index, BYTE red, BYTE green, BYTE blue)
 {
-    unsigned char *rgb = &next_palette[index * 3];
-    if (index == 0 || index == 255)
-        red = green = blue = (BYTE)index;
-    rgb[0] = red;
-    rgb[1] = green;
-    rgb[2] = blue;
+    graphics_native_06780(index, red, green, blue);
 }
 
-void __cdecl graphics_native_06780(short index, BYTE red, BYTE green, BYTE blue)
+/* SDL consumes a realized RGB view; canonical 6780 retains pending RGBQUAD
+ * and PALETTEENTRY writes, including reserved fields and endpoint colors. */
+UINT WINAPI native_video_set_palette_entries(HPALETTE handle, UINT first, UINT count,
+                                             const PALETTEENTRY *entries)
 {
-    port_renderer_palette_entry(index, red, green, blue);
-}
-
-/* Windowed 69A0 unlocks, clears and presents before realizing the palette
- * and presenting through 6700. The wait argument is DirectDraw-only. */
-void __cdecl graphics_native_069a0(unsigned char wait)
-{
-    (void)wait;
-    g_exe_91c46c = 1;
-    unlock_frame();
-    clear_color(0, 0, 0);
-    present_surface();
-    memcpy(palette, next_palette, sizeof(palette));
+    UINT index;
+    const UINT applied = SetPaletteEntries(handle, first, count, entries);
+    for (index = 0; index < applied && first + index < 256; ++index) {
+        unsigned char *rgb = &palette[(first + index) * 3];
+        rgb[0] = entries[index].peRed;
+        rgb[1] = entries[index].peGreen;
+        rgb[2] = entries[index].peBlue;
+    }
     video_event("palette");
-    g_exe_43a590 = 1;
-    present_surface();
+    return applied;
+}
+
+UINT WINAPI native_video_realize_palette(HDC dc)
+{
+    return RealizePalette(dc);
+}
+
+int WINAPI native_video_stretch_dibits(HDC dc, int destination_x, int destination_y,
+                                      int destination_width, int destination_height,
+                                      int source_x, int source_y, int source_width,
+                                      int source_height, const void *bits,
+                                      const BITMAPINFO *info, UINT usage, DWORD operation)
+{
+    (void)dc;
+    (void)destination_x;
+    (void)destination_y;
+    (void)destination_width;
+    (void)destination_height;
+    (void)source_x;
+    (void)source_y;
+    (void)source_width;
+    (void)info;
+    (void)usage;
+    (void)operation;
+    /* The canonical 6620 caller supplies the complete 320x240 indexed view. */
+    video_event("present");
+    if (!port_renderer_present(present_frame, bits, palette))
+        archive_fatal(SDL_GetError());
+    return source_height;
+}
+
+BOOL WINAPI native_video_gdi_flush(void)
+{
+    return GdiFlush();
+}
+
+int WINAPI native_video_release_dc(HWND owner, HDC dc)
+{
+    (void)owner;
+    return DeleteDC(dc);
+}
+
+BOOL WINAPI native_video_invalidate_rect(HWND owner, const RECT *rect, BOOL erase)
+{
+    (void)owner;
+    (void)rect;
+    (void)erase;
+    return window_video_invalidate();
+}
+
+void __cdecl native_video_return_windowed(void)
+{
+    /* SDL owns the display transition. The release host starts windowed;
+     * canonical 6EC0 has already requested this mode before 74C0 gets here. */
+    window_video_return_windowed();
+    g_exe_96e3d0 = 0;
+    g_fatal_suppress_dialog = 0;
+}
+
+void native_video_cleanup(void)
+{
+    cpu_video_set_presenter(NULL);
+    window_video_close();
+    g_fatal_owner_window = NULL;
 }
 
 void cpu_video_initialize(void)
@@ -187,7 +226,36 @@ void cpu_video_initialize(void)
     int i;
     staging.clip_bounds.right = cpu_video_width;
     staging.clip_bounds.bottom = cpu_video_height;
-    /* EXE 0x72a0, host_graphics_startup.cpp, before the GDI startup. */
+
+    /* Platform allocations back the canonical windowed palette, clear,
+     * lock and update bodies. This DC never targets the desktop window. */
+    g_exe_96e400 = CreateCompatibleDC(NULL);
+    if (!g_exe_96e400)
+        archive_fatal("CreateCompatibleDC()");
+    g_exe_96e3f8 = calloc(1, sizeof(LOGPALETTE) + 256 * sizeof(PALETTEENTRY));
+    if (!g_exe_96e3f8)
+        archive_fatal("PC_LogPal");
+    g_exe_96e3f8->palNumEntries = 256;
+    g_exe_96e3f8->palVersion = 0x300;
+    g_exe_96e3f4 = calloc(1, sizeof(BITMAPINFO) + 256 * sizeof(RGBQUAD));
+    if (!g_exe_96e3f4)
+        archive_fatal("PC_BitmapInfo");
+    g_exe_96e3f4->bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    g_exe_96e3f4->bmiHeader.biPlanes = 1;
+    g_exe_96e3f4->bmiHeader.biBitCount = 8;
+    g_exe_96e3f4->bmiHeader.biCompression = BI_RGB;
+    g_exe_96e3f4->bmiHeader.biWidth = cpu_video_width;
+    g_exe_96e3f4->bmiHeader.biHeight = -cpu_video_height;
+    g_exe_96e3d8 = pixels;
+    g_exe_ba0220 = cpu_video_width;
+    g_exe_ba0224 = cpu_video_height;
+    g_exe_96e3fc = CreatePalette(g_exe_96e3f8);
+    if (!g_exe_96e3fc)
+        archive_fatal("CreatePalette()");
+    g_exe_96e3dc = SelectPalette(g_exe_96e400, g_exe_96e3fc, FALSE);
+
+    /* EXE 0x72a0 initializes the reciprocal table before the palette startup. */
+    g_host_graphics_reciprocal_68e918[0] = 0;
     for (i = 1; i < 2048; ++i)
         g_host_graphics_reciprocal_68e918[i] = 0x40000000 / i;
     lock_frame(); /* EXE 72A0 locks before 71A0. */

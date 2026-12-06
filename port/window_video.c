@@ -89,6 +89,27 @@ void window_video_close(void)
         SDL_DestroyRenderer(renderer);
     if (window)
         SDL_DestroyWindow(window);
+    texture = NULL;
+    renderer = NULL;
+    window = NULL;
+}
+
+void window_video_return_windowed(void)
+{
+    if (window && (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) &&
+        !SDL_SetWindowFullscreen(window, false))
+        archive_fatal(SDL_GetError());
+}
+
+bool window_video_invalidate(void)
+{
+    SDL_Event event;
+    if (!window)
+        return true;
+    SDL_zero(event);
+    event.type = SDL_EVENT_WINDOW_EXPOSED;
+    event.window.windowID = SDL_GetWindowID(window);
+    return SDL_PushEvent(&event);
 }
 
 static bool draw_window(void)

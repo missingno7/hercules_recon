@@ -4,70 +4,83 @@
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 enum {
     archive_directory_rows = 1024,
     archive_directory_bytes = 12 * archive_directory_rows
 };
 
-typedef struct ArchiveRow {
-    Uint32 key;
-    Uint32 offset;
-    Uint32 length;
-} ArchiveRow;
+typedef ArchiveOwnerDirectoryEntry ArchiveRow;
+typedef char archive_row_is_12_bytes[sizeof(ArchiveRow) == 12 ? 1 : -1];
 
-static SDL_IOStream *archive;
-static ArchiveRow directory[archive_directory_rows];
-static size_t directory_count;
-typedef char archive_positions_rows[
-    sizeof(g_archive_logical_positions) == sizeof(int) * archive_directory_rows ? 1 : -1];
-
+extern FILE *g_archive_stream;
+extern unsigned long g_archive_directory_count;
+extern int g_archive_last_stream_handle;
+extern char g_archive_filename[], g_archive_read_mode[];
+extern void __cdecl archive_initialize(void);
+extern void __cdecl archive_shutdown(void);
 extern char *__cdecl archive_normalize_name(const char *input);
 extern int __cdecl name_hash(const char *name);
 
+/* One validated, read-only CRT stream is transferred to canonical 5020's
+ * fopen boundary. Its fread/fseek/fclose users all keep a real FILE pointer. */
+static FILE *pending_archive;
+
+FILE *__cdecl native_archive_fopen(const char *filename, const char *mode)
+{
+    FILE *stream;
+    if (strcmp(filename, g_archive_filename) || strcmp(mode, g_archive_read_mode))
+        return NULL;
+    stream = pending_archive;
+    pending_archive = NULL;
+    return stream;
+}
+
 void asset_archive_close(void)
 {
-    if (archive)
-        SDL_CloseIO(archive);
-    archive = NULL;
-    directory_count = 0;
+    archive_shutdown();
+    g_archive_directory_count = 0;
+    g_archive_last_stream_handle = -1;
 }
 
 bool asset_archive_open(const char *root)
 {
     char *path = NULL;
+    FILE *stream;
     Sint64 length;
     Uint32 previous = 0;
     size_t i;
 
     if (SDL_asprintf(&path, "%s/HERCULES.FS", root) < 0)
         return false;
-    archive = SDL_IOFromFile(path, "rb");
+    stream = fopen(path, "rb");
     SDL_free(path);
-    if (!archive)
-        return false;
-    SDL_memset(g_archive_logical_positions, 0xff, sizeof(g_archive_logical_positions));
+    if (!stream)
+        return SDL_SetError("Cannot open HERCULES.FS read only");
 
-    length = SDL_GetIOSize(archive);
-    if (length < archive_directory_bytes)
+    if (_fseeki64(stream, 0, SEEK_END) != 0 || (length = _ftelli64(stream)) < archive_directory_bytes ||
+        fseek(stream, 0, SEEK_SET) != 0)
         goto invalid;
     for (i = 0; i < archive_directory_rows; ++i) {
-        ArchiveRow *row = &directory[i];
-        if (!SDL_ReadU32LE(archive, &row->key) ||
-            !SDL_ReadU32LE(archive, &row->offset) ||
-            !SDL_ReadU32LE(archive, &row->length))
+        ArchiveRow row;
+        if (fread(&row, sizeof(row), 1, stream) != 1)
             goto invalid;
-        if (row->key == 0) {
-            directory_count = i;
+        if (row.key == 0) {
+            if (fseek(stream, 0, SEEK_SET) != 0)
+                goto invalid;
+            pending_archive = stream;
+            archive_initialize();
+            g_archive_last_stream_handle = -1;
             return true;
         }
-        if (row->key <= previous || (Uint64)row->offset + row->length > (Uint64)length)
+        if (row.key <= previous || (Uint64)row.offset + row.length > (Uint64)length)
             goto invalid;
-        previous = row->key;
+        previous = row.key;
     }
 
 invalid:
-    asset_archive_close();
+    fclose(stream);
     return SDL_SetError("Invalid HERCULES.FS directory or member extent");
 }
 
@@ -77,14 +90,14 @@ static int find_member(const char *path)
     Uint32 key;
     size_t i;
 
-    if (!archive || !path || SDL_strlen(path) < 3 || SDL_strlen(path) > legacy_path_limit) {
+    if (!g_archive_stream || !path || SDL_strlen(path) < 3 || SDL_strlen(path) > legacy_path_limit) {
         SDL_SetError("Unsupported TITLE archive path");
         return -1;
     }
     normalized = archive_normalize_name(path);
     key = (Uint32)name_hash(normalized);
-    for (i = 0; i < directory_count; ++i) {
-        if (directory[i].key == key)
+    for (i = 0; i < g_archive_directory_count; ++i) {
+        if (g_archive_directory[i].key == key)
             return (int)i;
     }
     SDL_SetError("Archive member missing: %s", normalized);
@@ -105,75 +118,24 @@ bool asset_archive_read(const char *prefix, const char *suffix, void *destinatio
     index = find_member(path);
     if (index < 0)
         return false;
-    row = &directory[index];
+    row = &g_archive_directory[index];
     bytes = requested < row->length ? requested : row->length;
-    if (SDL_SeekIO(archive, row->offset, SDL_IO_SEEK_SET) != row->offset ||
-        SDL_ReadIO(archive, destination, bytes) != bytes)
+    /* This direct asset read shares the canonical stream. Force its next
+     * archive_read call to seek even if it reuses the same logical handle. */
+    g_archive_last_stream_handle = -1;
+    if (fseek(g_archive_stream, (long)row->offset, SEEK_SET) != 0 ||
+        fread(destination, 1, bytes, g_archive_stream) != bytes)
         return SDL_SetError("Cannot read archive member %s", path);
     *transferred = bytes;
     return true;
 }
 
-_Noreturn void __cdecl archive_fatal(const char *message)
+/* Canonical fatal control, reentry gate, shutdown and exit codes stay in
+ * archive_fatal.c. The native host reports the message without a modal GDI UI. */
+int __cdecl native_archive_message(void *window, const char *message, const char *caption, unsigned int type)
 {
-    fprintf(stderr, "TITLE host: archive: %s\n", message);
-    exit(1);
-}
-
-/* SDL stream equivalents of EXE 0x5130/0x52c0 (archive_backend.c) and
- * 0x5210 (archive_read.c). Keep row-number handles and independent cursors. */
-int __cdecl archive_open(const char *path, const char *mode)
-{
-    int row = find_member(path);
-    if (row < 0)
-        archive_fatal(SDL_GetError());
-    if (SDL_strcmp(mode, "rb") != 0)
-        archive_fatal("archive stream is read only");
-    g_archive_logical_positions[row] = 0;
-    return row + 1;
-}
-
-int __cdecl archive_seek(int handle, long offset, int origin)
-{
-    const ArchiveRow *row;
-    Uint32 position = (Uint32)offset;
-    Sint64 absolute;
-    if (handle <= 0 || (size_t)handle > directory_count)
-        archive_fatal("archive seek on an invalid handle");
-    row = &directory[handle - 1];
-    if (origin == 1)
-        position += (Uint32)g_archive_logical_positions[handle - 1];
-    else if (origin == 2)
-        position += row->length;
-    if (position > row->length)
-        position = row->length;
-    g_archive_logical_positions[handle - 1] = (int)position;
-    absolute = (Sint64)row->offset + position;
-    return SDL_SeekIO(archive, absolute, SDL_IO_SEEK_SET) == absolute ? 0 : -1;
-}
-
-size_t __cdecl archive_read(void *destination, size_t size, size_t count, int handle)
-{
-    const ArchiveRow *row;
-    Uint32 position;
-    size_t available;
-    Sint64 absolute;
-    size_t bytes;
-    if (handle <= 0 || (size_t)handle > directory_count)
-        archive_fatal("archive read on an invalid handle");
-    row = &directory[handle - 1];
-    position = (Uint32)g_archive_logical_positions[handle - 1];
-    if (size == 0 || count == 0 || position >= row->length)
-        return 0;
-    available = (row->length - position) / size;
-    if (count > available)
-        count = available;
-    absolute = (Sint64)row->offset + position;
-    if (SDL_SeekIO(archive, absolute, SDL_IO_SEEK_SET) != absolute)
-        archive_fatal(SDL_GetError());
-    bytes = count * size;
-    if (SDL_ReadIO(archive, destination, bytes) != bytes)
-        archive_fatal(SDL_GetError());
-    g_archive_logical_positions[handle - 1] += (int)bytes;
-    return count;
+    (void)window;
+    (void)type;
+    fprintf(stderr, "%s: %s\n", caption, message);
+    return 1;
 }

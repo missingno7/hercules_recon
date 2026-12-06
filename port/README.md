@@ -1,5 +1,21 @@
 # Native TITLE startup
 
+After building the MSVC game-smoke profile, run the provider landing gate from
+the repository root:
+
+```powershell
+python -B scripts/census.py --port-build <build> --configuration RelWithDebInfo --output work/provider_provenance.json
+```
+
+This read-only check takes seconds, returns nonzero for different or duplicate
+active providers, stale objects, and unexplained generated body changes, and
+records unselected host rows separately. It reads actual COFF definitions,
+link maps and the section-image archive binding receipts. It never compiles or
+loads a game module. Exact reviewed projection rules are listed in
+`config/port_provider_exceptions.json`; source provenance is separate from
+matching acceptance and semantic completeness. MSVC host and diagnostic links
+emit the required maps automatically.
+
 The optional `HERCULES_BUILD_GAME_SMOKE=ON` exposes `hercules_game_smoke`
 (`EXCLUDE_FROM_ALL`). This is a **non-production diagnostic**: both engines
 retain their source guards and exact-RVA fail traps. It builds TITLE from the
@@ -139,8 +155,9 @@ catch-up dispatches. AC60 uses the live flag when deciding whether to raster
 and present. The separate headless recorder drives unflagged fixture ticks.
 
 The Windows audio path uses the canonical DirectSound bank, voice and cursor
-providers. The deterministic software mixer is available in the diagnostic
-and its explicit SDL PCM fixture. `--cd-cue <disc.cue>` plays an original
+providers. The standalone PCM helpers remain available to bounded harnesses.
+Whole-engine `--eng1-pcm` and `--eng1-live-audio` are rejected because they
+previously replaced the game's public audio providers. `--cd-cue <disc.cue>` plays an original
 single-image Hercules BIN/CUE track through an SDL stream and opens the disc
 image read-only.
 
@@ -275,10 +292,9 @@ reference, use level 2 with the default profile (difficulty 0, three lives).
 `capture_eng1_init.py --eng3-password-idle 2 --eng1-training-ticks 600`
 exports paired `capture.json` evidence with indexed PNGs and RGB palettes.
 
-`--training-ticks 600 --training-pcm` writes `training.wav` in the paired
-capture directory. It records the same stereo mixer on the logical 33 ms
-clock, from the first Training dispatch through the interval following tick
-600. The capture checks both complete PCM streams before writing the WAV.
+The legacy `--training-pcm` capture route is unavailable after restoring the
+canonical public audio providers. PCM comparison requires the explicit
+standalone fixture helpers.
 
 `--sweep-seed 0x48455243` checks all 12 TITLE table indices twice with a
 3,000-tick target. The diagnostic uses Start Game for Training and enters

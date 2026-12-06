@@ -323,6 +323,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--recorded', action='store_true',
                         help='compile all recovery source/ordered-flags profiles and compare recorded extents')
+    parser.add_argument('--port-build', type=Path,
+                        help='read-only actual-provider/source-body provenance gate for a configured MSVC port build')
+    parser.add_argument('--configuration', default='RelWithDebInfo',
+                        help='MSVC configuration used by --port-build (default: RelWithDebInfo)')
+    parser.add_argument('--host-profile', choices=('game-smoke', 'title-host'),
+                        help='host profile for --port-build (default: observe built game-smoke, then title-host)')
     parser.add_argument('--output', help='JSON output under ignored work/')
     parser.add_argument('--jobs', type=positive_int, default=8,
                         help='maximum parallel compile workers (default: 8)')
@@ -330,6 +336,16 @@ def main():
     state_raw = (ROOT / 'recovery.json').read_bytes()
     state = json.loads(state_raw)
     state_sha256 = digest(state_raw)
+    if args.port_build:
+        if args.recorded:
+            parser.error('--port-build and --recorded are separate routes')
+        from port_providers import audit
+        report = audit(ROOT, args.port_build, state, args.configuration, host_profile=args.host_profile)
+        path = output_path(args.output, ROOT / 'work/census/port-providers.json')
+        path.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
+        print('port providers:', report['counts'], 'failures:', report['failures'])
+        print('report:', path)
+        raise SystemExit(0 if report['passed'] else 1)
     if args.recorded:
         report = recorded_census(state, state_sha256, args.jobs)
         path = output_path(args.output, ROOT / 'work/census/recorded.json')

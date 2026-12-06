@@ -4,7 +4,7 @@
 #include "instrumentation/eng1_probe_driver.h"
 #ifdef HERCULES_GAME_SMOKE
 #include "instrumentation/smoke_loader.h"
-extern void smoke_canonical_resolve(void);
+extern void __cdecl host_engine_resolve(void);
 extern void __cdecl host_engine_select(const char *, const char *);
 #endif
 #include "instrumentation/oracle_probe.h"
@@ -158,6 +158,7 @@ extern short __cdecl host_0bf20(short, short, short, short, short, short, short)
 extern short __cdecl host_0c160(short, short, short);
 extern short __cdecl host_0c1c0(short, short *, short *);
 extern void __cdecl host_warm_delivery_bcf0(void);
+extern void __cdecl host_input_initialize_7bb0(void);
 extern void __cdecl host_input_packets_initialize_4180(void);
 extern void __cdecl host_input_set_last_state_7f10(unsigned long, unsigned long);
 extern void __cdecl host_set_config_apply_guard_5750(unsigned long);
@@ -174,7 +175,8 @@ extern short __cdecl host_0c140(short);
 extern void __cdecl host_04b10(int, int);
 extern long __cdecl host_packed_code_04bc0(long);
 extern int __cdecl host_service_4040(const char *, const char *);
-extern unsigned long __cdecl native_input_collect(void);
+extern unsigned long __cdecl host_input_collect_8040(void);
+extern void native_video_cleanup(void);
 extern char g_host_engine_path_91bbd8[1024];
 extern unsigned char g_host_setup_input_buffer1_7a2a40[];
 extern short *g_exe_4361cc;
@@ -188,6 +190,9 @@ extern size_t __cdecl host_sector_read(void *, unsigned long);
 extern int __cdecl cleanup_native_4b50(int);
 extern void __cdecl cleanup_native_4be0(void);
 bool register_native_packet_regions(void);
+bool register_packet_image(void *module);
+extern void __cdecl cleanup_native_74c0(void);
+extern void __cdecl archive_shutdown(void);
 bool host_stack_contains(const void *destination, size_t bytes);
 
 enum { arena_bytes = 0x300000, unsupported_service_exit = 2 };
@@ -479,19 +484,13 @@ static size_t __cdecl trace_sector_read(void *destination, unsigned long sectors
 }
 #endif
 
-unsigned long __cdecl host_input_sample_7c50(int device)
-{
-    (void)device;
-    stop_host("SDL input", "joystick configuration has no SDL device adapter", unsupported_service_exit);
-}
-
-unsigned long __cdecl host_input_collect_8040(void)
+unsigned long __cdecl native_input_poll(void)
 {
     unsigned long mask;
     /* EXE 0x8040 is called by BCF0 before its packet write, audio poll
      * and two callbacks. Process events before sampling configured keys. */
     window_video_events();
-    mask = native_input_collect();
+    mask = host_input_collect_8040();
 #ifdef HERCULES_TRACE_BOOT
     if (script_exit)
         mask = scripted_mask;
@@ -721,7 +720,7 @@ static int __cdecl request_title_engine(const char *prefix, const char *suffix)
 static unsigned long smoke_entries, smoke_title_entries;
 static bool smoke_title_pending;
 
-void __cdecl host_engine_resolve(void)
+void __cdecl native_engine_resolve(void)
 {
     bool was_engine = engine_active;
     bool eng1 = strstr(g_host_engine_path_91bbd8, "\\eng1.dll") != NULL;
@@ -734,7 +733,7 @@ void __cdecl host_engine_resolve(void)
     }
     engine_active = false;
     eng3_active = false;
-    smoke_canonical_resolve(); /* canonical 0x5c20, port-restricted Win32 leaves */
+    host_engine_resolve(); /* canonical 0x5c20, port-restricted Win32 leaves */
     if (eng1 || eng3) {
         printf("{\"title_level_selection\":{\"level\":%u,\"difficulty\":%u,\"module\":\"%s\"}}\n",
                (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe], eng3 ? "eng3" : "eng1");
@@ -755,8 +754,103 @@ void __cdecl host_engine_resolve(void)
     }
 }
 #else
+/* The ordinary diagnostic resolves only a source-built image at the fixed
+ * path beside this host. Read-only preflight happens before executable load. */
+#ifdef HERCULES_TRACE_ENG1
+static bool native_engine_source_preflight(const char *path)
+{
+    HMODULE mapping = LoadLibraryExA(path, NULL, LOAD_LIBRARY_AS_DATAFILE_EXCLUSIVE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    unsigned char *image = (unsigned char *)((ULONG_PTR)mapping & ~(ULONG_PTR)3);
+    IMAGE_DOS_HEADER *dos = (IMAGE_DOS_HEADER *)image;
+    IMAGE_NT_HEADERS *pe;
+    IMAGE_EXPORT_DIRECTORY *exports;
+    DWORD *names, *functions;
+    WORD *ordinals;
+    DWORD i;
+    bool found = false;
+    if (!mapping)
+        return false;
+    if (dos->e_magic != IMAGE_DOS_SIGNATURE)
+        goto done;
+    pe = (IMAGE_NT_HEADERS *)(image + dos->e_lfanew);
+    if (pe->Signature != IMAGE_NT_SIGNATURE || pe->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR32_MAGIC ||
+        !pe->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXPORT].VirtualAddress)
+        goto done;
+    exports = (IMAGE_EXPORT_DIRECTORY *)(image + pe->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXPORT].VirtualAddress);
+    names = (DWORD *)(image + exports->AddressOfNames);
+    functions = (DWORD *)(image + exports->AddressOfFunctions);
+    ordinals = (WORD *)(image + exports->AddressOfNameOrdinals);
+    for (i = 0; i < exports->NumberOfNames; ++i) {
+        if (!strcmp((const char *)image + names[i], "hercules_source_build_marker") &&
+            ordinals[i] < exports->NumberOfFunctions &&
+            !strcmp((const char *)image + functions[ordinals[i]], "hercules-source-smoke-v1"))
+            found = true;
+    }
+done:
+    FreeLibrary(mapping);
+    return found;
+}
+#endif
+
+static HMODULE WINAPI native_engine_load_library(LPCSTR basename)
+{
+#ifdef HERCULES_TRACE_ENG1
+    const char *base = SDL_GetBasePath();
+    char *path;
+    char actual[MAX_PATH];
+    HMODULE module;
+    DWORD length;
+    const char *marker;
+    bool eng3 = _stricmp(basename, "eng3.dll") == 0;
+    Eng1StopObserver observe = windowed || eng1_training_ticks ? report_eng1_boundary : NULL;
+    if ((!eng3 && _stricmp(basename, "eng1.dll")) || !base ||
+        SDL_asprintf(&path, "%shercules_%s_diagnostic.dll", base, eng3 ? "eng3" : "eng1") < 0)
+        return NULL;
+    if (!native_engine_source_preflight(path)) {
+        SDL_free(path);
+        SetLastError(ERROR_BAD_EXE_FORMAT);
+        return NULL;
+    }
+    module = LoadLibraryExA(path, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (!module) {
+        SDL_free(path);
+        return NULL;
+    }
+    length = GetModuleFileNameA(module, actual, sizeof(actual));
+    marker = (const char *)GetProcAddress(module, "hercules_source_build_marker");
+    if (!length || length >= sizeof(actual) || _stricmp(actual, path) || !marker ||
+        strcmp(marker, "hercules-source-smoke-v1") || !register_packet_image(module) ||
+        !eng1_probe_attach(module, eng3, observe)) {
+        eng1_probe_detach();
+        FreeLibrary(module);
+        module = NULL;
+    }
+    SDL_free(path);
+    return module;
+#else
+    (void)basename;
+    SetLastError(ERROR_MOD_NOT_FOUND);
+    return NULL;
+#endif
+}
+
+static BOOL WINAPI native_engine_free_library(HMODULE module)
+{
+#ifdef HERCULES_TRACE_ENG1
+    eng1_probe_detach();
+#endif
+    return FreeLibrary(module);
+}
+
+#define FreeLibrary native_engine_free_library
+#define LoadLibraryA native_engine_load_library
+#include "../src/pc/host_engine_loader.c"
+#undef LoadLibraryA
+#undef FreeLibrary
+#undef HOST_ENGINE_MODULE_RELOAD
+
 /* Host EngineSelect at 0x5b30 normalizes the request before resolution. */
-void __cdecl host_engine_resolve(void)
+void __cdecl native_engine_resolve(void)
 {
 #ifdef HERCULES_TRACE_BOOT
     bool eng1 = SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng1\\release\\eng1.dll") == 0;
@@ -802,14 +896,10 @@ void __cdecl host_engine_resolve(void)
         REPORT_STATE(eng3 ? "eng3_handoff" : "eng1_handoff");
         /* EXE 0x5c10, host_engine_loader.c. Resume the active dispatcher
          * with the resolved entry of the separate source-built image. */
-        g_host_engine_gate_91c460 = 0;
         /* Resolving and formatting a PDB line for every geometry call can
          * stall the window for seconds. Keep the first caller and final
          * boundary, plus the full slot counts and order fingerprint. */
-        Eng1StopObserver observe = windowed || eng1_training_ticks ? report_eng1_boundary : NULL;
-        g_host_engine_entry_91c45c = eng1_probe_load(eng3, observe);
-        if (!g_host_engine_entry_91c45c)
-            stop_host(eng3 ? "ENG3 diagnostic load" : "ENG1 diagnostic load", SDL_GetError(), 1);
+        host_engine_resolve();
         if (eng1_probe_level >= 0) {
             /* A diagnostic level variant at the copied-context boundary.
              * The regular scripted scenario keeps TITLE's selection. */
@@ -838,7 +928,7 @@ void __cdecl host_engine_resolve(void)
 #endif
     }
 #endif
-    stop_host("native engine resolution", g_host_engine_path_91bbd8, unsupported_service_exit);
+    host_engine_resolve();
 }
 
 #endif
@@ -1047,6 +1137,7 @@ static void initialize_title_host(void)
     save_arena(arena, arena_bytes);
     initialize_pool(arena, arena_bytes, 0);
     host_enable_clear_callbacks();
+    host_input_initialize_7bb0();
     host_input_packets_initialize_4180();
     initialize_headless_audio();
     memcpy(context->unknown_066 + 6, input_defaults, sizeof(input_defaults));
@@ -1062,17 +1153,6 @@ static void initialize_title_host(void)
     host_set_config_apply_guard_5750(0);
 }
 
-/* Platform leaves used by the unmodified EXE shutdown chain at 5E90. */
-void __cdecl cleanup_native_74c0(void)
-{
-    extern HWND g_fatal_owner_window;
-    cpu_video_set_presenter(NULL);
-    window_video_close();
-    g_fatal_owner_window = NULL;
-}
-
-void __cdecl archive_shutdown(void) { asset_archive_close(); }
-
 static void close_host(void)
 {
 #ifdef HERCULES_TRACE_ENG1
@@ -1086,11 +1166,13 @@ static void close_host(void)
             g_fatal_entered = 1;
             fatal_shutdown_chain();
         }
+        close_native_audio_device();
     } else {
         close_native_audio_device();
         cleanup_native_74c0();
         archive_shutdown();
     }
+    native_video_cleanup();
 #ifdef HERCULES_GAME_SMOKE
     smoke_loader_shutdown();
 #endif
@@ -1447,6 +1529,8 @@ int main(int argc, char **argv)
         stop_host("TITLE Forest progression", "select one level fixture", 1);
     if (eng1_training_idle && (!eng1_training_ticks || eng1_sweep_seed))
         stop_host("ENG1 idle fixture", "requires scripted Training with a finite tick target", 1);
+    if (eng1_capture_pcm || eng1_live_audio)
+        stop_host("ENG1 PCM fixture", "whole-game PCM fixture routing is unavailable with canonical audio providers; use an explicit bounded fixture harness", 1);
     if ((eng1_capture_pcm && (windowed || eng1_training_ticks != 600 || eng1_sweep_seed)) ||
         (eng1_live_audio && (!windowed || !eng1_training_ticks)))
         stop_host("ENG1 audio probe", "select headless 600-tick PCM or a windowed Training replay", 1);
@@ -1497,10 +1581,8 @@ int main(int argc, char **argv)
         stop_host("read-only HERCULES.FS mount", SDL_GetError(), 1);
 
     native_clock_initialize(windowed);
-#ifndef HERCULES_TRACE_BOOT
     if (!windowed)
         native_audio_without_device();
-#endif
     initialize_title_host();
 #ifdef HERCULES_MODERN_RENDERER
     modern_install(); /* Install before the L2 forwarding shade observer. */

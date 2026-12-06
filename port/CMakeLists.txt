@@ -90,7 +90,11 @@ endforeach()
 file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/title_host_slots.inc" CONTENT "${slot_declarations}")
 
 set(host_compat_sources "")
-foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
+foreach(unit host_rnc_02530.c exe_helpers.c archive_lifecycle.c archive_fatal.c
+        mci_readiness.cpp cleanup_services.c host_engine_select.c host_engine_dispatch.c
+        host_palette_entries.cpp graphics_palette.cpp graphics_palette_helpers.cpp
+        host_color_fill.cpp graphics_lock.cpp graphics_unlock.cpp graphics_update.cpp display_mode_setter.c
+        host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
         host_movie_05350.cpp host_graphics_06440.cpp
         host_sound_015d0.cpp host_music.c host_libsnd_0bf20.c audio_cleanup_dependencies.c
         host_sound_voice_0f7c0.cpp host_warm_delivery.cpp host_input.c audio_small_helpers.c
@@ -103,6 +107,7 @@ foreach(unit host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
         COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/host_units.py"
             "${original}" "${compat}"
         DEPENDS "${original}" "${CMAKE_CURRENT_SOURCE_DIR}/compat/host_units.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/compat/native_graphics.h"
         VERBATIM)
     set_source_files_properties("${compat}" PROPERTIES
         INCLUDE_DIRECTORIES "${HERCULES_ROOT}/src/pc;${CMAKE_CURRENT_SOURCE_DIR}")
@@ -112,16 +117,20 @@ endforeach()
 # archive_positions.c still declares the position array as a separate extern;
 # its storage is a member of the complete archive allocation. Compile the same
 # member-build form (scripts/member_storage.py) without editing the source.
-set(archive_positions_original "${HERCULES_ROOT}/src/pc/archive_positions.c")
 set(archive_positions_owner "${HERCULES_ROOT}/src/pc/archive_array_prefixes.c")
-set(archive_positions_view "${CMAKE_CURRENT_BINARY_DIR}/compat/archive_positions.c")
-add_custom_command(OUTPUT "${archive_positions_view}"
-    COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py"
-        "${archive_positions_original}" "${archive_positions_owner}"
-        _g_archive_array_state_5177d0 "${archive_positions_view}"
-    DEPENDS "${archive_positions_original}" "${archive_positions_owner}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py" "${HERCULES_ROOT}/scripts/member_storage.py"
-    VERBATIM)
+set(archive_member_sources "")
+foreach(unit archive_positions archive_backend archive_read)
+    set(original "${HERCULES_ROOT}/src/pc/${unit}.c")
+    set(view "${CMAKE_CURRENT_BINARY_DIR}/compat/${unit}.c")
+    add_custom_command(OUTPUT "${view}"
+        COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py"
+            "${original}" "${archive_positions_owner}"
+            _g_archive_array_state_5177d0 "${view}"
+        DEPENDS "${original}" "${archive_positions_owner}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/compat/member_units.py" "${HERCULES_ROOT}/scripts/member_storage.py"
+        VERBATIM)
+    list(APPEND archive_member_sources "${view}")
+endforeach()
 
 set(raster_original "${HERCULES_ROOT}/src/pc/host_raster_0c2e0.c")
 set(raster_view "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.c")
@@ -159,7 +168,8 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/archive_storage.c"
     "${HERCULES_ROOT}/src/pc/archive_scratch_storage.c"
     "${HERCULES_ROOT}/src/pc/archive_array_prefixes.c"
-    "${archive_positions_view}"
+    ${archive_member_sources}
+    "${HERCULES_ROOT}/src/pc/archive_shutdown.c"
     "${HERCULES_ROOT}/src/pc/virtual_file.c"
     "${HERCULES_ROOT}/src/pc/public_file_handles.c"
     "${HERCULES_ROOT}/src/pc/host_file_prepare.c"
@@ -181,7 +191,6 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/sound_bank_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_sound_decoder.c"
     "${HERCULES_ROOT}/src/pc/host_sound_decoder_tables.c"
-    "${HERCULES_ROOT}/src/pc/exe_helpers.c"
     "${HERCULES_ROOT}/src/pc/host_callback_protocol.c"
     "${HERCULES_ROOT}/src/pc/host_callback_storage.c"
     "${HERCULES_ROOT}/src/pc/fatal_storage.c"
@@ -195,9 +204,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_config_helpers.c"
     "${HERCULES_ROOT}/src/pc/host_config_context_setters.c"
     "${HERCULES_ROOT}/src/pc/host_engine_switch.c"
-    "${HERCULES_ROOT}/src/pc/host_engine_select.c"
     "${HERCULES_ROOT}/src/pc/host_engine_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_engine_dispatch.c"
     "${HERCULES_ROOT}/src/pc/host_dispatch_flag_cell_7a01fc.c"
     "${HERCULES_ROOT}/src/pc/host_timing_cell_91c470.c"
     "${HERCULES_ROOT}/src/pc/host_timing_cell_91c474.c"
@@ -259,13 +266,16 @@ function(add_title_host target)
     target_compile_definitions(${target} PRIVATE HERCULES_CHECKOUT_ASSETS="${HERCULES_ROOT}/assets")
     if(MINGW)
         target_link_options(${target} PRIVATE -static-libgcc -static-libstdc++)
+    elseif(MSVC)
+        # The provider landing gate resolves archive extraction from this map.
+        target_link_options(${target} PRIVATE /MAP)
     endif()
     target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     if(NOT ARGV1 STREQUAL "MODULES")
         target_link_libraries(${target} PRIVATE hercules_title)
     endif()
     target_link_libraries(${target} PRIVATE hercules_title_host_services
-        hercules_renderer_contract SDL3::SDL3-shared winmm dsound)
+        hercules_renderer_contract SDL3::SDL3-shared winmm dsound gdi32 user32)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "$<TARGET_FILE:SDL3::SDL3-shared>" "$<TARGET_FILE_DIR:${target}>"
