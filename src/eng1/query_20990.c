@@ -1,6 +1,7 @@
 /* Ordinary-C reconstruction of the native ENG1 RVA 0x20990. */
 #include "query_20990.h"
 #include "incomplete.h"
+#include "read_policy.h"
 
 typedef unsigned char query_u8;
 typedef unsigned short query_u16;
@@ -32,13 +33,6 @@ static query_s32 query_20990_sar4(query_s32 value)
     return (query_s32)bits;
 }
 
-static void query_20990_unavailable(query_u32 rva, const char *reason)
-{
-    eng1_incomplete_behavior(rva, reason);
-    for (;;)
-        ;
-}
-
 /*
  * This accessor is intentionally local to 0x20990. The 104-byte prefix is
  * one existing owner; byte offsets 104..212 are views into the existing
@@ -53,9 +47,16 @@ static query_u32 query_20990_coefficient(query_s32 index, query_u32 lane)
 
     signed_offset = index * 16L + (query_s32)(lane * 4UL);
     if (signed_offset < 0L) {
+        /* Strict verification stops here; the playable diagnostic host may
+         * admit the native DWORD read from original section-image storage
+         * (owner ruling 2026-12-06). index is -9..15 and lane 0..3. */
         rva = 0x5e0d0UL + (query_u32)signed_offset;
-        query_20990_unavailable(rva,
+        eng1_unproven_read(rva, 0x20990UL, 0x5e0d0UL,
+            g_eng1_grid_query_coefficient_prefix_5e0d0, signed_offset, 1UL, 4UL,
             "0x20990 coefficient address precedes the measured source owners");
+        word = (volatile query_u32 *)((volatile query_u8 *)
+            g_eng1_grid_query_coefficient_prefix_5e0d0 + signed_offset);
+        return *word;
     }
 
     offset = (query_u32)signed_offset;
@@ -70,9 +71,12 @@ static query_u32 query_20990_coefficient(query_s32 index, query_u32 lane)
         return *word;
     }
 
-    query_20990_unavailable(0x5e0d0UL + offset,
+    eng1_unproven_read(0x5e0d0UL + offset, 0x20990UL, 0x5e0d0UL,
+        g_eng1_grid_query_coefficient_prefix_5e0d0, signed_offset, 1UL, 4UL,
         "0x20990 coefficient DWORD is outside both measured owner views");
-    return 0UL;
+    word = (volatile query_u32 *)((volatile query_u8 *)
+        g_eng1_grid_query_coefficient_prefix_5e0d0 + offset);
+    return *word;
 }
 
 static query_u8 query_20990_program_byte(const query_u8 *program,

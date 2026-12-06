@@ -1,6 +1,7 @@
 #include "engine_interface.h"
 #include "../eng1/resource_runtime_data.h"
 #include "../eng1/incomplete.h"
+#include "../eng1/read_policy.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -17,14 +18,27 @@ static void rebind_range(u32 offset, u32 width, u32 entry)
         eng1_incomplete_behavior(entry,
             "resource state access leaves the proven 70d5c..70ed8 object");
 }
+/* Reads only: strict verification keeps the boundary; the playable
+ * diagnostic host may admit an unproven section-image read at the native
+ * element address (owner ruling 2026-12-06). Stores keep rebind_range. */
+static void rebind_read_range(u32 offset, u32 width, u32 entry)
+{
+    /* The element index the union access uses, as the signed 32-bit
+     * displacement of the native addressing (width is 2 or 4). */
+    if (offset > (u32)sizeof(ResourceRebindState) - width)
+        eng1_unproven_read(entry, entry, 0x70d5cUL,
+            &g_resource_rebind_state_70d5c,
+            (long)(offset & ~(width - 1UL)) / (long)width, width, width,
+            "resource state access leaves the proven 70d5c..70ed8 object");
+}
 static u32 rebind_dword(u32 offset, u32 entry)
 {
-    rebind_range(offset, 4, entry);
+    rebind_read_range(offset, 4, entry);
     return g_resource_rebind_state_70d5c.dwords[offset >> 2];
 }
 static u16 rebind_word(u32 offset, u32 entry)
 {
-    rebind_range(offset, 2, entry);
+    rebind_read_range(offset, 2, entry);
     return g_resource_rebind_state_70d5c.words[offset >> 1];
 }
 static void rebind_store_dword(u32 offset, u32 value, u32 entry)

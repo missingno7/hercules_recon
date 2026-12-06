@@ -5,6 +5,7 @@ from collections import Counter
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -18,6 +19,107 @@ from replay import state_hash
 
 GAME_SMOKE_TAPES = Path(__file__).with_name("game_smoke_tapes")
 GAME_SMOKE_IDLE_BASELINE = Path(__file__).with_name("game_smoke_baseline.json")
+GAME_SMOKE_UNPROVEN_BASELINE = Path(__file__).with_name("game_smoke_unproven_baseline.json")
+READ_POLICIES = ("playable", "strict")
+RAN_WITH_UNPROVEN = "ran with unproven reads"
+
+
+def read_policy_records(records):
+    """ENG1 diagnostic read policy (owner ruling 2026-12-06).
+
+    Each distinct access is printed once per loaded ENG1 image and its counts
+    are printed as deltas at engine boundaries. The host prints one
+    eng1_training_tick state per completed dispatch on the same stream, so an
+    access first seen after N tick records was first observed in tick N + 1.
+    """
+    modes, accesses, ticks = [], {}, 0
+    for record in records:
+        if record.get("boundary") == "eng1_training_tick":
+            ticks += 1
+        elif "eng1_read_policy" in record:
+            mode = record["eng1_read_policy"]["mode"]
+            if mode not in modes:
+                modes.append(mode)
+        elif "eng1_read_record" in record:
+            r = record["eng1_read_record"]
+            key = (r["class"], r["caller_rva"], r["object_rva"], r["index"], r["effective_rva"], r["width"])
+            if key not in accesses:
+                accesses[key] = {"class": r["class"], "caller_rva": r["caller_rva"], "object_rva": r["object_rva"],
+                                 "index": r["index"], "stride": r["stride"], "width": r["width"],
+                                 "effective_rva": r["effective_rva"], "note": r["note"],
+                                 "first_tick": ticks + 1, "count": None}
+        elif "eng1_read_counts" in record:
+            for kind, caller, owner, index, effective, width, delta in record["eng1_read_counts"]["records"]:
+                access = accesses.get((kind, caller, owner, index, effective, width))
+                if access is None:
+                    raise ValueError("ENG1 read count without its first-occurrence record")
+                access["count"] = (access["count"] or 0) + delta
+    ordered = sorted(accesses.values(), key=lambda a: (a["first_tick"], a["caller_rva"], a["effective_rva"]))
+    unproven = [a for a in ordered if a["class"] == "unproven"]
+    return {"read_policy": modes[0] if len(modes) == 1 else (modes or None),
+            "unproven_reads": unproven,
+            "reviewed_reads": [a for a in ordered if a["class"] == "reviewed"],
+            "read_status": RAN_WITH_UNPROVEN if unproven else "no unproven reads observed"}
+
+
+def row_tapes(row):
+    """(tape, run summary) pairs of a route row: the idle regression and the tape."""
+    if row["input_tape"] == "idle" or not row.get("idle_regression"):
+        return [(row["input_tape"], row)]
+    return [("idle", row["idle_regression"]), (row["input_tape"], row)]
+
+
+def read_key(access):
+    return [access["caller_rva"], access["object_rva"], access["index"], access["effective_rva"], access["width"]]
+
+
+def unproven_read_report(rows, baseline_path):
+    """Group unproven reads by shared root cause (original caller, object)."""
+    baseline = None
+    if baseline_path and Path(baseline_path).is_file():
+        baseline = json.loads(Path(baseline_path).read_text(encoding="utf-8"))
+        if baseline.get("schema") != "hercules-source-game-smoke-unproven-baseline-v1":
+            raise ValueError("unsupported unproven-read baseline schema")
+    causes, new = {}, []
+    for row in rows:
+        for tape, data in row_tapes(row):
+            known = None if baseline is None else baseline.get("routes", {}).get(row["route"], {}).get(tape, [])
+            for access in data.get("unproven_reads", []):
+                cause = causes.setdefault((access["caller_rva"], access["object_rva"]), {
+                    "caller_rva": access["caller_rva"], "object_rva": access["object_rva"],
+                    "note": access["note"], "routes": {}, "accesses": set()})
+                route = cause["routes"].setdefault(f"{row['route']}/{tape}", {"first_tick": access["first_tick"],
+                                                                                "occurrences": 0, "indices": set()})
+                route["first_tick"] = min(route["first_tick"], access["first_tick"])
+                route["occurrences"] += access["count"] or 0
+                route["indices"].add(access["index"])
+                cause["accesses"].add(tuple(read_key(access)))
+                if known is None or read_key(access) not in known:
+                    new.append({"route": row["route"], "tape": tape, **access})
+                    access["new_since_baseline"] = True
+                else:
+                    access["new_since_baseline"] = False
+    root_causes = []
+    for cause in sorted(causes.values(), key=lambda c: (c["caller_rva"], c["object_rva"])):
+        routes = {name: {"first_tick": r["first_tick"], "occurrences": r["occurrences"], "indices": sorted(r["indices"])}
+                  for name, r in sorted(cause["routes"].items())}
+        root_causes.append({"caller_rva": cause["caller_rva"], "object_rva": cause["object_rva"],
+                            "note": cause["note"], "distinct_accesses": len(cause["accesses"]),
+                            "occurrences": sum(r["occurrences"] for r in routes.values()), "routes": routes})
+    return {"baseline": str(baseline_path) if baseline is not None else None,
+            "routes_ran_with_unproven_reads": [f"{row['route']}/{tape}" for row in rows for tape, data in row_tapes(row)
+                                               if data.get("read_status") == RAN_WITH_UNPROVEN],
+            "root_causes": root_causes, "new_since_baseline": new}
+
+
+def write_unproven_baseline(rows, path, source):
+    routes = {}
+    for row in rows:
+        tapes = {tape: sorted(read_key(a) for a in data.get("unproven_reads", [])) for tape, data in row_tapes(row)}
+        if any(tapes.values()):
+            routes[row["route"]] = tapes
+    Path(path).write_text(json.dumps({"schema": "hercules-source-game-smoke-unproven-baseline-v1",
+                                      "source": source, "routes": routes}, indent=2) + "\n", encoding="utf-8")
 
 
 def eng3_epoch_records(records, states):
@@ -418,6 +520,13 @@ def main():
     parser.add_argument("--sheets-dir", type=Path, help="Contact sheet directory (default: output sibling named sheets)")
     parser.add_argument("--idle-baseline", type=Path, default=GAME_SMOKE_IDLE_BASELINE,
                         help="Expected route tick tape hashes for scripted idle regression")
+    parser.add_argument("--read-policy", choices=READ_POLICIES, default="playable",
+                        help="ENG1 out-of-object read policy for --game-smoke (default playable diagnostic; "
+                             "strict keeps every per-value guard)")
+    parser.add_argument("--unproven-baseline", type=Path, default=GAME_SMOKE_UNPROVEN_BASELINE,
+                        help="Known unproven reads per route; new ones are flagged in the summary")
+    parser.add_argument("--write-unproven-baseline", type=Path,
+                        help="Write the observed unproven reads as a new baseline file")
     parser.add_argument("--reference-eng1", type=Path)
     parser.add_argument("--reference-eng3", type=Path)
     args = parser.parse_args()
@@ -427,15 +536,22 @@ def main():
         result = game_smoke(args.probe, args.assets, args.output, args.smoke_ticks,
                             args.windowed, args.reference_eng1, args.reference_eng3,
                             input_tape=args.input_tape, sheets_dir=args.sheets_dir,
-                            idle_baseline=args.idle_baseline)
+                            idle_baseline=args.idle_baseline, read_policy=args.read_policy,
+                            unproven_baseline=args.unproven_baseline,
+                            write_unproven_baseline_path=args.write_unproven_baseline)
         print(json.dumps({"routes": len(result["routes"]),
                           "deterministic": sum(r.get("deterministic") is True for r in result["routes"]),
+                          "read_policy": result["read_policy"],
+                          "routes_ran_with_unproven_reads": result["unproven_reads"]["routes_ran_with_unproven_reads"],
+                          "new_unproven_reads": len(result["unproven_reads"]["new_since_baseline"]),
                           "checkpoint_passed": result.get("checkpoint", {}).get("passed")}))
         if result.get("checkpoint") and not result["checkpoint"]["passed"]:
             raise SystemExit(2)
         return
-    if args.input_tape or args.sheets_dir or args.idle_baseline != GAME_SMOKE_IDLE_BASELINE:
-        parser.error("--input-tape, --sheets-dir and --idle-baseline require --game-smoke")
+    if (args.input_tape or args.sheets_dir or args.idle_baseline != GAME_SMOKE_IDLE_BASELINE or
+            args.read_policy != "playable" or args.unproven_baseline != GAME_SMOKE_UNPROVEN_BASELINE or
+            args.write_unproven_baseline):
+        parser.error("--input-tape, --sheets-dir, --idle-baseline and read-policy options require --game-smoke")
     steps = max(args.steps, args.eng1_training_ticks + 400) if args.eng1_training_ticks is not None else args.steps
     result = capture_pair(args.probe, args.assets, steps, args.windowed, args.output,
                           args.eng1_level, args.eng1_training_ticks, eng3_idle=args.eng3_password_idle, eng1_idle=args.eng1_password_idle)
@@ -444,7 +560,8 @@ def main():
     print(result["process_exit_status"], stop)
 
 
-def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False, input_tape=None):
+def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False, input_tape=None,
+              read_policy=None):
     """Use the same script keys, state encoder and diagnostic records as capture()."""
     profile.parent.mkdir(parents=True, exist_ok=True)
     command = [str(probe.resolve()), "--windowed" if windowed else "--headless", "--assets", str(assets.resolve()),
@@ -461,9 +578,14 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False,
         if not tape_path.is_file():
             raise ValueError(f"missing game smoke tape: {tape_path}")
         command.extend(["--game-input-tape", str(tape_path.resolve())])
+    environment = dict(os.environ)
+    environment.pop("HERCULES_ENG1_READ_POLICY", None)
+    if read_policy:
+        environment["HERCULES_ENG1_READ_POLICY"] = read_policy
     with tempfile.TemporaryDirectory(prefix=profile.name + "-", dir=profile.parent) as isolated_profile:
         command[command.index("--profile") + 1] = isolated_profile
-        run = subprocess.run(command, capture_output=True, timeout=max(180, ticks // 10) if not windowed else ticks * 2 + 180)
+        run = subprocess.run(command, capture_output=True, env=environment,
+                             timeout=max(180, ticks // 10) if not windowed else ticks * 2 + 180)
     records = [json.loads(line) for line in run.stdout.splitlines()]
     states = [r for r in records if r.get("boundary") == "eng1_training_tick"]
     for r in states:
@@ -512,12 +634,17 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False,
                "engine_returns": [r["smoke_engine_return"] for r in records if "smoke_engine_return" in r],
                "title_reentries": [r["smoke_title_reentry"] for r in records if "smoke_title_reentry" in r],
                "frames": frames, "all_modules_verified": True,
-               "texture_uploads": [line for line in errors if "map FNV-1a" in line]}
+               "texture_uploads": [line for line in errors if "map FNV-1a" in line],
+               **read_policy_records(records)}
     return summary, tape, frame_pixels
 
 
 def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1=None, reference_eng3=None,
-               *, input_tape=None, sheets_dir=None, idle_baseline=GAME_SMOKE_IDLE_BASELINE):
+               *, input_tape=None, sheets_dir=None, idle_baseline=GAME_SMOKE_IDLE_BASELINE,
+               read_policy="playable", unproven_baseline=GAME_SMOKE_UNPROVEN_BASELINE,
+               write_unproven_baseline_path=None):
+    if read_policy not in READ_POLICIES:
+        raise ValueError("unsupported ENG1 read policy")
     if not 1 <= ticks <= 9600:
         raise ValueError("smoke ticks must be 1 through 9600")
     output = output.resolve()
@@ -542,7 +669,8 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
         directory = output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
         directory.mkdir(parents=True, exist_ok=True)
         idle_summary, idle_state_tape, idle_frames = smoke_run(
-            probe, assets, ticks, level, windowed, directory / "profile_idle", password=password)
+            probe, assets, ticks, level, windowed, directory / "profile_idle", password=password,
+            read_policy=read_policy)
         idle_digest = hashlib.sha256(json.dumps(idle_state_tape, separators=(",", ":")).encode()).hexdigest()
         if input_tape:
             (directory / "run_idle.json").write_text(json.dumps(idle_summary, indent=2) + "\n", encoding="utf-8")
@@ -557,6 +685,10 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                 "baseline_tick_tape_sha256": expected.get("tick_tape_sha256") if expected else None,
                 "baseline_ticks_reached": expected.get("ticks_reached") if expected else None,
                 "matches_current_main": idle_match,
+                "read_policy": idle_summary["read_policy"],
+                "unproven_reads": idle_summary["unproven_reads"],
+                "reviewed_reads": idle_summary["reviewed_reads"],
+                "read_status": idle_summary["read_status"],
             }
             if not idle_match:
                 checkpoint_failures.append({"route": route, "kind": "idle_tape_mismatch",
@@ -567,7 +699,8 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                 for repeat in (1, 2):
                     result = smoke_run(probe, assets, ticks, level, windowed,
                                        directory / f"profile_{input_tape}_{repeat}",
-                                       password=password, input_tape=input_tape)
+                                       password=password, input_tape=input_tape,
+                                       read_policy=read_policy)
                     run_summary, state_tape, frames = result
                     (directory / f"run_{input_tape}{repeat}.json").write_text(
                         json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
@@ -576,7 +709,9 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                     mixed_runs.append((run_summary, state_tape, frames))
                 state_deterministic = mixed_runs[0][1] == mixed_runs[1][1]
                 frame_deterministic = mixed_runs[0][0]["frames"] == mixed_runs[1][0]["frames"]
-                deterministic = state_deterministic and frame_deterministic
+                reads_deterministic = all(mixed_runs[0][0][key] == mixed_runs[1][0][key]
+                                          for key in ("unproven_reads", "reviewed_reads"))
+                deterministic = state_deterministic and frame_deterministic and reads_deterministic
                 compared_ticks = min(len(idle_state_tape), len(mixed_runs[0][1]))
                 changed_input_ticks = [index + 1 for index in range(compared_ticks)
                                        if idle_state_tape[index][2] != mixed_runs[0][1][index][2]]
@@ -585,6 +720,7 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                        "deterministic": deterministic,
                        "state_deterministic": state_deterministic,
                        "frame_deterministic": frame_deterministic,
+                       "reads_deterministic": reads_deterministic,
                        "texture_uploads_deterministic": mixed_runs[0][0]["texture_uploads"] == mixed_runs[1][0]["texture_uploads"],
                        "tick_tape_sha256": [hashlib.sha256(json.dumps(r[1], separators=(",", ":")).encode()).hexdigest()
                                              for r in mixed_runs],
@@ -596,7 +732,8 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                 if not deterministic:
                     checkpoint_failures.append({"route": route, "kind": "mixed_state_or_frame_nondeterminism",
                                                 "state_deterministic": state_deterministic,
-                                                "frame_deterministic": frame_deterministic})
+                                                "frame_deterministic": frame_deterministic,
+                                                "reads_deterministic": reads_deterministic})
             else:
                 row = {**idle_summary, "input_tape": "idle", "deterministic": None,
                        "state_deterministic": None, "frame_deterministic": None,
@@ -609,7 +746,8 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                     result = idle_summary, idle_state_tape, idle_frames
                 else:
                     result = smoke_run(probe, assets, ticks, level, windowed,
-                                       directory / f"profile{repeat}", password=password)
+                                       directory / f"profile{repeat}", password=password,
+                                       read_policy=read_policy)
                 run_summary, state_tape, frames = result
                 (directory / f"run{repeat}.json").write_text(json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
                 (directory / f"tick_hashes{repeat}.json").write_text(json.dumps(state_tape, indent=2) + "\n", encoding="ascii")
@@ -643,16 +781,27 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
             row["contact_sheet"] = str(sheet_path)
         row["contact_sheet_frames"] = sheet_count
         rows.append(row)
+        reads = unproven_read_report(rows, unproven_baseline)
         result = {"schema": "hercules-source-game-smoke-v1", "production": False,
                   "ticks_per_route": ticks, "runs_per_route": 2,
                   "input_tape": input_tape or "idle", "input_tape_sha256": input_tape_digest,
-                  "routes": rows}
+                  "read_policy": read_policy,
+                  "routes": rows, "unproven_reads": reads}
         if input_tape:
+            # Unproven reads never pass silently as verified routes; new ones
+            # are flagged against the previous baseline but are not failures.
             result.update(idle_regression_runs_per_route=1,
                           idle_baseline=str(Path(idle_baseline)),
-                          checkpoint={"passed": not checkpoint_failures, "failures": list(checkpoint_failures)})
+                          checkpoint={"passed": not checkpoint_failures, "failures": list(checkpoint_failures),
+                                      "routes_ran_with_unproven_reads": reads["routes_ran_with_unproven_reads"],
+                                      "new_unproven_reads": len(reads["new_since_baseline"])})
         output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-        print(f"{route}: {row['ticks_reached']} ticks, deterministic={row['deterministic']}, stop={row['first_stop']}", flush=True)
+        unproven = sum(len(data.get("unproven_reads", [])) for _, data in row_tapes(row))
+        print(f"{route}: {row['ticks_reached']} ticks, deterministic={row['deterministic']}, stop={row['first_stop']}"
+              + (f", {RAN_WITH_UNPROVEN} ({unproven} distinct)" if unproven else ""), flush=True)
+    if write_unproven_baseline_path:
+        write_unproven_baseline(rows, write_unproven_baseline_path,
+                                f"{read_policy} game smoke, {ticks} ticks, input tape {input_tape or 'idle'}")
     return json.loads(output.read_bytes())
 
 

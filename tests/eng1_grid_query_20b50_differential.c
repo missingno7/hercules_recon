@@ -67,6 +67,17 @@ void __cdecl eng1_incomplete_behavior(u32 rva, const char *reason)
     ExitProcess(0xe0484731UL);
 }
 
+/* Fixtures run without the diagnostic host, so the read policy is strict:
+ * an out-of-object read reports its existing guard (owner ruling 2026-12-06). */
+void __cdecl eng1_unproven_read(u32 guard_rva, u32 caller_rva, u32 object_rva,
+                                const void *base, long index, u32 stride,
+                                u32 width, const char *reason)
+{
+    (void)caller_rva; (void)object_rva; (void)base; (void)index;
+    (void)stride; (void)width;
+    eng1_incomplete_behavior(guard_rva, reason);
+}
+
 /* Explicitly test-only call-through. Production source keeps 0x20990 typed
  * and separately owned; this fixture invokes the read-only oracle body. */
 

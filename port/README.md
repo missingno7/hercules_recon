@@ -76,6 +76,24 @@ route. They use the classic indexed frame and RGB palette records, sampling
 every 250 ticks and the last good frame. A route with no captured renderer
 frame gets an explicitly empty sheet (`contact_sheet_frames: 0`).
 
+`--read-policy` selects the ENG1 out-of-object read policy (owner ruling
+2026-12-06). The default for game smoke is `playable`: the runner sets
+`HERCULES_ENG1_READ_POLICY=playable`, and the diagnostic ENG1 DLL lets a
+converted guard (`eng1_unproven_read`, `src/eng1/read_policy.h`) continue only
+for a read whose whole byte range lies in the generated section-image
+intervals, without address overflow. `strict` (also every host that does not
+set the variable) keeps every per-value guard. Writes, null or unresolved
+pointers, indirect calls, reads outside the image and missing functions always
+stop. Each distinct access is recorded with its caller and object RVA, index,
+effective RVA, width, count and first tick. A route with such reads is marked
+`ran with unproven reads`, never verified; the summary groups them by
+(caller, object) and flags accesses absent from
+`port/instrumentation/game_smoke_unproven_baseline.json`
+(`--write-unproven-baseline` records a new one). New accesses are report
+data; only real failures and nondeterminism fail the checkpoint. Reviewed,
+evidence-backed reads are listed separately. The checkpoint script accepts
+`-ReadPolicy strict`.
+
 Configure the build once with the game smoke option and an audit log path, for
 example from `port/`:
 

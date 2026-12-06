@@ -7,6 +7,7 @@
  */
 #include "grid_query_20b50.h"
 #include "incomplete.h"
+#include "read_policy.h"
 #include "resource_runtime_data.h"
 
 typedef unsigned char query_u8;
@@ -129,14 +130,23 @@ query_u32 __cdecl grid_scan_20b50(
     layer_limit = (query_u32)(query_u8)g_group_count_70ece - 1UL;
     if (layer > layer_limit)
         layer = layer_limit;
+    /* Only 16 row pointers and 32 offset WORDs are measured. Strict
+     * verification stops before any read through a larger layer; the
+     * playable diagnostic host may admit each native read separately as an
+     * unproven section-image read (owner ruling 2026-12-06). */
     if (layer >= 16UL)
-        query_20b50_unsupported(0x70dccUL,
+        eng1_unproven_read(0x70dccUL, 0x20b50UL, 0x70e0cUL,
+            g_rebuilt_row_offsets_70e0c, (long)(16UL + layer), 2UL, 2UL,
             "0x20b50 selected row-pointer index exceeds the measured 16-slot prefix");
 
     base_offset = g_rebuilt_row_offsets_70e0c[16UL + layer];
     x_adjusted = ((query_u32)x +
         (query_u32)base_offset * 0xffc0UL) & 0xffffUL;
     x_cell = x_adjusted >> 6;
+    if (layer >= 32UL)
+        eng1_unproven_read(0x70dccUL, 0x20b50UL, 0x70e0cUL,
+            g_rebuilt_row_offsets_70e0c, (long)layer, 2UL, 2UL,
+            "0x20b50 selected row-pointer index exceeds the measured 16-slot prefix");
     x_extent = g_rebuilt_row_offsets_70e0c[layer];
     if (x_cell >= (query_u32)x_extent)
         return 0x7fff7fffUL;
@@ -152,6 +162,10 @@ query_u32 __cdecl grid_scan_20b50(
         query_20b50_unsupported(0x70d14UL,
             "0x20b50 signed row width is outside the positive measured domain");
 
+    if (layer >= 16UL)
+        eng1_unproven_read(0x70dccUL, 0x20b50UL, 0x70dccUL,
+            g_rebuilt_row_pointers_70dcc, (long)layer, 4UL, 4UL,
+            "0x20b50 selected row-pointer index exceeds the measured 16-slot prefix");
     if (g_rebuilt_row_pointers_70dcc[layer] == (unsigned char *)0)
         query_20b50_unsupported(0x70dccUL,
             "0x20b50 selected grid row has no reconstructed row-pointer owner");

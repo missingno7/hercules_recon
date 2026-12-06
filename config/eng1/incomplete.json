@@ -8,7 +8,8 @@
       "kind": "incomplete_data_read",
       "condition": "Script58d50 phase outside0..8, beyond observed negative sentinel.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic exception; no fabricatedsuccess.",
-      "evidence": "evidence/eng1_token_startup.json"
+      "evidence": "evidence/eng1_token_startup.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -17,7 +18,8 @@
       "kind": "incomplete_data_read",
       "condition": "Callback4d6f8 byteindex>=10, beyond nine function pointers andNULL.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic exception; no fabricatedsuccess.",
-      "evidence": "evidence/eng1_token_startup.json"
+      "evidence": "evidence/eng1_token_startup.json",
+      "read_policy": "strict: the read selects a code pointer that is called; an indirect call through an unproven cell is a pointer dereference."
     },
     {
       "module": "ENG1.DLL",
@@ -29,7 +31,8 @@
       "original_context": "Native 0x2206b scales the signed actor index into g_cluster_groups_6fd00. Eight records are source-owned at 0x6fd00; the valid index extent beyond 0..7 is not proven.",
       "runtime_report": "The source guard calls eng1_incomplete_behavior(0x21f60, reason) before the out-of-prefix group-phase read.",
       "evidence": "Native 0x21f60 reads its sole actor-pointer argument p from [esp+0x20] after five saved-register pushes; 0x2206b..0x2207e reads the signed kind-0x2d actor index without a native range check. See work/m1/audit_21f60.md.",
-      "verification": "Callback ABI is one actor pointer. Invalid indexed reads remain fail-before-read; no range is guessed."
+      "verification": "Callback ABI is one actor pointer. Invalid indexed reads remain fail-before-read; no range is guessed.",
+      "read_policy": "playable_unproven_read: the 0x6fd00 group phase DWORD read; caller 0x21f60, stride 28, width 4."
     },
     {
       "module": "ENG1.DLL",
@@ -41,7 +44,8 @@
       "original_context": "Native22a79..22a87 sign-extends the player animation cursor, then reads DWORD6fd0c+28*cursor. Cursor11 aliases the independent reset DWORD6fe40; cursor15 reads loader-zero gap6feb0. The group owner remains224 bytes/eight records.",
       "runtime_report": "Before this admission, P7 idle1735 ticks guarded cursor15 from53830 record{1,6}; mixed2138 guarded cursor11 from53f20 record{39,0}. Both source-runtime values were0.",
       "evidence": "evidence/gp7i_cluster_reads_2026_12_06.json; evidence/gp7_cluster_cursor_2026_12_06.json; evidence/F1_round10_02_medusa_reset.json",
-      "verification": "Six finite original/VC5/modern producer cases check15d00, provisional16790 and accepted17ba0; seven consumer cases include unmodified loader-zero image and nonzero live-memory controls. No measured upstream defect or added capacity."
+      "verification": "Six finite original/VC5/modern producer cases check15d00, provisional16790 and accepted17ba0; seven consumer cases include unmodified loader-zero image and nonzero live-memory controls. No measured upstream defect or added capacity.",
+      "read_policy": "playable_unproven_read: bottom/top/phase DWORD reads of an out-of-record group (stride 28, width 4); guards before group pointer stores (and reads of a just-stored pointer) pass no read field and stay strict; cursors 8/11/15/22 stay admitted by the reviewed source expression and are never unproven."
     },
     {
       "module": "ENG1.DLL",
@@ -50,7 +54,8 @@
       "kind": "incomplete_data_read",
       "condition": "Actor group index>=1 accesses unproved inline kind-info rows.",
       "evidence": "evidence/eng1_shared_aliases.json",
-      "reporting": "eng1_incomplete_behavior(0x6fee8,reason) before access."
+      "reporting": "eng1_incomplete_behavior(0x6fee8,reason) before access.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -61,7 +66,8 @@
       "condition": "Cold sign-extended rootcount or warm/live cached WORD count exceeds1, including host callback expansion.",
       "original_context": "Native26093 group records begin6fee8 stride8; native2608e/261c7 root pointers begin70d5c stride4. Seven shipped archive MAPs each produce one group; general capacity unknown.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before unproved kind-info/root-group read; no fabricated rows.",
-      "evidence": "evidence/eng1_forest_actor_init.json"
+      "evidence": "evidence/eng1_forest_actor_init.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -72,7 +78,8 @@
       "condition": "U16 conversion of signed active category70cfe is>=1.",
       "original_context": "Native26481..264bc reads6fee8+category*8 owner and6feec+category*8 count. Only index0 owner/count measured; negative category maps655xx.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before unproved kind-info/root-group read; no fabricated rows.",
-      "evidence": "evidence/eng1_forest_actor_init.json"
+      "evidence": "evidence/eng1_forest_actor_init.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -84,7 +91,8 @@
       "condition": "Changed coordinate row>=192, outside measured384B/192pair prefix.",
       "reporting": "eng1_incomplete_behavior before unsupportedtable read, cacheWORD write and2c60call; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_cold_frame_commands.json",
-      "verification": "Lastmeasuredrow191 draw and firstunsupportedrow192 fail verified; no native extent beyond prefix claim."
+      "verification": "Lastmeasuredrow191 draw and firstunsupportedrow192 fail verified; no native extent beyond prefix claim.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -96,7 +104,8 @@
       "condition": "script_id >=15, outside measured pointer table",
       "reporting": "eng1_incomplete_behavior before unsupported read or dispatch; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_dialog_frame.json",
-      "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86."
+      "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -108,7 +117,8 @@
       "condition": "Known exact string base reaches measured prefix without NUL; unknown runtime pointers retain native read-through behavior.",
       "reporting": "eng1_incomplete_behavior before unsupported read or dispatch; noncontinuable diagnostic.",
       "evidence": "evidence/eng1_dialog_frame.json",
-      "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86."
+      "verification": "Known-prefix missing-NUL trap verified; valid map and direct parser cases compared with original x86.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -120,7 +130,8 @@
       "condition": "Literal or repeat would exceed1024-byte measured decode scratch.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
-      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit."
+      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -132,7 +143,8 @@
       "condition": "Pending count exceeds32, coordinate exceeds256 link rows, or real flush consumer leaves nonempty queue.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
-      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit."
+      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -144,7 +156,8 @@
       "condition": "Successor-map result outside0..3 or link key outside measured256rows.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
-      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit."
+      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -156,7 +169,8 @@
       "condition": "Frame owner pointer unavailable before copy.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic, before unsupported access.",
       "evidence": "evidence/eng1_payload_dispatch.json",
-      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit."
+      "verification": "Valid synthetic, real flush and captured payload paths compared with original x86; unsupported guards remain explicit.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -168,7 +182,8 @@
       "condition": "Selected index>=64 before lookup read.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success return.",
       "evidence": "evidence/eng1_simulation_helpers.json",
-      "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete."
+      "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -180,7 +195,8 @@
       "condition": "Resource id>=81 before residency/callback access.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success return.",
       "evidence": "evidence/eng1_simulation_helpers.json",
-      "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete."
+      "verification": "Known caller0..7 and source table IDs6..12 native-compared; wider prefix behavior remains incomplete.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -192,7 +208,8 @@
       "condition": "Signed level outside12descriptor rows, null root, or signed childindex beyond per-root measured row prefix.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success result.",
       "evidence": "evidence/eng1_setup_source.json",
-      "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified."
+      "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -204,7 +221,8 @@
       "condition": "Signed category index outside nine measured rows.",
       "reporting": "eng1_incomplete_behavior noncontinuable diagnostic before unsupported read; no success result.",
       "evidence": "evidence/eng1_setup_source.json",
-      "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified."
+      "verification": "Finite valid/root-null/child-limit source fixtures; original native prefix bounds traced, broader game states unverified.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -254,7 +272,8 @@
       "kind": "incomplete_data_read",
       "condition": "Attempt to read worklist slot120 or later. Larger counts can return from earlier owned hits.",
       "reporting": "eng1_incomplete_behavior before the first unsupported read; no logicalcapacityclaim.",
-      "evidence": "evidence/eng1_query_2a170.json"
+      "evidence": "evidence/eng1_query_2a170.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -264,7 +283,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonpositive signed group count",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -274,7 +294,8 @@
       "kind": "incomplete_data_read",
       "condition": "Selected layer exceeds measured16-pointer prefix or null row pointer",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -284,7 +305,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonpositive signed row stride after unsigned extent gate",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -294,7 +316,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonzero cell tag with null header pointer",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -304,7 +327,8 @@
       "kind": "incomplete_data_read",
       "condition": "First coefficient index>13; diagnostic reports exact requested RVA",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -314,7 +338,8 @@
       "kind": "incomplete_data_read",
       "condition": "Fourth coefficient index>12; diagnostic reports exact requested RVA",
       "reporting": "eng1_incomplete_behavior before unsupported read; no fabricated success.",
-      "evidence": "evidence/eng1_grid_query_20d30.json"
+      "evidence": "evidence/eng1_grid_query_20d30.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -324,7 +349,8 @@
       "kind": "incomplete_data_read",
       "condition": "Resource id>=81",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_extent_producer_30e40.json"
+      "evidence": "evidence/eng1_extent_producer_30e40.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -334,7 +360,8 @@
       "kind": "incomplete_data_read",
       "condition": "Null profile-root pointer",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_extent_producer_30e40.json"
+      "evidence": "evidence/eng1_extent_producer_30e40.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -344,7 +371,8 @@
       "kind": "incomplete_data_read",
       "condition": "Negative mode would select unverified preceding record",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_extent_producer_30e40.json"
+      "evidence": "evidence/eng1_extent_producer_30e40.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -354,7 +382,8 @@
       "kind": "incomplete_data_read",
       "condition": "Negative mode would select unverified preceding record",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_extent_producer_30e40.json"
+      "evidence": "evidence/eng1_extent_producer_30e40.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -364,7 +393,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonpositive group count",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_grid_query_20b50.json"
+      "evidence": "evidence/eng1_grid_query_20b50.json",
+      "read_policy": "strict: signed count domain, not an out-of-object read."
     },
     {
       "module": "ENG1.DLL",
@@ -374,7 +404,8 @@
       "kind": "incomplete_data_read",
       "condition": "Selected row index>=16 or null row pointer",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_grid_query_20b50.json"
+      "evidence": "evidence/eng1_grid_query_20b50.json",
+      "read_policy": "playable_unproven_read for layer >= 16: offset WORDs at 0x70e0c (index 16+layer, and layer when >= 32) and the row pointer at 0x70dcc; a null row pointer stays strict."
     },
     {
       "module": "ENG1.DLL",
@@ -384,7 +415,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonpositive signed width after unsigned extent gate",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_grid_query_20b50.json"
+      "evidence": "evidence/eng1_grid_query_20b50.json",
+      "read_policy": "strict: signed width domain, not an out-of-object read."
     },
     {
       "module": "ENG1.DLL",
@@ -394,7 +426,8 @@
       "kind": "incomplete_data_read",
       "condition": "Nonzero cell tag with null compressed header",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_grid_query_20b50.json"
+      "evidence": "evidence/eng1_grid_query_20b50.json",
+      "read_policy": "strict: null header pointer (unresolved pointer)."
     },
     {
       "module": "ENG1.DLL",
@@ -404,7 +437,8 @@
       "kind": "incomplete_data_read",
       "condition": "Computed coefficient DWORD precedes measuredprefix or lies beyond measuredprefix/sharedsequence; diagnostic reports exact requested RVA.",
       "reporting": "Central fatal diagnostic before unsupported read.",
-      "evidence": "evidence/eng1_query_20990.json"
+      "evidence": "evidence/eng1_query_20990.json",
+      "read_policy": "playable_unproven_read: coefficient DWORD at 0x5e0d0 + signed byte offset (index -9..15, lane 0..3); caller 0x20990."
     },
     {
       "module": "ENG1.DLL",
@@ -414,7 +448,8 @@
       "kind": "incomplete_data_read",
       "condition": "Unregisterednormalactionpointer or low12 index beyondmeasured12Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
-      "evidence": "evidence/eng1_spawn_services.json"
+      "evidence": "evidence/eng1_spawn_services.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -424,7 +459,8 @@
       "kind": "incomplete_data_read",
       "condition": "Unregisteredmiddleactionpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
-      "evidence": "evidence/eng1_spawn_services.json"
+      "evidence": "evidence/eng1_spawn_services.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -434,7 +470,8 @@
       "kind": "incomplete_data_read",
       "condition": "Unregisteredalternateactionpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
-      "evidence": "evidence/eng1_spawn_services.json"
+      "evidence": "evidence/eng1_spawn_services.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -444,7 +481,8 @@
       "kind": "incomplete_data_read",
       "condition": "Unregisteredmiddleassetpointer or low12 index beyondmeasured8Brow prefix",
       "reporting": "Existing eng1_guard_worklist_table_read logs original owner/consumer and fails before unsupported access.",
-      "evidence": "evidence/eng1_spawn_services.json"
+      "evidence": "evidence/eng1_spawn_services.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -453,7 +491,8 @@
       "kind": "incomplete_data_read",
       "condition": "200b frame-group index outside the single measured kind-info row, null owner, or relative WORD read outside the 448-byte 53620 owner.",
       "evidence": "evidence/eng1_startup_actor_callback_12c00.json",
-      "reporting": "Explicit incomplete diagnostic reports original 12c00 before unsupported read; no invented result."
+      "reporting": "Explicit incomplete diagnostic reports original 12c00 before unsupported read; no invented result.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -462,7 +501,8 @@
       "kind": "incomplete_data_read",
       "condition": "Classifier scan exceeds measured 18 rows because no sentinel or larger positive key was encountered.",
       "evidence": "evidence/eng1_actor_position_classifier_41fd0.json",
-      "reporting": "Reports original data identity and aborts; no invented classifier result or pointee."
+      "reporting": "Reports original data identity and aborts; no invented classifier result or pointee.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -471,7 +511,8 @@
       "kind": "incomplete_data_read",
       "condition": "Actor-control collision pointer is null before required first-DWORD read.",
       "evidence": "evidence/eng1_actor_control_update_2cd30.json",
-      "reporting": "Reports original data identity and aborts; no invented classifier result or pointee."
+      "reporting": "Reports original data identity and aborts; no invented classifier result or pointee.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -480,7 +521,8 @@
       "kind": "incomplete_data_read",
       "condition": "Transition-row index outside 18 measured classifier rows, or arithmetic over/underflow.",
       "evidence": "evidence/eng1_actor_control_tail.json",
-      "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row."
+      "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -489,7 +531,8 @@
       "kind": "incomplete_data_read",
       "condition": "Signed z-class bounds interval exceeds existing 128-byte group owner; native has no such capacity clamp.",
       "evidence": "evidence/eng1_actor_control_tail.json",
-      "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row."
+      "reporting": "Reports original data root and requested index/address before unsupported read; no fabricated row.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -498,7 +541,8 @@
       "kind": "incomplete_data_read",
       "condition": "41000 category>=18 exceeds existing measured classifier owner.",
       "evidence": "evidence/eng1_classifier_child_41000.json",
-      "reporting": "Reports native owner and stops before unsupported read."
+      "reporting": "Reports native owner and stops before unsupported read.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -507,7 +551,8 @@
       "kind": "incomplete_data_read",
       "condition": "3ca80 category>=18 exceeds measured classifier row owner.",
       "evidence": "evidence/eng1_forest_actor_callback_3ca80.json",
-      "reporting": "Native dependency identity reported; terminates before unsupported dereference."
+      "reporting": "Native dependency identity reported; terminates before unsupported dereference.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -516,7 +561,8 @@
       "kind": "incomplete_data_read",
       "condition": "Source list producer success without group, or null child before live count.",
       "evidence": "evidence/eng1_forest_actor_callback_3ca80.json",
-      "reporting": "Native dependency identity reported; terminates before unsupported dereference."
+      "reporting": "Native dependency identity reported; terminates before unsupported dereference.",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -1265,7 +1311,8 @@
       "condition": "Only inside native kind!=0 && record_offset!=0 branch, profile>=1 exceeds the one measured 8-byte g_kind_info row at 0x6fee8.",
       "original_context": "Native reads owner from g_kind_info[profile], adds record_offset, then accesses WORD +0x0c; it has no native range check. The 27410 remove_actor call remains unconditional after supported updates/skip paths.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before any unowned owner-row read; no guessed rows.",
-      "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json"
+      "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -1276,7 +1323,8 @@
       "condition": "Only inside native kind!=0 && record_offset!=0 branch, profile>=1 exceeds the one measured 8-byte g_kind_info row at 0x6fee8.",
       "original_context": "Native reads owner from g_kind_info[profile], adds record_offset, then accesses WORD +0x0c; it has no native range check.",
       "runtime_report": "eng1_incomplete_behavior(0x6fee8,reason) before any unowned owner-row read; no guessed rows.",
-      "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json"
+      "evidence": "evidence/eng1_actor_resource_helpers_2026_10_25.json",
+      "read_policy": "strict: the guarded body is not linked in the active ENG1 port (no live caller of its guard in the game-smoke diagnostic DLL)."
     },
     {
       "module": "ENG1.DLL",
@@ -1288,7 +1336,8 @@
       "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
       "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
       "evidence": "evidence/pk19_owner/review.json",
-      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported.",
+      "read_policy": "strict: root group-pointer publication is an out-of-object write."
     },
     {
       "module": "ENG1.DLL",
@@ -1300,7 +1349,8 @@
       "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
       "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
       "evidence": "evidence/pk19_owner/review.json",
-      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported.",
+      "read_policy": "playable_unproven_read for rebind_dword reads (signed selector element of 0x70d5c); stores stay strict."
     },
     {
       "module": "ENG1.DLL",
@@ -1312,7 +1362,8 @@
       "original_context": "Native unchecked addressing is preserved within the owner; no larger allocation or negative-prefix owner is established. The frozen count127 case stops through a native live-count overwrite inside this object.",
       "runtime_report": "rebind_range calls eng1_incomplete_behavior(entry,reason) before the unsupported access; no invented clamp or success.",
       "evidence": "evidence/pk19_owner/review.json",
-      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported."
+      "verification": "Finite original/source comparisons pass under VC5 and modern MSVC for the listed domains. Wider states remain unsupported.",
+      "read_policy": "playable_unproven_read for rebind_word row-offset reads; stores stay strict."
     }
   ],
   "bounded_source_adoption": {
@@ -1358,5 +1409,12 @@
       "evidence": "evidence/gp6b_empty_upload.json",
       "scope": "Host guard now admits signed nonpositive height through the existing canonical backend, which skips all pixel/VRAM access and still invokes BD80. Password6 mixed reaches height0 from ENG1 027a0."
     }
-  ]
+  ],
+  "diagnostic_read_policy": {
+    "ruling": "Owner ruling 2026-12-06: strict verification keeps every per-value guard; the playable diagnostic host (HERCULES_ENG1_READ_POLICY=playable, game-smoke default) may admit an out-of-object READ only when the complete byte range lies in valid original section-image storage and the address arithmetic does not overflow.",
+    "helper": "src/eng1/read_policy.h, src/eng1/incomplete.c (eng1_unproven_read, eng1_reviewed_read); intervals from the generated section image (scripts/eng1_section_image.py section_traps.c) registered by port/instrumentation/eng1_diag_traps.c.",
+    "records": "Each distinct access (caller RVA, object RVA, index, effective RVA, width) is printed once with its first tick; counts are summed by port/instrumentation/capture_eng1_init.py. Reviewed reads are a separate class.",
+    "never_permitted": "out-of-object writes, unresolved or null pointers, indirect calls through unproven cells, address overflow, reads outside the image intervals, missing functions.",
+    "evidence": "A permitted read is not evidence of correctness; routes with unproven reads are reported as ran with unproven reads."
+  }
 }

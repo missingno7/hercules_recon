@@ -61,6 +61,7 @@ unsigned char *g_rebuilt_row_pointers_70dcc[16];
 unsigned char *g_header_pointer_70d34;
 unsigned char g_actor_group_sequence_5e138[112];
 void eng1_incomplete_behavior(unsigned long rva,const char *why){for(;;){}}
+void __cdecl eng1_unproven_read(unsigned long g,unsigned long c,unsigned long o,const void *b,long i,unsigned long s,unsigned long w,const char *why){for(;;){}}
 ''')
     objects, commands, functions = [], [], {}
     for source in [*sources, globals_file]:
@@ -137,6 +138,7 @@ def execute(pe, symbols, allowed, case, entry_name=None):
             return
         if not native:
             assert address != symbols['_eng1_incomplete_behavior'], 'source guard reached in supported fixture'
+            assert address != symbols['_eng1_unproven_read'], 'source read guard reached in supported fixture'
         assert any(lo <= address and address + size <= hi for lo, hi in ranges), hex(address)
         if address == decoder:
             esp = uc.reg_read(UC_X86_REG_ESP)

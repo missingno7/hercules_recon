@@ -88,6 +88,10 @@ add_library(hercules_eng1_diagnostic MODULE EXCLUDE_FROM_ALL
     "${probe_obj}" "${probe_inc}" instrumentation/eng1_diag_traps.c instrumentation/source_build_marker.c "${probe_exports}")
 set_target_properties(hercules_eng1_diagnostic PROPERTIES LINKER_LANGUAGE CXX)
 target_include_directories(hercules_eng1_diagnostic PRIVATE "${probe_dir}")
+if(HERCULES_ENG1_SECTION_IMAGE)
+    # The diagnostic read policy uses the generated section-image intervals.
+    target_compile_definitions(hercules_eng1_diagnostic PRIVATE HERCULES_ENG1_IMAGE_READ_POLICY=1)
+endif()
 target_link_libraries(hercules_eng1_diagnostic PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,${probe_archive}>" dbghelp)
 target_link_options(hercules_eng1_diagnostic PRIVATE /OPT:NOREF /INCREMENTAL:NO /SAFESEH:NO /DEBUG:FULL /MAP ${alias_options})
 

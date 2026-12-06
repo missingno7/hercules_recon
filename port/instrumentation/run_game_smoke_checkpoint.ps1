@@ -3,7 +3,10 @@ param(
     [string]$BuildDirectory,
     [Parameter(Mandatory = $true)]
     [string]$Assets,
-    [string]$Configuration = "RelWithDebInfo"
+    [string]$Configuration = "RelWithDebInfo",
+    # ENG1 out-of-object reads: playable diagnostic (default) or strict per-value guards.
+    [ValidateSet("playable", "strict")]
+    [string]$ReadPolicy = "playable"
 )
 
 $ErrorActionPreference = "Stop"
@@ -80,7 +83,7 @@ try {
     if ($exitCode -eq 0) {
         $probe = Join-Path $buildRoot "smoke\$Configuration\hercules_game_smoke.exe"
         & python -B port/instrumentation/capture_eng1_init.py $probe --assets $Assets `
-            --game-smoke --smoke-ticks 3000 --input-tape mixed `
+            --game-smoke --smoke-ticks 3000 --input-tape mixed --read-policy $ReadPolicy `
             --output $summaryPath --sheets-dir $sheetsPath
         $exitCode = $LASTEXITCODE
     }
