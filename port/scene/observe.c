@@ -4,6 +4,7 @@
 #include "scene_internal.h"
 #include "capture.h"
 #include "producer.h"
+#include "scene_timing.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -281,9 +282,12 @@ static void __cdecl draw_area(void *p,const int16_t *rect)
         }
     }
 }
+static void screen_observe(short *out);
 static void __cdecl screen(short *out)
+{uint64_t start;F(114,void(__cdecl *)(short *))(out);start=scene_time_now();screen_observe(out);scene_time_add(SCENE_TIME_NOTIFY,start);}
+static void screen_observe(short *out)
 {
-    SceneEngineView v;const unsigned char *actor=(const unsigned char *)out-12;F(114,void(__cdecl *)(short *))(out);
+    SceneEngineView v;const unsigned char *actor=(const unsigned char *)out-12;
     scene_notify_project(out);
     if(started && scene_live_view(&v)){
         uint32_t pool,slot;
@@ -320,9 +324,12 @@ static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
     base=(const unsigned char *)r->references+4*(r->entry_count+1)+4;descriptor=read32(base+a->frame*4);
     return descriptor?base[descriptor>>8]:0;
 }
+static void packet3_observe(unsigned char *p);
 static void __cdecl packet3(unsigned char *p)
+{uint64_t start;F(117,void(__cdecl *)(unsigned char *))(p);start=scene_time_now();packet3_observe(p);scene_time_add(SCENE_TIME_NOTIFY,start);}
+static void packet3_observe(unsigned char *p)
 {
-    SceneEngineView v;F(117,void(__cdecl *)(unsigned char *))(p);
+    SceneEngineView v;
     if(started && scene_notify_active()){scene_notify_matrix((uintptr_t)p);return;}
     if(started && current_actor){
         SceneEng1View e;if(scene_live_eng1(&e) && !e.unsafe_submissions && (p[7]&0xfc)==0x2c){
@@ -445,9 +452,12 @@ void scene_observe_engine(void)
     memset(old_resources,0,sizeof(old_resources));
     old_tick=0;signals.reasons|=SCENE_EPOCH_ENGINE;
 }
+static void material_observe(renderer_raw32 address,const RendererAc60StateView *s);
 void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView *s)
+{uint64_t start;if(!started)return;start=scene_time_now();material_observe(address,s);scene_time_add(SCENE_TIME_NOTIFY,start);}
+static void material_observe(renderer_raw32 address,const RendererAc60StateView *s)
 {
-    uint32_t i;if(!started)return;
+    uint32_t i;
     scene_notify_material(address,s);
     eng1_backdrop_material(address,s);
     for(i=0;i<item_count;i++)if(item_addresses[i]==address){

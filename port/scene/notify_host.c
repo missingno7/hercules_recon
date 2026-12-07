@@ -2,6 +2,7 @@
  * correlate observations; no pointer is published. No packet XY/UV is read. */
 #include "scene_internal.h"
 #include "capture.h"
+#include "scene_timing.h"
 #include "../../src/shared/scene_notify.h"
 #include <windows.h>
 #include <stdlib.h>
@@ -38,7 +39,10 @@ static int locate(const SceneEng1View *v,const void *p,uint32_t *pool,uint32_t *
     return 0;
 }
 static void camera(float xyz[3]){uint32_t i;for(i=0;i<3;i++)xyz[i]=(float)g_host_gte.mac[i][0];}
+static void group_body(const HercSceneGroupNotice *n);
 static void __cdecl group_notice(const HercSceneGroupNotice *n)
+{uint64_t start=scene_time_now();group_body(n);scene_time_add(SCENE_TIME_NOTIFY,start);}
+static void group_body(const HercSceneGroupNotice *n)
 {
     Group *g;SceneEng1View e;if(!running||!scene_live_eng1(&e))return;
     if(n->phase==1){uint32_t p,s;group_begins++;if(group_depth==NS)fail();g=&groups[group_depth++];memset(g,0,sizeof(*g));g->parent=n->parent;g->base=n->span;
@@ -49,7 +53,10 @@ static void __cdecl group_notice(const HercSceneGroupNotice *n)
         memcpy(g->translation,g_host_gte.trans,12);g->accumulation=n->accumulation;g->flags=n->flags;}
     else {if(!group_depth||groups[group_depth-1].parent!=n->parent)fail();group_depth--;}
 }
+static void sprite_body(const HercSceneSpriteNotice *n);
 static void __cdecl sprite_notice(const HercSceneSpriteNotice *n)
+{uint64_t start=scene_time_now();sprite_body(n);scene_time_add(SCENE_TIME_NOTIFY,start);}
+static void sprite_body(const HercSceneSpriteNotice *n)
 {
     SceneEng1View e;Scope *q;uint32_t p,s,i,pass,total;
     if(!running||!scene_live_eng1(&e))return;

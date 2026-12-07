@@ -2,6 +2,7 @@
  * This file owns GPU/window presentation only, never simulation/asset state. */
 #include "modern.h"
 #include "scene_mesh.hpp"
+#include "../scene/scene_timing.h"
 #include <SDL3/SDL_gpu.h>
 #define WIN32_LEAN_AND_MEAN
 #ifndef NOMINMAX
@@ -27,7 +28,7 @@ std::vector<unsigned> capture_ticks{100,300,600};
 uint64_t motion_start=0,motion_next=0;unsigned motion_frames=0;float display_alpha=1;std::array<float,4> display_camera{};std::array<float,2> display_yaw{};
 SceneAssets *assets=nullptr;SceneSnapshot *current=nullptr,*previous=nullptr;
 Uint64 snapshot_time=0;uint64_t received=0,presented=0,scene_presented=0,fallback_presented=0,material_refusals=0;
-uint64_t camera_interpolations=0,camera_snaps=0;
+uint64_t camera_interpolations=0,camera_snaps=0,fallback_title=0,fallback_scene_engine=0;
 std::unique_ptr<modern::Frame> cached_frame;unsigned cached_tick=~0u,cached_epoch=~0u;
 SDL_Window *window=nullptr;SDL_GPUDevice *device=nullptr;
 SDL_GPUTexture *canvas=nullptr,*destination=nullptr,*depth_texture=nullptr,*order_depth=nullptr,*rgba=nullptr,*atlas=nullptr,*tables=nullptr,*palette=nullptr;
@@ -118,6 +119,17 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   // nor E680 samples the PSX palette cache. Do not invent that dependency.
   // Actual host remap rows480..510 are the separate initialized LUT section.
   if(!ready){material_refusals++;f.refused_draws++;unsigned bit=bad/65536;
+   // Probe diagnostic: one JSON line per refused draw, joined with the exact
+   // section54 kind3 span that withheld permission (no permission is granted).
+   static FILE *refusal_log=nullptr;static bool refusal_open=false;
+   if(!refusal_open){refusal_open=true;const char *path=getenv("HERCULES_MODERN_REFUSALS");if(path&&*path)refusal_log=fopen(path,"wb");}
+   if(refusal_log){const SceneTextureValidity *span=nullptr;
+    for(unsigned i=0;i<count;i++)if(records[i].kind==3&&records[i].offset[0]<=bad&&bad-records[i].offset[0]<records[i].bytes[0]){span=&records[i];break;}
+    float sx0=1e9f,sx1=-1e9f,sy0=1e9f,sy1=-1e9f;
+    for(uint32_t i=0;i<b.count;i++){auto v=f.vertices.at(b.first+i);if(v.p.z<=0)continue;float x=f.camera.center_x+f.camera.focal*v.p.x/v.p.z,y=f.camera.center_y+f.camera.focal*v.p.y/v.p.z;sx0=std::min(sx0,x);sx1=std::max(sx1,x);sy0=std::min(sy0,y);sy1=std::max(sy1,y);}
+    fprintf(refusal_log,"{\"screen\":[%.0f,%.0f,%.0f,%.0f],\"tick\":%u,\"epoch\":%u,\"pass\":%d,",sx0,sy0,sx1,sy1,s->tick,s->epoch,b.pass);
+    fprintf(refusal_log,"\"_\":%d,\"blended\":%d,\"tpage\":%u,\"clut\":%u,\"page\":%u,\"u\":[%d,%d],\"v\":[%d,%d],\"bad\":%u,\"span\":[%u,%u],\"state\":%u,\"covered\":%u,\"event\":%u,\"event_tick\":%u,\"flags\":%u}\n",
+     0,b.blended?1:0,m.tpage,m.clut,pg,x0,x1,y0,y1,bad,span?span->offset[0]:0,span?span->bytes[0]:0,span?span->state:0,span?span->covered:0,span?span->upload_event:0,span?span->upload_tick:0,span?span->flags:0);}
    if(!(reported&(UINT64_C(1)<<bit))&&reports<8){reported|=UINT64_C(1)<<bit;reports++;
     fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x first_unknown=%u; omitting dependent batch only\n",s->tick,s->epoch,m.tpage,m.clut,bad);
    }continue;
@@ -169,7 +181,7 @@ void receive(const SceneAssets *a,const SceneSnapshot *s,void *){
  try{
   if(!enabled)return;engine=s->engine;
   if(!assets||assets->assets_id_lo!=a->assets_id_lo||assets->assets_id_hi!=a->assets_id_hi){scene_free(assets);assets=scene_copy(a);scene_free(previous);previous=nullptr;scene_free(current);current=nullptr;}
-  scene_free(previous);previous=current;current=scene_copy(s);check(assets&&current,"scene copy");snapshot_time=SDL_GetTicksNS();received++;
+  {uint64_t copy_start=scene_time_now();scene_free(previous);previous=current;current=scene_copy(s);scene_time_add(SCENE_TIME_RECEIVE,copy_start);}check(assets&&current,"scene copy");snapshot_time=SDL_GetTicksNS();received++;
   if(received==1)fprintf(stderr,"modern: snapshot coverage=0x%x; sampled identities snap; unresolved composition is recorded in rX/requests.md\n",s->coverage);
   if(smoke&&(s->tick==120||s->tick==180)){SDL_Event e{};e.type=s->tick==120?SDL_EVENT_KEY_DOWN:SDL_EVENT_KEY_UP;e.key.scancode=SDL_SCANCODE_RIGHT;e.key.key=SDLK_RIGHT;e.key.down=s->tick==120;check(SDL_PushEvent(&e),"smoke key");fprintf(stderr,"modern input smoke: RIGHT %s at tick %u\n",s->tick==120?"down":"up",s->tick);}
   if(smoke&&window&&(s->tick==200||s->tick==240||s->tick==280)){
@@ -229,16 +241,22 @@ extern "C" bool modern_draw(void){try{
  Uint64 profile_start=SDL_GetTicksNS(),profile_composed=0,profile_acquired=0,profile_uploaded=0;
  if(!device)return true;bool have_scene=current&&assets&&current->engine==engine&&(engine==3||engine==1);bool scene=have_scene;
  if(scene&&(!cached_frame||cached_tick!=current->tick||cached_epoch!=current->epoch)){
+  uint64_t compose_start=scene_time_now();
   cached_frame=std::make_unique<modern::Frame>(modern::compose(assets,current,wide));cached_tick=current->tick;cached_epoch=current->epoch;
-  filter_materials(*cached_frame,current);
+  filter_materials(*cached_frame,current);scene_time_add(SCENE_TIME_COMPOSE,compose_start);
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
- profile_composed=SDL_GetTicksNS();
+ profile_composed=SDL_GetTicksNS();uint64_t frame_start=scene_time_now(),stage_start=frame_start;
  SDL_GPUCommandBuffer *cmd=SDL_AcquireGPUCommandBuffer(device);check(cmd,"command buffer");SDL_GPUTexture *swap=nullptr;Uint32 ww=width,wh=height;
  if(window){check(SDL_WaitAndAcquireGPUSwapchainTexture(cmd,window,&swap,&ww,&wh),"swapchain acquire");if(!swap){SDL_SubmitGPUCommandBuffer(cmd);return true;}}
- profile_acquired=SDL_GetTicksNS();
+ profile_acquired=SDL_GetTicksNS();scene_time_add(SCENE_TIME_ACQUIRE,stage_start);stage_start=scene_time_now();
  resize(ww,wh); // Resources are recreated only on actual window size changes.
  unsigned vb=(unsigned)f.vertices.size()*sizeof(modern::Vertex);check(vb<=vertex_capacity,"vertex capacity");
+ SDL_GPUCopyPass *copy=nullptr;SDL_GPUTextureTransferInfo ti{};SDL_GPUTextureRegion tr{};
+ // GPU vertices/atlas/tables already hold this completed snapshot's frame:
+ // display frames between ticks re-render them without re-staging.
+ static uint64_t staged_snapshot=0;
+ if(!scene||staged_snapshot!=received){staged_snapshot=scene?received:0;
  auto bytes=(unsigned char*)SDL_MapGPUTransferBuffer(device,upload,true);check(bytes,"upload map");if(vb)memcpy(bytes,f.vertices.data(),vb);memset(bytes+atlas_offset,0,atlas_bytes);
  const unsigned char *rgb=fallback_palette.data();
  if(scene){unsigned n;auto vram=section<unsigned char>(current,SCENE_VRAM,&n);check(n>=18*65536,"VRAM snapshot");
@@ -249,11 +267,12 @@ extern "C" bool modern_draw(void){try{
   rgb=section<unsigned char>(current,SCENE_PALETTE_RGB,&n);check(n==768,"palette snapshot");
  }else{for(int y=0;y<240;y++)memcpy(bytes+atlas_offset+y*2048,fallback.data()+y*320,256);}
  for(int i=0;i<256;i++){bytes[table_offset+i]=(unsigned char)i;memcpy(bytes+palette_offset+i*4,rgb+i*3,3);bytes[palette_offset+i*4+3]=255;}
- SDL_UnmapGPUTransferBuffer(device,upload);auto copy=SDL_BeginGPUCopyPass(cmd);
+ SDL_UnmapGPUTransferBuffer(device,upload);copy=SDL_BeginGPUCopyPass(cmd);
  if(vb){SDL_GPUTransferBufferLocation l{upload,0};SDL_GPUBufferRegion r{vertices,0,vb};SDL_UploadToGPUBuffer(copy,&l,&r,true);}
- SDL_GPUTextureTransferInfo ti{upload,atlas_offset,2048,1024};SDL_GPUTextureRegion tr{atlas,0,0,0,0,0,2048,1024,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);
+ ti={upload,atlas_offset,2048,1024};tr={atlas,0,0,0,0,0,2048,1024,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);
  ti={upload,table_offset,256,table_rows};tr={tables,0,0,0,0,0,256,table_rows,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);ti={upload,palette_offset,256,1};tr={palette,0,0,0,0,0,256,1,1};SDL_UploadToGPUTexture(copy,&ti,&tr,true);SDL_EndGPUCopyPass(copy);
- profile_uploaded=SDL_GetTicksNS();
+ }
+ profile_uploaded=SDL_GetTicksNS();scene_time_add(SCENE_TIME_PREPARE,stage_start);stage_start=scene_time_now();
  if(!scene){
   // Unsupported-engine fallback is the completed classic image. It is never
   // overlaid on a modern scene and consumes no packets.
@@ -330,7 +349,8 @@ extern "C" bool modern_draw(void){try{
  if(capture||motion){copy=SDL_BeginGPUCopyPass(cmd);tr={rgba,0,0,0,0,0,target_width,target_height,1};ti={download,0,target_width,target_height};SDL_DownloadFromGPUTexture(copy,&tr,&ti);SDL_EndGPUCopyPass(copy);}
  auto fence=SDL_SubmitGPUCommandBufferAndAcquireFence(cmd);check(fence,"GPU submit");
  // Bound resource history and keep completed tick screenshots deterministic.
- check(SDL_WaitForGPUFences(device,true,&fence,1),"GPU fence");SDL_ReleaseGPUFence(device,fence);presented++;if(scene)scene_presented++;else fallback_presented++;
+ check(SDL_WaitForGPUFences(device,true,&fence,1),"GPU fence");SDL_ReleaseGPUFence(device,fence);presented++;if(scene)scene_presented++;else{fallback_presented++;if(engine==1||engine==3)fallback_scene_engine++;else fallback_title++;}
+ scene_time_add(SCENE_TIME_SUBMIT,stage_start);scene_time_add(SCENE_TIME_FRAME,frame_start);
  if(capture){auto p=SDL_MapGPUTransferBuffer(device,download,false);check(p,"capture map");auto surface=SDL_CreateSurfaceFrom(target_width,target_height,SDL_PIXELFORMAT_RGBA32,p,target_width*4);check(surface,"capture surface");char name[96];snprintf(name,sizeof(name),"/%stick%u_%ux%u.png",scene?"":"fallback_",capture_tick,target_width,target_height);bool ok=SDL_SavePNG(surface,(capture_directory+name).c_str());SDL_DestroySurface(surface);SDL_UnmapGPUTransferBuffer(device,download);check(ok,"capture PNG");captured_epoch=current->epoch;captured_tick=capture_tick;}
  if(motion){
   uint64_t now=SDL_GetTicksNS();if(!motion_start)motion_start=now;motion_next=now+40000000;
@@ -357,4 +377,7 @@ extern "C" void modern_close(void){
  for(auto s:{vs,ps,resolve_vs,resolve_ps})if(s)SDL_ReleaseGPUShader(device,s);for(auto t:{canvas,destination,depth_texture,order_depth,rgba,atlas,tables,palette})if(t)SDL_ReleaseGPUTexture(device,t);
  if(vertices)SDL_ReleaseGPUBuffer(device,vertices);if(upload)SDL_ReleaseGPUTransferBuffer(device,upload);if(download)SDL_ReleaseGPUTransferBuffer(device,download);if(window)SDL_ReleaseWindowFromGPUDevice(device,window);SDL_DestroyGPUDevice(device);device=nullptr;
  fprintf(stderr,"modern: completed snapshots=%llu presentations=%llu scene=%llu fallback=%llu refused=%llu camera_interpolations=%llu snaps=%llu\n",(unsigned long long)received,(unsigned long long)presented,(unsigned long long)scene_presented,(unsigned long long)fallback_presented,(unsigned long long)material_refusals,(unsigned long long)camera_interpolations,(unsigned long long)camera_snaps);
+ /* TITLE has no scene reader: its indexed presenter is the counted fallback. */
+ fprintf(stderr,"modern: fallback title=%llu scene_engine=%llu\n",(unsigned long long)fallback_title,(unsigned long long)fallback_scene_engine);
+ scene_time_report();
 }

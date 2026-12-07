@@ -33,6 +33,11 @@ int scene_has_consumer(void);
 void scene_dump(const char *, const SceneAssets *, const SceneSnapshot *, int write_tick,uint32_t label);
 int scene_live_view(SceneEngineView *);
 int scene_live_eng1(SceneEng1View *);
+/* Mapped readability (committed, not NOACCESS/GUARD). Results for module
+ * image regions and this thread's committed stack are reused until the next
+ * scene_mapped_reset(); capture resets at every dispatch/engine boundary. */
+int scene_mapped(const void *,size_t);
+void scene_mapped_reset(void);
 void scene_notify_attach(void *);
 void scene_notify_begin(void);
 void scene_notify_reset(void);

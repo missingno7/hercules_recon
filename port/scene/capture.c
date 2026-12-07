@@ -3,6 +3,7 @@
 #include "scene_internal.h"
 #include "capture.h"
 #include "producer.h"
+#include "scene_timing.h"
 #include "../cpu_video.h"
 #include "../indexed_texture.h"
 #include "../../src/pc/host_graphics_table_storage.h"
@@ -19,6 +20,9 @@ extern SceneGte g_host_gte;
 typedef char scene_gte_size[sizeof(SceneGte)==120?1:-1];
 static SceneAssets *assets;
 static SceneGetAccess get_access;
+/* Bound per engine module: scene_l2_engine runs after every resolver load/unload
+ * and clears it. Avoids a loader lookup in each per-projection observer call. */
+static HMODULE eng1_module;static SceneGetEng1View eng1_get;
 static const void *map_key;
 static const void *eng1_pool_keys[3];
 static unsigned long engine,level,previous_tick,epoch;
@@ -27,6 +31,18 @@ static uint32_t completed_sequence;
 static int sequence_labels;
 static const char *directory;
 static int (__cdecl *real_shade)(int);
+static uint64_t time_total[SCENE_TIME_COUNT],time_max[SCENE_TIME_COUNT],time_count[SCENE_TIME_COUNT],tick_start;
+uint64_t scene_time_now(void){LARGE_INTEGER v;QueryPerformanceCounter(&v);return (uint64_t)v.QuadPart;}
+void scene_time_add(int id,uint64_t start)
+{uint64_t d=scene_time_now()-start;time_total[id]+=d;time_count[id]++;if(d>time_max[id])time_max[id]=d;}
+void scene_time_report(void)
+{
+    static const char *names[SCENE_TIME_COUNT]={"tick","producer","notify","extract","regions","receive","compose","prepare","acquire","submit","frame"};
+    LARGE_INTEGER f;double ms;int i;uint64_t ticks=time_count[SCENE_TIME_TICK];QueryPerformanceFrequency(&f);ms=1000.0/(double)f.QuadPart;
+    fprintf(stderr,"scene timing: ticks=%llu (ms: mean per call / max / mean per tick)\n",(unsigned long long)ticks);
+    for(i=0;i<SCENE_TIME_COUNT;i++)if(time_count[i])fprintf(stderr,"scene timing: %-8s calls=%llu mean=%.3f max=%.3f per_tick=%.3f\n",names[i],(unsigned long long)time_count[i],
+        time_total[i]*ms/time_count[i],time_max[i]*ms,ticks?time_total[i]*ms/ticks:0.0);
+}
 static int shade_level=0x80;
 static int __cdecl observe_shade(int value)
 {
@@ -52,14 +68,14 @@ void scene_l2_install(void *table)
 }
 void scene_l2_begin(unsigned long dispatch,unsigned long e,unsigned long l,unsigned long tick)
 {
-    (void)dispatch;scene_producer_tick(e,tick);engine=e;level=l;started=1;scene_observe_begin();
+    (void)dispatch;tick_start=scene_time_now();scene_mapped_reset();scene_producer_tick(e,tick);engine=e;level=l;started=1;scene_observe_begin();
 }
 void scene_l2_engine(unsigned long e,unsigned long l)
 {
     /* Diagnostic ordinal has host-session lifetime, including DLL rebinds.
      * Snapshot simulation tick/epoch retain their separate native identity. */
-    scene_notify_reset();
-    engine=e;level=l;get_access=NULL;map_key=NULL;previous_tick=0;epoch++;
+    scene_notify_reset();scene_mapped_reset();
+    engine=e;level=l;get_access=NULL;eng1_module=NULL;eng1_get=NULL;map_key=NULL;previous_tick=0;epoch++;
     eng1_pool_keys[0]=eng1_pool_keys[1]=eng1_pool_keys[2]=NULL;
     scene_producer_tick(e,0);
     scene_free(assets);assets=NULL;scene_identity_reset();
@@ -76,11 +92,15 @@ int scene_live_view(SceneEngineView *view)
 int scene_live_eng1(SceneEng1View *view)
 {
     HMODULE m;SceneGetEng1View get;if(engine!=1)return 0;
-    m=GetModuleHandleA("hercules_eng1_diagnostic.dll");
-    if(!m)m=GetModuleHandleA("eng1.dll"); /* source-marker-checked smoke loader */
-    if(!m)return 0;
-    get=(SceneGetEng1View)GetProcAddress(m,"hercules_scene_eng1_v1");
-    if(!get || !get(sizeof(*view),view) || view->version!=SCENE_ENG1_ACCESS_VERSION || view->size!=sizeof(*view))return 0;
+    if(!eng1_get){
+        m=GetModuleHandleA("hercules_eng1_diagnostic.dll");
+        if(!m)m=GetModuleHandleA("eng1.dll"); /* source-marker-checked smoke loader */
+        if(!m)return 0;
+        get=(SceneGetEng1View)GetProcAddress(m,"hercules_scene_eng1_v1");if(!get)return 0;
+        eng1_module=m;eng1_get=get;
+    }
+    m=eng1_module;get=eng1_get;
+    if(!get(sizeof(*view),view) || view->version!=SCENE_ENG1_ACCESS_VERSION || view->size!=sizeof(*view))return 0;
     scene_notify_attach(m);return 1;
 }
 static void host_textures(SceneHostView *host)
@@ -114,9 +134,10 @@ static void end_eng1(unsigned long tick)
 void scene_l2_end(unsigned long tick)
 {
     SceneEngineView view;SceneHostView host;SceneSnapshot *snapshot;const SceneEngineAccess *a;
-    if(!started)return;started=0;
+    uint64_t extract_start;
+    if(!started)return;started=0;scene_mapped_reset();
     if((!directory || !*directory) && !scene_has_consumer())return;
-    if(engine==1){end_eng1(tick);return;}
+    if(engine==1){scene_time_add(SCENE_TIME_TICK,tick_start);extract_start=scene_time_now();end_eng1(tick);scene_time_add(SCENE_TIME_EXTRACT,extract_start);return;}
     if(engine!=3)return; /* TITLE has no scene reader. */
     if(!get_access){
         /* Module is already loaded by eng1_probe_driver.c. Never load a game DLL. */

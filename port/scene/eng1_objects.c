@@ -11,10 +11,9 @@ typedef struct ObjectArray {void *p;uint32_t count,stride;} ObjectArray;
 static void object_fail(const char *s){fprintf(stderr,"ENG1 objects: %s\n",s);exit(2);}
 static void object_require(const void *p,size_t bytes)
 {
-    uintptr_t at=(uintptr_t)p,end=at+bytes;MEMORY_BASIC_INFORMATION m;
+    uintptr_t at=(uintptr_t)p,end=at+bytes;
     if(!bytes)return;if(!at||end<at)object_fail("address overflow");
-    while(at<end){uintptr_t next;if(!VirtualQuery((void *)at,&m,sizeof(m))||m.State!=MEM_COMMIT||(m.Protect&(PAGE_NOACCESS|PAGE_GUARD)))object_fail("unreadable retained data");
-        next=(uintptr_t)m.BaseAddress+m.RegionSize;if(next<=at)object_fail("region overflow");at=next;}
+    if(!scene_mapped(p,bytes))object_fail("unreadable retained data");
 }
 static uint16_t object_word(const void *p){uint16_t v;object_require(p,2);memcpy(&v,p,2);return v;}
 static uint32_t object_dword(const void *p){uint32_t v;object_require(p,4);memcpy(&v,p,4);return v;}

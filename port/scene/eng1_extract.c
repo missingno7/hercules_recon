@@ -15,10 +15,9 @@ static uint32_t identity_epoch;
 static void fail(const char *s){fprintf(stderr,"ENG1 scene: %s\n",s);exit(2);}
 static void require(const void *p,size_t n)
 {
-    uintptr_t at=(uintptr_t)p,end=at+n;MEMORY_BASIC_INFORMATION m;
+    uintptr_t at=(uintptr_t)p,end=at+n;
     if(!n)return;if(!at||end<at)fail("decoded address overflow");
-    while(at<end){uintptr_t next;if(!VirtualQuery((void *)at,&m,sizeof(m))||m.State!=MEM_COMMIT||(m.Protect&(PAGE_NOACCESS|PAGE_GUARD)))fail("unreadable decoded state");
-        next=(uintptr_t)m.BaseAddress+m.RegionSize;if(next<=at)fail("decoded region overflow");at=next;}
+    if(!scene_mapped(p,n))fail("unreadable decoded state");
 }
 static uint16_t u16(const void *p){uint16_t v;require(p,2);memcpy(&v,p,2);return v;}
 static uint32_t u32(const void *p){uint32_t v;require(p,4);memcpy(&v,p,4);return v;}

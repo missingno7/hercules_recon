@@ -8,17 +8,35 @@
 #include <stdio.h>
 typedef struct Array { void *p; uint32_t n, stride; } Array;
 static void fail(const char *s){fprintf(stderr,"L2 scene: %s\n",s);exit(2);}
-static int readable(const void *p,size_t n)
+/* Image regions cannot be unmapped while their module is bound, and only
+ * load-time trap arming changes their protection; both lie outside a dispatch.
+ * Other private/heap regions are queried every time. */
+enum { MAPPED_CACHE=32 };
+static uintptr_t mapped_base[MAPPED_CACHE],mapped_end[MAPPED_CACHE];static unsigned mapped_count,mapped_next;
+static uintptr_t stack_high;
+void scene_mapped_reset(void)
 {
-    uintptr_t at=(uintptr_t)p,end=at+n;MEMORY_BASIC_INFORMATION m;
+    ULONG_PTR low,high;mapped_count=mapped_next=0;
+    GetCurrentThreadStackLimits(&low,&high);stack_high=(uintptr_t)high;
+}
+int scene_mapped(const void *p,size_t n)
+{
+    /* The caller frames between this frame and the stack base are committed. */
+    uintptr_t at=(uintptr_t)p,end=at+n,stack_low=(uintptr_t)&at;MEMORY_BASIC_INFORMATION m;
     if(!at || end<at)return 0;
     while(at<end){
-        uintptr_t next;
+        uintptr_t next;unsigned i;
+        if(at>=stack_low && at<stack_high){at=stack_high;continue;}
+        for(i=0;i<mapped_count;i++)if(at>=mapped_base[i] && at<mapped_end[i])break;
+        if(i<mapped_count){at=mapped_end[i];continue;}
         if(!VirtualQuery((void *)at,&m,sizeof(m)) || m.State!=MEM_COMMIT ||
            (m.Protect&(PAGE_NOACCESS|PAGE_GUARD)))return 0;
-        next=(uintptr_t)m.BaseAddress+m.RegionSize;if(next<=at)return 0;at=next;
+        next=(uintptr_t)m.BaseAddress+m.RegionSize;if(next<=at)return 0;
+        if(m.Type==MEM_IMAGE){i=mapped_count<MAPPED_CACHE?mapped_count++:(mapped_next++%MAPPED_CACHE);mapped_base[i]=(uintptr_t)m.BaseAddress;mapped_end[i]=next;}
+        at=next;
     }return 1;
 }
+static int readable(const void *p,size_t n){return scene_mapped(p,n);}
 static void require(const void *p,size_t n){if(n && !readable(p,n))fail("unreadable decoded state");}
 static uint16_t u16(const void *p){uint16_t x;require(p,2);memcpy(&x,p,2);return x;}
 static uint32_t u32(const void *p){uint32_t x;require(p,4);memcpy(&x,p,4);return x;}
