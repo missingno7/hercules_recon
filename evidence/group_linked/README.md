@@ -1,20 +1,21 @@
-# GROUP_LINKED evidence (2026-12-05, glw4)
+# GROUP_LINKED evidence (2026-12-07, regenerated after glv1)
 
 This is the separate **GROUP_LINKED** receipt-only tier. It changes no
 recovery.json status and makes no strict/relocated matching promotion.
 Policy: `proof-local-native-witness-v2-2026-12-05`.
-Population fingerprint: `76705043b7b691e27b7d89ebe99324c2e6d93b04319e693a96ef27b253bf30ab`.
+Population fingerprint: `7f43e2e7bfac43627634952b1cb8277d6462e74676177b6bbe8c79b163218aba`.
 Result: 30 groups / 30 rows / 2506 bytes.
 
-Verified checkout: `ae13220ed7d495efdae0488b4e9f256ed7493d6d`.
-Verified recovery SHA-256: `08645cd9369c70e7d6b1eb2a262c81098e7140a3235599541fa68246d2bb7c90`.
-Main advanced after this run with rendering source/config updates and 17 row
-proof repins. The integration base is separately pinned in the package. This
-receipt preserves its actual verified ae13220 inputs; it is not a fresh
-certification of the subsequently changed main inputs. Their changed fingerprint
-requires fresh rederivation. No certificate hash is repinned to unverified input.
+Verified checkout: `c8b0284852cf2cc7d3ed368055f7f7424868da3c`.
+Verified recovery SHA-256: `bc80272aa64234eea8a01c3fad1b67a5b6f68b1d7c649d5821b140f6e27e63f0`.
+Regenerated 2026-12-07 on the verified checkout above after commit c8b0284
+(glv1: certificates list every closure predecessor). The certified group set,
+rows, bytes and every certificate field other than the fingerprint-bound ones
+(input_fingerprint, proof_sha256, certificate_sha256, proof.*) are identical to
+the previous ae13220 set; none of the 30 has predecessors. A later change to
+pinned inputs again requires fresh rederivation.
 
-Command: `python -B scripts/group_linked.py --all --jobs 2 --output-dir work/glw/glw4/population_final`.
+Command: `python -B scripts/group_linked.py --all --jobs 2 --output-dir work/gl_regen`.
 The certified group set matches the ae13220 fixpoint.
 Compact certificates retain the complete independent rederivation payload.
 Each hashed proof lists `strict_verified_witness_owner_rows`: exactly the used
