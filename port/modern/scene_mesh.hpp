@@ -12,6 +12,10 @@ struct Batch {uint32_t first,count;int pass;bool blended;float depth;int clip[4]
 enum Family : uint8_t {FAMILY_OTHER=0,FAMILY_TERRAIN,FAMILY_OBJECT,FAMILY_SPRITE_NOTICE,FAMILY_SUBMISSION,FAMILY_ACTOR_SPRITE,
     FAMILY_HUD,FAMILY_BACKDROP_GRID,FAMILY_BACKDROP_STRIP,FAMILY_BACKDROP_ITEM,FAMILY_COUNT};
 static const char *const family_names[FAMILY_COUNT]={"other","terrain","object","sprite_notice","submission","actor_sprite","hud","backdrop_grid","backdrop_strip","backdrop_item"};
-struct Frame {std::vector<Vertex> vertices;std::vector<Batch> batches;std::vector<SceneMaterial> materials;SceneCamera camera{};int final_shade=128;bool camera_space=false,native_composition=false,clear_canvas=true;uint32_t clear_index=0;bool used_pages[18]{};std::vector<unsigned char> known_bytes;uint32_t accepted_draws=0,refused_draws=0;uint32_t family_accepted[FAMILY_COUNT]{},family_refused[FAMILY_COUNT]{},family_blended[FAMILY_COUNT]{};uint32_t object_unknown_faces=0,object_unknown_owners=0,object_cache_resyncs=0,object_gated_faces=0,hud_empty=0;};
+// Probe-only per-face ENG1 terrain record (port/scene/coverage.py): projected
+// screen corners, native NCLIP sidedness and in-view state. Never a draw input.
+enum : uint8_t {TERRAIN_SEMI=1,TERRAIN_FRONT=2,TERRAIN_IN_VIEW=4,TERRAIN_NEAR=8,TERRAIN_CURVED=32};
+struct TerrainFace {float x[4],y[4];uint32_t first;int32_t row,column;uint8_t layer,face,flags,pad;};
+struct Frame {std::vector<Vertex> vertices;std::vector<Batch> batches;std::vector<SceneMaterial> materials;SceneCamera camera{};int final_shade=128;bool camera_space=false,native_composition=false,clear_canvas=true;uint32_t clear_index=0;bool used_pages[18]{};std::vector<unsigned char> known_bytes;uint32_t accepted_draws=0,refused_draws=0;uint32_t family_accepted[FAMILY_COUNT]{},family_refused[FAMILY_COUNT]{},family_blended[FAMILY_COUNT]{};uint32_t object_unknown_faces=0,object_unknown_owners=0,object_cache_resyncs=0,object_gated_faces=0,hud_empty=0;std::vector<TerrainFace> terrain_faces;uint32_t terrain_native_culled=0;std::vector<uint32_t> refused_first;};
 Frame compose(const SceneAssets *,const SceneSnapshot *,bool wide);
 }

@@ -76,7 +76,7 @@ SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t ep
 }
 SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,const SceneAssets *assets,uint32_t tick)
 {
-    SceneSnapshot *s=begin(SCENE_TICK,assets->level,host->scene_epoch);int layer,row,col;uint32_t pool,slot,nparts=0;
+    SceneSnapshot *s=begin(SCENE_TICK,assets->level,host->scene_epoch);int layer,row,col;uint32_t pool,slot,nparts=0;int visit_rows[16][2];
     EArray cells={0,0,sizeof(SceneEng1Cell)},actors={0,0,sizeof(SceneActor)},info={0,0,sizeof(SceneActorRenderInfo)};
     EArray resident={0,0,sizeof(SceneEng1Cell)},windows={0,0,sizeof(SceneEng1RetainedRow)};
     EArray basis={0,0,sizeof(SceneEng1CellBasis)};
@@ -89,6 +89,25 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     s->coverage=SCENE_HAS_STATIC|SCENE_HAS_CAMERA|SCENE_HAS_ACTORS|SCENE_HAS_HOST_TEXTURES|SCENE_IDENTITY_SAMPLED|
         SCENE_OVERLAYS_UNEXTRACTED|SCENE_SKY_UNEXTRACTED|SCENE_EFFECTS_PARTIAL;
     if(v->state.group_count<0||v->state.group_count>16||v->state.width<=0||v->state.width>256)fail("retained row domain");
+    /* Mode0: 2DA90 visits rows transform[6]+n (side0, n from0) and
+     * transform[6]-n (side1, n from1) but publishes camera_x/64+-n (2DE9B..
+     * 2DECF, truncating) with n its final loop index. When camera_x&63<32
+     * the two centres differ by one row. n is the last visited row unless the
+     * side ran to its end (n==end, end=ends[side]+side, ends=24 then n+2 of
+     * the previous visited layer, 2DE94); a range break leaves only a row
+     * outside the retained layer. Recover the visited interval from that. */
+    {int ends[2]={24,24},q=v->camera_x/64,side;
+        int exact=v->state.mode==0&&(int32_t)((uint32_t)v->camera_x-0x20u)>>6==v->state.transform[6];
+        for(layer=15;layer>=0;layer--){
+            visit_rows[layer][0]=v->bounds[layer][0];visit_rows[layer][1]=v->bounds[layer][1];
+            if(!exact||layer>=v->state.group_count||v->bounds[layer][0]==-127)continue;
+            for(side=0;side<2;side++){
+                int n=side?q-v->bounds[layer][0]:v->bounds[layer][1]-q,last=n==ends[side]+side?n-1:n;
+                visit_rows[layer][side?0:1]=side?v->state.transform[6]-(last<1?0:last):v->state.transform[6]+last;
+                ends[side]=n+2;
+            }
+        }
+    }
     for(layer=0;layer<v->state.group_count;layer++){
         int rows=v->row_counts[layer],start=v->row_starts[layer];
         if(rows<0||rows>16384)fail("retained row count");require(v->rows[layer],(size_t)rows*v->state.width*4);
@@ -115,7 +134,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
                     b.row=row;b.column=col;b.layer=layer;b.reference_x=(int32_t)u32(ref);b.reference_z=(int32_t)u32(ref+4);b.corners=b.flags=0;
                     if(v->corners&&!(c.flags&8)){b.corners=u32(v->corners+(c.flags>>4)*4);b.flags=1;}push(&basis,&b,1);}
                 push(&resident,&c,1);
-                if(v->state.mode?row>=2&&row<=65:row>=v->bounds[layer][0]&&row<=v->bounds[layer][1])push(&cells,&c,1);
+                if(v->state.mode?row>=2&&row<=65:row>=visit_rows[layer][0]&&row<=visit_rows[layer][1])push(&cells,&c,1);
             }
         }
     }

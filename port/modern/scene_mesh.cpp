@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <stdexcept>
 #include <unordered_map>
 #include <unordered_set>
@@ -75,8 +76,9 @@ static Matrix rotation(double x,double y,double z){
         {float(c2*t2-c1*s2),float(s2*t2+c2*c1),float(s1*s0)}}};
 }
 // Original 2E3B0 cell-origin scalar, distinct from continuous GPU surface Z.
-// BB00 cosine coefficients, scale8192, low32 arithmetic, WORD MAC and quarterZ.
-static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16_t> trig){
+// BB00 cosine coefficients, scale8192, low32 arithmetic, WORD MAC (B740 clamps
+// it to >=1; B810 stores it as visit+10). Callers quarter it (2E55D/2E5D6).
+static int eng1_cell_z(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16_t> trig){
     auto add32=[](int a,int b){return int32_t(uint32_t(a)+uint32_t(b));};
     auto mul32=[](int a,int b){return int32_t(uint32_t(a)*uint32_t(b));};
     auto C=[&](int a){return int(trig[a&4095]);};auto S=[&](int a){return C(a-1024);};
@@ -87,7 +89,27 @@ static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<i
     int row=int16_t(64*(c.row-int(c.row_variant&16383))+((turn|s.transform[3])?32:0));
     int column=int16_t(64*c.column-s.transform[1]),height=int16_t(c.height-s.camera_z_base);
     int z=int16_t((add32(add32(mul32(r20,row),mul32(r21,column)),mul32(r22,height))>>12)+tz);
-    return std::max(1,z)>>2;
+    return std::max(1,z);
+}
+static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16_t> trig){return eng1_cell_z(s,c,trig)>>2;}
+// Probe-only: project one terrain face like the GPU (camera space, near z=4,
+// 320x240 view) and apply the native 2DF20 NCLIP rule over v0,v1,v2.
+// sign(B4B0 screen area) == sign(det[p0;p1;p2]) for points in front of the eye.
+static void eng1_terrain_record(Frame &f,const SceneEng1State &s,const SceneEng1Cell &c,const Vec q[4],bool winding,
+                                uint32_t face,uint8_t flags){
+    TerrainFace t{};t.first=uint32_t(f.vertices.size()-6);t.row=c.row;t.column=c.column;t.layer=uint8_t(c.layer);t.face=uint8_t(face);
+    const Vec &a=q[0],&b=q[1],&d=q[2];
+    double det=a.x*(double(b.y)*d.z-double(b.z)*d.y)-a.y*(double(b.x)*d.z-double(b.z)*d.x)+a.z*(double(b.x)*d.y-double(b.y)*d.x);
+    if(winding?det<=0:det>=0)flags|=TERRAIN_FRONT;
+    const int order[4]={0,1,3,2};Vec poly[8];int n=0;
+    for(int i=0;i<4;i++){Vec p=q[order[i]],r=q[order[(i+1)&3]];bool pi=p.z>=4,ri=r.z>=4;
+        if(pi)poly[n++]=p;else flags|=TERRAIN_NEAR;
+        if(pi!=ri){float k=(4-p.z)/(r.z-p.z);poly[n++]={p.x+(r.x-p.x)*k,p.y+(r.y-p.y)*k,4};}}
+    float x0=1e30f,x1=-1e30f,y0=1e30f,y1=-1e30f;
+    for(int i=0;i<n;i++){float x=s.center_x+s.focal*poly[i].x/poly[i].z,y=s.center_y+s.focal*poly[i].y/poly[i].z;x0=std::min(x0,x);x1=std::max(x1,x);y0=std::min(y0,y);y1=std::max(y1,y);}
+    if(n&&x1>=0&&x0<320&&y1>=0&&y0<240)flags|=TERRAIN_IN_VIEW;
+    for(int i=0;i<4;i++){float z=std::max(q[i].z,1e-3f);t.x[i]=s.center_x+s.focal*q[i].x/z;t.y[i]=s.center_y+s.focal*q[i].y/z;}
+    t.flags=flags;f.terrain_faces.push_back(t);
 }
 struct Eng1ObjectTransform {int16_t r[9];int32_t t[3];};
 // 32810 -> host BB00 (or B9E0 for owner flag 0x4000)/BC30, then 31D30's
@@ -248,6 +270,14 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             if(left||right||top||bottom||near)continue;
         }
         int native_depth=selector1?eng1_terrain::selector1_depth(s,c,basis->reference_x,basis->reference_z,trig.p):curved?eng1_terrain::cylinder_depth(s,c,basis->reference_x,basis->reference_z,trig.p):eng1_cell_depth(s,c,trig);
+        // Native per-cell near rejection (not a screen bound). 2E3B0 returns -1
+        // when the WORD MAC Z at visit+10 is below 0xC0 (2E54C, untilted) or
+        // 0x100 (2E5C5, turned/pitched); 2E7A0 when B870's quarter Z is below
+        // 0x40 (2EA2E). 2DF20 then emits no face (2E003). Selector1 2EF60 has no
+        // rejection. This applies in 16:9 too. The column/row projection stops
+        // set before these tests are screen bounds and are not replayed here.
+        if(selector1?false:curved?native_depth<0x40:
+            eng1_cell_z(s,c,trig)<(((turn|s.transform[3])!=0)?0x100:0xC0)){f.terrain_native_culled+=m.face_count;continue;}
         for(uint32_t i=0;i<m.face_count;i++){
             auto face=faces[m.first_face+i];Vec q[4];float z=0;for(int k=0;k<4;k++){q[k]=p.at(face.vertex[k]);z+=q[k].z*.25f;}
             auto mat=mats[face.material];
@@ -262,6 +292,8 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             if(mat.flags&1)f.batches.back().native_sequence=(UINT64_C(1)<<63)|(visit_rank<<8)|i;
             int bucket=0x4ff-native_depth-int(face.material_word>>24);f.batches.back().native_bucket=bucket;
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
+            static const bool record=[]{const char *p=getenv("HERCULES_SCENE_COVERAGE");return p&&*p;}();
+            if(record)eng1_terrain_record(f,s,c,q,winding,i,uint8_t(((mat.flags&1)?TERRAIN_SEMI:0)|(curved?TERRAIN_CURVED:0)));
         }
     }
     tag(FAMILY_TERRAIN);

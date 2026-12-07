@@ -77,7 +77,7 @@ def aggregate(path):
             if drawn_owner.get(owner) or acc or ref:
                 add(f"packets:{owner}", "packets vs modern quads", drawn_owner.get(owner, 0), acc, ref, tick)
         if drawn_owner.get("unattributed") or drawn_owner.get("overlay_other"):
-            add("packets:no scene owner (terrain/objects/grid/other)", "packets",
+            add("packets:no scene owner (objects/grid/other)", "packets",
                 drawn_owner.get("unattributed", 0) + drawn_owner.get("overlay_other", 0), 0, 0, None)
         for cmd, n in c.get("unattributed_commands", {}).items():
             if int(cmd, 16) >= 0x20:
@@ -85,13 +85,24 @@ def aggregate(path):
         # Semi-transparent polygons (command bit1, e.g. 0x2E/0x3E): classic
         # packets per owner vs modern blended quads of the matching family.
         blended = modern.get(key, {}).get("blended", {})
+        # ENG1 terrain: 2DF20 packets (observed slot100 -> 117/119) the host
+        # consumed. In view = packet XY bbox meets 320x240 (zero-area edge-on
+        # faces included); modern counts native-NCLIP front faces in view.
+        ct, mt = c.get("terrain"), modern.get(key, {}).get("terrain")
+        if ct and mt:
+            add("terrain:faces in view", "classic packets vs modern faces", ct["in"], mt["in"], mt.get("refused_in", 0), None)
+            add("terrain:faces out of view or back-facing", "classic packets vs modern faces", ct["out"], mt["out"] + mt["back"], 0, None)
+            add("terrain:semi faces", "packets vs modern blended quads", ct["in_semi"] + ct["out_semi"], blended.get("terrain", 0), 0,
+                tick if ct["in_semi"] + ct["out_semi"] != blended.get("terrain", 0) else None)
         for owner, n in c.get("semi_packets", {}).items():
             fam = OWNER_FAMILY.get(owner)
+            if owner == "terrain":
+                continue
             if fam:
                 add(f"semi:{owner}", "packets vs modern blended quads", n, blended.get(fam, 0), 0, tick)
             else:
-                add(f"semi:{owner} (terrain/objects/grid lump)", "packets", n, 0, 0, None)
-        for fam in ("terrain", "object", "backdrop_grid", "other"):
+                add(f"semi:{owner} (objects/grid lump)", "packets", n, 0, 0, None)
+        for fam in ("object", "backdrop_grid", "other"):
             if blended.get(fam):
                 add(f"modern:{fam} blended", "modern quads", 0, blended[fam], 0, None)
         # Unattributed sprite-class packets by the sprite scope (mode/kind/

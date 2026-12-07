@@ -52,7 +52,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     /* 20670 publishes this directory count from the retained decoded root. */
     memcpy(&v->mesh_count,v->root+12,2);
     memcpy(v->state.transform,g_render_transform_70c60,32);
-    v->state.camera_z=g_camera_z_70ca8;v->state.camera_z_base=g_camera_z_base_70d1c;
+    v->camera_x=g_camera_x_70ca0;v->state.camera_z=g_camera_z_70ca8;v->state.camera_z_base=g_camera_z_base_70d1c;
     v->state.center_x=g_camera_center_x_70cdc;v->state.center_y=g_camera_center_y_70ce0;v->state.focal=g_camera_focal_70ce4;
     v->state.mode=g_mode_table_value_70d00;v->state.width=g_element_width_70d14;v->state.group_count=g_group_count_70ece;
     memcpy(&v->state.hidden,context+0x40,4);

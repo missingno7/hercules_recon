@@ -105,8 +105,14 @@ tick what classic drew with what the scene admitted and modern drew: packets
 the host consumed, attributed to sprite notices, submissions, HUD and backdrop
 items; owner-list objects whose 31540 pass ran, by mode, with refusal reasons;
 sprite scopes and parts; modern quads and texture refusals per family; object
-replay unknown faces and byte_020 resyncs. Terrain, object and grid packets are
-not attributed per family (one prim pool); they are reported as a lump.
+replay unknown faces and byte_020 resyncs. Terrain packets are attributed
+exactly: only 2DF20 calls host slot100 (B6B0, the three NCLIP XYs) and
+slot119 (GT4 XY); a surviving face then calls slot117 or slot119, so the next
+117/119 packet after 100 is terrain (observer wrap, ENG1 only). The packet's
+XY bounding box against 320x240 splits in/out of view. An epoch's first tick
+runs two 2DA90 passes; only the last is counted. Object and grid packets
+remain a lump. With `HERCULES_SCENE_TERRAIN_FACES`, both sides also emit every
+terrain face's screen corners for per-face matching (lane terr1 tools).
 Semi-transparent polygons (command bit1, e.g. 0x2E/0x3E) are counted per owner
 against modern blended quads of the same family; unattributed sprite-class
 packets are keyed by the sprite scope (mode/kind/flags/drop reason) whose
@@ -126,3 +132,25 @@ The frozen per-run hashes and publication joins are in
 their capture hashes, rather than a later build receipt, identify those runs.
 Final level6/7 comparisons, sheets and limitations are listed in
 `work/sc1/sc1e_findings.md`.
+
+Lane terr1: mode0 terrain row selection. 2DA90 visits rows `transform[6]+n`
+(side0, n from 0) and `transform[6]-n` (side1, n from 1), where 2F840 sets
+`transform[6]=(camera_x-0x20)>>6`. It publishes 70E6C bounds as
+`camera_x/64 -+ n` (truncating, 2DE9B..2DECF), with n its final loop index.
+When `camera_x&63<32` the two centres differ by one row: the old section56
+`bounds[0]<=row<=bounds[1]` filter dropped the leftmost visited row and added
+one unvisited row on the right. Section56 now recovers the visited interval:
+n is the last visited row, except when the side ran to its end (`n==end`,
+`end=ends[side]+side`, ends 24 then the previous visited layer's `n+2`,
+2DE94), and a range break (2DD36) only names a row outside the layer. A
+`camera_x` inconsistent with transform[6] keeps the published bounds. The ENG1
+view (version 8) adds `camera_x` (70CA0). Retained-row windows still publish
+the native bounds. Matched against the observed 2DF20 packets this removes all
+classic-only in-view terrain faces in the seven measured runs (P9 3866 ticks:
+305 faces/6606 px to 0) and every per-tick terrain semi count difference (P9
+1224 ticks to 0; the band1 lump). Remaining in-view differences are faces
+whose projected thickness is about 2 px or less: classic NCLIP decides
+sidedness on rounded integer XY, modern on continuous geometry. Column and row
+projection stops (2E3B0/2E7A0 origin SX/SY tests) are screen bounds and are not
+replayed; modern also draws mode0 columns past them up to authored stops, which
+measured only outside the 4:3 view. See `work/terr1/README.md` in the lane.

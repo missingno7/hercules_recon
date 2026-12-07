@@ -90,6 +90,7 @@ int scene_live_view(SceneEngineView *view)
     if(!get_access)return 0;a=get_access();
     return a->version==SCENE_ENGINE_ACCESS_VERSION && a->size==sizeof(*a) && a->engine==3 && a->view_size==sizeof(*view) && a->read(view);
 }
+int scene_live_engine(void){return (int)engine;}
 int scene_live_eng1(SceneEng1View *view)
 {
     HMODULE m;SceneGetEng1View get;if(engine!=1)return 0;

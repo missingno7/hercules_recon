@@ -59,6 +59,7 @@ void scene_eng1_draw_parts(const SceneEng1View *,SceneActor *,uint32_t,SceneSpri
 void scene_observe_install(void *);
 void scene_observe_begin(void);
 void scene_observe_engine(void);
+int scene_live_engine(void); /* engine id bound at the current dispatch (1, 3 or 0) */
 void scene_observe_finish(SceneHostView *);
 void scene_observe_finish_eng1(SceneHostView *);
 #endif

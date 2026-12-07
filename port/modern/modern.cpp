@@ -143,7 +143,7 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   // PC D420 normalizes engine rows224..255 to raw row zero; neither it
   // nor E680 samples the PSX palette cache. Do not invent that dependency.
   // Actual host remap rows480..510 are the separate initialized LUT section.
-  if(!ready){material_refusals++;f.refused_draws++;if(b.family<modern::FAMILY_COUNT)f.family_refused[b.family]++;unsigned bit=bad/65536;
+  if(!ready){material_refusals++;f.refused_draws++;f.refused_first.push_back(b.first);if(b.family<modern::FAMILY_COUNT)f.family_refused[b.family]++;unsigned bit=bad/65536;
    // Probe diagnostic: one JSON line per refused draw, joined with the exact
    // section54 kind3 span that withheld permission (no permission is granted).
    static FILE *refusal_log=nullptr;static bool refusal_open=false;
@@ -276,6 +276,21 @@ extern "C" bool modern_draw(void){try{
    for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":[%u,%u]",i?",":"",modern::family_names[i],cached_frame->family_accepted[i],cached_frame->family_refused[i]);
    fputs("},\"blended\":{",out);
    for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":%u",i?",":"",modern::family_names[i],cached_frame->family_blended[i]);
+   // ENG1 terrain faces: native NCLIP side, in/out of the 320x240 view,
+   // material refusal; "cull" counts faces of natively near-rejected cells.
+   {const auto &tf=cached_frame->terrain_faces;std::vector<uint32_t> refused=cached_frame->refused_first;std::sort(refused.begin(),refused.end());
+    uint32_t n[9]{};static const char *const names[9]={"emitted","back","out","in","in_semi","refused_in","refused_in_semi","near_in","cull"};n[8]=cached_frame->terrain_native_culled;
+    for(auto &t:tf){bool ref=std::binary_search(refused.begin(),refused.end(),t.first),semi=t.flags&modern::TERRAIN_SEMI;n[0]++;
+     if(!(t.flags&modern::TERRAIN_FRONT)){n[1]++;continue;}if(!(t.flags&modern::TERRAIN_IN_VIEW)){n[2]++;continue;}
+     if(ref){n[5]++;n[6]+=semi;continue;}
+     n[3]++;n[4]+=semi;n[7]+=(t.flags&modern::TERRAIN_NEAR)!=0;}
+    fputs("},\"terrain\":{",out);for(int i=0;i<9;i++)fprintf(out,"%s\"%s\":%u",i?",":"",names[i],n[i]);
+    static const char *faces=getenv("HERCULES_SCENE_TERRAIN_FACES");
+    if(faces&&*faces){fputs(",\"faces\":[",out);int k=0;
+     for(auto &t:tf){
+      fprintf(out,"%s[%d,%d,%u,%u,%u,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f]",k++?",":"",t.row,t.column,t.layer,t.face,
+       t.flags|(std::binary_search(refused.begin(),refused.end(),t.first)?128:0),0,t.x[0],t.y[0],t.x[1],t.y[1],t.x[2],t.y[2],t.x[3],t.y[3]);}
+     fputs("]",out);}}
    fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;

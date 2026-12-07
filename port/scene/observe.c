@@ -283,11 +283,13 @@ static void __cdecl draw_area(void *p,const int16_t *rect)
         }
     }
 }
+static int terrain_pending; /* see terrain_xy */
 static void screen_observe(short *out);
 static void __cdecl screen(short *out)
 {uint64_t start;F(114,void(__cdecl *)(short *))(out);start=scene_time_now();screen_observe(out);scene_time_add(SCENE_TIME_NOTIFY,start);}
 static void screen_observe(short *out)
 {
+    terrain_pending=0;
     SceneEngineView v;const unsigned char *actor=(const unsigned char *)out-12;
     scene_notify_project(out);
     if(started && scene_live_view(&v)){
@@ -325,9 +327,18 @@ static uint32_t expected_parts(const SceneEngineView *v,const SceneActor *a)
     base=(const unsigned char *)r->references+4*(r->entry_count+1)+4;descriptor=read32(base+a->frame*4);
     return descriptor?base[descriptor>>8]:0;
 }
+/* Coverage only: ENG1 2DF20 loads each face's three screen XY through
+ * slot100 (B6B0) before NCLIP; a surviving face then calls slot117 (FT4 XY,
+ * title_0c820) or slot119 (GT4 XY, 2c790). Only 2DF20 calls slots 100/119
+ * from ENG1, so the next 117/119 after 100 is a terrain packet. */
+static void __cdecl terrain_xy(uint32_t a,uint32_t b,uint32_t c)
+{F(100,void(__cdecl *)(uint32_t,uint32_t,uint32_t))(a,b,c);terrain_pending=started&&scene_coverage_enabled()&&scene_live_engine()==1;}
+static void __cdecl packet_gt4(unsigned char *p)
+{F(119,void(__cdecl *)(unsigned char *))(p);if(terrain_pending){terrain_pending=0;scene_coverage_terrain(p);}}
 static void packet3_observe(unsigned char *p);
 static void __cdecl packet3(unsigned char *p)
-{uint64_t start;F(117,void(__cdecl *)(unsigned char *))(p);start=scene_time_now();packet3_observe(p);scene_time_add(SCENE_TIME_NOTIFY,start);}
+{uint64_t start;F(117,void(__cdecl *)(unsigned char *))(p);if(terrain_pending){terrain_pending=0;scene_coverage_terrain(p);}
+ start=scene_time_now();packet3_observe(p);scene_time_add(SCENE_TIME_NOTIFY,start);}
 static void packet3_observe(unsigned char *p)
 {
     SceneEngineView v;
@@ -430,7 +441,7 @@ void scene_observe_install(void *table)
 #define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
     WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
     WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
-    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);
+    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);
 #undef WRAP
     installed=1;
 }

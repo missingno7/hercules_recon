@@ -3,7 +3,7 @@
 #define HERCULES_SCENE_ENG1_VIEW_H
 #include "scene.h"
 #include "../../src/shared/resource_record.h"
-enum { SCENE_ENG1_ACCESS_VERSION=7 };
+enum { SCENE_ENG1_ACCESS_VERSION=8 };
 typedef struct SceneEng1View {
     uint32_t version, size;
     const unsigned char *root, *meshes, *uvs, *cell_info, *sections;
@@ -35,6 +35,9 @@ typedef struct SceneEng1View {
      * [limits[2],partner_limit); 05370 never scans them, but links one as the
      * +60 partner of an active-prefix owner with render flag 0x800000. */
     uint32_t partner_limit;
+    /* g_camera_x_70ca0. 2DA90 publishes row bounds as camera_x/64 +- n, while
+     * it visits rows transform[6]+-n with transform[6]=(camera_x-0x20)>>6. */
+    int32_t camera_x;
 } SceneEng1View;
 typedef int (__cdecl *SceneGetEng1View)(uint32_t, SceneEng1View *);
 typedef char scene_eng1_record_layout[sizeof(SceneEng1State)==76 && sizeof(SceneEng1Cell)==48?1:-1];

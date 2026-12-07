@@ -91,7 +91,12 @@ open requests in `work/campaign_r/rX/requests.md`.
 `scene_mesh.cpp` factors decoded tile/track coordinates into private world
 geometry (ENG3 20C50/20ED0/21390/21A10), reads already-built tracks, and retains
 engine-eligible layers/rows plus authored skip runs. It widens only its own
-column/frustum traversal. Object blocks/faces and resolved packed morph points
+column/frustum traversal. ENG1 terrain follows 2DA90's visited row interval
+(lane terr1, `port/scene/eng1e.md`) and its native per-cell near rejection:
+2E3B0 omits a straight cell whose WORD MAC Z is below 0xC0 (0x100 when turned
+or pitched) and 2E7A0 a cylinder whose quarter Z is below 0x40; this is not a
+screen bound, so it also applies in 16:9 (it did not fire in the measured
+routes). Origin projection stops are screen bounds and are not replayed. Object blocks/faces and resolved packed morph points
 come from the scene catalog/tick. Opaque geometry uses GPU projection,
 perspective-correct UVs, native sidedness and a D32 depth buffer. Sprite assemblies
 use premove poses, signed origins, live cache/CLUT, shade and the separate sprite
