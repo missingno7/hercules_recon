@@ -47,6 +47,70 @@ class RelocationTests(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<I", relocated, 0x2400)[0], 0x10001800)
         self.assertEqual(redirected, 1)
 
+class FakeUnicorn:
+    def __init__(self, mem, regs):
+        self.mem, self.regs = mem, regs
+
+    def reg_read(self, r):
+        return self.regs[r]
+
+    def reg_write(self, r, v):
+        self.regs[r] = v
+
+    def mem_read(self, a, n):
+        return bytes(self.mem.get(a + i, 0xAA) for i in range(n))
+
+    def mem_write(self, a, data):
+        for i, b in enumerate(data):
+            self.mem[a + i] = b
+
+
+class OutParameterTests(unittest.TestCase):
+    """A callee's out-parameter is replayed by its evidenced write extent, not by changed bytes."""
+
+    def replay(self, symbol, port_before, port_after):
+        # original frame: return address at ESP, argument at ESP+4 pointing at stale bytes 0xAA
+        ESP, OLD_ARG, PORT_ESP, PORT_ARG, ENTRY = 0x1000, 0x1100, 0x2000, 0x2100, 0x3000
+        stack_va, size = 0x2000, 0x200
+        pre = bytearray(size)
+        pre[PORT_ARG - stack_va:PORT_ARG - stack_va + 4] = port_before
+        changed = [dict(va=PORT_ARG + i, after=f"{port_after[i]:02x}") for i in range(4) if port_before[i] != port_after[i]]
+        port_stack = struct.pack("<II", 0x1234, PORT_ARG)
+        event = dict(symbol=symbol, registers=dict(esp=PORT_ESP, ecx=0), stack=port_stack.hex(),
+                     signature=dict(known=1, argc=1, arg_bytes=4, callconv=0, ret_tag=-1, ret_base=0, ret_len=0,
+                                    float_args=0, args=[[4, 0]]),
+                     writes=changed, after=dict(eax=0, edx=0, ecx=0, esp=PORT_ESP + 4))
+        rp = gd.Replay.__new__(gd.Replay)
+        region = dict(name="stack", va=stack_va, size=size, offset=0)
+        rp.s = type("S", (), {"region": lambda self_, va: region, "pre": bytes(pre)})()
+        rp.stack, rp.stack_low, rp.entry_esp, rp.X = region, 0x500, ENTRY, 0
+        rp.cursor, rp.events, rp.next_sig, rp.significant = 0, [event], 0, [0]
+        rp.port_data, rp.hdata, rp.warnings, rp.reads = [], dict(), [], gd.hashlib.sha256()
+        rp.stack_written, rp.orig_dirty, rp.unproven_out_write = set(), set(), False
+        rp.compare_state = lambda *a: None
+        rp.port_state_init()
+        rp.stack_written = set()
+        mem = {OLD_ARG + i: 0xAA for i in range(4)}
+        mem[ESP], mem[ESP + 4] = 0x77, 0
+        mem.update({ESP + 4 + i: b for i, b in enumerate(struct.pack("<I", OLD_ARG))})
+        mem.update({ESP + i: b for i, b in enumerate(struct.pack("<I", 0x4000))})
+        regs = {k: 0 for k in gd.dfl.REGISTERS.values()}
+        regs[gd.dfl.REGISTERS["esp"]] = ESP
+        rp.uc = FakeUnicorn(mem, regs)
+        rp.stub(0, event, 0)
+        return bytes(mem[OLD_ARG + i] for i in range(4)), rp
+
+    def test_unchanged_zero_byte_of_evidenced_dword_is_replayed(self):
+        # the port's dword was 0x00000028 -> 0x00000028 + change in low bytes only; byte 3 stays 0
+        out, rp = self.replay("title_0c800", bytes([1, 0, 0, 0]), bytes([0x28, 0, 0, 0]))
+        self.assertEqual(out, bytes([0x28, 0, 0, 0]))
+        self.assertFalse(rp.unproven_out_write)
+
+    def test_unevidenced_callee_keeps_changed_bytes_and_is_flagged(self):
+        out, rp = self.replay("some_other_callee", bytes([1, 0, 0, 0]), bytes([0x28, 0, 0, 0]))
+        self.assertEqual(out, bytes([0x28, 0xAA, 0xAA, 0xAA]))
+        self.assertTrue(rp.unproven_out_write)
+
 
 if __name__ == "__main__":
     unittest.main()

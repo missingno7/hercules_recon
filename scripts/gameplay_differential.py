@@ -75,7 +75,21 @@ LIMITS = [
     "Inlining: a callee the port inlined is executed from original instructions (listed as descended); a call the port "
     "makes to a port-only helper (CRT, guards) is transparent and its writes count as body writes.",
     "Uninitialised stack reads by the original body read port residue; they are listed as warnings.",
+    "Callee write extents: the capture records only the bytes a port callee CHANGED. Stack out-parameters of callees listed in "
+    "FULL_OUT_PARAMS (width shown from port and original code) are replayed over their full width; any other callee's stack "
+    "out-parameter is replayed by changed bytes, and a later DIVERGENT in that case is reported UNSUPPORTED "
+    "(divergence_after_unproven_out_param_extent) because unchanged-but-written bytes cannot be ruled out.",
 ]
+
+
+# Callees whose stack out-parameter is written in FULL regardless of the previous value.
+# The capture only records bytes the port callee CHANGED, so an unchanged byte inside a written
+# out-parameter (e.g. a zero high byte) would otherwise be left as stale original-frame residue.
+# symbol -> {argument index: bytes written}; widths are evidence, not a width heuristic:
+#   title_0c800 = host interface slot 19 (g_engine_interface.opaque_174[19], +0x1c0):
+#   port host_0b4a0 does `*out = g_host_gte.mac0` (long, src/pc/host_gte_0b2f0.c) and the original
+#   HERCULES.EXE 0xb4a0 is `mov eax,[esp+4]; mov ecx,[0xa8e758]; mov [eax],ecx; ret` (one dword store).
+FULL_OUT_PARAMS = {"title_0c800": {0: 4}}
 
 
 def sha256(data: bytes) -> str:
@@ -420,6 +434,7 @@ class Replay:
         self.size = row["size"]
         self.events = m["callees"]
         self.warnings = []
+        self.unproven_out_write = False
         self.descended = []
         self.port_only_writes = []
         self.compared_pages = 0
@@ -761,6 +776,12 @@ class Replay:
         arg_lo, arg_hi = port_esp + 4, port_esp + 4 + sig["arg_bytes"]
         pointer_pairs.sort(reverse=True)
         applied = []
+        full = FULL_OUT_PARAMS.get(undecorate(event.get("symbol") or ""), {})
+        known_ranges = []
+        for arg, width in full.items():
+            pp, oo = u32(port_stack, 4 + 4 * arg), u32(bytes(uc.mem_read(esp + 4 + 4 * arg, 4)))
+            if self.stack_low <= pp < self.entry_esp and self.stack_low <= oo < self.entry_esp:
+                known_ranges.append((pp, oo, width))
         for w in event.get("writes", []):
             va, data = w["va"], bytes.fromhex(w["after"])
             for k, byte in enumerate(data):
@@ -771,6 +792,8 @@ class Replay:
                     pair = next(((p, o) for p, o, n in pointer_pairs if p <= a < p + n), None)
                     if pair is None:
                         continue
+                    if not any(pp <= a < pp + wd for pp, _, wd in known_ranges):
+                        self.unproven_out_write = True   # extent of this callee's out-parameter is not evidenced
                     a = pair[1] + a - pair[0]
                     self.stack_written.add(a)
                 region = self.s.region(a)
@@ -781,6 +804,16 @@ class Replay:
         for a in applied:
             self.orig_dirty.add(a & -PAGE)
         self.apply_port_writes(event.get("writes", []))
+        # full-width replay of evidenced out-parameters: bytes the port callee left unchanged are
+        # still written by the callee, so take the port's post-call bytes for the whole extent
+        for pp, oo, width in known_ranges:
+            for k in range(width):
+                r = self.s.region(pp + k)
+                byte = self.port_state[r["offset"] + pp + k - r["va"]]
+                uc.mem_write(oo + k, bytes([byte]))
+                self.stack_written.add(oo + k)
+                applied.append(oo + k)
+                self.orig_dirty.add((oo + k) & -PAGE)
         self.cursor = index + 1
         self.reads.update(json.dumps([event.get("symbol"), event["after"]["eax"], event["after"]["edx"],
                                       event.get("writes", [])], sort_keys=True).encode())
@@ -857,6 +890,18 @@ def spread(plan: str, count: int) -> str:
     return ",".join(ticks[i] for i in picks)
 
 
+def arg0_byte(sample, offset):
+    """Byte at [first stack argument + offset] at entry (e.g. a mode field of an object argument), or None."""
+    esp = sample.meta["entry"]["registers"]["esp"]
+    def read(va, n):
+        for r in sample.regions:
+            if r["va"] <= va and va + n <= r["va"] + r["size"]:
+                return sample.pre[r["offset"] + va - r["va"]:][:n]
+    arg = read(esp + 4, 4)
+    value = read(u32(arg) + offset, 1) if arg else None
+    return value[0] if value else None
+
+
 def replay_sample(sample, row, original, identity, host_map):
     if sample.status != "returned":
         return dict(verdict="CAPTURE_ABORTED", reason=sample.status), None
@@ -866,7 +911,13 @@ def replay_sample(sample, row, original, identity, host_map):
         rp.run()
         result["verdict"] = "EQUAL"
     except Divergence as d:
-        result.update(verdict="DIVERGENT", divergence=d.details)
+        if rp.unproven_out_write:
+            # an earlier callee stack out-parameter was replayed by changed bytes only: the original
+            # frame may hold stale bytes the callee really overwrote, so this is not a proven divergence
+            result.update(verdict="UNSUPPORTED", reason=dict(kind="divergence_after_unproven_out_param_extent",
+                                                             divergence=d.details))
+        else:
+            result.update(verdict="DIVERGENT", divergence=d.details)
     except Unsupported as u:
         result.update(verdict="UNSUPPORTED", reason=u.details)
     if rp.warnings:
@@ -905,7 +956,8 @@ def run_function(args):
     cases, captures, seen = [], [], {}
     started = time.monotonic()
     eng1_routes = [r for r in args.routes if route_engine(r) == "eng1"]
-    per_route = max(1, -(-args.samples // max(1, len(eng1_routes) * len(args.tapes))))
+    # raw samples of one route x tape are replayed and deleted before the next capture: bound that peak
+    per_route = min(64, max(1, -(-args.samples // max(1, len(eng1_routes) * len(args.tapes)))))
     for route in args.routes:
         if route_engine(route) != "eng1":
             continue
@@ -915,7 +967,7 @@ def run_function(args):
                 for p in out.glob("s*.*"):
                     p.unlink()
             summary = capture(build, target, route, tape, args.ticks, out, spread(args.tick_plan, -(-per_route // args.per_tick)),
-                              args.per_tick, per_route)
+                              args.per_tick, per_route, args.stride)
             if summary.get("samples", 0) == 0 and args.fallback:
                 summary = capture(build, target, route, tape, args.ticks, out, "0,1,+", 1, per_route)
                 summary["fallback"] = True
@@ -925,9 +977,13 @@ def run_function(args):
                 result, signature = replay_sample(sample, row, original, identity, host_map)
                 case = dict(route=route, tape=tape, sample=prefix.stem, tick=sample.meta["tick"],
                             tick_call=sample.meta["tick_call"], **result)
+                if args.arg0_byte is not None:
+                    case["arg0_byte"] = arg0_byte(sample, args.arg0_byte)
                 if signature in seen:
                     case = dict(route=route, tape=tape, sample=prefix.stem, tick=sample.meta["tick"],
                                 verdict=result["verdict"], duplicate_of=seen[signature])
+                    if args.arg0_byte is not None:
+                        case["arg0_byte"] = arg0_byte(sample, args.arg0_byte)
                 elif signature:
                     seen[signature] = f"{route}/{tape}/{prefix.stem}"
                     case["input_signature"] = signature[:16]
@@ -995,9 +1051,12 @@ def main():
     r.add_argument("--ticks", type=int, default=3000)
     r.add_argument("--tick-plan", default="0,1,2,5,20,60,150,300,600,1000,1500,2000,2500,2950")
     r.add_argument("--per-tick", type=int, default=1)
+    r.add_argument("--stride", type=int, default=1, help="sample every Kth call within a tick (reach later objects of a tick)")
     r.add_argument("--samples", type=int, default=16, help="cap on captured calls per function (split over routes x tapes)")
     r.add_argument("--fallback", action=argparse.BooleanOptionalAction, default=True,
                    help="if no planned tick calls the function, arm every tick from the start")
+    r.add_argument("--arg0-byte", type=lambda v: int(v, 0), default=None,
+                   help="record the byte at [argument 0 + OFFSET] per case (e.g. 0x23 = ENG1 object mode)")
     r.add_argument("--max-cases", type=int, default=64)
     r.add_argument("--max-receipt-bytes", type=int, default=400_000)
     r.add_argument("--keep-raw", action="store_true")
@@ -1005,7 +1064,7 @@ def main():
     args = parser.parse_args()
     if args.command == "frequency":
         return frequency(args)
-    args.samples = max(1, min(args.samples, 64))
+    args.samples = max(1, min(args.samples, 1024))
     return run_function(args)
 
 
