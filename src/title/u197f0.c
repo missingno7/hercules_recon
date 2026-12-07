@@ -75,10 +75,6 @@ static TitleObject *g_2b0e8;
 static TitleObject *g_2b110;
 static TitleObject *g_2b118[7];
 extern TitleObject *g_29e08;
-static struct DigitSprite *g_2b120;
-static struct DigitSprite *g_2b124;
-static struct DigitSprite *g_2b128;
-static struct DigitSprite *g_2b12c;
 static TitleObject *g_2b060;
 static TitleObject *g_2b238;
 static TitleObject *g_2b134;
@@ -105,8 +101,6 @@ static TitleObject *g_2adc0;
 static int g_2b100;
 static TitleObject *g_2b104[2];
 static TitleObject *g_2b058[2];
-static TitleObject *g_2b108;
-static TitleObject *g_2b05c;
 static int g_2af68;
 static int g_2aff4;
 static TitleObject *g_2afd0;
@@ -120,9 +114,6 @@ static int g_2b158[8];
 static int g_2b320;
 static TitleObject *g_2b31c;
 static int g_2afcc;
-static int g_2affc;
-static int g_2b000;
-static int g_2b004;
 
 static int g_2b010;
 static int g_2b358;
@@ -615,7 +606,8 @@ void title_1a3a0(void)
                 title_0c4d0(0x1f);
             }
         }
-        set_decimal_digits(g_2b120, g_2b124, g_2b128, g_2b12c, g_2afdc);
+        set_decimal_digits((struct DigitSprite *)g_2b118[2], (struct DigitSprite *)g_2b118[3],
+                           (struct DigitSprite *)g_2b118[4], (struct DigitSprite *)g_2b118[5], g_2afdc);
         break;
     case 2:
         break;
@@ -1285,25 +1277,25 @@ void title_1bab0(void)
         g_2b058[0]->unknown_054 |= value;
         g_2b058[0]->unknown_000 = 0x20000;
         g_2b058[0]->unknown_004 = 0x20000;
-        g_2b108 = title_17ad0(0, 0, 0, 0x2012, 0);
-        g_2b108->unknown_023 = value;
-        g_2b108->unknown_03e = 0x14;
-        g_2b108->unknown_04a = 0x80;
-        g_2b05c = title_17ad0(0, 0, 0, 0x2012, 0);
-        g_2b05c->unknown_023 = value;
-        g_2b05c->unknown_03e = 0x1e;
-        g_2b05c->unknown_04a = 0xff;
-        g_2b05c->unknown_054 |= value;
-        g_2b05c->unknown_000 = 0x20000;
-        g_2b05c->unknown_004 = 0x20000;
-        g_2b108->unknown_034 = 0x59;
-        g_2b05c->unknown_034 = 0x59;
+        g_2b104[1] = title_17ad0(0, 0, 0, 0x2012, 0);
+        g_2b104[1]->unknown_023 = value;
+        g_2b104[1]->unknown_03e = 0x14;
+        g_2b104[1]->unknown_04a = 0x80;
+        g_2b058[1] = title_17ad0(0, 0, 0, 0x2012, 0);
+        g_2b058[1]->unknown_023 = value;
+        g_2b058[1]->unknown_03e = 0x1e;
+        g_2b058[1]->unknown_04a = 0xff;
+        g_2b058[1]->unknown_054 |= value;
+        g_2b058[1]->unknown_000 = 0x20000;
+        g_2b058[1]->unknown_004 = 0x20000;
+        g_2b104[1]->unknown_034 = 0x59;
+        g_2b058[1]->unknown_034 = 0x59;
         g_2b100 = 1;
     }
     g_2b104[0]->unknown_04a = (unsigned short)g_2afe4;
     g_2b058[0]->unknown_04a = (unsigned short)(g_2afe4 * 2);
-    g_2b108->unknown_04a = (unsigned short)g_2afe4;
-    g_2b05c->unknown_04a = (unsigned short)(g_2afe4 * 2);
+    g_2b104[1]->unknown_04a = (unsigned short)g_2afe4;
+    g_2b058[1]->unknown_04a = (unsigned short)(g_2afe4 * 2);
 }
 
 void title_1bc60(void)
@@ -1334,23 +1326,23 @@ void title_1bcf0(void)
         }
         g_2aff8[0] = 2;
     }
-    if (g_2b178 > 0xa && g_2affc == 1) {
+    if (g_2b178 > 0xa && g_2aff8[1] == 1) {
         if (g_2b0ec == 0) {
             title_054f0(0x318, 0);
         }
-        g_2affc = 2;
+        g_2aff8[1] = 2;
     }
-    if (g_2b178 > 0x14 && g_2b000 == 1) {
+    if (g_2b178 > 0x14 && g_2aff8[2] == 1) {
         if (g_2b0ec == 0) {
             title_054f0(0x318, 0);
         }
-        g_2b000 = 2;
+        g_2aff8[2] = 2;
     }
-    if (g_2b178 > 0x1e && g_2b004 == 1) {
+    if (g_2b178 > 0x1e && g_2aff8[3] == 1) {
         if (g_2b0ec == 0) {
             title_054f0(0x318, 0);
         }
-        g_2b004 = 2;
+        g_2aff8[3] = 2;
     }
 }
 
@@ -1877,8 +1869,8 @@ void title_1c500(TitleProc *self)
         title_19870(0x23f);
         title_1ac90();
         title_1bab0();
-        g_2b108->unknown_034 = 0x59;
-        g_2b05c->unknown_034 = 0x59;
+        g_2b104[1]->unknown_034 = 0x59;
+        g_2b058[1]->unknown_034 = 0x59;
         if ((g_2b1d0 == 1 || g_2b1d0 == 2 || g_2b1d0 == 3) && (buttons & 8)) {
             g_2b0ec = 0;
             for (k = 0; k < 4; k++) {
