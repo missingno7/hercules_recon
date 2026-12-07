@@ -71,6 +71,16 @@ def write_coff(path, functions, externals, labels=()):
     return path
 
 
+def write_common(path, name, size):
+    """One COFF object holding a single exact-size COMMON definition (a loader-zero owner as VC5 emits it)."""
+    field = name.encode().ljust(8, b'\0') if len(name) <= 8 else struct.pack('<II', 0, 4)
+    strings = b'' if len(name) <= 8 else name.encode() + b'\0'
+    table = struct.pack('<8sIhHBB', field, size, 0, 0, 2, 0)
+    Path(path).write_bytes(struct.pack('<HHIIIHH', 0x14c, 0, 0, 20, 1, 0, 0) + table +
+                           struct.pack('<I', 4 + len(strings)) + strings)
+    return path
+
+
 def function_record(rva, offsets, evidence='recovery.json#functions[m.callee]'):
     return dict(kind='function', rva=rva, size=16, evidence=[evidence],
                 references=[dict(offset=o, type=20, addend=0) for o in offsets])
@@ -710,6 +720,9 @@ class OwnerFixture:
         self.write('src/pipe.c', self.PIPE_BEFORE)
         self.write('work/cand/pipe.c', self.PIPE_AFTER)
         self.objects = {}
+        # Owner objects by owner-source hash; any other owner source compiles to the same exact COMMON.
+        self.owner_objects = {}
+        self.owner_default = write_common(root / 'objects/pipe_owner.obj', '_pipe', 0x40)
         for name in ('p1', 'p2', 'p3', 'p4'):
             source = ('int %s(void) { return g_pipe.w[4]; }\n' % name).encode()
             self.write('src/%s.c' % name, source)
@@ -769,11 +782,17 @@ class OwnerFixture:
             if (binding_rename.reference_digest(binding) != row['proof']['bindings_sha256'] or
                     binding_rename.reference_digest(evidence) != row['proof']['reference_evidence_sha256']):
                 raise ValueError('Accepted reference bindings changed: ' + row['id'])
+            storage = {}
             for name, record in binding['symbols'].items():
                 if 'owner' in record:  # match.verify_rows: the owner context is compiled from the current file
                     owner = record['owner']['source']
                     if evidence['files'].get(owner) != sha((self.root / owner).read_bytes()):
                         raise ValueError('Loader-zero owner source/include context must be independently pinned: ' + name)
+                    # match.verify_rows' storage_objects receipt: the owner object and its literal include closure.
+                    owner_object = self.owner_objects.get(sha((self.root / owner).read_bytes()), self.owner_default)
+                    closure = match.compile_inputs(self.root / owner, record['owner']['flags'], match.DEFAULT_TOOLCHAIN)
+                    storage[name] = dict(object=str(owner_object), object_sha256=sha(owner_object.read_bytes()),
+                                         command=['cl'], compile_inputs={str(p): h for p, h in closure.items()})
             exact = set(binding['symbols']) == {r['symbol'] for r in section['relocations']}
             for rel in section['relocations']:
                 record = binding['symbols'].get(rel['symbol'], {})
@@ -787,6 +806,8 @@ class OwnerFixture:
                                 bindings_sha256=binding_rename.reference_digest(binding),
                                 bindings_path=row['proof']['bindings_path'],
                                 reference_evidence_sha256=binding_rename.reference_digest(evidence)))
+            if storage:
+                results[-1]['storage_objects'] = storage
         return results, dict(compiler_calls=0, rows=len(rows))
 
     def review(self, **changes):
@@ -1462,6 +1483,281 @@ class HeaderRevisionApplyTests(unittest.TestCase):
         self.assertEqual((self.root / 'recovery.json').read_bytes(), before)
         self.assertEqual((self.root / 'src/pipe.h').read_bytes(), HeaderFixture.HEADER_BEFORE)
 
+
+class ContextFixture(OwnerFixture):
+    """OwnerFixture whose owner unit src/pipe.c gains a reviewed include (the own6 data-owner shape).
+
+    The candidate adds #include "view.h", which includes view_record.h: both headers are new to the owner's
+    literal include closure, and the owner still compiles to the same exact COMMON. m.p1..m.p3 use the owner;
+    m.p4 shares a manifest pinning the owner unit but does not use it.
+    """
+
+    PIPE_BEFORE = b'#include "mid.h"\nENG1Pipe g_pipe;\n'
+    PIPE_AFTER = b'#include "view.h"\n#include "mid.h"\nENG1Pipe g_pipe;\n'
+    MID = b'typedef struct { unsigned long w[16]; } ENG1Pipe;\n'
+    VIEW = b'#include "view_record.h"\ntypedef struct PipeView PipeView;\n'
+    VIEW_RECORD = b'struct PipeRecord { unsigned long w; };\n'
+
+    def __init__(self, root):
+        super().__init__(root)
+        self.write('src/mid.h', self.MID)
+        self.write('src/view.h', self.VIEW)
+        self.write('src/view_record.h', self.VIEW_RECORD)
+        for document in (self.doc_a, self.doc_b):
+            document['evidence_files']['src/mid.h'] = sha(self.MID)
+        self.write_json('evidence/pipe_a.json', self.doc_a)
+        self.write_json('evidence/pipe_b.json', self.doc_b)
+        HeaderFixture.rebuild_state(self)
+
+    def additions(self, names=('src/view.h', 'src/view_record.h')):
+        return {name: sha((self.root / name).read_bytes()) for name in names}
+
+    def verify(self, rows, **kw):
+        """match.verify_rows' loader-zero rule: the whole owner include closure must be pinned at its live bytes."""
+        for row in rows:
+            binding, evidence, _ = match.reference_inputs(row['proof']['bindings_path'], row)
+            for name, record in binding['symbols'].items():
+                if 'owner' in record:
+                    closure = match.compile_inputs(self.root / record['owner']['source'], record['owner']['flags'],
+                                                   match.DEFAULT_TOOLCHAIN)
+                    for path, digest in closure.items():
+                        if evidence['files'].get(path.relative_to(self.root).as_posix()) != digest:
+                            raise ValueError('Loader-zero owner source/include context must be independently pinned: ' + name)
+        return super().verify(rows, **kw)
+
+    def review(self, additions='default', after=None, **changes):
+        item = super().review(**changes)
+        review = json.loads((self.root / item['path']).read_bytes())
+        revision = review['owner_revisions']['src/pipe.c']
+        revision['after'] = sha(after or self.PIPE_AFTER)
+        if additions is not None:
+            revision['context_additions'] = self.additions() if additions == 'default' else additions
+        self.write_json(item['path'], review)
+        return dict(path=item['path'], sha256=sha((self.root / item['path']).read_bytes()))
+
+    def plan(self, review, additions='default', after=None):
+        plan = super().plan(review)
+        after = after or self.PIPE_AFTER
+        self.write('work/cand/pipe.c', after)
+        plan['sources']['src/pipe.c']['candidate_sha256'] = sha(after)
+        declared = self.additions() if additions == 'default' else additions
+        if declared:
+            plan['sources']['src/pipe.c']['context_additions'] = {
+                str((self.root / name).resolve()): digest for name, digest in declared.items()}
+        return plan
+
+
+class ContextAdditionDeriveTests(unittest.TestCase):
+    """Owner revisions with reviewed include-context additions: derivation and the exact undo."""
+
+    HASHES = {'src/pipe.c': (sha(ContextFixture.PIPE_BEFORE), sha(ContextFixture.PIPE_AFTER))}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        self.fx = ContextFixture(self.root)
+        self.scope = patch.object(binding_rename, 'ROOT', self.root)
+        self.scope.start()
+
+    def tearDown(self):
+        self.scope.stop()
+        self.tmp.cleanup()
+
+    def derive(self, mutate=None, declared='default'):
+        item = self.fx.review()
+        review = json.loads((self.root / item['path']).read_bytes())
+        if mutate:
+            mutate(review)
+        declared = {'src/pipe.c': self.fx.additions()} if declared == 'default' else declared
+        return binding_rename.derive(self.fx.state, review, binding_rename.parent_documents(review), item['path'],
+                                     'c' * 64, {'src/pipe.c'}, self.HASHES, declared)
+
+    def refuses(self, pattern, mutate=None, **kw):
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.derive(mutate, **kw)
+
+    def test_additions_are_pinned_in_the_descendants_and_undo_exactly(self):
+        plan = self.derive()
+        additions = self.fx.additions()
+        before, after = self.HASHES['src/pipe.c']
+        self.assertEqual(plan.owner_revisions(), {'src/pipe.c': dict(
+            before=before, after=after, rows=['m.p1', 'm.p2', 'm.p3'], context_additions=additions)})
+        for path, parent in (('evidence/pipe_a.json', self.fx.doc_a), ('evidence/pipe_b.json', self.fx.doc_b)):
+            document = plan.manifests[path][1]
+            self.assertEqual(plan.context_pins[path], additions)
+            for name, digest in additions.items():
+                self.assertEqual(document['evidence_files'][name], digest)
+            restored = copy.deepcopy(document)
+            restored['evidence_files']['src/pipe.c'] = before
+            for name in (path, 'evidence/pipe_review.json', *additions):
+                del restored['evidence_files'][name]
+            del restored['binding_rename_review']
+            self.assertEqual(restored, parent)
+
+    def test_the_undo_check_refuses_a_changed_or_unreviewed_pin(self):
+        plan = self.derive()
+        path = 'evidence/pipe_a.json'
+        documents = binding_rename.parent_documents(dict(bindings={'x': dict(bindings_path=path)}))
+        pins = plan.owner_pins[path]
+        check = lambda: binding_rename._check_owner_undo(plan, documents, path, pins, 'evidence/pipe_review.json')
+        check()
+        document = plan.manifests[path][1]
+        tampers = {
+            'an addition with another hash': lambda: document['evidence_files'].update({'src/view.h': '0' * 64}),
+            'an addition dropped': lambda: document['evidence_files'].pop('src/view_record.h'),
+            'an unreviewed header pin': lambda: document['evidence_files'].update({'src/other.h': '0' * 64}),
+        }
+        for label, tamper in tampers.items():
+            with self.subTest(label):
+                saved = copy.deepcopy(document)
+                tamper()
+                with self.assertRaises(ValueError):
+                    check()
+                document.clear()
+                document.update(saved)
+        check()
+
+    def test_refusals(self):
+        revision = lambda r: r['owner_revisions']['src/pipe.c']
+        additions = lambda r: revision(r)['context_additions']
+        self.fx.write('src/p1.h', b'int p1h;\n')
+        stale = {'src/view.h': sha(b'an older view'), 'src/view_record.h': self.fx.additions()['src/view_record.h']}
+        cases = [
+            ('stale header bytes', 'Stale owner context addition',
+             lambda r: revision(r).update(context_additions=stale), {'src/pipe.c': stale}),
+            ('the plan declares none', 'disagree with the re-pin plan', None, {}),
+            ('the plan declares other headers', 'disagree with the re-pin plan', None,
+             {'src/pipe.c': self.fx.additions(('src/view.h',))}),
+            ('the review omits what the plan declares', 'disagree with the re-pin plan',
+             lambda r: revision(r).pop('context_additions'), 'default'),
+            ('a C unit', 'canonical src/ headers', lambda r: additions(r).update({'src/p1.c': sha(self.fx.source('p1'))}),
+             'default'),
+            ('outside src', 'canonical src', lambda r: additions(r).update({'recovery.json': '0' * 64}), 'default'),
+            ('a missing header', 'canonical src', lambda r: additions(r).update({'src/none.h': '0' * 64}), 'default'),
+            ('a non-canonical spelling', 'canonical src', lambda r: additions(r).update({'src/../src/p1.h': '0' * 64}),
+             'default'),
+            ('empty', 'Invalid owner context additions', lambda r: revision(r).update(context_additions={}), 'default'),
+            ('not a hash', 'Invalid owner context addition hash', lambda r: additions(r).update({'src/p1.h': 'xyz'}),
+             'default'),
+        ]
+        for label, pattern, mutate, declared in cases:
+            with self.subTest(label):
+                self.refuses(pattern, mutate, declared=declared)
+
+    def test_a_parent_pin_of_the_header_must_already_be_the_reviewed_bytes(self):
+        self.fx.doc_b['evidence_files']['src/view.h'] = sha(b'an older view')
+        self.fx.write_json('evidence/pipe_b.json', self.fx.doc_b)
+        HeaderFixture.rebuild_state(self.fx)
+        digest = sha((self.root / 'evidence/pipe_b.json').read_bytes())
+        mutate = lambda r: r['owner_revisions']['src/pipe.c']['rows']['m.p3'].update(bindings_sha256=digest)
+        self.refuses('already pinned with another identity', mutate)
+        self.fx.doc_b['evidence_files']['src/view.h'] = sha(ContextFixture.VIEW)  # the same bytes: kept, not re-added
+        self.fx.write_json('evidence/pipe_b.json', self.fx.doc_b)
+        HeaderFixture.rebuild_state(self.fx)
+        digest = sha((self.root / 'evidence/pipe_b.json').read_bytes())
+        plan = self.derive(mutate)
+        self.assertEqual(plan.context_pins['evidence/pipe_b.json'], self.fx.additions(('src/view_record.h',)))
+
+
+class ContextAdditionApplyTests(unittest.TestCase):
+    """repin.apply() of an owner revision with reviewed context additions, and its negative controls."""
+
+    def setUp(self):
+        base = Path(__file__).resolve().parents[1] / 'work'
+        base.mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=base)
+        self.root = Path(self.tmp.name).resolve()
+        self.fx = ContextFixture(self.root)
+        (self.root / 'recovery.json').write_text(json.dumps(self.fx.state, indent=2) + '\n')
+        import promote
+        self.patches = [patch.object(repin, 'ROOT', self.root), patch.object(binding_rename, 'ROOT', self.root),
+                        patch.object(match, 'ROOT', self.root), patch.object(promote, 'lock', no_lock),
+                        patch.object(promote, 'JOURNAL', self.root / 'work/promotion-journal.json'),
+                        patch.object(promote, 'assert_verified_inputs', lambda *a, **k: None),
+                        patch.object(repin, 'frozen_before', lambda *a, **k: None),
+                        patch.object(match, 'verify_rows', self.fx.verify)]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.patches):
+            p.stop()
+        self.tmp.cleanup()
+
+    run_apply = OwnerRevisionApplyTests.run_apply
+
+    def assert_nothing_written(self, before):
+        self.assertEqual((self.root / 'recovery.json').read_bytes(), before)
+        self.assertEqual((self.root / 'src/pipe.c').read_bytes(), ContextFixture.PIPE_BEFORE)
+        self.assertEqual(list((self.root / 'evidence').glob('rename_*.json')), [])
+
+    def refused(self, pattern, plan, after_gate=None):
+        before = (self.root / 'recovery.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.run_apply(plan, after_gate)
+        self.assert_nothing_written(before)
+
+    def test_reviewed_context_additions_reissue_the_users_and_preserve_the_old_bytes(self):
+        receipt = self.run_apply(self.fx.plan(self.fx.review()))
+        rows = {r['id']: r for r in json.loads((self.root / 'recovery.json').read_bytes())['functions']}
+        additions = self.fx.additions()
+        self.assertEqual((self.root / 'src/pipe.c').read_bytes(), ContextFixture.PIPE_AFTER)
+        for row_id in ('m.p1', 'm.p2', 'm.p3'):
+            proof = rows[row_id]['proof']
+            manifest = json.loads((self.root / proof['bindings_path']).read_bytes())
+            self.assertTrue(proof['bindings_path'].startswith('evidence/rename_'))
+            self.assertEqual(manifest['evidence_files']['src/pipe.c'], sha(ContextFixture.PIPE_AFTER))
+            self.assertEqual({k: manifest['evidence_files'][k] for k in additions}, additions)
+            self.assertNotIn('src/pipe.c', proof.get('reference_snapshots', {}))
+        # The old owner bytes stay readable at their content address for the unreviewed non-user.
+        snapshot = 'evidence/repin_snapshots/%s.txt' % sha(ContextFixture.PIPE_BEFORE)
+        self.assertEqual((self.root / snapshot).read_bytes(), ContextFixture.PIPE_BEFORE)
+        self.assertEqual(rows['m.p4']['proof']['reference_snapshots']['src/pipe.c'], snapshot)
+        self.assertEqual(rows['m.p4']['proof']['bindings_path'], 'evidence/pipe_a.json')
+        self.assertEqual(receipt['binding_renames']['owner_revisions']['src/pipe.c']['context_additions'], additions)
+        self.assertEqual(receipt['owner_context_changes'], [
+            dict(id=row_id, name='_pipe', symbol='_pipe', added=sorted(additions)) for row_id in ('m.p1', 'm.p2', 'm.p3')])
+        self.assertEqual(len(receipt['preserved']), 4)
+
+    def test_without_the_reviewed_additions_the_owner_context_gate_refuses(self):
+        self.refused('independently pinned', self.fx.plan(self.fx.review(additions=None), additions={}))
+
+    def test_an_undeclared_transitive_header_is_refused(self):
+        partial = self.fx.additions(('src/view.h',))
+        self.refused('independently pinned', self.fx.plan(self.fx.review(additions=partial), additions=partial))
+
+    def test_a_declared_header_the_owner_does_not_include_is_refused(self):
+        after = b'#include "view_record.h"\n#include "mid.h"\nENG1Pipe g_pipe;\n'
+        self.refused('owner context changed beyond the reviewed revision: m.p1',
+                     self.fx.plan(self.fx.review(after=after), after=after))
+
+    def test_a_stale_context_addition_is_refused_before_anything_is_written(self):
+        plan = self.fx.plan(self.fx.review())
+        self.fx.write('src/view.h', ContextFixture.VIEW + b'struct Late;\n')
+        self.refused('Context addition hash mismatch|Stale owner context addition', plan)
+
+    def test_a_context_addition_changed_during_verification_is_refused(self):
+        real = self.fx.verify
+
+        def late_edit(rows, **kw):
+            self.fx.write('src/view_record.h', ContextFixture.VIEW_RECORD + b'struct Late;\n')
+            return real(rows, **kw)
+        self.refused('Independent reference evidence changed|independently pinned', self.fx.plan(self.fx.review()),
+                     after_gate=late_edit)
+
+    def test_a_changed_owner_identity_is_refused(self):
+        self.fx.owner_objects[sha(ContextFixture.PIPE_AFTER)] = write_common(self.root / 'objects/wide.obj', '_pipe', 0x80)
+        self.refused('owner identity m.p1', self.fx.plan(self.fx.review()))
+
+    def test_an_unpreserved_historical_owner_pin_is_refused(self):
+        older = sha(b'an older owner')
+        self.fx.write_json('evidence/older_pin.json', dict(schema=1, evidence_files={'src/pipe.c': older}, functions={}))
+        self.refused('no preserved snapshot', self.fx.plan(self.fx.review()))
+        # Positive control: the same historical pin with its preserved bytes passes.
+        self.fx.write('evidence/repin_snapshots/%s.txt' % older, b'an older owner')
+        receipt = self.run_apply(self.fx.plan(self.fx.review()))
+        self.assertIn(dict(document='evidence/older_pin.json', path='src/pipe.c', sha256=older),
+                      [{k: pin[k] for k in ('document', 'path', 'sha256')} for pin in receipt['pins']])
 
 
 class DualFixture(OwnerFixture):

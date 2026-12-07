@@ -3,6 +3,7 @@
  * Non-null relocated cells use external target-RVA symbols; no fixed preferred
  * base addresses or fabricated pointee storage are emitted.
  */
+#include "configuration_control_cells.h"
 #include "data_layouts.h"
 #include "../shared/frame_configuration_row.h"
 

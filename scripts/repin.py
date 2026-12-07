@@ -172,7 +172,13 @@ def expected_after(result, added, after_object):
     return expected
 
 
-def binding_renames(state, plan, changed):
+def addition_keys(additions):
+    """Plan context additions keyed as evidence pins: repository files relative, toolchain files absolute."""
+    return {name: {(Path(k).relative_to(ROOT).as_posix() if Path(k).is_relative_to(ROOT) else k): v
+                   for k, v in declared.items()} for name, declared in additions.items() if declared}
+
+
+def binding_renames(state, plan, changed, additions=None):
     """Optional reviewed binding renames (binding_rename.py); an absent review changes nothing."""
     import binding_rename
     if 'binding_review' not in plan:
@@ -180,7 +186,104 @@ def binding_renames(state, plan, changed):
     review, raw = binding_rename.load_review(plan['binding_review'])
     hashes = {name: (item['before_sha256'], item['candidate_sha256']) for name, item in plan['sources'].items()}
     return binding_rename.derive(state, review, binding_rename.parent_documents(review),
-                                 plan['binding_review']['path'], sha(raw), changed, hashes)
+                                 plan['binding_review']['path'], sha(raw), changed, hashes,
+                                 addition_keys(additions or {}))
+
+
+def owner_identity(path, symbol):
+    """The complete COFF identity of one owner symbol, independent of build location.
+
+    Storage class, type, value (a COMMON extent), auxiliary records and, for a defined symbol, its own
+    contribution: the section bytes from its offset to the next symbol of the section, with the
+    relocations inside that span.
+    """
+    from coff import COFF
+    coff = COFF(path)
+    found = [s for s in coff.symbols.values() if s['name'] == symbol]
+    if len(found) != 1:
+        raise ValueError('Preservation failed: owner symbol missing or ambiguous: ' + symbol)
+    entry = found[0]
+    identity = dict(storage=entry['storage'], type=entry['type'], value=entry['value'], section=entry['section'],
+                    aux=[bytes(a).hex() for a in entry['aux']])
+    if entry['section'] > 0:
+        section = coff.sections[entry['section'] - 1]
+        start = entry['value']
+        end = min([s['value'] for s in coff.symbols.values()
+                   if s['section'] == entry['section'] and s['value'] > start] + [section['size']])
+        identity['section'] = dict(name=section['name'], flags=section['flags'], span=end - start,
+                                   sha256=sha(bytes(section['data'][start:end])) if section['data'] else None,
+                                   relocations=[dict(r, offset=r['offset'] - start) for r in section['relocations']
+                                                if start <= r['offset'] < end])
+    return identity
+
+
+def owner_context(inputs):
+    """({path: sha256} of the canonical owner compile inputs, sorted hashes of generated build/match wrappers)."""
+    generated = (ROOT / 'build/match').resolve()
+    context, wrappers = {}, []
+    for name, digest in inputs.items():
+        path = Path(name).resolve()
+        if path.is_relative_to(generated):
+            wrappers.append(digest)
+        else:
+            context[path] = digest
+    return context, sorted(wrappers)
+
+
+def check_owner_contexts(old_results, new_results, renames, candidates, documents):
+    """Every compiled owner of a reviewed owner revision keeps its identity; its context changes exactly as reviewed.
+
+    For each accepted row with owner objects (and always for the listed owner users): the fresh owner context
+    must be the before context with each changed source at its candidate hash, plus exactly the reviewed context
+    additions of the revised owner sources it contains; the owner symbol's COFF identity must be unchanged.
+    """
+    revised = {(ROOT / source).resolve(): source for source in renames.owner_revisions()}
+    changed = {path.resolve(): sha(data) for path, data in candidates.items()}
+    receipts, identities, manifests = [], {}, {}
+
+    def identity_of(path, symbol):
+        if (path, symbol) not in identities:
+            identities[path, symbol] = owner_identity(path, symbol)
+        return identities[path, symbol]
+
+    def binding_of(path, row_id):
+        if path not in manifests:
+            manifests[path] = documents(path)
+        return manifests[path]['functions'][row_id]
+    for row_id in sorted(set(old_results) & set(new_results)):
+        before = old_results[row_id].get('storage_objects', {})
+        after = new_results[row_id].get('storage_objects', {})
+        if row_id in renames.owner_rows and not before:
+            raise ValueError('Preservation failed: owner object receipt missing before: ' + row_id)
+        if set(before) != set(after):
+            raise ValueError('Preservation failed: owner object set changed: ' + row_id)
+        for name in sorted(before):
+            old, new = before[name], after[name]
+            old_context, old_generated = owner_context(old['compile_inputs'])
+            new_context, new_generated = owner_context(new['compile_inputs'])
+            # A generated member-layout wrapper has a per-run name; its bytes (which name the owner) must not change.
+            require_equal(old_generated, new_generated, 'generated owner wrapper %s %s' % (row_id, name))
+            expected = {p: changed.get(p, h) for p, h in old_context.items()}
+            for path in sorted(set(old_context) & set(revised)):
+                for header, digest in renames.context_additions.get(revised[path], {}).items():
+                    added = (ROOT / header).resolve()
+                    if added in expected and expected[added] != digest:
+                        raise ValueError('Preservation failed: conflicting owner context addition: ' + header)
+                    expected[added] = digest
+            if new_context != expected:
+                extra = sorted(str(p) for p in set(new_context) - set(expected))
+                missing = sorted(str(p) for p in set(expected) - set(new_context))
+                raise ValueError('Preservation failed: owner context changed beyond the reviewed revision: %s %s '
+                                 '(unreviewed %s, absent %s)' % (row_id, name, extra, missing))
+            symbol = binding_of(new_results[row_id]['bindings_path'], row_id)['symbols'][name]['owner']['symbol']
+            require_equal(identity_of(old['object'], symbol), identity_of(new['object'], symbol),
+                          'owner identity %s %s' % (row_id, name))
+            require_equal(old.get('member_layout'), new.get('member_layout'), 'owner member layout %s %s' % (row_id, name))
+            if set(new_context) != set(old_context):
+                receipts.append(dict(id=row_id, name=name, symbol=symbol,
+                                     added=sorted(p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
+                                                  for p in set(new_context) - set(old_context))))
+    return receipts
 
 
 CHANGEABLE_SUFFIXES = ('.c', '.cpp', '.h', '.inc')
@@ -433,7 +536,7 @@ def apply(plan_path, before_path, original_root, directory):
         docs = documents()
         audit = impact(state, docs, changed)
         import binding_rename
-        renames = binding_renames(state, plan, changed)
+        renames = binding_renames(state, plan, changed, additions)
         snapshots = dict(baseline)
         for name, data in source_before.items():
             snapshots[name] = snapshot(name, data)
@@ -586,6 +689,8 @@ def apply(plan_path, before_path, original_root, directory):
         frozen_guard = {}
         merge_frozen_inputs(frozen_guard, {path: sha(data) for path, data in guard.items()})
         merge_frozen_inputs(frozen_guard, linked_gate.guard)
+        # Reviewed context additions are new compile inputs: freeze them at their declared hashes.
+        merge_frozen_inputs(frozen_guard, {Path(k): v for declared in additions.values() for k, v in declared.items()})
         def check_guard():
             assert_frozen_inputs(frozen_guard)
         def finish():
@@ -631,6 +736,9 @@ def apply(plan_path, before_path, original_root, directory):
                 if {r['symbol'] for r in new_part['relocations']} & set(callee):
                     raise ValueError('Renamed definition still referenced by accepted ' + old['id'])
                 preserved.append(dict(id=old['id'], **new_part))
+            owner_contexts = check_owner_contexts(
+                old_results, by_id, renames, candidates,
+                lambda path: renames.binding_document(path) or load_json((ROOT / path).read_bytes()))
             assert_verified_inputs(rows, results, original_root)
             linked_gate.assert_after(candidates)
             for path, data in candidates.items():
@@ -652,7 +760,7 @@ def apply(plan_path, before_path, original_root, directory):
                            affected=sorted(affected), statistics=statistics, pins=audit['direct_pins'],
                            snapshots=snapshots, preserved=preserved, results=results,
                            compiler_profile_review=profile_review, compiler_profile_changes=profile_changes,
-                           inventory_refresh=inventory_receipts,
+                           inventory_refresh=inventory_receipts, owner_context_changes=owner_contexts,
                            linked_object_unchanged=linked_receipts,
                            linked_discovery_inputs={str(p): h for p, h in linked_gate.inputs.items()},
                            binding_renames=dict(

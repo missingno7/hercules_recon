@@ -404,3 +404,34 @@ findings, and the old sources are preserved as `evidence/repin_snapshots`.
   unresolved file-backed data dependency, so the row itself is not accepted.
 - **Anchors:** the integrator adopted the anchors2 review's planning rule (see docs/matching_strategy.md). The
   verifier still refuses only anchors in the compared caller or the selected batch.
+
+## Loader-zero owner context re-pin (2026-12-07, lane rp1)
+
+`match.verify_rows` compiles every loader-zero or file-data owner from its live canonical source and
+requires each file of that compile's literal include closure to be pinned, at its live hash, by the row's
+own binding document (`storage_evidence`). A re-pin snapshot redirect cannot satisfy this, because the
+owner is compiled from the live file. A reviewed owner revision (`binding_rename.py owner_revisions`) moves
+the owner-unit pin in descendant manifests. It could not, however, pin a header that is new to the owner
+closure. A data unit that gained an `#include` therefore stopped at
+`Loader-zero owner source/include context must be independently pinned` (own6).
+
+- **Extension:** an owner revision may declare `context_additions` (`{canonical src/ header: sha256}`). The
+  declaration must equal the re-pin plan's `context_additions` for that source. Each header must exist at
+  its reviewed hash. The headers are pinned only in the listed rows' descendant manifests, and the undo
+  check removes exactly those pins. `repin.py` freezes the headers at their declared hashes.
+- **After gate:** `repin.check_owner_contexts` runs for every accepted row with owner objects, and must have
+  receipts for every listed owner user. Each fresh owner context must equal the before context with
+  changed sources at their candidate hashes, plus exactly the reviewed additions. Generated member-layout
+  wrappers are compared by bytes. The COFF identity of each owner symbol (storage, type, value, aux, own
+  section span and relocations) must be unchanged. `match.py` is unchanged and still re-verifies every pin.
+- **Tests** (`tests/test_binding_rename.py`, `ContextAddition*`):
+  - positive repin, with the old bytes preserved as snapshots;
+  - refusals: changed owner identity, stale header, header changed during verification, undeclared
+    transitive header, a declared header the owner does not include, plan/review disagreement, and an
+    unpreserved historical pin.
+- **own6:** `src/eng1/frame_data.c` (106 owner users, 76 descendant manifests,
+  `evidence/rp1_own6_owner_revision_review.json`) and `src/shared/resource_data.c` re-pinned with all 1,592
+  accepted rows preserved.
+  - The `src/eng1/actor_storage.c` typing stays parked: 63 accepted rows prove `_g_frame_owner_72860`
+    through an owner-compile-renaming check with `pointer_types: void`. `struct Actor *` contradicts that
+    proof (VC5 C2371), so it needs its own reviewed re-proof.

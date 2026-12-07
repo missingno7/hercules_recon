@@ -36,6 +36,14 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                path; only the listed owner users' manifest pins move here, so each pin has one writer. A caller
                row that uses the unit as its own owner must also be listed in `rows` (completeness, below); a
                caller row that does not keeps its manifest and reads the old pin through its snapshot.
+      context_additions
+               {header: sha256}, optional: the revised owner's literal include closure gains exactly these
+               canonical src/ headers (the transitive closure of a new #include). They must exist now with the
+               declared hashes, agree exactly with the re-pin plan's context_additions of the source, and are
+               added as pins to the listed rows' descendant manifests only (a parent pin of the same header must
+               already carry the same hash). The re-pin after gate requires every owner context to be exactly the
+               before context with the changed sources' new hashes plus these headers, and every owner symbol's
+               complete COFF identity to be unchanged; match.py then re-verifies every pin as usual.
 
 Each reviewed parent manifest gets one immutable descendant evidence/rename_<parent>_<review>.json
 holding the derived bindings; the parent and the review are pinned in its evidence_files and the
@@ -81,6 +89,8 @@ class Plan:
         self.owner_pins = {}  # parent path -> {source: (before, after)}
         self.caller_rows = {}  # revised owner unit -> reviewed accepted rows whose source it is
         self.rebind_pins = {}  # parent path -> {name: sha256} added from rebound owners' manifests
+        self.context_pins = {}  # parent path -> {header: sha256} added by reviewed owner context additions
+        self.context_additions = {}  # revised owner source -> {header: sha256}
         self.review = None
 
     def __bool__(self):
@@ -96,6 +106,8 @@ class Plan:
                 entry['rows'].append(row_id)
         for source, rows in self.caller_rows.items():
             result[source]['caller_rows'] = list(rows)
+        for source, additions in self.context_additions.items():
+            result[source]['context_additions'] = dict(additions)
         return result
 
     def binding_path(self, row_id, current):
@@ -209,12 +221,14 @@ def _rebound_record(old, template, row, name):
     return record, delta
 
 
-def derive(state, review, documents, review_path, review_sha, changed_sources, source_hashes=None):
+def derive(state, review, documents, review_path, review_sha, changed_sources, source_hashes=None,
+           context_additions=None):
     """Validate one review against the ledger and parent manifests; return a Plan.
 
     documents maps every parent manifest path the review names to (raw bytes, parsed).
     source_hashes maps each changed source to its (before, after) sha256 as the re-pin plan declares
-    them; owner revisions must agree with it exactly.
+    them; owner revisions must agree with it exactly. context_additions maps each changed source to the
+    {repository key: sha256} include-context additions the re-pin plan declares for it (None: none).
     """
     plan = Plan()
     plan.review = (review_path, review_sha)
@@ -352,7 +366,7 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                   [documents[spec['from']['bindings_path']][1] for spec in item.get('rebinds', {}).values()])
     if revisions:
         _revise_owners(plan, state, rows, revisions, documents, bindings, changed_sources, source_hashes,
-                       review_path, review_sha)
+                       review_path, review_sha, context_additions or {})
     return plan
 
 
@@ -439,8 +453,40 @@ def _owner_pin_key(document, source):
     return keys[0]
 
 
+def _context_additions(source, item, declared):
+    """The reviewed include-context additions of one revised owner source, checked against disk and the plan."""
+    additions = item.get('context_additions', {})
+    if 'context_additions' in item and (not isinstance(additions, dict) or not additions):
+        raise ValueError('Invalid owner context additions: ' + source)
+    for name, expected in additions.items():
+        path = _canonical_owner_source(name) if isinstance(name, str) else None
+        if path is None or path.suffix not in OWNER_INCLUDE_SUFFIXES or name == source:
+            raise ValueError('Owner context additions are canonical src/ headers: %s' % name)
+        if not isinstance(expected, str) or not HEX.fullmatch(expected):
+            raise ValueError('Invalid owner context addition hash: ' + name)
+        if digest(path.read_bytes()) != expected:
+            raise ValueError('Stale owner context addition: %s is not its reviewed hash' % name)
+    if additions != declared.get(source, {}):
+        raise ValueError('Owner context additions disagree with the re-pin plan: ' + source)
+    return dict(additions)
+
+
+def _add_context_pins(plan, location, document, additions):
+    """Pin reviewed context additions in one descendant manifest; an existing pin must carry the same hash."""
+    for name, expected in sorted(additions.items()):
+        keys = equivalent_keys(document['evidence_files'], name)
+        if keys:
+            if len(keys) != 1 or document['evidence_files'][keys[0]] != expected:
+                raise ValueError('Owner context addition is already pinned with another identity: %s in %s' %
+                                 (name, location))
+            continue
+        document['evidence_files'][name] = expected
+        plan.context_pins.setdefault(location, {})[name] = expected
+    canonical_keys(document['evidence_files'])
+
+
 def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_sources, source_hashes,
-                   review_path, review_sha):
+                   review_path, review_sha, declared_additions=None):
     """Move the owner-source pin of every listed row's descendant manifest from `before` to `after`.
 
     Only that pin changes; each binding record is carried over verbatim (or with its reviewed renames,
@@ -456,7 +502,7 @@ def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_so
         return closures[owner, flags]
     for source, item in sorted(revisions.items()):
         path = _canonical_owner_source(source)
-        if (not isinstance(item, dict) or set(item) - {'caller_rows'} != {'before', 'after', 'rows'} or
+        if (not isinstance(item, dict) or set(item) - {'caller_rows', 'context_additions'} != {'before', 'after', 'rows'} or
                 not isinstance(item['before'], str) or not HEX.fullmatch(item['before']) or
                 not isinstance(item['after'], str) or not HEX.fullmatch(item['after']) or
                 item['before'] == item['after'] or not isinstance(item['rows'], dict) or not item['rows']):
@@ -465,6 +511,9 @@ def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_so
             raise ValueError('A revised owner must be a changed source: ' + source)
         if source_hashes is None or tuple(source_hashes.get(source, ())) != (item['before'], item['after']):
             raise ValueError('Owner revision disagrees with the re-pin plan: ' + source)
+        additions = _context_additions(source, item, declared_additions or {})
+        if additions:
+            plan.context_additions[source] = additions
         # Every row the strict gate treats as accepted (retained RAW proofs and FUNCTION_MATCH_RAW included).
         import match
         callers = sorted(row['id'] for row in match.accepted_rows(state['functions']) if row['source'] == source)
@@ -515,6 +564,8 @@ def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_so
             if document['evidence_files'][key] != before:
                 raise ValueError('Owner pin conflict in %s: %s' % (location, source))
             document['evidence_files'][key] = after
+        for source in sorted(pins):
+            _add_context_pins(plan, location, document, plan.context_additions.get(source, {}))
         _check_owner_undo(plan, documents, location, pins, review_path)
 
 
@@ -532,6 +583,10 @@ def _check_owner_undo(plan, documents, location, pins, review_path):
         if descendant['evidence_files'][key] != after:
             raise ValueError('Owner pin was not revised: ' + source)
         descendant['evidence_files'][key] = before
+    for name, expected in plan.context_pins.get(location, {}).items():
+        if name in parent['evidence_files'] or descendant['evidence_files'].get(name) != expected:
+            raise ValueError('Owner context addition pin was not added exactly: %s in %s' % (name, location))
+        del descendant['evidence_files'][name]
     for name in (location, review_path):
         descendant['evidence_files'].pop(name, None)
     descendant.pop('binding_rename_review', None)
