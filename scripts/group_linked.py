@@ -1572,6 +1572,16 @@ def _replay_code(row, rowdata, unit, image, module, group_rows, evidence,
                 native_sha256=digest(native), relocation_fields=len(fields), switch_cells=len(cells))
 
 
+def _proof_predecessors(direct_predecessors, closure):
+    """Certificates a proof depends on: the direct ones plus every one its closure traversed.
+
+    The reference closure follows a predecessor's own closure into groups the member references never name
+    directly. Independent re-verification only supplies anchors for the certificates a certificate lists, so
+    the list must contain all of them or the re-derived closure (and proof_sha256) cannot equal the original.
+    """
+    return sorted(set(direct_predecessors) | set(closure['predecessors']))
+
+
 def verify_group(group, evidence, ledger, units, consistency_result, accepted_functions,
                  group_anchors, input_fingerprint, predecessor_certificates=(),
                  accepted_anchor_failures=None):
@@ -1695,7 +1705,7 @@ def verify_group(group, evidence, ledger, units, consistency_result, accepted_fu
                                         evidence.images[group['module']], group['module'],
                                         group_rows, evidence, accepted_functions,
                                         group_anchors, decoder, contribution_anchors))
-    pred = sorted(set(predecessor_certificates))
+    pred = _proof_predecessors(predecessor_certificates, closure)
     proof = dict(schema=SCHEMA, group_id=group['group_id'], module=group['module'],
                  reference_inventory_scope=(
                      'candidate COFF inventory corroborated by native HIGHLOW fields'

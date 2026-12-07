@@ -701,6 +701,23 @@ class ProofLocalWitnessTests(unittest.TestCase):
         with self.assertRaisesRegex(gl.Refusal, 'changed witness closure'):
             self.selected(e, ledger, group, anchors)
 
+    def test_transitive_predecessor_is_listed_so_reverification_rederives_the_same_closure(self):
+        # Chain: group G uses key _x of predecessor B; B's closure reaches key _y of predecessor A, which G's own
+        # references never name. Generation sees every run anchor; independent re-verification only the anchors of
+        # the listed certificates. Listing only the direct predecessor made the two closures (and proof hashes) differ.
+        e, ledger, units, group = self.fixture()
+        a_closure = self.selected(e, ledger, dict(members=['b'], data_keys=[]))
+        b_closure = dict(a_closure, rows=['b'], data_keys=[gl.key_text(('M.DLL', '_y'))], predecessors={'A': 'x'})
+        b_closure['sha256'] = gl.digest(gl.canonical({k: v for k, v in b_closure.items() if k != 'sha256'}))
+        run_anchors = {('M.DLL', '_x'): dict(predecessor='B', reference_closure=b_closure),
+                       ('M.DLL', '_y'): dict(predecessor='A', reference_closure=a_closure)}
+        generated = self.selected(e, ledger, group, run_anchors)
+        reverified = self.selected(e, ledger, group, {k: v for k, v in run_anchors.items() if v['predecessor'] == 'B'})
+        self.assertEqual(sorted(generated['predecessors']), ['A', 'B'])
+        self.assertNotEqual(generated, reverified)   # the hazard: direct-only anchors re-derive a different closure
+        self.assertEqual(gl._proof_predecessors(['B'], generated), ['A', 'B'])
+        self.assertEqual(gl._proof_predecessors([], dict(predecessors={})), [])
+
     def test_predecessor_cannot_launder_witness_valid_only_for_its_own_selection(self):
         e, ledger, units, group = self.fixture()
         # Prior proof for b can borrow x: its native witness is in a, outside b.
