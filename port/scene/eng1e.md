@@ -62,8 +62,8 @@ Level6's `1EFA0/1EFE0` backdrop is a narrowly identified 2D producer. An existin
 host projection seam records actual returned XY and upstream camera/projection
 scalars. Admission also requires the exact frame-owned page record, bounded
 OT1 writer prefix, authored anchor/gate, shape, colour, UV, CLUT and material
-state. Section68 owns those anchor records. Unit sampling wraps U per texel;
-this artwork is not stretched into invented widescreen coverage. Level7's
+state. Section68 owns those anchor records. Sampling follows native 0CAB0
+linear rows (see eng1d.md, lane band1); this artwork is not stretched into invented widescreen coverage. Level7's
 NULL backdrop callback is intentional.
 
 Profile-object modes2/3/5/6 and 31470 parent/child composition are a retained

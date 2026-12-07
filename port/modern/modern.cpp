@@ -62,7 +62,12 @@ uint PSMain(O i,bool front:SV_IsFrontFace):SV_Target0{
  if(i.color.w>.5&&i.color.w<1.5&&!front)discard;
  if(i.color.w>1.5&&i.color.w<2.5&&front)discard;
  int pg=(int)i.mat.x;int2 uv;
- if(i.color.w>4.5){
+ if(i.color.w>5.5){
+  // Pad 6: native code64 rows (HERCULES.EXE 0CAB0) read page+(V&255)*256+U
+  // linearly; U past 255 continues in the next row and from row 255 in the
+  // next page. Unwrapped half-open U/V; certification checks the same bytes.
+  int2 q=(int2)floor(i.uv);int row=(q.y&255)+(q.x>>8);if(pg>=0)pg+=row>>8;uv=int2(q.x&255,row&255);}
+ else if(i.color.w>4.5){
   // Pad 5: generic sprite route's native texel set per axis (scene_mesh.cpp
   // native_sample_set): floor toward the read side, clamp into the set.
   float2 code=i.samples,lo=fmod(code,256),hi=fmod(floor(code/256),256),down=floor(code/65536);
@@ -114,13 +119,26 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   float u0=1e9f,u1=-1e9f,v0=u0,v1=u1;
   for(uint32_t i=0;i<b.count;i++){auto v=f.vertices.at(b.first+i);u0=std::min(u0,v.u);u1=std::max(u1,v.u);v0=std::min(v0,v.v);v1=std::max(v1,v.v);}
   int x0=int(std::floor(u0+.5f)),x1=int(std::floor(u1+.5f)),y0=int(std::floor(v0+.5f)),y1=int(std::floor(v1+.5f));
-  if(f.vertices.at(b.first).pad>2.5f){x0=int(std::floor(u0));y0=int(std::floor(v0));x1=int(std::ceil(u1))-1;y1=int(std::ceil(v1))-1;}
-  if(f.vertices.at(b.first).pad>3.5f){x0=int(std::floor(u0))+1;x1=int(std::ceil(u1));}
-  if(f.vertices.at(b.first).pad>4.5f){auto v=f.vertices.at(b.first);unsigned su=unsigned(v.sample_u),sv=unsigned(v.sample_v);
+  const float pad=f.vertices.at(b.first).pad;const bool linear=pad>5.5f;unsigned last_page=pg;
+  if(pad>2.5f){x0=int(std::floor(u0));y0=int(std::floor(v0));x1=int(std::ceil(u1))-1;y1=int(std::ceil(v1))-1;}
+  if(pad>3.5f&&!linear){x0=int(std::floor(u0))+1;x1=int(std::ceil(u1));}
+  if(pad>4.5f&&!linear){auto v=f.vertices.at(b.first);unsigned su=unsigned(v.sample_u),sv=unsigned(v.sample_v);
    x0=su&255;x1=(su>>8)&255;y0=sv&255;y1=(sv>>8)&255;} // exactly the clamped set the shader can read
-  x1=std::min(x1,x0+255);y1=std::min(y1,y0+255);bool ready=true;unsigned bad=0;
-  for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
-   unsigned at=pg*65536+(y&255)*256+(x&255);if(!f.known_bytes[at]){ready=false;bad=at;break;}
+  bool ready=true;unsigned bad=0;
+  if(linear){
+   // Pad 6 (native 0CAB0 rows): each row reads U..U+w-1 linearly from
+   // page+(row&255)*256, so U past 255 is the next row/page, never a wrap.
+   y1=std::min(y1,y0+255);
+   for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
+    int64_t at=int64_t(pg)*65536+(y&255)*256+x;
+    if(at<0||at>=18*65536||!f.known_bytes[size_t(at)]){ready=false;bad=unsigned(std::min<int64_t>(std::max<int64_t>(at,0),18*65536));break;}
+    last_page=std::max(last_page,unsigned(at/65536));
+   }
+  }else{
+   x1=std::min(x1,x0+255);y1=std::min(y1,y0+255);
+   for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
+    unsigned at=pg*65536+(y&255)*256+(x&255);if(!f.known_bytes[at]){ready=false;bad=at;break;}
+   }
   }
   // PC D420 normalizes engine rows224..255 to raw row zero; neither it
   // nor E680 samples the PSX palette cache. Do not invent that dependency.
@@ -141,7 +159,7 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
     fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x first_unknown=%u; omitting dependent batch only\n",s->tick,s->epoch,m.tpage,m.clut,bad);
    }continue;
   }
-  f.accepted_draws++;if(b.family<modern::FAMILY_COUNT){f.family_accepted[b.family]++;if(b.blended)f.family_blended[b.family]++;}if(!(m.flags&2))f.used_pages[pg]=true;
+  f.accepted_draws++;if(b.family<modern::FAMILY_COUNT){f.family_accepted[b.family]++;if(b.blended)f.family_blended[b.family]++;}if(!(m.flags&2))for(unsigned p=pg;p<=last_page;p++)f.used_pages[p]=true;
   if(!b.blended&&!accepted.empty()){auto &p=accepted.back();if(!p.blended&&p.pass==b.pass&&p.first+p.count==b.first&&std::equal(p.clip,p.clip+4,b.clip)){p.count+=b.count;continue;}}
   accepted.push_back(b);
  }

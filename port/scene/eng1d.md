@@ -48,6 +48,16 @@ LIFO composition. This increment retains the producer's actual strip rectangles
 in16:9, including any authored overdraw to the right of320. It adds no new
 left-side strip. The producer's `u<255` threshold is preserved.
 
+Lane band1: these code64 strips and the 1EFA0 items rasterize in HERCULES.EXE
+0CAB0, which copies each row's width bytes linearly from
+page+((V<<8)&0xFFFF)+U (0CBB3..0CBF4; row step 0CC13..0CC1D) and skips texel 0.
+At u==0xFF a band is one 257-wide strip: texel 255 of row V, then texels 0..255
+of row V+1 (from row 255, the next page). It does not wrap inside the row. Modern
+used to interpolate the byte-wrapped corner UVs 255..255, which drew one texel
+column as horizontal streaks. Modern pad 6 now keeps the unwrapped half-open
+U/V from the rectangle origin. The shader and the certificate use that same
+linear address.
+
 Native1FC90 uploads a fixed128KiB from the decoded root even when the archive
 member/allocation ends earlier. The certificate now intersects the upload with
 its observed allocation lifetime and actual archive-read ranges. It retains a

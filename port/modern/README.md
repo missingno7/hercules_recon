@@ -117,7 +117,8 @@ Before uploading scene textures, modern validates the current epoch's exact
 kind3 partition of raw VRAM. INITIALISED spans must have complete coverage and
 no unknown byte. Missing/malformed/stale/WRITE_COVERED spans grant no sampling.
 The six vertices of each draw bound a conservative UV rectangle, including
-nearest-sample rounding and modulo-256 wrapping. Unknown texels in that bound
+nearest-sample rounding and modulo-256 wrapping (pad 6 code64 rows instead check
+the exact linear row/page bytes of native 0CAB0). Unknown texels in that bound
 omit that draw, with at most eight diagnostics. Accepted draws retain source
 order and clip state; batching happens only after refusal. The GPU atlas starts
 with deterministic unused bytes, then receives **only certified raw bytes** on

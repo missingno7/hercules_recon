@@ -56,6 +56,17 @@ static void native_sample_set(Vertex *v,const Vec q[4],const uint16_t uv[4],floa
     }
     for(int i=0;i<6;i++){v[i].sample_u=packed[0];v[i].sample_v=packed[1];v[i].pad=5;}
 }
+// Native code64 sprites (3C980 strips, 1EFA0 items) rasterize in HERCULES.EXE
+// 0CAB0: each row copies width bytes linearly from page+((V<<8)&0xFFFF)+U
+// (0CBB3..0CBF4; row step 0CC13..0CC1D), skipping texel 0. U+width past 255
+// therefore continues in the next texture row (from row 255 the next page);
+// it neither wraps within the row nor interpolates opposite-corner UV bytes.
+// Pad 6 keeps half-open unwrapped U/V from the rectangle origin; the shader
+// and material certification apply exactly that linear address.
+static void native_linear_rows(Frame &f,float x,float y,const SceneMaterial &m){
+    float u=m.uv[0]&255,v=m.uv[0]>>8;
+    for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &vertex=f.vertices[vi];vertex.u=u+vertex.p.x-x;vertex.v=v+vertex.p.y-y;vertex.pad=6;}
+}
 struct Matrix {float a[3][3];Vec operator()(Vec v)const{return{a[0][0]*v.x+a[0][1]*v.y+a[0][2]*v.z,a[1][0]*v.x+a[1][1]*v.y+a[1][2]*v.z,a[2][0]*v.x+a[2][1]*v.y+a[2][2]*v.z};}};
 static Matrix rotation(double x,double y,double z){
     double s0=cos(x),c0=sin(x),s1=cos(y),c1=sin(y),s2=cos(z),c2=sin(z),t1=c1*c0,t2=c0*s1;
@@ -149,7 +160,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     std::vector<SceneOverlayItem> strip_order;
     for(unsigned i=0;i<strips.n;i++)strip_order.push_back(strips[i]);
     std::stable_sort(strip_order.begin(),strip_order.end(),[](auto&a,auto&b){if(a.ot_slot!=b.ot_slot)return a.ot_slot<b.ot_slot;return a.order>b.order;});
-    for(auto o:strip_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+    for(auto o:strip_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);native_linear_rows(f,x,y,o.material);}
     tag(FAMILY_BACKDROP_STRIP);
     // Identified ENG1 1EFA0/1EFE0 2D backdrop writers. Their immutable
     // upstream anchors are retained separately; rectangles/material/clip
@@ -159,11 +170,8 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     for(unsigned i=0;i<backdrop_items.n;i++)if(backdrop_items[i].kind==SCENE_UI_BACKDROP&&(backdrop_items[i].flags&5)==5)backdrop_order.push_back(backdrop_items[i]);
     std::stable_sort(backdrop_order.begin(),backdrop_order.end(),[](auto&a,auto&b){return a.order<b.order;});
     for(auto o:backdrop_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);std::copy(o.clip,o.clip+4,f.batches.back().clip);
-        // Native code64 copies one texel per logical pixel (CAB0). Keep
-        // half-open unwrapped UVs so an authored U+width crossing255 wraps
-        // per sample rather than interpolating backwards across the page.
-        float u=o.material.uv[0]&255,v=o.material.uv[0]>>8;
-        for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &vertex=f.vertices[vi];vertex.u=u+vertex.p.x-x;vertex.v=v+vertex.p.y-y;vertex.pad=3;}
+        // Native code64 copies one texel per logical pixel (0CAB0).
+        native_linear_rows(f,x,y,o.material);
     }
     tag(FAMILY_BACKDROP_ITEM);
     auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
