@@ -84,14 +84,33 @@ mode1 input (flag 0x2000000) stays refused. Lane stat1 runs of levels 6/7
 replayed every Hydra/Medusa face with no unknown slot and no byte_020
 mismatch; `port/scene/coverage.py` reruns that check.
 
+Lane slash1: the sword-slash trail (kind A007, spawned by 27D40 for the
+player) and the level7 skeleton slashes (A02E, 23A50) are alternate-pool
+kinds with bit 0x8000. Allocator 27B00 places them in [713B6,713BA), past
+the active prefix that 03A50/05370 scan. 05370 still links such a slot into
+the draw list as the +60 partner of a scanned owner with render flag
+0x800000, and 03A50 draws it through 320D0/03BD0/03CD0 (mode0, flags
+0x04000605: 311A0 semi bit 4, blend mode 1). The sprite notice was dropped
+because the partner was not locatable. View version 7 adds `partner_limit`
+(713BA); notices and projection points locate pool2 slots below it, and
+section actors include exactly the referenced partner slots. Modern draws
+them as ordinary notified sprites (packet CLUT/tpage, blended).
+The original 31470 (31496 TEST AX,AX; JE 31539) returns after the parent
+transform when the parent's w_034 is 0: no first-block handler and no child.
+Section70 now emits no child pose under a frame0 parent; the level7 Medusa
+children (eye-to-target beam faces) were drawn by modern only.
+
 `port/scene/coverage.py` (probe builds, `HERCULES_SCENE_COVERAGE`) compares per
 tick what classic drew with what the scene admitted and modern drew: packets
 the host consumed, attributed to sprite notices, submissions, HUD and backdrop
 items; owner-list objects whose 31540 pass ran, by mode, with refusal reasons;
 sprite scopes and parts; modern quads and texture refusals per family; object
 replay unknown faces and byte_020 resyncs. Terrain, object and grid packets are
-not attributed per family (one prim pool); they are reported as a lump. The
-counts measure only the runs given.
+not attributed per family (one prim pool); they are reported as a lump.
+Semi-transparent polygons (command bit1, e.g. 0x2E/0x3E) are counted per owner
+against modern blended quads of the same family; unattributed sprite-class
+packets are keyed by the sprite scope (mode/kind/flags/drop reason) whose
+primitive span contains them. The counts measure only the runs given.
 
 All material reads still require producer-proven texture bytes. The archive
 observer binds only the selected canonical `archive_read` body's CRT `fread`

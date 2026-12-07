@@ -82,6 +82,24 @@ def aggregate(path):
         for cmd, n in c.get("unattributed_commands", {}).items():
             if int(cmd, 16) >= 0x20:
                 add(f"  no-owner command {cmd}", "packets", n, 0, 0, None)
+        # Semi-transparent polygons (command bit1, e.g. 0x2E/0x3E): classic
+        # packets per owner vs modern blended quads of the matching family.
+        blended = modern.get(key, {}).get("blended", {})
+        for owner, n in c.get("semi_packets", {}).items():
+            fam = OWNER_FAMILY.get(owner)
+            if fam:
+                add(f"semi:{owner}", "packets vs modern blended quads", n, blended.get(fam, 0), 0, tick)
+            else:
+                add(f"semi:{owner} (terrain/objects/grid lump)", "packets", n, 0, 0, None)
+        for fam in ("terrain", "object", "backdrop_grid", "other"):
+            if blended.get(fam):
+                add(f"modern:{fam} blended", "modern quads", 0, blended[fam], 0, None)
+        # Unattributed sprite-class packets by the sprite scope (mode/kind/
+        # flags and drop reason) whose primitive span contains them.
+        for k, n in c.get("unattributed_scopes", {}).items():
+            cmd, _, scope = k.partition("/")
+            if scope != "none":
+                add(f"  no-owner {cmd} in scope {scope}", "packets", n, 0, 0, None)
         for fam in ("terrain", "object", "backdrop_grid", "backdrop_strip", "actor_sprite", "other"):
             acc, ref = m.get(fam, [0, 0])
             if acc or ref:

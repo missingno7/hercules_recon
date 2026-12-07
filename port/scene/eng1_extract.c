@@ -10,7 +10,7 @@
 #include <string.h>
 typedef struct EArray {void *p;uint32_t n,stride;} EArray;
 typedef struct EIdentity {uint32_t generation;uint16_t kind;uint8_t resource,live;} EIdentity;
-static EIdentity identities[3][4096];
+static EIdentity identities[3][4096];static unsigned char partners[4096];
 static uint32_t identity_epoch;
 static void fail(const char *s){fprintf(stderr,"ENG1 scene: %s\n",s);exit(2);}
 static void require(const void *p,size_t n)
@@ -159,12 +159,26 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
             }
         }
     }
-    for(pool=0;pool<3;pool++){
-        if(v->limits[pool]>4096)fail("actor pool count");require(v->pools[pool],v->limits[pool]*v->strides[pool]);
-        for(slot=v->limits[pool];slot<4096;slot++)identities[pool][slot].live=0;
+    /* 05370 links an active-prefix owner's +60 partner (render flag
+     * 0x800000) into the draw list. Partners of 0x8000 kinds live past the
+     * alternate active prefix; give exactly those referenced slots identity. */
+    if(v->partner_limit<v->limits[2]||v->partner_limit>4096)fail("alternate partner capacity");
+    memset(partners,0,sizeof(partners));
+    for(pool=0;pool<3;pool++)if(v->pools[pool]){
+        require(v->pools[pool],v->limits[pool]*v->strides[pool]);
         for(slot=0;slot<v->limits[pool];slot++){
+            const unsigned char *p=v->pools[pool]+slot*v->strides[pool];uintptr_t q,base=(uintptr_t)v->pools[2];
+            if(!u16(p+0x2e)||!(u32(p+0x54)&0x800000u)||!base)continue;q=u32(p+0x60);
+            if(q>=base+(uintptr_t)v->limits[2]*0x94&&q<base+(uintptr_t)v->partner_limit*0x94&&(q-base)%0x94==0)partners[(q-base)/0x94]=1;
+        }
+    }
+    for(pool=0;pool<3;pool++){
+        uint32_t limit=pool==2?v->partner_limit:v->limits[pool];
+        if(v->limits[pool]>4096)fail("actor pool count");require(v->pools[pool],limit*v->strides[pool]);
+        for(slot=limit;slot<4096;slot++)identities[pool][slot].live=0;
+        for(slot=0;slot<limit;slot++){
             const unsigned char *p=v->pools[pool]+slot*v->strides[pool];SceneActor a;SceneActorRenderInfo r;EIdentity *id=&identities[pool][slot];uint16_t kind=u16(p+0x2e);
-            if(!kind){id->live=0;continue;}
+            if(!kind||(slot>=v->limits[pool]&&!partners[slot])){id->live=0;continue;}
             if(!id->live||id->kind!=kind||id->resource!=p[0x22]){if(id->generation==UINT32_MAX)fail("sampled identity exhausted");id->generation++;}
             id->kind=kind;id->resource=p[0x22];id->live=1;
             scene_read_actor(p,pool,slot,&a);a.generation=id->generation;a.first_part=nparts;a.part_count=0;

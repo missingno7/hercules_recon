@@ -182,8 +182,8 @@ SceneSnapshot *scene_eng1_object_tick(SceneSnapshot *s,const SceneEng1View *v)
         /* Hidden: 31540 returns before its handler, faces and exports. */
         if(v->state.hidden){p=next;continue;}
         if(flags&0x20000000u){
-            /* 31470: 32810 + translation only, first-block handler when
-             * w_034!=0, then every +120 child through 31540 with the parent's
+            /* 31470: 32810 + translation only; when w_034!=0 the first-block
+             * handler, then every +120 child through 31540 with the parent's
              * 311A0 colour. No 313E0 gates and no status test apply here. */
             uint32_t parent=poses.count,list=0,count=0,i,colour=0;int colour_ok=object_colour(v,p,flags,&colour);
             pose.order=++sequence;pose.flags=SCENE_POSE_PARENT;
@@ -191,6 +191,9 @@ SceneSnapshot *scene_eng1_object_tick(SceneSnapshot *s,const SceneEng1View *v)
             if(mode==2||mode==5||mode==6)pose.stream_bytes=object_stream(p,mode,&streams,&pose.first_stream);
             object_pose_push(&poses,&copies,&pose,p);
             if(scene_coverage_enabled())scene_coverage_object("parent",frame!=0,frame!=0&&!(pose.flags&SCENE_POSE_UNKNOWN));
+            /* Original 31496/31499: TEST AX,AX on w_034, JE to the epilogue.
+             * A frame0 parent installs its transform only; no child is drawn. */
+            if(!frame){p=next;continue;}
             if(scene_mapped(p+0x120,4))memcpy(&list,p+0x120,4);
             if(!list||!scene_mapped((const void *)(uintptr_t)list,4))count=UINT32_MAX;else memcpy(&count,(const void *)(uintptr_t)list,4);
             if(count>64||!scene_mapped((const void *)(uintptr_t)list,4+4*(size_t)(count>64?0:count))){

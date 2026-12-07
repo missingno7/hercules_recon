@@ -141,7 +141,7 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
     fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x first_unknown=%u; omitting dependent batch only\n",s->tick,s->epoch,m.tpage,m.clut,bad);
    }continue;
   }
-  f.accepted_draws++;if(b.family<modern::FAMILY_COUNT)f.family_accepted[b.family]++;if(!(m.flags&2))f.used_pages[pg]=true;
+  f.accepted_draws++;if(b.family<modern::FAMILY_COUNT){f.family_accepted[b.family]++;if(b.blended)f.family_blended[b.family]++;}if(!(m.flags&2))f.used_pages[pg]=true;
   if(!b.blended&&!accepted.empty()){auto &p=accepted.back();if(!p.blended&&p.pass==b.pass&&p.first+p.count==b.first&&std::equal(p.clip,p.clip+4,b.clip)){p.count+=b.count;continue;}}
   accepted.push_back(b);
  }
@@ -256,6 +256,8 @@ extern "C" bool modern_draw(void){try{
   {static const char *coverage=getenv("HERCULES_SCENE_COVERAGE");if(coverage&&*coverage){FILE *out=fopen(coverage,"a");if(out){
    fprintf(out,"{\"source\":\"modern\",\"tick\":%u,\"epoch\":%u,\"engine\":%u,\"families\":{",current->tick,current->epoch,current->engine);
    for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":[%u,%u]",i?",":"",modern::family_names[i],cached_frame->family_accepted[i],cached_frame->family_refused[i]);
+   fputs("},\"blended\":{",out);
+   for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":%u",i?",":"",modern::family_names[i],cached_frame->family_blended[i]);
    fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;

@@ -15,8 +15,12 @@ enum { ND=4096,NP=32768,NS=16 };
 typedef struct Point {int valid;float xyz[3];} Point;
 typedef struct Scope {
     SceneEng1Sprite d;SceneSpritePart *model;uint32_t count;
-    uintptr_t begin,addresses[256];uint32_t packets,event_index;int valid,matrix;
+    uintptr_t begin,addresses[256];uint32_t packets,event_index,range;int valid,matrix;
 } Scope;
+/* Coverage only: every sprite scope's primitive-pool span, admitted or not. */
+typedef struct ScopeRange {uintptr_t begin,end;uint32_t flags;uint16_t kind;uint8_t mode,path,group,valid;const char *reason;} ScopeRange;
+#define SCOPE_DROP(why) do{if(q->range!=UINT32_MAX)ranges[q->range].reason=(why);return;}while(0)
+static ScopeRange ranges[ND];static uint32_t range_count;
 typedef struct Group {const void *parent,*base;uint32_t key,child;float camera[3];int valid;int32_t local[3],rotation[9],translation[3],accumulation;uint32_t flags;} Group;
 static Scope stack[NS];static uint32_t depth,sequence,draw_count,part_count;
 static Group groups[NS];static uint32_t group_depth;
@@ -37,7 +41,10 @@ static void fail(void){fputs("ENG1 scene: notification capacity or scope violati
 static int locate(const SceneEng1View *v,const void *p,uint32_t *pool,uint32_t *slot)
 {
     uint32_t i;uintptr_t at=(uintptr_t)p;
-    for(i=0;i<3;i++){uintptr_t b=(uintptr_t)v->pools[i];if(b&&at>=b&&at-b<(uint64_t)v->limits[i]*v->strides[i]&&(at-b)%v->strides[i]==0){*pool=i;*slot=(uint32_t)((at-b)/v->strides[i]);return 1;}}
+    /* Pool2 includes the 0x8000-kind partner region: 05370 draws such a
+     * slot only as an owner's +60 partner; publication still needs that link. */
+    for(i=0;i<3;i++){uintptr_t b=(uintptr_t)v->pools[i];uint32_t limit=i==2&&v->partner_limit<=4096?v->partner_limit:v->limits[i];
+        if(b&&at>=b&&at-b<(uint64_t)limit*v->strides[i]&&(at-b)%v->strides[i]==0){*pool=i;*slot=(uint32_t)((at-b)/v->strides[i]);return 1;}}
     return 0;
 }
 static void camera(float xyz[3]){uint32_t i;for(i=0;i<3;i++)xyz[i]=(float)g_host_gte.mac[i][0];}
@@ -65,25 +72,27 @@ static void sprite_body(const HercSceneSpriteNotice *n)
     if(n->entering){SceneActor model;
         scope_begins++;
         if(depth==NS)fail();q=&stack[depth++];memset(q,0,sizeof(*q));q->event_index=UINT32_MAX;q->d.group_parent=UINT32_MAX;q->d.group_child=UINT32_MAX;
-        q->d.draw.owner_actor=UINT32_MAX;q->d.draw.order=++sequence;q->begin=(uintptr_t)e.primitive;
+        q->d.draw.owner_actor=UINT32_MAX;q->d.draw.order=++sequence;q->begin=(uintptr_t)e.primitive;q->range=UINT32_MAX;
+        if(range_count<ND&&scene_mapped(n->actor,0x58)){ScopeRange *r=&ranges[q->range=range_count++];const unsigned char *a=(const unsigned char *)n->actor;
+            memset(r,0,sizeof(*r));r->begin=q->begin;r->kind=word(a+0x2e);r->mode=a[0x23];r->flags=dword(a+0x54);r->path=(uint8_t)n->path;r->group=group_depth!=0;}
         /* 304F0 owns the reserved scratch slot even when the alternate active
          * prefix is empty. Its parent/ordinal supplies identity, not that count. */
         if(group_depth&&n->actor==e.pools[2]){p=2;s=0;}
-        else if(!locate(&e,n->actor,&p,&s))return;
+        else if(!locate(&e,n->actor,&p,&s))SCOPE_DROP("locate");
         scene_read_actor(n->actor,p,s,&q->d.draw.state);q->d.draw.flags=1;
         mode_begins[q->d.draw.state.render_mode]++;
-        if(p==2&&s==0){Group *g;if(!group_depth)return;g=&groups[group_depth-1];if(!g->valid)return;
+        if(p==2&&s==0){Group *g;if(!group_depth)SCOPE_DROP("group");g=&groups[group_depth-1];if(!g->valid)SCOPE_DROP("group_parent");
             q->d.draw.state.pool=3;q->d.draw.state.slot=g->child;q->d.group_parent=g->key;q->d.group_child=g->child;memcpy(q->d.camera,g->camera,12);
             memcpy(q->d.group_local,g->local,12);memcpy(q->d.group_rotation_q12,g->rotation,36);memcpy(q->d.group_translation,g->translation,12);
             q->d.group_accumulation=g->accumulation;q->d.group_flags=g->flags;
         }else if(points[p][s].valid)memcpy(q->d.camera,points[p][s].xyz,12);
-        else if(!(q->d.draw.state.render_flags&0x40000000u)&&n->path!=2&&q->d.draw.state.render_mode!=5)return;
+        else if(!(q->d.draw.state.render_flags&0x40000000u)&&n->path!=2&&q->d.draw.state.render_mode!=5)SCOPE_DROP("camera");
         if(census_path&&*census_path&&((q->d.draw.state.render_flags&0x8000000u)||q->d.group_parent!=UINT32_MAX)){
             CensusEvent *ev;if(event_count==ND)fail();q->event_index=event_count++;ev=&events[q->event_index];memset(ev,0,sizeof(*ev));
             ev->actor=q->d.draw.state;ev->path=n->path;ev->parent=q->d.group_parent;ev->child=q->d.group_child;ev->parts=n->count;ev->gate=e.paired_gate;
         }
         q->d.family=n->path==2?3:q->d.draw.state.render_mode==5?2:1;q->d.draw.draw_path=n->path;
-        if(q->d.family==1 && q->d.draw.state.render_mode!=0 && q->d.draw.state.render_mode!=1 && q->d.draw.state.render_mode!=6 && q->d.draw.state.render_mode!=8)return;
+        if(q->d.family==1 && q->d.draw.state.render_mode!=0 && q->d.draw.state.render_mode!=1 && q->d.draw.state.render_mode!=6 && q->d.draw.state.render_mode!=8)SCOPE_DROP("mode");
         q->d.origin[0]=(int8_t)n->stream[0];if(q->d.draw.state.render_flags&16)q->d.origin[0]=-q->d.origin[0];q->d.origin[1]=(int8_t)n->stream[1];
         q->d.draw.screen[0]=(int16_t)word((const unsigned char *)n->actor+12);q->d.draw.screen[1]=(int16_t)word((const unsigned char *)n->actor+14);
         q->d.draw.native_depth=(int16_t)word((const unsigned char *)n->actor+16);
@@ -91,11 +100,11 @@ static void sprite_body(const HercSceneSpriteNotice *n)
         model=q->d.draw.state;model.first_part=model.part_count=0;
         if(q->d.family==1){model.render_mode=0;scene_eng1_parts(&e,&model,0,&q->model,&q->count);}
         else scene_eng1_draw_parts(&e,&model,0,&q->model,&q->count,(int16_t)q->d.draw.model_y_offset,n->path);
-        if(!q->count||q->count!=n->count){free(q->model);q->model=NULL;return;}
+        if(!q->count||q->count!=n->count){free(q->model);q->model=NULL;SCOPE_DROP("parts");}
         q->d.scale_q8[0]=q->d.scale_q8[1]=256;
         if(q->d.family==1){SceneActor *a=&q->d.draw.state;int sx=256,sy=256;
             if(a->render_mode==6){sx=a->scale[0];sy=(a->render_flags&128)?a->scale[1]:sx;}
-            else if(a->render_mode!=1){int z=q->d.draw.native_depth;if(z<=0)return;sx=(int32_t)((uint32_t)a->scale[0]*(uint32_t)(e.state.focal>>1))/z;sy=(a->render_flags&128)?(int32_t)((uint32_t)a->scale[1]*(uint32_t)(e.state.focal>>1))/z:sx;}
+            else if(a->render_mode!=1){int z=q->d.draw.native_depth;if(z<=0){free(q->model);q->model=NULL;SCOPE_DROP("depth");}sx=(int32_t)((uint32_t)a->scale[0]*(uint32_t)(e.state.focal>>1))/z;sy=(a->render_flags&128)?(int32_t)((uint32_t)a->scale[1]*(uint32_t)(e.state.focal>>1))/z:sx;}
             if((sx|sy)==256)sx=sy=256;q->d.scale_q8[0]=sx;q->d.scale_q8[1]=sy;
             q->d.rotation_q15[0]=2*e.sprite_trig[a->rotation[2]&1023];q->d.rotation_q15[1]=2*e.sprite_trig[(a->rotation[2]+256)&1023];
             /* 04010's unit, unrotated sampling endpoints differ from the
@@ -114,11 +123,13 @@ static void sprite_body(const HercSceneSpriteNotice *n)
         }
         q->valid=1;return;
     }
-    if(!depth)fail();q=&stack[--depth];if(!q->valid){scope_drops++;free(q->model);return;}
-    if(q->d.family==1){uintptr_t end=(uintptr_t)e.primitive;if(end<q->begin||(end-q->begin)%40){free(q->model);return;}
-        total=(uint32_t)((end-q->begin)/40);if(total>256||!total||total%q->count){free(q->model);return;}
+    if(!depth)fail();q=&stack[--depth];
+    if(q->range!=UINT32_MAX){ranges[q->range].end=(uintptr_t)e.primitive;ranges[q->range].valid=(uint8_t)q->valid;}
+    if(!q->valid){scope_drops++;free(q->model);return;}
+    if(q->d.family==1){uintptr_t end=(uintptr_t)e.primitive;if(end<q->begin||(end-q->begin)%40){free(q->model);SCOPE_DROP("stride");}
+        total=(uint32_t)((end-q->begin)/40);if(total>256||!total||total%q->count){free(q->model);SCOPE_DROP("total");}
         for(i=0;i<total;i++)q->addresses[i]=q->begin+i*40;
-    }else {total=q->packets;if(total!=q->count||!q->matrix){free(q->model);return;}}
+    }else {total=q->packets;if(total!=q->count||!q->matrix){free(q->model);SCOPE_DROP("matrix");}}
     q->d.draw.native_depth=(int16_t)word((const unsigned char *)n->actor+16);
     if(total/q->count)mode_staged[q->d.draw.state.render_mode&255]++;
     for(pass=0;pass<total/q->count;pass++){
@@ -145,7 +156,7 @@ void scene_notify_attach(void *module)
 }
 int scene_notify_active(void){return attached&&running;}
 void scene_notify_reset(void){bound=NULL;attached=running=0;}
-void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");running=1;}
+void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=range_count=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");running=1;}
 void scene_notify_project(const void *out)
 {
     SceneEng1View e;uint32_t p,s;if(!running||!scene_live_eng1(&e)||!attached)return;
@@ -171,6 +182,15 @@ void scene_notify_finish(SceneHostView *host)
     uint32_t i,j;if(depth||group_depth)fail();
     for(i=0;i<draw_count;i++){SceneSubmission *d=&draws[i].draw;for(j=0;j<d->part_count;j++)if(!seen[d->first_part+j])d->flags&=~4u;if(d->flags&8)d->flags&=~4u;}
     host->eng1_notified=attached;host->eng1_sprites=draws;host->eng1_sprite_count=draw_count;host->eng1_sprite_parts=parts;host->eng1_sprite_part_count=part_count;running=0;
+}
+int scene_notify_scope_of(uintptr_t address,char *key,size_t bytes)
+{
+    uint32_t i,best=UINT32_MAX;if(!scene_notify_active())return 0;
+    for(i=0;i<range_count;i++)if(address>=ranges[i].begin&&address<ranges[i].end&&(best==UINT32_MAX||ranges[i].begin>=ranges[best].begin))best=i;
+    if(best==UINT32_MAX)return 0;
+    snprintf(key,bytes,"mode%u/path%u/kind%04x/flags%08x%s/%s",ranges[best].mode,ranges[best].path,ranges[best].kind,(unsigned)ranges[best].flags,
+        ranges[best].group?"/group":"",ranges[best].reason?ranges[best].reason:ranges[best].valid?"staged":"dropped");
+    return 1;
 }
 int scene_notify_owns(uintptr_t address)
 {uint32_t i;if(!scene_notify_active())return 0;for(i=0;i<part_count;i++)if(addresses[i]==address)return 1;return 0;}

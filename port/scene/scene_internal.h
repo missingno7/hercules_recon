@@ -49,6 +49,7 @@ void scene_notify_material(uintptr_t,const struct RendererAc60StateView *);
 void scene_notify_finish(SceneHostView *);
 void scene_notify_report(const SceneSnapshot *,uint32_t sequence);
 int scene_notify_owns(uintptr_t);
+int scene_notify_scope_of(uintptr_t,char *,size_t);
 struct SceneCoverageSprites;
 void scene_notify_coverage(struct SceneCoverageSprites *);
 SceneAssets *scene_eng1_assets(const SceneEng1View *,uint32_t,uint32_t);

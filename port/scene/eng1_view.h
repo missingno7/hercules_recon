@@ -3,7 +3,7 @@
 #define HERCULES_SCENE_ENG1_VIEW_H
 #include "scene.h"
 #include "../../src/shared/resource_record.h"
-enum { SCENE_ENG1_ACCESS_VERSION=6 };
+enum { SCENE_ENG1_ACCESS_VERSION=7 };
 typedef struct SceneEng1View {
     uint32_t version, size;
     const unsigned char *root, *meshes, *uvs, *cell_info, *sections;
@@ -31,6 +31,10 @@ typedef struct SceneEng1View {
     const unsigned char *object_topology,*object_shapes,*object_uvs,*object_head;
     uint32_t object_count,object_colour,object_ambient;
     int32_t face_gate; /* g_6ffbc: 31540 draws w&8, w&4 (not w&1) faces only while nonzero */
+    /* Alternate capacity 713BA. Kinds with bit 0x8000 (allocator 27B00) live in
+     * [limits[2],partner_limit); 05370 never scans them, but links one as the
+     * +60 partner of an active-prefix owner with render flag 0x800000. */
+    uint32_t partner_limit;
 } SceneEng1View;
 typedef int (__cdecl *SceneGetEng1View)(uint32_t, SceneEng1View *);
 typedef char scene_eng1_record_layout[sizeof(SceneEng1State)==76 && sizeof(SceneEng1Cell)==48?1:-1];

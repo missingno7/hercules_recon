@@ -68,7 +68,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     if(g_configuration_word_713a8>g_configuration_word_713b4 || g_configuration_word_713a0>g_configuration_word_71432 || g_configuration_word_713b6>g_configuration_word_713ba)return 0;
     v->pools[0]=g_normal_actor_pool;v->limits[0]=g_configuration_word_713a8;v->strides[0]=0x134;
     v->pools[1]=g_middle_actor_pool;v->limits[1]=g_configuration_word_713a0;v->strides[1]=0xec;
-    v->pools[2]=g_alternate_actor_pool;v->limits[2]=g_configuration_word_713b6;v->strides[2]=0x94;
+    v->pools[2]=g_alternate_actor_pool;v->limits[2]=g_configuration_word_713b6;v->strides[2]=0x94;v->partner_limit=g_configuration_word_713ba;
     v->resources=g_actor_resources;v->sprite_cells=&g_actor_link_rows[0][0];
     v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
     for(i=0;i<32;i++){uint16_t key=g_actor_token_references[i][1];v->palette_cache.keys[i]=key;if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;}
