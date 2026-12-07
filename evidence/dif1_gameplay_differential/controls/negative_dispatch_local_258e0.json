@@ -1,0 +1,384 @@
+{
+ "schema": 1,
+ "kind": "gameplay_original_differential",
+ "tool": "scripts/gameplay_differential.py",
+ "tool_sha256": "61249ec7fbcbc3635138ebbd6ae49aade955d10bb5a96365427c1ea0544b4940",
+ "capture_tool_sha256": "092276cc9e7d8fdce3b82f4b188da6b5005f37f6e1a6cdddf19a6f659f9c61fc",
+ "function": {
+  "id": "eng1.dispatch_local_258e0",
+  "status": "CODEGEN_SIMILAR",
+  "rva": "0x258e0",
+  "size": 1056,
+  "source": "src/eng1/actor_pipeline_255f0.cpp",
+  "source_sha256": "442da6d80288a11a063e32fd733829bdf42ba2884039eff556887fd0c673f178",
+  "provider": "_dispatch_local_258e0"
+ },
+ "original": {
+  "path": "assets/pc/HERCULES/ENG1.DLL",
+  "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+ },
+ "port": {
+  "build": "work/dif1/build-neg",
+  "exe_sha256": "656b09653bf81869b3150d0a6bdff7ccbb81fe1d19dcef8d8560293d078eafb6",
+  "eng1_dll_sha256": "7f5f25ce14daa1334e0fcb6cf04c1e762a5446fc431131a1b2fc2b3858ca4633",
+  "provider_check": {
+   "provider_equal": 2409,
+   "body_mismatch": 2,
+   "absent_unselected": 168
+  }
+ },
+ "recovery_sha256": "6e427b83f0f0f2600fae941d83d8f0e8a0cf2f201840f95a81c748ba66c0f8df",
+ "unicorn": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+ "capture": {
+  "routes": [
+   "training",
+   "password9"
+  ],
+  "tapes": [
+   "mixed"
+  ],
+  "ticks": 3000,
+  "tick_plan": "0,1,2,5,20,60,150,300,600,1000,1500,2000,2500,2950",
+  "per_tick": 1,
+  "runs": [
+   {
+    "schema": 1,
+    "target": "eng1!dispatch_local_258e0",
+    "process_exit": 0,
+    "samples": 4,
+    "aborted": 0,
+    "armed_hits": 4,
+    "route": "training",
+    "tape": "mixed",
+    "ticks": 3000,
+    "tick_plan": "0,20,1000,2950",
+    "per_tick": 1,
+    "tool_exit": 0,
+    "seconds": 14.1,
+    "command": [
+     "work/dif1/build-neg/smoke/RelWithDebInfo/hercules_game_smoke.exe",
+     "--headless",
+     "--assets",
+     "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES",
+     "--profile",
+     "work/dif1/controls/raw_eng1_dispatch_local_258e0/training_mixed/profile",
+     "--script-walk",
+     "--steps",
+     "10000",
+     "--eng1-training-ticks",
+     "3000",
+     "--eng1-training-idle",
+     "--game-input-tape",
+     "port/instrumentation/game_smoke_tapes/mixed.tape"
+    ]
+   },
+   {
+    "schema": 1,
+    "target": "eng1!dispatch_local_258e0",
+    "process_exit": 0,
+    "samples": 4,
+    "aborted": 0,
+    "armed_hits": 4,
+    "route": "password9",
+    "tape": "mixed",
+    "ticks": 3000,
+    "tick_plan": "0,20,1000,2950",
+    "per_tick": 1,
+    "tool_exit": 0,
+    "seconds": 16.9,
+    "command": [
+     "work/dif1/build-neg/smoke/RelWithDebInfo/hercules_game_smoke.exe",
+     "--headless",
+     "--assets",
+     "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES",
+     "--profile",
+     "work/dif1/controls/raw_eng1_dispatch_local_258e0/password9_mixed/profile",
+     "--script-walk",
+     "--steps",
+     "10000",
+     "--eng1-training-ticks",
+     "3000",
+     "--eng1-password-idle",
+     "9",
+     "--game-input-tape",
+     "port/instrumentation/game_smoke_tapes/mixed.tape"
+    ]
+   }
+  ]
+ },
+ "cases_captured": 8,
+ "cases_unique": 8,
+ "verdicts": {
+  "EQUAL": 4,
+  "DIVERGENT": 4
+ },
+ "verdict": "DIVERGENT",
+ "first_divergence": {
+  "route": "password9",
+  "tape": "mixed",
+  "sample": "s0000",
+  "tick": 0,
+  "divergence": {
+   "kind": "memory",
+   "where": {
+    "boundary": "return"
+   },
+   "va": "0x00ef00ba",
+   "region": "host:.data",
+   "kind_detail": "original_wrote_port_did_not",
+   "original": "00000000c000000040030000",
+   "port": "000000000000000000000000",
+   "before": "000000000000000000000000",
+   "window_va": "0x00ef00b6",
+   "port_symbol": "_g_host_source_arena+0x2f605a",
+   "original_writer_rva": "0x25ac1"
+  },
+  "descended": []
+ },
+ "cases_with_warnings": 0,
+ "first_warning": null,
+ "cases": [
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0000",
+   "tick": 0,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "EQUAL",
+   "original_instructions": 4129,
+   "compared_boundaries": 2,
+   "compared_pages": 10,
+   "port_written_bytes": 85,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "ba89f35724cc2e8e"
+  },
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0001",
+   "tick": 20,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "EQUAL",
+   "original_instructions": 4338,
+   "compared_boundaries": 2,
+   "compared_pages": 7,
+   "port_written_bytes": 16,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "2612e221b3baaee7"
+  },
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0002",
+   "tick": 1000,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "EQUAL",
+   "original_instructions": 4444,
+   "compared_boundaries": 2,
+   "compared_pages": 8,
+   "port_written_bytes": 14,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "1f2e002b286b97de"
+  },
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0003",
+   "tick": 2950,
+   "tick_call": 1,
+   "callees": 2,
+   "verdict": "EQUAL",
+   "original_instructions": 4904,
+   "compared_boundaries": 3,
+   "compared_pages": 24,
+   "port_written_bytes": 261,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [
+    {
+     "region": "eng1:.data",
+     "page": "0x563ee000"
+    },
+    {
+     "region": "eng1:.data",
+     "page": "0x563ef000"
+    }
+   ],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "ddff6cb278380102"
+  },
+  {
+   "route": "password9",
+   "tape": "mixed",
+   "sample": "s0000",
+   "tick": 0,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "DIVERGENT",
+   "divergence": {
+    "kind": "memory",
+    "where": {
+     "boundary": "return"
+    },
+    "va": "0x00ef00ba",
+    "region": "host:.data",
+    "kind_detail": "original_wrote_port_did_not",
+    "original": "00000000c000000040030000",
+    "port": "000000000000000000000000",
+    "before": "000000000000000000000000",
+    "window_va": "0x00ef00b6",
+    "port_symbol": "_g_host_source_arena+0x2f605a",
+    "original_writer_rva": "0x25ac1"
+   },
+   "original_instructions": 2215,
+   "compared_boundaries": 2,
+   "compared_pages": 6,
+   "port_written_bytes": 23,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "1e1aa9de3b897033"
+  },
+  {
+   "route": "password9",
+   "tape": "mixed",
+   "sample": "s0001",
+   "tick": 20,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "DIVERGENT",
+   "divergence": {
+    "kind": "memory",
+    "where": {
+     "boundary": "return"
+    },
+    "va": "0x00ef00ba",
+    "region": "host:.data",
+    "kind_detail": "original_wrote_port_did_not",
+    "original": "000000006801000040030000",
+    "port": "000000000000000000000000",
+    "before": "000000000000000000000000",
+    "window_va": "0x00ef00b6",
+    "port_symbol": "_g_host_source_arena+0x2f605a",
+    "original_writer_rva": "0x25ac1"
+   },
+   "original_instructions": 2424,
+   "compared_boundaries": 2,
+   "compared_pages": 6,
+   "port_written_bytes": 16,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "575423503dd04a6f"
+  },
+  {
+   "route": "password9",
+   "tape": "mixed",
+   "sample": "s0002",
+   "tick": 1000,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "DIVERGENT",
+   "divergence": {
+    "kind": "memory",
+    "where": {
+     "boundary": "return"
+    },
+    "va": "0x00ef00ba",
+    "region": "host:.data",
+    "kind_detail": "original_wrote_port_did_not",
+    "original": "00000000ec0f000040030000",
+    "port": "000000000000000000000000",
+    "before": "000000000000000000000000",
+    "window_va": "0x00ef00b6",
+    "port_symbol": "_g_host_source_arena+0x2f605a",
+    "original_writer_rva": "0x25ac1"
+   },
+   "original_instructions": 3336,
+   "compared_boundaries": 2,
+   "compared_pages": 10,
+   "port_written_bytes": 46,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "72d8ff06e8b9cdb3"
+  },
+  {
+   "route": "password9",
+   "tape": "mixed",
+   "sample": "s0003",
+   "tick": 2950,
+   "tick_call": 1,
+   "callees": 1,
+   "verdict": "DIVERGENT",
+   "divergence": {
+    "kind": "memory",
+    "where": {
+     "boundary": "return"
+    },
+    "va": "0x00ef00ba",
+    "region": "host:.data",
+    "kind_detail": "original_wrote_port_did_not",
+    "original": "00000000b00a000040030000",
+    "port": "000000000000000000000000",
+    "before": "000000000000000000000000",
+    "window_va": "0x00ef00b6",
+    "port_symbol": "_g_host_source_arena+0x2f605a",
+    "original_writer_rva": "0x25ac1"
+   },
+   "original_instructions": 2740,
+   "compared_boundaries": 2,
+   "compared_pages": 7,
+   "port_written_bytes": 45,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [],
+   "port_only_storage_pages": [],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "93b8557ba556edfe"
+  }
+ ],
+ "seconds": 31.3,
+ "limits": [
+  "Finite: only the captured calls on the chosen routes/ticks are compared; equality proves those inputs only.",
+  "Port side is the regular game-smoke build compiled body (modern MSVC), observed live; VC5 compilation is not exercised.",
+  "Callees are not verified by a caller's case: their effects are replayed from the port transcript (they need their own run).",
+  "Memory covers writable and read-only data sections of host, TITLE and the engine module plus the live stack; heap or OS memory outside these is reported as outside_capture, never assumed.",
+  "Port-only storage (engine module .data beside the section image: source-owned statics, guard records) has no original address; port writes there are listed, not compared. A source-owned static that shadows an original cell shows up as a divergence at that cell.",
+  "Floating point: x87 return values of callees and float arguments are not replayed (case UNSUPPORTED); body float math runs on Unicorn's x87 (original) vs SSE2 (port) and can differ in rounding.",
+  "Host services (SDL, file, audio, timing) are only seen as callees with their recorded results; their behaviour is not checked.",
+  "Concurrent writes by other host threads between debugger events would appear as port body writes.",
+  "Inlining: a callee the port inlined is executed from original instructions (listed as descended); a call the port makes to a port-only helper (CRT, guards) is transparent and its writes count as body writes.",
+  "Uninitialised stack reads by the original body read port residue; they are listed as warnings."
+ ]
+}

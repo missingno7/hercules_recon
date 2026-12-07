@@ -59,3 +59,31 @@ if(MSVC)
                 "$<TARGET_PDB_FILE:hercules_${engine}_diagnostic>" "${smoke_output}" VERBATIM)
     endforeach()
 endif()
+
+# Gameplay differential (scripts/gameplay_differential.py). The call-capture
+# debugger is a standalone EXE that observes a separately started smoke host;
+# it links no game code. Entry counters are a separate opt-in probe build:
+# engine archive objects get MSVC /Gh and the diagnostic DLLs get a private
+# _penter (/Ob0 keeps source-level calls countable). Neither is part of the
+# regular smoke host or any VC5 build.
+add_executable(hercules_call_capture EXCLUDE_FROM_ALL instrumentation/call_capture.c)
+target_link_libraries(hercules_call_capture PRIVATE dbghelp)
+option(HERCULES_BUILD_ENTRY_COUNTS "Diagnostic probe build: per-function engine entry counters (/Gh)" OFF)
+if(HERCULES_BUILD_ENTRY_COUNTS)
+    if(NOT MSVC)
+        message(FATAL_ERROR "Entry counters use MSVC /Gh.")
+    endif()
+    foreach(objects hercules_eng1_objects hercules_eng1_probe_archive_objects hercules_eng3_sweep_objects)
+        if(TARGET ${objects})
+            target_compile_options(${objects} PRIVATE /Gh /Ob0)
+        endif()
+    endforeach()
+    foreach(engine eng1 eng3)
+        foreach(target hercules_${engine}_diagnostic hercules_${engine}_probe_link_audit hercules_${engine}_sweep_link_audit)
+            if(TARGET ${target})
+                target_sources(${target} PRIVATE instrumentation/entry_counts.c)
+                target_compile_definitions(${target} PRIVATE HERCULES_ENTRY_COUNTS_MODULE="${engine}")
+            endif()
+        endforeach()
+    endforeach()
+endif()

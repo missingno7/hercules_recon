@@ -1,0 +1,244 @@
+{
+ "schema": 1,
+ "kind": "gameplay_original_differential",
+ "tool": "scripts/gameplay_differential.py",
+ "tool_sha256": "61249ec7fbcbc3635138ebbd6ae49aade955d10bb5a96365427c1ea0544b4940",
+ "capture_tool_sha256": "092276cc9e7d8fdce3b82f4b188da6b5005f37f6e1a6cdddf19a6f659f9c61fc",
+ "function": {
+  "id": "eng1.eng1_30790",
+  "status": "RECONSTRUCTED",
+  "rva": "0x30790",
+  "size": 656,
+  "source": "src/eng1/render_unit_30010.cpp",
+  "source_sha256": "aa422ab64de37c790d485987b22ba6aa491098fbaf26af8669ff37346fb8a0c7",
+  "provider": "_eng1_30790"
+ },
+ "original": {
+  "path": "assets/pc/HERCULES/ENG1.DLL",
+  "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+ },
+ "port": {
+  "build": "work/dif1/build",
+  "exe_sha256": "e5d18ee0ea7258b4d60ca2bed61f4b9a1438030de3b8fe6251c024edeb6a514b",
+  "eng1_dll_sha256": "dd37d9413c4d504d334bbf29253a92863eb3f5a769fd7c1db456b1172102f59c",
+  "provider_check": {
+   "provider_equal": 2411,
+   "absent_unselected": 168
+  }
+ },
+ "recovery_sha256": "6e427b83f0f0f2600fae941d83d8f0e8a0cf2f201840f95a81c748ba66c0f8df",
+ "unicorn": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+ "capture": {
+  "routes": [
+   "training"
+  ],
+  "tapes": [
+   "mixed"
+  ],
+  "ticks": 3000,
+  "tick_plan": "0,1,2,5,20,60,150,300,600,1000,1500,2000,2500,2950",
+  "per_tick": 1,
+  "runs": [
+   {
+    "schema": 1,
+    "target": "eng1!eng1_30790",
+    "process_exit": 0,
+    "samples": 3,
+    "aborted": 0,
+    "armed_hits": 3,
+    "route": "training",
+    "tape": "mixed",
+    "ticks": 3000,
+    "tick_plan": "0,5,60,600,1500,2950",
+    "per_tick": 1,
+    "tool_exit": 0,
+    "seconds": 12.9,
+    "command": [
+     "work/dif1/build/smoke/RelWithDebInfo/hercules_game_smoke.exe",
+     "--headless",
+     "--assets",
+     "D:\\Prog\\hercules_recon\\assets\\pc\\HERCULES",
+     "--profile",
+     "work/dif1/controls/raw_eng1_eng1_30790/training_mixed/profile",
+     "--script-walk",
+     "--steps",
+     "10000",
+     "--eng1-training-ticks",
+     "3000",
+     "--eng1-training-idle",
+     "--game-input-tape",
+     "port/instrumentation/game_smoke_tapes/mixed.tape"
+    ]
+   }
+  ]
+ },
+ "cases_captured": 3,
+ "cases_unique": 3,
+ "verdicts": {
+  "EQUAL": 3
+ },
+ "verdict": "EQUAL",
+ "first_divergence": null,
+ "cases_with_warnings": 0,
+ "first_warning": null,
+ "cases": [
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0000",
+   "tick": 0,
+   "tick_call": 1,
+   "callees": 15,
+   "verdict": "EQUAL",
+   "original_instructions": 320,
+   "compared_boundaries": 16,
+   "compared_pages": 91,
+   "port_written_bytes": 5516,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    },
+    {
+     "va": "0x00eff750",
+     "size": 4,
+     "pc": "0x30897"
+    },
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    }
+   ],
+   "port_only_storage_pages": [
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95e000"
+    },
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95f000"
+    }
+   ],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "27d15b9f7d4b0152"
+  },
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0001",
+   "tick": 5,
+   "tick_call": 1,
+   "callees": 21,
+   "verdict": "EQUAL",
+   "original_instructions": 461,
+   "compared_boundaries": 22,
+   "compared_pages": 166,
+   "port_written_bytes": 305,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    },
+    {
+     "va": "0x00eff750",
+     "size": 4,
+     "pc": "0x30897"
+    },
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    },
+    {
+     "va": "0x00eff750",
+     "size": 4,
+     "pc": "0x30897"
+    }
+   ],
+   "port_only_storage_pages": [
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95e000"
+    },
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95f000"
+    }
+   ],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "807c4a00c5fd7692"
+  },
+  {
+   "route": "training",
+   "tape": "mixed",
+   "sample": "s0002",
+   "tick": 60,
+   "tick_call": 1,
+   "callees": 27,
+   "verdict": "EQUAL",
+   "original_instructions": 574,
+   "compared_boundaries": 28,
+   "compared_pages": 181,
+   "port_written_bytes": 317,
+   "descended": [],
+   "transparent": 0,
+   "uninitialised_stack_reads": [
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    },
+    {
+     "va": "0x00eff750",
+     "size": 4,
+     "pc": "0x30897"
+    },
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    },
+    {
+     "va": "0x00eff758",
+     "size": 4,
+     "pc": "0x308f5"
+    }
+   ],
+   "port_only_storage_pages": [
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95e000"
+    },
+    {
+     "region": "eng1:.data",
+     "page": "0x5d95f000"
+    }
+   ],
+   "code_immediates_bound": 144,
+   "binding_conflicts": 0,
+   "input_signature": "4e85f49b4bc892f7"
+  }
+ ],
+ "seconds": 13.0,
+ "limits": [
+  "Finite: only the captured calls on the chosen routes/ticks are compared; equality proves those inputs only.",
+  "Port side is the regular game-smoke build compiled body (modern MSVC), observed live; VC5 compilation is not exercised.",
+  "Callees are not verified by a caller's case: their effects are replayed from the port transcript (they need their own run).",
+  "Memory covers writable and read-only data sections of host, TITLE and the engine module plus the live stack; heap or OS memory outside these is reported as outside_capture, never assumed.",
+  "Port-only storage (engine module .data beside the section image: source-owned statics, guard records) has no original address; port writes there are listed, not compared. A source-owned static that shadows an original cell shows up as a divergence at that cell.",
+  "Floating point: x87 return values of callees and float arguments are not replayed (case UNSUPPORTED); body float math runs on Unicorn's x87 (original) vs SSE2 (port) and can differ in rounding.",
+  "Host services (SDL, file, audio, timing) are only seen as callees with their recorded results; their behaviour is not checked.",
+  "Concurrent writes by other host threads between debugger events would appear as port body writes.",
+  "Inlining: a callee the port inlined is executed from original instructions (listed as descended); a call the port makes to a port-only helper (CRT, guards) is transparent and its writes count as body writes.",
+  "Uninitialised stack reads by the original body read port residue; they are listed as warnings."
+ ]
+}
