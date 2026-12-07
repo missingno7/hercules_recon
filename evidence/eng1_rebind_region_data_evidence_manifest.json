@@ -1,0 +1,867 @@
+{
+ "schema": 1,
+ "description": "own8 measured ENG1 data-provider prefixes for the camera and resource-rebind cells 0x70c60..0x70ed8 and their resource_data.c companions, re-measured against the current sources. Never grants function, translation-unit, placement, linker-layout, allocation-extent, grouping or whole-image acceptance.",
+ "oracle": {
+  "path": "assets/pc/HERCULES/ENG1.DLL",
+  "sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+ },
+ "toolchain_id": "msvc5_rtm",
+ "inputs_sha256": {
+  "evidence/eng1_camera.json": "42f52814b488bedabba5bfe41694fb43e7768e8c79457723de1d371eece46ecc",
+  "evidence/own8_owner/operands.json": "d173cdff8972859247d5da8c4f05b0658e72dee9350bf1400742294560f804e7",
+  "evidence/pk19_owner/binding_review.json": "b79e26225882278c18303bd43c7c61bbfa4c15d88497b5c268b38c5f77d1ef36",
+  "evidence/resource_provider_region.json": "f8ccbf8129baa00e8ada65d2050f489b8f262c147362be73a0907e730fc5250d",
+  "evidence/resource_rebind_region.json": "0ac07352b94cd5b6badc0c9cfcbc9b9b7e1422284fd31e5ebb51b8e726166455"
+ },
+ "providers": [
+  {
+   "source": "src/eng1/camera_storage.c",
+   "source_sha256": "361e634bc7cab44dea4efa6fbd8669f08e7913ba51ca4b4048acb65b4e1d6589",
+   "flags": [
+    "/O2"
+   ],
+   "evidence": [
+    "evidence/eng1_camera.json",
+    "evidence/own8_owner/operands.json"
+   ],
+   "fields": [
+    {
+     "symbol": "_g_render_transform_70c60",
+     "rva": "0x70c60",
+     "size": 32,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_render_identity_5ce28",
+     "rva": "0x5ce28",
+     "size": 32,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_x_70ca0",
+     "rva": "0x70ca0",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_y_70ca4",
+     "rva": "0x70ca4",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_z_70ca8",
+     "rva": "0x70ca8",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_grid_x_70cac",
+     "rva": "0x70cac",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_grid_y_70cb0",
+     "rva": "0x70cb0",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_grid_z_70cb4",
+     "rva": "0x70cb4",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_offset_x_70cb8",
+     "rva": "0x70cb8",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_offset_y_70cbc",
+     "rva": "0x70cbc",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_offset_z_70cc0",
+     "rva": "0x70cc0",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_prior_x_70cc4",
+     "rva": "0x70cc4",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_prior_y_70cc8",
+     "rva": "0x70cc8",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_angle_x_70cd0",
+     "rva": "0x70cd0",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_angle_y_70cd4",
+     "rva": "0x70cd4",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_center_x_70cdc",
+     "rva": "0x70cdc",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_center_y_70ce0",
+     "rva": "0x70ce0",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_focal_70ce4",
+     "rva": "0x70ce4",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_iterations_70cfd",
+     "rva": "0x70cfd",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_bounds_id_70cff",
+     "rva": "0x70cff",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_adjust_x_70d02",
+     "rva": "0x70d02",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_adjust_y_70d04",
+     "rva": "0x70d04",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_adjust_z_70d06",
+     "rva": "0x70d06",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_depth_low_70d0c",
+     "rva": "0x70d0c",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_depth_high_70d0e",
+     "rva": "0x70d0e",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_flags_70d10",
+     "rva": "0x70d10",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_z_offset_70d18",
+     "rva": "0x70d18",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_z_base_70d1c",
+     "rva": "0x70d1c",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_threshold_x_5e058",
+     "rva": "0x5e058",
+     "size": 34,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_threshold_y_5e080",
+     "rva": "0x5e080",
+     "size": 34,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_camera_threshold_z_5e0a8",
+     "rva": "0x5e0a8",
+     "size": 34,
+     "scope": "prefix"
+    }
+   ]
+  },
+  {
+   "source": "src/eng1/resource_data.c",
+   "source_sha256": "01636c60caa7283af5c7a345208f7d572446f8dfd31cfa530b966560e60b9c1c",
+   "flags": [
+    "/O2"
+   ],
+   "evidence": [
+    "evidence/resource_rebind_region.json",
+    "evidence/resource_provider_region.json",
+    "evidence/pk19_owner/binding_review.json",
+    "evidence/own8_owner/operands.json"
+   ],
+   "include_sha256": {
+    "src/eng1/resource_runtime_data.h": "238276558fce98c462f9a06b511623de6a0bc63f4551e82be856cf36d7002b72",
+    "src/eng1/group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+    "src/shared/resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92"
+   },
+   "unmeasured_definitions": [
+    {
+     "symbol": "_g_resource_suffix",
+     "rva": "0x4d914",
+     "reason": "C const string: VC5 emits read-only COFF .rdata, the original bytes sit in writable PE .data; content is compared separately, storage class is not claimed"
+    },
+    {
+     "symbol": "_g_provider_bad_id_format",
+     "rva": "0x4d924",
+     "reason": "C const string: VC5 emits read-only COFF .rdata, the original bytes sit in writable PE .data; content is compared separately, storage class is not claimed"
+    }
+   ],
+   "fields": [
+    {
+     "symbol": "_pending_action_group_table",
+     "rva": "0x713e0",
+     "size": 80,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_kind_info",
+     "rva": "0x6fee8",
+     "size": 8,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_active_resource_record",
+     "rva": "0x72864",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_loading_resource",
+     "rva": "0x4d7f8",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_reported_total_bytes",
+     "rva": "0x6ee6c",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_resource_start_tick",
+     "rva": "0x6ee70",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_packed_byte_70cf0",
+     "rva": "0x70cf0",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_packed_byte_70cf1",
+     "rva": "0x70cf1",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_packed_byte_70cf2",
+     "rva": "0x70cf2",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_active_category_70cfe",
+     "rva": "0x70cfe",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_mode_table_value_70d00",
+     "rva": "0x70d00",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_active_row_70d01",
+     "rva": "0x70d01",
+     "size": 1,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_selected_width_70d12",
+     "rva": "0x70d12",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_element_width_70d14",
+     "rva": "0x70d14",
+     "size": 2,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d28",
+     "rva": "0x70d28",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d2c",
+     "rva": "0x70d2c",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d30",
+     "rva": "0x70d30",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d34",
+     "rva": "0x70d34",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d38",
+     "rva": "0x70d38",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d3c",
+     "rva": "0x70d3c",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d40",
+     "rva": "0x70d40",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d44",
+     "rva": "0x70d44",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d48",
+     "rva": "0x70d48",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d4c",
+     "rva": "0x70d4c",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d50",
+     "rva": "0x70d50",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d54",
+     "rva": "0x70d54",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_header_pointer_70d58",
+     "rva": "0x70d58",
+     "size": 4,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70d5c",
+     "size": 380,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_allocated_row_slots_71e40",
+     "rva": "0x71e40",
+     "size": 128,
+     "scope": "prefix"
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70d6c",
+     "size": 4,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.header_pointer_70d6c",
+      "elements": null,
+      "offset": 16,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133260,
+       "size": 5,
+       "operand": 0,
+       "sha256": "c4e2238232343cd4db4f055fc0600bd38424dacc54237434bfc53973d43cfe9c"
+      },
+      "original_operands": 1
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70d70",
+     "size": 60,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.reset_dwords",
+      "elements": null,
+      "offset": 20,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133309,
+       "size": 5,
+       "operand": 1,
+       "sha256": "7c7d87055105e73a904c20b7a422018ae3242b9276ff1eae726ccd7ff0977b99"
+      },
+      "original_operands": 1
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70dac",
+     "size": 2,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.reset_count",
+      "elements": null,
+      "offset": 80,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133238,
+       "size": 7,
+       "operand": 0,
+       "sha256": "131ce1b5ec19788554dbf52eb1198cecb7816ef03f42a586687e54f5c79992ae"
+      },
+      "original_operands": 2
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70dae",
+     "size": 30,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.reset_words",
+      "elements": null,
+      "offset": 82,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133318,
+       "size": 5,
+       "operand": 1,
+       "sha256": "74f4ddb27886af44f7ea31e17701d7d937c0f5b09e508a8512ac93db182c8fa4"
+      },
+      "original_operands": 1
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70dcc",
+     "size": 64,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.rebuilt_row_pointers",
+      "elements": null,
+      "offset": 112,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133428,
+       "size": 5,
+       "operand": 1,
+       "sha256": "5a532994c1f1e735de5f8aa212f4784bee7d1095e98a820374fe5e8c9658cc41"
+      },
+      "original_operands": 6
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70e0c",
+     "size": 64,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.rebuilt_row_offsets",
+      "elements": null,
+      "offset": 176,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 105671,
+       "size": 7,
+       "operand": 1,
+       "sha256": "f0760e0a53e36120e69779db1e5fc436a80debcccb6d28c8c0141f5f3527822e"
+      },
+      "original_operands": 7
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70e2c",
+     "size": 2,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.rebuilt_row_offsets[16]",
+      "elements": 1,
+      "offset": 208,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 105646,
+       "size": 7,
+       "operand": 1,
+       "sha256": "64ccfc0d85173aff69379cd47afeaef4f98f7c56ebe404dcf509590af435195a"
+      },
+      "original_operands": 7
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70e4c",
+     "size": 128,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.group",
+      "elements": null,
+      "offset": 240,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133271,
+       "size": 5,
+       "operand": 1,
+       "sha256": "6cc45817028266cbf54e06cf1fa3ab50d302b5ebf0d78fb91f157386ad923b4a"
+      },
+      "original_operands": 2
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70e6c",
+     "size": 96,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.group.bounds_by_row",
+      "elements": null,
+      "offset": 272,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 185632,
+       "size": 7,
+       "operand": 1,
+       "sha256": "f4150014fa505cf18875af16ac0c59840bb6f8324ace7cb623aae5c7366f88b2"
+      },
+      "original_operands": 4
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70e6e",
+     "size": 2,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.group.bounds_by_row[0][1]",
+      "elements": 1,
+      "offset": 274,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 185639,
+       "size": 7,
+       "operand": 1,
+       "sha256": "7b93643f08872d666c13276ca2f8df43dab1ec7eec8d124d81a7a256fb17ef7b"
+      },
+      "original_operands": 3
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ecc",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.clear_byte",
+      "elements": null,
+      "offset": 368,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 132835,
+       "size": 7,
+       "operand": 0,
+       "sha256": "9840ea99abbf0b4d36851341b606fd9cc710844046f0cae87210cbeccc1e1ac9"
+      },
+      "original_operands": 1
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ecd",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.header_byte",
+      "elements": null,
+      "offset": 369,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 12970,
+       "size": 5,
+       "operand": 1,
+       "sha256": "3041af4808862384b907fb2734de2e0419c324fda075efe6bc3b4f67288b0de0"
+      },
+      "original_operands": 3
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ece",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.group_count",
+      "elements": null,
+      "offset": 370,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 133200,
+       "size": 6,
+       "operand": 0,
+       "sha256": "01af94fa2b17dd3a7e64afa701012dee7b108b91cbba401142dddb65b3084e11"
+      },
+      "original_operands": 11
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ecf",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.group_flag",
+      "elements": null,
+      "offset": 371,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 129188,
+       "size": 5,
+       "operand": 1,
+       "sha256": "2d24e0361993503a90422fbcb4703078f6be838f6e05d0bc1929c25345edc479"
+      },
+      "original_operands": 4
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ed0",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.root_count_0",
+      "elements": null,
+      "offset": 372,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 129313,
+       "size": 5,
+       "operand": 1,
+       "sha256": "a2e31680b8d07fb019c97b5856401402b772e881883f9f667addbed6ae51603b"
+      },
+      "original_operands": 4
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ed1",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.root_count_1",
+      "elements": null,
+      "offset": 373,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 11443,
+       "size": 5,
+       "operand": 1,
+       "sha256": "e00250ac4c46ba6469b235b429e58d423e70cb1c2a84448c500758311dfdade2"
+      },
+      "original_operands": 3
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ed2",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.root_count_2",
+      "elements": null,
+      "offset": 374,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 11648,
+       "size": 7,
+       "operand": 1,
+       "sha256": "ef911a137f869bba467f1e9e9babd23d257b321d660d50085822611edca8c15b"
+      },
+      "original_operands": 5
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ed3",
+     "size": 1,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.root_count_3",
+      "elements": null,
+      "offset": 375,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 132829,
+       "size": 6,
+       "operand": 0,
+       "sha256": "4e2559140d97b97f346e6b1c14694b970cecad388b7f23c747655f8aa230a19b"
+      },
+      "original_operands": 2
+     }
+    },
+    {
+     "symbol": "_g_resource_rebind_state_70d5c",
+     "rva": "0x70ed4",
+     "size": 4,
+     "scope": "prefix",
+     "owner_storage": "complete-owner-member-v1",
+     "member": {
+      "header": "src/eng1/resource_runtime_data.h",
+      "type": "ResourceRebindState",
+      "path": "fields.resource_root",
+      "elements": null,
+      "offset": 376,
+      "owner_size": 380,
+      "owner_rva": 462172,
+      "identity": {
+       "rva": 128718,
+       "size": 5,
+       "operand": 1,
+       "sha256": "e9bb3838bd5793519167d6e1fb382266ccaac200e3c74b1a29a1d06226dc9d3f"
+      },
+      "original_operands": 8
+     }
+    }
+   ]
+  }
+ ],
+ "verifier": "evidence/own8_owner/verify_manifest.py (stock scripts/eng1_data_evidence.py per-provider measurement plus the member/exclusion checks)",
+ "notes": [
+  "Plain fields use the stock schema-1 prefix semantics of scripts/eng1_data_evidence.py.",
+  "complete-owner-member-v1 fields are address-identified views of the one complete owner whose allocation is the pk19 model (evidence/pk19_owner); each names its declared member path, offset and one original operand identity. A member view is never an allocation extent or grouping claim.",
+  "Interior folded-index displacements (0x70e2c, 0x70e6e) are recorded as one element, the original access footprint.",
+  "unmeasured_definitions are current public definitions deliberately not claimed by this manifest."
+ ]
+}

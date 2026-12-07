@@ -1,0 +1,4559 @@
+{
+ "schema": 1,
+ "family": "eng1_36b90_camera_adjust",
+ "scope": "ENG1 0x36b90 proximity camera-Y adjustment. Full 0x134-byte synthetic actor; the measure_absolute_vector, 2ae50, 2aa30 and release_actor bodies are stubbed with scripted outputs and observed arguments/order. Signed WORD gate compares, unsigned planar distance (DWORD read masked to 16 bits), the interpolation IDIV for lo<=d<hi, the three 0x70d04 store values, hi+0x80 argument pair and the release decision are compared. No owner extent or matching claim.",
+ "functions": [
+  "eng1.36b90"
+ ],
+ "regions": [
+  {
+   "name": "actor",
+   "va": "0x61001000",
+   "size": 308,
+   "kind": "buffer",
+   "writable": true,
+   "initial": {
+    "fill": "0xa5"
+   },
+   "writes": []
+  },
+  {
+   "name": "target",
+   "va": "0x61002000",
+   "size": 308,
+   "kind": "buffer",
+   "writable": false,
+   "initial": {
+    "fill": "0x5a"
+   },
+   "writes": []
+  },
+  {
+   "name": "frame_owner",
+   "rva": "0x734f4",
+   "size": 4,
+   "kind": "global",
+   "writable": false,
+   "initial": {
+    "fill": 0
+   },
+   "writes": [
+    [
+     0,
+     "u32",
+     "$target"
+    ]
+   ]
+  },
+  {
+   "name": "camera_adjust_y",
+   "rva": "0x70d04",
+   "size": 2,
+   "kind": "global",
+   "writable": true,
+   "initial": {
+    "fill": "0xa5"
+   },
+   "writes": [],
+   "trace_writes": true
+  }
+ ],
+ "bindings": {
+  "_g_frame_global_734f4": "$frame_owner",
+  "_g_camera_adjust_y_70d04": "$camera_adjust_y"
+ },
+ "stubs": {
+  "measure_absolute_vector": {
+   "rva": "0x2ac10",
+   "symbols": [
+    "_measure_absolute_vector"
+   ],
+   "args": [
+    "u32",
+    "u32",
+    "u32"
+   ],
+   "stack_scratch": {
+    "2": 12
+   },
+   "observe": [
+    "actor",
+    "camera_adjust_y"
+   ],
+   "default": {
+    "writes": [
+     [
+      {
+       "arg": 2
+      },
+      0,
+      "u16",
+      "$mx"
+     ],
+     [
+      {
+       "arg": 2
+      },
+      2,
+      "u16",
+      "$my"
+     ],
+     [
+      {
+       "arg": 2
+      },
+      4,
+      "u16",
+      "$mz"
+     ],
+     [
+      {
+       "arg": 2
+      },
+      6,
+      "u16",
+      "$planar"
+     ],
+     [
+      {
+       "arg": 2
+      },
+      8,
+      "u16",
+      "$dist"
+     ],
+     [
+      {
+       "arg": 2
+      },
+      10,
+      "u16",
+      "$dir"
+     ]
+    ]
+   }
+  },
+  "actor_2ae50": {
+   "rva": "0x2ae50",
+   "symbols": [
+    "_eng1_native_code_target_002ae50"
+   ],
+   "args": [
+    "u32"
+   ],
+   "observe": [
+    "actor",
+    "camera_adjust_y"
+   ],
+   "default": {
+    "eax": 0
+   }
+  },
+  "actor_2aa30": {
+   "rva": "0x2aa30",
+   "symbols": [
+    "_eng1_native_code_target_002aa30"
+   ],
+   "args": [
+    "u32",
+    "u32",
+    "u32"
+   ],
+   "observe": [
+    "actor",
+    "camera_adjust_y"
+   ],
+   "default": {
+    "eax": "$hit"
+   }
+  },
+  "release_actor": {
+   "rva": "0x27e20",
+   "symbols": [
+    "_release_actor"
+   ],
+   "args": [
+    "u32"
+   ],
+   "observe": [
+    "actor",
+    "camera_adjust_y"
+   ],
+   "default": {
+    "eax": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "gate_z64_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 64,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z64_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 64,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z64_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 64,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z64_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 64,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z65_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 65,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z65_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 65,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z65_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 65,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z65_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 65,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-1_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 65535,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-1_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 65535,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-1_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 65535,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-1_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 65535,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-32768_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 32768,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-32768_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 32768,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-32768_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 32768,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z-32768_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 32768,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z32767_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 32767,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z32767_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 32767,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z32767_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 32767,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z32767_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 32767,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z0_y128",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 128,
+    "mz": 0,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z0_y129",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 129,
+    "mz": 0,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z0_y-32768",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 32768,
+    "mz": 0,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "gate_z0_y0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 80,
+    "dist": 4660,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d3f_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 63,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d3f_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 63,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d40_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 64,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d40_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 64,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d41_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d41_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7f_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 127,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7f_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 127,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d80_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 128,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d80_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 128,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d81_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 129,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d81_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 129,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo40_hi80_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo40_hi80_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 64,
+    "hi": 128,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo0_hi1_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo0_hi1_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo0_hi1_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo0_hi1_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1_lo0_hi1_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 1,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1_lo0_hi1_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 1,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2_lo0_hi1_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 2,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2_lo0_hi1_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 2,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo0_hi1_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo0_hi1_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 0,
+    "hi": 1,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "df_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 15,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "df_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 15,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d10_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 16,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d10_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 16,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d11_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 17,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d11_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 17,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo10_hi10_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo10_hi10_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 16,
+    "hi": 16,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7ffe_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32766,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7ffe_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32766,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7fff_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32767,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d7fff_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32767,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8001_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32769,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8001_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32769,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo7fff_hi8000_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo7fff_hi8000_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 32767,
+    "hi": 32768,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffdf_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65503,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffdf_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65503,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffe0_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65504,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffe0_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65504,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffe1_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65505,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffe1_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65505,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2f_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 47,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2f_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 47,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d30_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 48,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d30_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 48,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d31_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 49,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d31_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 49,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_loffe0_hi30_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_loffe0_hi30_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 65504,
+    "hi": 48,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dff_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 255,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dff_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 255,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d100_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 256,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d100_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 256,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d101_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 257,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d101_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 257,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1ff_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 511,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1ff_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 511,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d200_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 512,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d200_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 512,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d201_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 513,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d201_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 513,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo100_hi200_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo100_hi200_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 256,
+    "hi": 512,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d0_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 0,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2f_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 47,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d2f_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 47,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d30_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 48,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d30_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 48,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d31_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 49,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d31_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 49,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1f_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 31,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d1f_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 31,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d20_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d20_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d21_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 33,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d21_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 33,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "dffff_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 65535,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo30_hi20_hit0",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 0
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  },
+  {
+   "name": "d8000_lo30_hi20_hit1",
+   "entry": "eng1.36b90",
+   "vars": {
+    "lo": 48,
+    "hi": 32,
+    "mx": 0,
+    "my": 0,
+    "mz": 0,
+    "planar": 32768,
+    "dist": 48879,
+    "dir": 22136,
+    "hit": 1
+   },
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "responses": {}
+  }
+ ],
+ "random_cases": [
+  {
+   "name": "seeded",
+   "entry": "eng1.36b90",
+   "vars": {},
+   "args": [
+    "$actor"
+   ],
+   "writes": {
+    "actor": [
+     [
+      "0x88",
+      "u16",
+      "$lo"
+     ],
+     [
+      "0x8a",
+      "u16",
+      "$hi"
+     ]
+    ]
+   },
+   "seed": 224144,
+   "count": 200,
+   "generate": {
+    "lo": {
+     "min": 0,
+     "max": 65535
+    },
+    "hi": {
+     "min": 0,
+     "max": 65535
+    },
+    "mx": {
+     "min": 0,
+     "max": 65535
+    },
+    "my": {
+     "choices": [
+      0,
+      127,
+      128,
+      129,
+      65535,
+      32768
+     ]
+    },
+    "mz": {
+     "choices": [
+      0,
+      63,
+      64,
+      65,
+      65535,
+      32768
+     ]
+    },
+    "planar": {
+     "min": 0,
+     "max": 65535
+    },
+    "dist": {
+     "min": 0,
+     "max": 65535
+    },
+    "dir": {
+     "min": 0,
+     "max": 65535
+    },
+    "hit": {
+     "choices": [
+      0,
+      1,
+      2,
+      2147483648
+     ]
+    }
+   }
+  }
+ ]
+}

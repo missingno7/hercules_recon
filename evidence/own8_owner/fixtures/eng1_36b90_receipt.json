@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "kind": "dual_compiler_bounded_function_differential",
+ "selector": "eng1.36b90",
+ "fixture": "evidence/own8_owner/fixtures/eng1_36b90.json",
+ "fixture_sha256": "3eec3e9a914a1550e3e78d9d73fedd29885293f7b8bd51f94b328ffbeba094a6",
+ "full_receipt": "work/own8/fx/eng1_36b90.json (lane-local, 12 MB, regenerable)",
+ "full_receipt_sha256": "92b69f390594dca103dee9a02a99dd9a8c66d653c4fbaa9f1e18460ea1c2131d",
+ "compilers": {
+  "vc5": {
+   "passed": 330,
+   "cases_run": 330,
+   "first_divergence": null,
+   "compiler_calls": 1,
+   "builds": [
+    {
+     "compiler": "vc5",
+     "object_sha256": "89c614fe4bed237697f3db9d01e2cba52dc551eafb9d431e84ef4d6f40b603ef",
+     "source": "src/eng1/player_unit_36030.c",
+     "source_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f"
+    }
+   ],
+   "provenance_keys": [
+    "emulator",
+    "fixture_sha256",
+    "harness_sha256",
+    "head",
+    "input_sha256",
+    "python",
+    "recovery_sha256",
+    "source_sha256",
+    "support_sha256",
+    "target",
+    "target_sha256",
+    "toolchain"
+   ]
+  },
+  "modern-msvc": {
+   "passed": 330,
+   "cases_run": 330,
+   "first_divergence": null,
+   "compiler_calls": 1,
+   "builds": [
+    {
+     "compiler": "modern-msvc",
+     "object_sha256": "836d5dea14cc8bda8b02c1ef0d950fb81c6456f45001822aaf4a30f993eded73",
+     "source": "src/eng1/player_unit_36030.c",
+     "source_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f"
+    }
+   ],
+   "provenance_keys": [
+    "emulator",
+    "fixture_sha256",
+    "harness_sha256",
+    "head",
+    "input_sha256",
+    "python",
+    "recovery_sha256",
+    "source_sha256",
+    "support_sha256",
+    "target",
+    "target_sha256",
+    "toolchain"
+   ]
+  }
+ },
+ "compiler_calls": 2,
+ "passed": 660,
+ "cases_run": 660,
+ "limit": "Each compiler is independently compared with the pinned original; finite fixture domains only.",
+ "command": "python -B scripts/differential.py eng1.36b90 evidence/own8_owner/fixtures/eng1_36b90.json --output work/own8/fx/eng1_36b90.json --original-root <checkout with assets> --compiler both",
+ "base": "9584f50",
+ "recovery_sha256": "bc80272aa64234eea8a01c3fad1b67a5b6f68b1d7c649d5821b140f6e27e63f0"
+}

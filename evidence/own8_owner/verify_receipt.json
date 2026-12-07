@@ -1,0 +1,288 @@
+{
+ "schema": 1,
+ "result": "PASS",
+ "manifest": {
+  "path": "evidence\\eng1_rebind_region_data_evidence_manifest.json",
+  "sha256": "b5d9abb724203477308616d874e43be8aaa8f7e636138659bacd26b64e988428"
+ },
+ "verifier": {
+  "path": "evidence/own8_owner/verify_manifest.py",
+  "sha256": "dd1cf4fe106dec9d107c3d474c18002c3ad53c69ab74bdac5348974abdd37198"
+ },
+ "stock": {
+  "result": "MISMATCH",
+  "report": "D:\\Prog\\hercules_recon\\work\\campaign_s\\own8\\wt\\work\\own8\\verify\\stock_report.json",
+  "toolchain": "msvc5_rtm",
+  "providers": [
+   {
+    "source": "src/eng1/camera_storage.c",
+    "source_sha256": "361e634bc7cab44dea4efa6fbd8669f08e7913ba51ca4b4048acb65b4e1d6589",
+    "object_sha256": "8685f0762a5fd79827771bc0bdd547728198d1022b789dde6ce81cb853da6e88",
+    "fields": [
+     "exact"
+    ],
+    "field_count": 31
+   },
+   {
+    "source": "src/eng1/resource_data.c",
+    "source_sha256": "01636c60caa7283af5c7a345208f7d572446f8dfd31cfa530b966560e60b9c1c",
+    "object_sha256": "a5d836a974449d9b6d65d5a7777a71fed22ba96abef6b39900dcff9301ceb4fa",
+    "fields": [
+     "exact"
+    ],
+    "field_count": 29
+   }
+  ],
+  "mismatches_accepted_as_declared_exclusions": [
+   {
+    "provider": "src/eng1/resource_data.c",
+    "kind": "public definition manifest mismatch",
+    "missing": [],
+    "unmanifested": [
+     "_g_provider_bad_id_format",
+     "_g_resource_suffix"
+    ]
+   }
+  ]
+ },
+ "excluded_content": [
+  {
+   "symbol": "_g_resource_suffix",
+   "rva": "0x4d914",
+   "coff_section": ".rdata",
+   "bytes": 13,
+   "equal": true,
+   "native_section": ".data (writable, file-backed)"
+  },
+  {
+   "symbol": "_g_provider_bad_id_format",
+   "rva": "0x4d924",
+   "coff_section": ".rdata",
+   "bytes": 19,
+   "equal": true,
+   "native_section": ".data (writable, file-backed)"
+  }
+ ],
+ "member_views": [
+  {
+   "rva": "0x70d6c",
+   "path": "fields.header_pointer_70d6c",
+   "size": 4,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov dword ptr [0x10070d6c], eax",
+   "compiled_offset": 16,
+   "compiled_sizeof": 4,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70d70",
+   "path": "fields.reset_dwords",
+   "size": 60,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov eax, 0x10070d70",
+   "compiled_offset": 20,
+   "compiled_sizeof": 60,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70dac",
+   "path": "fields.reset_count",
+   "size": 2,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov word ptr [0x10070dac], cx",
+   "compiled_offset": 80,
+   "compiled_sizeof": 2,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70dae",
+   "path": "fields.reset_words",
+   "size": 30,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov ecx, 0x10070dae",
+   "compiled_offset": 82,
+   "compiled_sizeof": 30,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70dcc",
+   "path": "fields.rebuilt_row_pointers",
+   "size": 64,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov esi, 0x10070dcc",
+   "compiled_offset": 112,
+   "compiled_sizeof": 64,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70e0c",
+   "path": "fields.rebuilt_row_offsets",
+   "size": 64,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "movsx edx, word ptr [0x10070e0c]",
+   "compiled_offset": 176,
+   "compiled_sizeof": 64,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70e2c",
+   "path": "fields.rebuilt_row_offsets[16]",
+   "size": 2,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "movsx eax, word ptr [0x10070e2c]",
+   "compiled_offset": 208,
+   "compiled_sizeof": 2,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70e4c",
+   "path": "fields.group",
+   "size": 128,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov edi, 0x10070e4c",
+   "compiled_offset": 240,
+   "compiled_sizeof": 128,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70e6c",
+   "path": "fields.group.bounds_by_row",
+   "size": 96,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "movsx eax, word ptr [ecx + 0x10070e6c]",
+   "compiled_offset": 272,
+   "compiled_sizeof": 96,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70e6e",
+   "path": "fields.group.bounds_by_row[0][1]",
+   "size": 2,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "movsx ecx, word ptr [ecx + 0x10070e6e]",
+   "compiled_offset": 274,
+   "compiled_sizeof": 2,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ecc",
+   "path": "fields.clear_byte",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov byte ptr [0x10070ecc], 0",
+   "compiled_offset": 368,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ecd",
+   "path": "fields.header_byte",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov al, byte ptr [0x10070ecd]",
+   "compiled_offset": 369,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ece",
+   "path": "fields.group_count",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov byte ptr [0x10070ece], dl",
+   "compiled_offset": 370,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ecf",
+   "path": "fields.group_flag",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov al, byte ptr [0x10070ecf]",
+   "compiled_offset": 371,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ed0",
+   "path": "fields.root_count_0",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov al, byte ptr [0x10070ed0]",
+   "compiled_offset": 372,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ed1",
+   "path": "fields.root_count_1",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov al, byte ptr [0x10070ed1]",
+   "compiled_offset": 373,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ed2",
+   "path": "fields.root_count_2",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "movsx eax, byte ptr [0x10070ed2]",
+   "compiled_offset": 374,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ed3",
+   "path": "fields.root_count_3",
+   "size": 1,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov byte ptr [0x10070ed3], dl",
+   "compiled_offset": 375,
+   "compiled_sizeof": 1,
+   "layout_ok": true
+  },
+  {
+   "rva": "0x70ed4",
+   "path": "fields.resource_root",
+   "size": 4,
+   "owner_ok": true,
+   "identity_ok": true,
+   "identity_instruction": "mov eax, dword ptr [0x10070ed4]",
+   "compiled_offset": 376,
+   "compiled_sizeof": 4,
+   "layout_ok": true
+  }
+ ],
+ "member_compiles": {
+  "member_probe": {
+   "returncode": 0,
+   "log": "member_probe.c\n",
+   "object_sha256": "2dc3947ea3949832c03cc0944cc49a29e44f69cc7084e463c0d87643576f38e4"
+  }
+ },
+ "plain_fields_without_original_operand": [],
+ "problems": [],
+ "compiler_calls": 3,
+ "scope": "Data-provider measurement and address identity only; no function, TU, allocation-extent, grouping or acceptance claim."
+}
