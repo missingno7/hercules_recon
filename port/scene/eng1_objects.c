@@ -1,7 +1,9 @@
-/* Original ENG1 20670/313E0/31540 and shared u17cb0 object layout. This is a
- * retained-data reader: no game calls, packet XY/UV reads or engine writes.
- * Modes2/3/5/6 use morph/projected-cache dependencies and are not admitted. */
+/* Original ENG1 20670/313E0/31470/31540 and shared u17cb0 object layout. This
+ * is a retained-data reader: no game calls, packet XY/UV reads or engine
+ * writes. Modes2/3/5/6 and parent/child scratch/cache joins are replayed by
+ * modern from these poses; it refuses any slot it cannot prove. */
 #include "eng1_objects.h"
+#include "coverage.h"
 #include <windows.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -117,27 +119,114 @@ static int object_colour(const SceneEng1View *v,const unsigned char *p,uint32_t 
     if(shade!=128){uint32_t r=(((color>>16)&255)*shade>>7)&255,g=(((color>>8)&255)*shade>>7)&255,b=((color&255)*shade>>7)&255;color=(r<<16)|(g<<8)|b;}
     *out=color|0x2c000000u|((flags&4)?0x02000000u:0);return 1;
 }
+/* 31330/31470/31540 processing order. Every owner whose 31540 face pass ran
+ * this frame (status2, not hidden) and every child that 31470 draws gives one
+ * pose, in that order, so modern can replay the 64-slot vertex scratch and the
+ * frame 70840 export cache that modes2/5/6 and children read. Only bit0
+ * admits faces; other poses carry geometry for those joins. byte_020, set by
+ * 31330 before 313E0, is the native export count before a top-level owner and
+ * is retained so modern can verify its replayed cache. Read-only. */
+static int object_actor(const SceneEng1View *v,const SceneActor *actors,uint32_t actor_count,const unsigned char *p,uint32_t *out)
+{
+    uint32_t pool,slot,index;uint16_t kind;
+    for(pool=0;pool<3;pool++){uintptr_t start=(uintptr_t)v->pools[pool],at=(uintptr_t)p;
+        if(start&&at>=start&&at-start<(uint64_t)v->limits[pool]*v->strides[pool]&&(at-start)%v->strides[pool]==0)break;}
+    if(pool==3)return -1;slot=(uint32_t)(((uintptr_t)p-(uintptr_t)v->pools[pool])/v->strides[pool]);memcpy(&kind,p+0x2e,2);
+    for(index=0;index<actor_count;index++)if(actors[index].pool==pool&&actors[index].slot==slot&&actors[index].kind==kind){*out=index;return 1;}
+    return 0;
+}
+/* 31990/31A20 read n=stream[0] (index,index) pairs; 31BC0 reads stream[1..]
+ * as (index,cache) pairs until an index the block never reaches. Copy exactly
+ * those bytes while readable; modern refuses any read beyond them. */
+static uint32_t object_stream(const unsigned char *p,uint32_t mode,ObjectArray *streams,uint32_t *first)
+{
+    const unsigned char *s;uint32_t stream,bytes=0;unsigned char copy[136];
+    memcpy(&stream,p+0x5c,4);s=(const unsigned char *)(uintptr_t)stream;*first=streams->count;
+    if(!s||!scene_mapped(s,1))return 0;
+    if(mode==2||mode==5){uint32_t n=s[0];if(!n||!scene_mapped(s,1+2*n))return 0;bytes=1+2*n;memcpy(copy,s,bytes);}
+    else if(mode==6){uint32_t at=1;int previous=-1;
+        while(at+1<sizeof(copy)&&scene_mapped(s,at+1)){int n=s[at];bytes=at+1;if(n>=64||n<=previous||!scene_mapped(s,at+2))break;bytes=at+2;previous=n;at+=2;}
+        if(bytes)memcpy(copy,s,bytes);}
+    if(bytes)object_push(streams,copy,bytes);return bytes;
+}
+/* Each pose carries its own owner record copy (section71 order): children
+ * of a 31470 parent need not be pool members and have no SceneActor. */
+static void object_pose_push(ObjectArray *poses,ObjectArray *copies,SceneEng1ObjectPose *pose,const unsigned char *p)
+{
+    SceneActor a;memset(&a,0,sizeof(a));
+    if(p&&scene_mapped(p,0x94))scene_read_actor(p,UINT32_MAX,0,&a);else pose->flags|=SCENE_POSE_UNKNOWN;
+    object_push(poses,pose,1);object_push(copies,&a,1);
+}
+static void object_census(const char *prefix,uint32_t mode,int admitted,const char *reason)
+{
+    char key[48];if(!scene_coverage_enabled())return;
+    snprintf(key,sizeof(key),"%smode%u",prefix,mode);scene_coverage_object(key,1,admitted);
+    if(!admitted){snprintf(key,sizeof(key),"refused/%s%s",prefix,reason?reason:"unknown");scene_coverage_object(key,1,0);}
+}
+static const char *object_mode_reason(uint32_t mode,uint32_t flags)
+{
+    if(mode==1&&(flags&0x2000000u))return "mode1_radial"; /* 32920 radial input */
+    return mode>7?"mode_other":NULL;
+}
 SceneSnapshot *scene_eng1_object_tick(SceneSnapshot *s,const SceneEng1View *v)
 {
-    ObjectArray poses={0,0,sizeof(SceneEng1ObjectPose)};const SceneActor *actors;const unsigned char *p=v->object_head;
-    uint32_t actor_count,order=0,limit=v->limits[0]+v->limits[1]+v->limits[2];actors=scene_section(s,SCENE_ACTORS,sizeof(*actors),&actor_count);
+    ObjectArray poses={0,0,sizeof(SceneEng1ObjectPose)},streams={0,0,1},copies={0,0,sizeof(SceneActor)};const SceneActor *actors;const unsigned char *p=v->object_head;
+    uint32_t actor_count,order=0,sequence=0,limit=v->limits[0]+v->limits[1]+v->limits[2];
+    actors=scene_section(s,SCENE_ACTORS,sizeof(*actors),&actor_count);
     while((uintptr_t)p!=UINT32_MAX){
-        uint32_t pool,slot,index,flags,frame,mode;int16_t depth;const unsigned char *next;SceneEng1ObjectPose pose;
+        uint32_t index,flags,frame,mode;int found;const unsigned char *next;SceneEng1ObjectPose pose;const char *reason=NULL;
         if(!p||order++>=limit)object_fail("owner list cycle/extent");object_require(p,0x88);next=(const unsigned char *)(uintptr_t)object_dword(p+0x68);
-        for(pool=0;pool<3;pool++){uintptr_t start=(uintptr_t)v->pools[pool],at=(uintptr_t)p;
-            if(start&&at>=start&&at-start<(uint64_t)v->limits[pool]*v->strides[pool]&&(at-start)%v->strides[pool]==0)break;}
-        if(pool==3)object_fail("owner outside active pools");slot=(uint32_t)(((uintptr_t)p-(uintptr_t)v->pools[pool])/v->strides[pool]);
-        flags=object_dword(p+0x54);frame=object_word(p+0x34);mode=p[0x23];depth=(int16_t)object_word(p+16);
-        /* 31330's owner-list order is retained at+68. Status2 is set only
-         * after31540's model/cull admission; hidden returns before faces. */
-        if(!v->state.hidden&&(flags&0x10000000u)&&!(flags&0x20000000u)&&!p[0x22]&&(mode==0||mode==4||mode==7)&&
-           (p[0x1f]&2)&&frame&&frame<=v->object_count&&(uint32_t)((int32_t)depth-1)<=0x43f){
-            for(index=0;index<actor_count;index++)if(actors[index].pool==pool&&actors[index].slot==slot&&actors[index].kind==object_word(p+0x2e))break;
-            if(index<actor_count){memset(&pose,0,sizeof(pose));pose.actor=index;pose.order=order;pose.flags=1;
-                memcpy(pose.camera,p+0x78,12);pose.native_depth=depth;
-                if(object_colour(v,p,flags,&pose.color))object_push(&poses,&pose,1);}
+        found=object_actor(v,actors,actor_count,p,&index);if(found<0)object_fail("owner outside active pools");
+        flags=object_dword(p+0x54);frame=object_word(p+0x34);mode=p[0x23];
+        memset(&pose,0,sizeof(pose));pose.parent=UINT32_MAX;pose.actor=found?index:UINT32_MAX;memcpy(pose.camera,p+0x78,12);pose.native_depth=(int16_t)object_word(p+16);
+        /* Hidden: 31540 returns before its handler, faces and exports. */
+        if(v->state.hidden){p=next;continue;}
+        if(flags&0x20000000u){
+            /* 31470: 32810 + translation only, first-block handler when
+             * w_034!=0, then every +120 child through 31540 with the parent's
+             * 311A0 colour. No 313E0 gates and no status test apply here. */
+            uint32_t parent=poses.count,list=0,count=0,i,colour=0;int colour_ok=object_colour(v,p,flags,&colour);
+            pose.order=++sequence;pose.flags=SCENE_POSE_PARENT;
+            if(frame>v->object_count)pose.flags|=SCENE_POSE_UNKNOWN;
+            if(mode==2||mode==5||mode==6)pose.stream_bytes=object_stream(p,mode,&streams,&pose.first_stream);
+            object_pose_push(&poses,&copies,&pose,p);
+            if(scene_coverage_enabled())scene_coverage_object("parent",frame!=0,frame!=0&&!(pose.flags&SCENE_POSE_UNKNOWN));
+            if(scene_mapped(p+0x120,4))memcpy(&list,p+0x120,4);
+            if(!list||!scene_mapped((const void *)(uintptr_t)list,4))count=UINT32_MAX;else memcpy(&count,(const void *)(uintptr_t)list,4);
+            if(count>64||!scene_mapped((const void *)(uintptr_t)list,4+4*(size_t)(count>64?0:count))){
+                /* Unreadable child list: replay cannot follow; poison the joins. */
+                memset(&pose,0,sizeof(pose));pose.parent=parent;pose.actor=UINT32_MAX;pose.order=++sequence;pose.flags=SCENE_POSE_CHILD|SCENE_POSE_UNKNOWN;
+                object_pose_push(&poses,&copies,&pose,NULL);object_census("child/",255,0,"child_list");p=next;continue;}
+            for(i=0;i<count;i++){uint32_t child;const unsigned char *c;uint32_t cflags,cmode,cframe;
+                memcpy(&child,(const void *)(uintptr_t)(list+4+4*i),4);c=(const unsigned char *)(uintptr_t)child;
+                memset(&pose,0,sizeof(pose));pose.parent=parent;pose.actor=UINT32_MAX;pose.order=++sequence;pose.flags=SCENE_POSE_CHILD;reason=NULL;
+                if(!c||!scene_mapped(c,0x94)){pose.flags|=SCENE_POSE_UNKNOWN;object_pose_push(&poses,&copies,&pose,NULL);object_census("child/",255,0,"child_unreadable");continue;}
+                if(object_actor(v,actors,actor_count,c,&index)==1)pose.actor=index;
+                memcpy(&cflags,c+0x54,4);cmode=c[0x23];{uint16_t w;memcpy(&w,c+0x34,2);cframe=w;memcpy(&w,c+16,2);pose.native_depth=(int16_t)w;}
+                memcpy(pose.camera,c+0x78,12);pose.color=colour;
+                if(!cframe||cframe>v->object_count){pose.flags|=SCENE_POSE_UNKNOWN;reason="frame";}
+                else{if(cmode==2||cmode==5||cmode==6)pose.stream_bytes=object_stream(c,cmode,&streams,&pose.first_stream);
+                    reason=object_mode_reason(cmode,cflags);if(!reason&&!colour_ok)reason="colour";if(!reason)pose.flags|=SCENE_POSE_DRAW;}
+                object_pose_push(&poses,&copies,&pose,c);object_census("child/",cmode,(pose.flags&SCENE_POSE_DRAW)!=0,reason);
+            }
+            p=next;continue;
+        }
+        /* Status2 is set by 31540 after 313E0's depth/frame/19570 gates. */
+        if(p[0x1f]&2){
+            pose.order=++sequence;pose.flags=SCENE_POSE_CACHE_BASE;pose.cache_base=p[0x20];
+            if(!frame||frame>v->object_count){pose.flags|=SCENE_POSE_UNKNOWN;reason="frame";}
+            else{
+                if(mode==2||mode==5||mode==6)pose.stream_bytes=object_stream(p,mode,&streams,&pose.first_stream);
+                /* Unowned script gates stay refused (earlier admission rule). */
+                if(!(flags&0x10000000u))reason="gate10000000";else if(p[0x22])reason="b22";
+                else reason=object_mode_reason(mode,flags);
+                if(!reason&&!object_colour(v,p,flags,&pose.color))reason="colour";
+                if(!reason)pose.flags|=SCENE_POSE_DRAW;
+            }
+            object_pose_push(&poses,&copies,&pose,p);object_census("",mode,(pose.flags&SCENE_POSE_DRAW)!=0,reason);
         }
         p=next;
     }
-    return object_section(s,SCENE_ENG1_OBJECT_POSES,&poses);
+    s=object_section(s,SCENE_ENG1_OBJECT_POSES,&poses);s=object_section(s,SCENE_ENG1_OBJECT_STREAMS,&streams);
+    return object_section(s,SCENE_ENG1_OBJECT_ACTORS,&copies);
 }

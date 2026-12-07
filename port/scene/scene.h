@@ -32,7 +32,9 @@ enum SceneSectionKind {
     SCENE_ENG1_PARALLAX_ITEMS, /* SceneOverlayItem[], authored 3C600/3C980 strips */
     SCENE_ENG1_BACKDROP_ANCHORS, /* SceneEng1BackdropAnchor[], known 1EFE0 writer */
     SCENE_ENG1_CELL_VISITS, /* SceneEng1CellVisit[], wrapped source selection */
-    SCENE_ENG1_OBJECT_POSES /* SceneEng1ObjectPose[], ordinary 31330 owner list */
+    SCENE_ENG1_OBJECT_POSES, /* SceneEng1ObjectPose[], 31330/31470 processing order */
+    SCENE_ENG1_OBJECT_STREAMS, /* uint8_t[], copied +5C handler streams (modes2/5/6) */
+    SCENE_ENG1_OBJECT_ACTORS /* SceneActor[], owner record copy per pose (same index) */
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -85,9 +87,15 @@ typedef struct SceneEng1CellVisit {
     int32_t pre_row, geometry_row, geometry_column;
     uint32_t rank;
 } SceneEng1CellVisit;
+/* flags: SCENE_POSE_*. actor: SCENE_ACTORS identity or UINT32_MAX (31470
+ * children need not be pool members); geometry uses SCENE_ENG1_OBJECT_ACTORS.
+ * parent indexes this section (UINT32_MAX: none);
+ * cache_base is 31330 byte_020 when SCENE_POSE_CACHE_BASE is set. */
+enum { SCENE_POSE_DRAW=1u, SCENE_POSE_CHILD=2u, SCENE_POSE_PARENT=4u, SCENE_POSE_CACHE_BASE=8u, SCENE_POSE_UNKNOWN=16u };
 typedef struct SceneEng1ObjectPose {
     uint32_t actor,order,flags,color;
     int32_t camera[3],native_depth;
+    uint32_t parent,cache_base,first_stream,stream_bytes;
 } SceneEng1ObjectPose;
 typedef struct SceneEng1Backdrop {
     int32_t scroll_x,scroll_y,width,height;

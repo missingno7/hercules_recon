@@ -34,7 +34,9 @@ FORMATS.update({64:'h',65:'5i2I',66:'I'});LABELS.update({64:'eng1_mesh_selectors
 FORMATS[67]=FORMATS[34];LABELS[67]='eng1_parallax_items'
 FORMATS[68]='I9iI';LABELS[68]='eng1_backdrop_anchors'
 FORMATS[69]='I3iI';LABELS[69]='eng1_cell_visits'
-FORMATS[70]='4I4i';LABELS[70]='eng1_object_poses'
+FORMATS[70]='4I4i4I';LABELS[70]='eng1_object_poses'
+FORMATS[71]='B';LABELS[71]='eng1_object_streams'
+FORMATS[72]=FORMATS[22];LABELS[72]='eng1_object_actors'
 
 class Blob:
     def __init__(self,path=None,data=None):

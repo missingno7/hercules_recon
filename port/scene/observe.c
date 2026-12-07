@@ -5,6 +5,7 @@
 #include "capture.h"
 #include "producer.h"
 #include "scene_timing.h"
+#include "coverage.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -435,7 +436,7 @@ void scene_observe_install(void *table)
 }
 void scene_observe_begin(void)
 {
-    scene_notify_begin();
+    scene_notify_begin();scene_coverage_begin();
     clear_observed=0;
     eng1_draw_count=0;eng1_path=0;
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
@@ -457,22 +458,26 @@ void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView 
 {uint64_t start;if(!started)return;start=scene_time_now();material_observe(address,s);scene_time_add(SCENE_TIME_NOTIFY,start);}
 static void material_observe(renderer_raw32 address,const RendererAc60StateView *s)
 {
-    uint32_t i;
+    uint32_t i,owner=SCENE_COVERAGE_UNATTRIBUTED;
     scene_notify_material(address,s);
     eng1_backdrop_material(address,s);
+    if(scene_coverage_enabled()&&scene_notify_owns(address))owner=SCENE_COVERAGE_SPRITE_NOTICE;
     for(i=0;i<item_count;i++)if(item_addresses[i]==address){
         SceneOverlayItem *x=&items[i];x->material.tpage=(uint16_t)(s->page.page_selector|(s->page.page_mode<<5)|(s->page.alternate_bank?0x180:0));
         x->order=s->dispatch_sequence;x->flags|=4;
         x->clip[0]=s->clip_bounds.left;x->clip[1]=s->clip_bounds.top;
         x->clip[2]=s->clip_bounds.right-s->clip_bounds.left;x->clip[3]=s->clip_bounds.bottom-s->clip_bounds.top;
+        if(owner==SCENE_COVERAGE_UNATTRIBUTED)owner=x->kind==SCENE_UI_HUD?SCENE_COVERAGE_HUD:x->kind==SCENE_UI_BACKDROP?SCENE_COVERAGE_BACKDROP_ITEM:SCENE_COVERAGE_OVERLAY_OTHER;
     }
     for(i=0;i<eng1_draw_count;i++){
         SceneSubmission *d=&eng1_draws[i];uintptr_t at=address,first=eng1_draw_addresses[i];
         if(at>=first && at-first<d->observed_parts*40 && (at-first)%40==0){
             d->flags|=4;d->clip[0]=s->clip_bounds.left;d->clip[1]=s->clip_bounds.top;
             d->clip[2]=s->clip_bounds.right-s->clip_bounds.left;d->clip[3]=s->clip_bounds.bottom-s->clip_bounds.top;
+            if(owner==SCENE_COVERAGE_UNATTRIBUTED)owner=SCENE_COVERAGE_SUBMISSION;
         }
     }
+    if(scene_coverage_enabled())scene_coverage_packet(owner,(const void *)(uintptr_t)address);
 }
 void scene_l2_clear(unsigned int index){if(started){clear_observed=1;clear_index=index;}}
 void scene_observe_finish(SceneHostView *host)

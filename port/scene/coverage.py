@@ -1,0 +1,141 @@
+"""Classic-vs-enhanced ENG1 coverage check (probe builds only).
+
+Runs the source-built smoke executable headless with the modern renderer and
+HERCULES_SCENE_COVERAGE set, then compares, tick by tick, what classic drew
+(packets the host consumed, owner-list objects whose 31540 face pass ran,
+typed sprite scopes) with what the scene admitted and modern drew.
+
+    python -B port/scene/coverage.py EXE OUT --run training --run password:6 ...
+    python -B port/scene/coverage.py --aggregate OUT/run.jsonl ...
+
+A run is `training`, `password:N` or either with `@TAPE` (game input tape).
+Writes OUT/<run>.jsonl (raw per-tick lines) and OUT/coverage.json, prints a
+table. The counts measure only these finite runs; they are not a proof that
+an unlisted category is complete.
+"""
+import argparse, json, os, subprocess, sys, tempfile
+from collections import defaultdict
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parents[2] / "assets/pc/HERCULES"
+# Classic packet owner -> modern family that draws the same scene data.
+OWNER_FAMILY = {"sprite_notice": "sprite_notice", "submission": "submission",
+                "hud": "hud", "backdrop_item": "backdrop_item"}
+
+
+def run_one(exe, out, spec, ticks):
+    route, _, tape = spec.partition("@")
+    name = route.replace(":", "") + ("_" + Path(tape).stem if tape else "")
+    path = out / f"{name}.jsonl"
+    path.unlink(missing_ok=True)
+    cmd = [str(exe), "--headless", "--assets", str(ASSETS), "--profile", "PROFILE", "--script-walk",
+           "--steps", "10000", "--eng1-training-ticks", str(ticks)]
+    cmd += ["--eng1-training-idle"] if route == "training" else ["--eng1-password-idle", route.split(":")[1]]
+    if tape:
+        cmd += ["--game-input-tape", str(Path(tape).resolve())]
+    env = dict(os.environ, HERCULES_SCENE_COVERAGE=str(path.resolve()), HERCULES_ENG1_READ_POLICY="playable")
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        cap = Path(tmp) / "modern"; cap.mkdir()
+        prof = Path(tmp) / "profile"; prof.mkdir()
+        cmd[cmd.index("PROFILE")] = str(prof)
+        cmd += ["--renderer", "modern", "--modern-size", "320x240", "--modern-capture", str(cap),
+                "--modern-capture-ticks", str(ticks)]
+        r = subprocess.run(cmd, capture_output=True, env=env, timeout=3600)
+    if r.returncode:
+        sys.stderr.write(r.stderr.decode(errors="replace")[-2000:])
+        raise SystemExit(f"{name}: rc={r.returncode & 0xffffffff}")
+    return name, path
+
+
+def aggregate(path):
+    classic, modern = {}, {}
+    for line in path.read_text().splitlines():
+        r = json.loads(line)
+        key = (r["epoch"], r["tick"])
+        (classic if r["source"] == "classic" else modern)[key] = r
+    rows = defaultdict(lambda: {"classic": 0, "enhanced": 0, "refused": 0, "first_gap": None, "unit": ""})
+
+    def add(cat, unit, c, e, ref, tick):
+        row = rows[cat]; row["unit"] = unit
+        row["classic"] += c; row["enhanced"] += e; row["refused"] += ref
+        if row["first_gap"] is None and (c > e or ref):
+            row["first_gap"] = tick
+
+    levels = set()
+    for key, c in sorted(classic.items()):
+        tick = c["tick"]; levels.add(c["level"])
+        m = modern.get(key, {}).get("families", {})
+        drawn_owner = defaultdict(int)
+        for k, n in c["packets"].items():
+            owner, cls = k.split("/")
+            if cls != "state":
+                drawn_owner[owner] += n
+        for owner, fam in OWNER_FAMILY.items():
+            acc, ref = m.get(fam, [0, 0])
+            if fam == "hud":  # zero-extent HUD sprites: classic NO_DRAW too
+                acc += modern.get(key, {}).get("hud_empty", 0)
+            if drawn_owner.get(owner) or acc or ref:
+                add(f"packets:{owner}", "packets vs modern quads", drawn_owner.get(owner, 0), acc, ref, tick)
+        if drawn_owner.get("unattributed") or drawn_owner.get("overlay_other"):
+            add("packets:no scene owner (terrain/objects/grid/other)", "packets",
+                drawn_owner.get("unattributed", 0) + drawn_owner.get("overlay_other", 0), 0, 0, None)
+        for cmd, n in c.get("unattributed_commands", {}).items():
+            if int(cmd, 16) >= 0x20:
+                add(f"  no-owner command {cmd}", "packets", n, 0, 0, None)
+        for fam in ("terrain", "object", "backdrop_grid", "backdrop_strip", "actor_sprite", "other"):
+            acc, ref = m.get(fam, [0, 0])
+            if acc or ref:
+                add(f"modern:{fam}", "modern quads", 0, acc, ref, tick)
+        mm = modern.get(key, {})
+        for k, label in (("object_unknown_faces", "modern:object faces refused (unknown scratch/cache slot)"),
+                         ("object_unknown_owners", "modern:object owners without replayable geometry"),
+                         ("object_cache_resyncs", "modern:object 70840 cache resyncs (byte_020 mismatch)")):
+            if mm.get(k):
+                add(label, "count", 0, 0, mm[k], tick)
+        for k, (cn, an) in c["objects"].items():
+            if k.startswith("refused/"):
+                add(f"objects:{k}", "owners", cn, 0, 0, tick)
+            else:
+                add(f"objects:{k}", "owners", cn, an, 0, tick)
+        sp = c.get("sprite_scopes")
+        if sp:
+            for mode, (b, d) in sp["modes"].items():
+                add(f"sprite_scopes:mode{mode}", "scopes", b, b - d, 0, tick)
+            add("sprite_parts:consumed", "parts", sp["staged_parts"], sp["consumed_parts"], 0, tick)
+        if key not in modern:
+            add("modern:missing frame", "ticks", 1, 0, 0, tick)
+    return {"ticks": len(classic), "levels": sorted(levels), "rows": dict(sorted(rows.items()))}
+
+
+def table(name, agg):
+    lines = [f"## {name}: {agg['ticks']} ticks, level {agg['levels']}", "",
+             "| category | unit | classic | enhanced | modern refused | first gap tick |", "|---|---|---:|---:|---:|---:|"]
+    for cat, r in agg["rows"].items():
+        gap = "" if r["first_gap"] is None else r["first_gap"]
+        lines.append(f"| {cat} | {r['unit']} | {r['classic']} | {r['enhanced']} | {r['refused']} | {gap} |")
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("exe", nargs="?", type=Path)
+    ap.add_argument("out", nargs="?", type=Path)
+    ap.add_argument("--run", action="append", default=[])
+    ap.add_argument("--ticks", type=int, default=1200)
+    ap.add_argument("--aggregate", action="append", type=Path, default=[])
+    a = ap.parse_args()
+    results = {}
+    for p in a.aggregate:
+        results[p.stem] = aggregate(p)
+    if a.exe:
+        a.out.mkdir(parents=True, exist_ok=True)
+        for spec in a.run or ["training"]:
+            name, path = run_one(a.exe.resolve(), a.out, spec, a.ticks)
+            results[name] = aggregate(path)
+        (a.out / "coverage.json").write_text(json.dumps(results, indent=1) + "\n")
+    for name, agg in results.items():
+        print(table(name, agg)); print()
+
+
+if __name__ == "__main__":
+    main()

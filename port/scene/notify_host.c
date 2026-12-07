@@ -3,6 +3,7 @@
 #include "scene_internal.h"
 #include "capture.h"
 #include "scene_timing.h"
+#include "coverage.h"
 #include "../../src/shared/scene_notify.h"
 #include <windows.h>
 #include <stdlib.h>
@@ -28,6 +29,7 @@ typedef struct CensusEvent {
     uint32_t staged_draws,order_first,order_last,published_draws,published_parts;
 } CensusEvent;
 static CensusEvent events[ND];static uint32_t event_count,mode_begins[256],scope_begins,scope_drops,group_begins,group_children;
+static uint32_t mode_staged[256]; /* coverage: scopes with at least one staged draw */
 static const char *census_path;
 static uint16_t word(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
 static uint32_t dword(const void *p){uint32_t v;memcpy(&v,p,4);return v;}
@@ -118,6 +120,7 @@ static void sprite_body(const HercSceneSpriteNotice *n)
         for(i=0;i<total;i++)q->addresses[i]=q->begin+i*40;
     }else {total=q->packets;if(total!=q->count||!q->matrix){free(q->model);return;}}
     q->d.draw.native_depth=(int16_t)word((const unsigned char *)n->actor+16);
+    if(total/q->count)mode_staged[q->d.draw.state.render_mode&255]++;
     for(pass=0;pass<total/q->count;pass++){
         SceneEng1Sprite d=q->d;if(draw_count==ND||part_count+q->count>NP)fail();
         d.draw.order=++sequence;d.draw.first_part=part_count;d.draw.part_count=q->count;d.draw.observed_parts=q->count;
@@ -142,7 +145,7 @@ void scene_notify_attach(void *module)
 }
 int scene_notify_active(void){return attached&&running;}
 void scene_notify_reset(void){bound=NULL;attached=running=0;}
-void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=0;memset(mode_begins,0,sizeof(mode_begins));census_path=getenv("HERCULES_SCENE_CENSUS");running=1;}
+void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");running=1;}
 void scene_notify_project(const void *out)
 {
     SceneEng1View e;uint32_t p,s;if(!running||!scene_live_eng1(&e)||!attached)return;
@@ -168,6 +171,14 @@ void scene_notify_finish(SceneHostView *host)
     uint32_t i,j;if(depth||group_depth)fail();
     for(i=0;i<draw_count;i++){SceneSubmission *d=&draws[i].draw;for(j=0;j<d->part_count;j++)if(!seen[d->first_part+j])d->flags&=~4u;if(d->flags&8)d->flags&=~4u;}
     host->eng1_notified=attached;host->eng1_sprites=draws;host->eng1_sprite_count=draw_count;host->eng1_sprite_parts=parts;host->eng1_sprite_part_count=part_count;running=0;
+}
+int scene_notify_owns(uintptr_t address)
+{uint32_t i;if(!scene_notify_active())return 0;for(i=0;i<part_count;i++)if(addresses[i]==address)return 1;return 0;}
+void scene_notify_coverage(SceneCoverageSprites *c)
+{
+    uint32_t i;memset(c,0,sizeof(*c));c->begins=scope_begins;c->staged_draws=draw_count;c->staged_parts=part_count;
+    for(i=0;i<part_count;i++)c->consumed_parts+=seen[i]!=0;
+    for(i=0;i<256;i++){c->mode_begins[i]=mode_begins[i];c->mode_drops[i]=mode_begins[i]>mode_staged[i]?mode_begins[i]-mode_staged[i]:0;c->dropped+=c->mode_drops[i];}
 }
 static int census_draw_matches(const SceneEng1Sprite *staged,const SceneEng1Sprite *published)
 {

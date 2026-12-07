@@ -66,12 +66,32 @@ state. Section68 owns those anchor records. Unit sampling wraps U per texel;
 this artwork is not stretched into invented widescreen coverage. Level7's
 NULL backdrop callback is intentional.
 
-The first remaining scene frontier is profile-object modes1/2/3/5/6 and
-parent/child cache composition (`31540`, `31990`, `31A20`, `31BC0`). Hydra uses
-these paths. Endpoint shapes do not prove reused producer-time vertices or
-their order; this slice omits them. A narrowly typed mesh/cache notification
-or a fully proven retained dependency join is needed next. No cached screen
-coordinates are treated as independently recovered 3D geometry.
+Profile-object modes2/3/5/6 and 31470 parent/child composition are a retained
+dependency join, not a notification. Section70 lists, in 31330/31470
+processing order, every owner whose 31540 pass ran (status2, not hidden), each
+parent (transform only, first block) and each +120 child (parent 311A0 colour,
+no 313E0 gates). Section72 copies each owner record (children need not be pool
+members); section71 holds the exact +5C stream bytes 31990/31A20/31BC0 read.
+Modern replays the 64-slot vertex scratch and the frame 70840 export cache:
+18F80/32A30/32AA0 transforms, 31990 transform-and-move, 31A20 cache copies,
+31A70/31BC0 integer morphs toward w_036 by +4C (the `mid+(hi<<16)` borrow is
+kept; 31A70 with +4C zero is 18F80; g_70C44 restarts per 31540 and continues
+across blocks with its one-DWORD skip). Exports are camera-space points of the
+same scratch slots, never packet XY. The 31330 byte_020 export count before a
+top-level owner verifies the replayed cache; on mismatch cache and scratch
+become unknown. A face that reads an unknown slot is refused. The 32920 radial
+mode1 input (flag 0x2000000) stays refused. Lane stat1 runs of levels 6/7
+replayed every Hydra/Medusa face with no unknown slot and no byte_020
+mismatch; `port/scene/coverage.py` reruns that check.
+
+`port/scene/coverage.py` (probe builds, `HERCULES_SCENE_COVERAGE`) compares per
+tick what classic drew with what the scene admitted and modern drew: packets
+the host consumed, attributed to sprite notices, submissions, HUD and backdrop
+items; owner-list objects whose 31540 pass ran, by mode, with refusal reasons;
+sprite scopes and parts; modern quads and texture refusals per family; object
+replay unknown faces and byte_020 resyncs. Terrain, object and grid packets are
+not attributed per family (one prim pool); they are reported as a lump. The
+counts measure only the runs given.
 
 All material reads still require producer-proven texture bytes. The archive
 observer binds only the selected canonical `archive_read` body's CRT `fread`

@@ -89,6 +89,7 @@ static Eng1ObjectTransform eng1_object_transform(const SceneActor &a,const Scene
 }
 static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     Frame f;f.camera_space=true;f.native_composition=true;
+    size_t family_mark=0;auto tag=[&](uint8_t family){for(size_t i=family_mark;i<f.batches.size();i++)f.batches[i].family=family;family_mark=f.batches.size();};
     auto clear=section<std::array<uint32_t,2>>(tick,SCENE_ENG1_CLEAR);if(clear.n){f.clear_canvas=clear[0][0]!=0;f.clear_index=clear[0][1];}
     auto states=section<SceneEng1State>(tick,SCENE_ENG1_STATE);if(states.n!=1)throw std::runtime_error("ENG1 scene state missing");auto s=states[0];
     f.camera.center_x=s.center_x;f.camera.center_y=s.center_y;f.camera.focal=s.focal;
@@ -118,12 +119,14 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         }
         std::stable_sort(tiles.begin(),tiles.end(),[](auto&a,auto&b){if(a.second!=b.second)return a.second<b.second;return a.first.order>b.first.order;});
         for(auto pair:tiles){auto o=pair.first;float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]);Vec q[]={{x,y,0},{x+w,y,0},{x,y+16,0},{x+w,y+16,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+        tag(FAMILY_BACKDROP_GRID);
     }
     auto strips=section<SceneOverlayItem>(tick,SCENE_ENG1_PARALLAX_ITEMS);
     std::vector<SceneOverlayItem> strip_order;
     for(unsigned i=0;i<strips.n;i++)strip_order.push_back(strips[i]);
     std::stable_sort(strip_order.begin(),strip_order.end(),[](auto&a,auto&b){if(a.ot_slot!=b.ot_slot)return a.ot_slot<b.ot_slot;return a.order>b.order;});
     for(auto o:strip_order){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+    tag(FAMILY_BACKDROP_STRIP);
     // Identified ENG1 1EFA0/1EFE0 2D backdrop writers. Their immutable
     // upstream anchors are retained separately; rectangles/material/clip
     // carry the actual authored constant-pixel sprite semantics.
@@ -138,6 +141,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         float u=o.material.uv[0]&255,v=o.material.uv[0]>>8;
         for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &vertex=f.vertices[vi];vertex.u=u+vertex.p.x-x;vertex.v=v+vertex.p.y-y;vertex.pad=3;}
     }
+    tag(FAMILY_BACKDROP_ITEM);
     auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
     auto faces=section<SceneMeshFace>(assets,SCENE_FACES);auto mats=section<SceneMaterial>(assets,SCENE_MATERIALS);
     auto cells=section<SceneEng1Cell>(tick,SCENE_ENG1_CELLS);auto trig=section<int16_t>(assets,SCENE_SINE);
@@ -228,43 +232,113 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
         }
     }
+    tag(FAMILY_TERRAIN);
     auto object_poses=section<SceneEng1ObjectPose>(tick,SCENE_ENG1_OBJECT_POSES);
-    auto object_actors=section<SceneActor>(tick,SCENE_ACTORS);
+    auto object_streams=section<uint8_t>(tick,SCENE_ENG1_OBJECT_STREAMS);
+    auto object_actors=section<SceneActor>(tick,SCENE_ENG1_OBJECT_ACTORS);
+    if(object_actors.n!=object_poses.n)throw std::runtime_error("ENG1 object owner copies");
     auto object_shapes=section<SceneObjectShape>(assets,SCENE_OBJECT_SHAPES);
     auto object_blocks=section<SceneObjectBlock>(assets,SCENE_OBJECT_BLOCKS);
     auto object_faces=section<SceneObjectFace>(assets,SCENE_OBJECT_FACES);
     auto object_points=section<uint32_t>(assets,SCENE_OBJECT_POINTS);
-    for(unsigned oi=0;oi<object_poses.n;oi++){
-        auto pose=object_poses[oi];if(!(pose.flags&1)||pose.actor>=object_actors.n)continue;
-        auto a=object_actors[pose.actor];if(!a.frame||a.frame>object_shapes.n||(a.render_mode!=0&&a.render_mode!=4&&a.render_mode!=7))continue;
-        // ENG1 32810 (original 0x3287E..0x328AA) always installs the three
-        // zero-extended scale WORDs<<5 for owner flag 0x80. The undefined
-        // all-unit temporary belongs to the ENG3/TITLE 196F0 variant only.
-        // Unresolved directory entry (point_count0, no blocks): refuse, never guess.
-        if(!object_shapes[a.frame-1].point_count)continue;
-        auto transform=eng1_object_transform(a,pose,object_shapes[a.frame-1].origin_packed,s.transform[3],trig);
-        Vec cache[64]{};int native_z[64]{};bool known[64]{};
-        for(unsigned bi=0;bi<object_blocks.n;bi++){
-            auto block=object_blocks[bi];if(block.shape!=a.frame)continue;
-            for(unsigned pi=0;pi<block.point_count;pi++){
-                if(pi>=64)throw std::runtime_error("ENG1 profile point index");
-                uint32_t w=object_points[block.first_point+pi];int32_t input[3]={int16_t(w>>8),int8_t(w>>24),int8_t(w)};
-                if(a.render_mode==4||a.render_mode==7){uint32_t pair=uint32_t(int32_t(w)>>8)<<1;input[0]=int16_t(pair);input[1]=int16_t(pair>>16);input[2]=int16_t(input[2]*2);}
-                float out[3];int32_t sum[3]{};
-                for(int row=0;row<3;row++){
-                    for(int k=0;k<3;k++)sum[row]=eng1_terrain::add32(sum[row],eng1_terrain::mul32(transform.r[row*3+k],input[k]));
-                    out[row]=transform.t[row]+sum[row]/4096.f;
-                }
-                cache[pi]={out[0],out[1],out[2]};known[pi]=true;
-                native_z[pi]=a.render_mode==4?0xc00:std::max(1,int(int16_t(eng1_terrain::add32(sum[2]>>12,transform.t[2]))));
+    auto object_cache=section<uint8_t>(assets,SCENE_OBJECT_CACHE);
+    // Replay of 31330/31470/31540 over retained data, in native processing
+    // order: the 64-slot vertex scratch (data_010+18, persistent between
+    // handler calls) and the frame export cache 70840 (reset by 31330).
+    // Handlers: 18F80 mode0/1, 31990 mode2 (transform listed slot, move its
+    // previous value), 31A70 mode3 (morph w_034->w_036 by +4C, 18F80 if 0),
+    // 32A30 mode4, 31A20 mode5 (cache copies), 31BC0 mode6 (morph+cache),
+    // 32AA0 mode7. A slot is either computed from retained inputs or unknown;
+    // faces that read an unknown slot are refused, never guessed.
+    struct Slot {Vec p{};int z=0;bool known=false;};
+    std::array<Slot,256> scratch{};std::vector<Slot> exports;bool exports_lost=false,morph_pointer_zero=false; // 31330: g_70C40=g_70840
+    using eng1_terrain::add32;using eng1_terrain::mul32;
+    auto sub32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)-uint32_t(b));};
+    auto poison=[&]{for(auto &x:scratch)x.known=false;};
+    auto blocks_of=[&](uint32_t shape){std::vector<uint32_t> r;for(uint32_t bi=0;bi<object_blocks.n;bi++)if(object_blocks[bi].shape==shape)r.push_back(bi);return r;};
+    auto resolved=[&](uint32_t frame){return frame&&frame<=object_shapes.n&&object_shapes[frame-1].point_count;};
+    auto xform=[&](const Eng1ObjectTransform &m,const int32_t in[3],bool fixed_z){
+        Slot o;int32_t sum[3]{};float out[3];
+        for(int row=0;row<3;row++){for(int k=0;k<3;k++)sum[row]=add32(sum[row],mul32(m.r[row*3+k],in[k]));out[row]=m.t[row]+sum[row]/4096.f;}
+        o.p={out[0],out[1],out[2]};o.z=fixed_z?0xc00:std::max(1,int(int16_t(add32(sum[2]>>12,m.t[2]))));o.known=true;return o;};
+    auto plain=[](uint32_t w,int32_t in[3]){in[0]=int16_t(w>>8);in[1]=int8_t(w>>24);in[2]=int8_t(w);}; // 18F80: v>>8, (s8)v
+    auto doubled=[](uint32_t w,int32_t in[3]){uint32_t pair=uint32_t(int32_t(w)>>8)<<1;in[0]=int16_t(pair);in[1]=int16_t(pair>>16);in[2]=int16_t(int8_t(w)*2);};
+    // 31A70/31BC0 integer morph; pair[0]=mid+(hi<<16) keeps the native borrow.
+    auto morph=[&](uint32_t ua,uint32_t ub,int32_t t,int32_t in[3]){
+        int32_t a=int32_t(ua),b=int32_t(ub),ah=a>>24,bh=b>>24,am=int32_t(ua<<8)>>16,bm=int32_t(ub<<8)>>16;
+        int32_t hi=add32(mul32(sub32(bh,ah),t)>>8,ah);
+        int32_t pair0=add32(add32(mul32(sub32(bm,am),t)>>8,am),int32_t(uint32_t(hi)<<16));
+        int32_t pair1=add32(mul32(sub32(int8_t(b),int8_t(a)),t)>>8,int8_t(a));
+        in[0]=int16_t(pair0);in[1]=int16_t(uint32_t(pair0)>>16);in[2]=int16_t(pair1);};
+    auto cached=[&](uint32_t c){return !exports_lost&&c<exports.size()?exports[c]:Slot{};};
+    struct Target {std::vector<std::pair<bool,uint32_t>> seq;size_t src=0;bool zero=true;};
+    auto target_of=[&](uint32_t frame){Target r;if(!resolved(frame))return r;
+        for(auto bi:blocks_of(frame)){auto b=object_blocks[bi];for(uint32_t i=0;i<b.point_count;i++)r.seq.push_back({true,object_points[b.first_point+i]});r.seq.push_back({false,0});}
+        return r;};
+    auto target_read=[&](Target &tg){auto at=tg.src++;return at<tg.seq.size()?tg.seq[at]:std::pair<bool,uint32_t>{false,0};};
+    auto stream_byte=[&](const SceneEng1ObjectPose &pose,uint32_t at,int &out){
+        if(at>=pose.stream_bytes||uint64_t(pose.first_stream)+at>=object_streams.n)return false;out=object_streams[pose.first_stream+at];return true;};
+    // One handler call for one vertex block. Returns false when its writes
+    // cannot be reproduced; the caller then poisons the scratch.
+    auto handler=[&](const SceneActor &a,const SceneEng1ObjectPose &pose,const Eng1ObjectTransform &m,const SceneObjectBlock &block,Target &tg)->bool{
+        uint32_t count=block.point_count,mode=a.render_mode;int32_t in[3];int32_t t=int32_t(a.animation_fraction);
+        auto val=[&](uint32_t i){return object_points[block.first_point+i];};
+        if(mode==1&&(a.render_flags&0x2000000))return false; // 32920 radial
+        if(mode==0||mode==1||(mode==3&&!t)){for(uint32_t i=0;i<count;i++){plain(val(i),in);scratch[i]=xform(m,in,false);}return true;}
+        if(mode==4||mode==7){for(uint32_t i=0;i<count;i++){doubled(val(i),in);scratch[i]=xform(m,in,mode==4);}return true;}
+        if(mode==3){for(uint32_t i=0;i<count;i++){auto b=target_read(tg);if(b.first){morph(val(i),b.second,t,in);scratch[i]=xform(m,in,false);}else scratch[i]=Slot{};}
+            tg.src++;tg.zero=false;return true;}
+        if(mode==2||mode==5){int n;if(!stream_byte(pose,0,n)||!n)return false;
+            for(int k=0;k<n;k++){int p0,p1;if(!stream_byte(pose,1+2*k,p0)||!stream_byte(pose,2+2*k,p1))return false;
+                if(mode==5){scratch[p0]=cached(uint32_t(p1));continue;}
+                Slot fresh{};if(uint32_t(p0)<count){plain(val(p0),in);fresh=xform(m,in,false);}
+                scratch[p1]=scratch[p0];scratch[p0]=fresh;}
+            return true;}
+        if(mode==6){uint32_t s=1;int n;bool lost=!stream_byte(pose,s,n);
+            for(uint32_t i=0;i<count;i++){
+                if(lost){scratch[i]=Slot{};tg.src++;continue;}
+                if(int(i)==n){int c;if(!stream_byte(pose,s+1,c)){lost=true;scratch[i]=Slot{};tg.src++;continue;}
+                    s+=2;scratch[i]=cached(uint32_t(c));if(!stream_byte(pose,s,n))lost=true;tg.src++;}
+                else{auto b=target_read(tg);if(b.first){morph(val(i),b.second,t,in);scratch[i]=xform(m,in,false);}else scratch[i]=Slot{};}
             }
-            for(unsigned fi=0;fi<block.face_count;fi++){
+            tg.src++;tg.zero=false;return true;}
+        return false;
+    };
+    for(unsigned oi=0;oi<object_poses.n;oi++){
+        auto pose=object_poses[oi];
+        if(pose.flags&SCENE_POSE_CACHE_BASE){
+            // 31330 byte_020: native export count before this owner.
+            if(exports_lost||(exports.size()&255)!=pose.cache_base){exports.assign(pose.cache_base,Slot{});poison();f.object_cache_resyncs++;}
+            exports_lost=false;
+        }
+        bool known=!(pose.flags&SCENE_POSE_UNKNOWN);
+        if(pose.flags&SCENE_POSE_PARENT){
+            // 31470: 32810 + translation only (no 31D30), first block, and
+            // g_70C44 left from the previous 31540 call (only zero is replayed).
+            if(!known){poison();exports_lost=true;continue;}
+            auto a=object_actors[oi];if(!a.frame)continue;
+            if(!resolved(a.frame)){poison();continue;}
+            auto blocks=blocks_of(a.frame);auto m=eng1_object_transform(a,pose,0,s.transform[3],trig);
+            Target tg=morph_pointer_zero?target_of(a.next_frame):Target{}; // nonzero: unknown target
+            if(blocks.empty()||!handler(a,pose,m,object_blocks[blocks[0]],tg))poison();
+            if(a.render_mode==6||(a.render_mode==3&&a.animation_fraction))morph_pointer_zero=false;
+            continue;
+        }
+        if(!known||!resolved(object_actors[oi].frame)){poison();exports_lost=true;morph_pointer_zero=false;f.object_unknown_owners++;continue;}
+        auto a=object_actors[oi];
+        auto transform=eng1_object_transform(a,pose,object_shapes[a.frame-1].origin_packed,s.transform[3],trig);
+        Target tg=target_of(a.next_frame); // 31540 resets g_70C44
+        bool draw=(pose.flags&SCENE_POSE_DRAW)!=0;
+        for(auto bi:blocks_of(a.frame)){
+            auto block=object_blocks[bi];
+            if(!handler(a,pose,transform,block,tg))poison();
+            for(unsigned fi=0;fi<block.face_count&&draw;fi++){
                 auto face=object_faces[block.first_face+fi];Vec q[4];bool valid=true;
-                for(int k=0;k<4;k++){unsigned index=face.vertex[k];if(index>=64||!known[index]){valid=false;break;}q[k]=cache[index];}
-                if(!valid)continue;unsigned flags=face.topology>>24;
+                for(int k=0;k<4;k++){unsigned index=face.vertex[k];if(index>=64||!scratch[index].known){valid=false;break;}q[k]=scratch[index].p;}
+                if(!valid){f.object_unknown_faces++;continue;}unsigned flags=face.topology>>24;
                 if((flags&8)&&!(flags&1)&&(flags&4))continue; // unowned script visibility gate
-                int z=native_z[face.vertex[0]]+native_z[face.vertex[2]];
-                if(a.render_flags&64)z=(z+native_z[face.vertex[1]]+native_z[face.vertex[3]])>>4;else z>>=3;
+                int z=scratch[face.vertex[0]].z+scratch[face.vertex[2]].z;
+                if(a.render_flags&64)z=(z+scratch[face.vertex[1]].z+scratch[face.vertex[3]].z)>>4;else z>>=3;
                 z=std::min(z,0x4bf);int bucket=0x4bf-z;
                 auto mat=face.material;mat.flags=(mat.flags&~1u)|((pose.color>>25)&1);
                 int fog=std::clamp(pose.native_depth>>5,1,29);
@@ -274,10 +348,14 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 // to the same downward screen Y; CLOCKWISE is GPU front here.
                 for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){f.vertices[vi].bias=float(bucket);f.vertices[vi].pad=(flags&8)&&(flags&1)?0.f:1.f;}
             }
+            // 31540 exports after the block's faces (cache bytes & 3F).
+            for(uint32_t ci=0;ci<block.cache_count;ci++)exports.push_back(scratch[object_cache[block.first_cache+ci]&63]);
         }
+        morph_pointer_zero=!(a.render_mode==6||(a.render_mode==3&&a.animation_fraction));
     }
     // An empty producer section is authoritative too: it means no admitted
     // draws this tick, not permission to rebuild endpoint actors.
+    tag(FAMILY_OBJECT);
     auto sprites=section<SceneEng1Sprite>(tick,SCENE_ENG1_SPRITES);
     auto sprite_parts=section<SceneEng1SpritePart>(tick,SCENE_ENG1_SPRITE_PARTS);
     if(sprites.p){
@@ -351,6 +429,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].bias=float(batch.native_bucket);if(rect)f.vertices[j].pad=3;else if(flip_rect)f.vertices[j].pad=4;}
             }
         }
+    tag(FAMILY_SPRITE_NOTICE);
     }else{
     auto actors=section<SceneActor>(tick,SCENE_ACTORS);auto parts=section<SceneSpritePart>(tick,SCENE_SPRITE_PARTS);
     auto info=section<SceneActorRenderInfo>(tick,SCENE_ACTOR_RENDER_INFO);
@@ -373,6 +452,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++)f.vertices[j].bias=float(b.native_bucket);
         }
     }
+    tag(FAMILY_ACTOR_SPRITE);
     auto submissions=section<SceneSubmission>(tick,SCENE_SUBMISSIONS);auto submitted_parts=section<SceneSpritePart>(tick,SCENE_SUBMISSION_PARTS);
     for(uint32_t si=0;si<submissions.n;si++){
         auto d=submissions[si];if((d.flags&5)!=5||d.owner_actor>=actors.n||d.native_depth<=0)continue;
@@ -392,11 +472,15 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         }
     }
     }
+    tag(FAMILY_SUBMISSION);
     auto overlays=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);std::vector<SceneOverlayItem> hud;
     for(unsigned i=0;i<overlays.n;i++)if(overlays[i].kind==SCENE_UI_HUD&&(overlays[i].flags&5)==5)hud.push_back(overlays[i]);
     std::stable_sort(hud.begin(),hud.end(),[](auto&a,auto&b){return a.order<b.order;});
-    for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
+    // A nonpositive extent is RENDERER_SPRITE_NO_DRAW in the classic host too
+    // (renderer_contract/hercules_sprite_geometry.c); counted, not drawn.
+    for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0){f.hud_empty++;continue;}Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
         quad(f,q,o.material,clut(o.material.clut),o.anchor==2?2:1,o.color&255,3);std::copy(o.clip,o.clip+4,f.batches.back().clip);}
+    tag(FAMILY_HUD);
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2){if(a.native_bucket!=b.native_bucket)return a.native_bucket<b.native_bucket;return a.native_sequence>b.native_sequence;}return false;});
     return f;
 }

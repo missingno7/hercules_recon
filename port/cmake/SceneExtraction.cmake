@@ -52,7 +52,8 @@ function(hercules_scene_probe target)
         "${HERCULES_ROOT}/port/scene/scene.c" "${HERCULES_ROOT}/port/scene/extract.c"
         "${HERCULES_ROOT}/port/scene/capture.c" "${HERCULES_ROOT}/port/scene/dump.c"
         "${HERCULES_ROOT}/port/scene/observe.c" "${HERCULES_ROOT}/port/scene/producer.c"
-        "${HERCULES_ROOT}/port/scene/eng1_extract.c" "${HERCULES_ROOT}/port/scene/notify_host.c")
+        "${HERCULES_ROOT}/port/scene/eng1_extract.c" "${HERCULES_ROOT}/port/scene/notify_host.c"
+        "${HERCULES_ROOT}/port/scene/coverage.c")
     target_sources(${target} PRIVATE "${HERCULES_ROOT}/port/scene/eng1_objects.c")
     set(cpu_view "${CMAKE_CURRENT_BINARY_DIR}/scene/cpu_video.c")
     add_custom_command(OUTPUT "${cpu_view}"

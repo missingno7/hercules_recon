@@ -118,7 +118,7 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   // PC D420 normalizes engine rows224..255 to raw row zero; neither it
   // nor E680 samples the PSX palette cache. Do not invent that dependency.
   // Actual host remap rows480..510 are the separate initialized LUT section.
-  if(!ready){material_refusals++;f.refused_draws++;unsigned bit=bad/65536;
+  if(!ready){material_refusals++;f.refused_draws++;if(b.family<modern::FAMILY_COUNT)f.family_refused[b.family]++;unsigned bit=bad/65536;
    // Probe diagnostic: one JSON line per refused draw, joined with the exact
    // section54 kind3 span that withheld permission (no permission is granted).
    static FILE *refusal_log=nullptr;static bool refusal_open=false;
@@ -134,7 +134,7 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
     fprintf(stderr,"modern refused material: tick=%u epoch=%u tpage=%04x clut=%04x first_unknown=%u; omitting dependent batch only\n",s->tick,s->epoch,m.tpage,m.clut,bad);
    }continue;
   }
-  f.accepted_draws++;if(!(m.flags&2))f.used_pages[pg]=true;
+  f.accepted_draws++;if(b.family<modern::FAMILY_COUNT)f.family_accepted[b.family]++;if(!(m.flags&2))f.used_pages[pg]=true;
   if(!b.blended&&!accepted.empty()){auto &p=accepted.back();if(!p.blended&&p.pass==b.pass&&p.first+p.count==b.first&&std::equal(p.clip,p.clip+4,b.clip)){p.count+=b.count;continue;}}
   accepted.push_back(b);
  }
@@ -244,6 +244,12 @@ extern "C" bool modern_draw(void){try{
   uint64_t compose_start=scene_time_now();
   cached_frame=std::make_unique<modern::Frame>(modern::compose(assets,current,wide));cached_tick=current->tick;cached_epoch=current->epoch;
   filter_materials(*cached_frame,current);scene_time_add(SCENE_TIME_COMPOSE,compose_start);
+  // Probe coverage accounting: one line per composed snapshot with per-family
+  // accepted/refused quads, read by port/scene/coverage.py. No draw decision.
+  {static const char *coverage=getenv("HERCULES_SCENE_COVERAGE");if(coverage&&*coverage){FILE *out=fopen(coverage,"a");if(out){
+   fprintf(out,"{\"source\":\"modern\",\"tick\":%u,\"epoch\":%u,\"engine\":%u,\"families\":{",current->tick,current->epoch,current->engine);
+   for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":[%u,%u]",i?",":"",modern::family_names[i],cached_frame->family_accepted[i],cached_frame->family_refused[i]);
+   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->hud_empty);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
  profile_composed=SDL_GetTicksNS();uint64_t frame_start=scene_time_now(),stage_start=frame_start;

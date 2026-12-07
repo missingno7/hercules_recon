@@ -1,6 +1,7 @@
 /* Probe wiring only. Production extraction uses scene_set_consumer and the
  * same completed-tick reader; dumps are not a renderer input requirement. */
 #include "scene_internal.h"
+#include "coverage.h"
 #include "capture.h"
 #include "producer.h"
 #include "scene_timing.h"
@@ -126,6 +127,7 @@ static void end_eng1(unsigned long tick)
     memset(&host,0,sizeof(host));scene_observe_finish_eng1(&host);host_textures(&host);
     snapshot=scene_eng1_tick(&v,&host,assets,tick);
     completed_sequence++;scene_notify_report(snapshot,completed_sequence);
+    if(scene_coverage_enabled()){SceneCoverageSprites sprites;scene_notify_coverage(&sprites);scene_coverage_report(snapshot,&sprites);}
     if(!scene_validate(assets,assets->bytes)||!scene_validate(snapshot,snapshot->bytes)){fputs("ENG1 scene: invalid snapshot\n",stderr);exit(2);}
     scene_publish(assets,snapshot);
     if(directory && *directory){uint32_t label=sequence_labels?completed_sequence:tick;scene_dump(directory,assets,snapshot,save_tick(label),label);}
