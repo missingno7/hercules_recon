@@ -8,24 +8,30 @@
 #include <string.h>
 
 typedef struct ObjectArray {void *p;uint32_t count,stride;} ObjectArray;
-static void object_fail(const char *s){fprintf(stderr,"ENG1 objects: %s\n",s);exit(2);}
-static void object_require(const void *p,size_t bytes)
+/* While one directory entry is catalogued, a structural failure marks only
+ * that entry unresolved instead of stopping (object_soft). Engine allocation
+ * failures and every tick-time read stay fatal. */
+static int object_soft,object_bad;
+static void object_fail(const char *s){if(object_soft){object_bad=1;return;}fprintf(stderr,"ENG1 objects: %s\n",s);exit(2);}
+static int object_require(const void *p,size_t bytes)
 {
     uintptr_t at=(uintptr_t)p,end=at+bytes;
-    if(!bytes)return;if(!at||end<at)object_fail("address overflow");
-    if(!scene_mapped(p,bytes))object_fail("unreadable retained data");
+    if(!bytes)return 1;if(object_bad)return 0;if(!at||end<at){object_fail("address overflow");return 0;}
+    if(!scene_mapped(p,bytes)){object_fail("unreadable retained data");return 0;}
+    return 1;
 }
-static uint16_t object_word(const void *p){uint16_t v;object_require(p,2);memcpy(&v,p,2);return v;}
-static uint32_t object_dword(const void *p){uint32_t v;object_require(p,4);memcpy(&v,p,4);return v;}
+static uint16_t object_word(const void *p){uint16_t v=0;if(object_require(p,2))memcpy(&v,p,2);return v;}
+static uint32_t object_dword(const void *p){uint32_t v=0;if(object_require(p,4))memcpy(&v,p,4);return v;}
 static const unsigned char *object_add(const void *p,int64_t offset)
 {
-    int64_t at=(int64_t)(uintptr_t)p+offset;if(at<=0||(uint64_t)at>UINTPTR_MAX)object_fail("relative pointer overflow");
+    int64_t at=(int64_t)(uintptr_t)p+offset;if(at<=0||(uint64_t)at>UINTPTR_MAX){object_fail("relative pointer overflow");return (const unsigned char *)p;}
     return (const unsigned char *)(uintptr_t)at;
 }
 static void object_push(ObjectArray *a,const void *p,uint32_t count)
 {
-    size_t bytes=(size_t)count*a->stride;if(count>1048576||a->count>1048576-count)object_fail("array extent");object_require(p,bytes);
-    a->p=realloc(a->p,(size_t)(a->count+count)*a->stride);if(bytes&&!a->p)object_fail("allocation");
+    size_t bytes=(size_t)count*a->stride;if(count>1048576||a->count>1048576-count){object_fail("array extent");return;}
+    if(!object_require(p,bytes))return;
+    a->p=realloc(a->p,(size_t)(a->count+count)*a->stride);if(bytes&&!a->p){object_soft=0;object_fail("allocation");}
     if(bytes)memcpy((unsigned char *)a->p+(size_t)a->count*a->stride,p,bytes);a->count+=count;
 }
 static SceneSnapshot *object_section(SceneSnapshot *s,uint32_t kind,ObjectArray *a)
@@ -44,21 +50,32 @@ SceneAssets *scene_eng1_object_assets(SceneAssets *s,const SceneEng1View *v)
     ObjectArray faces={0,0,sizeof(SceneObjectFace)},cache={0,0,1};uint32_t i;
     if(v->object_count>255)object_fail("shape count");
     for(i=1;i<=v->object_count;i++){
-        const unsigned char *entry=object_add(v->object_shapes,4*(int64_t)i),*p=object_add(entry,(int32_t)object_dword(entry)),*vp,*topology;
-        SceneObjectShape shape;uint32_t block_index=0;object_require(p,10);memset(&shape,0,sizeof(shape));
-        shape.id=i;shape.topology_word=(int16_t)object_word(p);shape.boxes=p[2];shape.cull_radius=p[3];shape.origin_packed=object_dword(p+4);
-        vp=p+10+shape.boxes*8;shape.first_point=points.count;shape.point_count=object_word(vp);if(shape.point_count>64)object_fail("first vertex block");
+        const unsigned char *entry,*p,*vp,*topology;SceneObjectShape shape;uint32_t block_index=0;
+        uint32_t mark[5]={shapes.count,points.count,blocks.count,faces.count,cache.count};
+        /* 20670 publishes this count, but directory entries are only consumed
+         * when an owner's frame selects them (313E0/31470). Some profiles
+         * (Training) retain entries that cannot satisfy 31540's own 64-slot
+         * vertex scratch. Such an entry is catalogued as an unresolved shape:
+         * point_count0 with no blocks. Admitted owners must select a resolved one. */
+        object_soft=1;object_bad=0;
+        entry=object_add(v->object_shapes,4*(int64_t)i);p=object_add(entry,(int32_t)object_dword(entry));
+        memset(&shape,0,sizeof(shape));shape.id=i;
+        if(object_require(p,10)){shape.topology_word=(int16_t)object_word(p);shape.boxes=p[2];shape.cull_radius=p[3];shape.origin_packed=object_dword(p+4);}
+        vp=p+10+shape.boxes*8;shape.first_point=points.count;shape.point_count=object_word(vp);
+        /* title_18f80 and the other handlers decrement before testing: a
+         * zero-point first block is not a drawable native shape either. */
+        if(!shape.point_count||shape.point_count>64)object_fail("first vertex block");
         object_push(&points,vp+2,shape.point_count);object_push(&shapes,&shape,1);
         /* 31598: LEA EDI,[EDX+ECX*4]. The signed topology WORD indexes
          * DWORDs, unlike the byte-relative shape-directory entries. */
         topology=object_add(v->object_topology,4*(int64_t)(int16_t)shape.topology_word);
-        for(;;){
+        while(!object_bad){
             SceneObjectBlock block;uint32_t k,more,n;memset(&block,0,sizeof(block));block.shape=i;block.index=block_index++;
-            if(block_index>256)object_fail("continuation extent");n=object_word(vp);if(n>64)object_fail("vertex block");block.point_count=n;
+            if(block_index>256){object_fail("continuation extent");break;}n=object_word(vp);if(n>64){object_fail("vertex block");break;}block.point_count=n;
             if(!block.index)block.first_point=shape.first_point;else{block.first_point=points.count;object_push(&points,vp+2,n);}
             block.first_face=faces.count;block.face_count=object_word(topology);more=object_word(topology+2);block.continuation=more;topology+=4;
             if(block.face_count>4096)object_fail("face block");
-            for(k=0;k<block.face_count;k++){
+            for(k=0;k<block.face_count&&!object_bad;k++){
                 SceneObjectFace face;uint32_t word=object_dword(topology),material=object_dword(topology+4);memset(&face,0,sizeof(face));
                 face.topology=word;face.material_word=material;face.vertex[0]=word&63;face.vertex[1]=(word>>6)&63;face.vertex[2]=(word>>18)&63;face.vertex[3]=(word>>12)&63;
                 if(material&0xff000000u){uint32_t j;for(j=0;j<4;j++)face.material.uv[j]=(uint16_t)(material|0xff00u);face.material.tpage=0x9c;face.material.flags=2;}
@@ -71,7 +88,14 @@ SceneAssets *scene_eng1_object_assets(SceneAssets *s,const SceneEng1View *v)
             if(!(more&255))break;
             topology=(const unsigned char *)(((uintptr_t)topology+block.cache_count+3)&~(uintptr_t)3);vp+=2+n*4+2;
         }
+        object_soft=0;
+        if(object_bad){
+            /* Retain the directory slot, never a partial interpretation. */
+            shapes.count=mark[0];points.count=mark[1];blocks.count=mark[2];faces.count=mark[3];cache.count=mark[4];
+            memset(&shape,0,sizeof(shape));shape.id=i;shape.first_point=points.count;object_push(&shapes,&shape,1);
+        }
     }
+    object_bad=0;
     s=object_section(s,SCENE_OBJECT_SHAPES,&shapes);s=object_section(s,SCENE_OBJECT_POINTS,&points);s=object_section(s,SCENE_OBJECT_BLOCKS,&blocks);
     s=object_section(s,SCENE_OBJECT_FACES,&faces);s=object_section(s,SCENE_OBJECT_CACHE,&cache);s->coverage|=SCENE_HAS_OBJECT_BLOCKS;return s;
 }

@@ -39,10 +39,24 @@ depth and `311A0` colour. It admits pure modes0/4/7 after native status/depth
 gates. Mode4 (`32A30`) doubles packed input and fixes vertex ordering Z toC00;
 mode7 (`32AA0`) doubles input with actual Z. `32810`/BB00/BC30 coefficients,
 `31D30` origin translation, `31540` nonnegative face area and OT base4BF remain
-separate from continuous GPU projection. Unknown script visibility gates and
-the native undefined anisotropic unit-scale temporary are refused. The catalog
-extension is restricted to wrapped profiles: a Training directory contained an
-unproved first-block entry, so other profiles retain their previous boundary.
+separate from continuous GPU projection. Unknown script visibility gates are
+refused.
+
+Lane stat1 extends the catalog and section70 to every profile. Every profile's
+31540 reads the same 70D28/70D2C/70D30 owners; the Training statue, pedestal and
+drums (kinds 3F/4039/4031, shapes 53/38/39, mode0) were absent only because of
+the earlier wrapped-profile restriction. Directory entries are consumed only
+when an owner's frame selects them (313E0/31470). An entry that cannot satisfy
+31540's own structure (first block 0 or >64 points, unreadable bytes, extent)
+is catalogued as an unresolved shape: point_count0, no blocks, no partial data.
+Training entry42 is such an entry; no observed owner selects it. Modern refuses
+an owner selecting an unresolved shape. The original 32810 (0x32810..0x328F0)
+fixes the matrix inputs: angle WORDs `(rx<<2)+70CD0`, `pad/2+(ry<<2)` (signed
+truncating), `rz<<2`; owner flag0x4000 calls 2C900 (slot28C, host B9E0) instead
+of 2C920 (slot290, BB00); flag0x80 always installs the three zero-extended
+scale WORDs<<5. The ENG3/TITLE 196F0 undefined all-unit temporary does not
+apply to ENG1, so that refusal is removed. 70CD0 is the draw-time pitch that
+2E3B0 installs as transform[3].
 
 Level6's `1EFA0/1EFE0` backdrop is a narrowly identified 2D producer. An existing
 host projection seam records actual returned XY and upstream camera/projection

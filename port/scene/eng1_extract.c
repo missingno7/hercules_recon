@@ -66,10 +66,10 @@ SceneAssets *scene_eng1_assets(const SceneEng1View *v,uint32_t level,uint32_t ep
     array(&s,SCENE_MESHES,&meshes);array(&s,SCENE_PACKED_POINTS,&points);array(&s,SCENE_FACES,&faces);array(&s,SCENE_MATERIALS,&mats);
     array(&s,SCENE_ENG1_MESH_SELECTORS,&selectors);
     section(&s,SCENE_SINE,v->trig,4096,2);
-    /* This catalog's complete directory was established for the wrapped
-     * profiles. Other profiles contain unproved/unused directory entries;
-     * preserve their existing boundary rather than interpreting those bytes. */
-    if(v->state.mode==1||v->state.mode==2)s=scene_eng1_object_assets(s,v);
+    /* Every profile's 31540 consumes the same 70D28/70D2C/70D30 owners.
+     * Unused entries that cannot satisfy 31540's own structure are kept as
+     * unresolved shapes (eng1_objects.c), never interpreted further. */
+    s=scene_eng1_object_assets(s,v);
     /* Content ID excludes header epoch and pointers. */
     for(i=sizeof(*s);i<s->bytes;i++){h^=((const unsigned char *)s)[i];h*=UINT64_C(1099511628211);}
     s->assets_id_lo=(uint32_t)h;s->assets_id_hi=(uint32_t)(h>>32);s->coverage=SCENE_HAS_STATIC;return s;
@@ -230,5 +230,5 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     section(&s,SCENE_PALETTE_RGB,host->palette,768,1);section(&s,SCENE_CLUT_REMAP,host->remap,31*256,1);
     section(&s,SCENE_SHADE_LUT,host->shade,65536,1);section(&s,SCENE_BLEND_LUTS,host->blends,4*65536,1);
     memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=host->shade_known?1:0;section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));
-    return (v->state.mode==1||v->state.mode==2)?scene_eng1_object_tick(s,v):s;
+    return scene_eng1_object_tick(s,v);
 }

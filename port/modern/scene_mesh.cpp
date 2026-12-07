@@ -55,17 +55,32 @@ static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<i
     return std::max(1,z)>>2;
 }
 struct Eng1ObjectTransform {int16_t r[9];int32_t t[3];};
-// 32810 -> host BB00/BC30, then 31D30's unrotated packed-origin translation.
+// 32810 -> host BB00 (or B9E0 for owner flag 0x4000)/BC30, then 31D30's
+// unrotated packed-origin translation. 32810's angle words are
+// ((rx<<2)+70CD0, rot.pad/2+(ry<<2), rz<<2), narrowed to WORDs; 70CD0 is the
+// draw-time pitch that 2E3B0 also installs as transform[3].
 // Keep installed coefficient narrowing for native order; GPU positions retain
 // continuous subpixel results from those same immutable coefficients.
-static Eng1ObjectTransform eng1_object_transform(const SceneActor &a,const SceneEng1ObjectPose &pose,uint32_t origin,Span<int16_t> trig){
+static Eng1ObjectTransform eng1_object_transform(const SceneActor &a,const SceneEng1ObjectPose &pose,uint32_t origin,int32_t pitch,Span<int16_t> trig){
     using namespace eng1_terrain;
     auto C=[&](int angle){return int32_t(trig[angle&4095]);};
-    int32_t s0=C(4*a.rotation[0]),c0=C(4*a.rotation[0]-1024),s1=C(4*a.rotation[1]),c1=C(4*a.rotation[1]-1024),s2=C(4*a.rotation[2]),c2=C(4*a.rotation[2]-1024);
-    int32_t t1=int16_t(mul32(c1,c0)>>12),t2=int16_t(mul32(c0,s1)>>12);
-    Eng1ObjectTransform m{{int16_t(add32(mul32(c2,t1),mul32(s2,s1))>>12),int16_t(sub32(mul32(s2,t1),mul32(c2,s1))>>12),int16_t(mul32(c1,s0)>>12),
-        int16_t(mul32(c2,s0)>>12),int16_t(mul32(s2,s0)>>12),int16_t(-c0),
-        int16_t(sub32(mul32(c2,t2),mul32(c1,s2))>>12),int16_t(add32(mul32(s2,t2),mul32(c2,c1))>>12),int16_t(mul32(s1,s0)>>12)}, {pose.camera[0],pose.camera[1],pose.camera[2]}};
+    int16_t ax=int16_t(add32(int32_t(a.rotation[0])*4,pitch)),ay=int16_t(int32_t(a.rotation[3])/2+int32_t(a.rotation[1])*4),az=int16_t(int32_t(a.rotation[2])*4);
+    int32_t s0=C(ax),c0=C(ax-1024),s1=C(ay),c1=C(ay-1024),s2=C(az),c2=C(az-1024);
+    Eng1ObjectTransform m;m.t[0]=pose.camera[0];m.t[1]=pose.camera[1];m.t[2]=pose.camera[2];
+    if(a.render_flags&0x4000){
+        // Host B9E0 (slot 28C), selected by 32810 for owner flag 0x4000.
+        int32_t t1=int16_t(mul32(c1,c0)>>12),t2=int16_t(-mul32(c1,s0)>>12);
+        int16_t r[9]={int16_t(mul32(s2,s1)>>12),int16_t(-mul32(c2,s1)>>12),int16_t(c1),
+            int16_t(add32(mul32(s2,t1),mul32(c2,s0))>>12),int16_t(sub32(mul32(s2,s0),mul32(c2,t1))>>12),int16_t(-mul32(c0,s1)>>12),
+            int16_t(add32(mul32(s2,t2),mul32(c2,c0))>>12),int16_t(sub32(mul32(c0,s2),mul32(c2,t2))>>12),int16_t(mul32(s1,s0)>>12)};
+        std::copy(r,r+9,m.r);
+    }else{
+        int32_t t1=int16_t(mul32(c1,c0)>>12),t2=int16_t(mul32(c0,s1)>>12);
+        int16_t r[9]={int16_t(add32(mul32(c2,t1),mul32(s2,s1))>>12),int16_t(sub32(mul32(s2,t1),mul32(c2,s1))>>12),int16_t(mul32(c1,s0)>>12),
+            int16_t(mul32(c2,s0)>>12),int16_t(mul32(s2,s0)>>12),int16_t(-c0),
+            int16_t(sub32(mul32(c2,t2),mul32(c1,s2))>>12),int16_t(add32(mul32(s2,t2),mul32(c2,c1))>>12),int16_t(mul32(s1,s0)>>12)};
+        std::copy(r,r+9,m.r);
+    }
     int32_t scale[3]={a.scale[0],(a.render_flags&128)?a.scale[1]:a.scale[0],(a.render_flags&128)?a.scale[2]:a.scale[0]};
     for(int i=0;i<9;i++)m.r[i]=int16_t(mul32(m.r[i],scale[i%3]<<5)>>12);
     int32_t offset[3]={int8_t(origin),int16_t(origin>>8),int8_t(origin>>24)};
@@ -222,10 +237,12 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     for(unsigned oi=0;oi<object_poses.n;oi++){
         auto pose=object_poses[oi];if(!(pose.flags&1)||pose.actor>=object_actors.n)continue;
         auto a=object_actors[pose.actor];if(!a.frame||a.frame>object_shapes.n||(a.render_mode!=0&&a.render_mode!=4&&a.render_mode!=7))continue;
-        // The anisotropic all-unit branch leaves its native scale temporary
-        // undefined; that producer state has no deterministic matrix proof.
-        if((a.render_flags&128)&&((a.scale[0]|a.scale[1]|a.scale[2])==256))continue;
-        auto transform=eng1_object_transform(a,pose,object_shapes[a.frame-1].origin_packed,trig);
+        // ENG1 32810 (original 0x3287E..0x328AA) always installs the three
+        // zero-extended scale WORDs<<5 for owner flag 0x80. The undefined
+        // all-unit temporary belongs to the ENG3/TITLE 196F0 variant only.
+        // Unresolved directory entry (point_count0, no blocks): refuse, never guess.
+        if(!object_shapes[a.frame-1].point_count)continue;
+        auto transform=eng1_object_transform(a,pose,object_shapes[a.frame-1].origin_packed,s.transform[3],trig);
         Vec cache[64]{};int native_z[64]{};bool known[64]{};
         for(unsigned bi=0;bi<object_blocks.n;bi++){
             auto block=object_blocks[bi];if(block.shape!=a.frame)continue;
