@@ -307,7 +307,8 @@ upload overwrites previous permission with UNKNOWN. Each upload/move has a
 monotonic event ID and incoming tick. ID0 means no observed writer; tick
 UINT32_MAX means unavailable. Bits16..23 name the last writer's engine, so a
 retained TITLE upload tick is not mistaken for a future ENG3 tick. Producer
-bits8..12 are archive1, whole CLUT2, checked RLE4, move8 and native clear16. `covered` counts producer-proven bytes,
+bits8..11 are archive1, whole CLUT2, checked RLE4 and move8 (bit12, the former
+whole-staging clear16, is no longer emitted). `covered` counts producer-proven bytes,
 not diagnostic WRITE_COVERED bytes. WRITE_COVERED is never emitted as permission.
 Last-writer tick/engine/version storage is bounded by the fixed VRAM extent;
 there is no growing upload-history allocation. Source and upload version
@@ -328,14 +329,34 @@ FFFF rows remain UNKNOWN even when raw old bytes persist. A source proof grants
 VRAM permission only through an observed upload. See the pinned original span
 receipt `work/campaign_r/rX/producer/original_producers.json`.
 
-ENG3+1A330 clears its entire0x8000 staging owner before cache upload consumers.
-Later 03DA0/04CA0 writes are certified only with fully read resource input and
-a bounded token-count check: the existing RLE producer must produce at least
-the scratch prefix its row-copy loop consumes, and no more than0x400 bytes.
-This check emits no pixels, chooses no frames/cache cells, rebuilds no geometry,
-and calls no engine routine. It validates the full-output precondition of the
-engine's own producer; it is not an alternate decompressor or loader. Failed or
-unrecognized producers remain UNKNOWN. No engine/cache byte is cleared here.
+Staging uploads are certified per part, per upload window (lane strm1). The
+former gate certified a whole staging upload only while every resource record
+had a fully read, token-checked file. It guarded staging bytes whose decoder
+input was not yet read, and scratch under/overrun. It could not say which
+decode wrote which bytes, so one streaming resource (Training ticks 0, 13 and
+26..32) left every upload of that window UNKNOWN; those cells then stayed
+refused until re-decoded, hiding the hero, Phil and effects for many ticks.
+
+03DA0/04CA0 decode a part at window position pos (1024 bytes = 32 rows of 32)
+and quadrant slot `cell_order[bits]`; 041D0/050D0 upload positions in window
+list order, and the upload rectangle names the cells. A cell joins a window
+only when wholly free, so a quadrant held in an uploaded cell was decoded in
+this window. At each staging upload the producer reads (version-2 producer
+view, existing owners only) the cell table, link bits->slot table, the window
+cell list and its pending count, and walks every live use-table chain
+(`use[f]` count nonzero). A part rectangle (w*4 bytes x rows) is certified
+RLE4 only when: its chain is the unique holder of its quadrants and the cell
+mask holds them; the chain links exactly the frame's non-bit7 parts and ends
+at 0xFFFF; the rectangle lies inside its link's quadrants; the resource file
+is fully archive-read; no read into that resource lifetime happened while
+staging writes were pending in the current window; and the frame's token
+stream fills the rows without overrunning the 0x400 scratch. A cell also
+listed at a later window position is left to that final writer. All other
+uploaded staging bytes are UNKNOWN; there is no whole-staging clear proof.
+This check emits no pixels, chooses no frames/cache cells, rebuilds no
+geometry and calls no engine routine; it is not an alternate decompressor.
+A lane-only re-decode cross-check (not committed) matched every certified
+part byte-for-byte: Training 508, Hydra 3838, ENG3 levels 2/8 5301/4818.
 
 `scene_texture_ready(snapshot,offset,bytes)` checks exact contiguous spans,
 including epoch and complete proof. Kind3 records partition all raw VRAM in

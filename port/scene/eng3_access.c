@@ -15,6 +15,9 @@ extern unsigned short g_normal_limit_primary, g_eng3_middle_limit_primary, g_alt
 /* Alias already proved by e3up/267; link directly to the real storage owner. */
 extern uint16_t g_eng3_sprite_cells_42560[256][6];
 extern signed char g_eng3_cell_order_39ac0[];
+/* 9DA0's window list/pending owners (TITLE 2DF60/29D94 names in ENG3). */
+extern unsigned short g_2df60[0x20];
+extern int g_29d94;
 extern uint32_t g_eng3_colors_41460[512];
 extern HudCells g_eng3_hud_40110;
 extern long g_eng3_camera_x_405e0, g_eng3_camera_y_405e4, g_eng3_camera_z_405e8;
@@ -81,7 +84,9 @@ __declspec(dllexport) const SceneEngineAccess *__cdecl hercules_scene_access_v1(
 __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,SceneProducerView *v)
 {
     unsigned i;if(bytes!=sizeof(*v) || !v)return 0;memset(v,0,sizeof(*v));
-    v->version=1;v->size=sizeof(*v);v->palette=g_2df44;v->staging=g_eng3_42550;
+    v->version=2;v->size=sizeof(*v);v->palette=g_2df44;
+    v->cells=&g_eng3_sprite_cells_42560[0][0];v->cell_order=g_eng3_cell_order_39ac0;
+    v->window_cells=g_2df60;v->window_pending=(const uint32_t *)&g_29d94;v->staging=g_eng3_42550;
     v->palette_owner=&g_2df44;v->staging_owner=&g_eng3_42550;
     v->resources=g_eng3_records_39548;v->resource_count=10;
     for(i=0;i<32;i++)v->keys[i]=g_2d2a0[i][1];

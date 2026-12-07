@@ -30,6 +30,9 @@ extern unsigned char *g_header_pointer_70d50;
 extern uint32_t g_mesh_colors_6f4e8[512];
 extern int g_frame_setup_gate_72868;
 extern int g_6ffbc;
+/* 04CA0's window list/pending owners (same cells as TITLE 2DF60/29D94). */
+extern unsigned short g_frame_upload_coordinates_734a0[32];
+extern unsigned long g_frame_upload_pending_6ee7c;
 typedef char eng1_scene_x86[sizeof(void *)==4 && sizeof(long)==4?1:-1];
 __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng1View *v)
 {
@@ -105,7 +108,9 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
 }
 __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,SceneProducerView *v)
 {
-    unsigned i;if(bytes!=sizeof(*v)||!v)return 0;memset(v,0,sizeof(*v));v->version=1;v->size=sizeof(*v);
+    unsigned i;if(bytes!=sizeof(*v)||!v)return 0;memset(v,0,sizeof(*v));v->version=2;v->size=sizeof(*v);
+    v->cells=&g_actor_link_rows[0][0];v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
+    v->window_cells=g_frame_upload_coordinates_734a0;v->window_pending=(const uint32_t *)&g_frame_upload_pending_6ee7c;
     v->palette=g_frame_owner_7348c;v->staging=g_frame_owner_72870;v->palette_owner=&g_frame_owner_7348c;v->staging_owner=&g_frame_owner_72870;
     v->resources=g_actor_resources;v->resource_count=81;
     for(i=0;i<32;i++)v->keys[i]=g_actor_token_references[i][1];
