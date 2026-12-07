@@ -288,6 +288,7 @@ static const struct {
     {"PUNCH", SDL_SCANCODE_C, 1UL << 6},
     {"POWER_PUNCH", SDL_SCANCODE_D, 1UL << 7},
     {"WEAPON", SDL_SCANCODE_S, 1UL << 8},
+    {"START", SDL_SCANCODE_RETURN, 1UL << 9},
 };
 
 static GameInputTapeRun game_input_tape_runs[256];

@@ -29,6 +29,7 @@ extern int32_t g_5ce50[8];
 extern unsigned char *g_header_pointer_70d50;
 extern uint32_t g_mesh_colors_6f4e8[512];
 extern int g_frame_setup_gate_72868;
+extern int g_6ffbc;
 typedef char eng1_scene_x86[sizeof(void *)==4 && sizeof(long)==4?1:-1];
 __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng1View *v)
 {
@@ -42,6 +43,8 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     /* 20670 truncates the decoded root WORD+0E to this owned count byte. */
     v->object_count=(unsigned char)g_header_byte_70ecd;
     v->object_colour=g_frame_global_70cf4;v->object_ambient=g_frame_global_70cfc;
+    /* Set by the Hydra regrowth handler 1D780, cleared by 1ABF0 (as g_scene_cell_6ffbc). */
+    v->face_gate=g_6ffbc;
     v->cell_info=g_header_pointer_70d54;v->sections=g_header_pointer_70d58;
     /* 20670 publishes this directory count from the retained decoded root. */
     memcpy(&v->mesh_count,v->root+12,2);

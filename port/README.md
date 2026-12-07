@@ -57,7 +57,9 @@ difference. Hash agreement proves that finite state projection only.
 `period N` line followed by nonoverlapping, 1-based inclusive tick ranges and
 button names; gaps are neutral. Buttons name the original default controls
 from EXE RVA `0x36158`: arrows plus Z (Jump), X (Sword), C (Punch), D (Power
-Punch), and S (Weapon). The host emits key down/up events for state changes.
+Punch), and S (Weapon); START is Enter. `training-coins` and `hydra-sword`
+(password level 6) are visual/coverage tapes for blended sprites and the
+31540 `g_6ffbc` face gate; pass them by path with `--game-input-tape`. The host emits key down/up events for state changes.
 `startup_probe.c` sends those events through the same SDL queue used by the
 TITLE walk; `window_video.c` turns them into virtual-key samples;
 `compat/host_units.py` routes `GetAsyncKeyState` to `window_virtual_key`;

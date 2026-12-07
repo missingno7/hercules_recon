@@ -229,6 +229,6 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
     {uint32_t n;const SceneTextureValidity *r=scene_producer_regions(host->scene_epoch,&n);section(&s,SCENE_TEXTURE_VALIDITY,r,n,sizeof(*r));}
     section(&s,SCENE_PALETTE_RGB,host->palette,768,1);section(&s,SCENE_CLUT_REMAP,host->remap,31*256,1);
     section(&s,SCENE_SHADE_LUT,host->shade,65536,1);section(&s,SCENE_BLEND_LUTS,host->blends,4*65536,1);
-    memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=host->shade_known?1:0;section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));
+    memset(&fx,0,sizeof(fx));fx.hidden=v->state.hidden;fx.shade_level=host->shade_level;fx.flags=(host->shade_known?1u:0u)|4u|(v->face_gate?2u:0u);section(&s,SCENE_EFFECTS,&fx,1,sizeof(fx));
     return scene_eng1_object_tick(s,v);
 }

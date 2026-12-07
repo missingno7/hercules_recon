@@ -43,8 +43,8 @@ std::array<unsigned char,320*240> fallback{};std::array<unsigned char,768> fallb
 struct Uniform {float camera[4],rotation[4],projection[4],viewport[4];};
 const char *hlsl=R"(
 cbuffer Camera:register(b0,space1){float4 camera;float4 rotation;float4 projection;float4 viewport;};
-struct I{float3 p:TEXCOORD0;float2 uv:TEXCOORD1;float4 mat:TEXCOORD2;float4 color:TEXCOORD3;};
-struct O{float4 p:SV_Position;float2 uv:TEXCOORD0;nointerpolation float4 mat:TEXCOORD1;nointerpolation float4 color:TEXCOORD2;};
+struct I{float3 p:TEXCOORD0;float2 uv:TEXCOORD1;float4 mat:TEXCOORD2;float4 color:TEXCOORD3;float2 samples:TEXCOORD4;};
+struct O{float4 p:SV_Position;float2 uv:TEXCOORD0;nointerpolation float4 mat:TEXCOORD1;nointerpolation float4 color:TEXCOORD2;nointerpolation float2 samples:TEXCOORD3;};
 O VSMain(I v){O o;if(v.mat.z<.5){float3 d=v.p-camera.xyz;
  float3 q=projection.w>1.5?v.p:2*float3(rotation.y*d.x-rotation.x*d.z,d.y,rotation.x*d.x+rotation.y*d.z+camera.w);
  float a=rotation.w/(rotation.w-rotation.z);
@@ -56,13 +56,18 @@ O VSMain(I v){O o;if(v.mat.z<.5){float3 d=v.p-camera.xyz;
  if(v.mat.z>1.5&&v.mat.z<2.5)x=viewport.x-(320-v.p.x)*viewport.y/240;
  if(v.mat.z>2.5)x=viewport.x/2+(v.p.x-160)*viewport.y/240;
  o.p=float4(x*2/viewport.x-1,1-v.p.y/120,0,1);}
- o.uv=v.uv;o.mat=v.mat;o.color=v.color;return o;}
+ o.uv=v.uv;o.mat=v.mat;o.color=v.color;o.samples=v.samples;return o;}
 Texture2D<uint> indices:register(t0,space2);Texture2D<uint> lookup:register(t1,space2);Texture2D<uint> dst:register(t2,space2);
 uint PSMain(O i,bool front:SV_IsFrontFace):SV_Target0{
  if(i.color.w>.5&&i.color.w<1.5&&!front)discard;
  if(i.color.w>1.5&&i.color.w<2.5&&front)discard;
  int pg=(int)i.mat.x;int2 uv;
- if(i.color.w>3.5)uv=int2(ceil(i.uv.x),floor(i.uv.y));
+ if(i.color.w>4.5){
+  // Pad 5: generic sprite route's native texel set per axis (scene_mesh.cpp
+  // native_sample_set): floor toward the read side, clamp into the set.
+  float2 code=i.samples,lo=fmod(code,256),hi=fmod(floor(code/256),256),down=floor(code/65536);
+  uv=(int2)clamp(floor(i.uv+down*(1-1.0/1024)),lo,hi);}
+ else if(i.color.w>3.5)uv=int2(ceil(i.uv.x),floor(i.uv.y));
  else uv=(int2)floor(i.uv+(i.color.w>2.5?0:.5));uv&=255;
  uint t=pg<0?(uint)uv.x:indices.Load(int3(int2((pg%8)*256,(pg/8)*256)+uv,0));if(t==0)discard;
  // D420/CC50 opaque: CLUT only, no colour-row shading. E680/DD70
@@ -111,6 +116,8 @@ void filter_materials(modern::Frame &f,const SceneSnapshot *s){
   int x0=int(std::floor(u0+.5f)),x1=int(std::floor(u1+.5f)),y0=int(std::floor(v0+.5f)),y1=int(std::floor(v1+.5f));
   if(f.vertices.at(b.first).pad>2.5f){x0=int(std::floor(u0));y0=int(std::floor(v0));x1=int(std::ceil(u1))-1;y1=int(std::ceil(v1))-1;}
   if(f.vertices.at(b.first).pad>3.5f){x0=int(std::floor(u0))+1;x1=int(std::ceil(u1));}
+  if(f.vertices.at(b.first).pad>4.5f){auto v=f.vertices.at(b.first);unsigned su=unsigned(v.sample_u),sv=unsigned(v.sample_v);
+   x0=su&255;x1=(su>>8)&255;y0=sv&255;y1=(sv>>8)&255;} // exactly the clamped set the shader can read
   x1=std::min(x1,x0+255);y1=std::min(y1,y0+255);bool ready=true;unsigned bad=0;
   for(int y=y0;y<=y1&&ready&&!(m.flags&2);y++)for(int x=x0;x<=x1;x++){
    unsigned at=pg*65536+(y&255)*256+(x&255);if(!f.known_bytes[at]){ready=false;bad=at;break;}
@@ -219,8 +226,8 @@ extern "C" bool modern_open(SDL_Window *w){try{
  HMODULE compiler=LoadLibraryExW(L"d3dcompiler_47.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);check(compiler,"system HLSL compiler");auto fn=(pD3DCompile)GetProcAddress(compiler,"D3DCompile");check(fn,"D3DCompile");
  try{vs=compile(fn,hlsl,"VSMain","vs_5_1",SDL_GPU_SHADERSTAGE_VERTEX,false);ps=compile(fn,hlsl,"PSMain","ps_5_1",SDL_GPU_SHADERSTAGE_FRAGMENT,false);
  resolve_vs=compile(fn,resolve_hlsl,"VSMain","vs_5_1",SDL_GPU_SHADERSTAGE_VERTEX,true);resolve_ps=compile(fn,resolve_hlsl,"PSMain","ps_5_1",SDL_GPU_SHADERSTAGE_FRAGMENT,true);}catch(...){FreeLibrary(compiler);throw;}FreeLibrary(compiler);
- SDL_GPUVertexBufferDescription bd{0,52,SDL_GPU_VERTEXINPUTRATE_VERTEX,0};SDL_GPUVertexAttribute attrs[]={{0,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,0},{1,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,12},{2,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,20},{3,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,36}};
- SDL_GPUColorTargetDescription cd{};cd.format=SDL_GPU_TEXTUREFORMAT_R8_UINT;SDL_GPUGraphicsPipelineCreateInfo p{};p.vertex_shader=vs;p.fragment_shader=ps;p.vertex_input_state={&bd,1,attrs,4};p.primitive_type=SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
+ SDL_GPUVertexBufferDescription bd{0,sizeof(modern::Vertex),SDL_GPU_VERTEXINPUTRATE_VERTEX,0};SDL_GPUVertexAttribute attrs[]={{0,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3,0},{1,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,12},{2,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,20},{3,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4,36},{4,0,SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2,52}};
+ SDL_GPUColorTargetDescription cd{};cd.format=SDL_GPU_TEXTUREFORMAT_R8_UINT;SDL_GPUGraphicsPipelineCreateInfo p{};p.vertex_shader=vs;p.fragment_shader=ps;p.vertex_input_state={&bd,1,attrs,5};p.primitive_type=SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
  p.rasterizer_state.fill_mode=SDL_GPU_FILLMODE_FILL;p.rasterizer_state.cull_mode=SDL_GPU_CULLMODE_NONE;p.rasterizer_state.front_face=SDL_GPU_FRONTFACE_CLOCKWISE;p.rasterizer_state.enable_depth_clip=true;p.multisample_state.sample_count=SDL_GPU_SAMPLECOUNT_1;
  p.target_info.color_target_descriptions=&cd;p.target_info.num_color_targets=1;p.target_info.has_depth_stencil_target=true;p.target_info.depth_stencil_format=SDL_GPU_TEXTUREFORMAT_D32_FLOAT;p.depth_stencil_state.compare_op=SDL_GPU_COMPAREOP_LESS_OR_EQUAL;
  for(int i=0;i<4;i++){p.depth_stencil_state.enable_depth_test=i==1||i==2;p.depth_stencil_state.enable_depth_write=i==1;pipelines[i]=SDL_CreateGPUGraphicsPipeline(device,&p);check(pipelines[i],"indexed pipeline");}
@@ -249,7 +256,7 @@ extern "C" bool modern_draw(void){try{
   {static const char *coverage=getenv("HERCULES_SCENE_COVERAGE");if(coverage&&*coverage){FILE *out=fopen(coverage,"a");if(out){
    fprintf(out,"{\"source\":\"modern\",\"tick\":%u,\"epoch\":%u,\"engine\":%u,\"families\":{",current->tick,current->epoch,current->engine);
    for(unsigned i=0;i<modern::FAMILY_COUNT;i++)fprintf(out,"%s\"%s\":[%u,%u]",i?",":"",modern::family_names[i],cached_frame->family_accepted[i],cached_frame->family_refused[i]);
-   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->hud_empty);fclose(out);}}}
+   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
  profile_composed=SDL_GetTicksNS();uint64_t frame_start=scene_time_now(),stage_start=frame_start;

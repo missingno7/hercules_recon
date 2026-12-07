@@ -32,6 +32,30 @@ static void quad(Frame &f,const Vec p[4],const SceneMaterial &m,int row,int mode
     for(int k:{0,1,2,2,1,3}){uint16_t uv=m.uv[k];f.vertices.push_back({p[k],float(uv&255),float(uv>>8),(m.flags&2)?-1.f:float(page(m.tpage)),float(row),float(mode),float(shade),float((m.tpage>>5)&3),float(b.blended),bias,0});}
     f.batches.push_back(b);
 }
+// Generic sprite quads (D420/CC50/E680 general route) read the texel at each
+// covered pixel's top-left corner: renderer_contract/quad_interpolation.md
+// (UV 0..4 over a 4x4 span reads 0..3). The far UV edge of a screen-increasing
+// axis is never read; a screen-decreasing axis reads its maximum but not its
+// minimum (unit X-flip: Umax..Umin+1). Pad 5 stores that per-axis texel set
+// (lo + 256*hi + 65536*descending); the shader floors toward the read side and
+// clamps into it, and material certification checks exactly that set.
+static void native_sample_set(Vertex *v,const Vec q[4],const uint16_t uv[4],float cx,float cy,float focal){
+    float sx[4],sy[4];
+    for(int k=0;k<4;k++){if(!(q[k].z>0))return;sx[k]=cx+focal*q[k].x/q[k].z;sy[k]=cy+focal*q[k].y/q[k].z;}
+    float dx1=sx[1]-sx[0],dy1=sy[1]-sy[0],dx2=sx[2]-sx[0],dy2=sy[2]-sy[0],det=dx1*dy2-dx2*dy1;
+    float packed[2];
+    for(int axis=0;axis<2;axis++){
+        int t[4],lo=256,hi=-1;for(int k=0;k<4;k++){t[k]=axis?uv[k]>>8:uv[k]&255;lo=std::min(lo,t[k]);hi=std::max(hi,t[k]);}
+        bool descending=false;
+        if(std::fabs(det)>1e-6f){
+            float a=(float(t[1]-t[0])*dy2-float(t[2]-t[0])*dy1)/det,b=(float(t[2]-t[0])*dx1-float(t[1]-t[0])*dx2)/det;
+            descending=(std::fabs(a)>=std::fabs(b)?a:b)<0;
+        }
+        if(lo<hi){if(descending)lo++;else hi--;}
+        packed[axis]=float(lo+256*hi+(descending?65536:0));
+    }
+    for(int i=0;i<6;i++){v[i].sample_u=packed[0];v[i].sample_v=packed[1];v[i].pad=5;}
+}
 struct Matrix {float a[3][3];Vec operator()(Vec v)const{return{a[0][0]*v.x+a[0][1]*v.y+a[0][2]*v.z,a[1][0]*v.x+a[1][1]*v.y+a[1][2]*v.z,a[2][0]*v.x+a[2][1]*v.y+a[2][2]*v.z};}};
 static Matrix rotation(double x,double y,double z){
     double s0=cos(x),c0=sin(x),s1=cos(y),c1=sin(y),s2=cos(z),c2=sin(z),t1=c1*c0,t2=c0*s1;
@@ -304,6 +328,10 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             tg.src++;tg.zero=false;return true;}
         return false;
     };
+    // 31540's w&8, w&4 faces follow g_6ffbc (SceneEffects bit1, known bit2);
+    // an unknown gate keeps them hidden, never widened.
+    auto object_fx=section<SceneEffects>(tick,SCENE_EFFECTS);
+    bool face_gate=object_fx.n&&(object_fx[0].flags&4)&&(object_fx[0].flags&2);
     for(unsigned oi=0;oi<object_poses.n;oi++){
         auto pose=object_poses[oi];
         if(pose.flags&SCENE_POSE_CACHE_BASE){
@@ -336,7 +364,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 auto face=object_faces[block.first_face+fi];Vec q[4];bool valid=true;
                 for(int k=0;k<4;k++){unsigned index=face.vertex[k];if(index>=64||!scratch[index].known){valid=false;break;}q[k]=scratch[index].p;}
                 if(!valid){f.object_unknown_faces++;continue;}unsigned flags=face.topology>>24;
-                if((flags&8)&&!(flags&1)&&(flags&4))continue; // unowned script visibility gate
+                if((flags&8)&&!(flags&1)&&(flags&4)&&!face_gate){f.object_gated_faces++;continue;} // 31540: w&8, w&4 skipped while g_6ffbc==0
                 int z=scratch[face.vertex[0]].z+scratch[face.vertex[2]].z;
                 if(a.render_flags&64)z=(z+scratch[face.vertex[1]].z+scratch[face.vertex[3]].z)>>4;else z>>=3;
                 z=std::min(z,0x4bf);int bucket=0x4bf-z;
@@ -427,6 +455,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 batch.native_sequence=(uint64_t(d.order)<<16)|pi;
                 std::copy(d.clip,d.clip+4,batch.clip);
                 for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].bias=float(batch.native_bucket);if(rect)f.vertices[j].pad=3;else if(flip_rect)f.vertices[j].pad=4;}
+                if(!rect&&!flip_rect)native_sample_set(&f.vertices[f.vertices.size()-6],q,p.material.uv,float(s.center_x),float(s.center_y),float(s.focal));
             }
         }
     tag(FAMILY_SPRITE_NOTICE);

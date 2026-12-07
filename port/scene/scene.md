@@ -365,6 +365,10 @@ are currently **clear**: the selected ENG3 diagnostic has guarded, unowned
 data for these names. An unconditional accessor read was rejected by the data
 guard and removed. No guard is weakened and no gameplay value is substituted.
 Keep the raw authored hiding flags and treat their unresolved gate explicitly.
+ENG1 sets both bits from `g_6ffbc` (read-only view field `face_gate`):
+31540 skips w&8, w&4 (not w&1) faces only while it is zero. The Hydra
+regrowth handler 1D780 sets it after the first decapitation and 1ABF0
+clears it, so those faces (the chest between the necks) appear from then on.
 
 Lifecycle polls now occur at camera setup, pool allocations/releases and tick
 completion. A successful logical actor allocation scans kind==0 and can write

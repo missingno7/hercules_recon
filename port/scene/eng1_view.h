@@ -3,7 +3,7 @@
 #define HERCULES_SCENE_ENG1_VIEW_H
 #include "scene.h"
 #include "../../src/shared/resource_record.h"
-enum { SCENE_ENG1_ACCESS_VERSION=5 };
+enum { SCENE_ENG1_ACCESS_VERSION=6 };
 typedef struct SceneEng1View {
     uint32_t version, size;
     const unsigned char *root, *meshes, *uvs, *cell_info, *sections;
@@ -30,6 +30,7 @@ typedef struct SceneEng1View {
     uint32_t parallax_color;
     const unsigned char *object_topology,*object_shapes,*object_uvs,*object_head;
     uint32_t object_count,object_colour,object_ambient;
+    int32_t face_gate; /* g_6ffbc: 31540 draws w&8, w&4 (not w&1) faces only while nonzero */
 } SceneEng1View;
 typedef int (__cdecl *SceneGetEng1View)(uint32_t, SceneEng1View *);
 typedef char scene_eng1_record_layout[sizeof(SceneEng1State)==76 && sizeof(SceneEng1Cell)==48?1:-1];

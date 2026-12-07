@@ -92,6 +92,8 @@ def aggregate(path):
                          ("object_cache_resyncs", "modern:object 70840 cache resyncs (byte_020 mismatch)")):
             if mm.get(k):
                 add(label, "count", 0, 0, mm[k], tick)
+        if mm.get("object_gated_faces"):  # native 31540 skip while g_6ffbc==0, not a gap
+            add("modern:object faces hidden by 31540 g_6ffbc gate", "faces", 0, mm["object_gated_faces"], 0, None)
         for k, (cn, an) in c["objects"].items():
             if k.startswith("refused/"):
                 add(f"objects:{k}", "owners", cn, 0, 0, tick)
