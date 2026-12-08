@@ -33,6 +33,15 @@ static void quad(Frame &f,const Vec p[4],const SceneMaterial &m,int row,int mode
     for(int k:{0,1,2,2,1,3}){uint16_t uv=m.uv[k];f.vertices.push_back({p[k],float(uv&255),float(uv>>8),(m.flags&2)?-1.f:float(page(m.tpage)),float(row),float(mode),float(shade),float((m.tpage>>5)&3),float(b.blended),bias,0});}
     f.batches.push_back(b);
 }
+// One POLY_FT3 (ENG1 027A0 effect list): pass 2, ordered by its own OT bucket.
+static void tri(Frame &f,const Vec p[3],const SceneMaterial &m,int row,int shade,int bucket,uint64_t sequence,const int32_t clip[4]){
+    f.materials.push_back(m);
+    Batch b{(uint32_t)f.vertices.size(),3,2,(m.flags&1)!=0,0};
+    b.material=(uint32_t)f.materials.size()-1;b.native_bucket=bucket;b.native_sequence=sequence;std::copy(clip,clip+4,b.clip);
+    for(int k=0;k<3;k++){uint16_t uv=m.uv[k];b.depth+=depth(f.camera,p[k])/3;
+        f.vertices.push_back({p[k],float(uv&255),float(uv>>8),float(page(m.tpage)),float(row),0.f,float(shade),float((m.tpage>>5)&3),float(b.blended),float(bucket),0});}
+    f.batches.push_back(b);
+}
 // Generic sprite quads (D420/CC50/E680 general route) read the texel at each
 // covered pixel's top-left corner: renderer_contract/quad_interpolation.md
 // (UV 0..4 over a 4x4 span reads 0..3). The far UV edge of a screen-increasing
@@ -542,6 +551,19 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     }
     }
     tag(FAMILY_SUBMISSION);
+    // 027A0/02920 effect triangles: the first vertex is the GTE-projected
+    // effect vertex (camera MAC); x1=x0+dx1, x2=x0+dx2 and the absolute apex
+    // y2 are native screen values, lifted about that camera point like the
+    // sprite offsets above. Colour red is the E680 blended shade row.
+    auto effects=section<SceneEng1EffectTriangle>(tick,SCENE_ENG1_EFFECT_TRIANGLES);
+    for(uint32_t i=0;i<effects.n;i++){
+        const auto &t=effects[i];float z=t.camera[2];
+        if(!(z>0)||!std::isfinite(z)||s.focal<=0)continue;
+        float k=z/float(s.focal);
+        Vec q[3]={{t.camera[0],t.camera[1],z},{t.camera[0]+t.dx1*k,t.camera[1],z},{t.camera[0]+t.dx2*k,t.camera[1]+float(t.y2-t.screen[1])*k,z}};
+        tri(f,q,t.material,clut(t.material.clut),t.color&255,t.bucket,(uint64_t(t.order)<<16)|t.index,t.clip);
+    }
+    tag(FAMILY_EFFECT);
     auto overlays=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);std::vector<SceneOverlayItem> hud;
     for(unsigned i=0;i<overlays.n;i++)if(overlays[i].kind==SCENE_UI_HUD&&(overlays[i].flags&5)==5)hud.push_back(overlays[i]);
     std::stable_sort(hud.begin(),hud.end(),[](auto&a,auto&b){return a.order<b.order;});

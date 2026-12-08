@@ -177,15 +177,37 @@ that count before testing it, so these entries are not drawable shapes. `--input
 an interactive session for these checks (port/README.md).
 
 Lane paths1: ENG1 draw-dispatch closure. 05370 sends listed slots with +0x54
-bit 0x800 to the effect list 734F8, drawn by 027A0/02920 as POLY_FT3
-(0x24-0x27). 02500 is ENG1's only caller of the host setPolyFT3 slot, so
-`coverage.py` reports every consumed FT3 packet as `packets:effect (027A0 FT3)`
-and the JSON keeps the first 24 per tick. The scene does not extract effects
-and modern does not draw them yet (refused, counted). Static kinds: level 5
-0035, level 6 002C, level 9 0038. Only level 5 was reached in the measured
-runs (password 5 with the walk-right tape: 20 packets per tick from tick 356).
+bit 0x800 to the effect list 734F8. 027A0/02920 draw that list as POLY_FT3
+(0x24-0x27). 02500 is ENG1's only caller of the host setPolyFT3 slot.
+Extraction (notify_host.c): a slot114 projection into a listed owner's
+two-buffer poly array (+0x58, 2*prims*32 bytes) records the vertex camera MAC
+and SXY. The following slot120 (title_0c840, newly wrapped) records SZ.
+Polys the host consumed are published as section SCENE_ENG1_EFFECT_TRIANGLES:
+- dx1 = 2-(short)sz/0x800 and y1 = y0, checked against the retained packet;
+- dx2 = x2-x0 (02920's width argument);
+- the retained apex y2 (zero from 02500, or written by 02A80);
+- OT index 0x4BF-d/4, with d = (short)sz&~3 clamped to 0..0x12F8;
+- the sprite-notice LIFO order;
+- the packet's own 02500/02A10 words: RGB, UV, CLUT, tpage and semi bit;
+- the consumed clip.
+Modern family `effect` lifts the two screen offsets about the camera point at
+its depth, as for sprites. It draws one blended triangle with shade = red
+(E680: raw texel, shade row, then ABR blend) in bucket/LIFO order.
+The image upload (027A0 -> 0C890, rect x=0x7F, y=0x200+offset, w=1, the 0x180
+bank, page 16) has producer class 32. The live 0x400-byte e->image must equal
+the output of 02B30 (FUNCTION_MATCH) for the current rows (+0x34) and for the
+pattern (+0x6C). The pattern must be static data in the engine module image.
+Otherwise the bytes stay UNKNOWN and modern refuses the triangle.
+Static effect kinds:
+- level 5, kind 0035: rain, spawned at level init by 337B0.
+- level 6, kind 002C: rain, spawned by 1ABF0 and shown by 1ED30.
+- level 9, kind 0038: spawned by 3C130. Kind 002B's init 39F20 shows it.
+Measured: password 5 with the walk-right tape and password 6 with the
+hydra-sword tape draw classic == enhanced (0 refused). Level 9's 002B was
+never observed, so its effect was not reached.
 Every store to actor+0x23 in ENG1 .text writes 0 or 2-8. Mode 1 is never
-written, so owner mode 1 (32920, radial) is unreachable. 0x20000000 resource
-writers all use mode 4 (304F0). Plain resource writers use modes 0, 5 and 8.
-The 03CD0 modes 1/2/3/4/7 and the other 4D6F8 node callbacks are therefore
-unreachable in this binary. Tables and evidence: `work/paths1/README.md` in the lane.
+written, so owner mode 1 (32920, radial) is unreachable. All 0x20000000
+resource writers use mode 4 (304F0). Plain resource writers use modes 0, 5
+and 8. The 03CD0 modes 1/2/3/4/7 and the other 4D6F8 node callbacks are
+therefore unreachable in this binary. Tables and evidence:
+`work/paths1/README.md` in the lane.

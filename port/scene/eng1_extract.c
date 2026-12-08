@@ -234,6 +234,7 @@ SceneSnapshot *scene_eng1_tick(const SceneEng1View *v,const SceneHostView *host,
         array(&s,SCENE_ENG1_SPRITES,&notices);
         section(&s,SCENE_ENG1_SPRITE_PARTS,host->eng1_sprite_parts,host->eng1_sprite_part_count,sizeof(SceneEng1SpritePart));
     }
+    section(&s,SCENE_ENG1_EFFECT_TRIANGLES,host->eng1_effects,host->eng1_effect_count,sizeof(SceneEng1EffectTriangle));
     memset(&camera,0,sizeof(camera));camera.center_x=v->state.center_x;camera.center_y=v->state.center_y;camera.focal=v->state.focal;camera.width=320;camera.height_pixels=240;
     section(&s,SCENE_CAMERA,&camera,1,sizeof(camera));section(&s,SCENE_ENG1_STATE,&v->state,1,sizeof(v->state));array(&s,SCENE_ENG1_CELLS,&cells);
     array(&s,SCENE_ENG1_RESIDENT_CELLS,&resident);array(&s,SCENE_ENG1_RETAINED_ROWS,&windows);

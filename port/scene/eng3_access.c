@@ -84,7 +84,7 @@ __declspec(dllexport) const SceneEngineAccess *__cdecl hercules_scene_access_v1(
 __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,SceneProducerView *v)
 {
     unsigned i;if(bytes!=sizeof(*v) || !v)return 0;memset(v,0,sizeof(*v));
-    v->version=2;v->size=sizeof(*v);v->palette=g_2df44;
+    v->version=3;v->size=sizeof(*v);v->palette=g_2df44;
     v->cells=&g_eng3_sprite_cells_42560[0][0];v->cell_order=g_eng3_cell_order_39ac0;
     v->window_cells=g_2df60;v->window_pending=(const uint32_t *)&g_29d94;v->staging=g_eng3_42550;
     v->palette_owner=&g_2df44;v->staging_owner=&g_eng3_42550;

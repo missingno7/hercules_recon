@@ -14,6 +14,9 @@ typedef struct SceneProducerView {
      * table, the window's cell list and its pending count. */
     const uint16_t *cells;const signed char *cell_order;
     const uint16_t *window_cells;const uint32_t *window_pending;
+    /* Version3: ENG1 g_frame_actor_list_734f8 (027A0 effect owners, links
+     * +0x68, end 0xFFFFFFFF); NULL for ENG3. */
+    const uint32_t *effect_head;
 } SceneProducerView;
 typedef int (__cdecl *SceneGetProducerView)(uint32_t,SceneProducerView *);
 #endif

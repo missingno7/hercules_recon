@@ -16,7 +16,7 @@ static ObjectKey objects[64];static uint32_t object_count;
 typedef struct ScopeKey {char key[64];uint32_t count;} ScopeKey;
 static ScopeKey scopes[64];static uint32_t scope_count;
 static const char *const owner_names[SCENE_COVERAGE_OWNERS]={
-    "sprite_notice","submission","hud","backdrop_item","overlay_other","unattributed","terrain"};
+    "sprite_notice","submission","hud","backdrop_item","overlay_other","unattributed","terrain","effect"};
 /* Terrain packets: addresses 2DF20 passed to its FT4/GT4 XY writers this tick
  * (bump-allocated, ascending). Counted when the host consumes them, split by
  * whether the packet's XY bounding box meets the 320x240 view. */
@@ -103,8 +103,8 @@ void scene_coverage_report(const SceneSnapshot *s,const SceneCoverageSprites *sp
     FILE *f;uint32_t i,j,n;int comma=0;
     static const uint32_t sections[][2]={{SCENE_ENG1_SPRITES,sizeof(SceneEng1Sprite)},{SCENE_ENG1_SPRITE_PARTS,sizeof(SceneEng1SpritePart)},
         {SCENE_SUBMISSIONS,sizeof(SceneSubmission)},{SCENE_OVERLAY_ITEMS,sizeof(SceneOverlayItem)},{SCENE_ENG1_OBJECT_POSES,sizeof(SceneEng1ObjectPose)},
-        {SCENE_ENG1_CELLS,sizeof(SceneEng1Cell)},{SCENE_ACTORS,sizeof(SceneActor)}};
-    static const char *const section_names[]={"sprites","sprite_parts","submissions","overlay_items","object_poses","cells","actors"};
+        {SCENE_ENG1_CELLS,sizeof(SceneEng1Cell)},{SCENE_ACTORS,sizeof(SceneActor)},{SCENE_ENG1_EFFECT_TRIANGLES,sizeof(SceneEng1EffectTriangle)}};
+    static const char *const section_names[]={"sprites","sprite_parts","submissions","overlay_items","object_poses","cells","actors","effect_triangles"};
     if(!active)return;f=fopen(path,"a");if(!f)return;
     fprintf(f,"{\"source\":\"classic\",\"tick\":%u,\"epoch\":%u,\"engine\":%u,\"level\":%u,\"packets\":{",s->tick,s->epoch,s->engine,s->level);
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)for(j=0;j<4;j++)if(packets[i][j]){fprintf(f,"%s\"%s/%s\":%u",comma?",":"",owner_names[i],class_names[j],packets[i][j]);comma=1;}

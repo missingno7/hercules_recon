@@ -22,6 +22,7 @@ extern uint32_t g_frame_global_73488;
 extern uint32_t g_frame_global_70cf4;
 extern unsigned char g_frame_global_70cfc;
 extern uint32_t g_frame_owner_list_73490;
+extern unsigned long g_frame_actor_list_734f8;
 extern unsigned char *g_dispatch_frame_current_71ec4;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
 extern uint16_t g_tile_texture_word_73480;
@@ -43,6 +44,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
     v->root=g_resource_root;v->meshes=g_header_pointer_70d34;v->uvs=g_header_pointer_70d30;
     v->object_topology=g_header_pointer_70d28;v->object_shapes=g_header_pointer_70d2c;v->object_uvs=g_header_pointer_70d30;
     v->object_head=(const unsigned char *)(uintptr_t)g_frame_owner_list_73490;
+    v->effect_head=(uintptr_t)g_frame_actor_list_734f8;
     /* 20670 truncates the decoded root WORD+0E to this owned count byte. */
     v->object_count=(unsigned char)g_header_byte_70ecd;
     v->object_colour=g_frame_global_70cf4;v->object_ambient=g_frame_global_70cfc;
@@ -108,11 +110,11 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
 }
 __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,SceneProducerView *v)
 {
-    unsigned i;if(bytes!=sizeof(*v)||!v)return 0;memset(v,0,sizeof(*v));v->version=2;v->size=sizeof(*v);
+    unsigned i;if(bytes!=sizeof(*v)||!v)return 0;memset(v,0,sizeof(*v));v->version=3;v->size=sizeof(*v);
     v->cells=&g_actor_link_rows[0][0];v->cell_order=(const signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22];
     v->window_cells=g_frame_upload_coordinates_734a0;v->window_pending=(const uint32_t *)&g_frame_upload_pending_6ee7c;
     v->palette=g_frame_owner_7348c;v->staging=g_frame_owner_72870;v->palette_owner=&g_frame_owner_7348c;v->staging_owner=&g_frame_owner_72870;
     v->resources=g_actor_resources;v->resource_count=81;
     for(i=0;i<32;i++)v->keys[i]=g_actor_token_references[i][1];
-    v->seed=g_frame_seed_words_4d818;v->seed_count=32;v->seed_key=0x7641;return 1;
+    v->effect_head=(const uint32_t *)&g_frame_actor_list_734f8;v->seed=g_frame_seed_words_4d818;v->seed_count=32;v->seed_key=0x7641;return 1;
 }

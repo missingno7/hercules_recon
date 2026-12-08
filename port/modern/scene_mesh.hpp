@@ -10,8 +10,8 @@ static_assert(sizeof(Vertex)==60,"GPU vertex layout");
 struct Batch {uint32_t first,count;int pass;bool blended;float depth;int clip[4]={0,0,320,240};uint32_t material=0;int native_bucket=-1;uint64_t native_sequence=0;uint8_t family=0;};
 // Diagnostic coverage families (probe-only accounting, never a draw decision).
 enum Family : uint8_t {FAMILY_OTHER=0,FAMILY_TERRAIN,FAMILY_OBJECT,FAMILY_SPRITE_NOTICE,FAMILY_SUBMISSION,FAMILY_ACTOR_SPRITE,
-    FAMILY_HUD,FAMILY_BACKDROP_GRID,FAMILY_BACKDROP_STRIP,FAMILY_BACKDROP_ITEM,FAMILY_COUNT};
-static const char *const family_names[FAMILY_COUNT]={"other","terrain","object","sprite_notice","submission","actor_sprite","hud","backdrop_grid","backdrop_strip","backdrop_item"};
+    FAMILY_HUD,FAMILY_BACKDROP_GRID,FAMILY_BACKDROP_STRIP,FAMILY_BACKDROP_ITEM,FAMILY_EFFECT,FAMILY_COUNT};
+static const char *const family_names[FAMILY_COUNT]={"other","terrain","object","sprite_notice","submission","actor_sprite","hud","backdrop_grid","backdrop_strip","backdrop_item","effect"};
 // Probe-only per-face ENG1 terrain record (port/scene/coverage.py): projected
 // screen corners, native NCLIP sidedness and in-view state. Never a draw input.
 enum : uint8_t {TERRAIN_SEMI=1,TERRAIN_FRONT=2,TERRAIN_IN_VIEW=4,TERRAIN_NEAR=8,TERRAIN_CURVED=32};

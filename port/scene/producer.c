@@ -5,11 +5,12 @@
 #include "scene_timing.h"
 #include "../../src/pc/host_setup_storage.h"
 #include "hercules_textures.h"
+#include "scene_internal.h"
 #include <windows.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-enum { VRAM=18*65536, LIVES=4096, RANGES=16384, ARCHIVE=1, CLUT=2, RLE=4, MOVE=8 };
+enum { VRAM=18*65536, LIVES=4096, RANGES=16384, ARCHIVE=1, CLUT=2, RLE=4, MOVE=8, EFFECT=32 };
 typedef struct Life {uintptr_t owner,base;uint32_t bytes,id,seen,observed,dirty_window;} Life;
 typedef struct Range {uint32_t life,offset,bytes;} Range;
 static Life lives[LIVES];static Range ranges[RANGES];static uint32_t nr,next_life,scan,window_serial=1;
@@ -50,7 +51,7 @@ static int view(SceneProducerView *v)
         bound_view=(SceneGetProducerView)GetProcAddress(m,"hercules_scene_producers_v1");bound_engine=engine;
     }
     get=bound_view;
-    return get && get(sizeof(*v),v) && v->version==2 && v->size==sizeof(*v);
+    return get && get(sizeof(*v),v) && v->version==3 && v->size==sizeof(*v);
 }
 static int within(uintptr_t p,size_t n){return p>=arena && p-arena<=arena_bytes && n<=arena_bytes-(p-arena);}
 static Life *by_owner(uintptr_t owner)
@@ -242,6 +243,35 @@ static unsigned palette_proof(const SceneProducerView *v,unsigned row,uint32_t l
 good:
     row_life[row]=life;row_key[row]=key;row_proof[row]=CLUT;return CLUT;
 }
+/* 027A0 uploads e->image (+0x64, 0x400 bytes) from its 0x800 owner. The
+ * only image writer is 02B30 (FUNCTION_MATCH) on a 02500 zero-filled image:
+ * it clears the previous rows and writes rows (+0x34, 0..16) of width
+ * pattern[0] dwords at row*(0x80/rows*4), each 0xFF00FFFF if the pattern
+ * dword is nonzero else 0. Certify the uploaded span only when the whole live
+ * image equals that output for the current pattern (+0x6C, static data in the
+ * bound engine module image) and rows. Anything else stays UNKNOWN. */
+static int effect_image(const SceneProducerView *v,uintptr_t s,uint32_t n)
+{
+    uint32_t node,guard=0;HMODULE m=GetModuleHandleA("hercules_eng1_diagnostic.dll");
+    if(!m)m=GetModuleHandleA("eng1.dll");
+    if(!v->effect_head||!m)return 0;node=*v->effect_head;
+    while(node && node!=0xffffffffu && ++guard<=4096){
+        const unsigned char *a=(const unsigned char *)(uintptr_t)node;uint32_t image;
+        if(!scene_mapped(a,0x70))return 0;image=u32(a+0x64);
+        if((u32(a+0x54)&0x800u) && image && s>=image && s-image<0x400 && n<=0x400-(s-image)){
+            unsigned char expected[0x400];const int32_t *pattern=(const int32_t *)(uintptr_t)u32(a+0x6c);uint32_t rows=u16(a+0x34),r,c,step;int32_t width;
+            MEMORY_BASIC_INFORMATION info;
+            if(rows>16||!pattern||!scene_mapped(pattern,4)||!VirtualQuery(pattern,&info,sizeof(info))||info.AllocationBase!=(void *)m)return 0;
+            memcpy(&width,pattern,4);memset(expected,0,sizeof(expected));
+            if(rows){step=0x80/rows*4;if(width<0||(width&&(uint64_t)(rows-1)*step+(uint64_t)width*4>0x400)||!scene_mapped(pattern,4+(size_t)rows*width*4))return 0;
+                for(r=0;r<rows;r++)for(c=0;c<(uint32_t)width;c++){uint32_t value=pattern[1+r*width+c]?0xff00ffffu:0;memcpy(expected+r*step+c*4,&value,4);}}
+            if(!scene_mapped((const void *)(uintptr_t)image,0x400)||memcmp((const void *)(uintptr_t)image,expected,0x400))return 0;
+            return 1;
+        }
+        node=u32(a+0x68);
+    }
+    return 0;
+}
 static uint32_t event(void)
 {
     if(ne==UINT32_MAX)fail("upload version exhausted");return ++ne;
@@ -285,6 +315,7 @@ static void upload_certificates(const void *rectangle,const void *source)
                     if(z>a)memset(input+a-first,palette_proof(&v,i,l->id),z-a);}
             }
         }
+        if(effect_image(&v,s,n))memset(input,EFFECT,n);
     }
     id=event();mapping=herc_tex_row_mapping_for_entry_y(r[1]);
     {   /* Probe diagnostic only: which producer class proved this upload. */

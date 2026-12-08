@@ -34,6 +34,13 @@ typedef struct CensusEvent {
 } CensusEvent;
 static CensusEvent events[ND];static uint32_t event_count,mode_begins[256],scope_begins,scope_drops,group_begins,group_children;
 static uint32_t mode_staged[256]; /* coverage: scopes with at least one staged draw */
+/* 027A0 effect list: 02920 projects each drawn vertex into &p->x0 through
+ * slot114, then reads its SZ through slot120. Such a poly is captured only
+ * when it lies in a listed 0x800 owner's two-buffer POLY_FT3 array (+0x58,
+ * 2*prims*32 bytes) and is published only after the host consumed it. */
+enum { NE=1024 };
+static SceneEng1EffectTriangle effects[NE];static uintptr_t effect_polys[NE];static unsigned char effect_seen[NE];
+static uint32_t effect_count,effect_pending=UINT32_MAX;
 static const char *census_path;
 static uint16_t word(const void *p){uint16_t v;memcpy(&v,p,2);return v;}
 static uint32_t dword(const void *p){uint32_t v;memcpy(&v,p,4);return v;}
@@ -156,10 +163,36 @@ void scene_notify_attach(void *module)
 }
 int scene_notify_active(void){return attached&&running;}
 void scene_notify_reset(void){bound=NULL;attached=running=0;}
-void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=range_count=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");running=1;}
+void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=range_count=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");effect_count=0;effect_pending=UINT32_MAX;running=1;}
+static void effect_project(const SceneEng1View *e,const void *out)
+{
+    uintptr_t node=e->effect_head,at=(uintptr_t)out-8;uint32_t guard=0;
+    while(node && node!=0xffffffffu && ++guard<=4096){
+        const unsigned char *a=(const unsigned char *)node;uintptr_t polys;uint32_t prims,p,s;
+        if(!scene_mapped(a,0x6c))return;
+        polys=dword(a+0x58);prims=word(a+0x44);
+        if((dword(a+0x54)&0x800u) && polys && at>=polys && at-polys<(uint64_t)prims*64 && (at-polys)%32==0){
+            SceneEng1EffectTriangle *t;
+            if(!locate(e,a,&p,&s))return;
+            if(effect_count==NE)fail();t=&effects[effect_count];memset(t,0,sizeof(*t));
+            camera(t->camera);memcpy(t->screen,out,4);t->order=++sequence;t->index=(uint32_t)((at-polys)/32);t->actor=(p<<16)|s;
+            t->clip[2]=320;t->clip[3]=240;effect_polys[effect_count]=at;effect_seen[effect_count]=0;effect_pending=effect_count++;return;
+        }
+        node=dword(a+0x68);
+    }
+}
+void scene_notify_depth(const void *z)
+{
+    /* 02920 stores this SZ (title_0c840) right after projecting the poly. */
+    if(running && effect_pending!=UINT32_MAX && scene_mapped(z,4)){int32_t v;memcpy(&v,z,4);effects[effect_pending].sz=(int16_t)v;effects[effect_pending].bucket=1;}
+    effect_pending=UINT32_MAX;
+}
+int scene_notify_effect_owns(uintptr_t address)
+{uint32_t i;if(!running)return 0;for(i=0;i<effect_count;i++)if(effect_polys[i]==address)return 1;return 0;}
 void scene_notify_project(const void *out)
 {
-    SceneEng1View e;uint32_t p,s;if(!running||!scene_live_eng1(&e)||!attached)return;
+    SceneEng1View e;uint32_t p,s;effect_pending=UINT32_MAX;if(!running||!scene_live_eng1(&e))return;
+    effect_project(&e,out);if(!attached)return;
     if(locate(&e,(const unsigned char *)out-12,&p,&s)){points[p][s].valid=1;camera(points[p][s].xyz);}
 }
 void scene_notify_matrix(uintptr_t address)
@@ -171,7 +204,10 @@ void scene_notify_matrix(uintptr_t address)
 }
 void scene_notify_material(uintptr_t address,const RendererAc60StateView *s)
 {
-    uint32_t i;if(!scene_notify_active())return;
+    uint32_t i;
+    if(running)for(i=0;i<effect_count;i++)if(effect_polys[i]==address){int32_t *c=effects[i].clip;effect_seen[i]=1;
+        c[0]=s->clip_bounds.left;c[1]=s->clip_bounds.top;c[2]=s->clip_bounds.right-s->clip_bounds.left;c[3]=s->clip_bounds.bottom-s->clip_bounds.top;}
+    if(!scene_notify_active())return;
     for(i=0;i<part_count;i++)if(addresses[i]==address){uint32_t j;seen[i]=1;for(j=0;j<draw_count;j++){
         SceneSubmission *d=&draws[j].draw;if(i>=d->first_part&&i-d->first_part<d->part_count){int clip[4]={s->clip_bounds.left,s->clip_bounds.top,s->clip_bounds.right-s->clip_bounds.left,s->clip_bounds.bottom-s->clip_bounds.top};
             if((d->flags&4)&&memcmp(d->clip,clip,16))d->flags|=8;memcpy(d->clip,clip,16);d->flags|=4;break;}
@@ -181,6 +217,18 @@ void scene_notify_finish(SceneHostView *host)
 {
     uint32_t i,j;if(depth||group_depth)fail();
     for(i=0;i<draw_count;i++){SceneSubmission *d=&draws[i].draw;for(j=0;j<d->part_count;j++)if(!seen[d->first_part+j])d->flags&=~4u;if(d->flags&8)d->flags&=~4u;}
+    {uint32_t n=0;for(i=0;i<effect_count;i++){
+        /* The effect's own retained packet after consumption: 02500 UV/CLUT/
+         * tpage, 02A10 RGB, 02920 x1/x2/y1, 02A80 or zero y2. x1 and y1 must
+         * equal 02920's equations on the observed SXY/SZ. */
+        const unsigned char *raw=(const unsigned char *)effect_polys[i];SceneEng1EffectTriangle t=effects[i];int16_t x0,y0,x1,y1,x2,d;
+        if(!effect_seen[i]||!t.bucket||!scene_mapped(raw,32)||(raw[7]&0xfc)!=0x24)continue;
+        memcpy(&x0,raw+8,2);memcpy(&y0,raw+10,2);memcpy(&x1,raw+16,2);memcpy(&y1,raw+18,2);memcpy(&x2,raw+24,2);memcpy(&t.y2,raw+26,2);
+        if(x0!=t.screen[0]||y0!=t.screen[1]||y1!=y0||x1!=(int16_t)(x0-t.sz/0x800+2))continue;
+        t.dx1=(int16_t)(x1-x0);t.dx2=(int16_t)(x2-x0);d=(int16_t)(t.sz&~3);if(d<0)d=0;else if(d>0x12f8)d=0x12f8;t.bucket=0x4bf-d/4;
+        t.color=dword(raw+4);t.material.uv[0]=word(raw+12);t.material.clut=word(raw+14);t.material.uv[1]=word(raw+20);t.material.tpage=word(raw+22);
+        t.material.uv[2]=word(raw+28);t.material.flags=(raw[7]&2)?1:0;effects[n++]=t;}
+     host->eng1_effects=effects;host->eng1_effect_count=n;effect_count=n;}
     host->eng1_notified=attached;host->eng1_sprites=draws;host->eng1_sprite_count=draw_count;host->eng1_sprite_parts=parts;host->eng1_sprite_part_count=part_count;running=0;
 }
 int scene_notify_scope_of(uintptr_t address,char *key,size_t bytes)

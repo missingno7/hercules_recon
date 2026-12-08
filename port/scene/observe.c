@@ -313,6 +313,10 @@ static void screen_observe(short *out)
         }
     }
 }
+/* Slot120 (title_0c840, SZ store). Only 02920 reads it right after a
+ * slot114 projection into an effect poly; see scene_notify_depth. */
+static int __cdecl depth_z(void *z)
+{int r=F(120,int(__cdecl *)(void *))(z);if(started)scene_notify_depth(z);return r;}
 static void __cdecl rotation(void *matrix)
 {
     SceneEngineView v;F(108,void(__cdecl *)(void *))(matrix);
@@ -441,7 +445,7 @@ void scene_observe_install(void *table)
 #define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
     WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
     WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
-    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);
+    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);WRAP(120,depth_z);
 #undef WRAP
     installed=1;
 }
@@ -473,6 +477,7 @@ static void material_observe(renderer_raw32 address,const RendererAc60StateView 
     scene_notify_material(address,s);
     eng1_backdrop_material(address,s);
     if(scene_coverage_enabled()&&scene_notify_owns(address))owner=SCENE_COVERAGE_SPRITE_NOTICE;
+    else if(scene_coverage_enabled()&&scene_notify_effect_owns(address))owner=SCENE_COVERAGE_EFFECT;
     for(i=0;i<item_count;i++)if(item_addresses[i]==address){
         SceneOverlayItem *x=&items[i];x->material.tpage=(uint16_t)(s->page.page_selector|(s->page.page_mode<<5)|(s->page.alternate_bank?0x180:0));
         x->order=s->dispatch_sequence;x->flags|=4;

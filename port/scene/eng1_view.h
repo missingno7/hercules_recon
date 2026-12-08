@@ -3,7 +3,7 @@
 #define HERCULES_SCENE_ENG1_VIEW_H
 #include "scene.h"
 #include "../../src/shared/resource_record.h"
-enum { SCENE_ENG1_ACCESS_VERSION=8 };
+enum { SCENE_ENG1_ACCESS_VERSION=9 };
 typedef struct SceneEng1View {
     uint32_t version, size;
     const unsigned char *root, *meshes, *uvs, *cell_info, *sections;
@@ -38,6 +38,9 @@ typedef struct SceneEng1View {
     /* g_camera_x_70ca0. 2DA90 publishes row bounds as camera_x/64 +- n, while
      * it visits rows transform[6]+-n with transform[6]=(camera_x-0x20)>>6. */
     int32_t camera_x;
+    /* g_frame_actor_list_734f8: 05370's +0x54 bit 0x800 list (links +0x68,
+     * end 0xFFFFFFFF) that 03A50 hands to 027A0. Version 9. */
+    uintptr_t effect_head;
 } SceneEng1View;
 typedef int (__cdecl *SceneGetEng1View)(uint32_t, SceneEng1View *);
 typedef char scene_eng1_record_layout[sizeof(SceneEng1State)==76 && sizeof(SceneEng1Cell)==48?1:-1];

@@ -20,6 +20,7 @@ typedef struct SceneHostView {
     const SceneEng1Sprite *eng1_sprites;uint32_t eng1_sprite_count,eng1_notified;
     const SceneEng1SpritePart *eng1_sprite_parts;uint32_t eng1_sprite_part_count;
     const SceneEng1BackdropAnchor *eng1_backdrop_anchors;uint32_t eng1_backdrop_anchor_count;
+    const SceneEng1EffectTriangle *eng1_effects;uint32_t eng1_effect_count;
 } SceneHostView;
 SceneAssets *scene_extract_assets(const SceneEngineView *, uint32_t level, uint32_t epoch);
 SceneSnapshot *scene_extract_tick(const SceneEngineView *, const SceneHostView *,
@@ -43,6 +44,8 @@ void scene_notify_begin(void);
 void scene_notify_reset(void);
 int scene_notify_active(void);
 void scene_notify_project(const void *);
+void scene_notify_depth(const void *); /* slot120 stsz output after a slot114 */
+int scene_notify_effect_owns(uintptr_t);
 void scene_notify_matrix(uintptr_t);
 struct RendererAc60StateView;
 void scene_notify_material(uintptr_t,const struct RendererAc60StateView *);

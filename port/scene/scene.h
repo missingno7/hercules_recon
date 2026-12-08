@@ -34,7 +34,8 @@ enum SceneSectionKind {
     SCENE_ENG1_CELL_VISITS, /* SceneEng1CellVisit[], wrapped source selection */
     SCENE_ENG1_OBJECT_POSES, /* SceneEng1ObjectPose[], 31330/31470 processing order */
     SCENE_ENG1_OBJECT_STREAMS, /* uint8_t[], copied +5C handler streams (modes2/5/6) */
-    SCENE_ENG1_OBJECT_ACTORS /* SceneActor[], owner record copy per pose (same index) */
+    SCENE_ENG1_OBJECT_ACTORS, /* SceneActor[], owner record copy per pose (same index) */
+    SCENE_ENG1_EFFECT_TRIANGLES /* SceneEng1EffectTriangle[], 027A0/02920 consumed FT3 */
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -221,6 +222,23 @@ typedef struct SceneEng1Sprite {
     uint32_t group_flags; /* Authored span values + actual child projection basis. */
 } SceneEng1Sprite;
 typedef struct SceneEng1SpritePart {SceneSpritePart part;uint32_t color;} SceneEng1SpritePart;
+/* One consumed 027A0 effect-list POLY_FT3 (ENG1 02920). camera is the GTE
+ * MAC of the vertex 02920 projected into x0,y0 (slot114 at &p->x0); screen is
+ * that projection. 02920: x1=x0-(short)sz/0x800+2 (dx1), y1=y0, x2=x0+width
+ * (dx2, its second argument); y2 is the poly's retained apex Y (0 from 02500,
+ * or 02A80). bucket is the OT index 0x4BF-d/4, d=(short)sz&~3 clamped
+ * 0..0x12F8. order shares the sprite-notice LIFO sequence. color/material are
+ * the effect's own retained packet words (02500 UVs/CLUT/tpage, 02A10 RGB);
+ * material.uv[3] is unused. actor is pool<<16|slot of the effect owner. */
+typedef struct SceneEng1EffectTriangle {
+    float camera[3];
+    int16_t screen[2],dx1,dx2,y2,sz;
+    int32_t bucket;
+    uint32_t order,index,actor,color;
+    SceneMaterial material;
+    int32_t clip[4];
+} SceneEng1EffectTriangle;
+typedef char scene_eng1_effect_layout[sizeof(SceneEng1EffectTriangle)==76?1:-1];
 typedef struct SceneActorRenderInfo {
     uint32_t actor;int32_t screen[2],native_depth;
     uint32_t simulation_flags,status,shade_scale,shade_weight;
@@ -247,7 +265,8 @@ typedef struct SceneTextureValidity {
     /* generation is the snapshot epoch. UNKNOWN is never material permission.
      * first_unknown is a concatenated-span byte index, UINT32_MAX if none.
      * flags bit0 raw storage, bit1 producer-assigned CLUT;
-     * bits8..12: archive=1, whole CLUT=2, checked RLE=4, move=8, native clear=16;
+     * bits8..13: archive=1, whole CLUT=2, checked RLE=4, move=8, native clear=16,
+     * 02B30 effect image=32;
      * bits16..23: last writer's engine (0 TITLE, 1 ENG1, 3 ENG3). */
 } SceneTextureValidity;
 typedef struct SceneObjectBlock {
