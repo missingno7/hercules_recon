@@ -192,7 +192,32 @@ depth (+0x10)>>5 (1..29) and are semitransparent only when flags_054&4, with the
 (flags_054&0x600) needs ambient 40634, an unowned diagnostic cell, so those
 actors keep the engine colour; 21A10 never writes the reference Y, which is
 unread only at zero pitch (all measured ticks); modern's GPU geometry has no
-pitch either. 21A10's own near rejection (MAC Z<0x20) is not replayed here.
+pitch either. 21A10's own near rejection (MAC Z<0x20) is replayed by e3geo.
+
+ENG3 world geometry and actors (lane e3geo). Terrain point byte3 is signed in
+every native projector (20C50/20ED0 `sar 0x17`, 21390/21A10 `sar 0x18`); the
+unsigned read had opened the L10 arch/ceiling holes. Terrain and object faces
+follow host polygon admission (AC60 -> D420/E680): a face with a corner at
+camera Z < 1, or a projected bounding span >= 0x800 in X or Y, is not drawn
+(the L8 near dark-red slab). Faces the host still draws from WORD-wrapped
+corners are not reproduced. 21A10 returns -1 when its curve reference corner
+has MAC Z < 0x20 and 206F0 then emits no packet for the cell; modern skips the
+cell the same way. Actor sprites and object origins use the drawn anchor of
+24A80/24B00 -> 24BB0 (`native_anchor`): the BB00/BC30 matrix on the data_014
+sine table, translation floored to even camera units, position words narrowed
+by >>16, the integer curve-angle step (dist/2) and (T*k)>>12 radius, WORD B740.
+The resulting camera-space point is mapped back through the zero-pitch camera
+inverse, so the GPU anchor equals native w_0c/w_0e/w_10 (88,342 of 88,342
+actor-ticks exact on the L2/L8/L10 mixed tapes). Mode-0 sprite size is 03050's
+integer v = scale*(g_2CBE8/2)/w_10 per 256 texels. The previous continuous pose
+was up to ~11 px off at near depth (L2 near dummy, L10 ice crystals) and made
+Hercules appear in front of a nearer dummy. Pre-movement owners retired after
+their draw keep the cell they drew when the frame reference still names their
+own 0x46 cell (b_02 == 0x46, use count 0); otherwise they stay unresolved.
+By design: textures are perspective-correct, so near faces that the host
+interpolates affinely over a huge screen area (L2 near plank/column, L10 near
+rock slab) show different texel detail; sprite/terrain/shadow placement keeps
+sub-pixel continuity only where the original has no integer rule.
 
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays
