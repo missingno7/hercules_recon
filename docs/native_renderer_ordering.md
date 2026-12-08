@@ -198,6 +198,8 @@ Sources: ENG3 `eng3_071a0` RVA `0x71a0`, [src/eng3/handlers_023a0.c:2633](../src
 
 **Original capture.** No joined visible example. No original level-8 or level-10 capture supplied.
 
+**Port note (lane e3sky).** The 071A0 strips carry only the sky. The Titan and the ruined skyline are pool-0 actors with render mode 6 (g_220D0[6] = title_03D10, ENG3 0x9D10): screen XY from 24A80, raw +3A/+3C scale, OT depth +3E = 2010/2042, so their sprites land in buckets 38/6 (0x7FE-(+3E&~3)). That is below every terrain bucket (20010 clamps to >=0x80) and every 24A80-visible sprite bucket (>=0x3BE). Modern draws them depth-off in the backdrop pass, merged with the strips by bucket. Compared only against the port's classic frames, not an original capture.
+
 Related evidence: [src/eng3/level_config_data_39870.c](../src/eng3/level_config_data_39870.c).
 
 <a id="o08"></a>

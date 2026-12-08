@@ -658,6 +658,57 @@ static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Rece
     }
     return add(eye,mul(d,tbest));
 }
+// ENG3 render mode 6 (g_220D0[6] = title_03D10, ENG3 0x9D10): a screen-placed
+// sprite. 03D10 copies +3E over +10 (the OT depth) and emits at the actor's
+// own screen XY (+0C/+0E) with the raw +3A/+3C scale (unit when (+3A|+3C)==
+// 0x100), never dividing by depth: 90E0 unit, 9420 unit rotated, 9740 scaled,
+// 99B0 scaled rotated (rotated when +74 != 0). Each part goes to
+// OT bucket 0x7FE-(+10&~3) (90E0/9420/9740/99B0: frame+(0x820-(+10&~3))*4).
+// World actors reach +0C/+0E through 24A80's projection; 02B70 sets them from
+// position>>16 for flag 0x40000000. The render info read after the frame
+// holds both that screen XY and the +10 these emitters used.
+// Placement in modern: a bucket below 0x80 precedes every terrain bucket
+// (20010 clamps terrain to >=0x80) and every 24A80-visible sprite (+10 in
+// 0x20..0x640, bucket >=0x3BE), so it joins the depth-off backdrop pass in
+// bucket order with the after_draw strips (FarSprite). Any other bucket is
+// drawn in the ordered screen pass (O04), centred like the backdrop.
+struct FarSprite {int slot;Vec q[4];SceneMaterial material;int shade;};
+static void mode6_sprite(Frame &f,const SceneActor &a,const SceneActorRenderInfo &ri,Span<SceneSpritePart> parts,Span<SceneSpriteOrigin> origins,
+                         bool premove,uint32_t ai,const SceneActorRenderInfo *lighting,Span<SceneEffects> fx,std::vector<FarSprite> &far){
+    if(!(ri.status&2))return; // 02DC0 sets +1F bit1 only when it emitted.
+    const int raw_x=a.scale[0],raw_y=(a.render_flags&0x80)?a.scale[1]:a.scale[0];
+    const bool unit=(raw_x|raw_y)==0x100,rotated=a.rotation[2]!=0;
+    const float sx=unit?1.f:raw_x/256.f,sy=unit?1.f:raw_y/256.f;
+    const int slot=0x7fe-(ri.native_depth&~3);
+    const float x0=float(ri.screen[0]),y0=float(ri.screen[1]);
+    float ox=0,oy=0;for(uint32_t oi=0;oi<origins.n;oi++){auto o=origins[oi];if(o.owner_kind==(premove?1u:0u)&&o.owner==ai){ox=(a.render_flags&16)?-float(o.origin[0]):float(o.origin[0]);oy=float(o.origin[1]);break;}}
+    int shade=fx.n?fx[0].engine_colour&255:128;if(lighting)shade=std::clamp(int(shade*lighting->shade_scale/128),0,255);
+    for(int pi=int(a.part_count)-1;pi>=0;pi--){ // bucket prepend: last part drawn first
+        auto p=parts[a.first_part+pi];if(!(p.draw_paths&1))continue;
+        SceneMaterial m=p.material;Vec q[4];
+        for(int k=0;k<4;k++){
+            float x=(k&1?p.right:p.left)*sx,y=(k&2?p.bottom:p.top)*sy;
+            if(rotated){double z=a.rotation[2]*tau/1024;float dx=x-ox*sx,dy=y-oy*sy;x=float(cos(z)*dx-sin(z)*dy)+ox*sx;y=float(sin(z)*dx+cos(z)*dy)+oy*sy;}
+            q[k]={x0+x,y0+y,0};
+        }
+        if(unit&&!rotated){
+            // 90E0's half-open FT4 endpoints (the scaled/rotated emitters keep
+            // the inclusive last texel already held by the part material).
+            int u=m.uv[0]&255,v=m.uv[0]>>8,w=int(std::fabs(float(p.right-p.left))),h=p.bottom-p.top,u0,u1;
+            if(a.render_flags&16){if(u==0){u=1;w--;}u0=u-1;u1=u+w-1;}else{if(u+w==256)w--;u0=u;u1=u+w;}
+            if(v+h==256)h--;
+            m.uv[0]=uint16_t((u0&255)|(v<<8));m.uv[1]=uint16_t((u1&255)|(v<<8));
+            m.uv[2]=uint16_t((u0&255)|(((v+h)&255)<<8));m.uv[3]=uint16_t((u1&255)|(((v+h)&255)<<8));
+        }
+        if(slot<0x80){FarSprite s{slot,{q[0],q[1],q[2],q[3]},m,shade};far.push_back(s);continue;}
+        quad(f,q,m,clut(m.clut),3,shade,3);
+        Vec s2[4];for(int k=0;k<4;k++)s2[k]={q[k].x,q[k].y,1};native_sample_set(&f.vertices[f.vertices.size()-6],s2,m.uv,0,0,1);
+    }
+}
+static void far_sprite(Frame &f,const FarSprite &s){
+    quad(f,s.q,s.material,clut(s.material.clut),3,s.shade,0);
+    Vec s2[4];for(int k=0;k<4;k++)s2[k]={s.q[k].x,s.q[k].y,1};native_sample_set(&f.vertices[f.vertices.size()-6],s2,s.material.uv,0,0,1);
+}
 Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     if(tick->engine==1)return compose_eng1(assets,tick,wide);
     Frame f;auto cameras=section<SceneCamera>(tick,SCENE_CAMERA);if(!cameras.n)return f;f.camera=cameras[0];
@@ -821,6 +872,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         }
     }
     auto sprite_actors=premove.n?premove:actors;auto sprite_parts=premove.n?preparts:parts;
+    std::vector<FarSprite> far_sprites;
     for(uint32_t ai=0;ai<sprite_actors.n;ai++){
         auto a=sprite_actors[ai];if(!a.part_count||!a.resource||a.layer>=layers.n||!layers[a.layer].track_count)continue;
         if(!(a.render_flags&0x80000000u))continue;
@@ -833,6 +885,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         if(render_info&&(!(render_info->status&2)||render_info->native_depth<=0))continue;
         const SceneActorRenderInfo *lighting=premove.n&&ai<preinfo.n?&preinfo[ai]:render_info;
         if(a.render_mode==5&&submissions.n)continue; // Actual submitted matrices own this route.
+        if(a.render_mode==6){if(render_info)mode6_sprite(f,a,*render_info,sprite_parts,origins,premove.n!=0,ai,lighting,fx,far_sprites);continue;}
         if(a.render_mode!=0&&a.render_mode!=1&&a.render_mode!=5)continue;
         /* Pre-movement state/parts are the display pose for 08B20. The final
          * actor section remains simulation state, never an animation driver. */
@@ -872,13 +925,26 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     for(uint32_t i=0;i<overlays.n;i++)if((overlays[i].flags&5)==5&&(overlays[i].kind==SCENE_UI_BACKDROP||overlays[i].kind==SCENE_UI_HUD))overlay_order.push_back(overlays[i]);
     std::stable_sort(overlay_order.begin(),overlay_order.end(),[](const auto&a,const auto&b){if(a.ot_slot!=b.ot_slot)return a.ot_slot<b.ot_slot;return (a.flags&4)&&(b.flags&4)?a.order<b.order:a.order>b.order;});
     auto backdrop=section<SceneBackdropState>(tick,SCENE_BACKDROP_STATE);bool expanded_sky=false;
+    // The observed host clear is the bottom layer. Level 2's row (39870:
+    // 66,123,121) shows wherever neither the 16C40 strip (256 rows from its
+    // camera-relative Y) nor the world covers, e.g. under the strip's lower
+    // edge at the horizon. Unobserved keeps the index-0 default.
+    if(backdrop.n&&backdrop[0].clear_observed)f.clear_index=backdrop[0].clear_index;
+    // Mode-6 far sprites by bucket. Equal buckets: the actor list (08B20) is
+    // prepended after 20190's after_draw strips (handlers_16240 frame step),
+    // so its sprites come first in that bucket.
+    std::stable_sort(far_sprites.begin(),far_sprites.end(),[](const FarSprite&a,const FarSprite&b){return a.slot<b.slot;});
+    size_t next_far=0;
     for(auto o:overlay_order){
+        while(next_far<far_sprites.size()&&far_sprites[next_far].slot<=int(o.ot_slot))far_sprite(f,far_sprites[next_far++]);
         float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0)continue;
         int mode=o.kind==SCENE_UI_HUD?(o.anchor==2?2:1):3,pass=o.kind==SCENE_UI_HUD?3:0;
         Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
-        if(wide&&backdrop.n&&backdrop[0].kind==1&&!backdrop[0].active_band&&o.kind==SCENE_UI_BACKDROP&&page(o.material.tpage)==14&&!(o.flags&2)){
+        if(wide&&backdrop.n&&(backdrop[0].kind==1||backdrop[0].kind==2)&&!backdrop[0].active_band&&o.kind==SCENE_UI_BACKDROP&&page(o.material.tpage)==14&&!(o.flags&2)){
             if(expanded_sky)continue;expanded_sky=true;
-            // 16C40/072A0 explicitly repeat the Gauntlet source strip.
+            // 16C40 (Gauntlet) and 071A0 (Cyclops) explicitly repeat their
+            // source strip: piece one starts at U=scroll and runs to U=255,
+            // pieces two and three restart at U=0 on the same page (072A0).
             // Extend only this evidenced periodic artwork, never other levels.
             float left=-160,right=480;int u=(o.material.uv[0]&255)-int(x);
             q[0].x=q[2].x=left;q[1].x=q[3].x=right;
@@ -890,6 +956,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         }else{quad(f,q,o.material,clut(o.material.clut),mode,o.color&255,pass);unit_overlay_texels(f,o);}
         std::copy(o.clip,o.clip+4,f.batches.back().clip);
     }
+    while(next_far<far_sprites.size())far_sprite(f,far_sprites[next_far++]);
     // Opaque Z replaces painter buckets. Ordered content keeps stable ties.
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2)return a.depth>b.depth;return false;});
     // Keep material ownership through validity filtering. The GPU consumer

@@ -20,7 +20,7 @@ LABELS={1:'meshes',2:'packed_points',3:'faces',4:'materials',5:'lanes',6:'lane_w
 # Keep enum numbers synchronized with scene.h: effects=31, overlays=32, HUD=33.
 FORMATS.update({31:'3iI',32:'4I4i',33:'6H',34:'4I4i6HI2I4i',35:'23i3f2I',36:'2I3f9i',
                 37:FORMATS[22]+'4I16i3f4I4i',38:'9I',39:'2I4B6HI',40:'B',41:'7I',
-                42:FORMATS[23],43:'2I3i',44:'7I',45:FORMATS[22],46:'2I3f9i',47:'I3i4I',48:FORMATS[23],49:'4I2iI',50:'2I10iI',51:'I32H',52:'I3i4I',53:'3i',54:'14I'})
+                42:FORMATS[23],43:'2I3i',44:'7I',45:FORMATS[22],46:'2I3f9i',47:'I3i4I',48:FORMATS[23],49:'4I2iI',50:'2I10iI2I',51:'I32H',52:'I3i4I',53:'3i',54:'14I'})
 LABELS.update({34:'overlay_items',35:'effective_camera',36:'actor_poses',37:'submissions',38:'object_blocks',
                39:'object_faces',40:'object_cache',41:'epoch',42:'submission_parts',43:'morph_points',
                44:'object_instances',45:'premove_actors',46:'premove_poses',47:'actor_render_info',48:'premove_parts',49:'sprite_origins',50:'backdrop_state',51:'palette_cache',52:'premove_render_info',53:'sprite_projection',54:'texture_validity'})

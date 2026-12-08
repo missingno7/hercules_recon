@@ -256,6 +256,10 @@ typedef struct SceneBackdropState {
     uint32_t kind,active_band; /* 1 Gauntlet callback, 2 Cyclops callback, 0 absent */
     int32_t scroll_x,scroll_y,band[2][4];
     uint32_t color;
+    /* Host frame clear under every layer: EXE AC60 clears from the frame
+     * prefix +18..+1B (ENG3 0AD60 copies the level row RGB there) and
+     * 06EE0 resolves the palette index. Index valid when observed != 0. */
+    uint32_t clear_observed,clear_index;
 } SceneBackdropState;
 typedef struct ScenePaletteCache {uint32_t assigned_mask;uint16_t keys[32];} ScenePaletteCache;
 typedef struct SceneSpriteProjection {int32_t center_x,center_y,focal;} SceneSpriteProjection;

@@ -569,7 +569,7 @@ void scene_observe_finish(SceneHostView *host)
     host->overlays=items;host->overlay_count=item_count;host->effective=effective.flags?&effective:NULL;
     host->submissions=draws;host->submission_owners=draw_owners;host->submission_count=draw_count;host->epoch=signals;
     host->pre_actors=pre_actors;host->pre_actor_count=pre_actor_count;
-    host->backdrop=&backdrop;
+    backdrop.clear_observed=clear_observed;backdrop.clear_index=clear_index;host->backdrop=&backdrop;
     host->pre_render_info=pre_render_info;
     host->sprite_projection=effective.flags?sprite_projection:v.sprite_projection;
     started=0;

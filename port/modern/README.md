@@ -203,9 +203,17 @@ wall occlusion still uses the depth buffer. This is a modern presentation policy
 not an original dynamic-light or universal receiver-ownership claim.
 
 Backdrop/HUD records are explicit 2D composition. The backdrop precedes the
-world without depth; the Gauntlet's evidenced repeating strip can extend into
-16:9 when its conditional band is inactive. Other backdrop episodes retain
-their authored coverage and clips. HUD coordinates use a 320x240 virtual canvas;
+world without depth; the Gauntlet (16C40) and Cyclops (071A0) strips repeat
+their source explicitly and can extend into 16:9 (the Gauntlet only while its
+conditional band is inactive). Other backdrop episodes retain their authored
+coverage and clips. The observed host clear index (frame prefix +18..+1B, ENG3
+0AD60's level RGB) is the ENG3 canvas clear; Gauntlet shows it at the horizon
+under the strip's lower edge. ENG3 render mode 6 (03D10) sprites sit at their
+own native screen XY with raw +3A/+3C scale and the +3E ordering depth: the
+Cyclops Titan and skyline (buckets 38/6, below every terrain and 24A80 sprite
+bucket) join the backdrop pass in bucket order; the HERCULES letters (bucket
+2042) are drawn in the ordered screen pass, centred. They snap per tick like
+the strips; windowed camera interpolation does not move them. HUD coordinates use a 320x240 virtual canvas;
 left/right groups anchor to the corresponding content edges in 16:9. The source
 panel's intra-group order and alternate texture bank are retained.
 SPRT-form HUD, backdrop items and kind-0 ENG1 grid runs copy one texel per
