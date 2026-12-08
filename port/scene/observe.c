@@ -51,6 +51,9 @@ static uint32_t old_x[3][65536];
 static uint8_t old_live[3][65536];
 static int installed,started;
 static uint32_t clear_observed,clear_index;
+/* ENG1 frame submits (host slot 0x164, EXE AC60) completed in this dispatch,
+ * and the item/submission counts staged when the last one returned. */
+static uint32_t submits_done,mark_items,mark_eng1_draws;
 typedef struct Eng1BackdropCandidate {
     uintptr_t address,frame;
     int32_t camera_x;
@@ -428,6 +431,34 @@ static int __cdecl upload_page(unsigned char *p,int tp,int abr,int x,int y,int w
     int16_t r[4]={(int16_t)x,(int16_t)y,(int16_t)w,(int16_t)h};scene_producer_upload(r,p);
     return F(130,int(__cdecl *)(unsigned char *,int,int,int,int,int,int))(p,tp,abr,x,y,w,h);
 }
+/* A dispatch can present more than one ENG1 frame (restart 060F9 after the
+ * iteration's submit, then 1F320 and a new iteration). Only the last submit
+ * remains presented when the snapshot is taken. Before each later submit,
+ * drop what was staged before the previous submit returned; those packets
+ * were consumed by the earlier frame. See scene_notify_submit_begin. */
+static void submit_boundary(void)
+{
+    uint32_t i,j;
+    if(!submits_done)return;
+    memmove(items,items+mark_items,(item_count-mark_items)*sizeof(items[0]));
+    memmove(item_addresses,item_addresses+mark_items,(item_count-mark_items)*sizeof(item_addresses[0]));
+    memmove(item_frames,item_frames+mark_items,(item_count-mark_items)*sizeof(item_frames[0]));item_count-=mark_items;
+    for(i=j=0;i<eng1_backdrop_anchor_count;i++)if(eng1_backdrop_anchors[i].overlay>=mark_items){
+        eng1_backdrop_anchors[j]=eng1_backdrop_anchors[i];eng1_backdrop_anchors[j++].overlay-=mark_items;}
+    eng1_backdrop_anchor_count=j;
+    memmove(eng1_draws,eng1_draws+mark_eng1_draws,(eng1_draw_count-mark_eng1_draws)*sizeof(eng1_draws[0]));
+    memmove(eng1_draw_addresses,eng1_draw_addresses+mark_eng1_draws,(eng1_draw_count-mark_eng1_draws)*sizeof(eng1_draw_addresses[0]));
+    eng1_draw_count-=mark_eng1_draws;mark_items=mark_eng1_draws=0;
+    scene_notify_submit_begin();scene_coverage_supersede();
+}
+static int __cdecl submit(void *table)
+{
+    int r,eng1=started&&scene_live_engine()==1;
+    if(eng1)submit_boundary();
+    r=F(89,int(__cdecl *)(void *))(table);
+    if(eng1){submits_done++;mark_items=item_count;mark_eng1_draws=eng1_draw_count;scene_notify_submit_end();}
+    return r;
+}
 static int __cdecl reset(int value)
 {
     SceneEngineView v;int r=F(59,int(__cdecl *)(int))(value);
@@ -445,7 +476,7 @@ void scene_observe_install(void *table)
 #define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
     WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
     WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
-    WRAP(129,upload);WRAP(130,upload_page);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);WRAP(120,depth_z);
+    WRAP(129,upload);WRAP(130,upload_page);WRAP(89,submit);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);WRAP(120,depth_z);
 #undef WRAP
     installed=1;
 }
@@ -457,7 +488,7 @@ void scene_observe_begin(void)
     item_count=draw_count=pre_actor_count=sequence=0;pending_hud=last_draw_primitive=0;current_actor=NULL;started=installed;memset(&backdrop,0,sizeof(backdrop));
     pending_eng1=pending_hud_second=0;pending_hud_first=0;
     memset(eng1_backdrop_candidates,0,sizeof(eng1_backdrop_candidates));eng1_backdrop_anchor_count=0;
-    signals.reasons=0;signals.lifecycle_samples=0;
+    signals.reasons=0;signals.lifecycle_samples=0;submits_done=mark_items=mark_eng1_draws=0;
 }
 void scene_observe_engine(void)
 {
@@ -466,7 +497,7 @@ void scene_observe_engine(void)
     memset(&effective,0,sizeof(effective));old_header=old_focus=old_pools[0]=old_pools[1]=old_pools[2]=0;
     memset(old_live,0,sizeof(old_live));
     memset(old_resources,0,sizeof(old_resources));
-    old_tick=0;signals.reasons|=SCENE_EPOCH_ENGINE;
+    old_tick=0;signals.reasons|=SCENE_EPOCH_ENGINE;submits_done=mark_items=mark_eng1_draws=0;
 }
 static void material_observe(renderer_raw32 address,const RendererAc60StateView *s);
 void scene_l2_material_state(renderer_raw32 address,const RendererAc60StateView *s)

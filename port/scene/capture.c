@@ -81,6 +81,11 @@ void scene_l2_engine(unsigned long e,unsigned long l)
     scene_producer_tick(e,0);
     scene_free(assets);assets=NULL;scene_identity_reset();
     scene_observe_engine();
+    /* The resolver loads the engine inside an observed dispatch, and the new
+     * module's 1F320 init pass and first iteration run in that dispatch.
+     * Resume notices for the rest of it (the reset only dropped the old
+     * module's binding); otherwise its sprites fell back to submissions. */
+    if(started)scene_notify_begin();
 }
 int scene_live_view(SceneEngineView *view)
 {

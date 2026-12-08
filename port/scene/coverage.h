@@ -17,5 +17,7 @@ void scene_coverage_packet(uint32_t owner,const void *packet);
 /* ENG1 2DF20 terrain face packet (observed host slot 117/119 after slot 100). */
 void scene_coverage_terrain(const void *packet);
 void scene_coverage_object(const char *key,int classic,int admitted);
+/* An earlier frame submit of this dispatch was replaced by a later one. */
+void scene_coverage_supersede(void);
 void scene_coverage_report(const SceneSnapshot *,const SceneCoverageSprites *);
 #endif

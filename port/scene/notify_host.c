@@ -162,8 +162,34 @@ void scene_notify_attach(void *module)
     if(bind)attached=bind(sizeof(HercSceneSpriteNotice),sizeof(HercSceneGroupNotice),sprite_notice,group_notice)!=0;
 }
 int scene_notify_active(void){return attached&&running;}
-void scene_notify_reset(void){bound=NULL;attached=running=0;}
-void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=range_count=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");effect_count=0;effect_pending=UINT32_MAX;running=1;}
+/* A dispatch can present more than one frame: an ENG1 restart (060F9) runs
+ * after the iteration's slot-0x164 submit, then 1F320 and a new iteration
+ * build and submit the next frame (two submits, one dispatch). Only the last
+ * submitted frame remains presented at the snapshot. At each later submit,
+ * drop everything staged before the previous submit returned: its packets
+ * were consumed by that earlier frame. Counts staged since are kept. */
+static uint32_t mark_draws,mark_parts,mark_effects,mark_ranges,mark_begins,mark_drops,mark_mode_begins[256],mark_mode_staged[256];static int marked;
+void scene_notify_submit_end(void)
+{
+    if(!running)return;marked=1;mark_draws=draw_count;mark_parts=part_count;mark_effects=effect_count;mark_ranges=range_count;
+    mark_begins=scope_begins;mark_drops=scope_drops;memcpy(mark_mode_begins,mode_begins,sizeof(mode_begins));memcpy(mark_mode_staged,mode_staged,sizeof(mode_staged));
+}
+void scene_notify_submit_begin(void)
+{
+    uint32_t i;if(!running||!marked)return;marked=0;
+    if(depth||group_depth)fail(); /* no submit inside a sprite or group scope */
+    memmove(draws,draws+mark_draws,(draw_count-mark_draws)*sizeof(draws[0]));memmove(draw_events,draw_events+mark_draws,(draw_count-mark_draws)*sizeof(draw_events[0]));
+    draw_count-=mark_draws;for(i=0;i<draw_count;i++)draws[i].draw.first_part-=mark_parts;
+    memmove(parts,parts+mark_parts,(part_count-mark_parts)*sizeof(parts[0]));memmove(addresses,addresses+mark_parts,(part_count-mark_parts)*sizeof(addresses[0]));
+    memmove(seen,seen+mark_parts,(part_count-mark_parts)*sizeof(seen[0]));part_count-=mark_parts;
+    memmove(effects,effects+mark_effects,(effect_count-mark_effects)*sizeof(effects[0]));memmove(effect_polys,effect_polys+mark_effects,(effect_count-mark_effects)*sizeof(effect_polys[0]));
+    memmove(effect_seen,effect_seen+mark_effects,(effect_count-mark_effects)*sizeof(effect_seen[0]));effect_count-=mark_effects;
+    effect_pending=effect_pending!=UINT32_MAX&&effect_pending>=mark_effects?effect_pending-mark_effects:UINT32_MAX;
+    memmove(ranges,ranges+mark_ranges,(range_count-mark_ranges)*sizeof(ranges[0]));range_count-=mark_ranges;
+    scope_begins-=mark_begins;scope_drops-=mark_drops;for(i=0;i<256;i++){mode_begins[i]-=mark_mode_begins[i];mode_staged[i]-=mark_mode_staged[i];}
+}
+void scene_notify_reset(void){bound=NULL;attached=running=marked=0;}
+void scene_notify_begin(void){uint32_t i;for(i=0;i<depth;i++)free(stack[i].model);depth=group_depth=sequence=draw_count=part_count=0;memset(points,0,sizeof(points));event_count=scope_begins=scope_drops=group_begins=group_children=range_count=0;memset(mode_begins,0,sizeof(mode_begins));memset(mode_staged,0,sizeof(mode_staged));census_path=getenv("HERCULES_SCENE_CENSUS");effect_count=0;effect_pending=UINT32_MAX;running=1;marked=0;}
 static void effect_project(const SceneEng1View *e,const void *out)
 {
     uintptr_t node=e->effect_head,at=(uintptr_t)out-8;uint32_t guard=0;

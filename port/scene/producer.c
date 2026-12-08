@@ -25,6 +25,7 @@ static SceneTextureValidity page_summary[18],clut_rows[32],*page_runs[18];
 static uint32_t page_run_count[18],page_run_capacity[18];
 static uint32_t row_life[32];static uint16_t row_key[32];static uint8_t row_proof[32];
 static int enabled;
+static uint32_t reads_total,deferred_count,deferred_certified; /* see deferred staging quadrants */
 extern FILE *g_archive_stream;
 size_t __cdecl scene_archive_fread(void *destination,size_t size,size_t count,FILE *stream)
 {
@@ -95,9 +96,9 @@ static int produced(const void *p,size_t bytes)
 }
 void scene_producer_start(void *base,size_t bytes)
 {arena=(uintptr_t)base;arena_bytes=bytes;enabled=1;}
-void scene_producer_tick(unsigned e,uint32_t t){if(e!=engine||!t)bound_view=NULL;engine=e;tick=t;}
+void scene_producer_tick(unsigned e,uint32_t t){if(e!=engine||!t){bound_view=NULL;deferred_count=0;}engine=e;tick=t;}
 void scene_producer_forget(void)
-{memset(lives,0,sizeof(lives));nr=0;}
+{memset(lives,0,sizeof(lives));nr=0;deferred_count=0;}
 void scene_producer_allocate(void *owner,void *payload,size_t bytes)
 {
     Life *l;uint64_t start;if(!enabled)return;start=scene_time_now();refresh();l=by_owner((uintptr_t)owner);
@@ -123,6 +124,7 @@ void scene_producer_read(void *p,size_t bytes)
     if(nr==RANGES)fail("archive certificate capacity");r=&ranges[nr++];r->life=l->id;
     r->offset=(uint32_t)((uintptr_t)p-l->base);r->bytes=(uint32_t)bytes;
     if(pending)l->dirty_window=window_serial;
+    ++reads_total;
 }
 /* A bounded input certificate for the existing RLE producer, not a decoder:
  * no output is generated, no cache/animation/placement interpretation is run.
@@ -175,7 +177,90 @@ static int chain_touches(const SceneProducerView *v,uint16_t link,const int *pos
 }
 static int claim_proven(const ActorResource *r,const Life *life,uint32_t f,const unsigned char **parts,uint32_t *count)
 {return life->observed && life->dirty_window!=window_serial && frame_rle(r,f,parts,count);}
-static uint32_t staging_window(const SceneProducerView *v,const int16_t *rect,uint32_t offset,uint32_t n,unsigned char *out)
+/* A frame's parts against its use-table chain: each non-bit7 part takes the
+ * next link, lies inside the quadrants its link bits name, and the cell mask
+ * holds them; the chain must end at 0xFFFF. Returns the part count or -1. */
+typedef struct ChainPart {uint16_t cell;uint8_t slot,width,height,bits;} ChainPart;
+static int chain_parts(const SceneProducerView *v,uint16_t link,const unsigned char *parts,uint32_t count,ChainPart *out)
+{
+    uint32_t p,m=0;
+    for(p=0;p<count;p++){unsigned c=parts[p*4];uint16_t k,bits;int x0,y0,w,rows,touched=0,s,q;
+        if(c&128)continue;if(link==0xffff)return -1;
+        k=link>>4;bits=link&15;if(k>255 || !bits)return -1;s=v->cell_order[bits]&3;
+        w=((c&3)*2+2)*4;rows=(c&12)*2+8;x0=(s&1)*16;y0=(s>>1)*16;
+        if(x0+w>32 || y0+rows>32)return -1;
+        for(q=0;q<4;q++)if(((q&1)?x0+w>16:x0<16) && ((q>>1)?y0+rows>16:y0<16))touched|=1<<q;
+        if((touched&~bits) || (v->cells[k*6]&bits)!=bits)return -1;
+        out[m].cell=k;out[m].slot=(uint8_t)s;out[m].width=(uint8_t)w;out[m].height=(uint8_t)rows;out[m].bits=(uint8_t)bits;m++;
+        link=v->cells[k*6+2+s];
+    }
+    return link==0xffff?(int)m:-1;
+}
+/* Mid-decode window overflow. 04CA0's allocation path ('got', cnt>=0x20)
+ * flushes the full window through 050D0 while the decoding frame's chain head
+ * is still its local 'first'; 03CD0 stores it (use->b_02, use->a_00++) only
+ * after 04CA0 returns. So at that flush the in-progress frame's quadrants are
+ * mask-held but no use-table chain holds them, and they stay UNKNOWN. Record
+ * exactly those quadrants (mask-held, no live holder, final position of the
+ * cell in this window) with the upload event, window serial and read count.
+ * They are certified later only when, before any further archive read and
+ * with the VRAM bytes still from that event, one proven live chain is their
+ * unique holder and its whole chain matches its frame's RLE parts:
+ * - after this flush the cell is in no window list, so no decode can link a
+ *   quadrant of it unless the whole cell is freed and re-enters a window
+ *   (excluded: current window cells are refused; a later flush rewrites it);
+ * - a chain that held the quadrant at this flush would not have left it open,
+ *   and a use entry becomes live from zero only through a decode;
+ * - the decode ran after this window's first staging write; a read during
+ *   the window marks the life dirty for this serial, a later read changes
+ *   reads_total. Unresolved records are discarded at the tick's partition. */
+enum { DEFER=128 };
+typedef struct Deferred {uint32_t event,serial,reads;uint16_t cell,bits;int16_t x_words,y,entry_y;} Deferred;
+static Deferred deferred[DEFER];
+static uint32_t address(HERC_TEX_ROW_MAPPING mapping,int xb,int y);
+static void defer_open(const SceneProducerView *v,const int16_t *rect,uint32_t first,uint32_t runs,const int *pos_of,uint32_t (*holder)[4],uint32_t id)
+{
+    uint32_t j;int s;
+    for(j=0;j<runs;j++){uint16_t k=v->window_cells[first+j],open=0;
+        if(pos_of[k]!=(int)j)continue;
+        for(s=0;s<4;s++)if(holder[j][s]==HOLD_NONE && (v->cells[k*6]&(1u<<s)))open|=(uint16_t)(1u<<s);
+        if(open && deferred_count<DEFER){Deferred *d=&deferred[deferred_count++];
+            d->event=id;d->serial=window_serial;d->reads=reads_total;d->cell=k;d->bits=open;
+            d->x_words=rect[0];d->y=(int16_t)(rect[1]+j*32);d->entry_y=rect[1];}
+    }
+}
+/* window: the cells of the window now being built or flushed, [0,window). */
+static void resolve_deferred(const SceneProducerView *v,uint32_t window)
+{
+    uint32_t holder[DEFER][4],i,d,f;int of[256];
+    if(!deferred_count || !v->cells || !v->cell_order || !v->window_cells || window>32)return;
+    for(i=0;i<256;i++)of[i]=-1;
+    for(d=0;d<deferred_count;d++){of[deferred[d].cell]=(int)d;holder[d][0]=holder[d][1]=holder[d][2]=holder[d][3]=HOLD_NONE;}
+    for(i=0;i<window;i++)if(v->window_cells[i]<256)of[v->window_cells[i]]=-1;
+    for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;
+        if(!r->references)continue;use=(const uint16_t *)r->references;
+        if(!span(use,4*((size_t)r->entry_count+1)))return;
+        for(f=0;f<=r->entry_count;f++)if(use[f*2] && use[f*2+1]!=0xffff)chain_touches(v,use[f*2+1],of,holder,(i<<16|f)+1);
+    }
+    for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;Life *life;
+        if(!r->references)continue;use=(const uint16_t *)r->references;life=span(use,4*((size_t)r->entry_count+1));
+        for(f=0;f<=r->entry_count;f++){uint16_t link=use[f*2+1];ChainPart cp[256];const unsigned char *parts;uint32_t count,p,who=(i<<16|f)+1;int m,ok=1,q;
+            if(!use[f*2] || link==0xffff || !chain_touches(v,link,of,NULL,0) || !life->observed || !frame_rle(r,f,&parts,&count))continue;
+            if((m=chain_parts(v,link,parts,count,cp))<0)continue;
+            for(p=0;p<(uint32_t)m;p++)if(of[cp[p].cell]>=0)for(q=0;q<4;q++)if((cp[p].bits&(1u<<q)) && holder[of[cp[p].cell]][q]!=who)ok=0;
+            if(!ok)continue;
+            for(p=0;p<(uint32_t)m;p++){Deferred *e;HERC_TEX_ROW_MAPPING mapping;int x,y,x0=(cp[p].slot&1)*16,y0=(cp[p].slot>>1)*16;
+                if(of[cp[p].cell]<0)continue;e=&deferred[of[cp[p].cell]];
+                if((cp[p].bits&~e->bits) || e->reads!=reads_total || life->dirty_window==e->serial)continue;
+                mapping=herc_tex_row_mapping_for_entry_y(e->entry_y);
+                for(y=0;y<cp[p].height;y++)for(x=0;x<cp[p].width;x++){uint32_t at=address(mapping,e->x_words*2+x0+x,e->y+y0+y);
+                    if(writer[at]==e->event){known[at]=RLE;page_dirty[at>>16]=1;}}
+                e->bits&=(uint16_t)~cp[p].bits;deferred_certified++; /* once per part */
+            }
+        }
+    }
+}
+static uint32_t staging_window(const SceneProducerView *v,const int16_t *rect,uint32_t offset,uint32_t n,unsigned char *out,uint32_t id)
 {
     uint32_t first,runs,pending,total,j,i,proven=0,claim=0;uint32_t holder[32][4];int pos_of[256];
     staging_claims=staging_parts=0;
@@ -200,29 +285,21 @@ static uint32_t staging_window(const SceneProducerView *v,const int16_t *rect,ui
             chain_touches(v,use[f*2+1],pos_of,holder,claim_proven(r,life,f,&parts,&count)?(i<<16|f)+1:HOLD_UNPROVEN);
         }
     }
+    defer_open(v,rect,first,runs,pos_of,holder,id);
     /* Certify each proven chain's part rectangles in uploaded positions, only
      * after its whole chain matched the frame's parts and ended at 0xFFFF. */
     for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;uint32_t f;Life *life;
         if(!r->references)continue;use=(const uint16_t *)r->references;life=span(use,4*((size_t)r->entry_count+1));
-        for(f=0;f<=r->entry_count;f++){uint16_t link=use[f*2+1],cell[256];uint8_t slot[256],width[256],height[256];
-            const unsigned char *parts;uint32_t count,p,m=0,who=(i<<16|f)+1;int ok=1;
+        for(f=0;f<=r->entry_count;f++){uint16_t link=use[f*2+1];ChainPart cp[256];
+            const unsigned char *parts;uint32_t count,p,who=(i<<16|f)+1;int m,ok=1,q;
             if(!use[f*2] || link==0xffff || !chain_touches(v,link,pos_of,NULL,0) || !claim_proven(r,life,f,&parts,&count))continue;
             claim++;
-            for(p=0;p<count && ok;p++){unsigned c=parts[p*4];uint16_t k,bits;int x0,y0,w,rows,touched=0,s,q;
-                if(c&128)continue;if(link==0xffff){ok=0;break;}
-                k=link>>4;bits=link&15;if(k>255 || !bits){ok=0;break;}s=v->cell_order[bits]&3;
-                w=((c&3)*2+2)*4;rows=(c&12)*2+8;x0=(s&1)*16;y0=(s>>1)*16;
-                if(x0+w>32 || y0+rows>32){ok=0;break;}
-                for(q=0;q<4;q++)if(((q&1)?x0+w>16:x0<16) && ((q>>1)?y0+rows>16:y0<16))touched|=1<<q;
-                if((touched&~bits) || (v->cells[k*6]&bits)!=bits){ok=0;break;}
-                if(pos_of[k]>=0)for(q=0;q<4;q++)if((bits&(1u<<q)) && holder[pos_of[k]][q]!=who)ok=0;
-                cell[m]=k;slot[m]=(uint8_t)s;width[m]=(uint8_t)w;height[m]=(uint8_t)rows;m++;
-                link=v->cells[k*6+2+s];
-            }
-            if(!ok || link!=0xffff)continue;
-            for(p=0;p<m;p++)if(pos_of[cell[p]]>=0){int y,x0=(slot[p]&1)*16,y0=(slot[p]>>1)*16;
-                for(y=0;y<height[p];y++)memset(out+pos_of[cell[p]]*1024+(y0+y)*32+x0,RLE,width[p]);
-                proven+=width[p]*height[p];staging_parts++;}
+            if((m=chain_parts(v,link,parts,count,cp))<0)continue;
+            for(p=0;p<(uint32_t)m;p++)if(pos_of[cp[p].cell]>=0)for(q=0;q<4;q++)if((cp[p].bits&(1u<<q)) && holder[pos_of[cp[p].cell]][q]!=who)ok=0;
+            if(!ok)continue;
+            for(p=0;p<(uint32_t)m;p++)if(pos_of[cp[p].cell]>=0){int y,x0=(cp[p].slot&1)*16,y0=(cp[p].slot>>1)*16;
+                for(y=0;y<cp[p].height;y++)memset(out+pos_of[cp[p].cell]*1024+(y0+y)*32+x0,RLE,cp[p].width);
+                proven+=cp[p].width*cp[p].height;staging_parts++;}
         }
     }
     staging_claims=(int)claim;staging_why=0;return proven;
@@ -298,13 +375,21 @@ static void upload_certificates(const void *rectangle,const void *source)
         for(i=0;i<nr;i++)if(ranges[i].life==l->id){uint32_t a=ranges[i].offset,z=a+ranges[i].bytes;
             if(a<start)a=start;if(z>start+limit)z=start+limit;if(z>a)memset(input+a-start,ARCHIVE,z-a);}
     }}
+    id=event();
     if(view(&v)){
-        uintptr_t s=(uintptr_t)source;
-        if(v.staging && s>=(uintptr_t)v.staging && s-(uintptr_t)v.staging<32768 && n<=32768-(s-(uintptr_t)v.staging)){
+        uintptr_t s=(uintptr_t)source;uint32_t window=0;
+        int staged=v.staging && s>=(uintptr_t)v.staging && s-(uintptr_t)v.staging<32768 && n<=32768-(s-(uintptr_t)v.staging);
+        /* Before this upload: resolve quadrants left open by an earlier
+         * mid-decode flush, excluding cells of the window now being built
+         * or flushed ([0, flushed position + this run + still pending)). */
+        if(v.window_pending)memcpy(&window,v.window_pending,4);
+        if(staged)window+=(uint32_t)(s-(uintptr_t)v.staging)/1024+(uint32_t)r[3]/32;
+        resolve_deferred(&v,window);
+        if(staged){
             /* ENG3 1A330 / ENG1 1F0F0 allocate and clear this whole owner;
              * every later staging byte comes from 03DA0/04CA0 part decodes. */
             Life *l=span(v.staging,32768);uint32_t pending;memset(input,0,n);
-            if(l && l->observed && l->owner==(uintptr_t)v.staging_owner)staging_window(&v,r,(uint32_t)(s-(uintptr_t)v.staging),n,input);else staging_why=1;
+            if(l && l->observed && l->owner==(uintptr_t)v.staging_owner)staging_window(&v,r,(uint32_t)(s-(uintptr_t)v.staging),n,input,id);else staging_why=1;
             /* A flush that leaves nothing pending ends the window. */
             if(v.window_pending){memcpy(&pending,v.window_pending,4);if(!pending)++window_serial;}
         }
@@ -317,14 +402,14 @@ static void upload_certificates(const void *rectangle,const void *source)
         }
         if(effect_image(&v,s,n))memset(input,EFFECT,n);
     }
-    id=event();mapping=herc_tex_row_mapping_for_entry_y(r[1]);
+    mapping=herc_tex_row_mapping_for_entry_y(r[1]);
     {   /* Probe diagnostic only: which producer class proved this upload. */
         FILE *log=diagnostic_log();
         if(log){uint32_t proven=0,k;Life *l=span(source,1);uintptr_t s=(uintptr_t)source;int in_staging=0,in_palette=0;SceneProducerView w;
             for(k=0;k<n;k++)proven+=input[k]!=0;
             if(view(&w)){in_staging=w.staging&&s>=(uintptr_t)w.staging&&s-(uintptr_t)w.staging<32768;in_palette=w.palette&&s>=(uintptr_t)w.palette&&s-(uintptr_t)w.palette<32*512;}
-            fprintf(log,"{\"event\":%u,\"tick\":%u,\"engine\":%u,\"rect\":[%d,%d,%d,%d],\"bytes\":%u,\"proven\":%u,\"arena\":%d,\"life\":%u,\"observed\":%d,\"life_offset\":%u,\"staging\":%d,\"why\":%d,\"claims\":%d,\"parts\":%d,\"window\":%u,\"palette\":%d}\n",
-                id,tick,engine,r[0],r[1],r[2],r[3],n,proven,within(s,1),l?l->id:0,l?l->observed:0,l?(uint32_t)(s-l->base):0,in_staging,staging_why,staging_claims,staging_parts,window_serial,in_palette);}
+            fprintf(log,"{\"event\":%u,\"tick\":%u,\"engine\":%u,\"rect\":[%d,%d,%d,%d],\"bytes\":%u,\"proven\":%u,\"arena\":%d,\"life\":%u,\"observed\":%d,\"life_offset\":%u,\"staging\":%d,\"why\":%d,\"claims\":%d,\"parts\":%d,\"window\":%u,\"palette\":%d,\"deferred\":%u,\"deferred_certified\":%u}\n",
+                id,tick,engine,r[0],r[1],r[2],r[3],n,proven,within(s,1),l?l->id:0,l?l->observed:0,l?(uint32_t)(s-l->base):0,in_staging,staging_why,staging_claims,staging_parts,window_serial,in_palette,deferred_count,deferred_certified);}
     }
     n=0;
     for(row=0;row<r[3];row++)for(b=0;b<r[2]*2;b++,n++){
@@ -380,6 +465,8 @@ const SceneTextureValidity *scene_producer_regions(uint32_t epoch,uint32_t *coun
 static const SceneTextureValidity *partition(uint32_t epoch,uint32_t *count)
 {
     uint32_t i,k;SceneProducerView v;int have=view(&v);*count=0;
+    if(have){uint32_t window=0;if(v.window_pending)memcpy(&window,v.window_pending,4);resolve_deferred(&v,window);}
+    deferred_count=0; /* every decode has returned by the tick's end */
     /* Assignment is a logical lifetime boundary even when old raw bytes are
      * still in VRAM. Never permit unassigned rows from a replacement cache. */
     if(have)for(i=0;i<32;i++)if(v.keys[i]==65535){unsigned char *a=known+0x60000+(224+i)*256,*b=known+0x70000+(224+i)*256;

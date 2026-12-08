@@ -490,7 +490,12 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
         auto mul32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)*uint32_t(b));};
         for(uint32_t si=0;si<sprites.n;si++){
             const auto &notice=sprites[si];const auto &d=notice.draw;const auto &a=d.state;
-            if((d.flags&5)!=5||d.native_depth<=0||!d.part_count||notice.family<1||notice.family>3)continue;
+            // 03CD0 rejects unknown_010<=0 BEFORE dispatch; 30A20 (family 2)
+            // then reloads +0x10 from +0x3E when flag 0x2000 is set and indexes
+            // ot[0x4BF-depth] with no further gate. The notice samples +0x10
+            // after the draw, so a family-2 notice may carry depth<=0 for a
+            // packet the original did submit (native 03CD0 depth gate, 30A20).
+            if((d.flags&5)!=5||(notice.family!=2&&d.native_depth<=0)||!d.part_count||notice.family<1||notice.family>3)continue;
             if(uint64_t(d.first_part)+d.part_count>sprite_parts.n)throw std::runtime_error("ENG1 sprite part extent");
             bool screen=(a.render_flags&0x40000000u)!=0;
             bool rotated=a.render_mode!=1&&a.rotation[2]!=0;

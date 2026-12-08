@@ -11,6 +11,9 @@
 static const char *path;
 static int active;
 static uint32_t packets[SCENE_COVERAGE_OWNERS][4],unattributed[256],semi[SCENE_COVERAGE_OWNERS];
+/* Drawn packets an earlier frame submit of this dispatch consumed (classic
+ * presented that frame, then the dispatch's last submit replaced it). */
+static uint32_t superseded[SCENE_COVERAGE_OWNERS],superseded_submits;
 typedef struct ObjectKey {char key[48];uint32_t classic,admitted;} ObjectKey;
 static ObjectKey objects[64];static uint32_t object_count;
 typedef struct ScopeKey {char key[64];uint32_t count;} ScopeKey;
@@ -47,6 +50,7 @@ void scene_coverage_begin(void)
 {
     path=getenv("HERCULES_SCENE_COVERAGE");active=path&&*path;
     memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));object_count=scope_count=0;
+    memset(superseded,0,sizeof(superseded));superseded_submits=0;
     terrain_count=terrain_overflow=terrain_passes=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;ft3_count=0;
     {const char *d=getenv("HERCULES_SCENE_TERRAIN_FACES");terrain_detail=d&&*d;}
     {const char *d=getenv("HERCULES_SCENE_PACKET_DUMP");packet_detail=d&&*d;packet_ticks=d;packet_dump_count=0;}
@@ -109,6 +113,13 @@ void scene_coverage_packet(uint32_t owner,const void *packet)
         if(i==scope_count){if(scope_count==64)return;strcpy(scopes[i].key,key);scopes[i].count=0;scope_count++;}
         scopes[i].count++;}
 }
+void scene_coverage_supersede(void)
+{
+    uint32_t i;if(!active)return;
+    for(i=0;i<SCENE_COVERAGE_OWNERS;i++)superseded[i]+=packets[i][0]+packets[i][1]+packets[i][2];
+    superseded_submits++;memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));
+    scope_count=0;ft3_count=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;
+}
 void scene_coverage_object(const char *key,int classic,int admitted)
 {
     uint32_t i;if(!active)return;
@@ -135,6 +146,9 @@ void scene_coverage_report(const SceneSnapshot *s,const SceneCoverageSprites *sp
         for(i=0;i<packet_dump_count;i++){fprintf(f,"%s[%u,\"",i?",":"",packet_dump[i].owner);
             for(j=0;j<packet_dump[i].length;j++)fprintf(f,"%02x",packet_dump[i].bytes[j]);fputs("\"]",f);}
         fputs("]",f);}else fputs("}",f);
+    fputs(",\"superseded\":{",f);comma=0;
+    for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(superseded[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],superseded[i]);comma=1;}
+    fprintf(f,"},\"superseded_submits\":%u",superseded_submits);
     fputs(",\"semi_packets\":{",f);comma=0;
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(semi[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],semi[i]);comma=1;}
     fputs("},\"unattributed_commands\":{",f);comma=0;

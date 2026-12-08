@@ -358,6 +358,31 @@ geometry and calls no engine routine; it is not an alternate decompressor.
 A lane-only re-decode cross-check (not committed) matched every certified
 part byte-for-byte: Training 508, Hydra 3838, ENG3 levels 2/8 5301/4818.
 
+Mid-decode flushes (lane cert1). When 04CA0 finds the window full it calls
+050D0 before the frame's chain head and use count are stored (03CD0 writes
+`use->b_02`/`use->a_00++` only after return), so that upload cannot name the
+in-progress quadrants' holder. The producer records each such quadrant
+(cell, mask bits, final position, writer event, archive-read count) as
+deferred instead of certifying it. At the next staging upload or partition,
+a deferred quadrant is certified RLE4 only when: its cell is no longer in the
+current window; a now-live chain is its unique holder with the chain/rectangle
+/token checks above; the part's bits lie within the deferred bits; no archive
+read happened since the flush and the resource lifetime was not dirtied in
+that window; and `writer[]` still names the flush event for each byte. Bytes
+whose writer changed stay UNKNOWN. Deferred records are dropped at engine
+change, `forget` and partition. P9 idle went from 124 refused draws to 0.
+
+Submit boundary (lane cert1). ENG1 calls the frame submit (host slot 89,
+`title_0c6b0`) once per main iteration, and a restart (060F9 -> 1F320 ->
+iteration) makes two submits in one dispatch. Each submit presents a frame,
+but the snapshot is taken at dispatch end. Notification-enabled builds wrap
+slot 89: staging (notices, items, `eng1_draws`, effect lists and ranges)
+recorded before the previous submit returned is dropped at the next submit,
+and coverage moves those packets to `superseded` (row "earlier frame in
+dispatch"). `scene_l2_engine` now restarts notification staging when the
+engine is loaded mid-dispatch, so the first ENG1 tick of an epoch composes
+notices instead of falling back to unowned submissions.
+
 `scene_texture_ready(snapshot,offset,bytes)` checks exact contiguous spans,
 including epoch and complete proof. Kind3 records partition all raw VRAM in
 address order and never cross a page. Consumers validate the conservative set

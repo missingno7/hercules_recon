@@ -18,6 +18,9 @@ Effect-list packets (027A0/02920 POLY_FT3 that the scene captured) are owner
 the host setPolyFT3 slot, so any other consumed FT3 (commands 0x24-0x27) is
 an uncaptured effect packet: `packets:effect unclaimed (027A0 FT3)`. The JSON
 `ft3` list keeps the first 24 unattributed FT3 packets of a tick.
+When one dispatch submits two frames (an ENG1 restart presents the old
+epoch's last frame, then the new epoch's first), classic counts only the last
+submit, like the snapshot; the earlier frame's packets are a separate row.
 Writes OUT/<run>.jsonl (raw per-tick lines) and OUT/coverage.json, prints a
 table. The counts measure only these finite runs; they are not a proof that
 an unlisted category is complete.
@@ -94,6 +97,12 @@ def aggregate(path, from_tick=0):
                 acc += modern.get(key, {}).get("hud_empty", 0)
             if drawn_owner.get(owner) or acc or ref:
                 add(f"packets:{owner}", "packets vs modern quads", drawn_owner.get(owner, 0), acc, ref, tick)
+        # A dispatch that submits more than one frame (ENG1 restart): classic
+        # presented the earlier frame, then the last submit replaced it before
+        # the snapshot. Listed separately; the scene has one snapshot a tick.
+        sup = sum(c.get("superseded", {}).values())
+        if sup:
+            add("packets:earlier frame in dispatch (superseded, not a snapshot)", "packets", sup, 0, 0, None)
         if drawn_owner.get("unattributed") or drawn_owner.get("overlay_other"):
             add("packets:no scene owner (objects/grid/other)", "packets",
                 drawn_owner.get("unattributed", 0) + drawn_owner.get("overlay_other", 0), 0, 0, None)

@@ -50,6 +50,8 @@ void scene_notify_matrix(uintptr_t);
 struct RendererAc60StateView;
 void scene_notify_material(uintptr_t,const struct RendererAc60StateView *);
 void scene_notify_finish(SceneHostView *);
+void scene_notify_submit_begin(void); /* a later frame submit in this dispatch */
+void scene_notify_submit_end(void);
 void scene_notify_report(const SceneSnapshot *,uint32_t sequence);
 int scene_notify_owns(uintptr_t);
 int scene_notify_scope_of(uintptr_t,char *,size_t);
