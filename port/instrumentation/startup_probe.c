@@ -446,6 +446,141 @@ void probe_game_input_tape_tick(unsigned long tick)
     }
     game_input_tape_previous = buttons;
 }
+
+/* Replay of a recorded session's sampled pad masks (--input-log). The log
+ * is this host's own stdout: one `input.packet_sample` line per call of the
+ * port input poll (EXE 8040 via BCF0/BD50) and one `PC_DLLEngineMain (step
+ * N, flags=F)` line per engine dispatch. The replay returns the N-th logged
+ * mask at the N-th poll and passes the logged dispatch flag (EXE 5F20's
+ * catch-up flag 7A01FC) to each step, so neither depends on key timing or
+ * on the wall clock of the recorded session. Masks are read from the stdout
+ * lines and flags from the stderr lines, each in its own order: a captured
+ * log may interleave the two streams out of order around large lines, so the
+ * per-step sample count is not taken from the log. */
+static unsigned long *input_log_masks;
+static unsigned char *input_log_step_flags;
+static unsigned long input_log_mask_count, input_log_step_count, input_log_cursor;
+
+static bool input_log_append(unsigned long **items, unsigned long count, unsigned long value)
+{
+    /* Capacity 1024, doubled whenever count reaches a power of two >= 1024. */
+    if (count == 0 || (count >= 1024 && (count & (count - 1)) == 0)) {
+        unsigned long *grown = realloc(*items, (count ? count * 2 : 1024) * sizeof(**items));
+        if (!grown)
+            return false;
+        *items = grown;
+    }
+    (*items)[count] = value;
+    return true;
+}
+
+bool probe_input_log_load(const char *path)
+{
+    static const char sample[] = "\"site\":\"input.packet_sample\"";
+    static const char step[] = "PC_DLLEngineMain (step ";
+    FILE *input = fopen(path, "rb");
+    char *line = NULL;
+    size_t capacity = 0, length = 0;
+    unsigned long *flags = NULL;
+    int c;
+    if (!input) {
+        fprintf(stderr, "Input log: cannot open %s\n", path);
+        return false;
+    }
+    for (;;) {
+        c = fgetc(input);
+        if (c != EOF && c != '\n') {
+            if (length + 1 >= capacity) {
+                char *grown = realloc(line, capacity ? capacity * 2 : 4096);
+                if (!grown)
+                    goto fail;
+                line = grown;
+                capacity = capacity ? capacity * 2 : 4096;
+            }
+            line[length++] = (char)c;
+            continue;
+        }
+        if (line) {
+            const char *at;
+            line[length] = 0;
+            if (strstr(line, sample) && (at = strstr(line, "\"mask\":")) != NULL) {
+                if (!input_log_append(&input_log_masks, input_log_mask_count++, strtoul(at + 7, NULL, 10)))
+                    goto fail;
+            } else if ((at = strstr(line, step)) != NULL) {
+                char *end;
+                unsigned long number = strtoul(at + sizeof(step) - 1, &end, 10);
+                const char *flag = strstr(end, "flags=");
+                if (number != input_log_step_count + 1 || !flag) {
+                    fprintf(stderr, "Input log: step %lu out of sequence\n", number);
+                    goto fail_closed;
+                }
+                if (!input_log_append(&flags, input_log_step_count, strtoul(flag + 6, NULL, 10) != 0))
+                    goto fail;
+                ++input_log_step_count;
+            }
+        }
+        length = 0;
+        if (c == EOF)
+            break;
+    }
+    fclose(input);
+    free(line);
+    if (!input_log_step_count || !input_log_mask_count) {
+        fprintf(stderr, "Input log: no dispatch steps or input samples in %s\n", path);
+        free(flags);
+        return false;
+    }
+    input_log_step_flags = malloc(input_log_step_count);
+    if (!input_log_step_flags) {
+        free(flags);
+        return false;
+    }
+    for (length = 0; length < input_log_step_count; ++length)
+        input_log_step_flags[length] = (unsigned char)flags[length];
+    free(flags);
+    printf("{\"input_log_loaded\":{\"steps\":%lu,\"samples\":%lu}}\n", input_log_step_count, input_log_mask_count);
+    atexit(probe_input_log_finish);
+    return true;
+fail:
+    fprintf(stderr, "Input log: out of memory\n");
+fail_closed:
+    fclose(input);
+    free(line);
+    free(flags);
+    return false;
+}
+
+unsigned long probe_input_log_steps(void)
+{
+    return input_log_step_count;
+}
+
+/* Logged dispatch flag for a 1-based step. */
+unsigned int probe_input_log_begin_step(unsigned long step)
+{
+    return step && step <= input_log_step_count ? input_log_step_flags[step - 1] : 0;
+}
+
+bool probe_input_log_next(unsigned long *mask)
+{
+    if (input_log_cursor >= input_log_mask_count)
+        return false;
+    *mask = input_log_masks[input_log_cursor++];
+    return true;
+}
+
+void probe_input_log_finish(void)
+{
+    /* Once, at the last logged step or at process exit (a recorded session
+     * may end inside a dispatch, e.g. TITLE's normal exit). */
+    static bool finished;
+    if (finished)
+        return;
+    finished = true;
+    printf("{\"input_log_complete\":{\"steps\":%lu,\"samples\":%lu,\"replayed_samples\":%lu,\"all_samples_replayed\":%s}}\n",
+           input_log_step_count, input_log_mask_count, input_log_cursor,
+           input_log_cursor == input_log_mask_count ? "true" : "false");
+}
 #endif
 #endif
 

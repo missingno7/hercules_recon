@@ -320,7 +320,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     auto sub32=[](int32_t a,int32_t b){return int32_t(uint32_t(a)-uint32_t(b));};
     auto poison=[&]{for(auto &x:scratch)x.known=false;};
     auto blocks_of=[&](uint32_t shape){std::vector<uint32_t> r;for(uint32_t bi=0;bi<object_blocks.n;bi++)if(object_blocks[bi].shape==shape)r.push_back(bi);return r;};
-    auto resolved=[&](uint32_t frame){return frame&&frame<=object_shapes.n&&object_shapes[frame-1].point_count;};
+    auto resolved=[&](uint32_t frame){return frame&&frame<=object_shapes.n&&object_shapes[frame-1].id==frame&&object_shapes[frame-1].point_count;}; // catalog slot i-1 is directory entry i
     auto xform=[&](const Eng1ObjectTransform &m,const int32_t in[3],bool fixed_z){
         Slot o;int32_t sum[3]{};float out[3];
         for(int row=0;row<3;row++){for(int k=0;k<3;k++)sum[row]=add32(sum[row],mul32(m.r[row*3+k],in[k]));out[row]=m.t[row]+sum[row]/4096.f;}

@@ -293,6 +293,7 @@ static bool present_oracle_frame(const unsigned char *pixels, const unsigned cha
 static bool script_exit;
 #ifdef HERCULES_GAME_SMOKE
 static bool game_input_tape;
+static bool input_log; /* --input-log: recorded per-poll masks and step flags */
 #endif
 #define BOOT_TRACE(...) fprintf(stderr, __VA_ARGS__)
 #define REPORT_STATE(boundary) probe_report_state(context, g_host_setup_input_buffer1_7a2a40, boundary)
@@ -494,6 +495,10 @@ unsigned long __cdecl native_input_poll(void)
 #ifdef HERCULES_TRACE_BOOT
     if (script_exit)
         mask = scripted_mask;
+#ifdef HERCULES_GAME_SMOKE
+    if (input_log && !probe_input_log_next(&mask))
+        stop_host("input log", "the replay polled input after the last logged sample", 1);
+#endif
     probe_report_input(mask);
 #endif
     return mask;
@@ -1226,7 +1231,9 @@ void __cdecl native_scheduled_dispatch(void)
             title_forest_completion_staged = probe_stage_forest_completion(context);
         if (engine_active && eng1_training_ticks) {
 #ifdef HERCULES_GAME_SMOKE
-            if (game_input_tape)
+            if (input_log)
+                ;
+            else if (game_input_tape)
                 probe_game_input_tape_tick(eng1_training_tick + 1);
             else
 #endif
@@ -1236,7 +1243,11 @@ void __cdecl native_scheduled_dispatch(void)
                 probe_eng1_training_controls(eng1_training_tick + 1);
             if (windowed && !flags && training_checkpoint(eng1_training_tick + 1))
                 window_video_observe_present();
-        } else if (!engine_active && !oracle_tape)
+        } else if (!engine_active && !oracle_tape
+#ifdef HERCULES_GAME_SMOKE
+                   && !input_log
+#endif
+                   )
 #endif
         probe_walk_controls(
 #ifdef HERCULES_TRACE_ENG1
@@ -1409,6 +1420,10 @@ int main(int argc, char **argv)
         } else if (strcmp(argv[arg], "--script-walk") == 0) {
             script_walk = true;
 #ifdef HERCULES_GAME_SMOKE
+        } else if (strcmp(argv[arg], "--input-log") == 0 && arg + 1 < argc && !input_log) {
+            if (!probe_input_log_load(argv[++arg]))
+                stop_host("input log", "invalid or empty session log", 1);
+            input_log = true;
         } else if (strcmp(argv[arg], "--game-input-tape") == 0 && arg + 1 < argc && !game_input_tape) {
             if (!probe_game_input_tape_load(argv[++arg]))
                 stop_host("game input tape", "invalid tape file", 1);
@@ -1510,6 +1525,10 @@ int main(int argc, char **argv)
 #ifdef HERCULES_GAME_SMOKE
     if (game_input_tape && (!script_walk || windowed || !eng1_training_ticks || eng1_sweep_seed || oracle_tape))
         stop_host("game input tape", "requires scripted headless gameplay with a finite tick target", 1);
+    if (input_log && (!script_walk || windowed || !eng1_training_ticks || game_input_tape || eng1_sweep_seed ||
+                      eng1_training_idle || title_password_level || title_advance_from_forest ||
+                      eng1_probe_level >= 0 || oracle_tape))
+        stop_host("input log", "requires --script-walk, headless, a finite ENG1 tick bound and no other input script", 1);
 #endif
     if (!script_walk && (!windowed || eng1_training_ticks || eng1_probe_level >= 0))
         stop_host("ENG1 diagnostic", "scripted fixtures require --script-walk", 1);
@@ -1667,6 +1686,17 @@ int main(int argc, char **argv)
             }
         } else {
             unsigned int elapsed = dispatch_count ? 33 : 0;
+#if defined(HERCULES_TRACE_ENG1) && defined(HERCULES_GAME_SMOKE)
+            if (input_log) {
+                if (dispatch_count == probe_input_log_steps()) {
+                    probe_input_log_finish();
+                    dispatch_complete = true;
+                    break;
+                }
+                /* The recorded EXE 5F20 catch-up flag for this step. */
+                g_host_engine_call_flag_7a01fc = (BYTE)probe_input_log_begin_step(dispatch_count + 1);
+            }
+#endif
             native_clock_advance_fixture(elapsed);
             advance_native_audio(elapsed);
             host_timing_service_409cd0();

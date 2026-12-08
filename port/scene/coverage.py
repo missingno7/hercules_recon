@@ -8,7 +8,11 @@ typed sprite scopes) with what the scene admitted and modern drew.
     python -B port/scene/coverage.py EXE OUT --run training --run password:6 ...
     python -B port/scene/coverage.py --aggregate OUT/run.jsonl ...
 
-A run is `training`, `password:N` or either with `@TAPE` (game input tape).
+A run is `training`, `password:N` or either with `@TAPE` (game input tape),
+or `replay@LOG`: a recorded session's stdout+stderr replayed with
+`--input-log` (per-poll pad masks and dispatch flags from TITLE onward; give
+the session's profile Config with --replay-config). `--from-tick N` counts
+only ENG1 ticks >= N.
 Writes OUT/<run>.jsonl (raw per-tick lines) and OUT/coverage.json, prints a
 table. The counts measure only these finite runs; they are not a proof that
 an unlisted category is complete.
@@ -23,21 +27,28 @@ OWNER_FAMILY = {"sprite_notice": "sprite_notice", "submission": "submission",
                 "hud": "hud", "backdrop_item": "backdrop_item"}
 
 
-def run_one(exe, out, spec, ticks):
+def run_one(exe, out, spec, ticks, replay_config=None):
     route, _, tape = spec.partition("@")
     name = route.replace(":", "") + ("_" + Path(tape).stem if tape else "")
     path = out / f"{name}.jsonl"
     path.unlink(missing_ok=True)
     cmd = [str(exe), "--headless", "--assets", str(ASSETS), "--profile", "PROFILE", "--script-walk",
            "--steps", "10000", "--eng1-training-ticks", str(ticks)]
-    cmd += ["--eng1-training-idle"] if route == "training" else ["--eng1-password-idle", route.split(":")[1]]
-    if tape:
-        cmd += ["--game-input-tape", str(Path(tape).resolve())]
+    if route == "replay":
+        if not tape:
+            raise SystemExit("replay needs @LOG")
+        cmd += ["--input-log", str(Path(tape).resolve())]
+    else:
+        cmd += ["--eng1-training-idle"] if route == "training" else ["--eng1-password-idle", route.split(":")[1]]
+        if tape:
+            cmd += ["--game-input-tape", str(Path(tape).resolve())]
     env = dict(os.environ, HERCULES_SCENE_COVERAGE=str(path.resolve()), HERCULES_ENG1_READ_POLICY="playable")
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         cap = Path(tmp) / "modern"; cap.mkdir()
         prof = Path(tmp) / "profile"; prof.mkdir()
         cmd[cmd.index("PROFILE")] = str(prof)
+        if route == "replay" and replay_config:
+            (prof / "Config").write_bytes(Path(replay_config).read_bytes())
         cmd += ["--renderer", "modern", "--modern-size", "320x240", "--modern-capture", str(cap),
                 "--modern-capture-ticks", str(ticks)]
         r = subprocess.run(cmd, capture_output=True, env=env, timeout=3600)
@@ -47,10 +58,12 @@ def run_one(exe, out, spec, ticks):
     return name, path
 
 
-def aggregate(path):
+def aggregate(path, from_tick=0):
     classic, modern = {}, {}
     for line in path.read_text().splitlines():
         r = json.loads(line)
+        if r["tick"] < from_tick:
+            continue
         key = (r["epoch"], r["tick"])
         (classic if r["source"] == "classic" else modern)[key] = r
     rows = defaultdict(lambda: {"classic": 0, "enhanced": 0, "refused": 0, "first_gap": None, "unit": ""})
@@ -154,15 +167,17 @@ def main():
     ap.add_argument("--run", action="append", default=[])
     ap.add_argument("--ticks", type=int, default=1200)
     ap.add_argument("--aggregate", action="append", type=Path, default=[])
+    ap.add_argument("--replay-config", type=Path, help="profile Config file for replay@LOG runs")
+    ap.add_argument("--from-tick", type=int, default=0, help="aggregate only ENG1 ticks >= N")
     a = ap.parse_args()
     results = {}
     for p in a.aggregate:
-        results[p.stem] = aggregate(p)
+        results[p.stem] = aggregate(p, a.from_tick)
     if a.exe:
         a.out.mkdir(parents=True, exist_ok=True)
         for spec in a.run or ["training"]:
-            name, path = run_one(a.exe.resolve(), a.out, spec, a.ticks)
-            results[name] = aggregate(path)
+            name, path = run_one(a.exe.resolve(), a.out, spec, a.ticks, a.replay_config)
+            results[name] = aggregate(path, a.from_tick)
         (a.out / "coverage.json").write_text(json.dumps(results, indent=1) + "\n")
     for name, agg in results.items():
         print(table(name, agg)); print()

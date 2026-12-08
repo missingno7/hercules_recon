@@ -92,10 +92,15 @@ SceneAssets *scene_eng1_object_assets(SceneAssets *s,const SceneEng1View *v)
         }
         object_soft=0;
         if(object_bad){
-            /* Retain the directory slot, never a partial interpretation. */
+            /* Retain the directory slot, never a partial interpretation.
+             * object_require refuses every push while object_bad is set, so
+             * clear it first: the slot must exist, or every later shape
+             * shifts down one index and modern resolves frame N to entry
+             * N+1 (and frames past count-unresolved to nothing). */
             shapes.count=mark[0];points.count=mark[1];blocks.count=mark[2];faces.count=mark[3];cache.count=mark[4];
-            memset(&shape,0,sizeof(shape));shape.id=i;shape.first_point=points.count;object_push(&shapes,&shape,1);
+            object_bad=0;memset(&shape,0,sizeof(shape));shape.id=i;shape.first_point=points.count;object_push(&shapes,&shape,1);
         }
+        if(shapes.count!=i)object_fail("shape directory slot");
     }
     object_bad=0;
     s=object_section(s,SCENE_OBJECT_SHAPES,&shapes);s=object_section(s,SCENE_OBJECT_POINTS,&points);s=object_section(s,SCENE_OBJECT_BLOCKS,&blocks);

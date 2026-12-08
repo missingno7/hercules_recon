@@ -67,6 +67,22 @@ TITLE walk; `window_video.c` turns them into virtual-key samples;
 collection, and the canonical warm-delivery path sends the resulting packet.
 The tape starts only after an engine is active and does not write engine state.
 
+`--input-log PATH` (probe builds, off by default) replays a recorded session
+from TITLE onward: PATH is that session's combined stdout+stderr. The host
+returns the N-th logged `input.packet_sample` mask at the N-th call of the
+port input poll (EXE 8040 via BCF0/BD50, after `host_input_collect_8040`) and
+passes each step's logged `PC_DLLEngineMain (step N, flags=F)` catch-up flag
+(EXE 5F20, 7A01FC) to that dispatch, so the replay depends on neither key
+timing nor the recorded wall clock. It requires `--script-walk`, headless and
+`--eng1-training-ticks` (a bound; 9600 runs to the log's end), replaces the
+TITLE walk and Training controls, and prints `input_log_complete` (steps,
+logged and replayed poll counts) after the last logged step or at exit.
+Masks come from the log's stdout lines and flags from its stderr lines, each
+in stream order; a merged capture can reorder the two streams around large
+lines, so per-step poll counts are not read from it. Give it the recorded
+profile: a fresh profile selects difficulty 1, which changes gameplay.
+`port/scene/coverage.py ... --run replay@LOG --replay-config CONFIG` uses it.
+
 With `--input-tape`, the runner executes every route idle once and checks its
 tick-tape SHA-256 against `port/instrumentation/game_smoke_baseline.json`, then
 runs the selected tape twice on Training and every password route. The summary records

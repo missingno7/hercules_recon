@@ -49,7 +49,8 @@ the earlier wrapped-profile restriction. Directory entries are consumed only
 when an owner's frame selects them (313E0/31470). An entry that cannot satisfy
 31540's own structure (first block 0 or >64 points, unreadable bytes, extent)
 is catalogued as an unresolved shape: point_count0, no blocks, no partial data.
-Training entry42 is such an entry; no observed owner selects it. Modern refuses
+Training entries 42-46, 49, 50 and 52 are such entries (see lane inv2 below);
+no observed owner selects them. Modern refuses
 an owner selecting an unresolved shape. The original 32810 (0x32810..0x328F0)
 fixes the matrix inputs: angle WORDs `(rx<<2)+70CD0`, `pad/2+(ry<<2)` (signed
 truncating), `rz<<2`; owner flag0x4000 calls 2C900 (slot28C, host B9E0) instead
@@ -154,3 +155,23 @@ sidedness on rounded integer XY, modern on continuous geometry. Column and row
 projection stops (2E3B0/2E7A0 origin SX/SY tests) are screen bounds and are not
 replayed; modern also draws mode0 columns past them up to authored stops, which
 measured only outside the 4:3 view. See `work/terr1/README.md` in the lane.
+
+Lane inv2: catalog directory slots. An unresolved entry's placeholder shape
+was never stored: `object_require` refuses every push while `object_bad` is
+set, and it was still set. Each unresolved entry therefore shifted every later
+catalog slot down by one, and modern (which reads `object_shapes[frame-1]`)
+saw 81 shapes for Training's 89 entries. Owners selecting frames 82-89 had
+no replayable geometry, and their 70840 exports were lost for the rest of the
+pass. Training's destructible pillar (kind 4040, frames 85/86/87: intact and
+cracked states) and its flying chunks (kind 4041, frames 88/89) are mode-0
+owner-list objects, so modern did not draw them. Frames 42-81 resolved against
+a later entry's `point_count` and `origin_packed`. Their blocks are keyed by id;
+the mixed and walk-right tapes (1500 ticks) rendered pixel-identically. The
+placeholder now clears `object_bad`. The catalog checks that slot i-1 holds
+entry i, and modern requires `id==frame`. Only Training has unresolved
+entries among the installed ENG1 maps (levels 3/5/6/7/9/11: 23/27/78/16/18/1
+entries, all resolved). The eight Training entries have a first vertex-count
+WORD of 0 or 0xFF00/0xFF01 (entries 42-45 and 49 are 4-12-byte headers that
+overlap the next entry; all have cull radius 0xFF). The handlers decrement
+that count before testing it, so these entries are not drawable shapes. `--input-log` replays
+an interactive session for these checks (port/README.md).
