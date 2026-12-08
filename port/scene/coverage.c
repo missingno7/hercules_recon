@@ -24,13 +24,17 @@ enum { TERRAIN_CAP=16384 };
 static uintptr_t terrain_packets[TERRAIN_CAP];static uint32_t terrain_count,terrain_overflow,terrain_passes,terrain_view[6];
 static int terrain_detail;static uint32_t terrain_face_count;static int32_t terrain_face_rows[4096][12];
 static const char *const class_names[4]={"poly","sprite","line_tile","state"};
+/* Unattributed flat-textured triangles (0x24..0x27): first packets' raw
+ * colour/XY/UV/CLUT/tpage, for the 027A0 effect-list path (lane paths1). */
+enum { FT3_CAP=24 };
+static uint8_t ft3_rows[FT3_CAP][32];static uint32_t ft3_count;
 
 int scene_coverage_enabled(void){return active;}
 void scene_coverage_begin(void)
 {
     path=getenv("HERCULES_SCENE_COVERAGE");active=path&&*path;
     memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));object_count=scope_count=0;
-    terrain_count=terrain_overflow=terrain_passes=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;
+    terrain_count=terrain_overflow=terrain_passes=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;ft3_count=0;
     {const char *d=getenv("HERCULES_SCENE_TERRAIN_FACES");terrain_detail=d&&*d;}
 }
 void scene_coverage_terrain(const void *packet)
@@ -78,6 +82,7 @@ void scene_coverage_packet(uint32_t owner,const void *packet)
     }
     c=command>=0x20&&command<0x40?0:command>=0x64&&command<0x80?1:command>=0x40&&command<0x80?2:3;
     packets[owner][c]++;if(owner==SCENE_COVERAGE_UNATTRIBUTED)unattributed[command]++;
+    if(owner==SCENE_COVERAGE_UNATTRIBUTED&&(command&0xfc)==0x24&&ft3_count<FT3_CAP&&scene_mapped(packet,32))memcpy(ft3_rows[ft3_count++],packet,32);
     if(!c&&(command&2))semi[owner]++; /* semi-transparent polygon (0x22..0x3E, bit1) */
     if(owner==SCENE_COVERAGE_UNATTRIBUTED&&c<2){char key[64],scope[56];uint32_t i;
         if(!scene_notify_scope_of((uintptr_t)packet,scope,sizeof(scope)))strcpy(scope,"none");
@@ -112,7 +117,10 @@ void scene_coverage_report(const SceneSnapshot *s,const SceneCoverageSprites *sp
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(semi[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],semi[i]);comma=1;}
     fputs("},\"unattributed_commands\":{",f);comma=0;
     for(i=0;i<256;i++)if(unattributed[i]){fprintf(f,"%s\"%02x\":%u",comma?",":"",i,unattributed[i]);comma=1;}
-    fputs("},\"unattributed_scopes\":{",f);
+    fputs("},\"ft3\":[",f);
+    for(i=0;i<ft3_count;i++){const uint8_t *r=ft3_rows[i];int16_t xy[6];uint16_t clut,tpage;memcpy(xy,r+8,4);memcpy(xy+2,r+16,4);memcpy(xy+4,r+24,4);memcpy(&clut,r+14,2);memcpy(&tpage,r+22,2);
+        fprintf(f,"%s[%u,%u,%u,%u,%d,%d,%d,%d,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u]",i?",":"",r[7],r[4],r[5],r[6],xy[0],xy[1],xy[2],xy[3],xy[4],xy[5],r[12],r[13],r[20],r[21],r[28],r[29],clut,tpage);}
+    fputs("],\"unattributed_scopes\":{",f);
     for(i=0;i<scope_count;i++)fprintf(f,"%s\"%s\":%u",i?",":"",scopes[i].key,scopes[i].count);
     fputs("},\"objects\":{",f);
     for(i=0;i<object_count;i++)fprintf(f,"%s\"%s\":[%u,%u]",i?",":"",objects[i].key,objects[i].classic,objects[i].admitted);

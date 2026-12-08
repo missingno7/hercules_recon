@@ -13,6 +13,10 @@ or `replay@LOG`: a recorded session's stdout+stderr replayed with
 `--input-log` (per-poll pad masks and dispatch flags from TITLE onward; give
 the session's profile Config with --replay-config). `--from-tick N` counts
 only ENG1 ticks >= N.
+FT3 packets (commands 0x24-0x27) are counted as `packets:effect (027A0 FT3)`:
+in ENG1 only 02500 calls the host setPolyFT3 slot, so every FT3 the host
+consumes belongs to the 734F8 effect list drawn by 027A0/02920. The JSON
+`ft3` list keeps the first 24 such packets of a tick for inspection.
 Writes OUT/<run>.jsonl (raw per-tick lines) and OUT/coverage.json, prints a
 table. The counts measure only these finite runs; they are not a proof that
 an unlisted category is complete.
@@ -92,9 +96,14 @@ def aggregate(path, from_tick=0):
         if drawn_owner.get("unattributed") or drawn_owner.get("overlay_other"):
             add("packets:no scene owner (objects/grid/other)", "packets",
                 drawn_owner.get("unattributed", 0) + drawn_owner.get("overlay_other", 0), 0, 0, None)
+        effect = 0
         for cmd, n in c.get("unattributed_commands", {}).items():
-            if int(cmd, 16) >= 0x20:
+            if 0x24 <= int(cmd, 16) <= 0x27:
+                effect += n  # FT3: only the 027A0 effect list (02500/02920) emits these
+            elif int(cmd, 16) >= 0x20:
                 add(f"  no-owner command {cmd}", "packets", n, 0, 0, None)
+        if effect or m.get("effect"):
+            add("packets:effect (027A0 FT3)", "packets vs modern triangles", effect, m.get("effect", 0), 0, tick)
         # Semi-transparent polygons (command bit1, e.g. 0x2E/0x3E): classic
         # packets per owner vs modern blended quads of the matching family.
         blended = modern.get(key, {}).get("blended", {})

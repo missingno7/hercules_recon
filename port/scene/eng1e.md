@@ -175,3 +175,17 @@ WORD of 0 or 0xFF00/0xFF01 (entries 42-45 and 49 are 4-12-byte headers that
 overlap the next entry; all have cull radius 0xFF). The handlers decrement
 that count before testing it, so these entries are not drawable shapes. `--input-log` replays
 an interactive session for these checks (port/README.md).
+
+Lane paths1: ENG1 draw-dispatch closure. 05370 sends listed slots with +0x54
+bit 0x800 to the effect list 734F8, drawn by 027A0/02920 as POLY_FT3
+(0x24-0x27). 02500 is ENG1's only caller of the host setPolyFT3 slot, so
+`coverage.py` reports every consumed FT3 packet as `packets:effect (027A0 FT3)`
+and the JSON keeps the first 24 per tick. The scene does not extract effects
+and modern does not draw them yet (refused, counted). Static kinds: level 5
+0035, level 6 002C, level 9 0038. Only level 5 was reached in the measured
+runs (password 5 with the walk-right tape: 20 packets per tick from tick 356).
+Every store to actor+0x23 in ENG1 .text writes 0 or 2-8. Mode 1 is never
+written, so owner mode 1 (32920, radial) is unreachable. 0x20000000 resource
+writers all use mode 4 (304F0). Plain resource writers use modes 0, 5 and 8.
+The 03CD0 modes 1/2/3/4/7 and the other 4D6F8 node callbacks are therefore
+unreachable in this binary. Tables and evidence: `work/paths1/README.md` in the lane.
