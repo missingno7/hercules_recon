@@ -677,7 +677,16 @@ static Vec anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCel
  * the GPU reproduces the drawn anchor (24A80 -> w_0c/w_0e) instead of a
  * continuous pose that differs by up to ~11 px at near depth. */
 static int32_t nmul(int32_t a,int32_t b){return int32_t(uint32_t(a)*uint32_t(b));}
-static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int32_t mac[3]){
+// Host BB00 (RotMatrix variant) on the data_014 sine table, angles narrowed to WORDs.
+static void native_bb00(Span<int16_t> T,const int16_t r[3],int16_t m[3][3]){
+    int32_t s0=T[r[0]&0xfff],c0=T[(r[0]-0x400)&0xfff],s1=T[r[1]&0xfff],c1=T[(r[1]-0x400)&0xfff],s2=T[r[2]&0xfff],c2=T[(r[2]-0x400)&0xfff];
+    m[0][2]=int16_t(nmul(c1,s0)>>12);m[1][2]=int16_t(-c0);m[2][2]=int16_t(nmul(s1,s0)>>12);int16_t t1=int16_t(nmul(c1,c0)>>12);
+    m[0][0]=int16_t((nmul(c2,t1)+nmul(s2,s1))>>12);m[0][1]=int16_t((nmul(s2,t1)-nmul(c2,s1))>>12);m[1][0]=int16_t(nmul(c2,s0)>>12);m[1][1]=int16_t(nmul(s2,s0)>>12);
+    int16_t t2=int16_t(nmul(c0,s1)>>12);m[2][0]=int16_t((nmul(c2,t2)-nmul(c1,s2))>>12);m[2][1]=int16_t((nmul(s2,t2)+nmul(c2,c1))>>12);
+}
+// Host BC30: column j scaled by v[j] (Q12), narrowed to WORDs.
+static void native_bc30(int16_t m[3][3],const int32_t v[3]){for(int i=0;i<3;i++)for(int j=0;j<3;j++)m[i][j]=int16_t(nmul(m[i][j],v[j])>>12);}
+static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int32_t mac[3],int32_t *r_out=nullptr){
     if(T.n!=4096||a.layer>=layers.n)return false;
     auto l=layers[a.layer];int col=int(int16_t(uint32_t(a.position[0])>>16))>>7;if(col<0)col=0;if(col>=int(l.track_count))return false;
     auto c=tracks[l.first_track+col];const int32_t *v=cam.view;int yaw=v[4];
@@ -699,6 +708,7 @@ static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<Scene
         p[0]=int16_t((T[(an-0x400)&0xfff]*k)>>12);p[2]=int16_t((T[an&0xfff]*k)>>12);
     }
     p[1]=int16_t(int16_t(uint32_t(a.position[1])>>16)-v[1]);
+    if(r_out)*r_out=-(c.angle08+yaw); // 24BB0 returns 2r; 24B00 keeps it in rot_070.pad (both cell kinds)
     int32_t s0=T[ang[0]&0xfff],c0=T[(ang[0]-0x400)&0xfff],s1=T[ang[1]&0xfff],c1=T[(ang[1]-0x400)&0xfff],s2=T[0],c2=T[0xc00];
     int16_t m[3][3];m[0][2]=int16_t((c1*s0)>>12);m[1][2]=int16_t(-c0);m[2][2]=int16_t((s1*s0)>>12);int16_t t1=int16_t((c1*c0)>>12);
     m[0][0]=int16_t((c2*t1+s2*s1)>>12);m[0][1]=int16_t((s2*t1-c2*s1)>>12);m[1][0]=int16_t((c2*s0)>>12);m[1][1]=int16_t((s2*s0)>>12);
@@ -712,6 +722,48 @@ static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<Scene
 static Vec eng3_world(const SceneCamera &c,const int32_t mac[3]){
     double a=c.view[4]*tau/4096,sn=sin(a),cs=cos(a),X=mac[0]/2.,Z=mac[2]/2.-c.height;
     return{float(c.view[0]/4096.+cs*X+sn*Z),float(c.view[1]+mac[1]/2.),float(c.view[2]/4096.-sn*X+cs*Z)};
+}
+/* ENG3 object vertices exactly as 23D90 -> 23EF0 produce them (lane e3obj).
+ * 24F50: matrix = host BB00((rx<<2, (ry<<2)+pad/2, rz<<2)) with pad = WORD(2r),
+ * r = 24BB0's -(cell angle08 + yaw); then BC30 by (w_03a<<5) on every axis, or
+ * per axis (w_03a,w_03c,w_03e)<<5 when flags_054&0x80. Native quirks kept: the
+ * 0x80 branch skips BC30 entirely when (x|y|z)==0x100 (unit, not x2), and an
+ * unscaled actor uses the 0x2000 table 39518. Translation is trans_078 (the
+ * 24B00 anchor MAC, native_anchor) plus, when the shape origin word is nonzero,
+ * 193E0's UNROTATED camera-space offset (o*w)>>7. Each vertex then goes through
+ * handler 24280/24420 -> host B6F0/B920: MAC = WORD((M*V>>12)+T), MAC Z<1 -> 1,
+ * SXY = WORD(((H<<16)/Z * MAC >> 16) + OF) in 32-bit wrapping arithmetic. */
+struct NativeObject {int16_t m[3][3];int32_t t[3];};
+static bool native_object(const SceneActor &a,const SceneObjectShape &shape,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,NativeObject &o){
+    int32_t trans[3],r=0;if(!native_anchor(a,layers,tracks,T,cam,trans,&r))return false;
+    const int16_t pad=int16_t(r*2);
+    const int16_t src[3]={int16_t(a.rotation[0]<<2),int16_t((a.rotation[1]<<2)+pad/2),int16_t(a.rotation[2]<<2)};
+    native_bb00(T,src,o.m);
+    const uint32_t x=a.scale[0],y=a.scale[1],z=a.scale[2];
+    if(a.render_flags&0x80){if(uint16_t(x|y|z)!=0x100){int32_t v[3]={int32_t(x<<5),int32_t(y<<5),int32_t(z<<5)};native_bc30(o.m,v);}}
+    else{int32_t s=x!=0x100?int32_t(x<<5):0x2000,v[3]={s,s,s};native_bc30(o.m,v);}
+    const int32_t k=int32_t(shape.origin_packed);
+    for(int i=0;i<3;i++)o.t[i]=trans[i];
+    if(k){
+        const int32_t ox=int8_t(k),oy=int16_t(k>>8),oz=k>>24;
+        o.t[0]+=(ox*int32_t(x))>>7;
+        if(a.render_flags&0x80){o.t[1]+=(int32_t(y)*oy)>>7;o.t[2]+=(int32_t(z)*oz)>>7;}
+        else{o.t[1]+=(oy*int32_t(x))>>7;o.t[2]+=(oz*int32_t(x))>>7;}
+    }
+    return true;
+}
+struct NativeVertex {int32_t mac[3];int16_t sx,sy;bool clamped;};
+static NativeVertex native_vertex(const NativeObject &o,const SceneCamera &cam,int16_t vx,int16_t vy,int16_t vz){
+    NativeVertex r{};
+    for(int i=0;i<3;i++){int32_t sum=int32_t(uint32_t(nmul(o.m[i][0],vx))+uint32_t(nmul(o.m[i][1],vy))+uint32_t(nmul(o.m[i][2],vz)));r.mac[i]=int16_t((sum>>12)+o.t[i]);}
+    r.clamped=r.mac[2]<1;if(r.clamped)r.mac[2]=1;
+    const int32_t h=int32_t(uint32_t(cam.focal)<<16)/r.mac[2];
+    r.sx=int16_t((nmul(h,r.mac[0])>>16)+cam.center_x);r.sy=int16_t((nmul(h,r.mac[1])>>16)+cam.center_y);
+    return r;
+}
+// Host B4B0 NCLIP on WORD SXY (32-bit wrapping sum); 23EF0 rejects MAC0 > 0.
+static int32_t native_nclip(const NativeVertex &a,const NativeVertex &b,const NativeVertex &c){
+    return int32_t(uint32_t(nmul(a.sx,b.sy))+uint32_t(nmul(b.sx,c.sy))+uint32_t(nmul(c.sx,a.sy))-uint32_t(nmul(a.sx,c.sy))-uint32_t(nmul(b.sx,a.sy))-uint32_t(nmul(c.sx,b.sy)));
 }
 struct Receiver {Vec p,e0,e1;};
 static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Receiver>&ground){
@@ -896,17 +948,28 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         auto rot=rotation(a.rotation[0]*tau/1024,a.rotation[1]*tau/1024+trackangle,a.rotation[2]*tau/1024);
         auto shape=shapes[a.shape_id-1];uint32_t origin=shape.origin_packed;
         const SceneObjectInstance *instance=nullptr;for(uint32_t ii=0;ii<instances.n;ii++)if(instances[ii].actor==ai&&((instances[ii].flags&8)!=0)==pre_objects&&(instances[ii].flags&1)){instance=&instances[ii];break;}
-        pos=add(pos,rot({s8(origin)*sx,s16(origin>>8)*sy,s8(origin>>24)*sz}));Vec cache[64]{};bool known[64]{};
+        // 23EF0 per-vertex native projection (native_object): vertex positions,
+        // NCLIP side and host admission follow the original integers.
+        NativeObject nob;const bool nat=native_object(a,shape,layers,tracks,trig,f.camera,nob);
+        if(!nat){pos=add(pos,rot({s8(origin)*sx,s16(origin>>8)*sy,s8(origin>>24)*sz}));f.object_continuous++;}
+        Vec cache[64]{};bool known[64]{};NativeVertex ncache[64]{};
         for(uint32_t bi=0;bi<blocks.n;bi++){
             auto b=blocks[bi];if(b.shape!=a.shape_id)continue;
             const SceneObjectBlock *next=nullptr;
             if(a.render_mode==3&&a.next_frame)for(uint32_t ni=0;ni<blocks.n;ni++)if(blocks[ni].shape==a.next_frame&&blocks[ni].index==b.index){next=&blocks[ni];break;}
             for(uint32_t pi=0;pi<b.point_count&&pi<64;pi++){
-                uint32_t v=object_points[b.first_point+pi];Vec p{s16(v>>8),s8(v>>24),s8(v)};
-                if(instance){for(uint32_t mi=0;mi<instance->point_count;mi++){auto mp=morph[instance->first_point+mi];if(mp.block==b.index&&mp.index==pi){p={float(mp.xyz[0]),float(mp.xyz[1]),float(mp.xyz[2])};break;}}}
-                else if(next&&next->point_count==b.point_count){uint32_t nv=object_points[next->first_point+pi];float t=std::min(a.animation_fraction,256u)/256.f;
-                    p={p.x+(s16(nv>>8)-p.x)*t,p.y+(s8(nv>>24)-p.y)*t,p.z+(s8(nv)-p.z)*t};}
-                cache[pi]=add(pos,rot({p.x*sx,p.y*sy,p.z*sz}));known[pi]=true;
+                uint32_t v=object_points[b.first_point+pi];int16_t ip[3]={int16_t(v>>8),int16_t(int8_t(v>>24)),int16_t(int8_t(v))};
+                if(instance){for(uint32_t mi=0;mi<instance->point_count;mi++){auto mp=morph[instance->first_point+mi];if(mp.block==b.index&&mp.index==pi){for(int k=0;k<3;k++)ip[k]=int16_t(mp.xyz[k]);break;}}}
+                else if(next&&next->point_count==b.point_count&&a.animation_fraction){
+                    // 24420 integer interpolation (as extraction's SCENE_MORPH_POINTS).
+                    uint32_t nv=object_points[next->first_point+pi],t=a.animation_fraction;
+                    auto lerp=[t](int32_t x0,int32_t x1){return int32_t(uint32_t(x0)+uint32_t(int32_t(uint32_t(x1-x0)*t)>>8));};
+                    int32_t x=lerp(int16_t(v>>8),int16_t(nv>>8)),y=lerp(int8_t(v>>24),int8_t(nv>>24)),z=lerp(int8_t(v),int8_t(nv));
+                    int32_t packed=int32_t(uint32_t(x)+(uint32_t(y)<<16));ip[0]=int16_t(packed);ip[1]=int16_t(packed>>16);ip[2]=int16_t(z);
+                }
+                if(nat){ncache[pi]=native_vertex(nob,f.camera,ip[0],ip[1],ip[2]);cache[pi]=eng3_world(f.camera,ncache[pi].mac);}
+                else cache[pi]=add(pos,rot({ip[0]*sx,ip[1]*sy,ip[2]*sz}));
+                known[pi]=true;
             }
             for(uint32_t fi=0;fi<b.face_count;fi++){
                 auto face=object_faces[b.first_face+fi];Vec q[4];bool valid=true;for(int k=0;k<4;k++){unsigned idx=face.vertex[k];if(idx>=64||!known[idx]){valid=false;break;}q[k]=cache[idx];}if(!valid)continue;
@@ -915,7 +978,27 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     // O13: unknown script-owned hiding is never widened.
                     if(!fx.n||!(fx[0].flags&4)||!(fx[0].flags&2))continue;
                 }
-                if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
+                if(nat){
+                    // 23EF0: w&8&&w&1 bypasses NCLIP; otherwise MAC0(v0,v1,v3)>0 rejects
+                    // unless w&0x40 and MAC0(v1,v2,v3)<=0, which emits the whole quad.
+                    // q[] holds the packet strip v0,v1,v3,v2.
+                    const NativeVertex *n[4];for(int k=0;k<4;k++)n[k]=&ncache[face.vertex[k]];
+                    int reject=0;
+                    if(!((flags&8)&&(flags&1))&&native_nclip(*n[0],*n[1],*n[2])>0&&(!(flags&0x40)||native_nclip(*n[1],*n[3],*n[2])>0))reject=1;
+                    // Host AC60 -> D420/E680 admission on the packet's WORD SXY.
+                    int x0=n[0]->sx,x1=x0,y0=n[0]->sy,y1=y0;for(int k=1;k<4;k++){x0=std::min<int>(x0,n[k]->sx);x1=std::max<int>(x1,n[k]->sx);y0=std::min<int>(y0,n[k]->sy);y1=std::max<int>(y1,n[k]->sy);}
+                    if(!reject&&(x1-x0>=0x800||y1-y0>=0x800))reject=2;
+                    // A corner at or behind the eye (MAC Z clamped to 1) has WORD-wrapped
+                    // SXY; the host can still draw such a face from garbage corners.
+                    // Its GPU geometry would cross the eye plane, so it is not reproduced.
+                    if(!reject&&(n[0]->clamped||n[1]->clamped||n[2]->clamped||n[3]->clamped))reject=3;
+                    if(reject){(reject==1?f.object_nclip:reject==2?f.host_oversize:f.object_clamped)++;
+                        // Diagnostic (coverage) record of a rejected native face: TERRAIN_REJECTED, code in continuous_front.
+                        static const bool rejects=getenv("HERCULES_E3OBJ_REJECTS")!=nullptr;
+                        if(rejects){TerrainFace t{};t.first=UINT32_MAX;t.row=-1;t.column=int(ai);t.layer=uint8_t(b.index);t.face=uint8_t(fi);t.flags=TERRAIN_NATIVE|TERRAIN_REJECTED;t.continuous_front=uint8_t(reject);
+                            for(int k=0;k<4;k++){t.nx[k]=n[k]->sx;t.ny[k]=n[k]->sy;}f.terrain_faces.push_back(t);}
+                        continue;}
+                }else if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
                 // 23EF0: CLUT row clamp(w_10>>5,1,29) from the actor's native depth
                 // (+0x10, SceneActorRenderInfo), and one per-object packet word c
                 // from 23B00 (code 0x2E when flags_054&4). See eng3_shade.hpp.
@@ -924,7 +1007,9 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                 if(a.render_flags&4){mat.flags|=1;shade=eng3_shade::object_red(a,ri,fx.n?&fx[0]:nullptr);}else mat.flags&=~1u;
                 quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
                 eng3_terrain_record(f,q,-1,int(ai),int(b.index),fi,(mat.flags&1)?TERRAIN_SEMI:0);
-                float sidedness=(flags&8)&&(flags&1)?0.f:2.f;
+                if(nat){auto &t=f.terrain_faces.back();for(int k=0;k<4;k++){t.nx[k]=ncache[face.vertex[k]].sx;t.ny[k]=ncache[face.vertex[k]].sy;}t.flags|=TERRAIN_NATIVE;}
+                // Native faces were already side-tested by the original's NCLIP: no GPU culling.
+                float sidedness=nat||((flags&8)&&(flags&1))?0.f:2.f;
                 for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=sidedness;
             }
         }

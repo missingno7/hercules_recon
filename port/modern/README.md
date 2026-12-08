@@ -217,8 +217,35 @@ own 0x46 cell (b_02 == 0x46, use count 0); otherwise they stay unresolved.
 By design: textures are perspective-correct, so near faces that the host
 interpolates affinely over a huge screen area (L2 near plank/column, L10 near
 rock slab) show different texel detail. Terrain and object vertices stay
-continuous (terrain +0.6..1.4 px vs native); near object vertices are not
-natively projected (open: L10 near slab, L8 rolling-log stripe phase).
+continuous (terrain +0.6..1.4 px vs native); object vertices are native since
+lane e3obj (below).
+
+ENG3 object faces (lane e3obj) follow 23D90 -> 23EF0 per vertex with the
+original integers (`native_object`/`native_vertex`). 24F50 builds the object
+matrix with host BB00 from (rx<<2, (ry<<2)+r, rz<<2), r = 24BB0's -(cell
+angle08 + yaw), and BC30 by w_03a<<5 (per axis with flags_054&0x80; that branch
+skips BC30 when (x|y|z)==0x100, so the matrix stays x1). The translation is
+the 24B00 anchor MAC plus 193E0's unrotated camera-space origin offset
+(o*w)>>7. Each vertex is host B6F0/B920: MAC = WORD((M*V>>12)+T), MAC Z<1
+clamps to 1, SXY = WORD((((H<<16)/Z)*MAC>>16)+OF). Face selection is
+23EF0's: w&8&&w&1 bypasses NCLIP; otherwise host B4B0 MAC0(v0,v1,v3)>0
+rejects unless w&0x40 and MAC0(v1,v2,v3)<=0, which emits the whole quad; then
+the host refuses a WORD-SXY span >= 0x800. Accepted faces draw with no GPU
+culling at the native MAC points (mapped back through the camera inverse), so
+the GPU projects them within rounding of the integer SXY. There is no near
+rejection or subdivision in 23EF0: per-object gates are 23D90's w_10 range
+and 19570 radius test; the OT bucket is per face ((v0.z+v2.z)>>3, or the
+4-corner sum>>4 with flags_054&0x40) and the CLUT row per object. A face
+with a clamped corner has wrapped SXY; the host may draw it from garbage
+corners, modern does not (counted as object_clamped). Extraction no longer
+applies 24420's packed X/Y carry to 24280 points (mode 0, or fraction 0): a
+negative X had lowered Y by one unit. Measured with `HERCULES_E3OBJ_REJECTS`
+packet dumps, every accepted on-screen native face equals a classic packet's
+WORD XY (3,612 faces, L2/L8/L10), and no NCLIP-rejected face appears there.
+By design: textures stay perspective-correct, so a face with a corner a few
+units in front of the eye (L10 near slab, MAC Z 5..12) shows a different texel
+spread than the host's affine 4-gon edge walk; the selected faces, UVs, CLUT
+and texture window are the original's.
 
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays

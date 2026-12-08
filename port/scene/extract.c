@@ -332,8 +332,10 @@ static void object_instances(const Array *actors,const SceneAssets *assets,Array
                 x=morph_component((int16_t)(va>>8),(int16_t)(vb>>8),(in.flags&2)?in.fraction:0);
                 y=morph_component((int8_t)(va>>24),(int8_t)(vb>>24),(in.flags&2)?in.fraction:0);
                 z=morph_component((int8_t)va,(int8_t)vb,(in.flags&2)?in.fraction:0);
-                /* 24420 packs X+Y<<16 before WORD extraction; retain carry. */
-                packed=(int32_t)((uint32_t)x+((uint32_t)y<<16));
+                /* 24420 packs X+Y<<16 before WORD extraction; retain carry. 24280
+                 * (mode 0, or 24420 with fraction 0) reads WORDs of v>>8: no carry
+                 * (lane e3obj: host GTE trace, L10 t311 V=(-28,-28,0) not -29). */
+                packed=(in.flags&2)?(int32_t)((uint32_t)x+((uint32_t)y<<16)):(int32_t)(((uint32_t)x&0xffffu)|((uint32_t)y<<16));
                 p.block=b->index;p.index=k;p.xyz[0]=(int16_t)packed;p.xyz[1]=(int16_t)(packed>>16);p.xyz[2]=(int16_t)z;push(morph,&p,1);
             }
         }
