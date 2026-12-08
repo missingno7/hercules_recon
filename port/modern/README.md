@@ -109,6 +109,40 @@ simulation pose write. Sources: `src/title/u02b70.c`, `src/eng3/render_unit_22f0
 factoring/receiver policies are ENG3-specific. ENG1 retains camera XYZ and uses
 native OT keys for actor/terrain composition, with no receiver correction.
 
+ENG1 terrain face selection (lane face1). 2DF20 keeps a face when host B4B0's
+NCLIP over the cached integer SXY of vertices 0,1,2 is >=0 (winding 0) or <=0
+(winding 1); zero-area faces are drawn. `eng1_terrain.hpp` recomputes those SXY
+from scene data through the producers' integer route (2E3B0/2E600/2E6C0/2ED10,
+2E7A0/2EA50/2F340, 2EF60/2F120 into B740/B920). In every measured run each
+classic terrain packet had a modern face with identical integer corners. When a
+face's native corners meet the original 320x240 view, modern applies that native
+decision and draws both GPU triangles from continuous geometry. Outside the view
+(16:9 margins, widened rows/columns), continuous GPU sidedness remains: the
+original never drew those faces. The native SXY do not position geometry. The
+continuous surface sits on average +0.9/+0.6 px (x/y) from the native corners,
+at most 3.1 px for near cylinders such as level 7 cell 10,6,1. Those offsets
+come from the native floors (Q12 products, the even-floored translation and the
+projection), so they are precision, not extraction error. Anchoring vertices to
+the native integers would reintroduce per-vertex wobble and cracks between cells.
+
+Paint order versus depth (lane face1). Modern keeps a depth buffer for opaque
+terrain and objects. Translucent and sprite draws are still ordered by OT
+bucket against the opaque bucket mask. Painter differences from the original's
+coarse OT are treated as artefacts and left depth-correct. Three cases are
+measured:
+- level 9 pillar bases (2DF20 buckets from the cell origin and the authored
+  per-face displacement) drawn over the nearer cloud cell;
+- the level 6 boulder (mode 0, real Z) against the Hydra jaw;
+- the interpenetrating Training pedestal slab and drum (mode 0, 31540
+  two- or four-vertex average Z).
+One forced order is reproduced. 32A30 (mode 4) stores ordering Z 0xC00 for every
+point, where 32AA0 (mode 7) stores the actual Z; nothing else differs between
+them. In the measured level 6 run, the only mode-4 object is the arena floor disc (frame 3), not the
+boulder. Modern depth-tests such faces with depth scaled by `0xC00/originZ`
+(vertex sample_u, shader camera-space path). The shape and XY stay unchanged.
+The floor therefore sorts as if it were at 0xC00, as in the original, and objects
+resting on it are not clipped by it.
+
 The colour target remains an integer palette index at native resolution. Source
 index zero discards before depth writes; CLUT/shade lookup then precedes the
 selected destination-indexed blend. Each blended draw samples a completed copy

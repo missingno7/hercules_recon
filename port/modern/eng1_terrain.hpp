@@ -165,6 +165,83 @@ inline bool face_red(const SceneEng1Cell &c,uint32_t packed,uint32_t corners,
     red=uint8_t(colors[index]);return true;
 }
 
+/* Native integer screen XY of terrain points (lane face1). 2DF20 decides a
+ * face's side from these points alone: 2E0F1..2E177 (GT4) and 2E27B..2E2F1
+ * (FT4) pass the 70F30+0x40 cache SXY of vertices 0,1,2 to host B6B0, B4B0
+ * forms MAC0 (x0*y1+x1*y2+x2*y0-x0*y2-x1*y0-x2*y1, low32), B4A0 reads it;
+ * winding 0 skips MAC0<0, winding 1 skips MAC0>0, and MAC0==0 is drawn.
+ * Points enter that cache through host B920 (B740 MAC, Z clamp >=1, then
+ * (focal<<16)/Z, (h*MAC>>16)+offset, WORD) from these producers:
+ *  straight 2E3B0 (BB00(pitch,turn[-1],0), BC30 x8192; t=((dx*T-dz*T')>>17&~1,
+ *    0,2*(dz/dx..>>18 + 3C)); untilted: B840 installs the origin MAC as the
+ *    translation and 2E600/2ED10 project raw points; tilted: 2E6C0/2ED10 add
+ *    (row,column,height) to the point and keep t;
+ *  cylinder 2E7A0 (BB00(pitch,0,0) x8192, cached t0/t2 of the installer's
+ *    reference, t1 refreshed from this column) with 2EA50/2F340 points
+ *    (WORD angle, radius, T(angle)*r>>12 and T(angle-400h)*r>>12);
+ *  selector1 2EF60/2F120 (cached basis, Y=2*(y+32*(col-cachedCol))+32; at
+ *    pitch0 the cached column cancels in MAC Y, so col is used here).
+ * Every host step is a FUNCTION_MATCH_RELOCATED source (src/pc/host_gte_0b2f0.c).
+ * The caller applies the same cache/basis admission as the continuous route. */
+struct NativeGte {int32_t r[9];int32_t t[3];};
+inline void native_rotation(const int16_t *trig,int32_t vx,int32_t vy,int32_t vz,int32_t m[9]){
+    auto T=[&](int32_t a){return int32_t(trig[uint32_t(a)&4095]);};
+    const int32_t s0=T(vx),c0=T(vx-0x400),s1=T(vy),c1=T(vy-0x400),s2=T(vz),c2=T(vz-0x400);
+    m[2]=int16_t(mul32(c1,s0)>>12);m[5]=int16_t(-c0);m[8]=int16_t(mul32(s1,s0)>>12);
+    const int32_t t1=int16_t(mul32(c1,c0)>>12),t2=int16_t(mul32(c0,s1)>>12);
+    m[0]=int16_t(add32(mul32(c2,t1),mul32(s2,s1))>>12);m[1]=int16_t(sub32(mul32(s2,t1),mul32(c2,s1))>>12);
+    m[3]=int16_t(mul32(c2,s0)>>12);m[4]=int16_t(mul32(s2,s0)>>12);
+    m[6]=int16_t(sub32(mul32(c2,t2),mul32(c1,s2))>>12);m[7]=int16_t(add32(mul32(s2,t2),mul32(c2,c1))>>12);
+    for(int i=0;i<9;i++)m[i]=int16_t(mul32(m[i],8192)>>12); // BC30, ENG1 5CEB0 = (8192,8192,8192)
+}
+/* B740 then B920's projection; v are the SVECTOR WORDs B6F0 loads. */
+inline void native_rtps(const NativeGte &g,const SceneEng1State &s,int32_t v0,int32_t v1,int32_t v2,int32_t mac[3],int16_t &sx,int16_t &sy){
+    v0=int16_t(v0);v1=int16_t(v1);v2=int16_t(v2);
+    for(int i=0;i<3;i++)mac[i]=int16_t(add32(add32(add32(mul32(g.r[3*i],v0),mul32(g.r[3*i+1],v1)),mul32(g.r[3*i+2],v2))>>12,g.t[i]));
+    if(mac[2]<1)mac[2]=1;
+    const int32_t h=int32_t(uint32_t(s.focal)<<16)/mac[2];
+    sx=int16_t(add32(mul32(h,mac[0])>>16,s.center_x));sy=int16_t(add32(mul32(h,mac[1])>>16,s.center_y));
+}
+inline int32_t native_nclip(const int16_t x[3],const int16_t y[3]){
+    return sub32(sub32(sub32(add32(add32(mul32(x[0],y[1]),mul32(x[1],y[2])),mul32(x[2],y[0])),mul32(x[0],y[2])),mul32(x[1],y[0])),mul32(x[2],y[1]));
+}
+/* Fills sx/sy for count packed points. selector1/curved need the proved basis. */
+inline void native_points(const SceneEng1State &s,const SceneEng1Cell &c,bool curved,bool selector1,
+                          int32_t reference_x,int32_t reference_z,const uint32_t *packed,uint32_t count,
+                          const int16_t *trig,int16_t *sx,int16_t *sy){
+    auto T=[&](int32_t a){return int32_t(trig[uint32_t(a)&4095]);};
+    const int32_t theta=s.transform[4],pitch=s.transform[3],base=sub32(s.camera_z_base,s.camera_z);
+    const bool winding=(c.packed&1)!=0;const int32_t height=sub32(c.height,s.camera_z_base),anchor=int32_t(c.row_variant&16383);
+    NativeGte g{};int32_t mac[3];
+    if(!curved){
+        const int32_t dx=sub32(c.section_x,s.transform[0])>>6,dz=sub32(c.section_z,s.transform[2])>>6;
+        g.t[0]=(sub32(mul32(dx,T(theta)),mul32(dz,T(theta-0x400)))>>17)&~1;
+        g.t[2]=mul32(add32(base,add32(mul32(dz,T(theta)),mul32(dx,T(theta-0x400)))>>18),2);
+        const int32_t turn=-int32_t((c.angles&4095)+uint32_t(theta));const bool tilted=(turn|pitch)!=0;
+        native_rotation(trig,pitch,tilted?turn-1:turn,0,g.r);
+        const int32_t row=mul32(sub32(c.row,anchor),64),column=sub32(mul32(c.column,64),s.transform[1]);
+        int32_t off[3]={0,0,0};
+        if(!tilted){int16_t ox,oy;native_rtps(g,s,row,column,height,mac,ox,oy);for(int i=0;i<3;i++)g.t[i]=mac[i];} // B840
+        else{off[0]=row;off[1]=column;off[2]=height;}
+        for(uint32_t i=0;i<count;i++){const uint32_t w=packed[i];
+            const int32_t x=winding?int32_t(int8_t(w)):64-int32_t(int8_t(w));
+            native_rtps(g,s,add32(x,off[0]),add32(int32_t(w)>>8,off[1]),add32(int32_t(w)>>24,off[2]),mac,sx[i],sy[i]);}
+        return;
+    }
+    const bool first=(c.row_variant>>14)==1;
+    const int32_t orbit=add32(int32_t((c.angles>>12)&4095),theta),key=orbit|0x4000;
+    const int32_t dx=sub32(reference_x,s.transform[0])>>6,dz=sub32(reference_z,s.transform[2])>>6;
+    int32_t e=sub32(mul32(dx,T(theta)),mul32(dz,T(theta-0x400)))>>6,a=add32(mul32(dx,T(theta-0x400)),mul32(dz,T(theta)))>>6;
+    e=add32(e,mul32(T(first?orbit+0x400:orbit-0x400),652));a=add32(a,mul32(T(first?orbit:orbit-0x800),652));
+    g.t[0]=(e>>11)&~1;g.t[1]=mul32(sub32(mul32(c.column,64),s.transform[1]),2);g.t[2]=mul32(add32(base,a>>12),2);
+    native_rotation(trig,pitch,0,0,g.r);
+    for(uint32_t i=0;i<count;i++){const uint32_t w=packed[i];const int32_t x=int8_t(w),z=int32_t(w)>>24;int32_t angle,radius,y=int32_t(w)>>8;
+        if(selector1){angle=int16_t(sub32(mul32(64-x,2),sub32(mul32(sub32(sub32(anchor,c.row),16),64),key)));radius=int16_t(sub32(z,sub32(0x28c,height)));y=add32(mul32(y,2),32);}
+        else if(first){const int32_t k=sub32(mul32(sub32(sub32(anchor,c.row),16),64),key);angle=int16_t(sub32(winding?x:64-x,k));radius=int16_t(sub32(z,sub32(0x28c,height)));}
+        else{const int32_t k=sub32(mul32(add32(sub32(c.row,anchor),0x11),64),key);angle=int16_t(sub32(winding?64-x:x,k));radius=int16_t(sub32(sub32(-0x28c,height),z));}
+        native_rtps(g,s,mul32(T(angle),radius)>>12,y,mul32(T(angle-0x400),radius)>>12,mac,sx[i],sy[i]);}
+}
+
 /* Relative EMISSION order of canonical mode0 terrain survivors (2DA90).
  * Prepend consumption uses DESCENDING rank, including face ordinal after it.
  * This establishes ordering, never that a retained/widened cell was actually

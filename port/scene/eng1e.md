@@ -156,6 +156,19 @@ projection stops (2E3B0/2E7A0 origin SX/SY tests) are screen bounds and are not
 replayed; modern also draws mode0 columns past them up to authored stops, which
 measured only outside the 4:3 view. See `work/terr1/README.md` in the lane.
 
+Lane face1: native face selection. The 2DF20 sidedness test is
+2E0F1..2E177 (GT4) and 2E27B..2E2F1 (FT4). It passes the 70F30+0x40 cache SXY of
+v0/v1/v2 through host B6B0/B4B0/B4A0, skips MAC0<0 for winding 0 and MAC0>0
+for winding 1, and draws MAC0==0. The cache SXY come from B920 (B740 MAC
+narrowed to WORD, Z clamped to >=1, `(focal<<16)/Z`, `(h*MAC>>16)+offset`). All
+host steps are FUNCTION_MATCH_RELOCATED; the ENG1 producers are original
+instructions read from ENG1.DLL. Modern recomputes the SXY from section data
+(`port/modern/eng1_terrain.hpp`). On the attacks tape (1342-1500 ticks each for
+Training and P3/5/6/7/9/11), every classic terrain packet, in or out of view,
+matched a modern face's integer corners exactly. Inside the view, modern now
+draws exactly the classic set. Level 6's mode-4 object is the floor; see
+port/modern/README.md for the ordering policy.
+
 Lane inv2: catalog directory slots. An unresolved entry's placeholder shape
 was never stored: `object_require` refuses every push while `object_bad` is
 set, and it was still set. Each unresolved entry therefore shifted every later

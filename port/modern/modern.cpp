@@ -50,7 +50,9 @@ O VSMain(I v){O o;if(v.mat.z<.5){float3 d=v.p-camera.xyz;
  float a=rotation.w/(rotation.w-rotation.z);
  o.p=float4(2*projection.z*viewport.y/(240*viewport.x)*q.x+2*(projection.x-160)*viewport.y/(240*viewport.x)*q.z,
  (1-2*projection.y/240)*q.z-2*projection.z/240*q.y,a*q.z-a*rotation.z,q.z);
- if(projection.w>1.5){if(viewport.z>.5)o.p.z=(2048-v.color.z)*q.z/2048;}
+ // Camera-space pads 0..2 may carry a depth scale in samples.x (ENG1 mode4
+ // fixed ordering Z, scene_mesh.cpp): depth as at view Z*scale, same XY.
+ if(projection.w>1.5){if(viewport.z>.5)o.p.z=(2048-v.color.z)*q.z/2048;else if(v.color.w<2.5&&v.samples.x>0)o.p.z=a*q.z-a*rotation.z/v.samples.x;}
  else o.p.z-=v.color.z*a*rotation.z/max(q.z,rotation.z);
  }else{float x=v.p.x*viewport.y/240;
  if(v.mat.z>1.5&&v.mat.z<2.5)x=viewport.x-(320-v.p.x)*viewport.y/240;
@@ -288,8 +290,9 @@ extern "C" bool modern_draw(void){try{
     static const char *faces=getenv("HERCULES_SCENE_TERRAIN_FACES");
     if(faces&&*faces){fputs(",\"faces\":[",out);int k=0;
      for(auto &t:tf){
-      fprintf(out,"%s[%d,%d,%u,%u,%u,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f]",k++?",":"",t.row,t.column,t.layer,t.face,
-       t.flags|(std::binary_search(refused.begin(),refused.end(),t.first)?128:0),0,t.x[0],t.y[0],t.x[1],t.y[1],t.x[2],t.y[2],t.x[3],t.y[3]);}
+      fprintf(out,"%s[%d,%d,%u,%u,%u,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%d,%d,%d,%d,%d,%d,%d]",k++?",":"",t.row,t.column,t.layer,t.face,
+       t.flags|(std::binary_search(refused.begin(),refused.end(),t.first)?128:0),t.continuous_front,t.x[0],t.y[0],t.x[1],t.y[1],t.x[2],t.y[2],t.x[3],t.y[3],
+       t.nx[0],t.ny[0],t.nx[1],t.ny[1],t.nx[2],t.ny[2],t.nx[3],t.ny[3],t.bucket);}
      fputs("]",out);}}
    // HERCULES_SCENE_PACKET_DUMP=T1,T2 (or all): accepted 2D/sprite batches
    // as 320x240-space vertices plus UV, pad and native sample set (seam1).
