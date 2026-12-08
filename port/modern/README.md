@@ -216,8 +216,9 @@ their draw keep the cell they drew when the frame reference still names their
 own 0x46 cell (b_02 == 0x46, use count 0); otherwise they stay unresolved.
 By design: textures are perspective-correct, so near faces that the host
 interpolates affinely over a huge screen area (L2 near plank/column, L10 near
-rock slab) show different texel detail; sprite/terrain/shadow placement keeps
-sub-pixel continuity only where the original has no integer rule.
+rock slab) show different texel detail. Terrain and object vertices stay
+continuous (terrain +0.6..1.4 px vs native); near object vertices are not
+natively projected (open: L10 near slab, L8 rolling-log stripe phase).
 
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays
