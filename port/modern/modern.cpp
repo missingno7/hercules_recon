@@ -307,7 +307,7 @@ extern "C" bool modern_draw(void){try{
         fprintf(out,",%.5f,%.5f,%.5f,%.5f,%.5f",x,y,v.u,v.v,z);}
        fputs("]",out);}}
      fputs("]",out);}}
-   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u,\"host_oversize\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty,cached_frame->host_oversize);fclose(out);}}}
+   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u,\"host_oversize\":%u,\"near_rejected_cells\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty,cached_frame->host_oversize,cached_frame->near_rejected_cells);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
  profile_composed=SDL_GetTicksNS();uint64_t frame_start=scene_time_now(),stage_start=frame_start;

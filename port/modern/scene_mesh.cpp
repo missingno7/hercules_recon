@@ -836,7 +836,9 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                         uint32_t attr=(packed>>11)&0x1fff;cell_flags=attr<attributes.n?uint16_t(attributes[attr]>>16):0;
                         int16_t y=int16_t(stream.lateral*32-((int8_t(packed>>24))&~1)*2-f.camera.view[1]),native=0;bool exact=true;
                         auto pivot=c.curve?tracks[l.first_track+c.pivot]:c;
-                        if(!eng3_shade::cell_depth(trig.p,f.camera,c,pivot,int(col),row,y,(cell_flags&8)!=0,native,exact))native=0;
+                        // 21A10 (curved GT4) returns -1 when its reference corner has
+                        // MAC Z < 0x20: 206F0 then emits no packet for the cell (lane e3geo).
+                        if(!eng3_shade::cell_depth(trig.p,f.camera,c,pivot,int(col),row,y,(cell_flags&8)!=0,native,exact)){f.near_rejected_cells++;continue;}
                         fog=eng3_shade::fog_row(native,fogs[0]);
                     }else{
                         Vec centre{};for(auto v:p)centre=add(centre,{v.x/mesh.point_count,v.y/mesh.point_count,v.z/mesh.point_count});
@@ -888,6 +890,8 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         if(ri&&(!(ri->status&2)||ri->native_depth<=0))continue;
         if(a.render_mode!=0&&a.render_mode!=3)continue;
         double trackangle;Vec pos=anchor(a,layers,tracks,trackangle);if(ai<object_poses.n&&(object_poses[ai].flags&1))pos={object_poses[ai].world[0],object_poses[ai].world[1],object_poses[ai].world[2]};
+        // 24B00 -> 24BB0: the object origin is the native integer anchor (native_anchor).
+        {int32_t nm[3];if(native_anchor(a,layers,tracks,section<int16_t>(assets,SCENE_SINE),f.camera,nm))pos=eng3_world(f.camera,nm);}
         float sx=a.scale[0]/256.f,sy=(a.render_flags&0x80?a.scale[1]:a.scale[0])/256.f,sz=(a.render_flags&0x80?a.scale[2]:a.scale[0])/256.f;
         auto rot=rotation(a.rotation[0]*tau/1024,a.rotation[1]*tau/1024+trackangle,a.rotation[2]*tau/1024);
         auto shape=shapes[a.shape_id-1];uint32_t origin=shape.origin_packed;
