@@ -3,6 +3,7 @@
  * Canonical range/status/camera state is never modified. */
 #include "scene_mesh.hpp"
 #include "eng1_terrain.hpp"
+#include "eng3_shade.hpp"
 #include "../../renderer_contract/hercules_quad_dispatch.h"
 #include <algorithm>
 #include <array>
@@ -668,6 +669,10 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     auto layers=section<SceneLayer>(assets,SCENE_LAYERS);auto tracks=section<SceneTrackCell>(assets,SCENE_TRACK_CELLS);
     auto streams=section<SceneLayerStream>(assets,SCENE_LAYER_STREAMS);auto lanes=section<SceneLane>(assets,SCENE_LANES);
     auto words=section<uint32_t>(assets,SCENE_LANE_WORDS);auto ranges=section<SceneRange>(tick,SCENE_RANGES);
+    // Native terrain colour inputs (eng3_shade.hpp): level fog row, sine, cell attributes/shades, colours.
+    auto fogs=section<SceneEng3Fog>(assets,SCENE_ENG3_FOG);auto trig=section<int16_t>(assets,SCENE_SINE);
+    auto attributes=section<uint32_t>(assets,SCENE_CELL_ATTRIBUTES);auto corner_shades=section<uint32_t>(assets,SCENE_CELL_SHADES);
+    auto colours=section<uint32_t>(tick,SCENE_COLORS);const bool native_fog=fogs.n&&trig.n==4096;
     /* Modern widening visits more columns on the SAME engine-eligible layers
      * and rows. No writes to 4078C, no disconnected layer admission. */
     for(uint32_t li=0;li<layers.n&&li<ranges.n;li++){
@@ -694,11 +699,29 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                             v={float(pc.x/4096.f+sign*cos(a)*1304+sin(ang)*rad),ybase+sy,float(pc.z/4096.f-sign*sin(a)*1304+cos(ang)*rad)};
                         }p.push_back(v);
                     }
-                    Vec centre{};for(auto v:p)centre=add(centre,{v.x/mesh.point_count,v.y/mesh.point_count,v.z/mesh.point_count});
-                    int fog=std::clamp((int(depth(f.camera,centre)/4)-64)>>5,1,29);
+                    int fog;uint16_t cell_flags=0;
+                    if(native_fog){
+                        // 206F0 row from the native per-cell reference depth (eng3_shade.hpp).
+                        uint32_t attr=(packed>>11)&0x1fff;cell_flags=attr<attributes.n?uint16_t(attributes[attr]>>16):0;
+                        int16_t y=int16_t(stream.lateral*32-((int8_t(packed>>24))&~1)*2-f.camera.view[1]),native=0;bool exact=true;
+                        auto pivot=c.curve?tracks[l.first_track+c.pivot]:c;
+                        if(!eng3_shade::cell_depth(trig.p,f.camera,c,pivot,int(col),row,y,(cell_flags&8)!=0,native,exact))native=0;
+                        fog=eng3_shade::fog_row(native,fogs[0]);
+                    }else{
+                        Vec centre{};for(auto v:p)centre=add(centre,{v.x/mesh.point_count,v.y/mesh.point_count,v.z/mesh.point_count});
+                        fog=std::clamp((int(depth(f.camera,centre)/4)-64)>>5,1,29);
+                    }
                     for(uint32_t fi=0;fi<mesh.face_count;fi++){
                         auto face=faces[mesh.first_face+fi];Vec q[4];for(int k=0;k<4;k++)q[k]=p.at(face.vertex[k]);
-                        auto mat=mats[face.material];quad(f,q,mat,fog,0,128,(mat.flags&1)?2:1);
+                        auto mat=mats[face.material];int shade=128;
+                        if(native_fog&&(mat.flags&1)&&colours.n){
+                            // E680 semitransparency: red of colour lane 0 selects the shade row.
+                            uint32_t colour;
+                            if(cell_flags&8){uint32_t at=((cell_flags>>6)&255u)+(cell_flags&7u)*64;colour=at<colours.n?colours[at]:0x80u;}
+                            else colour=eng3_shade::vertex_colour(colours.p,colours.n,cell_flags,(cell_flags>>4)<corner_shades.n?corner_shades[cell_flags>>4]:0x80808080u,mirror,points[mesh.first_point+face.vertex[0]]);
+                            shade=int(colour&255);
+                        }
+                        quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
                         for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=mirror?2.f:1.f;
                         if(mat.flags&1)f.batches.back().depth+=float(face.material_word>>24)*4;
                     }
@@ -754,7 +777,13 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     // O13: unknown script-owned hiding is never widened.
                     if(!fx.n||!(fx[0].flags&4)||!(fx[0].flags&2))continue;
                 }
-                int fog=std::clamp(int(depth(f.camera,pos)/128),1,29);quad(f,q,face.material,fog,0,128,(face.material.flags&1)?2:1);
+                // 23EF0: CLUT row clamp(w_10>>5,1,29) from the actor's native depth
+                // (+0x10, SceneActorRenderInfo), and one per-object packet word c
+                // from 23B00 (code 0x2E when flags_054&4). See eng3_shade.hpp.
+                int fog=ri&&ri->native_depth>0?std::clamp(ri->native_depth>>5,1,29):std::clamp(int(depth(f.camera,pos)/128),1,29);
+                auto mat=face.material;int shade=128;
+                if(a.render_flags&4){mat.flags|=1;shade=eng3_shade::object_red(a,ri,fx.n?&fx[0]:nullptr);}else mat.flags&=~1u;
+                quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
                 float sidedness=(flags&8)&&(flags&1)?0.f:2.f;
                 for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=sidedness;
             }
@@ -812,7 +841,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         Matrix rot=rotation(a.render_mode==5?a.rotation[0]*tau/1024:0,yaw+(a.render_mode==5?a.rotation[1]*tau/1024:0),a.render_mode==5?a.rotation[2]*tau/1024:0);
         bool screen=(a.render_flags&0x40000000)!=0;
         float ox=0,oy=0;for(uint32_t oi=0;oi<origins.n;oi++){auto o=origins[oi];if(o.owner_kind==(premove.n?1u:0u)&&o.owner==ai){ox=(a.render_flags&16)?-float(o.origin[0]):float(o.origin[0]);oy=float(o.origin[1]);break;}}
-        int shade=fx.n?fx[0].engine_colour&255:128;if(lighting)shade=std::clamp(int(shade*lighting->shade_scale/128),0,255);
+        int shade=eng3_shade::object_red(a,lighting,fx.n?&fx[0]:nullptr); // 23B00 (0x600 floor route: see eng3_shade.hpp)
         // TEMPORARY SNAPSHOT GAP: 1C720 initializes shared g_2CBE0[2]=320.
         // Router 9030 uses that distinct sprite focal value, not GTE H.
         // Replace this bridge when rX exposes the live sprite projection cell.

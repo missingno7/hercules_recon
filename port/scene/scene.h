@@ -35,7 +35,8 @@ enum SceneSectionKind {
     SCENE_ENG1_OBJECT_POSES, /* SceneEng1ObjectPose[], 31330/31470 processing order */
     SCENE_ENG1_OBJECT_STREAMS, /* uint8_t[], copied +5C handler streams (modes2/5/6) */
     SCENE_ENG1_OBJECT_ACTORS, /* SceneActor[], owner record copy per pose (same index) */
-    SCENE_ENG1_EFFECT_TRIANGLES /* SceneEng1EffectTriangle[], 027A0/02920 consumed FT3 */
+    SCENE_ENG1_EFFECT_TRIANGLES, /* SceneEng1EffectTriangle[], 027A0/02920 consumed FT3 */
+    SCENE_ENG3_FOG /* assets: SceneEng3Fog, level row clamp/shift read by ENG3 206F0 */
 };
 enum SceneCoverage {
     SCENE_HAS_STATIC = 1u, SCENE_HAS_CAMERA = 2u, SCENE_HAS_ACTORS = 4u,
@@ -110,6 +111,9 @@ typedef struct SceneMeshFace {
     uint32_t topology, material_word, material;
     uint8_t vertex[4];
 } SceneMeshFace;
+/* ENG3 206F0 terrain CLUT row = clamp((visit depth-0x40)>>shift,1,limit),
+ * from the current level's g_eng3_levels_39870 row (bytes 12/13). */
+typedef struct SceneEng3Fog { int32_t limit, shift; } SceneEng3Fog;
 typedef struct SceneMaterial {
     uint16_t uv[4], tpage, clut;
     uint32_t flags; /* bit0 semi, bit1 direct texel; ABR=(tpage>>5)&3 */

@@ -37,6 +37,7 @@ FORMATS[69]='I3iI';LABELS[69]='eng1_cell_visits'
 FORMATS[70]='4I4i4I';LABELS[70]='eng1_object_poses'
 FORMATS[71]='B';LABELS[71]='eng1_object_streams'
 FORMATS[72]=FORMATS[22];LABELS[72]='eng1_object_actors'
+FORMATS[74]='2i';LABELS[74]='eng3_fog'
 
 class Blob:
     def __init__(self,path=None,data=None):

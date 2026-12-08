@@ -138,6 +138,9 @@ Materials retain raw page/CLUT and
 UVs; ABR is `(tpage >> 5) & 3`, direct-colour and semi bits are explicit.
 Per-cell fog/shading inputs remain in the native attribute, shade, camera and
 colour sections rather than being inferred from screen XY.
+The assets blob adds `SCENE_ENG3_FOG` (74): the current level row's
+206F0 row clamp/shift (g_eng3_levels_39870 bytes 12/13), read in
+`eng3_access.c`; modern recomputes each cell's native depth from it.
 
 ## Identity and discontinuities
 

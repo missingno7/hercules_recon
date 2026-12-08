@@ -32,6 +32,8 @@ typedef struct SceneEngineView {
     ScenePaletteCache palette_cache;
     SceneSpriteProjection sprite_projection;
     uint32_t effect_flags;
+    /* g_eng3_levels_39870[level] bytes 12/13: 206F0 fog row clamp/shift. */
+    uint32_t fog_limit, fog_shift;
 } SceneEngineView;
 typedef struct SceneEngineAccess {
     uint32_t version, size, engine;

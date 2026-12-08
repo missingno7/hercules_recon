@@ -167,6 +167,7 @@ SceneAssets *scene_extract_assets(const SceneEngineView *v,uint32_t level,uint32
     section(&b,SCENE_CELL_ATTRIBUTES,m->cell_flags_7c,maxattr+1,4);
     for(i=0;i<=maxattr;i++){uint32_t shade=u16(m->cell_flags_7c+2*i+1)>>4;if(shade>maxshade)maxshade=shade;}
     section(&b,SCENE_CELL_SHADES,m->shades_78,maxshade+1,4);
+    {SceneEng3Fog fog;fog.limit=(int32_t)v->fog_limit;fog.shift=(int32_t)v->fog_shift;section(&b,SCENE_ENG3_FOG,&fog,1,sizeof(fog));}
     b.s->coverage=SCENE_HAS_STATIC|SCENE_HAS_OBJECT_BLOCKS;
     { /* Content ID excludes header/epoch; no process pointer appears in it. */
         const unsigned char *p=(const unsigned char *)b.s+sizeof(*b.s);uint64_t h=UINT64_C(14695981039346656037);

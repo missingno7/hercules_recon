@@ -63,7 +63,8 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->header=g_eng3_map_40790;v->header_owner=&g_eng3_map_40790;
     v->frame=g_eng3_frame_41448;v->frame_base=g_eng3_frame_4144c;v->primitive=g_eng3_prim_43164;
     v->focus=g_focus;v->scratch_actor=g_2dfa0;v->color=g_eng3_color_43168;
-    v->wrap_enabled=g_eng3_levels_39870[v->context[0]][3];v->clip_rects=&g_4d800[0][0];
+    v->wrap_enabled=g_eng3_levels_39870[v->context[0]][3];
+    v->fog_limit=g_eng3_levels_39870[v->context[0]][12];v->fog_shift=g_eng3_levels_39870[v->context[0]][13];v->clip_rects=&g_4d800[0][0];
     v->billboard_matrix=g_eng3_matrix_394b8;
     v->band_rects[0]=g_4d800[0];v->band_rects[1]=g_4d800[1];v->band_active=g_eng3_unknown_3fb8c;
     v->backdrop_kind=g_eng3_after_draw_4064c==eng3_16c40?1:g_eng3_after_draw_4064c==eng3_071a0?2:0;

@@ -174,6 +174,26 @@ Opaque D420/CC50 does not apply the red shade row. The LUT/palette sections reta
 the actual completed host writers (071A0/068C0), independently of VRAM validity;
 see renderer_contract/palette.md, pixels.md and shaded_edges.md.
 
+ENG3 terrain/object colour (lane e3shade, `eng3_shade.hpp`). The terrain CLUT
+row is 206F0's clamp((visit.depth-0x40)>>shift,1,limit), with shift/limit from
+the level row (`SCENE_ENG3_FOG`, g_eng3_levels_39870 bytes 12/13: L2/L8 5/29,
+L10 6/30). visit.depth is recomputed per cell with the original integer path:
+one reference point per cell (straight 20C50/20ED0: the cell origin; curved
+21390/21A10: the curve corner), BB00/BC30 Z row, WORD B740 with Z>=1, >>2.
+The old float centroid with fixed 5/29 doubled L10's rows and was off by one or
+more on 30-70% of measured L8 cells. Semitransparent terrain faces (E680) now use
+the red byte of colour lane 0 as their shade row, as the PC route does: GT4 cells
+take vertex v0's 20ED0/21A10 corner-shade interpolation into the colour table,
+FT4 (flags&8) cells colors[(u8)(flags>>6)+(flags&7)*64]. Opaque terrain still
+ignores colour (D420). Objects (23EF0) take the row from the actor's own native
+depth (+0x10)>>5 (1..29) and are semitransparent only when flags_054&4, with the
+23B00 colour word: engine colour 40630 scaled by w_04a when it is not 0x80
+(byte-wrapped). Sprites use the same scaling. Limits: 23B00's floor-lit route
+(flags_054&0x600) needs ambient 40634, an unowned diagnostic cell, so those
+actors keep the engine colour; 21A10 never writes the reference Y, which is
+unread only at zero pitch (all measured ticks); modern's GPU geometry has no
+pitch either. 21A10's own near rejection (MAC Z<0x20) is not replayed here.
+
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays
 onto a nearby static opaque ground triangle (within64 units, slope <=37 degrees).
