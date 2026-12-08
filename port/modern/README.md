@@ -154,6 +154,14 @@ world without depth; the Gauntlet's evidenced repeating strip can extend into
 their authored coverage and clips. HUD coordinates use a 320x240 virtual canvas;
 left/right groups anchor to the corresponding content edges in 16:9. The source
 panel's intra-group order and alternate texture bank are retained.
+SPRT-form HUD, backdrop items and kind-0 ENG1 grid runs copy one texel per
+canvas pixel from page+(V<<8)+U+column (CAB0/C8F0, pad 6). Unit FT4 fade
+items sample [u0,u1) (pad 3), and halved grid kinds use the generic top-left
+texel set (pad 5). Interpolating the inclusive last texel with nearest
+rounding was exact only at 1x and drew seams between abutting items at 3x
+(lane seam1). `HERCULES_SCENE_PACKET_DUMP=T1,T2` with
+`HERCULES_SCENE_COVERAGE` adds the consumed classic packets and the modern
+2D/sprite quads at those ticks to the coverage lines (diagnostic only).
 
 Finite regression/captures and remaining limitations are recorded in
 `work/campaign_r/rL2/live/handoff.md`. `--modern-capture DIR` saves actually

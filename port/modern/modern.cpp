@@ -291,6 +291,19 @@ extern "C" bool modern_draw(void){try{
       fprintf(out,"%s[%d,%d,%u,%u,%u,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f]",k++?",":"",t.row,t.column,t.layer,t.face,
        t.flags|(std::binary_search(refused.begin(),refused.end(),t.first)?128:0),0,t.x[0],t.y[0],t.x[1],t.y[1],t.x[2],t.y[2],t.x[3],t.y[3]);}
      fputs("]",out);}}
+   // HERCULES_SCENE_PACKET_DUMP=T1,T2 (or all): accepted 2D/sprite batches
+   // as 320x240-space vertices plus UV, pad and native sample set (seam1).
+   {static const char *dump=getenv("HERCULES_SCENE_PACKET_DUMP");bool on=dump&&*dump&&!strcmp(dump,"all");
+    for(const char *p=dump;p&&*p&&!on;){char *end=nullptr;unsigned long t=strtoul(p,&end,10);if(end==p)break;on=t==current->tick;if(*end!=',')break;p=end+1;}
+    if(on){fputs(",\"batch_dump\":[",out);int k=0;auto &fr=*cached_frame;
+     for(auto &b:fr.batches){if(b.family<modern::FAMILY_SPRITE_NOTICE)continue;
+      for(uint32_t q=0;q+6<=b.count;q+=6){auto &v0=fr.vertices[b.first+q];
+       fprintf(out,"%s[%u,%.0f,%.0f,%.0f,%.0f,%.0f,%d,%d,%d,%d,%.0f",k++?",":"",b.family,v0.pad,v0.page,v0.sample_u,v0.sample_v,v0.semi,b.clip[0],b.clip[1],b.clip[2],b.clip[3],v0.mode);fprintf(out,",%llu",(unsigned long long)b.native_sequence);
+       for(int i=0;i<6;i++){auto &v=fr.vertices[b.first+q+i];float x=v.p.x,y=v.p.y;
+        if(v.mode<.5f&&v.p.z>0){x=fr.camera.center_x+fr.camera.focal*v.p.x/v.p.z;y=fr.camera.center_y+fr.camera.focal*v.p.y/v.p.z;}
+        fprintf(out,",%.5f,%.5f,%.5f,%.5f,%.5f",x,y,v.u,v.v,v.p.z);}
+       fputs("]",out);}}
+     fputs("]",out);}}
    fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;

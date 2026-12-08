@@ -23,6 +23,19 @@ static const char *const owner_names[SCENE_COVERAGE_OWNERS]={
 enum { TERRAIN_CAP=16384 };
 static uintptr_t terrain_packets[TERRAIN_CAP];static uint32_t terrain_count,terrain_overflow,terrain_passes,terrain_view[6];
 static int terrain_detail;static uint32_t terrain_face_count;static int32_t terrain_face_rows[4096][12];
+/* HERCULES_SCENE_PACKET_DUMP=T1,T2,...: raw bytes of every consumed
+ * non-terrain packet in host order at those ENG ticks ("all": every tick),
+ * for seam measurement. Diagnostic only, never a draw input. */
+enum { PACKET_DUMP_CAP=2048, PACKET_DUMP_BYTES=52 };
+static int packet_detail;static uint32_t packet_dump_count;static const char *packet_ticks;
+static int packet_tick_selected(uint32_t tick)
+{
+    const char *p=packet_ticks;char *end;
+    if(!strcmp(p,"all"))return 1;
+    while(*p){unsigned long t=strtoul(p,&end,10);if(end==p)return 0;if(t==tick)return 1;p=*end==','?end+1:end;if(!*end)break;}
+    return 0;
+}
+static struct {uint8_t owner,length;uint8_t bytes[PACKET_DUMP_BYTES];} packet_dump[PACKET_DUMP_CAP];
 static const char *const class_names[4]={"poly","sprite","line_tile","state"};
 /* Unattributed flat-textured triangles (0x24..0x27): first packets' raw
  * colour/XY/UV/CLUT/tpage, for the 027A0 effect-list path (lane paths1). */
@@ -36,6 +49,7 @@ void scene_coverage_begin(void)
     memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));object_count=scope_count=0;
     terrain_count=terrain_overflow=terrain_passes=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;ft3_count=0;
     {const char *d=getenv("HERCULES_SCENE_TERRAIN_FACES");terrain_detail=d&&*d;}
+    {const char *d=getenv("HERCULES_SCENE_PACKET_DUMP");packet_detail=d&&*d;packet_ticks=d;packet_dump_count=0;}
 }
 void scene_coverage_terrain(const void *packet)
 {
@@ -80,6 +94,10 @@ void scene_coverage_packet(uint32_t owner,const void *packet)
         if(owner!=SCENE_COVERAGE_UNATTRIBUTED)terrain_view[4]++; /* claimed by another observer too */
         owner=SCENE_COVERAGE_TERRAIN;if(command>=0x20&&command<0x40)terrain_classify(packet,command);else terrain_view[5]++;
     }
+    if(packet_detail&&owner!=SCENE_COVERAGE_TERRAIN&&packet_dump_count<PACKET_DUMP_CAP){
+        uint8_t n=PACKET_DUMP_BYTES;while(n>8&&!scene_mapped(packet,n))n=(uint8_t)(n-4);
+        packet_dump[packet_dump_count].owner=(uint8_t)owner;packet_dump[packet_dump_count].length=n;
+        memcpy(packet_dump[packet_dump_count++].bytes,packet,n);}
     c=command>=0x20&&command<0x40?0:command>=0x64&&command<0x80?1:command>=0x40&&command<0x80?2:3;
     packets[owner][c]++;if(owner==SCENE_COVERAGE_UNATTRIBUTED)unattributed[command]++;
     if(owner==SCENE_COVERAGE_UNATTRIBUTED&&(command&0xfc)==0x24&&ft3_count<FT3_CAP&&scene_mapped(packet,32))memcpy(ft3_rows[ft3_count++],packet,32);
@@ -113,7 +131,11 @@ void scene_coverage_report(const SceneSnapshot *s,const SceneCoverageSprites *sp
     if(terrain_detail){fputs(",\"faces\":[",f);
         for(i=0;i<terrain_face_count;i++){const int32_t *r=terrain_face_rows[i];fprintf(f,"%s[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d]",i?",":"",r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11]);}
         fputs("]",f);}
-    fputs("},\"semi_packets\":{",f);comma=0;
+    if(packet_detail&&packet_tick_selected(s->tick)){fputs("},\"packet_dump\":[",f);
+        for(i=0;i<packet_dump_count;i++){fprintf(f,"%s[%u,\"",i?",":"",packet_dump[i].owner);
+            for(j=0;j<packet_dump[i].length;j++)fprintf(f,"%02x",packet_dump[i].bytes[j]);fputs("\"]",f);}
+        fputs("]",f);}else fputs("}",f);
+    fputs(",\"semi_packets\":{",f);comma=0;
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(semi[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],semi[i]);comma=1;}
     fputs("},\"unattributed_commands\":{",f);comma=0;
     for(i=0;i<256;i++)if(unattributed[i]){fprintf(f,"%s\"%02x\":%u",comma?",":"",i,unattributed[i]);comma=1;}

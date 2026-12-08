@@ -77,6 +77,26 @@ static void native_linear_rows(Frame &f,float x,float y,const SceneMaterial &m){
     float u=m.uv[0]&255,v=m.uv[0]>>8;
     for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &vertex=f.vertices[vi];vertex.u=u+vertex.p.x-x;vertex.v=v+vertex.p.y-y;vertex.pad=6;}
 }
+// 2D overlay rectangles copy one texel per native pixel. A SPRT item
+// (port/scene/observe.c sprite_item: uv[1]/uv[2] hold the LAST texel, U+w-1
+// and V+h-1) is rasterized by HERCULES.EXE CAB0 or C8F0, whose loops read
+// page+(V<<8)+U+column (renderer_contract/sprite_geometry.md), i.e. the
+// native_linear_rows address. An FT4 fade item (observe.c hud_fade_item:
+// endpoint UVs U+w, V+h) is a unit axis-aligned quad, sampled [u0,u1) x
+// [v0,v1) like the rect sprite route (pad 3). Interpolating the inclusive
+// last texel across w pixels with nearest rounding (pad 0) is exact only at
+// 1x: at 3x it moves texel edges by up to 2/3 pixel and narrows each item's
+// first/last texel, which shows as a seam where items abut (lane seam1).
+// Other spans keep the caller's path (returns false).
+static bool unit_overlay_texels(Frame &f,const SceneOverlayItem &o){
+    const auto &m=o.material;int w=o.xywh[2],h=o.xywh[3],u=m.uv[0]&255,v=m.uv[0]>>8;
+    auto at=[&](int du,int dv){return uint16_t(((u+du)&255)|(((v+dv)&255)<<8));};
+    if(m.uv[1]==at(w-1,0)&&m.uv[2]==at(0,h-1)&&m.uv[3]==at(w-1,h-1)){native_linear_rows(f,float(o.xywh[0]),float(o.xywh[1]),m);return true;}
+    if(m.uv[1]==at(w,0)&&m.uv[2]==at(0,h)&&m.uv[3]==at(w,h)){
+        for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &x=f.vertices[vi];x.u=u+x.p.x-o.xywh[0];x.v=v+x.p.y-o.xywh[1];x.pad=3;}
+        return true;}
+    return false;
+}
 struct Matrix {float a[3][3];Vec operator()(Vec v)const{return{a[0][0]*v.x+a[0][1]*v.y+a[0][2]*v.z,a[1][0]*v.x+a[1][1]*v.y+a[1][2]*v.z,a[2][0]*v.x+a[2][1]*v.y+a[2][2]*v.z};}};
 static Matrix rotation(double x,double y,double z){
     double s0=cos(x),c0=sin(x),s1=cos(y),c1=sin(y),s2=cos(z),c2=sin(z),t1=c1*c0,t2=c0*s1;
@@ -184,7 +204,12 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             }
         }
         std::stable_sort(tiles.begin(),tiles.end(),[](auto&a,auto&b){if(a.second!=b.second)return a.second<b.second;return a.first.order>b.first.order;});
-        for(auto pair:tiles){auto o=pair.first;float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]);Vec q[]={{x,y,0},{x+w,y,0},{x,y+16,0},{x+w,y+16,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);}
+        for(auto pair:tiles){auto o=pair.first;float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]);Vec q[]={{x,y,0},{x+w,y,0},{x,y+16,0},{x+w,y+16,0}};quad(f,q,o.material,clut(o.material.clut),3,o.color&255,0);
+            // Kind0 runs are SPRT copies (unit, 0CAB0 rows). Halved kinds are
+            // generic FT4s whose endpoint UVs are the last texel; D420 reads
+            // the top-left texel set (never that endpoint), as for generic
+            // sprite parts. Screen-space corners, unit depth.
+            if(!unit_overlay_texels(f,o)){Vec s2[4];for(int k=0;k<4;k++)s2[k]={q[k].x,q[k].y,1};native_sample_set(&f.vertices[f.vertices.size()-6],s2,o.material.uv,0,0,1);}}
         tag(FAMILY_BACKDROP_GRID);
     }
     auto strips=section<SceneOverlayItem>(tick,SCENE_ENG1_PARALLAX_ITEMS);
@@ -570,7 +595,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     // A nonpositive extent is RENDERER_SPRITE_NO_DRAW in the classic host too
     // (renderer_contract/hercules_sprite_geometry.c); counted, not drawn.
     for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0){f.hud_empty++;continue;}Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
-        quad(f,q,o.material,clut(o.material.clut),o.anchor==2?2:1,o.color&255,3);std::copy(o.clip,o.clip+4,f.batches.back().clip);}
+        quad(f,q,o.material,clut(o.material.clut),o.anchor==2?2:1,o.color&255,3);unit_overlay_texels(f,o);std::copy(o.clip,o.clip+4,f.batches.back().clip);}
     tag(FAMILY_HUD);
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2){if(a.native_bucket!=b.native_bucket)return a.native_bucket<b.native_bucket;return a.native_sequence>b.native_sequence;}return false;});
     return f;
@@ -801,8 +826,10 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             q[0].x=q[2].x=left;q[1].x=q[3].x=right;
             // Vertex UV floats retain wrap over multiple 256-byte pages.
             quad(f,q,o.material,clut(o.material.clut),mode,o.color&255,pass);
-            for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &v=f.vertices[vi];v.u=u+v.p.x;}
-        }else quad(f,q,o.material,clut(o.material.clut),mode,o.color&255,pass);
+            // Unit half-open U (pad 3), as unit_overlay_texels; the periodic
+            // strip wraps U within its row.
+            for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &v=f.vertices[vi];v.u=u+v.p.x;v.pad=3;}
+        }else{quad(f,q,o.material,clut(o.material.clut),mode,o.color&255,pass);unit_overlay_texels(f,o);}
         std::copy(o.clip,o.clip+4,f.batches.back().clip);
     }
     // Opaque Z replaces painter buckets. Ordered content keeps stable ties.
