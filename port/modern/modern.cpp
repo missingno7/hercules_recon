@@ -303,11 +303,11 @@ extern "C" bool modern_draw(void){try{
       for(uint32_t q=0;q+6<=b.count;q+=6){auto &v0=fr.vertices[b.first+q];
        fprintf(out,"%s[%u,%.0f,%.0f,%.0f,%.0f,%.0f,%d,%d,%d,%d,%.0f",k++?",":"",b.family,v0.pad,v0.page,v0.sample_u,v0.sample_v,v0.semi,b.clip[0],b.clip[1],b.clip[2],b.clip[3],v0.mode);fprintf(out,",%llu",(unsigned long long)b.native_sequence);
        for(int i=0;i<6;i++){auto &v=fr.vertices[b.first+q+i];float x=v.p.x,y=v.p.y;
-        if(v.mode<.5f&&v.p.z>0){x=fr.camera.center_x+fr.camera.focal*v.p.x/v.p.z;y=fr.camera.center_y+fr.camera.focal*v.p.y/v.p.z;}
-        fprintf(out,",%.5f,%.5f,%.5f,%.5f,%.5f",x,y,v.u,v.v,v.p.z);}
+        float z=v.p.z;if(v.mode<.5f){auto n=modern::native_screen(fr,v.p);if(n.z>0){x=n.x;y=n.y;}z=n.z;}
+        fprintf(out,",%.5f,%.5f,%.5f,%.5f,%.5f",x,y,v.u,v.v,z);}
        fputs("]",out);}}
      fputs("]",out);}}
-   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty);fclose(out);}}}
+   fprintf(out,"},\"object_unknown_faces\":%u,\"object_unknown_owners\":%u,\"object_cache_resyncs\":%u,\"object_gated_faces\":%u,\"hud_empty\":%u,\"host_oversize\":%u}\n",cached_frame->object_unknown_faces,cached_frame->object_unknown_owners,cached_frame->object_cache_resyncs,cached_frame->object_gated_faces,cached_frame->hud_empty,cached_frame->host_oversize);fclose(out);}}}
  }
  modern::Frame empty;auto &f=scene?*cached_frame:empty;if(!scene&&!have_fallback)return true;
  profile_composed=SDL_GetTicksNS();uint64_t frame_start=scene_time_now(),stage_start=frame_start;

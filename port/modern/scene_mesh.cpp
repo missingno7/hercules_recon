@@ -630,6 +630,35 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2){if(a.native_bucket!=b.native_bucket)return a.native_bucket<b.native_bucket;return a.native_sequence>b.native_sequence;}return false;});
     return f;
 }
+// ENG3 camera space of the GPU vertex shader (zero pitch): x right, y down, z forward.
+static Vec eng3_camera(const SceneCamera &c,Vec p){double a=c.view[4]*tau/4096,sn=sin(a),cs=cos(a);double dx=p.x-c.view[0]/4096.,dz=p.z-c.view[2]/4096.;
+    return{float(2*(cs*dx-sn*dz)),float(2*(p.y-c.view[1])),float(2*(sn*dx+cs*dz+c.height))};}
+// Host polygon admission (HERCULES.EXE AC60 -> D420/E680, src/pc/host_raster_0c2e0.c):
+// a polygon whose screen bounding box spans >= 0x800 in X or Y is not drawn.
+// Its corners come from host 0B920: MAC Z below 1 is clamped to 1, so a corner
+// at or behind the eye projects to |SX| ~ H*MACx (WORD-wrapped), i.e. outside
+// any 0x800 span except in degenerate cases. Modern applies the same rule to
+// native-space corners (zero-pitch factoring, centre/focal of the latched GTE):
+// a face with a corner at camera Z < 1, or a projected span >= 0x800, is
+// omitted exactly as the host omits it. Faces the host draws from wrapped
+// garbage corners are not reproduced (lane e3geo; see port/modern/README.md).
+static bool eng3_host_oversize(const SceneCamera &c,const Vec w[4]){
+    double x0=1e300,x1=-1e300,y0=1e300,y1=-1e300;
+    for(int i=0;i<4;i++){Vec q=eng3_camera(c,w[i]);if(!(q.z>=1))return true;
+        double x=c.center_x+double(c.focal)*q.x/q.z,y=c.center_y+double(c.focal)*q.y/q.z;
+        x0=std::min(x0,x);x1=std::max(x1,x);y0=std::min(y0,y);y1=std::max(y1,y);}
+    return x1-x0>=0x800||y1-y0>=0x800;
+}
+// Diagnostic only: native-space screen XY and camera Z of a frame vertex.
+Vec native_screen(const Frame &f,Vec p){Vec q=f.camera_space?p:eng3_camera(f.camera,p);float z=std::max(q.z,1e-3f);
+    return{float(f.camera.center_x+f.camera.focal*q.x/z),float(f.camera.center_y+f.camera.focal*q.y/z),q.z};}
+// Probe-only ENG3 terrain record (coverage diagnostics): projected corners.
+static void eng3_terrain_record(Frame &f,const Vec w[4],int row,int column,int layer,uint32_t face,uint8_t flags){
+    TerrainFace t{};t.first=uint32_t(f.vertices.size()-6);t.row=row;t.column=column;t.layer=uint8_t(layer);t.face=uint8_t(face);
+    for(int i=0;i<4;i++){Vec q=eng3_camera(f.camera,w[i]);if(q.z<4)flags|=TERRAIN_NEAR;float z=std::max(q.z,1e-3f);
+        t.x[i]=float(f.camera.center_x+f.camera.focal*q.x/z);t.y[i]=float(f.camera.center_y+f.camera.focal*q.y/z);}
+    t.flags=flags;f.terrain_faces.push_back(t);
+}
 static Vec anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,double &angle){
     auto l=layers[a.layer];float x=a.position[0]/65536.f,y=a.position[1]/65536.f,z=a.position[2]/65536.f;
     int row=std::clamp(int(floor(x/128)),0,int(l.track_count)-1);auto c=tracks[l.first_track+row];angle=-c.angle08*tau/4096;
@@ -638,6 +667,51 @@ static Vec anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCel
     if(c.curve==1){double rad=1304-z,ang=aa+(x-c.pivot*128)*tau/8192-tau/4;return{float(pc.x/4096.f+cos(aa)*1304+sin(ang)*rad),y,float(pc.z/4096.f-sin(aa)*1304+cos(ang)*rad)};}
     double rad=1304+z,ang=aa-(x-c.pivot*128)*tau/8192+tau/4;
     return{float(pc.x/4096.f-cos(aa)*1304+sin(ang)*rad),y,float(pc.z/4096.f+sin(aa)*1304+cos(ang)*rad)};
+}
+/* ENG3 24BB0 actor anchor with the original integer arithmetic (lane e3geo):
+ * BB00 matrix from (pitch,r,0) on the sine table data_014 (SCENE_SINE), BC30
+ * x2, translation floored to even camera units ((..>>18)<<1, (x>>12)<<1),
+ * position words narrowed by >>16, the curve angle advanced by the integer
+ * (dist/2) step and radius via (T*k)>>12, then B740 (WORD MAC, Z>=1). The
+ * native camera-space point is mapped back through eng3_camera's inverse, so
+ * the GPU reproduces the drawn anchor (24A80 -> w_0c/w_0e) instead of a
+ * continuous pose that differs by up to ~11 px at near depth. */
+static int32_t nmul(int32_t a,int32_t b){return int32_t(uint32_t(a)*uint32_t(b));}
+static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int32_t mac[3]){
+    if(T.n!=4096||a.layer>=layers.n)return false;
+    auto l=layers[a.layer];int col=int(int16_t(uint32_t(a.position[0])>>16))>>7;if(col<0)col=0;if(col>=int(l.track_count))return false;
+    auto c=tracks[l.first_track+col];const int32_t *v=cam.view;int yaw=v[4];
+    int32_t s=T[yaw&0xfff],cc=T[(yaw-0x400)&0xfff],t[3],ang[3]={v[3],0,0};int16_t p[3];
+    int16_t px=int16_t(uint32_t(a.position[0])>>16),pz=int16_t(uint32_t(a.position[2])>>16);
+    if(!c.curve){
+        int32_t dx=(c.x-v[0])>>6,dz=(c.z-v[2])>>6;
+        t[0]=(int32_t(uint32_t(nmul(dx,s))-uint32_t(nmul(dz,cc)))>>18)<<1;t[1]=0;
+        t[2]=((int32_t(uint32_t(nmul(dz,s))+uint32_t(nmul(dx,cc)))>>18)+cam.height)*2;
+        ang[1]=-(c.angle08+yaw);p[0]=pz;p[2]=int16_t(px-(c.pivot<<7));
+    }else{
+        if(c.pivot>=l.track_count)return false;
+        auto pc=tracks[l.first_track+c.pivot];int32_t an=-(c.angle0a+yaw),k;
+        int32_t dz=(pc.z-v[2])>>6,dx=(pc.x-v[0])>>6;
+        int32_t x=int32_t(uint32_t(nmul(dx,s))-uint32_t(nmul(dz,cc)))>>6,y=int32_t(uint32_t(nmul(dz,s))+uint32_t(nmul(dx,cc)))>>6;
+        if(c.curve==1){x+=T[an&0xfff]*0x518;k=an+0x400;}else{x+=T[(an-0x800)&0xfff]*0x518;k=an-0x400;}
+        t[0]=(x>>12)<<1;t[1]=0;y+=T[k&0xfff]*0x518;t[2]=((y>>12)+cam.height)<<1;
+        if(c.curve==1){k=0x518-pz;an+=(px-(c.pivot<<7))/2-0x400;}else{k=pz+0x518;an-=(px-(c.pivot<<7))/2-0x400;}
+        p[0]=int16_t((T[(an-0x400)&0xfff]*k)>>12);p[2]=int16_t((T[an&0xfff]*k)>>12);
+    }
+    p[1]=int16_t(int16_t(uint32_t(a.position[1])>>16)-v[1]);
+    int32_t s0=T[ang[0]&0xfff],c0=T[(ang[0]-0x400)&0xfff],s1=T[ang[1]&0xfff],c1=T[(ang[1]-0x400)&0xfff],s2=T[0],c2=T[0xc00];
+    int16_t m[3][3];m[0][2]=int16_t((c1*s0)>>12);m[1][2]=int16_t(-c0);m[2][2]=int16_t((s1*s0)>>12);int16_t t1=int16_t((c1*c0)>>12);
+    m[0][0]=int16_t((c2*t1+s2*s1)>>12);m[0][1]=int16_t((s2*t1-c2*s1)>>12);m[1][0]=int16_t((c2*s0)>>12);m[1][1]=int16_t((s2*s0)>>12);
+    int16_t t2=int16_t((c0*s1)>>12);m[2][0]=int16_t((c2*t2-c1*s2)>>12);m[2][1]=int16_t((s2*t2+c2*c1)>>12);
+    for(auto &row:m)for(auto &e:row)e=int16_t((int32_t(e)*0x2000)>>12);
+    for(int i=0;i<3;i++)mac[i]=int16_t(((int32_t(m[i][0])*p[0]+int32_t(m[i][1])*p[1]+int32_t(m[i][2])*p[2])>>12)+t[i]);
+    if(mac[2]<1)mac[2]=1;
+    return true;
+}
+// Inverse of eng3_camera for a native camera-space (MAC) point.
+static Vec eng3_world(const SceneCamera &c,const int32_t mac[3]){
+    double a=c.view[4]*tau/4096,sn=sin(a),cs=cos(a),X=mac[0]/2.,Z=mac[2]/2.-c.height;
+    return{float(c.view[0]/4096.+cs*X+sn*Z),float(c.view[1]+mac[1]/2.),float(c.view[2]/4096.-sn*X+cs*Z)};
 }
 struct Receiver {Vec p,e0,e1;};
 static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Receiver>&ground){
@@ -715,6 +789,8 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     auto effective=section<SceneEffectiveCamera>(tick,SCENE_EFFECTIVE_CAMERA);
     if(effective.n&&(effective[0].flags&3)==3){auto e=effective[0];std::copy(e.view,e.view+9,f.camera.view);f.camera.height=e.height;f.camera.active_layer=e.active_layer;f.camera.center_x=e.center_x;f.camera.center_y=e.center_y;f.camera.focal=e.focal;}
     auto fx=section<SceneEffects>(tick,SCENE_EFFECTS);if(fx.n&&(fx[0].flags&1))f.final_shade=fx[0].shade_level;
+    // Diagnostic coverage families only (never a draw decision).
+    size_t family_mark=0;auto tag=[&](uint8_t family){for(size_t i=family_mark;i<f.batches.size();i++)f.batches[i].family=family;family_mark=f.batches.size();};
     auto meshes=section<SceneMesh>(assets,SCENE_MESHES);auto points=section<uint32_t>(assets,SCENE_PACKED_POINTS);
     auto faces=section<SceneMeshFace>(assets,SCENE_FACES);auto mats=section<SceneMaterial>(assets,SCENE_MATERIALS);
     auto layers=section<SceneLayer>(assets,SCENE_LAYERS);auto tracks=section<SceneTrackCell>(assets,SCENE_TRACK_CELLS);
@@ -738,13 +814,17 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     if(!id||id>meshes.n)continue;auto mesh=meshes[id-1];if(!mesh.point_count)continue;
                     bool mirror=(packed>>24)&1;float ybase=stream.lateral*32-(((int8_t)(packed>>24))&~1)*2;std::vector<Vec> p;
                     for(uint32_t pi=0;pi<mesh.point_count;pi++){
-                        uint32_t value=points[mesh.first_point+pi];float sx=s8(value)*2,sy=s16(value>>8)*2,sz=(value>>24)*2;Vec v{};
+                        // Byte3 is SIGNED in every native projector: 20C50/20ED0
+                        // `sar 0x17` (straight distance), 21390/21A10 `sar 0x18`
+                        // (curve angular increment). Unsigned reads moved
+                        // byte3>=0x80 points 512 units / 1/8 turn away (lane e3geo).
+                        uint32_t value=points[mesh.first_point+pi];float sx=s8(value)*2,sy=s16(value>>8)*2,sz=s8(value>>24)*2;Vec v{};
                         if(!c.curve){double x=col*128.f-704+(mirror?sx:-sx),z=(row-c.pivot)*128+sz;
                             v={float(c.x/4096.f+cos(angle)*x+sin(angle)*z),ybase+sy,float(c.z/4096.f-sin(angle)*x+cos(angle)*z)};
                         }else{
                             auto pc=tracks[l.first_track+c.pivot];double a=-c.angle0a*tau/4096;
                             double base=(c.curve==1?row-c.pivot+16:c.pivot-row-16)*64+a*4096/tau;
-                            double ang=(base+(c.curve==1?int(value>>24):-int(value>>24)))*tau/4096;
+                            double ang=(base+(c.curve==1?int(int8_t(value>>24)):-int(int8_t(value>>24))))*tau/4096;
                             double rad=c.curve==1?(mirror?sx:-sx)-(2008-col*128.f):(-600-col*128.f)+(mirror?-sx:sx);
                             double sign=c.curve==1?1:-1;
                             v={float(pc.x/4096.f+sign*cos(a)*1304+sin(ang)*rad),ybase+sy,float(pc.z/4096.f-sign*sin(a)*1304+cos(ang)*rad)};
@@ -764,6 +844,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     }
                     for(uint32_t fi=0;fi<mesh.face_count;fi++){
                         auto face=faces[mesh.first_face+fi];Vec q[4];for(int k=0;k<4;k++)q[k]=p.at(face.vertex[k]);
+                        if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
                         auto mat=mats[face.material];int shade=128;
                         if(native_fog&&(mat.flags&1)&&colours.n){
                             // E680 semitransparency: red of colour lane 0 selects the shade row.
@@ -773,6 +854,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                             shade=int(colour&255);
                         }
                         quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
+                        eng3_terrain_record(f,q,row,int(col),int(li),fi,(mat.flags&1)?TERRAIN_SEMI:0);
                         for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=mirror?2.f:1.f;
                         if(mat.flags&1)f.batches.back().depth+=float(face.material_word>>24)*4;
                     }
@@ -780,6 +862,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             }
         }
     }
+    tag(FAMILY_TERRAIN);
     // Receivers are static opaque terrain, never actor meshes or wall sides.
     std::vector<Receiver> ground;
     for(auto b:f.batches)if(b.pass==1)for(uint32_t i=0;i<b.count;i+=3){
@@ -828,6 +911,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     // O13: unknown script-owned hiding is never widened.
                     if(!fx.n||!(fx[0].flags&4)||!(fx[0].flags&2))continue;
                 }
+                if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
                 // 23EF0: CLUT row clamp(w_10>>5,1,29) from the actor's native depth
                 // (+0x10, SceneActorRenderInfo), and one per-object packet word c
                 // from 23B00 (code 0x2E when flags_054&4). See eng3_shade.hpp.
@@ -835,11 +919,13 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                 auto mat=face.material;int shade=128;
                 if(a.render_flags&4){mat.flags|=1;shade=eng3_shade::object_red(a,ri,fx.n?&fx[0]:nullptr);}else mat.flags&=~1u;
                 quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
+                eng3_terrain_record(f,q,-1,int(ai),int(b.index),fi,(mat.flags&1)?TERRAIN_SEMI:0);
                 float sidedness=(flags&8)&&(flags&1)?0.f:2.f;
                 for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=sidedness;
             }
         }
     }
+    tag(FAMILY_OBJECT);
     double yaw=f.camera.view[4]*tau/4096;
     auto submissions=section<SceneSubmission>(tick,SCENE_SUBMISSIONS);auto submitted_parts=section<SceneSpritePart>(tick,SCENE_SUBMISSION_PARTS);
     for(int si=int(submissions.n)-1;si>=0;--si){
@@ -871,10 +957,13 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             std::copy(s.clip,s.clip+4,f.batches.back().clip);
         }
     }
+    tag(FAMILY_SUBMISSION);
+    auto sine_table=section<int16_t>(assets,SCENE_SINE);
     auto sprite_actors=premove.n?premove:actors;auto sprite_parts=premove.n?preparts:parts;
     std::vector<FarSprite> far_sprites;
     for(uint32_t ai=0;ai<sprite_actors.n;ai++){
-        auto a=sprite_actors[ai];if(!a.part_count||!a.resource||a.layer>=layers.n||!layers[a.layer].track_count)continue;
+        auto a=sprite_actors[ai];
+        if(!a.part_count||!a.resource||a.layer>=layers.n||!layers[a.layer].track_count)continue;
         if(!(a.render_flags&0x80000000u))continue;
         const SceneActorRenderInfo *render_info=nullptr;
         for(uint32_t fi=0;fi<actors.n;fi++)if(actors[fi].pool==a.pool&&actors[fi].slot==a.slot&&actors[fi].kind==a.kind){if(fi<info.n)render_info=&info[fi];break;}
@@ -891,6 +980,10 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
          * actor section remains simulation state, never an animation driver. */
         double trackangle;Vec pos=anchor(a,layers,tracks,trackangle);float sx=a.scale[0]/256.f,sy=(a.render_flags&0x80?a.scale[1]:a.scale[0])/256.f;
         if(premove.n&&ai<preposes.n&&(preposes[ai].flags&1))pos={preposes[ai].world[0],preposes[ai].world[1],preposes[ai].world[2]};
+        // 24A80/24BB0 drawn anchor (native_anchor): reproduces w_0c/w_0e/w_10.
+        bool screen_flag=(a.render_flags&0x40000000)!=0;int32_t nm[3]={0,0,1};
+        bool nat=!screen_flag&&native_anchor(a,layers,tracks,sine_table,f.camera,nm)&&(nm[2]>>2)>0;
+        if(nat)pos=eng3_world(f.camera,nm);
         Matrix rot=rotation(a.render_mode==5?a.rotation[0]*tau/1024:0,yaw+(a.render_mode==5?a.rotation[1]*tau/1024:0),a.render_mode==5?a.rotation[2]*tau/1024:0);
         bool screen=(a.render_flags&0x40000000)!=0;
         float ox=0,oy=0;for(uint32_t oi=0;oi<origins.n;oi++){auto o=origins[oi];if(o.owner_kind==(premove.n?1u:0u)&&o.owner==ai){ox=(a.render_flags&16)?-float(o.origin[0]):float(o.origin[0]);oy=float(o.origin[1]);break;}}
@@ -900,6 +993,12 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         // Replace this bridge when rX exposes the live sprite projection cell.
         const float sprite_focal=sprite_projection.n?float(sprite_projection[0].focal):320.f;
         if(screen&&render_info){pos={float(render_info->screen[0]),float(render_info->screen[1]),0};float scale=(sprite_focal/2)/render_info->native_depth;sx*=scale;sy*=scale;}
+        else if(a.render_mode==0&&nat){
+            // 03050: v = scale*(g_2CBE8/2)/w_10 (integer), w_10 = MAC Z>>2.
+            // World size chosen so the GPU at camera Z = MAC Z draws v/256 px/texel.
+            long half=long(sprite_focal)/2,d=nm[2]>>2,v1=long(a.scale[0])*half/d,v2=(a.render_flags&0x80)?long(a.scale[1])*half/d:v1;
+            sx=float(v1/256.*nm[2]/(2.*f.camera.focal));sy=float(v2/256.*nm[2]/(2.*f.camera.focal));
+        }
         else if(a.render_mode==0){sx*=sprite_focal/f.camera.focal;sy*=sprite_focal/f.camera.focal;}
         for(int secondary=1;secondary>=0;--secondary){
             if(secondary&&submissions.n)continue;
@@ -920,6 +1019,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             }
         }
     }
+    tag(FAMILY_ACTOR_SPRITE);
     auto overlays=section<SceneOverlayItem>(tick,SCENE_OVERLAY_ITEMS);
     std::vector<SceneOverlayItem> overlay_order;
     for(uint32_t i=0;i<overlays.n;i++)if((overlays[i].flags&5)==5&&(overlays[i].kind==SCENE_UI_BACKDROP||overlays[i].kind==SCENE_UI_HUD))overlay_order.push_back(overlays[i]);
@@ -955,6 +1055,7 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++){auto &v=f.vertices[vi];v.u=u+v.p.x;v.pad=3;}
         }else{quad(f,q,o.material,clut(o.material.clut),mode,o.color&255,pass);unit_overlay_texels(f,o);}
         std::copy(o.clip,o.clip+4,f.batches.back().clip);
+        tag(o.kind==SCENE_UI_HUD?FAMILY_HUD:FAMILY_BACKDROP_ITEM);
     }
     while(next_far<far_sprites.size())far_sprite(f,far_sprites[next_far++]);
     // Opaque Z replaces painter buckets. Ordered content keeps stable ties.

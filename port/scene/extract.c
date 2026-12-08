@@ -377,7 +377,12 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
         /* Retain submitted frame/pose, resolving its cache from current
          * engine-owned frame references, never the final animation frame. */
         if(a.resource<10 && v->resources[a.resource].references && a.frame<=v->resources[a.resource].entry_count){
-            const short *ref=v->resources[a.resource].references[a.frame];a.cache_cell=ref[0]?(uint16_t)ref[1]:65535;
+            const short *ref=v->resources[a.resource].references[a.frame];uint16_t own=host->pre_actors[slot].cache_cell;
+            /* An owner released after its draw (e.g. retired this tick) leaves
+             * the use count at 0 while b_02 still names the cell it drew:
+             * 02DC0 reuses a loaded 0x46 cell, so a matching pre-movement
+             * cell is the drawn one (lane e3geo). */
+            a.cache_cell=ref[0] || (own!=65535 && (uint16_t)ref[1]==own)?(uint16_t)ref[1]:65535;
         }
         for(k=0;k<host->submission_count;k++){
             const SceneActor *draw=&host->submissions[k].state;

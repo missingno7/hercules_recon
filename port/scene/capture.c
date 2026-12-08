@@ -171,6 +171,8 @@ void scene_l2_end(unsigned long tick)
         fprintf(stderr,"L2 scene: invalid snapshot\n");exit(2);
     }
     scene_publish(assets,snapshot);completed_sequence++;
+    /* Probe-only classic packet accounting, as end_eng1 (no ENG1 sprite scopes). */
+    if(scene_coverage_enabled())scene_coverage_report(snapshot,NULL);
     if(directory && *directory){uint32_t label=sequence_labels?completed_sequence:tick;scene_dump(directory,assets,snapshot,save_tick(label),label);}
     scene_free(snapshot);previous_tick=tick;
 }
