@@ -13,6 +13,10 @@ or `replay@LOG`: a recorded session's stdout+stderr replayed with
 `--input-log` (per-poll pad masks and dispatch flags from TITLE onward; give
 the session's profile Config with --replay-config). `--from-tick N` counts
 only ENG1 ticks >= N.
+ENG1 owner-list object face packets (31540: host slot118 address, or the
+31540 CLUT form 0x7830+(lvl<<6), lvl 1..29, on an otherwise unattributed
+FT4) are owner `object`, compared with modern `object` quads; classic counts
+only NCLIP front faces, modern all faces before GPU culling.
 Effect-list packets (027A0/02920 POLY_FT3 that the scene captured) are owner
 `effect`, compared with modern `effect` triangles. In ENG1 only 02500 calls
 the host setPolyFT3 slot, so any other consumed FT3 (commands 0x24-0x27) is
@@ -32,7 +36,7 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parents[2] / "assets/pc/HERCULES"
 # Classic packet owner -> modern family that draws the same scene data.
 OWNER_FAMILY = {"sprite_notice": "sprite_notice", "submission": "submission",
-                "hud": "hud", "backdrop_item": "backdrop_item", "effect": "effect"}
+                "hud": "hud", "backdrop_item": "backdrop_item", "effect": "effect", "object": "object"}
 
 
 def run_one(exe, out, spec, ticks, replay_config=None):
@@ -131,10 +135,20 @@ def aggregate(path, from_tick=0):
             if owner == "terrain":
                 continue
             if fam:
-                add(f"semi:{owner}", "packets vs modern blended quads", n, blended.get(fam, 0), 0, tick)
+                # zero-extent blended HUD items (33420 fade passes): no pixels either side
+                extra = modern.get(key, {}).get("hud_empty_blended", 0) if fam == "hud" else 0
+                add(f"semi:{owner}", "packets vs modern blended quads", n, blended.get(fam, 0) + extra, 0, tick)
             else:
                 add(f"semi:{owner} (objects/grid lump)", "packets", n, 0, 0, None)
-        for fam in ("object", "backdrop_grid", "other"):
+        # ENG1 31540 object face packets (classic emits NCLIP front faces;
+        # modern keeps every face and culls on the GPU, so enhanced >= classic).
+        of = c.get("object_faces", {})
+        for k, label in (("slot118_clut", "objects:face packets via slot118 (CLUT form agrees)"),
+                         ("clut_only", "objects:face packets by CLUT form only (direct-XY faces)"),
+                         ("slot118_only", "objects:slot118 packets without the 31540 CLUT form")):
+            if of.get(k):
+                add(label, "packets", of[k], 0, 0, tick if k == "slot118_only" else None)
+        for fam in ("backdrop_grid", "other"):
             if blended.get(fam):
                 add(f"modern:{fam} blended", "modern quads", 0, blended[fam], 0, None)
         # Unattributed sprite-class packets by the sprite scope (mode/kind/

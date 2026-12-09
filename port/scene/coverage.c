@@ -19,7 +19,19 @@ static ObjectKey objects[64];static uint32_t object_count;
 typedef struct ScopeKey {char key[64];uint32_t count;} ScopeKey;
 static ScopeKey scopes[64];static uint32_t scope_count;
 static const char *const owner_names[SCENE_COVERAGE_OWNERS]={
-    "sprite_notice","submission","hud","backdrop_item","overlay_other","unattributed","terrain","effect"};
+    "sprite_notice","submission","hud","backdrop_item","overlay_other","unattributed","terrain","effect","object"};
+/* ENG1 owner-list object faces (31540, lane e1res). 31540 writes each face
+ * packet's command from 311A0 (0x2C, |0x02 semi) and its CLUT WORD from
+ * col=(lvl<<22)+0x78300000, lvl=clamp(w_10>>5,1,29) (u17cb0.cpp 969,
+ * render_unit_30010.cpp 1263): CLUT 0x7870..0x7F70 with low bits 0x30. Among
+ * ENG1 writers only 2DF20 (terrain, attributed first) shares that CLUT form.
+ * Normal faces also pass host slot118 (title_0c830, called only by 31540 in
+ * ENG1) with the packet address; the 0x08|0x01 forced faces and the second
+ * NCLIP of 0x40 faces store XY directly, so they are recognised by the CLUT
+ * form alone. object_view: [0] slot118 and CLUT form, [1] CLUT form only,
+ * [2] slot118 only (would mean the CLUT rule is wrong). */
+enum { OBJECT_CAP=8192 };
+static uintptr_t object_packets[OBJECT_CAP];static uint32_t object_face_count,object_view[3];
 /* Terrain packets: addresses 2DF20 passed to its FT4/GT4 XY writers this tick
  * (bump-allocated, ascending). Counted when the host consumes them, split by
  * whether the packet's XY bounding box meets the 320x240 view. */
@@ -52,6 +64,7 @@ void scene_coverage_begin(void)
     memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));object_count=scope_count=0;
     memset(superseded,0,sizeof(superseded));superseded_submits=0;
     terrain_count=terrain_overflow=terrain_passes=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;ft3_count=0;
+    object_face_count=0;memset(object_view,0,sizeof(object_view));
     {const char *d=getenv("HERCULES_SCENE_TERRAIN_FACES");terrain_detail=d&&*d;}
     {const char *d=getenv("HERCULES_SCENE_PACKET_DUMP");packet_detail=d&&*d;packet_ticks=d;packet_dump_count=0;}
 }
@@ -66,6 +79,21 @@ void scene_coverage_terrain(const void *packet)
     if(terrain_count==TERRAIN_CAP){terrain_overflow++;return;}
     terrain_packets[terrain_count++]=(uintptr_t)packet;
 }
+void scene_coverage_object_face(const void *packet)
+{
+    if(!active)return;
+    /* Bump-allocated within a pass; a lower address starts the next pass. */
+    if(object_face_count&&object_packets[object_face_count-1]>=(uintptr_t)packet)object_face_count=0;
+    if(object_face_count<OBJECT_CAP)object_packets[object_face_count++]=(uintptr_t)packet;
+}
+static int object_packet(const void *packet)
+{
+    uint32_t lo=0,hi=object_face_count;uintptr_t at=(uintptr_t)packet;
+    while(lo<hi){uint32_t mid=(lo+hi)/2;if(object_packets[mid]<at)lo=mid+1;else hi=mid;}
+    return lo<object_face_count&&object_packets[lo]==at;
+}
+static int object_clut(const unsigned char *p)
+{uint16_t clut;memcpy(&clut,p+14,2);return (clut&0x3f)==0x30&&clut>=0x7870&&clut<=0x7f70;}
 static int terrain_packet(const void *packet)
 {
     uint32_t lo=0,hi=terrain_count;uintptr_t at=(uintptr_t)packet;
@@ -98,6 +126,10 @@ void scene_coverage_packet(uint32_t owner,const void *packet)
         if(owner!=SCENE_COVERAGE_UNATTRIBUTED)terrain_view[4]++; /* claimed by another observer too */
         owner=SCENE_COVERAGE_TERRAIN;if(command>=0x20&&command<0x40)terrain_classify(packet,command);else terrain_view[5]++;
     }
+    if(owner==SCENE_COVERAGE_UNATTRIBUTED&&(command&0xfc)==0x2c&&scene_mapped(packet,0x28)){
+        int listed=object_face_count&&object_packet(packet),form=object_clut(packet);
+        if(listed||form){owner=SCENE_COVERAGE_OBJECT;object_view[listed?(form?0:2):1]++;}
+    }
     if(packet_detail&&owner!=SCENE_COVERAGE_TERRAIN&&packet_dump_count<PACKET_DUMP_CAP){
         uint8_t n=PACKET_DUMP_BYTES;while(n>8&&!scene_mapped(packet,n))n=(uint8_t)(n-4);
         packet_dump[packet_dump_count].owner=(uint8_t)owner;packet_dump[packet_dump_count].length=n;
@@ -118,7 +150,7 @@ void scene_coverage_supersede(void)
     uint32_t i;if(!active)return;
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)superseded[i]+=packets[i][0]+packets[i][1]+packets[i][2];
     superseded_submits++;memset(packets,0,sizeof(packets));memset(unattributed,0,sizeof(unattributed));memset(semi,0,sizeof(semi));
-    scope_count=0;ft3_count=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;
+    scope_count=0;ft3_count=0;memset(terrain_view,0,sizeof(terrain_view));terrain_face_count=0;memset(object_view,0,sizeof(object_view));
 }
 void scene_coverage_object(const char *key,int classic,int admitted)
 {
@@ -149,6 +181,7 @@ void scene_coverage_report(const SceneSnapshot *s,const SceneCoverageSprites *sp
     fputs(",\"superseded\":{",f);comma=0;
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(superseded[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],superseded[i]);comma=1;}
     fprintf(f,"},\"superseded_submits\":%u",superseded_submits);
+    fprintf(f,",\"object_faces\":{\"slot118_clut\":%u,\"clut_only\":%u,\"slot118_only\":%u}",object_view[0],object_view[1],object_view[2]);
     fputs(",\"semi_packets\":{",f);comma=0;
     for(i=0;i<SCENE_COVERAGE_OWNERS;i++)if(semi[i]){fprintf(f,"%s\"%s\":%u",comma?",":"",owner_names[i],semi[i]);comma=1;}
     fputs("},\"unattributed_commands\":{",f);comma=0;

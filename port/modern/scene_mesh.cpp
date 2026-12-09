@@ -34,6 +34,20 @@ static void quad(Frame &f,const Vec p[4],const SceneMaterial &m,int row,int mode
     for(int k:{0,1,2,2,1,3}){uint16_t uv=m.uv[k];f.vertices.push_back({p[k],float(uv&255),float(uv>>8),(m.flags&2)?-1.f:float(page(m.tpage)),float(row),float(mode),float(shade),float((m.tpage>>5)&3),float(b.blended),bias,0});}
     f.batches.push_back(b);
 }
+// ENG1 terrain/object faces: native raster convention (lane e1res). The
+// cached SXY are floor((h*MAC>>16)+offset) (host B920), and the host
+// rasterizer (0C2E0/0D420) fills rows [y0,y1) and spans [xl>>16,xr>>16)
+// from those integers. Relative to the continuous projection c that covers
+// pixel i iff c<i+1 on the leading edge: the GPU samples at i+.5, so the
+// face is drawn 0.5-1/64 px up-left (1/64 keeps exact integers, e.g. the
+// MAC0 centre line/horizon, on their own pixel). The texture keeps its
+// unshifted phase, clamped to the face's texel rectangle (modern.cpp).
+static void eng1_native_raster(Frame &f){
+    const auto &m=f.materials.back();int u0=255,u1=0,v0=255,v1=0;
+    for(int k=0;k<4;k++){int u=m.uv[k]&255,v=m.uv[k]>>8;u0=std::min(u0,u);u1=std::max(u1,u);v0=std::min(v0,v);v1=std::max(v1,v);}
+    const uint32_t rect=uint32_t(u0)|uint32_t(u1)<<8|uint32_t(v0)<<16|uint32_t(v1)<<24;
+    for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].mode=.25f;f.vertices[j].uv_rect=rect;}
+}
 // One POLY_FT3 (ENG1 027A0 effect list): pass 2, ordered by its own OT bucket.
 static void tri(Frame &f,const Vec p[3],const SceneMaterial &m,int row,int shade,int bucket,uint64_t sequence,const int32_t clip[4]){
     f.materials.push_back(m);
@@ -122,8 +136,8 @@ static int eng1_cell_z(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16
     return std::max(1,z);
 }
 static int eng1_cell_depth(const SceneEng1State &s,const SceneEng1Cell &c,Span<int16_t> trig){return eng1_cell_z(s,c,trig)>>2;}
-// Probe-only: project one terrain face like the GPU (camera space, near z=4,
-// 320x240 view) and apply the native 2DF20 NCLIP rule over v0,v1,v2.
+// Probe-only: record one terrain face (continuous corners, near flag for
+// z<4, in-view from the native corners) and the native 2DF20 NCLIP rule over v0,v1,v2.
 // sign(B4B0 screen area) == sign(det[p0;p1;p2]) for points in front of the eye.
 // side: native 2DF20 decision (1 drawn, -1 skipped, 0 continuous fallback);
 // a skipped face emitted no vertices (first=UINT32_MAX).
@@ -136,13 +150,13 @@ static void eng1_terrain_record(Frame &f,const SceneEng1State &s,const SceneEng1
     if(side?side>0:continuous_front)flags|=TERRAIN_FRONT;
     if(side)flags|=TERRAIN_NATIVE;
     for(int i=0;i<4;i++){t.nx[i]=nx[i];t.ny[i]=ny[i];}t.bucket=bucket;
-    const int order[4]={0,1,3,2};Vec poly[8];int n=0;
-    for(int i=0;i<4;i++){Vec p=q[order[i]],r=q[order[(i+1)&3]];bool pi=p.z>=4,ri=r.z>=4;
-        if(pi)poly[n++]=p;else flags|=TERRAIN_NEAR;
-        if(pi!=ri){float k=(4-p.z)/(r.z-p.z);poly[n++]={p.x+(r.x-p.x)*k,p.y+(r.y-p.y)*k,4};}}
-    float x0=1e30f,x1=-1e30f,y0=1e30f,y1=-1e30f;
-    for(int i=0;i<n;i++){float x=s.center_x+s.focal*poly[i].x/poly[i].z,y=s.center_y+s.focal*poly[i].y/poly[i].z;x0=std::min(x0,x);x1=std::max(x1,x);y0=std::min(y0,y);y1=std::max(y1,y);}
-    if(n&&x1>=0&&x0<320&&y1>=0&&y0<240)flags|=TERRAIN_IN_VIEW;
+    for(int i=0;i<4;i++)if(!(q[i].z>=4))flags|=TERRAIN_NEAR;
+    // In view = the native integer corners meet 320x240, the classic packet
+    // test (coverage.c). Continuous corners differ by the B920 floor: e.g. a
+    // continuous 320.0 edge has native SX 319 and classic draws column 319.
+    int x0=32767,x1=-32768,y0=32767,y1=-32768;
+    for(int i=0;i<4;i++){x0=std::min<int>(x0,nx[i]);x1=std::max<int>(x1,nx[i]);y0=std::min<int>(y0,ny[i]);y1=std::max<int>(y1,ny[i]);}
+    if(x1>=0&&x0<320&&y1>=0&&y0<240)flags|=TERRAIN_IN_VIEW;
     for(int i=0;i<4;i++){float z=std::max(q[i].z,1e-3f);t.x[i]=s.center_x+s.focal*q[i].x/z;t.y[i]=s.center_y+s.focal*q[i].y/z;}
     t.flags=flags;f.terrain_faces.push_back(t);
 }
@@ -343,7 +357,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
             if(side<0){if(record)eng1_terrain_record(f,s,c,q,winding,i,record_flags,side,fx,fy,bucket);continue;}
             int fog=std::clamp((native_depth-64)>>std::min(s.fog_shift,30),0,s.fog_limit);
             int row=clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6))));
-            quad(f,q,mat,row,0,red,(mat.flags&1)?2:1);f.batches.back().depth=z;
+            quad(f,q,mat,row,0,red,(mat.flags&1)?2:1);f.batches.back().depth=z;eng1_native_raster(f);
             if(mat.flags&1)f.batches.back().native_sequence=(UINT64_C(1)<<63)|(visit_rank<<8)|i;
             f.batches.back().native_bucket=bucket;
             for(size_t j=f.vertices.size()-6;j<f.vertices.size();j++){f.vertices[j].pad=side>0?0.f:winding?2.f:1.f;f.vertices[j].bias=float(bucket);}
@@ -469,7 +483,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
                 z=std::min(z,0x4bf);int bucket=0x4bf-z;
                 auto mat=face.material;mat.flags=(mat.flags&~1u)|((pose.color>>25)&1);
                 int fog=std::clamp(pose.native_depth>>5,1,29);
-                quad(f,q,mat,clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6)))),0,pose.color&255,(mat.flags&1)?2:1);
+                quad(f,q,mat,clut(uint16_t(mat.clut|uint16_t(0x7830+(fog<<6)))),0,pose.color&255,(mat.flags&1)?2:1);eng1_native_raster(f);
                 auto &batch=f.batches.back();batch.native_bucket=bucket;batch.native_sequence=(UINT64_C(1)<<62)|(uint64_t(pose.order)<<24)|(uint64_t(bi)<<12)|fi;
                 // 31540 retains nonnegative screen area. Camera-space Y maps
                 // to the same downward screen Y; CLOCKWISE is GPU front here.
@@ -624,7 +638,7 @@ static Frame compose_eng1(const SceneAssets *assets,const SceneSnapshot *tick,bo
     std::stable_sort(hud.begin(),hud.end(),[](auto&a,auto&b){return a.order<b.order;});
     // A nonpositive extent is RENDERER_SPRITE_NO_DRAW in the classic host too
     // (renderer_contract/hercules_sprite_geometry.c); counted, not drawn.
-    for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0){f.hud_empty++;continue;}Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
+    for(auto o:hud){float x=float(o.xywh[0]),y=float(o.xywh[1]),w=float(o.xywh[2]),h=float(o.xywh[3]);if(w<=0||h<=0){f.hud_empty++;f.hud_empty_blended+=(o.material.flags&1)!=0;continue;}Vec q[]={{x,y,0},{x+w,y,0},{x,y+h,0},{x+w,y+h,0}};
         quad(f,q,o.material,clut(o.material.clut),o.anchor==2?2:1,o.color&255,3);unit_overlay_texels(f,o);std::copy(o.clip,o.clip+4,f.batches.back().clip);}
     tag(FAMILY_HUD);
     std::stable_sort(f.batches.begin(),f.batches.end(),[](const Batch&a,const Batch&b){if(a.pass!=b.pass)return a.pass<b.pass;if(a.pass==2){if(a.native_bucket!=b.native_bucket)return a.native_bucket<b.native_bucket;return a.native_sequence>b.native_sequence;}return false;});

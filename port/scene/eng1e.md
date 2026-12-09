@@ -224,3 +224,25 @@ resource writers use mode 4 (304F0). Plain resource writers use modes 0, 5
 and 8. The 03CD0 modes 1/2/3/4/7 and the other 4D6F8 node callbacks are
 therefore unreachable in this binary. Tables and evidence:
 `work/paths1/README.md` in the lane.
+
+Lane e1res: coverage attribution. The `terrain:faces in view` row compared
+classic packets, in view by their integer XY, with modern faces in view by
+their continuous corners. Faces straddling a screen edge were counted on one
+side only: a continuous edge at exactly x=320.0 has native SX 319 (classic
+draws column 319), and a level 6 edge at continuous x=0.4 has SX -1. Every
+face selection already matched; sweep3 found differences in 35 of 47 runs
+and both replays because of this counting rule. Modern now marks
+`TERRAIN_IN_VIEW` from the native corners, the classic packet test. The
+remaining visible part of that edge is the raster convention in
+port/modern/README.md. Slot118 (title_0c830, which only 31540 calls in ENG1)
+also ends a pending slot100 terrain mark, as does slot108.
+The unowned FT4 0x2E packets were 31540 object faces with the 311A0 semi bit
+(the level 7 Medusa beams and their zero-area frames). Coverage now owns
+`object` packets: the slot118 packet address, or the 31540 CLUT form
+`0x7830+(lvl<<6)`, lvl 1..29, on an otherwise unattributed FT4. Only 2DF20
+shares that form, and terrain is attributed first. Rows compare them with
+modern `object` quads; classic keeps only NCLIP front faces. The last 0x2E
+pairs, two per tick in the first ~31 ticks of levels 6, 7 and 11, were 33420
+HUD fade passes of a zero-width panel item (x=208, w=0, CLUT rows 0x20/0x26,
+pages 0x1A0/0x1C0). `hud_fade_quad` now admits zero extents; no pixel is
+drawn by either side, and modern counts them as `hud_empty`.

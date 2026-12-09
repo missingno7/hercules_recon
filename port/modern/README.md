@@ -125,6 +125,27 @@ come from the native floors (Q12 products, the even-floored translation and the
 projection), so they are precision, not extraction error. Anchoring vertices to
 the native integers would reintroduce per-vertex wobble and cracks between cells.
 
+Native raster convention (lane e1res). This is separate from anchoring. B920
+stores SX/SY as `floor((h*MAC>>16)+offset)`, and the matched host rasterizer
+(0C2E0/0D420) fills rows `[y0,y1)` and spans `[xl>>16,xr>>16)` from those
+integers. A classic face therefore covers pixel `i` when its continuous leading
+edge is below `i+1`; the GPU tests the pixel centre `i+.5`. Over in-view
+straight cells the continuous corners sit +0.48/+0.46 px from the native ones
+(uniform, the floor). ENG1 terrain faces and 31540 object faces, both projected
+through B920, are drawn `0.5-1/64` classic px up-left (vertex mode 0.25,
+`eng1_native_raster`, shader). The 1/64 keeps exact-integer edges, such as the
+MAC=0 centre line or horizon where SX equals the offset, on their own pixel.
+Their texture keeps its previous phase: the UV is moved back by the same offset
+through screen derivatives and clamped to the face's texel rectangle, so a
+boundary pixel never reads a neighbouring texel. Sprites, effects and 2D items
+already use the native integers and are unchanged. Geometry-only check
+(work/e1res `rastersim.py`, 300 ticks, every tenth): the pixel-set difference
+between the host fill of the native corners and GPU coverage of the continuous
+corners fell 27.1->20.5 % (L9), 20.5->10.9 % (L7), 18.7->13.1 % (Training),
+19.8->16.2 % (L11), 11.6->7.3 % (L3), 10.4->6.2 % (L6) and 9.5->6.4 % (L5).
+Cylinder cells keep a further +0.26 px x bias from the 2E7A0/2EA50 Q12
+truncations. That bias is not corrected; the remainder is per-face precision.
+
 Paint order versus depth (lane face1). Modern keeps a depth buffer for opaque
 terrain and objects. Translucent and sprite draws are still ordered by OT
 bucket against the opaque bucket mask. Painter differences from the original's

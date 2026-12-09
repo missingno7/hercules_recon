@@ -155,11 +155,14 @@ static void eng1_backdrop_material(uintptr_t address,const RendererAc60StateView
 }
 /* Only 33420's identified HUD writer uses this paired CLUT sequence. Its
  * rectangles are source records, not inferred world/projected FT4s. */
+/* 33420 fade passes. A zero-width/height panel item (e.g. an empty bar at
+ * x=208, w=0, during the level-start fade) is still the same two packets;
+ * the classic rasterizer draws no pixel and modern counts it hud_empty. */
 static int hud_fade_quad(const unsigned char *p,uint16_t page,uint16_t clut)
 {
     int x0=read16(p+8),y0=read16(p+10),x1=read16(p+16),y1=read16(p+26);
     return p[7]==0x2e && (uint16_t)read16(p+22)==page &&
-        (uint16_t)read16(p+14)==clut && x1>x0 && y1>y0 &&
+        (uint16_t)read16(p+14)==clut && x1>=x0 && y1>=y0 &&
         read16(p+24)==x0 && read16(p+32)==x1 &&
         read16(p+18)==y0 && read16(p+34)==y1;
 }
@@ -322,7 +325,7 @@ static int __cdecl depth_z(void *z)
 {int r=F(120,int(__cdecl *)(void *))(z);if(started)scene_notify_depth(z);return r;}
 static void __cdecl rotation(void *matrix)
 {
-    SceneEngineView v;F(108,void(__cdecl *)(void *))(matrix);
+    SceneEngineView v;F(108,void(__cdecl *)(void *))(matrix);terrain_pending=0;
     if(started && scene_live_view(&v))current_path=matrix==v.billboard_matrix?2:1;
     else if(started){SceneEng1View e;if(scene_live_eng1(&e))eng1_path=matrix==e.floor_matrix?2:1;}
 }
@@ -342,6 +345,12 @@ static void __cdecl terrain_xy(uint32_t a,uint32_t b,uint32_t c)
 {F(100,void(__cdecl *)(uint32_t,uint32_t,uint32_t))(a,b,c);terrain_pending=started&&scene_coverage_enabled()&&scene_live_engine()==1;}
 static void __cdecl packet_gt4(unsigned char *p)
 {F(119,void(__cdecl *)(unsigned char *))(p);if(terrain_pending){terrain_pending=0;scene_coverage_terrain(p);}}
+/* Coverage only: in ENG1 only 31540 calls slot118 (title_0c830, three face
+ * SXY into its packet). A 31540 face also loads slot100 for its NCLIP, so a
+ * pending terrain mark ends here (and at the next slot108 matrix install). */
+static int __cdecl packet_xy3(unsigned char *p)
+{int r=F(118,int(__cdecl *)(unsigned char *))(p);terrain_pending=0;
+ if(started&&scene_coverage_enabled()&&scene_live_engine()==1)scene_coverage_object_face(p);return r;}
 static void packet3_observe(unsigned char *p);
 static void __cdecl packet3(unsigned char *p)
 {uint64_t start;F(117,void(__cdecl *)(unsigned char *))(p);if(terrain_pending){terrain_pending=0;scene_coverage_terrain(p);}
@@ -476,7 +485,7 @@ void scene_observe_install(void *table)
 #define WRAP(n,f) do{real[n]=(Slot)slots[n];slots[n]=(uintptr_t)(f);}while(0)
     WRAP(122,clut);WRAP(188,sprite);WRAP(171,draw_mode);WRAP(169,draw_area);
     WRAP(175,focal);WRAP(108,rotation);WRAP(114,screen);WRAP(117,packet3);WRAP(30,allocate);WRAP(16,release);WRAP(59,reset);
-    WRAP(129,upload);WRAP(130,upload_page);WRAP(89,submit);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);WRAP(120,depth_z);
+    WRAP(129,upload);WRAP(130,upload_page);WRAP(89,submit);WRAP(40,shrink);WRAP(41,pool_reset);WRAP(100,terrain_xy);WRAP(119,packet_gt4);WRAP(118,packet_xy3);WRAP(120,depth_z);
 #undef WRAP
     installed=1;
 }
