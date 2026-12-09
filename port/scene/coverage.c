@@ -41,8 +41,8 @@ static int terrain_detail;static uint32_t terrain_face_count;static int32_t terr
 /* HERCULES_SCENE_PACKET_DUMP=T1,T2,...: raw bytes of every consumed
  * non-terrain packet in host order at those ENG ticks ("all": every tick),
  * for seam measurement. Diagnostic only, never a draw input. */
-enum { PACKET_DUMP_CAP=2048, PACKET_DUMP_BYTES=52 };
-static int packet_detail;static uint32_t packet_dump_count;static const char *packet_ticks;
+enum { PACKET_DUMP_CAP=4096, PACKET_DUMP_BYTES=52 };
+static int packet_detail,packet_terrain;static uint32_t packet_dump_count;static const char *packet_ticks;
 static int packet_tick_selected(uint32_t tick)
 {
     const char *p=packet_ticks;char *end;
@@ -67,6 +67,9 @@ void scene_coverage_begin(void)
     object_face_count=0;memset(object_view,0,sizeof(object_view));
     {const char *d=getenv("HERCULES_SCENE_TERRAIN_FACES");terrain_detail=d&&*d;}
     {const char *d=getenv("HERCULES_SCENE_PACKET_DUMP");packet_detail=d&&*d;packet_ticks=d;packet_dump_count=0;}
+    /* HERCULES_SCENE_PACKET_DUMP_TERRAIN=1 also keeps terrain packets in the
+     * host-order dump (lane e3own: actor vs water paint order). */
+    {const char *d=getenv("HERCULES_SCENE_PACKET_DUMP_TERRAIN");packet_terrain=d&&*d;}
 }
 void scene_coverage_terrain(const void *packet)
 {
@@ -130,7 +133,7 @@ void scene_coverage_packet(uint32_t owner,const void *packet)
         int listed=object_face_count&&object_packet(packet),form=object_clut(packet);
         if(listed||form){owner=SCENE_COVERAGE_OBJECT;object_view[listed?(form?0:2):1]++;}
     }
-    if(packet_detail&&owner!=SCENE_COVERAGE_TERRAIN&&packet_dump_count<PACKET_DUMP_CAP){
+    if(packet_detail&&(packet_terrain||owner!=SCENE_COVERAGE_TERRAIN)&&packet_dump_count<PACKET_DUMP_CAP){
         uint8_t n=PACKET_DUMP_BYTES;while(n>8&&!scene_mapped(packet,n))n=(uint8_t)(n-4);
         packet_dump[packet_dump_count].owner=(uint8_t)owner;packet_dump[packet_dump_count].length=n;
         memcpy(packet_dump[packet_dump_count++].bytes,packet,n);}

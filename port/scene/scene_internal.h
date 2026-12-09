@@ -12,7 +12,7 @@ typedef struct SceneHostView {
     const SceneSubmission *submissions;const SceneActor *submission_owners;uint32_t submission_count;
     SceneEpoch epoch;
     uint32_t scene_epoch;
-    const SceneActor *pre_actors;uint32_t pre_actor_count;
+    const SceneActor *pre_actors;const uint16_t *pre_links;uint32_t pre_actor_count;
     const SceneBackdropState *backdrop;
     const SceneActorRenderInfo *pre_render_info;
     SceneSpriteProjection sprite_projection;

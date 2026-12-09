@@ -29,6 +29,7 @@ static SceneActor draw_owners[CAP];
 static SceneActor pre_actors[CAP];
 static SceneActorRenderInfo pre_render_info[CAP];
 static uint32_t pre_actor_count;
+static uint16_t pre_links[CAP]; /* use-table b_02 of each pre-movement (resource, frame) */
 static uint32_t draw_count;
 static uintptr_t last_draw_primitive;
 static const unsigned char *current_actor;
@@ -238,7 +239,10 @@ static void __cdecl focal(int32_t value)
             if(read16(p+0x2e)){
                 SceneActorRenderInfo *info;if(pre_actor_count==CAP)overflow();scene_read_actor(p,pool,slot,&pre_actors[pre_actor_count]);
                 info=&pre_render_info[pre_actor_count];info->actor=pre_actor_count;info->screen[0]=read16(p+12);info->screen[1]=read16(p+14);info->native_depth=read16(p+16);
-                info->simulation_flags=read32(p+0x50);info->status=p[0x1f];info->shade_scale=(uint16_t)read16(p+0x4a);info->shade_weight=p[0x24];pre_actor_count++;
+                info->simulation_flags=read32(p+0x50);info->status=p[0x1f];info->shade_scale=(uint16_t)read16(p+0x4a);info->shade_weight=p[0x24];
+                {const SceneActor *a=&pre_actors[pre_actor_count];pre_links[pre_actor_count]=0xffff;
+                 if(a->resource<10 && v.resources && v.resources[a->resource].references && a->frame<=v.resources[a->resource].entry_count)pre_links[pre_actor_count]=(uint16_t)v.resources[a->resource].references[a->frame][1];}
+                pre_actor_count++;
             }
         }
     }
@@ -577,7 +581,7 @@ void scene_observe_finish(SceneHostView *host)
     scene_identity_poll(&v);signals.lifecycle_samples++;
     host->overlays=items;host->overlay_count=item_count;host->effective=effective.flags?&effective:NULL;
     host->submissions=draws;host->submission_owners=draw_owners;host->submission_count=draw_count;host->epoch=signals;
-    host->pre_actors=pre_actors;host->pre_actor_count=pre_actor_count;
+    host->pre_actors=pre_actors;host->pre_links=pre_links;host->pre_actor_count=pre_actor_count;
     backdrop.clear_observed=clear_observed;backdrop.clear_index=clear_index;host->backdrop=&backdrop;
     host->pre_render_info=pre_render_info;
     host->sprite_projection=effective.flags?sprite_projection:v.sprite_projection;

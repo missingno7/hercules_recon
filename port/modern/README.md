@@ -304,6 +304,36 @@ near faces with a corner a few units in front of the eye (L10 rock, L8 wall at
 mixed 320) show perspective-correct texel spread where the host walks UV
 affinely across the screen; their faces, SXY, UVs and CLUT rows are equal.
 
+ENG3 actor ownership and order (lane e3own, details in
+work/campaign_s/e3own/wt/work/e3own/README.md).
+- Released owners. 03CD0 decodes a frame during the 08B20 draw, and the owner
+  can be released later in the same dispatch: its live_mask is cleared, but b_02
+  and the cell links stay, and the frame-end flush still uploads the cells (L2
+  dummy breaking, ticks 701/1759).
+  - The producer certifies such a chain only under all of these conditions:
+    b_02 changed since the last window end, its quadrants are free, it
+    reproduces 04CA0's exact quadrant classes (ENG3 0x39AB8 {1,3,5,15}), and no
+    other recent chain touches it.
+  - Pre-movement extraction takes the drawn cell from a b_02 that changed
+    between the pre-movement copy and the tick end.
+  - For interpolation work: an actor can be drawn and freed in one tick; debris
+    allocated that tick first draws in the next tick; freed cells are reused by
+    other owners in the next tick. Key cache identity by (resource, frame,
+    b_02, window), not by cell.
+- O15 water band. With flags_054&0x10000, 058E0 re-projects the anchor lifted
+  by +0x26 (SceneActor.y_offset) and clips everything the actor emits to the
+  rows above that waterline (0x20000) or below it. With 0x20000|0x40000 the band
+  ends at the old w_0e and the sprite moves down. Modern uses the same integer
+  waterline as a batch scissor at any width (L2 wading Hercules).
+- Transparent order (O01/O02/O03). Semitransparent cell faces use their native
+  slot, clamp(0x7ff-visit.depth)-(uv>>24) from the cell's single reference
+  corner. ENG3 sprites and submissions use 0x7fe-(w_10&~3). Within a slot, the
+  actor is drawn before the face (20190 inserts before 08B20), and continuous
+  anchor depth breaks ties between sprites. This restores the L10 mist floor
+  over Hercules' legs; it was not a reflection.
+- Open: L10 crystal sprites still sit 1-2 px from classic. Their pose is
+  native; the integer sprite placement is unverified.
+
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays
 onto a nearby static opaque ground triangle (within64 units, slope <=37 degrees).

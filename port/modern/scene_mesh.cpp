@@ -700,7 +700,7 @@ static void native_bb00(Span<int16_t> T,const int16_t r[3],int16_t m[3][3]){
 }
 // Host BC30: column j scaled by v[j] (Q12), narrowed to WORDs.
 static void native_bc30(int16_t m[3][3],const int32_t v[3]){for(int i=0;i<3;i++)for(int j=0;j<3;j++)m[i][j]=int16_t(nmul(m[i][j],v[j])>>12);}
-static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int32_t mac[3],int32_t *r_out=nullptr){
+static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int32_t mac[3],int32_t *r_out=nullptr,int lift=0){
     if(T.n!=4096||a.layer>=layers.n)return false;
     auto l=layers[a.layer];int col=int(int16_t(uint32_t(a.position[0])>>16))>>7;if(col<0)col=0;if(col>=int(l.track_count))return false;
     auto c=tracks[l.first_track+col];const int32_t *v=cam.view;int yaw=v[4];
@@ -721,7 +721,7 @@ static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<Scene
         if(c.curve==1){k=0x518-pz;an+=(px-(c.pivot<<7))/2-0x400;}else{k=pz+0x518;an-=(px-(c.pivot<<7))/2-0x400;}
         p[0]=int16_t((T[(an-0x400)&0xfff]*k)>>12);p[2]=int16_t((T[an&0xfff]*k)>>12);
     }
-    p[1]=int16_t(int16_t(uint32_t(a.position[1])>>16)-v[1]);
+    p[1]=int16_t(int16_t(uint32_t(a.position[1])>>16)-lift-v[1]); // 058E0: lift = +0x26
     if(r_out)*r_out=-(c.angle08+yaw); // 24BB0 returns 2r; 24B00 keeps it in rot_070.pad (both cell kinds)
     int32_t s0=T[ang[0]&0xfff],c0=T[(ang[0]-0x400)&0xfff],s1=T[ang[1]&0xfff],c1=T[(ang[1]-0x400)&0xfff],s2=T[0],c2=T[0xc00];
     int16_t m[3][3];m[0][2]=int16_t((c1*s0)>>12);m[1][2]=int16_t(-c0);m[2][2]=int16_t((s1*s0)>>12);int16_t t1=int16_t((c1*c0)>>12);
@@ -730,6 +730,35 @@ static bool native_anchor(const SceneActor &a,Span<SceneLayer> layers,Span<Scene
     for(auto &row:m)for(auto &e:row)e=int16_t((int32_t(e)*0x2000)>>12);
     for(int i=0;i<3;i++)mac[i]=int16_t(((int32_t(m[i][0])*p[0]+int32_t(m[i][1])*p[1]+int32_t(m[i][2])*p[2])>>12)+t[i]);
     if(mac[2]<1)mac[2]=1;
+    return true;
+}
+/* O01/O02 sprite order key (lane e3own). 23440/08CA0 prepend a sprite to
+ * ot[0x7fe-(w_10&~3)] (w_10 = anchor MAC Z>>2, or +0x3e with 0x2000); a
+ * semitransparent cell face sits in ot[clamp(0x7ff-visit.depth)-(uv>>24)].
+ * The key 4*(0x7ff-slot) places both on the pass-2 depth scale (MAC Z units).
+ * Faces use key-2, so on a shared slot the actor (inserted later by 08B20,
+ * consumed first) is drawn under the face. Inside one slot the continuous
+ * anchor depth (as before) orders actors, bodies and their 231A0 shadows. */
+static float sprite_order(int32_t w,float continuous){float base=float(4*(w&~3));return base+4.f+std::clamp((continuous-base)/16.f,0.f,.999f);}
+/* O15 clip band (058E0/059F0, lane e3own). An actor with flags_054&0x10000
+ * is drawn between two F3 drawing-area packets in its own OT bucket: 058E0
+ * re-projects the 24BB0 anchor vertex with Y lifted by +0x26 (still on the
+ * cell matrix, RTPS) and clamps the waterline SY to 0..0xEF. With 0x20000 only
+ * rows above it are drawn (h = SY; with 0x40000 the band ends at the old w_0e
+ * and w_0e moves down by w_0e-SY); otherwise rows from SY down. Everything the
+ * actor emits inside 08CA0/23440 (parts, 231A0 ground pass) shares the band.
+ * L2 wading Hercules: flags 0x30000, band rows 0..166 at tick 2072. The band is
+ * screen space in the 320x240 canvas, full width (16:9 included). */
+static bool clip_band(const SceneActor &a,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,int band[4],int *shift=nullptr){
+    if(!(a.render_flags&0x10000)||(a.render_flags&0x40000000))return false;
+    int32_t m[3],n[3];if(!native_anchor(a,layers,tracks,T,cam,m,nullptr,a.y_offset)||!native_anchor(a,layers,tracks,T,cam,n))return false;
+    auto sy=[&](const int32_t *q){int32_t h=int32_t(uint32_t(cam.focal)<<16)/q[2];return int(int16_t((nmul(h,q[1])>>16)+cam.center_y));};
+    int y=sy(m),y0=sy(n);
+    if(shift)*shift=0;
+    if(a.render_flags&0x20000){if(a.render_flags&0x40000){if(shift)*shift=y0-y;y=y0;}}
+    y=std::clamp(y,0,0xef);
+    band[0]=-1024;band[2]=2368;
+    if(a.render_flags&0x20000){band[1]=0;band[3]=y;}else{band[1]=y;band[3]=240-y;}
     return true;
 }
 // Inverse of eng3_camera for a native camera-space (MAC) point.
@@ -981,11 +1010,11 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                             v={float(pc.x/4096.f+sign*cos(a)*1304+sin(ang)*rad),ybase+sy,float(pc.z/4096.f-sign*sin(a)*1304+cos(ang)*rad)};
                         }p.push_back(v);
                     }
-                    int fog;uint16_t cell_flags=0;
+                    int fog;uint16_t cell_flags=0;int16_t native=0;
                     if(native_fog){
                         // 206F0 row from the native per-cell reference depth (eng3_shade.hpp).
                         uint32_t attr=(packed>>11)&0x1fff;cell_flags=attr<attributes.n?uint16_t(attributes[attr]>>16):0;
-                        int16_t y=int16_t(stream.lateral*32-((int8_t(packed>>24))&~1)*2-f.camera.view[1]),native=0;bool exact=true;
+                        int16_t y=int16_t(stream.lateral*32-((int8_t(packed>>24))&~1)*2-f.camera.view[1]);bool exact=true;
                         auto pivot=c.curve?tracks[l.first_track+c.pivot]:c;
                         // 21A10 (curved GT4) returns -1 when its reference corner has
                         // MAC Z < 0x20: 206F0 then emits no packet for the cell (lane e3geo).
@@ -1033,7 +1062,17 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                         if(tnat){auto &t=f.terrain_faces.back();for(int k=0;k<4;k++){t.nx[k]=nv[face.vertex[k]].sx;t.ny[k]=nv[face.vertex[k]].sy;}t.flags|=TERRAIN_NATIVE;t.continuous_front=uint8_t(reject);}
                         // Native faces were already side-tested by 206F0's NCLIP: no GPU culling.
                         for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=tnat?0.f:mirror?2.f:1.f;
-                        if(mat.flags&1)f.batches.back().depth+=float(face.material_word>>24)*4;
+                        if(mat.flags&1){
+                            // O01/O03 (lane e3own): a semitransparent cell face keeps its native
+                            // OT slot clamp(0x7ff-visit.depth,0x80,0x7fe)-(uv>>24), visit.depth
+                            // being the cell's one reference corner (206F0), not the face centre.
+                            // Sprites use 0x7fe-(w_10&~3); 20190 inserts before 08B20, so on a
+                            // shared slot the newer actor is consumed first and the cell covers
+                            // it (the L10 mist floor over Hercules' legs). Keys are MAC-Z units.
+                            if(native_fog){int slot=std::clamp(0x7ff-int(native),0x80,0x7fe)-int(face.material_word>>24);
+                                f.batches.back().depth=float(4*(0x7ff-slot))-2.f;}
+                            else f.batches.back().depth+=float(face.material_word>>24)*4;
+                        }
                     }
                 }
             }
@@ -1157,12 +1196,14 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     tag(FAMILY_OBJECT);
     double yaw=f.camera.view[4]*tau/4096;
     auto submissions=section<SceneSubmission>(tick,SCENE_SUBMISSIONS);auto submitted_parts=section<SceneSpritePart>(tick,SCENE_SUBMISSION_PARTS);
+    auto sine_table=section<int16_t>(assets,SCENE_SINE);
     for(int si=int(submissions.n)-1;si>=0;--si){
         auto s=submissions[si];auto a=s.state;if(!s.part_count||!a.resource)continue;
         if(a.render_mode!=5&&s.draw_path!=2)continue;
         // The boundary coalesces one native draw. Preserve repeated draws:
         // identical geometry can deliberately blend more than once (O17).
         bool screen=(a.render_flags&0x40000000)!=0;Vec pos{s.world[0],s.world[1],s.world[2]};
+        int band[4];bool banded=clip_band(a,layers,tracks,sine_table,f.camera,band);
         float sx=a.scale[0]/256.f,sy=(a.render_flags&0x80?a.scale[1]:a.scale[0])/256.f;
         for(int pi=int(s.part_count)-1;pi>=0;--pi){
             auto p=submitted_parts[s.first_part+pi];auto mat=s.draw_path==2?p.secondary_material:p.material;bool shadow=s.draw_path==2||((s.color&0xffffff)==0&&((s.color>>24)&2));
@@ -1182,12 +1223,12 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
             }
             if(shadow&&!screen)for(auto &p:q)p=receiver_point(p,f.camera,ground);
             quad(f,q,mat,clut(mat.clut),screen?(pos.x>=160?2:1):0,s.color&255,screen?3:2,shadow?2.f:0);
-            f.batches.back().depth=(a.render_flags&0x2000)?float(s.native_depth*4):depth(f.camera,pos);
+            f.batches.back().depth=screen?((a.render_flags&0x2000)?float(s.native_depth*4):depth(f.camera,pos)):sprite_order(s.native_depth,depth(f.camera,pos));
             std::copy(s.clip,s.clip+4,f.batches.back().clip);
+            if(banded)std::copy(band,band+4,f.batches.back().clip);
         }
     }
     tag(FAMILY_SUBMISSION);
-    auto sine_table=section<int16_t>(assets,SCENE_SINE);
     auto sprite_actors=premove.n?premove:actors;auto sprite_parts=premove.n?preparts:parts;
     std::vector<FarSprite> far_sprites;
     for(uint32_t ai=0;ai<sprite_actors.n;ai++){
@@ -1213,6 +1254,9 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         bool screen_flag=(a.render_flags&0x40000000)!=0;int32_t nm[3]={0,0,1};
         bool nat=!screen_flag&&native_anchor(a,layers,tracks,sine_table,f.camera,nm)&&(nm[2]>>2)>0;
         if(nat)pos=eng3_world(f.camera,nm);
+        int band[4],band_shift=0;bool banded=nat&&clip_band(a,layers,tracks,sine_table,f.camera,band,&band_shift);
+        // 058E0 with 0x20000|0x40000 moves w_0e down by the band lift (mode 0 draws at w_0e).
+        if(banded&&band_shift&&a.render_mode==0)pos.y+=float(a.y_offset);
         Matrix rot=rotation(a.render_mode==5?a.rotation[0]*tau/1024:0,yaw+(a.render_mode==5?a.rotation[1]*tau/1024:0),a.render_mode==5?a.rotation[2]*tau/1024:0);
         bool screen=(a.render_flags&0x40000000)!=0;
         float ox=0,oy=0;for(uint32_t oi=0;oi<origins.n;oi++){auto o=origins[oi];if(o.owner_kind==(premove.n?1u:0u)&&o.owner==ai){ox=(a.render_flags&16)?-float(o.origin[0]):float(o.origin[0]);oy=float(o.origin[1]);break;}}
@@ -1244,7 +1288,8 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     }else q[k]=screen?add(pos,{x,y,0}):add(pos,rot({x,y,0}));
                 }
                 quad(f,q,mat,clut(mat.clut),screen?(pos.x>=160?2:1):0,secondary?0:shade,screen?3:2,secondary?2.f:0);
-                f.batches.back().depth=depth(f.camera,pos);
+                f.batches.back().depth=nat&&!screen?sprite_order(nm[2]>>2,depth(f.camera,pos)):depth(f.camera,pos);
+                if(banded)std::copy(band,band+4,f.batches.back().clip);
             }
         }
     }

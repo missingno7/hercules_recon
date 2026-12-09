@@ -200,7 +200,7 @@ void scene_read_actor(const unsigned char *p,uint32_t pool,uint32_t slot,SceneAc
     a->kind=u16(p+0x2e);a->resource=p[0x22];a->frame=u16(p+0x34);a->next_frame=u16(p+0x36);a->layer=u16(p+0x38);
     a->render_mode=p[0x23];a->render_flags=u32(p+0x54);memcpy(a->position,p,12);memcpy(a->rotation,p+0x70,8);
     memcpy(a->scale,p+0x3a,6);a->cache_cell=u16(p+0x46);a->palette_override=p[0x1c];a->palette_loaded=p[0x1d];a->clut_slot=p[0x1e];
-    a->animation_fraction=u32(p+0x4c);
+    a->y_offset=(int16_t)u16(p+0x26);a->animation_fraction=u32(p+0x4c);
 }
 static double cosine(const SceneEngineView *v,int angle){return v->sine[angle&4095]/4096.0;}
 static double sine(const SceneEngineView *v,int angle){return v->sine[(angle-1024)&4095]/4096.0;}
@@ -385,6 +385,14 @@ SceneSnapshot *scene_extract_tick(const SceneEngineView *v,const SceneHostView *
              * 02DC0 reuses a loaded 0x46 cell, so a matching pre-movement
              * cell is the drawn one (lane e3geo). */
             a.cache_cell=ref[0] || (own!=65535 && (uint16_t)ref[1]==own)?(uint16_t)ref[1]:65535;
+            /* The frame changed before the draw (0x46 still names the previous
+             * frame's cell), 03CD0 decoded it in this dispatch's 08B20 and the
+             * owner was released afterwards:
+             * 03CD0 stores b_02 only after the decode returns, so a b_02 that
+             * differs from the pre-movement copy is this decode's head (L2
+             * dummy breaking, tick 1759). The texture producer still decides
+             * whether those cells hold the frame (lane e3own). */
+            if(!ref[0] && host->pre_links && host->pre_links[slot]!=(uint16_t)ref[1] && (uint16_t)ref[1]!=65535)a.cache_cell=(uint16_t)ref[1];
         }
         for(k=0;k<host->submission_count;k++){
             const SceneActor *draw=&host->submissions[k].state;

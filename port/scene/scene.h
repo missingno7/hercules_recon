@@ -148,7 +148,8 @@ typedef struct SceneActor {
                          * The layer field is an ENG1 profile when engine==1. */
     int16_t rotation[4];
     int32_t reserved_translation[3]; /* Zero: +0x78 in a pooled actor can hold pointers. */
-    uint16_t scale[3], cache_cell, palette_override, palette_loaded, clut_slot, pad;
+    uint16_t scale[3], cache_cell, palette_override, palette_loaded, clut_slot;
+    int16_t y_offset; /* Native +0x26: 058E0 clip-band lift, 23440 zoff (0x40000). */
     uint32_t first_part, part_count, animation_fraction, shape_id;
 } SceneActor;
 typedef struct SceneSpritePart {

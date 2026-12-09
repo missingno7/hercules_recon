@@ -179,9 +179,11 @@ static int claim_proven(const ActorResource *r,const Life *life,uint32_t f,const
 {return life->observed && life->dirty_window!=window_serial && frame_rle(r,f,parts,count);}
 /* A frame's parts against its use-table chain: each non-bit7 part takes the
  * next link, lies inside the quadrants its link bits name, and the cell mask
- * holds them; the chain must end at 0xFFFF. Returns the part count or -1. */
+ * holds them; the chain must end at 0xFFFF. Returns the part count or -1.
+ * retired: the chain was released instead, so the mask holds none of them
+ * (03CD0 release 05310/04410 clears live_mask along the same links). */
 typedef struct ChainPart {uint16_t cell;uint8_t slot,width,height,bits;} ChainPart;
-static int chain_parts(const SceneProducerView *v,uint16_t link,const unsigned char *parts,uint32_t count,ChainPart *out)
+static int chain_walk(const SceneProducerView *v,uint16_t link,const unsigned char *parts,uint32_t count,ChainPart *out,int retired)
 {
     uint32_t p,m=0;
     for(p=0;p<count;p++){unsigned c=parts[p*4];uint16_t k,bits;int x0,y0,w,rows,touched=0,s,q;
@@ -190,11 +192,85 @@ static int chain_parts(const SceneProducerView *v,uint16_t link,const unsigned c
         w=((c&3)*2+2)*4;rows=(c&12)*2+8;x0=(s&1)*16;y0=(s>>1)*16;
         if(x0+w>32 || y0+rows>32)return -1;
         for(q=0;q<4;q++)if(((q&1)?x0+w>16:x0<16) && ((q>>1)?y0+rows>16:y0<16))touched|=1<<q;
-        if((touched&~bits) || (v->cells[k*6]&bits)!=bits)return -1;
+        if((touched&~bits) || (v->cells[k*6]&bits)!=(retired?0:bits))return -1;
+        /* 04CA0 picks the link bits from the part's size class (quad): a free
+         * quadrant (1/2/4/8), 3 or 12, 5 or 9, else a new cell with ENG3
+         * 0x39AB8 {1,3,5,15}[quad]. A retired walk must reproduce exactly that
+         * class, not merely fit inside the quadrants. */
+        if(retired){int quad=((c>>1)&1)+((c>>2)&2);
+            if(quad==0?(bits!=1&&bits!=2&&bits!=4&&bits!=8):quad==1?(bits!=3&&bits!=12):quad==2?(bits!=5&&bits!=9):bits!=15)return -1;}
         out[m].cell=k;out[m].slot=(uint8_t)s;out[m].width=(uint8_t)w;out[m].height=(uint8_t)rows;out[m].bits=(uint8_t)bits;m++;
         link=v->cells[k*6+2+s];
     }
     return link==0xffff?(int)m:-1;
+}
+static int chain_parts(const SceneProducerView *v,uint16_t link,const unsigned char *parts,uint32_t count,ChainPart *out)
+{return chain_walk(v,link,parts,count,out,0);}
+/* Use-table links (b_02) as they were at the last window end, per resource
+ * table. 03CD0 writes b_02 only after a decode (04CA0) returns and release
+ * keeps it, so a link that differs from this copy was decoded since. */
+static uint16_t *window_links[10];static const void *window_links_owner[10];static uint32_t window_links_count[10],retired_certified;
+static void remember_links(const SceneProducerView *v)
+{
+    uint32_t i,f;
+    for(i=0;i<10;i++){const ActorResource *r=i<v->resource_count?&v->resources[i]:NULL;const uint16_t *use;
+        window_links_owner[i]=NULL;if(!r || !r->references)continue;use=(const uint16_t *)r->references;
+        if(!span(use,4*((size_t)r->entry_count+1)))continue;
+        if(window_links_count[i]<(uint32_t)r->entry_count+1){uint16_t *n=realloc(window_links[i],((size_t)r->entry_count+1)*2);if(!n)fail("link copy allocation");
+            window_links[i]=n;window_links_count[i]=(uint32_t)r->entry_count+1;}
+        for(f=0;f<=r->entry_count;f++)window_links[i][f]=use[f*2+1];
+        window_links_owner[i]=r->references;
+    }
+}
+static int decoded_since_window(const ActorResource *r,uint32_t i,uint32_t f)
+{return i<10 && window_links_owner[i]==r->references && f<window_links_count[i] && window_links[i][f]!=((const uint16_t *)r->references)[f*2+1];}
+/* Retired chains (lane e3own). 03CD0 decodes an actor's frame during the
+ * 08B20 draw and the actor can be removed later in the same dispatch: its
+ * release (05310/04410) clears live_mask along the chain but keeps b_02 and
+ * the cell links, and the frame-end 041D0 flushes the window after that. The
+ * host still rasterizes the frame's packets from those uploaded bytes (L2
+ * target dummy: frame 431 at tick 701, when the dummy breaks), so they are
+ * that frame's decode. A released chain is certified only when
+ * - its b_02 changed since the last window end (03CD0 stores b_02 only after
+ *   a decode returns, so the head was decoded in this window),
+ * - its use count is 0 and every walked quadrant is mask-free,
+ * - every walked cell is in this window's cell list,
+ * - the walk reproduces the frame's checked RLE parts with 04CA0's exact
+ *   quadrant classes and ends at 0xFFFF, the resource file read before the
+ *   window (claim_proven), and
+ * - no live chain and no other released chain decoded in this window walks
+ *   any of its quadrants (a released b_02 unchanged since the last window end
+ *   names an older decode whose cells were reallocated; it holds nothing).
+ * out receives RLE only for this upload's final positions of its cells.
+ * Residual limit: a frame re-decoded in this window into its previous head
+ * keeps an unchanged b_02 and is not seen as a holder. */
+static void retired_window(const SceneProducerView *v,uint32_t first,uint32_t total,const int *pos_of,unsigned char *out)
+{
+    int in_window[256];uint32_t holder[32][4],i,f,t;
+    for(i=0;i<256;i++)in_window[i]=-1;
+    for(t=0;t<total;t++)if(v->window_cells[t]<256)in_window[v->window_cells[t]]=(int)t;
+    for(t=0;t<32;t++)holder[t][0]=holder[t][1]=holder[t][2]=holder[t][3]=HOLD_NONE;
+    for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;
+        if(!r->references)continue;use=(const uint16_t *)r->references;if(!span(use,4*((size_t)r->entry_count+1)))return;
+        for(f=0;f<=r->entry_count;f++){uint16_t link=use[f*2+1];
+            if(link==0xffff || !(link&15) || (!use[f*2] && !decoded_since_window(r,i,f)))continue;
+            chain_touches(v,link,in_window,holder,use[f*2]?HOLD_UNPROVEN:(i<<16|f)+1);
+        }
+    }
+    for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;Life *life;
+        if(!r->references)continue;use=(const uint16_t *)r->references;life=span(use,4*((size_t)r->entry_count+1));
+        for(f=0;f<=r->entry_count;f++){uint16_t link=use[f*2+1];const unsigned char *parts;uint32_t count,p,who=(i<<16|f)+1;ChainPart cp[256];int m,ok=1,q;
+            if(use[f*2] || link==0xffff || !(link&15) || !decoded_since_window(r,i,f) || !chain_touches(v,link,in_window,NULL,0))continue;
+            if(!claim_proven(r,life,f,&parts,&count) || (m=chain_walk(v,link,parts,count,cp,1))<0)continue;
+            for(p=0;p<(uint32_t)m && ok;p++){if(in_window[cp[p].cell]<0){ok=0;break;}
+                for(q=0;q<4;q++)if((cp[p].bits&(1u<<q)) && holder[in_window[cp[p].cell]][q]!=who)ok=0;}
+            if(!ok)continue;
+            for(p=0;p<(uint32_t)m;p++)if(pos_of[cp[p].cell]>=0 && in_window[cp[p].cell]==(int)first+pos_of[cp[p].cell]){
+                int y,x0=(cp[p].slot&1)*16,y0=(cp[p].slot>>1)*16;
+                for(y=0;y<cp[p].height;y++)memset(out+pos_of[cp[p].cell]*1024+(y0+y)*32+x0,RLE,cp[p].width);
+                retired_certified++;}
+        }
+    }
 }
 /* Mid-decode window overflow. 04CA0's allocation path ('got', cnt>=0x20)
  * flushes the full window through 050D0 while the decoding frame's chain head
@@ -286,6 +362,7 @@ static uint32_t staging_window(const SceneProducerView *v,const int16_t *rect,ui
         }
     }
     defer_open(v,rect,first,runs,pos_of,holder,id);
+    retired_window(v,first,total,pos_of,out);
     /* Certify each proven chain's part rectangles in uploaded positions, only
      * after its whole chain matched the frame's parts and ended at 0xFFFF. */
     for(i=0;i<v->resource_count;i++){const ActorResource *r=&v->resources[i];const uint16_t *use;uint32_t f;Life *life;
@@ -391,7 +468,7 @@ static void upload_certificates(const void *rectangle,const void *source)
             Life *l=span(v.staging,32768);uint32_t pending;memset(input,0,n);
             if(l && l->observed && l->owner==(uintptr_t)v.staging_owner)staging_window(&v,r,(uint32_t)(s-(uintptr_t)v.staging),n,input,id);else staging_why=1;
             /* A flush that leaves nothing pending ends the window. */
-            if(v.window_pending){memcpy(&pending,v.window_pending,4);if(!pending)++window_serial;}
+            if(v.window_pending){memcpy(&pending,v.window_pending,4);if(!pending){++window_serial;remember_links(&v);}}
         }
         if(v.palette && s>=(uintptr_t)v.palette && s-(uintptr_t)v.palette<32*512 && n<=32*512-(s-(uintptr_t)v.palette)){
             Life *l=span(v.palette,32*512);if(l && l->observed && l->owner==(uintptr_t)v.palette_owner){
@@ -408,8 +485,8 @@ static void upload_certificates(const void *rectangle,const void *source)
         if(log){uint32_t proven=0,k;Life *l=span(source,1);uintptr_t s=(uintptr_t)source;int in_staging=0,in_palette=0;SceneProducerView w;
             for(k=0;k<n;k++)proven+=input[k]!=0;
             if(view(&w)){in_staging=w.staging&&s>=(uintptr_t)w.staging&&s-(uintptr_t)w.staging<32768;in_palette=w.palette&&s>=(uintptr_t)w.palette&&s-(uintptr_t)w.palette<32*512;}
-            fprintf(log,"{\"event\":%u,\"tick\":%u,\"engine\":%u,\"rect\":[%d,%d,%d,%d],\"bytes\":%u,\"proven\":%u,\"arena\":%d,\"life\":%u,\"observed\":%d,\"life_offset\":%u,\"staging\":%d,\"why\":%d,\"claims\":%d,\"parts\":%d,\"window\":%u,\"palette\":%d,\"deferred\":%u,\"deferred_certified\":%u}\n",
-                id,tick,engine,r[0],r[1],r[2],r[3],n,proven,within(s,1),l?l->id:0,l?l->observed:0,l?(uint32_t)(s-l->base):0,in_staging,staging_why,staging_claims,staging_parts,window_serial,in_palette,deferred_count,deferred_certified);}
+            fprintf(log,"{\"event\":%u,\"tick\":%u,\"engine\":%u,\"rect\":[%d,%d,%d,%d],\"bytes\":%u,\"proven\":%u,\"arena\":%d,\"life\":%u,\"observed\":%d,\"life_offset\":%u,\"staging\":%d,\"why\":%d,\"claims\":%d,\"parts\":%d,\"window\":%u,\"palette\":%d,\"deferred\":%u,\"deferred_certified\":%u,\"retired_certified\":%u}\n",
+                id,tick,engine,r[0],r[1],r[2],r[3],n,proven,within(s,1),l?l->id:0,l?l->observed:0,l?(uint32_t)(s-l->base):0,in_staging,staging_why,staging_claims,staging_parts,window_serial,in_palette,deferred_count,deferred_certified,retired_certified);}
     }
     n=0;
     for(row=0;row<r[3];row++)for(b=0;b<r[2]*2;b++,n++){
@@ -465,7 +542,7 @@ const SceneTextureValidity *scene_producer_regions(uint32_t epoch,uint32_t *coun
 static const SceneTextureValidity *partition(uint32_t epoch,uint32_t *count)
 {
     uint32_t i,k;SceneProducerView v;int have=view(&v);*count=0;
-    if(have){uint32_t window=0;if(v.window_pending)memcpy(&window,v.window_pending,4);resolve_deferred(&v,window);}
+    if(have){uint32_t window=0;if(v.window_pending)memcpy(&window,v.window_pending,4);resolve_deferred(&v,window);if(!window)remember_links(&v);}
     deferred_count=0; /* every decode has returned by the tick's end */
     /* Assignment is a logical lifetime boundary even when old raw bytes are
      * still in VRAM. Never permit unassigned rows from a replacement cache. */
