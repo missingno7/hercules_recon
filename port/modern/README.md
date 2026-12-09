@@ -268,6 +268,42 @@ units in front of the eye (L10 near slab, MAC Z 5..12) shows a different texel
 spread than the host's affine 4-gon edge walk; the selected faces, UVs, CLUT
 and texture window are the original's.
 
+ENG3 near-camera selection (lane e3near). Terrain faces are selected with the
+original integers (`native_cell`/`native_terrain_point`): per row 20B60
+(straight) or 21200 (curved) build the cell matrix (BB00, BC30 x2, even-floored
+translation), each packed point goes through 20C50/20ED0/21390/21A10's integer
+offsets and host B920, and 206F0's NCLIP over v0,v1,v2 (MAC0<0 rejects winding
+0, MAC0>0 winding 1) plus the host 0x800 span refusal decide the face; a face
+with a clamped corner (MAC Z<1) is not drawn (open: the host draws such a
+face from its wrapped corners when the span stays below 0x800; classic emits 10
+such faces in L2 mixed, ticks 20-23, 52 and 704). Accepted faces draw both GPU triangles without GPU culling at the
+continuous vertices (positions unchanged). Measured with
+`HERCULES_E3OBJ_REJECTS` packet dumps on L2/L8/L10 walk-left and mixed, every
+tick: 3.95M accepted on-screen (and 0.93M off-screen) terrain faces all equal a
+classic packet's four WORD SXY; none of 0.99M NCLIP-rejected faces appears there. 204C0's column walk (eight
+columns per side, ending after a straight cell whose reference point projects
+outside SX -0x20..0x140 resp. 0..0x160) is reproduced as a diagnostic category
+only: it is a screen bound, so unvisited cells are still drawn (on L2 a few far
+horizon faces per tick fall inside the 4:3 view; none near the camera).
+Objects now follow 24B00/23D90's whole-object gates, which modern had replaced
+by GPU clipping: 24B00 zeroes w_10 when the actor X>>7 is at or past the
+layer's engine row range end, or (X - w_03a*32/256 - 0x30)>>7 is before its
+first row; 23D90 draws nothing when (w_10-1) > 0x67F unsigned (anchor MAC Z
+below 4 or beyond 0x1A03), and when the unsigned WORD w_0c > 0x140 or w_0e >
+0xF0 it calls 24A00 (TITLE 19570, matched), which culls the object when its
+anchor SXY plus the shape radius (scale*(focal>>1)/w_10*k>>8) misses the view.
+The depth and range gates are not screen bounds and apply in 16:9; 19570's X
+interval widens to the modern 16:9 view (-54..374). w_0c/w_0e/w_10 come from
+the native anchor (24B00: B920 SXY, MAC Z/4). These gates removed the L2
+one-tick left-half polygon (anchor MAC Z 1..3, w_10 0, ticks 1627/1634), the
+L2 right-edge rock (range first row passed, walk-left 1280 cluster) and the
+L8 near slabs at 2878/2917. Measured the same way: no gated face appears in a
+classic packet (10,798 gated faces); all 658,470 accepted on-screen object
+faces stay exact. By design and unchanged:
+near faces with a corner a few units in front of the eye (L10 rock, L8 wall at
+mixed 320) show perspective-correct texel spread where the host walks UV
+affinely across the screen; their faces, SXY, UVs and CLUT rows are equal.
+
 The source plane for the tick100 left shadow is 3..9 world units below sloping
 terrain. A bounded O16 receiver policy projects its silhouette along camera rays
 onto a nearby static opaque ground triangle (within64 units, slope <=37 degrees).

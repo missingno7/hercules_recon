@@ -747,7 +747,7 @@ static Vec eng3_world(const SceneCamera &c,const int32_t mac[3]){
  * 193E0's UNROTATED camera-space offset (o*w)>>7. Each vertex then goes through
  * handler 24280/24420 -> host B6F0/B920: MAC = WORD((M*V>>12)+T), MAC Z<1 -> 1,
  * SXY = WORD(((H<<16)/Z * MAC >> 16) + OF) in 32-bit wrapping arithmetic. */
-struct NativeObject {int16_t m[3][3];int32_t t[3];};
+struct NativeObject {int16_t m[3][3];int32_t t[3];int16_t sx,sy,w10;};
 static bool native_object(const SceneActor &a,const SceneObjectShape &shape,Span<SceneLayer> layers,Span<SceneTrackCell> tracks,Span<int16_t> T,const SceneCamera &cam,NativeObject &o){
     int32_t trans[3],r=0;if(!native_anchor(a,layers,tracks,T,cam,trans,&r))return false;
     const int16_t pad=int16_t(r*2);
@@ -758,6 +758,8 @@ static bool native_object(const SceneActor &a,const SceneObjectShape &shape,Span
     else{int32_t s=x!=0x100?int32_t(x<<5):0x2000,v[3]={s,s,s};native_bc30(o.m,v);}
     const int32_t k=int32_t(shape.origin_packed);
     for(int i=0;i<3;i++)o.t[i]=trans[i];
+    // 24B00: w_0c/w_0e = the anchor's B920 SXY, w_10 = MAC Z/4 (24B00 range gates are the caller's).
+    {const int32_t h=int32_t(uint32_t(cam.focal)<<16)/trans[2];o.sx=int16_t((nmul(h,trans[0])>>16)+cam.center_x);o.sy=int16_t((nmul(h,trans[1])>>16)+cam.center_y);o.w10=int16_t(trans[2]/4);}
     if(k){
         const int32_t ox=int8_t(k),oy=int16_t(k>>8),oz=k>>24;
         o.t[0]+=(ox*int32_t(x))>>7;
@@ -765,6 +767,18 @@ static bool native_object(const SceneActor &a,const SceneObjectShape &shape,Span
         else{o.t[1]+=(oy*int32_t(x))>>7;o.t[2]+=(oz*int32_t(x))>>7;}
     }
     return true;
+}
+/* TITLE 19570 (ENG3 twin 24A00), matched source src/title/u17cb0.cpp: screen
+ * radius m = (scale*(focal>>1)/w_10 * k)>>8 with k the shape's cull byte; the
+ * object is culled when its anchor SXY +- m misses 0..0x140 x 0..0xF0
+ * (unsigned compares). x0/width select that X interval (original 0, 0x140). */
+static bool object_radius_cull(const SceneActor &a,const SceneObjectShape &shape,const SceneCamera &cam,const NativeObject &o,int32_t x0,int32_t width){
+    if(!o.w10)return true;
+    const int32_t h=cam.focal>>1,k=int32_t(shape.cull_radius&255);
+    const int32_t q1=int32_t(uint16_t(a.scale[0]))*h/o.w10,q=(a.render_flags&0x80)?int32_t(uint16_t(a.scale[1]))*h/o.w10:q1;
+    const int32_t m1=(q1*k)>>8,m=(q*k)>>8;
+    if(uint32_t(o.sx-x0+m1)>uint32_t(m1*2+width))return true;
+    return uint32_t(m*2+0xf0)<uint32_t(o.sy+m);
 }
 struct NativeVertex {int32_t mac[3];int16_t sx,sy;bool clamped;};
 static NativeVertex native_vertex(const NativeObject &o,const SceneCamera &cam,int16_t vx,int16_t vy,int16_t vz){
@@ -778,6 +792,72 @@ static NativeVertex native_vertex(const NativeObject &o,const SceneCamera &cam,i
 // Host B4B0 NCLIP on WORD SXY (32-bit wrapping sum); 23EF0 rejects MAC0 > 0.
 static int32_t native_nclip(const NativeVertex &a,const NativeVertex &b,const NativeVertex &c){
     return int32_t(uint32_t(nmul(a.sx,b.sy))+uint32_t(nmul(b.sx,c.sy))+uint32_t(nmul(c.sx,a.sy))-uint32_t(nmul(a.sx,c.sy))-uint32_t(nmul(b.sx,a.sy))-uint32_t(nmul(c.sx,b.sy)));
+}
+/* ENG3 terrain vertices exactly as 204C0 -> 206F0 produce them (lane e3near;
+ * src/eng3/track_unit_20010.cpp). Per row, 20B60 (straight) or 21200 (curved)
+ * load the cell matrix: host BB00 of (pitch, -(angle08+yaw), 0) resp.
+ * (pitch, 0, 0), BC30 by table 39518 (0x2000, x2), translation
+ * (tx&~1, 0, tz*2) from the cell origin >>12, resp. from the pivot cell >>6
+ * plus the 1304-unit curve radius, >>11 &~1. Each packed stream point then
+ * goes through host B920 (native_vertex): straight 20C50/20ED0 add
+ * ((col<<7)-0x2C0 +-2*s8, (w>>7)&~1 + y, (w>>23)&~1 + ((row-pivot)<<7));
+ * curved 21390/21A10 rotate 2*s8 about the pivot by the WORD angle
+ * base +- (w>>24) with base ((row-pivot+16)<<6)+angle (curve 1) or
+ * ((pivot-row-16)<<6)+angle (curve 2). y = lateral<<5 - (s8(packed>>24)&~1)*2
+ * - view.y in every projector. */
+static void native_cell(Span<int16_t> T,const SceneCamera &cam,const SceneTrackCell &c,const SceneTrackCell &pc,NativeObject &o,int32_t &angle){
+    const int32_t *v=cam.view;const int32_t yaw=v[4];const int32_t cc=T[(yaw-0x400)&0xfff],s=T[yaw&0xfff];int16_t r[3]={int16_t(v[3]),0,0};
+    if(!c.curve){
+        int32_t x=(c.x-v[0])>>12,z=(c.z-v[2])>>12;
+        int32_t tz=(int32_t(uint32_t(nmul(x,cc))+uint32_t(nmul(z,s)))>>12)+cam.height;
+        int32_t tx=int32_t(uint32_t(nmul(x,s))-uint32_t(nmul(z,cc)))>>11;
+        o.t[0]=tx&~1;o.t[1]=0;o.t[2]=tz*2;angle=-(c.angle08+yaw);r[1]=int16_t(angle);
+    }else{
+        int32_t a=-(c.angle0a+yaw),b;
+        int32_t x=(pc.x-v[0])>>6,z=(pc.z-v[2])>>6;
+        int32_t tz=int32_t(uint32_t(nmul(x,cc))+uint32_t(nmul(z,s)))>>6;
+        int32_t tx=int32_t(uint32_t(nmul(x,s))-uint32_t(nmul(z,cc)))>>6;
+        if(c.curve==1){tx+=T[a&0xfff]*1304;b=a+0x400;}else{tx+=T[(a-0x800)&0xfff]*1304;b=a-0x400;}
+        o.t[2]=(int32_t(uint32_t(T[b&0xfff]*1304)+uint32_t(tz)+(uint32_t(cam.height)<<12))>>11)&~1;
+        o.t[0]=(tx>>11)&~1;o.t[1]=0;angle=a&0xfff;
+    }
+    native_bb00(T,r,o.m);const int32_t sc[3]={0x2000,0x2000,0x2000};native_bc30(o.m,sc);
+}
+static void native_terrain_point(Span<int16_t> T,const SceneTrackCell &c,int32_t angle,int col,int row,int32_t lateral,uint32_t packed,int32_t view_y,uint32_t value,bool winding,int16_t p[3]){
+    const int32_t y=lateral*32-((int8_t(packed>>24))&~1)*2-view_y,w=int32_t(value),s=int8_t(value)*2;
+    p[1]=int16_t(((w>>7)&~1)+y);
+    if(!c.curve){p[0]=int16_t((col<<7)-0x2c0+(winding?s:-s));p[2]=int16_t(((w>>23)&~1)+((row-c.pivot)<<7));return;}
+    int16_t a,rr;const int16_t t=int16_t(w>>24);
+    if(c.curve==1){const int32_t radius=0x7d8-col*128,base=((row-c.pivot+16)<<6)+angle;a=int16_t(base+t);rr=int16_t(winding?s-radius:-radius-s);}
+    else{const int32_t radius=-600-col*128,base=((c.pivot-row-16)<<6)+angle;a=int16_t(base-t);rr=int16_t(winding?radius-s:radius+s);}
+    p[0]=int16_t((T[(a-0x400)&0xfff]*rr)>>12);p[2]=int16_t((T[a&0xfff]*rr)>>12);
+}
+/* 204C0 column walk for one (row, stream) entry: side 0 visits view.column+j
+ * (j<8), side 1 view.column-j (1<=j<9); a forward empty run skips (w>>1)&31
+ * resp. (w>>6)&31 columns. A straight cell whose reference point
+ * ((col<<7)-0x2C0, y, (row-pivot)<<7) projects outside SX -0x20..0x140 (side 0)
+ * or 0..0x160 (side 1) is still drawn but ends that side (20C50/20ED0
+ * visit.stop). Curved projectors never stop. Marks visited columns. */
+static void native_walk(Span<int16_t> T,const SceneCamera &cam,const SceneTrackCell &c,const NativeObject &o,int row,int32_t lateral,
+                        const uint32_t *words,uint32_t columns,Span<SceneMesh> meshes,std::vector<uint8_t> &visited){
+    visited.assign(columns,0);const int32_t vc=cam.view[8];
+    for(int side=0;side<2;side++){
+        int limit=side?9:8;bool stop=false;
+        for(int j=side;j<limit;j++){
+            uint32_t col=uint32_t(side?vc-j:vc+j);if(col>=columns)break;
+            uint32_t value=words[col];
+            if(value&1){j+=side?(value>>6)&31:(value>>1)&31;continue;}
+            visited[col]=1;
+            // 206F0 returns before the projector for an empty shape.
+            const uint32_t id=(value>>1)&1023;if(!id||id>meshes.n||!meshes[id-1].point_count)continue;
+            if(!c.curve&&!stop){
+                const int16_t ref[3]={int16_t((int32_t(col)<<7)-0x2c0),int16_t(lateral*32-((int8_t(value>>24))&~1)*2-cam.view[1]),int16_t((row-c.pivot)<<7)};
+                int16_t sx=native_vertex(o,cam,ref[0],ref[1],ref[2]).sx;
+                if(side?(sx<0||sx>0x160):(sx>0x140||sx<-0x20))stop=true;
+            }
+            if(stop)limit=j+1;
+        }
+    }
 }
 struct Receiver {Vec p,e0,e1;};
 static Vec receiver_point(Vec p,const SceneCamera &camera,const std::vector<Receiver>&ground){
@@ -868,12 +948,17 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
     auto colours=section<uint32_t>(tick,SCENE_COLORS);const bool native_fog=fogs.n&&trig.n==4096;
     /* Modern widening visits more columns on the SAME engine-eligible layers
      * and rows. No writes to 4078C, no disconnected layer admission. */
+    std::vector<uint8_t> visited;
     for(uint32_t li=0;li<layers.n&&li<ranges.n;li++){
         auto l=layers[li];auto r=ranges[li];if(r.tick!=int(tick->tick)-1)continue;
         for(uint32_t si=0;si<l.stream_count;si++){
             auto stream=streams[l.first_stream+si];auto lane=lanes[stream.lane];
             for(int row=std::max(0,r.first);row<std::min(int(lane.rows),r.end)&&row<int(l.track_count);row++){
                 auto c=tracks[l.first_track+row];double angle=-c.angle08*tau/4096;
+                // Native 20B60/21200 cell matrix and 204C0 column walk (native_cell, native_walk).
+                NativeObject ncell{};int32_t nangle=0;const bool tnat=trig.n==4096&&(!c.curve||c.pivot<l.track_count);
+                if(tnat){native_cell(trig,f.camera,c,c.curve?tracks[l.first_track+c.pivot]:c,ncell,nangle);
+                    native_walk(trig,f.camera,c,ncell,row,stream.lateral,words.p+lane.first_word+row*lane.columns,lane.columns,meshes,visited);}
                 for(uint32_t col=0;col<lane.columns;col++){
                     uint32_t packed=words[lane.first_word+row*lane.columns+col],id=(packed>>1)&1023;
                     if(packed&1){col+=(packed>>1)&31;continue;} // Authored forward empty run, 204C0.
@@ -910,9 +995,31 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                         Vec centre{};for(auto v:p)centre=add(centre,{v.x/mesh.point_count,v.y/mesh.point_count,v.z/mesh.point_count});
                         fog=std::clamp((int(depth(f.camera,centre)/4)-64)>>5,1,29);
                     }
+                    NativeVertex nv[64];
+                    if(tnat)for(uint32_t pi=0;pi<mesh.point_count&&pi<64;pi++){int16_t ip[3];
+                        native_terrain_point(trig,c,nangle,int(col),row,stream.lateral,packed,f.camera.view[1],points[mesh.first_point+pi],mirror,ip);
+                        nv[pi]=native_vertex(ncell,f.camera,ip[0],ip[1],ip[2]);}
                     for(uint32_t fi=0;fi<mesh.face_count;fi++){
                         auto face=faces[mesh.first_face+fi];Vec q[4];for(int k=0;k<4;k++)q[k]=p.at(face.vertex[k]);
-                        if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
+                        int reject=0;
+                        if(tnat){
+                            // 206F0: NCLIP(v0,v1,v2) on WORD SXY, MAC0<0 rejects (winding 0), MAC0>0 (winding 1);
+                            // then host AC60 -> D420/E680 refuses a WORD-SXY span >= 0x800.
+                            const NativeVertex *n[4];for(int k=0;k<4;k++)n[k]=&nv[face.vertex[k]];
+                            const int32_t mac0=native_nclip(*n[0],*n[1],*n[2]);
+                            int x0=n[0]->sx,x1=x0,y0=n[0]->sy,y1=y0;for(int k=1;k<4;k++){x0=std::min<int>(x0,n[k]->sx);x1=std::max<int>(x1,n[k]->sx);y0=std::min<int>(y0,n[k]->sy);y1=std::max<int>(y1,n[k]->sy);}
+                            if(mirror?mac0>0:mac0<0)reject=1;
+                            else if(x1-x0>=0x800||y1-y0>=0x800)reject=2;
+                            else if(n[0]->clamped||n[1]->clamped||n[2]->clamped||n[3]->clamped)reject=3;
+                            else if(!visited[col])reject=4;
+                            // The 204C0 walk stop (reject 4) is a screen bound and is not replayed: the
+                            // face is still drawn (diagnostic category only, port/modern/README.md).
+                            static const bool rejects=getenv("HERCULES_E3OBJ_REJECTS")!=nullptr;
+                            if(reject&&reject!=4){(reject==1?f.terrain_nclip:reject==2?f.host_oversize:reject==3?f.terrain_clamped:f.host_oversize)++;
+                                if(rejects){TerrainFace t{};t.first=UINT32_MAX;t.row=row;t.column=int(col);t.layer=uint8_t(li);t.face=uint8_t(fi);t.flags=TERRAIN_NATIVE|TERRAIN_REJECTED;t.continuous_front=uint8_t(reject);
+                                    for(int k=0;k<4;k++){t.nx[k]=n[k]->sx;t.ny[k]=n[k]->sy;}f.terrain_faces.push_back(t);}
+                                continue;}
+                        }else if(eng3_host_oversize(f.camera,q)){f.host_oversize++;continue;}
                         auto mat=mats[face.material];int shade=128;
                         if(native_fog&&(mat.flags&1)&&colours.n){
                             // E680 semitransparency: red of colour lane 0 selects the shade row.
@@ -923,7 +1030,9 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                         }
                         quad(f,q,mat,fog,0,shade,(mat.flags&1)?2:1);
                         eng3_terrain_record(f,q,row,int(col),int(li),fi,(mat.flags&1)?TERRAIN_SEMI:0);
-                        for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=mirror?2.f:1.f;
+                        if(tnat){auto &t=f.terrain_faces.back();for(int k=0;k<4;k++){t.nx[k]=nv[face.vertex[k]].sx;t.ny[k]=nv[face.vertex[k]].sy;}t.flags|=TERRAIN_NATIVE;t.continuous_front=uint8_t(reject);}
+                        // Native faces were already side-tested by 206F0's NCLIP: no GPU culling.
+                        for(size_t vi=f.vertices.size()-6;vi<f.vertices.size();vi++)f.vertices[vi].pad=tnat?0.f:mirror?2.f:1.f;
                         if(mat.flags&1)f.batches.back().depth+=float(face.material_word>>24)*4;
                     }
                 }
@@ -964,7 +1073,23 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
         const SceneObjectInstance *instance=nullptr;for(uint32_t ii=0;ii<instances.n;ii++)if(instances[ii].actor==ai&&((instances[ii].flags&8)!=0)==pre_objects&&(instances[ii].flags&1)){instance=&instances[ii];break;}
         // 23EF0 per-vertex native projection (native_object): vertex positions,
         // NCLIP side and host admission follow the original integers.
-        NativeObject nob;const bool nat=native_object(a,shape,layers,tracks,trig,f.camera,nob);
+        NativeObject nob;const bool nat=native_object(a,shape,layers,tracks,trig,f.camera,nob);bool gated=false;
+        if(nat){
+            // 23D90 object gates (ENG3.DLL 23D96..23DE8, static read): (w_10-1) > 0x67F
+            // (unsigned) draws nothing; an unsigned WORD w_0c > 0x140 or w_0e > 0xF0 calls
+            // 24A00 (= TITLE 19570, matched) and a nonzero result draws nothing.
+            bool cull=uint32_t(int32_t(nob.w10)-1)>0x67fu,radius=false;
+            // 24B00 (before 24BB0): the layer's engine row range [first,end) from this
+            // frame's 204C0; X>>7 >= end, or (X - w_03a*32/256 - 0x30)>>7 < first, sets w_10 = 0.
+            if(a.layer<ranges.n){const auto rg=ranges[a.layer];const int32_t x=int16_t(uint32_t(a.position[0])>>16);
+                if((x>>7)>=rg.end||((x-((int32_t(uint16_t(a.scale[0]))<<5)>>8)-0x30)>>7)<rg.first)cull=true;}
+            // 19570 is a screen bound: 16:9 widens its X interval to the modern view (-54..374).
+            const int32_t vx0=wide?-54:0,vw=wide?428:0x140;
+            if(!cull&&(uint16_t(nob.sx-vx0)>vw||uint16_t(nob.sy)>0xf0))radius=cull=object_radius_cull(a,shape,f.camera,nob,vx0,vw);
+            if(cull){(radius?f.object_radius_culled:f.object_depth_culled)++;
+                // Diagnostic (HERCULES_E3OBJ_REJECTS): keep visiting to record every face as gated (code 4).
+                static const bool record_gated=getenv("HERCULES_E3OBJ_REJECTS")!=nullptr;if(!record_gated)continue;gated=true;}
+        }
         if(!nat){pos=add(pos,rot({s8(origin)*sx,s16(origin>>8)*sy,s8(origin>>24)*sz}));f.object_continuous++;}
         Vec cache[64]{};bool known[64]{};NativeVertex ncache[64]{};
         for(uint32_t bi=0;bi<blocks.n;bi++){
@@ -1006,7 +1131,8 @@ Frame compose(const SceneAssets *assets,const SceneSnapshot *tick,bool wide){
                     // SXY; the host can still draw such a face from garbage corners.
                     // Its GPU geometry would cross the eye plane, so it is not reproduced.
                     if(!reject&&(n[0]->clamped||n[1]->clamped||n[2]->clamped||n[3]->clamped))reject=3;
-                    if(reject){(reject==1?f.object_nclip:reject==2?f.host_oversize:f.object_clamped)++;
+                    if(gated)reject=4;
+                    if(reject){if(reject<4)(reject==1?f.object_nclip:reject==2?f.host_oversize:f.object_clamped)++;
                         // Diagnostic (coverage) record of a rejected native face: TERRAIN_REJECTED, code in continuous_front.
                         static const bool rejects=getenv("HERCULES_E3OBJ_REJECTS")!=nullptr;
                         if(rejects){TerrainFace t{};t.first=UINT32_MAX;t.row=-1;t.column=int(ai);t.layer=uint8_t(b.index);t.face=uint8_t(fi);t.flags=TERRAIN_NATIVE|TERRAIN_REJECTED;t.continuous_front=uint8_t(reject);
