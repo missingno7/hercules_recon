@@ -74,10 +74,11 @@ void *__cdecl host_allocate(void **output_slot, U32 requested_bytes,
                             U32 flags)
 {
     U32 preserve_output = 0;
-    U32 selected_words = 0;
-    U32 pinned;
+    U32 selected_words;
     U32 need_words;
-    PoolWord *selected = 0;
+    U32 pinned;
+    U32 words;
+    PoolWord *selected;
     PoolWord *cursor;
     PoolWord *end;
 
@@ -91,37 +92,45 @@ void *__cdecl host_allocate(void **output_slot, U32 requested_bytes,
         preserve_output = 1;
 
     flags &= 3;
+    selected = 0;
+    selected_words = 0;
     cursor = g_host_pool.starts[flags];
     end = g_host_pool.ends[flags];
     need_words = ((requested_bytes + 3) >> 2) + 2;
 
     while (cursor < end) {
-        if ((cursor->descriptor & POOL_FREE) == POOL_FREE &&
-            (cursor->descriptor & POOL_SIZE) >= need_words) {
-            selected = cursor;
-            selected_words = cursor->descriptor & POOL_SIZE;
+        words = cursor->descriptor;
+        if ((words & POOL_FREE) == POOL_FREE) {
+            words &= POOL_SIZE;
+            if (words >= need_words) {
+                selected = cursor;
+                selected_words = words;
+            }
         }
-        cursor += cursor->descriptor & POOL_SIZE;
+        cursor += words & POOL_SIZE;
     }
 
     if (selected != 0) {
-        U32 remaining = selected_words - need_words;
-        U8 *payload;
+        U32 remaining;
+        PoolWord *header;
+
+        remaining = selected_words - need_words;
+        header = selected;
+        selected += remaining;
 
         if (selected_words == need_words) {
+            header[0].descriptor = pinned | need_words;
+            header[1].owner_slot = output_slot;
+        } else {
+            header[0].descriptor = POOL_FREE | remaining;
             selected[0].descriptor = pinned | need_words;
             selected[1].owner_slot = output_slot;
-        } else {
-            selected[0].descriptor = POOL_FREE | remaining;
-            selected[remaining].descriptor = pinned | need_words;
-            selected[remaining + 1].owner_slot = output_slot;
         }
-        payload = (U8 *)&selected[remaining + 2];
 
-        host_diagnostic("Malloc Heap%d @ 0x%x,Size %d\n", flags, payload,
+        host_diagnostic("Malloc Heap%d @ 0x%x,Size %d\n", flags, selected + 2,
                         (need_words << 2) - 8);
-        *output_slot = payload;
-        return payload;
+        *output_slot = selected + 2;
+        return selected + 2;
     }
 
     if (preserve_output == 0)

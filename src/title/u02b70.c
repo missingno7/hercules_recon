@@ -496,12 +496,10 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
     unsigned long flags;
     int dx;
     unsigned char hb;
-    unsigned char flag;
     unsigned short cell;
     unsigned long attr;
     unsigned short clut;
     unsigned long *bucket;
-    unsigned short flip;
     int x0;
     int y0;
     TitlePrim *prim;
@@ -529,24 +527,20 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
     x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
     y0 = obj->unknown_00e + (signed char)*stream++;
     cell = obj->unknown_046;
-    flag = *stream;
-    hb = flag;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
-    flag &= 0x80;
-    stream++;
+    hb = *stream++;
     angle = (short)obj->unknown_074;
     sin2 = g_243e0[angle & 0x3ff] * 2;
     cos2 = g_243e0[(angle + 0x100) & 0x3ff] * 2;
     attr = (flags & 3) << 5;
     bucket = &g_title_draw_buffer->ot[TITLE_OT_SIZE - 2 - obj->unknown_010];
     prim = g_2df40;
-    flip = (unsigned short)(flags & 0x10);
     do {
         g = g_264f8[cell & 15];
         k = cell >> 4;
         v = (k * 2 + (g >> 1)) << 4;
         u = ((cell >> 8) * 2 + ((unsigned char)g & 1)) << 4;
-        if (flag) {
+        if (hb & 0x80) {
             u += (hb & 15) * 8;
             v += (hb >> 1) & 0x38;
         }
@@ -558,7 +552,7 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
         prim->w_014 = (unsigned char)(u + w - 1) + (v << 8);
         prim->w_01c = (unsigned char)u + ((v + h - 1) << 8);
         prim->w_024 = (unsigned char)(u + w - 1) + ((v + h - 1) << 8);
-        if (flip) {
+        if ((unsigned short)flags & 0x10) {
             xa = -(signed char)*stream++ * 2;
             xb = xa - w;
         } else {
@@ -581,11 +575,8 @@ void title_03420(unsigned char *stream, TitleObject *obj, unsigned char count)
         prim->next_000 = (TitlePrim *)*bucket;
         *bucket = (unsigned long)prim;
         prim->w_00e = clut;
-        hb = *stream;
         prim++;
-        flag = hb & 0x80;
-        stream++;
-        if (!flag)
+        if (!((hb = *stream++) & 0x80))
             cell = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[cell & 15]];
     } while (--count);
     g_2df40 = prim;

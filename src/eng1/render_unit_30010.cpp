@@ -592,8 +592,8 @@ typedef struct TitleVertex {
 } TitleVertex;
 typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 
-extern TitleCell g_actor_link_rows[256];
-extern signed char g_5e128[];
+extern TitleCell g_render_cells[256];
+extern signed char g_264f8[];
 extern int g_frame_setup_gate_72868;
 extern unsigned int *g_header_pointer_70d28;
 extern unsigned char *g_header_pointer_70d30;
@@ -614,10 +614,7 @@ void eng1_059f0(TitleObj *o, unsigned long *ot);
 void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
 {
     unsigned char code;
-    unsigned char more;
     unsigned short w;
-    unsigned char u0;
-    unsigned short flip;
     unsigned long flags;
     int b;
     unsigned int row;
@@ -637,7 +634,6 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
     int x2;
     int y;
     int y2;
-    unsigned char u1;
     unsigned int off;
     TitlePrim *p;
 
@@ -656,14 +652,12 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
     w = obj->w_046;
     ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->w_10];
     p = (TitlePrim *)g_frame_global_73484;
-    more = code & 0x80;
-    flip = flags & 0x10;
     do {
         row = w >> 4;
-        t = g_5e128[w & 15];
+        t = g_264f8[w & 15];
         vv = ((t >> 1) + row * 2) << 4;
         u = ((t & 1) + (w >> 8) * 2) << 4;
-        if (more) {
+        if (code & 0x80) {
             u += (code & 15) * 8;
             vv += (code >> 1) & 0x38;
         }
@@ -671,13 +665,11 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         dw = (c & 15) * 8;
         h = (c >> 1) & ~7;
         stream++;
-        u0 = (unsigned char)u;
-        p->uv_00c.words.uv = u0 + (vv << 8);
-        u1 = (unsigned char)(u + dw - 1);
-        p->uv_014.words.uv = u1 + (vv << 8);
-        p->uv_01c.words.uv = u0 + ((vv + h + 0xff) << 8);
-        p->uv_024.words.uv = ((vv + h + 0xff) << 8) + u1;
-        if (flip) {
+        p->uv_00c.words.uv = (unsigned char)u + (vv << 8);
+        p->uv_014.words.uv = (unsigned char)(u + dw - 1) + (vv << 8);
+        p->uv_01c.words.uv = (unsigned char)u + ((vv + h + 0xff) << 8);
+        p->uv_024.words.uv = (unsigned char)(u + dw - 1) + ((vv + h + 0xff) << 8);
+        if ((unsigned short)flags & 0x10) {
             x = -a - (signed char)*stream++ * 2;
             x2 = x - dw;
         } else {
@@ -696,7 +688,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c7c0();
         off = row * sizeof(TitleCell);
         /* Original30985 reads cache row+2 (72882), as the initializer writes. */
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_render_cells + off))->unknown_002;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
         v0.x = v1.x;
@@ -705,11 +697,8 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
         p->next_000 = (TitlePrim *)*ot;
         *ot = (unsigned long)p;
         p->uv_00c.words.clut = clut;
-        code = *stream;
-        more = code & 0x80;
-        stream++;
-        if (!more) {
-            w = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[w & 15]];
+        if (!((code = *stream++) & 0x80)) {
+            w = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;
@@ -720,10 +709,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
 void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
 {
     unsigned char code;
-    unsigned char more;
     unsigned short w;
-    unsigned char u0;
-    int flip;
     unsigned long flags;
     unsigned long sel;
     unsigned long colour;
@@ -746,7 +732,7 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
     int x;
     int x2;
     int y;
-    unsigned char u1;
+    int y2;
     unsigned int off;
     TitlePrim *p;
 
@@ -778,14 +764,12 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
     clut = ((obj->b_01e + 0xe0) << 6) | 0x30;
     w = obj->w_046;
     p = (TitlePrim *)g_frame_global_73484;
-    more = code & 0x80;
-    flip = flags & 0x10;
     do {
         row = w >> 4;
-        t = g_5e128[w & 15];
+        t = g_264f8[w & 15];
         vv = ((t >> 1) + row * 2) << 4;
         u = ((t & 1) + (w >> 8) * 2) << 4;
-        if (more) {
+        if (code & 0x80) {
             u += (code & 15) * 8;
             vv += (code >> 1) & 0x38;
         }
@@ -793,13 +777,11 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         dw = (c & 15) * 8;
         h = (c >> 1) & ~7;
         stream++;
-        u0 = (unsigned char)u;
-        p->uv_00c.words.uv = u0 + (vv << 8);
-        u1 = (unsigned char)(u + dw - 1);
-        p->uv_014.words.uv = u1 + (vv << 8);
-        p->uv_01c.words.uv = u0 + ((vv + h + 0xff) << 8);
-        p->uv_024.words.uv = ((vv + h + 0xff) << 8) + u1;
-        if ((unsigned short)flip) {
+        p->uv_00c.words.uv = (unsigned char)u + (vv << 8);
+        p->uv_014.words.uv = (unsigned char)(u + dw - 1) + (vv << 8);
+        p->uv_01c.words.uv = (unsigned char)u + ((vv + h + 0xff) << 8);
+        p->uv_024.words.uv = (unsigned char)(u + dw - 1) + ((vv + h + 0xff) << 8);
+        if ((unsigned short)flags & 0x10) {
             x = -a - (signed char)*stream++ * 2;
             x2 = x - dw;
         } else {
@@ -807,17 +789,18 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
             x2 = x + dw;
         }
         y = b + (signed char)*stream++ * 2 + zoff;
-        v0.y = y + h;
+        y2 = y + h;
         v0.x = x;
-        v2.x = x;
-        v1.y = y;
-        v2.y = y;
+        v0.y = y2;
         v1.x = x2;
+        v1.y = y;
+        v2.x = x;
+        v2.y = y;
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
         /* Original30C49 reads cache row+2 (72882), then ORs blend bits. */
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | blend;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_render_cells + off))->unknown_002 | blend;
         p->tex_004 = colour;
         title_0c820(p);
         v0.x = v1.x;
@@ -826,12 +809,8 @@ void eng1_30a20(unsigned char *stream, TitleObj *obj, unsigned char count)
         p->next_000 = (TitlePrim *)*ot;
         *ot = (unsigned long)p;
         p->uv_00c.words.clut = clut;
-        more = *stream;
-        code = more;
-        more &= 0x80;
-        stream++;
-        if (!more) {
-            w = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[w & 15]];
+        if (!((code = *stream++) & 0x80)) {
+            w = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;
@@ -1219,14 +1198,14 @@ void eng1_31470(TitleObj *o)
 
 int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
 {
-    TitleVertex *v0;
-    TitleVertex *v1;
-    TitleVertex *v2;
-    TitleVertex *v3;
     short more;
     int lvl;
     int dbl;
     unsigned int u0;
+    TitleVertex *v0;
+    TitleVertex *v1;
+    TitleVertex *v2;
+    TitleVertex *v3;
     unsigned int u1;
     unsigned int u2;
     unsigned long xy1;
