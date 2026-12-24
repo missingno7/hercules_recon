@@ -5,11 +5,11 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
 
   definitions  {row_id: {"before", "after"}}: an accepted RAW/RELOCATED row's own symbol is
                renamed in place in its changed unit (same contribution, new name).
-  bindings     {row_id: {"bindings_path", "bindings_sha256", "renames", "rebinds"}}: an accepted
+  bindings     {row_id: {"bindings_path", "bindings_sha256", ...}}: an accepted
                RELOCATED caller in a changed unit names a symbol differently.
       renames  {old: new}: the record is identical; only its key changes (function, import or
                file-backed data records, and local code/table records between compiler labels
-               $L<digits>; storage owners keep their own names). A label is scoped to its row, a
+               $L<digits>). A label is scoped to its row, a
                permutation within one row is allowed. The table declaration that names the label
                (tables[].symbol) follows the rename, and so do byte-table receipts in the gate's
                findings; a label named anywhere else in its binding is refused.
@@ -17,6 +17,14 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                new record is the accepted owner record of `from.row` verbatim (without its
                references); the caller's uses keep offset and type, and each addend is re-expressed
                so that rva + addend, the native destination, is unchanged and inside the owner.
+      storage_renames
+               {old: {"symbol": new, "owner_source": source, "owner_flags": optional flags}}: rename
+               a same-name bss owner and its uses throughout one module. Only the key and owner name
+               move, plus the source and optionally the flags when moving to another unit. A move to
+               another unit may keep the name (new == old). Both
+               complete objects must pass the parent's storage profile and have equal COFF identities.
+               The descendant pins the verified new owner's compile inputs. Aliased and member owners
+               cannot use this form.
 
   owner_revisions
                {source: {"before", "after", "rows": {row_id: {"bindings_path", "bindings_sha256"}}}}: a
@@ -38,7 +46,7 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                caller row that does not keeps its manifest and reads the old pin through its snapshot.
       context_additions
                {header: sha256}, optional: the revised owner's literal include closure gains exactly these
-               canonical src/ headers (the transitive closure of a new #include). They must exist now with the
+               canonical src/ or pinned SDK headers (the closure of a new #include). They must exist now with the
                declared hashes, agree exactly with the re-pin plan's context_additions of the source, and are
                added as pins to the listed rows' descendant manifests only (a parent pin of the same header must
                already carry the same hash). The re-pin after gate requires every owner context to be exactly the
@@ -56,7 +64,7 @@ import json
 import re
 
 from env import ROOT
-from evidence_keys import canonical_keys, confined_path, equivalent_keys, load_json, repository_key
+from evidence_keys import canonical_keys, confined_path, equivalent_keys, external_parts, load_json, repository_key
 
 PROFILE = 'reviewed-binding-rename-v1'
 IDENTIFIER = re.compile(r'[_?@$A-Za-z][\w@?$]*')
@@ -91,6 +99,8 @@ class Plan:
         self.rebind_pins = {}  # parent path -> {name: sha256} added from rebound owners' manifests
         self.context_pins = {}  # parent path -> {header: sha256} added by reviewed owner context additions
         self.context_additions = {}  # revised owner source -> {header: sha256}
+        self.storage_renames = {}  # row -> old -> (new, before/after owner evidence)
+        self.storage_pins = {}  # parent -> {key: (parent hash or None, new hash)}
         self.review = None
 
     def __bool__(self):
@@ -222,13 +232,15 @@ def _rebound_record(old, template, row, name):
 
 
 def derive(state, review, documents, review_path, review_sha, changed_sources, source_hashes=None,
-           context_additions=None):
+           context_additions=None, owner_build=None):
     """Validate one review against the ledger and parent manifests; return a Plan.
 
     documents maps every parent manifest path the review names to (raw bytes, parsed).
     source_hashes maps each changed source to its (before, after) sha256 as the re-pin plan declares
     them; owner revisions must agree with it exactly. context_additions maps each changed source to the
     {repository key: sha256} include-context additions the re-pin plan declares for it (None: none).
+    owner_build(side, source, flags) returns a fresh object path and its canonical compile-input
+    hashes. It is required for storage renames and runs before the strict acceptance gate.
     """
     plan = Plan()
     plan.review = (review_path, review_sha)
@@ -265,16 +277,16 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
     targets = {}
     for row_id, item in sorted(bindings.items()):
         row = rows.get(row_id)
-        if (not isinstance(item, dict) or set(item) - {'bindings_path', 'bindings_sha256', 'renames', 'rebinds', 'members'} or
-                not isinstance(item.get('renames', {}), dict) or not isinstance(item.get('rebinds', {}), dict) or
-                not isinstance(item.get('members', {}), dict) or
-                not (item.get('renames') or item.get('rebinds') or item.get('members'))):
+        forms = ('renames', 'rebinds', 'members', 'storage_renames')
+        if (not isinstance(item, dict) or set(item) - {'bindings_path', 'bindings_sha256', *forms} or
+                any(not isinstance(item.get(form, {}), dict) for form in forms) or
+                not any(item.get(form) for form in forms)):
             raise ValueError('Invalid binding rename: ' + row_id)
         binding = _accepted_binding(row, documents, item.get('bindings_path'), item.get('bindings_sha256'))
         if row['source'] not in changed_sources and not item.get('members'):
             raise ValueError('A re-issued caller must be in a changed source: ' + row_id)
         symbols = binding.get('symbols', {})
-        categories = [set(item.get(k, {})) for k in ('renames', 'rebinds', 'members')]
+        categories = [set(item.get(k, {})) for k in forms]
         if any(a & b for i, a in enumerate(categories) for b in categories[i + 1:]):
             raise ValueError('A name is renamed, rebound or migrated to a member exactly once: ' + row_id)
         derived = copy.deepcopy(binding)
@@ -289,10 +301,20 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 _check_label_rename(binding, old, new, record)
                 labels.add(old)
             elif record.get('kind') not in RENAMEABLE_KINDS:
-                raise ValueError('Storage owner records are rebound, never renamed: ' + old)
+                raise ValueError('Storage owner records require a reviewed rebind or storage rename: ' + old)
             elif _is_label(old) or _is_label(new):
                 raise ValueError('Compiler label names belong to local records only: %s -> %s' % (old, new))
             renamed[new] = copy.deepcopy(record)
+            changes[old] = (new, 0)
+        for old, spec in item.get('storage_renames', {}).items():
+            record = _renamed_storage(symbols.get(old), old, spec, changed_sources)
+            new = spec['symbol']
+            if new in symbols and new != old:
+                raise ValueError('A reviewed storage name collides with another bound symbol in ' + row_id)
+            other_fields = {key: value for key, value in binding.items() if key != 'symbols'}
+            if _mentions(other_fields, old) or any(_mentions(value, old) for name, value in symbols.items() if name != old):
+                raise ValueError('A renamed storage owner is also referenced by name elsewhere in its binding: ' + old)
+            renamed[new] = record
             changes[old] = (new, 0)
         for old, spec in item.get('rebinds', {}).items():
             record = symbols.get(old)
@@ -345,7 +367,15 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
         taken = {old: restored['symbols'].pop(new) for old, (new, _) in changes.items()}  # simultaneous: labels may permute
         for old, (new, delta) in changes.items():
             record = taken[old]
-            if old in item.get('members', {}):
+            if old in item.get('storage_renames', {}):
+                original_owner = symbols[old]['owner']
+                reviewed_owner = item['storage_renames'][old]
+                expected = dict(source=reviewed_owner['owner_source'], symbol=new,
+                                flags=reviewed_owner.get('owner_flags', original_owner['flags']))
+                if record['owner'] != expected:
+                    raise ValueError('Storage rename changed an unreviewed owner field: ' + old)
+                record['owner'] = copy.deepcopy(original_owner)
+            elif old in item.get('members', {}):
                 # The member constructor above changed only these exact fields;
                 # all native identities, uses, widths and access profiles remain verbatim.
                 expected = copy.deepcopy(symbols[old])
@@ -367,6 +397,8 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
     if revisions:
         _revise_owners(plan, state, rows, revisions, documents, bindings, changed_sources, source_hashes,
                        review_path, review_sha, context_additions or {})
+    if any(item.get('storage_renames') for item in bindings.values()):
+        _verify_storage_renames(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
     return plan
 
 
@@ -386,6 +418,139 @@ def _canonical_owner_source(name):
             not path.is_file() or path.relative_to(ROOT.resolve()).as_posix() != name):
         raise ValueError('Only canonical src/ C/C++ owner sources and headers may be revised: ' + name)
     return path
+
+
+def _renamed_storage(original, old, spec, changed_sources):
+    if (not isinstance(original, dict) or original.get('kind') != 'bss' or
+            original.get('owner_storage') not in (None, 'zero-section-v1') or
+            set(original) & {'source_alias', 'alias_profile', 'member'} or
+            not isinstance(spec, dict) or set(spec) - {'owner_flags'} != {'symbol', 'owner_source'} or
+            not _identifier(spec['symbol']) or _is_label(spec['symbol'])):
+        raise ValueError('Invalid reviewed bss storage rename: ' + old)
+    from zero_storage import owner_profile
+    owner = original.get('owner', {})
+    if not isinstance(owner, dict) or owner.get('symbol') != old:
+        raise ValueError('A storage rename requires a same-name owner: ' + old)
+    owner_profile(original, old, ROOT)
+    before, after = owner['source'], spec['owner_source']
+    if any(_canonical_owner_source(source).suffix not in ('.c', '.cpp') for source in (before, after)):
+        raise ValueError('Storage renames require canonical C/C++ owner units: ' + old)
+    if before not in changed_sources or after not in changed_sources:
+        raise ValueError('Both storage owner units must be named by the re-pin: ' + old)
+    if spec['symbol'] == old and before == after:
+        raise ValueError('A storage rename changes the name, the owner unit or both: ' + old)
+    if before == after and 'owner_flags' in spec:
+        raise ValueError('Owner flags may change only when moving storage: ' + old)
+    record = copy.deepcopy(original)
+    record['owner'] = dict(source=after, symbol=spec['symbol'], flags=spec.get('owner_flags', owner['flags']))
+    owner_profile(record, spec['symbol'], ROOT)
+    return record
+
+
+def _storage_inventory(plan, rows, bindings, documents):
+    """Check all accepted users and occupied names in the affected modules."""
+    inventory, destinations = {}, {}
+    for row_id, item in bindings.items():
+        target = rows[row_id]['target']
+        parent = documents[plan.parents[row_id][0]][1]['functions'][row_id]
+        for old, spec in item.get('storage_renames', {}).items():
+            rva = parent['symbols'][old]['rva']
+            names = inventory.setdefault(target, {})
+            if names.setdefault(old, (spec['symbol'], rva)) != (spec['symbol'], rva):
+                raise ValueError('Accepted storage name identifies multiple addresses: ' + old)
+            names = destinations.setdefault(target, {})
+            if names.setdefault(spec['symbol'], (old, rva)) != (old, rva):
+                raise ValueError('Reviewed storage renames collide at ' + spec['symbol'])
+    cache = {path: doc for path, (_, doc) in documents.items()}
+    import match
+    for row in match.accepted_rows(rows.values()):
+        target, row_id = row['target'], row['id']
+        if target not in inventory:
+            continue
+        names = destinations[target]
+
+        def check(name, rva):
+            if name in names and rva != names[name][1]:
+                raise ValueError('New storage name already bound at another address: %s in %s' % (name, row_id))
+
+        check(row['symbol'], int(row['rva'], 16))
+        check(plan.definitions.get(row_id), int(row['rva'], 16))
+        if row['status'] != RELOCATED:
+            continue
+        path = row['proof']['bindings_path']
+        if path not in cache:
+            cache[path] = load_json((ROOT / path).read_bytes())
+        parent = cache[path]['functions'][row_id]
+        for name, record in parent.get('symbols', {}).items():
+            owner = (record.get('owner') or {}).get('symbol')
+            old_names = {name, owner} & inventory[target].keys()
+            reviewed = bindings.get(row_id, {}).get('storage_renames', {})
+            if old_names and (old_names != {name} or name not in reviewed):
+                raise ValueError('An accepted row also uses the renamed storage and is not reviewed: ' + row_id)
+            check(name, record.get('rva'))
+            check(owner, record.get('rva'))
+        if row_id in plan.parents:
+            binding = plan.manifests[path][1]['functions'][row_id]
+            for name, record in binding.get('symbols', {}).items():
+                check(name, record.get('rva'))
+                check((record.get('owner') or {}).get('symbol'), record.get('rva'))
+
+
+def _input_keys(pins, name):
+    from pathlib import Path
+    if repository_key(name) is not None:
+        return equivalent_keys(pins, name)
+    return [key for key in pins if repository_key(key) is None and Path(key) == Path(name)]
+
+
+def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build, review_path):
+    from repin import storage_rename_identity
+    _storage_inventory(plan, rows, bindings, documents)
+    if owner_build is None:
+        raise ValueError('Reviewed storage renames require fresh before and after owner builds')
+    identities = {}
+    for row_id, item in bindings.items():
+        if not item.get('storage_renames'):
+            continue
+        path = plan.parents[row_id][0]
+        parent = documents[path][1]
+        descendant = plan.manifests[path][1]
+        for old, spec in item['storage_renames'].items():
+            new = spec['symbol']
+            records = (parent['functions'][row_id]['symbols'][old],
+                       descendant['functions'][row_id]['symbols'][new])
+            evidence = []
+            for side, record in enumerate(records):
+                owner = record['owner']
+                source, flags = owner['source'], tuple(owner['flags'])
+                obj, context = owner_build(side, source, flags)
+                if source not in hashes or context.get(source) != hashes[source][side]:
+                    raise ValueError('Storage owner build does not use its reviewed source hash: ' + source)
+                key = (obj, owner['symbol'], record['size'], record.get('owner_storage'))
+                if key not in identities:
+                    identities[key] = storage_rename_identity(obj, record)
+                evidence.append((identities[key], context))
+            (before, old_context), (after, new_context) = evidence
+            if before != after:
+                raise ValueError('Storage rename changes complete COFF identity: %s -> %s' % (old, new))
+            for name, expected in old_context.items():
+                keys = _input_keys(parent['evidence_files'], name)
+                if not keys or any(parent['evidence_files'][key] != expected for key in keys):
+                    raise ValueError('Old storage owner compile input does not match the accepted pin: ' + name)
+            for name, expected in sorted(new_context.items()):
+                pins = descendant['evidence_files']
+                for key in _input_keys(pins, name) or [name]:
+                    if pins.get(key) == expected:
+                        continue
+                    prior = pins.get(key)
+                    if prior is not None and (name not in hashes or (prior, expected) != tuple(hashes[name])):
+                        raise ValueError('Conflicting new storage owner compile pin: ' + key)
+                    pins[key] = expected
+                    plan.storage_pins.setdefault(path, {})[key] = (prior, expected)
+            plan.storage_renames.setdefault(row_id, {})[old] = (new, before, old_context, new_context)
+    for path in {plan.parents[row_id][0] for row_id in plan.storage_renames}:
+        canonical_keys(plan.manifests[path][1]['evidence_files'])
+        _check_owner_undo(plan, documents, path, plan.owner_pins.get(path, {}), review_path)
 
 
 def include_closure(source, flags):
@@ -460,10 +625,13 @@ def _context_additions(source, item, declared, source_hashes=None):
     additions = item.get('context_additions', {})
     if 'context_additions' in item and (not isinstance(additions, dict) or not additions):
         raise ValueError('Invalid owner context additions: ' + source)
+    import match
     for name, expected in additions.items():
-        path = _canonical_owner_source(name) if isinstance(name, str) else None
-        if path is None or path.suffix not in OWNER_INCLUDE_SUFFIXES or name == source:
-            raise ValueError('Owner context additions are canonical src/ headers: %s' % name)
+        parts = external_parts(name, match.DEFAULT_TOOLCHAIN) if isinstance(name, str) else None
+        path = (confined_path(match.DEFAULT_TOOLCHAIN, parts) if parts and parts[0] == 'include'
+                else _canonical_owner_source(name))
+        if path.suffix not in OWNER_INCLUDE_SUFFIXES or name == source or not path.is_file():
+            raise ValueError('Owner context additions are canonical src/ headers or pinned SDK headers: %s' % name)
         if not isinstance(expected, str) or not HEX.fullmatch(expected):
             raise ValueError('Invalid owner context addition hash: ' + name)
         revised = (source_hashes or {}).get(name)
@@ -477,7 +645,7 @@ def _context_additions(source, item, declared, source_hashes=None):
 def _add_context_pins(plan, location, document, additions):
     """Pin reviewed context additions in one descendant manifest; an existing pin must carry the same hash."""
     for name, expected in sorted(additions.items()):
-        keys = equivalent_keys(document['evidence_files'], name)
+        keys = _input_keys(document['evidence_files'], name)
         if keys:
             if len(keys) != 1 or document['evidence_files'][keys[0]] != expected:
                 raise ValueError('Owner context addition is already pinned with another identity: %s in %s' %
@@ -581,6 +749,13 @@ def _check_owner_undo(plan, documents, location, pins, review_path):
     """
     _, parent = documents[location]
     descendant = copy.deepcopy(plan.manifests[location][1])
+    for key, (before, after) in plan.storage_pins.get(location, {}).items():
+        if descendant['evidence_files'].get(key) != after:
+            raise ValueError('Storage owner compile pin was not applied: ' + key)
+        if before is None:
+            del descendant['evidence_files'][key]
+        else:
+            descendant['evidence_files'][key] = before
     for source, (before, after) in pins.items():
         key = _owner_pin_key(descendant, source)
         if descendant['evidence_files'][key] != after:

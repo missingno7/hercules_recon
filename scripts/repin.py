@@ -213,16 +213,77 @@ def addition_keys(additions):
                    for k, v in declared.items()} for name, declared in additions.items() if declared}
 
 
-def binding_renames(state, plan, changed, additions=None):
+def binding_renames(state, plan, changed, additions=None, *, candidates=None, directory=None):
     """Optional reviewed binding renames (binding_rename.py); an absent review changes nothing."""
     import binding_rename
     if 'binding_review' not in plan:
         return binding_rename.Plan()
     review, raw = binding_rename.load_review(plan['binding_review'])
     hashes = {name: (item['before_sha256'], item['candidate_sha256']) for name, item in plan['sources'].items()}
-    return binding_rename.derive(state, review, binding_rename.parent_documents(review),
-                                 plan['binding_review']['path'], sha(raw), changed, hashes,
-                                 addition_keys(additions or {}))
+    args = (state, review, binding_rename.parent_documents(review), plan['binding_review']['path'],
+            sha(raw), changed, hashes, addition_keys(additions or {}))
+    if not any(item.get('storage_renames') for item in review.get('bindings', {}).values()):
+        return binding_rename.derive(*args)
+    if candidates is None or directory is None:
+        raise ValueError('Storage rename review requires the pinned candidate sources')
+    import shutil
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='owner-review-', dir=directory) as scratch:
+        after = Path(scratch)
+        shutil.copytree(ROOT / 'src', after / 'src')
+        for path, data in candidates.items():
+            (after / path.relative_to(ROOT)).write_bytes(data)
+        return binding_rename.derive(*args, owner_build=OwnerBuilds(ROOT, after))
+
+
+class OwnerBuilds:
+    """Fresh, phase-local VC5 objects from two source roots; no persisted build cache."""
+
+    def __init__(self, before, after):
+        self.roots = (before.resolve(), after.resolve())
+        self.objects = {}
+
+    def __call__(self, side, source, flags):
+        import match
+        key = (side, source, flags)
+        if key not in self.objects:
+            root = self.roots[side]
+            mapped = []
+            include = False
+            for flag in flags:
+                prefix = '' if include else flag[:2]
+                if include or prefix in ('/I', '-I') and len(flag) > 2:
+                    path = Path(flag[len(prefix):].strip('"'))
+                    if path.is_absolute() and path.is_relative_to(self.roots[0]):
+                        flag = prefix + str(root / path.relative_to(self.roots[0]))
+                include = flag in ('/I', '-I')
+                mapped.append(flag)
+            path = root / source
+            context = match.compile_inputs(path, mapped, match.DEFAULT_TOOLCHAIN)
+            if any(not (p.is_relative_to(root / 'src') or p.is_relative_to(match.DEFAULT_TOOLCHAIN / 'include'))
+                   for p in context):
+                raise ValueError('Storage owner build needs canonical src/ or pinned toolchain inputs: ' + source)
+            obj, _ = match.compile_source(path, mapped)
+            require_equal(context, match.compile_inputs(path, mapped, match.DEFAULT_TOOLCHAIN),
+                          'frozen storage owner inputs ' + source)
+            self.objects[key] = obj, {(p.relative_to(root).as_posix() if p.is_relative_to(root) else str(p)): h
+                                      for p, h in context.items()}
+        return self.objects[key]
+
+
+def storage_rename_identity(path, record):
+    """The accepted bss representation and its complete COFF identity, independent of symbol name."""
+    from zero_storage import verify_common, verify_zero_section
+    symbol, size = record['owner']['symbol'], record['size']
+    identity = owner_identity(path, symbol)
+    try:
+        if record.get('owner_storage') == 'zero-section-v1':
+            verify_zero_section(path, symbol, size)
+        else:
+            verify_common(path, symbol, size)
+    except ValueError as error:
+        raise ValueError('Storage rename owner %s: %s' % (symbol, error)) from error
+    return identity
 
 
 def owner_identity(path, symbol):
@@ -290,9 +351,23 @@ def check_owner_contexts(old_results, new_results, renames, candidates, document
         after = new_results[row_id].get('storage_objects', {})
         if row_id in renames.owner_rows and not before:
             raise ValueError('Preservation failed: owner object receipt missing before: ' + row_id)
-        if set(before) != set(after):
+        storage = renames.storage_renames.get(row_id, {})
+        names = (before.keys() - storage.keys()) | {spec[0] for spec in storage.values()}
+        if not storage.keys() <= before.keys() or names != after.keys():
             raise ValueError('Preservation failed: owner object set changed: ' + row_id)
         for name in sorted(before):
+            if name in storage:
+                new_name, expected_identity, old_pins, new_pins = storage[name]
+                for results, receipt, ref, pins in (
+                        (old_results, before[name], name, old_pins),
+                        (new_results, after[new_name], new_name, new_pins)):
+                    record = binding_of(results[row_id]['bindings_path'], row_id)['symbols'][ref]
+                    expected = {(ROOT / p).resolve(): h for p, h in pins.items()}
+                    context, wrappers = owner_context(receipt['compile_inputs'])
+                    require_equal((expected, []), (context, wrappers), 'reviewed storage owner context ' + ref)
+                    require_equal(expected_identity, identity_of(receipt['object'], record['owner']['symbol']),
+                                  'reviewed storage owner identity ' + ref)
+                continue
             old, new = before[name], after[name]
             old_context, old_generated = owner_context(old['compile_inputs'])
             new_context, new_generated = owner_context(new['compile_inputs'])
@@ -577,7 +652,7 @@ def apply(plan_path, before_path, original_root, directory):
         docs = documents()
         audit = impact(state, docs, changed)
         import binding_rename
-        renames = binding_renames(state, plan, changed, additions)
+        renames = binding_renames(state, plan, changed, additions, candidates=candidates, directory=directory)
         snapshots = dict(baseline)
         for name, data in source_before.items():
             snapshots[name] = snapshot(name, data)

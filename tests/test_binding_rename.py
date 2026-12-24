@@ -1086,6 +1086,44 @@ class OwnerRevisionApplyTests(unittest.TestCase):
         self.assertEqual(receipt['binding_renames']['rows']['m.p1'], {})
         self.assertEqual(len(receipt['preserved']), 4)
 
+    def test_storage_rename_and_move_apply_before_the_full_gate(self):
+        destination = 'src/dest.c'
+        before, after = b'/* empty */\n', b'int renamed[16];\n'
+        self.fx.write(destination, before)
+        self.fx.write('work/cand/dest.c', after)
+        new_object = write_common(self.root / 'objects/dest.obj', '_renamed', 0x40)
+        self.fx.owner_objects[sha(after)] = new_object
+        review_pin = self.fx.review()
+        review = json.loads((self.root / review_pin['path']).read_bytes())
+        users = review['owner_revisions']['src/pipe.c']['rows']
+        review['bindings'] = {rid: dict(pin, storage_renames={'_pipe': dict(symbol='_renamed', owner_source=destination)})
+                              for rid, pin in users.items()}
+        self.fx.write_json(review_pin['path'], review)
+        review_pin['sha256'] = sha((self.root / review_pin['path']).read_bytes())
+        plan = self.fx.plan(review_pin)
+        plan['sources'][destination] = dict(candidate='work/cand/dest.c', before_sha256=sha(before),
+                                            candidate_sha256=sha(after))
+        for rid in users:
+            short = rid.split('.')[1]
+            source = 'src/%s.c' % short
+            old = (self.root / source).read_bytes()
+            new = old.replace(b'g_pipe', b'renamed')
+            candidate = 'work/cand/%s.c' % short
+            self.fx.write(candidate, new)
+            plan['sources'][source] = dict(candidate=candidate, before_sha256=sha(old), candidate_sha256=sha(new))
+            code = COFF(self.fx.objects[sha(old)]).function('_' + short)['data']
+            self.fx.objects[sha(new)] = write_coff(self.root / 'objects' / (short + '_new.obj'),
+                                                  [('_' + short, code, [(1, '_renamed', 6)])], [('_renamed', 0)])
+
+        def compile_owner(source, flags):
+            return self.fx.owner_objects.get(sha(source.read_bytes()), self.fx.owner_default), ['cl']
+
+        with patch.object(match, 'compile_source', compile_owner):
+            receipt = self.run_apply(plan)
+        self.assertEqual(len(receipt['preserved']), 4)
+        self.assertEqual((self.root / destination).read_bytes(), after)
+        self.assertEqual(receipt['binding_renames']['rows']['m.p1'], {'_pipe': ['_renamed', 0]})
+
     def test_a_user_missing_from_the_review_fails_before_anything_is_written(self):
         review = self.fx.review()
         document = json.loads((self.root / review['path']).read_bytes())
@@ -2165,6 +2203,198 @@ class OwnerPinAccountingTests(unittest.TestCase):
                     self.check()
                 self.rows[:] = saved
         self.check()
+
+
+class StorageRenameTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve()
+        self.fx = OwnerFixture(self.root)
+        self.enterContext(patch.object(binding_rename, 'ROOT', self.root))
+        self.fx.write('src/dest.c', b'/* empty before */\n')
+        self.fx.write('src/wrong.c', b'/* unrelated */\n')
+        self.before = self.fx.owner_default
+        self.after = write_common(self.root / 'objects/renamed.obj', '_renamed', 0x40)
+        self.after_source = 'src/pipe.c'
+        self.hashes = {name: (sha((self.root / name).read_bytes()), sha(('after ' + name).encode()))
+                       for name in ('src/pipe.c', 'src/dest.c', 'src/wrong.c', 'src/p1.c', 'src/p2.c', 'src/p3.c')}
+
+    def review(self, move=False, labels=False, revisions=False):
+        if move:
+            self.after_source = 'src/dest.c'
+        if labels:
+            row = self.fx.doc_a['functions']['m.p1']
+            row['symbols']['$L1'] = dict(kind='local', role='code', rva=0x2001, size=1, references=[])
+        bindings, documents = {}, {}
+        for letter in ('a', 'b'):
+            name, doc = 'evidence/pipe_' + letter + '.json', getattr(self.fx, 'doc_' + letter)
+            self.fx.write_json(name, doc)
+            raw = (self.root / name).read_bytes()
+            documents[name] = raw, doc
+            for row in self.fx.state['functions']:
+                rid = row['id']
+                if rid not in doc['functions']:
+                    continue
+                row['proof'].update(binding_rename.proof_fields(doc, rid))
+                if '_pipe' in doc['functions'][rid]['symbols']:
+                    bindings[rid] = dict(bindings_path=name, bindings_sha256=sha(raw),
+                                         storage_renames={'_pipe': dict(symbol='_renamed', owner_source=self.after_source)})
+        if labels:
+            bindings['m.p1']['renames'] = {'$L1': '$L2'}
+        review = dict(schema=1, profile=binding_rename.PROFILE, reason='Rename loader-zero cell.', bindings=bindings)
+        if revisions:
+            before, after = self.hashes['src/pipe.c']
+            review['owner_revisions'] = {'src/pipe.c': dict(before=before, after=after, rows={
+                rid: {k: item[k] for k in ('bindings_path', 'bindings_sha256')}
+                for rid, item in bindings.items()})}
+        return review, documents
+
+    def derive(self, review, documents):
+        def build(side, source, flags):
+            obj = self.before if side == 0 else self.after
+            if side == 1 and source != self.after_source:
+                obj = write_common(self.root / 'objects/wrong.obj', '_different', 0x40)
+            return obj, {source: self.hashes[source][side]}
+        return binding_rename.derive(self.fx.state, review, documents, 'evidence/storage_review.json',
+                                     'a' * 64, set(self.hashes), self.hashes, owner_build=build)
+
+    def test_in_place_and_move_match_all_fields_and_merge_with_labels_and_revisions(self):
+        for move, labels in ((False, False), (True, True)):
+            with self.subTest(move=move):
+                review, docs = self.review(move=move, labels=labels, revisions=True)
+                plan = self.derive(review, docs)
+                self.assertEqual(len(plan.manifests), 2)
+                for rid, (path, _) in plan.parents.items():
+                    parent = docs[path][1]['functions'][rid]
+                    derived = plan.manifests[path][1]
+                    expected = copy.deepcopy(parent['symbols']['_pipe'])
+                    expected['owner'].update(symbol='_renamed', source=self.after_source)
+                    self.assertEqual(derived['functions'][rid]['symbols']['_renamed'], expected)
+                    self.assertEqual(derived['evidence_files'][self.after_source], self.hashes[self.after_source][1])
+                    self.assertEqual(plan.rows[rid]['_pipe'], ('_renamed', 0))
+                if labels:
+                    self.assertEqual(plan.rows['m.p1']['$L1'], ('$L2', 0))
+
+    def test_a_move_may_keep_the_name_but_must_change_something(self):
+        def keep(review):
+            for item in review['bindings'].values():
+                item['storage_renames']['_pipe']['symbol'] = '_pipe'
+        review, docs = self.review(move=True, revisions=True)
+        keep(review)
+        self.after = write_common(self.root / 'objects/kept.obj', '_pipe', 0x40)
+        plan = self.derive(review, docs)
+        for rid, (path, _) in plan.parents.items():
+            parent, derived = docs[path][1]['functions'][rid], plan.manifests[path][1]['functions'][rid]
+            expected = copy.deepcopy(parent)
+            expected['symbols']['_pipe']['owner']['source'] = 'src/dest.c'
+            self.assertEqual(derived, expected)
+        self.after = write_common(self.root / 'objects/grown.obj', '_pipe', 0x44)
+        with self.assertRaises(ValueError):
+            self.derive(review, docs)
+        self.after_source = 'src/pipe.c'
+        review, docs = self.review(revisions=True)
+        keep(review)
+        with self.assertRaisesRegex(ValueError, 'changes the name, the owner unit or both'):
+            self.derive(review, docs)
+
+    def test_edited_native_fields_are_refused_by_the_inverse(self):
+        for field in ('rva', 'references', 'identity', 'evidence'):
+            with self.subTest(field=field):
+                review, docs = self.review()
+                original = binding_rename._renamed_storage
+
+                def tamper(*args):
+                    record = original(*args)
+                    if field == 'rva':
+                        record[field] += 4
+                    elif field == 'references':
+                        record[field][0]['addend'] += 4
+                    elif field == 'identity':
+                        record[field]['rva'] += 4
+                    else:
+                        record[field].append('different native reference')
+                    return record
+
+                with patch.object(binding_rename, '_renamed_storage', tamper):
+                    with self.assertRaisesRegex(ValueError, 'beyond the reviewed names'):
+                        self.derive(review, docs)
+
+    def test_review_cannot_supply_native_fields(self):
+        for field, value in (('rva', 0x7000), ('addend', 2), ('size', 1), ('identity', {}), ('evidence', [])):
+            with self.subTest(field=field):
+                review, docs = self.review()
+                review['bindings']['m.p1']['storage_renames']['_pipe'][field] = value
+                with self.assertRaisesRegex(ValueError, 'Invalid reviewed bss storage rename'):
+                    self.derive(review, docs)
+
+    def test_every_accepted_user_and_one_new_name_per_module(self):
+        review, docs = self.review()
+        missing = review['bindings'].pop('m.p3')
+        with self.assertRaisesRegex(ValueError, 'not reviewed: m.p3'):
+            self.derive(review, docs)
+        review['bindings']['m.p3'] = missing
+        missing['storage_renames']['_pipe']['symbol'] = '_different'
+        with self.assertRaisesRegex(ValueError, 'one module'):
+            self.derive(review, docs)
+
+    def test_collision_at_another_address_and_collision_in_the_row(self):
+        symbols = self.fx.doc_a['functions']['m.p4']['symbols']
+        symbols['_renamed'] = symbols.pop('_helper')
+        review, docs = self.review()
+        with self.assertRaisesRegex(ValueError, 'already bound at another address'):
+            self.derive(review, docs)
+        self.fx.doc_a['functions']['m.p1']['symbols']['_renamed'] = symbols['_renamed']
+        review, docs = self.review()
+        with self.assertRaisesRegex(ValueError, 'collides with another bound symbol'):
+            self.derive(review, docs)
+
+    def test_wrong_owner_source_and_absent_symbol_refuse(self):
+        review, docs = self.review()
+        spec = review['bindings']['m.p1']['storage_renames']['_pipe']
+        spec['owner_source'] = 'evidence/pipe_a.json'
+        with self.assertRaisesRegex(ValueError, 'canonical src/'):
+            self.derive(review, docs)
+        spec['owner_source'] = 'src/wrong.c'
+        with self.assertRaisesRegex(ValueError, 'owner symbol missing or ambiguous: _renamed'):
+            self.derive(review, docs)
+
+    def test_bss_only_and_aliases_refuse(self):
+        for change in (dict(kind='data'), dict(source_alias={}), dict(alias_profile='typed')):
+            with self.subTest(change=change):
+                rec = self.fx.owner()
+                rec.update(change)
+                self.fx.doc_a['functions']['m.p1']['symbols']['_pipe'] = rec
+                review, docs = self.review()
+                with self.assertRaisesRegex(ValueError, 'Invalid reviewed bss storage rename'):
+                    self.derive(review, docs)
+
+    def test_changed_size_and_partial_bss_refuse_before_the_gate(self):
+        review, docs = self.review()
+        write_common(self.after, '_renamed', 0x41)
+        with self.assertRaisesRegex(ValueError, 'complete exact-size COMMON'):
+            self.derive(review, docs)
+        from test_zero_storage import fixture_zero_section
+        fixture_zero_section(self.after, 0x44, symbols=[('_renamed', 0, 1, 0)])
+        with self.assertRaisesRegex(ValueError, 'complete exact-size COMMON'):
+            self.derive(review, docs)
+
+    def test_exact_zero_section_can_rename_but_cannot_become_common_or_partial(self):
+        from test_zero_storage import fixture_zero_section
+        for doc in (self.fx.doc_a, self.fx.doc_b):
+            for binding in doc['functions'].values():
+                if '_pipe' in binding['symbols']:
+                    binding['symbols']['_pipe']['owner_storage'] = 'zero-section-v1'
+        review, docs = self.review()
+        fixture_zero_section(self.before, 0x40, symbols=[('_pipe', 0, 1, 0)])
+        fixture_zero_section(self.after, 0x40, symbols=[('_renamed', 0, 1, 0)])
+        self.assertEqual(len(self.derive(review, docs).storage_renames), 3)
+        fixture_zero_section(self.after, 0x44, symbols=[('_renamed', 0, 1, 0)])
+        with self.assertRaisesRegex(ValueError, 'exact uninitialized .bss'):
+            self.derive(review, docs)
+        write_common(self.after, '_renamed', 0x40)
+        with self.assertRaisesRegex(ValueError, 'strong data object'):
+            self.derive(review, docs)
 
 
 if __name__ == '__main__':

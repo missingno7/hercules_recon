@@ -260,7 +260,7 @@ class Consumers(Fixture):
                 with self.assertRaises(ValueError):
                     snapshot_path(self.root, name, self.h, {name: self.address})
                 self.assertTrue(checkout_pins.check_tree(self.root)[1])
-                with self.assertRaisesRegex(ValueError, 'exactly one equivalent'):
+                with self.assertRaisesRegex(ValueError, 'exactly one equivalent|Unsupported absolute repository evidence key'):
                     binding_rename._owner_pin_key({'evidence_files': {name: self.h}}, 'src/unit.c')
 
     def test_checkout_redirects_need_the_exact_content_address(self):
@@ -281,7 +281,9 @@ class Consumers(Fixture):
         sdk = self.base / 'toolchain'
         header = sdk / 'include/header.h'
         write(header, self.old)
-        with patch.object(match, 'DEFAULT_TOOLCHAIN', sdk):
+        # A lane-local temporary directory can sit below the recorded checkout
+        # prefix. The synthetic SDK models an independent toolchain root.
+        with patch.object(match, 'DEFAULT_TOOLCHAIN', sdk), patch('evidence_keys.RECORDED_ROOTS', ()):
             for name in (str(header), header.as_posix()):
                 row = self.fixture(name)
                 self.assertIn(header, match.ReferenceSnapshot().read('evidence/b.json', row)[2])
