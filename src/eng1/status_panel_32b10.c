@@ -6,7 +6,20 @@
  * with a bare abs prototype instead, 0x33f30 is 40 bytes off and 0x33830 32 (context-sensitive).
  * The panel state 0x70820..0x7083b is one aggregate: aligned members (0x70820, 0x70828, 0x7082c) are read with
  * dword loads + mask, unaligned ones (0x70829, 0x7082e) with byte/word loads. */
+/* Measured compiler steering: one period Win32/CRT header context for this
+ * translation unit. Selected against all of its accepted and instruction-equal
+ * functions; this does not establish which headers the original source used. */
 #include <stdlib.h>
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+#include <stdio.h>
+#include <math.h>
+#if defined(_WIN32)
+#include <io.h>
+#endif
+#include <time.h>
+
 
 typedef struct Rect16 {
     short x, y, w, h;
@@ -568,9 +581,15 @@ void eng1_33830(Actor *p)
     } else {
         eng1_interpret_signed_pairs(p);
         apply_frame_motion_2d(p);
-        if (!eng1_29c20(p) ||
-            ((w = g_configuration_dword_713bc[dispatch_local_2a170(p->x + (p->direction_x ? -0xa0000 : 0xa0000), p->y,
-                                                                   (p->z + 0x400000) & 0xf800000, p->profile)]) & 0x26)) {
+        /* Explicit rollback arms preserve the native query-value lifetimes
+         * at 0x33867..0x338b5 under the pinned compiler. */
+        if (!eng1_29c20(p)) {
+            p->x = p->saved_x;
+            p->y = p->saved_y;
+            select_frame(p, 8);
+        } else if ((w = g_configuration_dword_713bc[dispatch_local_2a170(
+                       p->x + (p->direction_x ? -0xa0000 : 0xa0000), p->y,
+                       (p->z + 0x400000) & 0xf800000, p->profile)]) & 0x26) {
             p->x = p->saved_x;
             p->y = p->saved_y;
             select_frame(p, 8);

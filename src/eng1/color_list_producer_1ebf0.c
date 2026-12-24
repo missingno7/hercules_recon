@@ -1,3 +1,4 @@
+#include "hydra_effect_data.h"
 #include "color_transition_views.h"
 #include "actor_pipeline_storage.h"
 #include "../shared/engine_interface.h"
@@ -38,7 +39,7 @@ void __cdecl eng1_native_code_target_01ebf0(void *object)
     if (*selection < 0) return;
     /* Native indexing has no prefix guards. Data allocation capacities
      * remain a separate owner obligation; preserve the late state reloads. */
-    row = g_eng1_color_list_rows_58a20[*selection];
+    row = g_eng1_hydra_static_data_588a8.fields.color_rows[*selection];
     ++g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4];
     g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4 +
         g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4]] =

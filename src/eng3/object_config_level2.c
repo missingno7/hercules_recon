@@ -41,7 +41,7 @@ extern void eng3_15f30(void *);
 extern void eng3_0d280(void *);
 extern void eng3_0d410(void *);
 extern void eng3_0d7d0(void *);
-extern void eng3_0dc20(void *);
+extern void eng3_dc20(void *);
 extern void eng3_10370(void *);
 extern void eng3_10590(void *);
 extern void eng3_0ee40(void *);
@@ -332,7 +332,7 @@ NasJump g_eng3_config_362e0[77] = {
     { eng3_empty_2390, eng3_empty_2390, eng3_empty_2390 },
     { eng3_empty_2390, eng3_empty_2390, eng3_empty_2390 },
     { eng3_0d280, eng3_empty_2390, eng3_0d410 },
-    { eng3_0d7d0, eng3_empty_2390, eng3_0dc20 },
+    { eng3_0d7d0, eng3_empty_2390, eng3_dc20 },
     { eng3_10370, eng3_empty_2390, eng3_10590 },
     { eng3_0ee40, eng3_empty_2390, eng3_0eeb0 },
     { eng3_10b10, eng3_empty_2390, eng3_10df0 },

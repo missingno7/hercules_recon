@@ -1,3 +1,4 @@
+#include "placement_record.h"
 /* ENG1 effect handlers reached through the data tables at 0x58108..0x58750.
  * Uses the provisional shared Effect layout of src/shared/effect_state.c,
  * extended by the countdown at 0x108. Not a recovered original translation unit. */
@@ -151,9 +152,10 @@ extern long g_57778[][10],g_56398[][3],g_562d8[][3],g_56338[][3],g_578b8[][16],g
 extern short g_562b8[],g_55c28[],g_5a848[];
 extern short *g_57498[];
 extern Vec3s g_70840[];
-extern unsigned short g_72168,g_configuration_word_713b4,g_56400;
+extern Eng1SpawnRecord g_eng1_spawn_records_0563f8[11];
+extern unsigned short g_72168,g_configuration_word_713b4;
 extern short g_pipeline_word_71740[],g_pipeline_word_71720[],g_pipeline_word_71ca0[];
-extern long g_6f488,g_6f48c,g_6f484,g_70cd0,g_70cd4,g_camera_z_offset_70d18;
+extern long g_6f488,g_6f48c,g_6f484,g_camera_angle_x_70cd0,g_70cd4,g_camera_z_offset_70d18;
 extern short g_6f490,g_camera_adjust_y_70d04;
 extern unsigned long g_actor_worklist_71580[];
 extern void (**g_configuration_dword_71370)(NStype *),(**g_configuration_dword_7139c)(NStype *);
@@ -383,8 +385,8 @@ void eng1_native_code_target_001c3f0(NStype *p)
 NStype *eng1_native_code_target_001c4d0(int index)
 {
  NStype *p,*q;
- g_6f3ec=index;eng1_native_code_target_001c6c0();g_56400=4;
- if(g_6f3ec==1||g_6f3ec==5)g_56400=0x4e;
+ g_6f3ec=index;eng1_native_code_target_001c6c0();g_eng1_spawn_records_0563f8[0].sprite=4;
+ if(g_6f3ec==1||g_6f3ec==5)g_eng1_spawn_records_0563f8[0].sprite=0x4e;
  p=title_17ad0(g_574d8[index].x,g_574d8[index].y,g_574d8[index].z,0x29,0);
  if(p){
   g_6f188[p->Aux2Index].actor=p;
@@ -616,8 +618,8 @@ void eng1_native_code_target_001dbc0(NStype *p)
 }
 void eng1_native_code_target_001dc00(NStype *p)
 {
- g_70cd0=g_6f488;g_70cd4=g_6f48c;g_camera_adjust_y_70d04=g_6f490;g_camera_z_offset_70d18=g_6f484;
- g_pipeline_word_71740[++g_pipeline_word_71740[0]]=(short)g_70cd0;g_pipeline_word_71720[++g_pipeline_word_71720[0]]=(short)g_70cd4;g_pipeline_word_71ca0[++g_pipeline_word_71ca0[0]]=(short)g_camera_z_offset_70d18;
+ g_camera_angle_x_70cd0=g_6f488;g_70cd4=g_6f48c;g_camera_adjust_y_70d04=g_6f490;g_camera_z_offset_70d18=g_6f484;
+ g_pipeline_word_71740[++g_pipeline_word_71740[0]]=(short)g_camera_angle_x_70cd0;g_pipeline_word_71720[++g_pipeline_word_71720[0]]=(short)g_70cd4;g_pipeline_word_71ca0[++g_pipeline_word_71ca0[0]]=(short)g_camera_z_offset_70d18;
 }
 /* Appended to the existing effect_handlers.c candidate. Native PC code is
  * authoritative; these are ordinary typed bodies, with no storage guesses. */

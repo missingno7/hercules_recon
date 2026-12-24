@@ -154,7 +154,7 @@ def main():
   variants=[
    ('pcm8_bias','src/pc/host_sound_bank.cpp',ctor.replace('(BYTE)(127-','(BYTE)(128-'),ss[0]),
    ('scratch_offset','src/pc/host_sound_bank.cpp',ctor.replace('+0xfffff-','+0x100000-'),ss[0]),
-   ('low_nibble_first','src/pc/host_sound_decoder.c',decoder.replace('code = cached;','code = cached >> 4;').replace('code = cached >> 4;\n        }','code = cached;\n        }'),ss[0]),
+   ('low_nibble_first','src/pc/host_sound_decoder.c',decoder.replace('delta = cached & 15;','__SWAPPED_NIBBLE__').replace('delta = (cached >> 4) & 15;','delta = cached & 15;').replace('__SWAPPED_NIBBLE__','delta = (cached >> 4) & 15;'),ss[0]),
    ('archive_read_offset_off_by_one','src/pc/archive_read.c',reader.replace('.offset + position)', '.offset + position + 1)'),ss[0])]
   for name,owner,code,s in variants:
    assert code!=(ROOT/owner).read_text();lane=out/name;lane.mkdir(exist_ok=True);source=lane/Path(owner).name

@@ -3,20 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <setjmp.h>
-typedef struct ArchiveOwnerDirectoryEntry { unsigned long key, offset, length; } ArchiveOwnerDirectoryEntry;
-typedef struct ArchiveArrayFields {
-    ArchiveOwnerDirectoryEntry directory[1024];
-    int logical_positions[1024];
-} ArchiveArrayFields;
-typedef union ArchiveArrayState {
-    ArchiveArrayFields fields;
-    unsigned long dwords[4096];
-    unsigned char bytes[0x4000];
-} ArchiveArrayState;
+#include "../src/pc/archive_arrays.h"
 ArchiveArrayState g_archive_array_state_5177d0;
+#define g_archive_directory (g_archive_array_state_5177d0.fields.directory)
+#define g_archive_logical_positions (g_archive_array_state_5177d0.fields.logical_positions)
 typedef struct ArchiveDirectoryEntry { unsigned long key, offset, length; } ArchiveDirectoryEntry;
-ArchiveDirectoryEntry g_archive_directory[1024];
-int g_archive_logical_positions[1024];
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
 int g_archive_last_stream_handle=-1;

@@ -20,7 +20,7 @@ typedef struct Eng3Map {
     unsigned long *table_70;
     Eng3Layer *layers_74;
     unsigned long *shades_78;
-    unsigned short *cell_flags_7c;
+    unsigned short (*cell_flags_7c)[2];  /* OV10 MAPindex: special, light (1b564, 20761). */
     unsigned long *table_80;
     unsigned long *lanes_84[32];
     short lane_rows_104[32];

@@ -1,3 +1,4 @@
+#include "hydra_effect_data.h"
 #include "color_transition_views.h"
 
 /* ENG1 callback pair44 initializer, RVA0x1eba0. */
@@ -16,11 +17,11 @@ void __cdecl eng1_native_code_target_01eba0(void *object)
     g_eng1_color_transition_state_6f4a8.selection = 0xffffffffUL;
     g_eng1_color_transition_state_6f4a8.previous_selection = 0xffffffffUL;
 
-    target = g_eng1_color_transition_pairs_589b8[0].target;
+    target = g_eng1_hydra_static_data_588a8.fields.color_pairs[0].target;
     g_eng1_color_transition_state_6f4a8.previous_current = target;
     g_eng1_color_transition_state_6f4a8.target_value = target;
     g_eng1_color_transition_state_6f4a8.previous_target = target;
-    current = g_eng1_color_transition_pairs_589b8[0].current;
+    current = g_eng1_hydra_static_data_588a8.fields.color_pairs[0].current;
     g_eng1_color_transition_state_6f4a8.interpolation = 0UL;
     g_eng1_color_transition_state_6f4a8.current_target = current;
     g_eng1_color_transition_state_6f4a8.current_value = current;
@@ -32,16 +33,6 @@ void __cdecl eng1_native_code_target_01eba0(void *object)
 #include "../shared/engine_interface.h"
 
 typedef struct ColorEffect ColorEffect;
-typedef struct ColorEffectDescriptor36 {
-    color_u16 prims, count;
-    color_u8 scroll, divisor, density, blend;
-    short x, y, z;
-    color_u8 r, g, b, unknown_11[3];
-    void (__cdecl *place)(ColorEffect *, int);
-    void (__cdecl *update)(ColorEffect *, int);
-    long *pattern;
-    void *palette;
-} ColorEffectDescriptor36;
 struct ColorEffect {
     long x, y, z;
     color_u8 unknown_00c[0x21 - 0x0c];
@@ -49,13 +40,12 @@ struct ColorEffect {
     color_u8 unknown_022[0x40 - 0x22];
     color_u16 count, blend, prims;
 };
-typedef char color_descriptor_is_36[(sizeof(ColorEffectDescriptor36) == 36) ? 1 : -1];
-extern ColorEffectDescriptor36 g_level6_effect_descriptors_588e0[];
+typedef char color_descriptor_is_36[(sizeof(Eng1HydraEffectDescriptor36) == 36) ? 1 : -1];
 extern unsigned char g_level6_color_presets_589f8[][6];
 extern unsigned int random_limit(int);
 extern void play_sound(int, void *);
 extern void eng1_02920(ColorEffect *, int);
-extern int eng1_02500(ColorEffect *, ColorEffectDescriptor36 *);
+extern int eng1_02500(ColorEffect *, Eng1HydraEffectDescriptor36 *);
 extern void set_scale_2c20(ColorEffect *, int);
 extern void eng1_02b30(ColorEffect *, int);
 extern short g_sine_table_5a848[];
@@ -73,7 +63,7 @@ void eng1_native_code_target_01ed00(ColorEffect *p)
     unsigned char *bytes = (unsigned char *)p;
     *(unsigned long *)(void *)(bytes + 0x54) = 0x800;
     *(unsigned long *)(void *)(bytes + 0x50) |= 0x10000000;
-    eng1_02500(p, g_level6_effect_descriptors_588e0);
+    eng1_02500(p, g_eng1_hydra_static_data_588a8.fields.descriptors);
 }
 
 void eng1_native_code_target_01ed30(ColorEffect *p)
@@ -99,16 +89,16 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
     g_eng1_color_transition_state_6f4a8.interpolation += 2;
     if ((long)g_eng1_color_transition_state_6f4a8.interpolation > 255) {
         g_eng1_color_transition_state_6f4a8.interpolation = 0;
-        value = g_level6_effect_descriptors_588e0[selection].count;
+        value = g_eng1_hydra_static_data_588a8.fields.descriptors[selection].count;
         if (value < 0) value = 0;
         else if (value > p->prims) value = p->prims;
         p->count = (color_u16)value;
-        value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].scroll;
+        value = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].scroll;
         if (value < 0) value = 0;
         else if (value > 8) value = 8;
         p->scroll = (color_u8)value;
-        set_scale_2c20(p, g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].divisor);
-        eng1_02b30(p, g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].density);
+        set_scale_2c20(p, g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].divisor);
+        eng1_02b30(p, g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].density);
         g_eng1_color_transition_state_6f4a8.current_value =
             g_eng1_color_transition_state_6f4a8.current_target;
         g_eng1_color_transition_state_6f4a8.previous_current =
@@ -116,24 +106,24 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
         return;
     }
     g_eng1_color_transition_state_6f4a8.current_target =
-        g_eng1_color_transition_pairs_589b8[selection].current;
+        g_eng1_hydra_static_data_588a8.fields.color_pairs[selection].current;
     g_eng1_color_transition_state_6f4a8.target_value =
-        g_eng1_color_transition_pairs_589b8[selection].target;
-    value = g_level6_effect_descriptors_588e0[selection].count;
+        g_eng1_hydra_static_data_588a8.fields.color_pairs[selection].target;
+    value = g_eng1_hydra_static_data_588a8.fields.descriptors[selection].count;
     if (value < 0) value = 0;
     else if (value > p->prims) value = p->prims;
     p->count = (color_u16)value;
-    from = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.previous_selection].scroll;
-    value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].scroll;
+    from = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.previous_selection].scroll;
+    value = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].scroll;
     value = (((value - from) * (long)g_eng1_color_transition_state_6f4a8.interpolation) >> 8) + from;
     if (value < 0) value = 0;
     else if (value > 8) value = 8;
     p->scroll = (color_u8)value;
-    from = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.previous_selection].divisor;
-    value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].divisor;
+    from = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.previous_selection].divisor;
+    value = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].divisor;
     set_scale_2c20(p, (((value - from) * (long)g_eng1_color_transition_state_6f4a8.interpolation) >> 8) + from);
-    from = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.previous_selection].density;
-    value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].density;
+    from = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.previous_selection].density;
+    value = g_eng1_hydra_static_data_588a8.fields.descriptors[g_eng1_color_transition_state_6f4a8.selection].density;
     eng1_02b30(p, (((value - from) * (long)g_eng1_color_transition_state_6f4a8.interpolation) >> 8) + from);
     from = (long)g_eng1_color_transition_state_6f4a8.previous_current;
     value = (long)g_eng1_color_transition_state_6f4a8.target_value;

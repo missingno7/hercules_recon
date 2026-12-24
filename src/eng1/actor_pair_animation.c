@@ -279,6 +279,18 @@ void eng1_native_code_target_01a440(PairActor *p)
     p->w98 = p->w36;
 }
 
+/* Native 1a7fe..1a825: retain the indexed global view and paired axis stores.
+ * VC5 chooses a different induction base when these stores are in the caller. */
+static __inline void set_weapon_bounds(int i, unsigned long x, unsigned long y, unsigned long z)
+{
+    ((WeaponBounds *)(void *)g_71ee0)[i].lo[0] = (short)(x - 8);
+    ((WeaponBounds *)(void *)g_71ee0)[i].hi[0] = (short)(x + 8);
+    ((WeaponBounds *)(void *)g_71ee0)[i].lo[1] = (short)(y - 8);
+    ((WeaponBounds *)(void *)g_71ee0)[i].hi[1] = (short)(y + 0x18);
+    ((WeaponBounds *)(void *)g_71ee0)[i].lo[2] = (short)(z - 0x10);
+    ((WeaponBounds *)(void *)g_71ee0)[i].hi[2] = (short)(z + 0x10);
+}
+
 void eng1_native_code_target_01a5a0(PairActor *p)
 {
     WeaponEntry *entries, *read_entry, *write_entry;
@@ -291,6 +303,8 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     long angle, increment, delta, rate, distance;
     eng1_interpret_word_stream(p);
     entries = (WeaponEntry *)p->d5c;
+    /* Native 1a5b1..1a5bd saves this pointer before the trail's callbacks. */
+    read_entry = entries;
     angle = (short)p->w74;
     if (!entries)
         return;
@@ -310,7 +324,6 @@ void eng1_native_code_target_01a5a0(PairActor *p)
             ++g_eng1_weapon_trail_71fd2;
             trail->w36 = p->w36;
             g_eng1_weapon_trail_71fd2 &= 3;
-            read_entry = ((WeaponEntry *)p->d5c);
             for (i = 0; i < p->w36; ++i) {
                 write_entry->angle = read_entry->angle;
                 write_entry->x = read_entry->x;
@@ -348,26 +361,21 @@ void eng1_native_code_target_01a5a0(PairActor *p)
             sprite = 5;
         entries[i].angle = delta / 2 + ((g_sine_table_5a848[phase & 0x3ff] * 36L) >> 16);
         phase += increment;
-        bounds[i].lo[0] = (short)(x - 8);
-        bounds[i].lo[1] = (short)(y - 8);
-        bounds[i].hi[0] = (short)(x + 8);
-        bounds[i].hi[1] = (short)(y + 0x18);
-        bounds[i].lo[2] = (short)(z - 0x10);
-        bounds[i].hi[2] = (short)(z + 0x10);
+        set_weapon_bounds(i, x, y, z);
         angle = (long)((unsigned long)angle - (unsigned long)entries[i].angle);
         y -= (g_sine_table_5a848[(angle - 0x100) & 0x3ff] * 2L) >> 12;
         x += (g_sine_table_5a848[(angle - 0x200) & 0x3ff] * 2L) >> 12;
     }
     for (i = 0; i < ((PairActor *)g_eng1_setup_pointer_72020)->w36; ++i) {
-        unsigned long hit = dispatch_local_2a170(
-            ((NORMAL->b94 ? -0x20 : 0x10) + bounds[i].hi[0]) << 16,
+        PairActor *normal = NORMAL;
+        unsigned short hit = g_configuration_dword_713bc[dispatch_local_2a170(
+            ((normal->b94 ? -0x20 : 0x10) + bounds[i].hi[0]) << 16,
             bounds[i].hi[1] << 16,
-            bounds[i].hi[2] << 16, 0);
-        /* MOV AX preserves the query result's upper half before the mask. */
-        hit = (hit & 0xffff0000UL) | g_configuration_dword_713bc[hit];
+            bounds[i].hi[2] << 16, 0)];
         if ((hit & 0x201) == 1) {
             ((PairActor *)g_eng1_setup_pointer_72020)->w36 = (unsigned short)(i + 1);
-            eng1_129e0(((NORMAL->b94 ? 0 : 0x10) + bounds[i].lo[0]) << 16,
+            normal = NORMAL;
+            eng1_129e0(((normal->b94 ? 0 : 0x10) + bounds[i].lo[0]) << 16,
                 bounds[i].lo[1] << 16,
                 bounds[i].lo[2] << 16, 0x2010, 5);
         }

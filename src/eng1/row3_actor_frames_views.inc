@@ -142,7 +142,6 @@
 #define eng1_frame_target_0600c8 ((unsigned char *)(g_eng1_row3_actor_pair_0600c8 + 0))
 #define eng1_frame_target_060100 ((unsigned char *)(g_eng1_row3_actor_pair_060100 + 0))
 #define eng1_frame_target_052628 ((unsigned char *)g_eng1_row3_actor_frames_052628)
-#define eng1_frame_target_052778 ((unsigned char *)g_eng1_row3_actor_frames_052778)
 #define eng1_frame_target_052a90 ((unsigned char *)g_eng1_row3_actor_frames_052a90)
 #define eng1_frame_target_052ac8 ((unsigned char *)g_eng1_row3_actor_frames_052ac8)
 #define eng1_frame_target_052b00 ((unsigned char *)g_eng1_row3_actor_frames_052b00)

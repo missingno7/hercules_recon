@@ -5,7 +5,7 @@
 #include "initial_read_guards.h"
 
 extern ActorResource g_actor_resources[81];
-extern int __cdecl resource_provider(int resource_id, int async_mode);
+extern int __cdecl title_04b70(int resource_id, int async_mode);
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void __cdecl title_04a40(const unsigned char *resource_ids,
@@ -30,7 +30,7 @@ void __cdecl title_04a40(const unsigned char *resource_ids,
 
         if ((int)value == resource_id &&
             g_actor_resources[resource_id].references == 0) {
-            (void)resource_provider((int)value, 0);
+            (void)title_04b70((int)value, 0);
             g_actor_resources[resource_id].unknown_012 = 2;
         }
 

@@ -1122,16 +1122,14 @@ void *g_eng1_row3_actor_frames_052628[49] = {
 };
 
 /* Last relocated slot, then native null/index pair; alignment excluded. */
-void *g_eng1_row3_actor_frames_052778[8] = {
-    (void *)(g_eng1_row3_actor_pair_052740 + 0), /* RVA 0x52778 */
+Eng1WordFrames52778 g_eng1_row3_actor_frames_052778 = { { {
+(void *)(g_eng1_row3_actor_pair_052740 + 0), /* RVA 0x52778 */
     (void *)(g_eng1_row3_actor_pair_052578 + 0), /* RVA 0x5277c */
     0, /* RVA 0x52780 */
     0, /* RVA 0x52784 */
     (void *)(g_eng1_row3_actor_pair_0526f0 + 0), /* RVA 0x52788 */
     (void *)(g_eng1_row3_actor_pair_0522f0 + 0), /* RVA 0x5278c */
-    0, /* RVA 0x52790 */
-    0, /* RVA 0x52794 */
-};
+    }, { 0, 0, 0, 0, 128, 128, 128, 128, 0, 0, 128, 128, 0, 0, 128, 128, 128, 0, 128, 0, 128, 0, 128, 0, 128, 128, 0, 0, 128, 128, 0, 0 } } };
 
 /* Last relocated slot, then native null/index pair; alignment excluded. */
 void *g_eng1_row3_actor_frames_052a90[13] = {

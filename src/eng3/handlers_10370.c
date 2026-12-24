@@ -55,7 +55,7 @@ struct Actor {
     Actor *unknown_118;
     unsigned char unknown_11c[0x11e - 0x11c];
     short unknown_11e;
-    PendingActionGroup *unknown_120;
+    void *Aux3Ptr;  /* ENG3 122ef/12306 actor, 1258c/1282d pending group. */
     unsigned char unknown_124[0x126 - 0x124];
     short unknown_126;
 };
@@ -163,7 +163,7 @@ void eng3_10370(Actor *o)
     group = acquire_pending_action_group();
     if (group == 0)
         return;
-    o->unknown_120 = group;
+    o->Aux3Ptr = group;
     for (i = 0; i < o->unknown_dc; i++) {
         c = eng3_1f410(group, o->x - i * 0x800000, o->y, o->z, 0x402b, o->profile);
         if (c) {
@@ -207,7 +207,7 @@ void eng3_10590(Actor *o)
     int surface;
 
     count = o->unknown_dc;
-    group = o->unknown_120;
+    group = o->Aux3Ptr;
     focus[0] = g_focus->x;
     focus[1] = g_focus->y;
     focus[2] = g_focus->z;
@@ -362,7 +362,7 @@ void eng3_10b10(Actor *o)
     group = acquire_pending_action_group();
     if (group == 0)
         return;
-    o->unknown_120 = group;
+    o->Aux3Ptr = group;
     for (i = 0; i < o->unknown_dc; i++) {
         c = eng3_1f410(group, o->x + ((x_steps[i] * o->unknown_11e) << 16), o->y,
                        o->z + z_steps[i] * (o->unknown_98 << 16), 0x402c, o->profile);
@@ -400,7 +400,7 @@ void eng3_10df0(Actor *o)
     int i, j;
     int surface;
 
-    group = o->unknown_120;
+    group = o->Aux3Ptr;
     count = o->unknown_dc;
     if (group) {
         for (i = 0; i < group->count;) {
@@ -687,7 +687,7 @@ void eng3_11760(Actor *o)
     group = acquire_pending_action_group();
     if (group == 0)
         return;
-    o->unknown_120 = group;
+    o->Aux3Ptr = group;
     c = eng3_1f410(group, o->x, o->y, o->z, 0x402a, o->profile);
     if (c) {
         c->render_flags |= 0x10000040;
@@ -771,7 +771,7 @@ void eng3_11a80(Actor *o)
     int i;
 
     c = 0;
-    group = o->unknown_120;
+    group = o->Aux3Ptr;
     if (group) {
         for (i = 0; i < group->count;) {
             c = group->entries[++i];

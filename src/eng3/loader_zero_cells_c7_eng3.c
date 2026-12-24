@@ -5,7 +5,7 @@ short g_eng3_3fa40;
 int g_eng3_3faf0;
 int g_eng3_3fb20;
 int g_eng3_3fb24;
-signed char g_eng3_4063a;
+signed char g_eng3_camera_flags_4063a;
 long g_eng3_40ee4;
 short g_eng3_41d48;
 unsigned char g_eng3_4254c;

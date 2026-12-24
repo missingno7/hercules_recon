@@ -294,5 +294,38 @@ class PortProviderTests(unittest.TestCase):
         self.assertTrue(json.loads((self.root / 'work/receipt.json').read_text())['passed'])
 
 
+class SharedStorageProjectionTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / 'port/cmake'))
+        from eng1_sources import shared_views
+        self.project = shared_views
+        self.directory = workspace_temporary_directory('shared-storage-')
+        self.addCleanup(self.directory.cleanup)
+        self.output = Path(self.directory.name).resolve()
+
+    def test_title_projection_selects_original_cells_without_neighbor_storage(self):
+        config = json.loads((ROOT / 'config/eng1/sources.json').read_bytes())
+        selection = {'shared_storage_projections': config['shared_storage_projections']}
+        paths, omissions = self.project(ROOT, self.output, selection, {'functions': []})
+        self.assertEqual(len(paths), 1)
+        view, donor = paths[0]
+        self.assertEqual(donor, ROOT / 'src/title/title_common.c')
+        text = view.read_text(encoding='utf-8')
+        self.assertIn('TitlePair8 *g_2bb20;', text)
+        self.assertIn('int *g_2bb28;', text)
+        self.assertNotIn('g_2bb24', text)
+        self.assertNotIn('g_2b720', text)
+        self.assertEqual(omissions, {})
+
+    def test_storage_projection_rejects_missing_or_ambiguous_definition(self):
+        source = self.output / 'owner.c'
+        selection = {'shared_storage_projections': {'owner.c': {'storage': ['cell']}}}
+        for text in ('extern int cell;\n', 'int cell;\nint cell;\n'):
+            with self.subTest(source=text):
+                source.write_text(text, encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'review shared storage owner'):
+                    self.project(self.output, self.output, selection, {'functions': []})
+
+
 if __name__ == '__main__':
     unittest.main()

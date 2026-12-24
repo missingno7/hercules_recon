@@ -69,7 +69,7 @@ def build(source,state,out,accept=True):
   raw=compare(objects[0],sym,ORACLE,rva,n);d=masked_compare(objects[0],sym,ORACLE,rva,n)
   if accept:
    assert raw['compiled_size']==n
-   if role=='bind':assert d['differing_bytes']==8 and d['mismatch_regions']==[[77,78],[79,80],[199,200],[225,226],[251,252],[277,278],[303,304],[329,330]]and not d['conflicts']
+   if role=='bind':assert d['differing_bytes']==0 and not d['mismatch_regions']and not d['conflicts'],d
    else:assert d['masked_equal'],(role,d)
   measurements.append(dict(role=role,symbol=sym,rva=hex(rva),bytes=n,raw=raw,diagnostic=d))
  dependencies=[];recovery=json.loads((ROOT/'recovery.json').read_text())['functions']

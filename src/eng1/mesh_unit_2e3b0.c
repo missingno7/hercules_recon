@@ -72,25 +72,30 @@ int dispatch_local_2e3b0(MeshVisit *visit)
     Mat *m;
     SVec *sv;
     MeshChild *child;
-    SVec ang;
-    long theta, x, z, c, s, turn, column, row;
+    long turn, column, row;
 
     m = &(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->m0;
-    sv = (SVec *)(m + 2);
+    sv = (*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
     child = visit->child_008;
     if (visit->cell_02a != visit->cached_040) {
-        visit->cached_040 = visit->cell_02a;
+        long theta, tx, tz, x, c, z;
+        SVec ang;
+
         theta = visit->transform_054[4];
-        x = (child->x - visit->transform_054[0]) >> 6;
-        z = (child->z - visit->transform_054[2]) >> 6;
+        visit->cached_040 = visit->cell_02a;
+        x = child->x - visit->transform_054[0];
+        z = child->z - visit->transform_054[2];
+        x >>= 6;
+        z >>= 6;
         c = g_sine_table_70f34[(theta - 0x400) & 0xfff];
-        s = g_sine_table_70f34[theta & 0xfff];
-        m->t[0] = ((x * s - z * c) >> 18) << 1;
-        m->t[2] = (visit->layer_z_03c + ((z * s + x * c) >> 18)) * 2;
-        turn = -((long)(child->angle_008 & 0xfff) + visit->transform_054[4]);
-        ang.vx = (short)visit->transform_054[3];
-        ang.vy = (short)turn;
+        tz = z * g_sine_table_70f34[theta & 0xfff] + x * c;
+        tx = x * g_sine_table_70f34[theta & 0xfff] - c * z;
+        m->t[0] = (tx >> 18) << 1;
+        m->t[2] = (visit->layer_z_03c + (tz >> 18)) * 2;
+        turn = -(visit->transform_054[4] + (child->angle_008 & 0xfff));
         ang.vz = 0;
+        ang.vy = (short)turn;
+        ang.vx = (short)visit->transform_054[3];
         if (turn | g_camera_angle_x_70cd0)
             ang.vy = (short)(turn - 1);
         title_0ca40(&ang, m);
@@ -212,48 +217,62 @@ void dispatch_local_2e6c0(unsigned long *stream, MeshVisit *visit, int count)
     }
 }
 
+static __inline long mesh_sin(long a) { return g_sine_table_70f34[a & 0xfff]; }
+static __inline long mesh_cos(long a) { return g_sine_table_70f34[(a - 0x400) & 0xfff]; }
+
 int dispatch_local_2e7a0(MeshVisit *visit)
 {
     Mat *m;
-    LVec2 *lv;
     MeshChild *child;
-    MeshRef *ref;
-    SVec ang;
-    long theta, orbit, key, x, z, c, s, tx, tz, curve, angle, radius, row;
+    long theta;
+    long orbit;
+    long key;
+    LVec2 *lv;
+    long angle;
+    long radius;
+    long row;
     short depth;
 
-    m = &(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->m1;
     child = visit->child_008;
+    m = &(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->m1;
     theta = visit->transform_054[4];
     orbit = ((child->angle_008 >> 12) & 0xfff) + theta;
     key = orbit | 0x4000;
     if (key != visit->cached_044) {
-        ref = &visit->header_004[child->ref_00c];
-        x = (ref->x - visit->transform_054[0]) >> 6;
-        z = (ref->z - visit->transform_054[2]) >> 6;
-        c = g_sine_table_70f34[(theta - 0x400) & 0xfff];
-        s = g_sine_table_70f34[theta & 0xfff];
+        long tz;
+        SVec ang;
+        long c;
+        long s;
+        long z;
+        long x;
+        long tx;
+
+        x = (visit->header_004[child->ref_00c].x - visit->transform_054[0]) >> 6;
+        z = (visit->header_004[child->ref_00c].z - visit->transform_054[2]) >> 6;
+        c = mesh_cos(theta);
+        s = mesh_sin(theta);
         tx = (x * s - z * c) >> 6;
-        tz = (z * s + x * c) >> 6;
+        tz = x * c + z * s;
+        tz >>= 6;
         if (visit->variant_025 == 1) {
-            tx += g_sine_table_70f34[(orbit + 0x400) & 0xfff] * 652;
-            curve = orbit;
+            tx += mesh_sin(orbit + 0x400) * 652;
+            tz += mesh_sin(orbit) * 652;
         } else {
-            tx += g_sine_table_70f34[(orbit - 0x400) & 0xfff] * 652;
-            curve = orbit - 0x800;
+            tx += mesh_cos(orbit) * 652;
+            tz += mesh_sin(orbit - 0x800) * 652;
         }
-        tz += g_sine_table_70f34[curve & 0xfff] * 652;
         m->t[0] = (tx >> 12) << 1;
         m->t[2] = (visit->layer_z_03c + (tz >> 12)) * 2;
         m->t[1] = ((visit->column_01c << 6) - visit->transform_054[1]) * 2;
         ang.vx = (short)visit->transform_054[3];
-        ang.vy = ang.vz = 0;
+        ang.vz = 0;
+        ang.vy = 0;
         title_0ca40(&ang, m);
         title_0ca60(m, g_mesh_scale_5ceb0);
         dispatch_engine_2c710(m);
         title_0c7d0(m);
-        visit->cached_044 = key;
         visit->cached_040 = visit->cell_02a;
+        visit->cached_044 = key;
         visit->anchor_row_050 = child->row_00e & 0x3fff;
         g_mesh_cached_column_6ffb8 = visit->column_01c;
     } else {
@@ -264,14 +283,14 @@ int dispatch_local_2e7a0(MeshVisit *visit)
     lv = (LVec2 *)(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
     row = child->row_00e & 0x3fff;
     if (visit->variant_025 == 1) {
-        angle = ((visit->row_018 - row + 0x10) << 6) + orbit;
         radius = visit->layer_y_038 - 652;
+        angle = ((visit->row_018 - row + 0x10) << 6) + orbit;
     } else {
-        angle = ((row - visit->row_018 - 0x11) << 6) + orbit;
         radius = -652 - visit->layer_y_038;
+        angle = ((row - visit->row_018 - 0x11) << 6) + orbit;
     }
-    lv->x = (g_sine_table_70f34[(angle + 0x40) & 0xfff] * radius) >> 12;
-    lv->y = (g_sine_table_70f34[(angle - 0x3c0) & 0xfff] * radius) >> 12;
+    lv->x = mesh_sin(angle + 0x40) * radius >> 12;
+    lv->y = mesh_sin(angle - 0x3c0) * radius >> 12;
     title_0c760(lv);
     title_0c7b0();
     title_0c810(lv);
@@ -366,13 +385,26 @@ void dispatch_local_2ea50(unsigned long *stream, MeshVisit *visit, int count)
     }
 }
 
+/* Fixed-point interpolation between two shades; the mirrored branch of 2ed10 divides, all others shift. */
+static __inline long blend_shift(long a, long b, long t)
+{
+    a += (b - a) * t >> 6;
+    return a;
+}
+
+static __inline long blend_divide(long a, long b, long t)
+{
+    a += (b - a) * t / 64;
+    return a;
+}
+
 void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, int prepared)
 {
     SVec *sv;
     unsigned long *shade;
     unsigned long col;
     long w, row, column, layer, top;
-    short c[4], x, y, z;
+    short c[4];
 
     if (prepared) {
         row = visit->row_local_048;
@@ -393,6 +425,7 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
     w = *stream++;
     if (visit->winding_024) {
         do {
+            short x, y, z;
             x = (char)w;
             y = (short)(w >> 8);
             z = (short)(w >> 24);
@@ -401,14 +434,15 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
             sv->vz = z + layer;
             title_0c760(sv);
             title_0c7b0();
-            top = c[1] + ((x * (c[0] - c[1])) >> 6);
-            *(unsigned long *)&sv->vz = shade[(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+            top = c[1] + ((c[0] - c[1]) * x >> 6);
+            *(unsigned long *)&sv->vz = shade[blend_shift(top, c[3] + ((c[2] - c[3]) * x >> 6), 0x20 - y) >> 2];
             title_0c810(sv);
             sv++;
             w = *stream++;
         } while (--count);
     } else {
         do {
+            short x, y, z;
             x = (char)w;
             y = (short)(w >> 8);
             z = (short)(w >> 24);
@@ -417,8 +451,8 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
             sv->vz = z + layer;
             title_0c760(sv);
             title_0c7b0();
-            top = c[0] + x * (c[1] - c[0]) / 64;
-            *(unsigned long *)&sv->vz = shade[(top + ((c[2] + x * (c[3] - c[2]) / 64) - top) * (0x20 - y) / 64) >> 2];
+            top = c[0] + (c[1] - c[0]) * x / 64;
+            *(unsigned long *)&sv->vz = shade[blend_divide(top, c[2] + (c[3] - c[2]) * x / 64, 0x20 - y) >> 2];
             title_0c810(sv);
             sv++;
             w = *stream++;
@@ -430,33 +464,33 @@ void dispatch_local_2ef60(MeshVisit *visit)
 {
     Mat *m;
     MeshChild *child;
-    MeshRef *ref;
-    SVec ang;
-    long theta, orbit, key, x, z, c, s, tx, tz, curve;
+    long theta, orbit, key;
 
-    m = &(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->m1;
     child = visit->child_008;
+    m = &(*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->m1;
     theta = visit->transform_054[4];
     orbit = ((child->angle_008 >> 12) & 0xfff) + theta;
     key = orbit | 0x4000;
     if (key != visit->cached_044) {
-        ref = &visit->header_004[child->ref_00c];
+        MeshRef *ref;
+        long c, tz, x, z, tx;
+        SVec ang;
+
+        ref = visit->header_004 + child->ref_00c;
         x = (ref->x - visit->transform_054[0]) >> 6;
         z = (ref->z - visit->transform_054[2]) >> 6;
-        c = g_sine_table_70f34[(theta - 0x400) & 0xfff];
-        s = g_sine_table_70f34[theta & 0xfff];
-        tx = (x * s - z * c) >> 6;
-        tz = (z * s + x * c) >> 6;
+        c = mesh_cos(theta);
+        tx = (x * mesh_sin(theta) - z * c) >> 6;
+        tz = (z * mesh_sin(theta) + x * c) >> 6;
         if (visit->variant_025 == 1) {
-            tx += g_sine_table_70f34[(orbit + 0x400) & 0xfff] * 652;
-            curve = orbit;
+            tx += mesh_sin(orbit + 0x400) * 652;
+            tz += mesh_sin(orbit) * 652;
         } else {
-            tx += g_sine_table_70f34[(orbit - 0x400) & 0xfff] * 652;
-            curve = orbit - 0x800;
+            tx += mesh_cos(orbit) * 652;
+            tz += mesh_sin(orbit - 0x800) * 652;
         }
         m->t[0] = (tx >> 12) << 1;
-        tz += g_sine_table_70f34[curve & 0xfff] * 652;
-        m->t[2] = (visit->layer_z_03c + (tz >> 12)) * 2;
+        m->t[2] = ((tz >> 12) + visit->layer_z_03c) * 2;
         m->t[1] = ((visit->column_01c << 6) - visit->transform_054[1]) * 2;
         ang.vx = (short)visit->transform_054[3];
         ang.vy = ang.vz = 0;
@@ -464,8 +498,8 @@ void dispatch_local_2ef60(MeshVisit *visit)
         title_0ca60(m, g_mesh_scale_5ceb0);
         dispatch_engine_2c710(m);
         title_0c7d0(m);
-        visit->cached_044 = key;
         visit->cached_040 = visit->cell_02a;
+        visit->cached_044 = key;
         visit->anchor_row_050 = child->row_00e & 0x3fff;
         g_mesh_cached_column_6ffb8 = visit->column_01c;
     }
@@ -518,8 +552,8 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
 {
     SVec *sv;
     unsigned long col;
-    long w, anchor, a0, r0, top;
-    short c[4], x, y, z, ang, d;
+    long w, anchor, top;
+    short c[4];
 
     col = g_header_pointer_70d50[visit->flags_02c >> 4];
     c[0] = col & 0xff;
@@ -530,13 +564,17 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
     w = *stream++;
     anchor = visit->anchor_row_050;
     if (visit->variant_025 == 1) {
+        long r0, a0;
+
         r0 = 0x28c - visit->layer_y_038;
         a0 = ((anchor - visit->row_018 - 0x10) << 6) - visit->cached_044;
         if (visit->winding_024) {
             do {
+                short x, y, z, ang, d;
+
                 x = (char)w;
                 y = (short)(w >> 8);
-                z = (short)(w >> 24);
+                z = w >> 24;
                 ang = x - a0;
                 d = z - r0;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
@@ -544,66 +582,76 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c[1] + ((x * (c[0] - c[1])) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[1] + ((c[0] - c[1]) * x >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][blend_shift(top, c[3] + ((c[2] - c[3]) * x >> 6), 0x20 - y) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
             } while (--count);
         } else {
+            long mirrored = 0x40 - a0;
+
             do {
+                short x, y, z, ang, d;
+
                 x = (char)w;
                 y = (short)(w >> 8);
-                z = (short)(w >> 24);
+                z = w >> 24;
+                ang = mirrored - x;
                 d = z - r0;
-                ang = 0x40 - x - a0;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c[0] + ((x * (c[1] - c[0])) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[2] + ((x * (c[3] - c[2])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[0] + ((c[1] - c[0]) * x >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][blend_shift(top, c[2] + ((c[3] - c[2]) * x >> 6), 0x20 - y) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
             } while (--count);
         }
     } else {
+        long a0, r0;
+
         a0 = ((visit->row_018 - anchor + 0x11) << 6) - visit->cached_044;
         r0 = -0x28c - visit->layer_y_038;
         if (visit->winding_024 == 0) {
             do {
+                short x, y, ang, d;
+
                 x = (char)w;
                 y = (short)(w >> 8);
                 ang = x - a0;
-                z = (short)(w >> 24);
-                d = r0 - z;
+                d = r0 - (w >> 24);
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c[0] + ((x * (c[1] - c[0])) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[2] + ((x * (c[3] - c[2])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[0] + ((c[1] - c[0]) * x >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][blend_shift(top, c[2] + ((c[3] - c[2]) * x >> 6), 0x20 - y) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
             } while (--count);
         } else {
+            long mirrored = 0x40 - a0;
+
             do {
+                short x, y, ang, d;
+
                 x = (char)w;
-                ang = 0x40 - x - a0;
-                z = (short)(w >> 24);
                 y = (short)(w >> 8);
-                d = r0 - z;
+                ang = mirrored - x;
+                d = r0 - (w >> 24);
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c[1] + ((x * (c[0] - c[1])) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[1] + ((c[0] - c[1]) * x >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][blend_shift(top, c[3] + ((c[2] - c[3]) * x >> 6), 0x20 - y) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -616,30 +664,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned long u32;
-
-/* Ordinary unsigned intermediates specify the x86 low32 arithmetic. */
-static __inline long add32(long a, long b) { return (long)((u32)a + (u32)b); }
-static __inline long sub32(long a, long b) { return (long)((u32)a - (u32)b); }
-static __inline long mul32(long a, long b) { return (long)((u32)a * (u32)b); }
-static __inline long shift32(long a, int n) { return (long)((u32)a << n); }
-static __inline long neg32(long a) { return (long)(0UL - (u32)a); }
-static __inline long actor_long(const u8 *p, int off) { return *(const long *)(p + off); }
-static __inline long actor_coord(const u8 *p, int off)
-{ return (long)(short)(actor_long(p, off) >> 16); }
-
-static __inline int camera_step(const u16 *table, long distance)
-{
-    u16 magnitude;
-    int index;
-    if (distance < 0) distance = neg32(distance);
-    magnitude = (u16)distance;
-    index = 1;
-    if (table[0] < magnitude)
-        /* Native pointer advances after every read, including the last one. */
-        while (table[index++] < magnitude) {}
-    return index - 1;
-}
-
 
 typedef struct CamActor {
     long x_000, y_004, z_008;
@@ -661,7 +685,7 @@ extern long g_camera_angle_y_70cd4;
 extern long g_camera_center_x_70cdc, g_camera_center_y_70ce0;
 extern long g_camera_focal_70ce4;
 extern unsigned char g_mode_table_value_70d00;
-extern unsigned short g_camera_flags_70d10;
+extern short g_camera_flags_70d10;
 extern short g_element_width_70d14;
 extern long g_camera_z_base_70d1c;
 extern long *g_rebuilt_row_pointers_70dcc[16];
@@ -672,92 +696,83 @@ extern MeshChild *g_header_pointer_70d58;
 void dispatch_engine_2c9d0(long x, long y);
 void dispatch_engine_2c9f0(long focal);
 
-void __cdecl dispatch_local_2f840(void)
+void dispatch_local_2f840(void)
 {
-    long actor_z, row, column, layer, row_start, packed, key;
-    long angle, initial_angle, base_x, base_y, phase, offset;
-    long sine, cosine, z_shift, x_shift, screen_x, screen_y;
-    u8 *descriptor, *row_data;
-    short *trig;
-    short field;
-    u32 flags;
-    u8 *actor;
+    CamActor *actor;
+    MeshChild *cell;
+    unsigned long packed;
+    unsigned short anchor;
+    long z, column, row, layer, start, key, first, base, phase, angle, x, depth, s, c, yaw, dx, dz, height;
+    long offset = 0;
 
-    actor = (u8 *)g_frame_global_734f4;
-    actor_z = actor_long(actor, 8) >> 16;
-    column = actor_long(actor, 4) >> 16;
-    layer = add32((long)(short)actor_z, 0x40) >> 7;
+    actor = g_frame_global_734f4;
+    z = actor->z_008 >> 16;
+    column = actor->y_004 >> 16;
     row = g_camera_x_70ca0 >> 6;
-    column = (long)(short)column >> 6;
-    if (layer < 0) layer = 0;
-    else if (layer > (int)(s8)g_group_count_70ece - 1)
-        layer = (int)(s8)g_group_count_70ece - 1;
-    row_start = (long)(short)g_rebuilt_row_offsets_70e0c[layer + 16];
-    row = sub32(row, row_start);
-    if (row < 0) row = 0;
-    else if (row > (long)(short)g_rebuilt_row_offsets_70e0c[layer] - 1)
-        row = (long)(short)g_rebuilt_row_offsets_70e0c[layer] - 1;
-    if (column < 0) column = 0;
-    else if (column > (long)g_element_width_70d14 - 1)
-        column = (long)g_element_width_70d14 - 1;
-    key = *(long *)((u8 *)g_rebuilt_row_pointers_70dcc[layer] +
-        mul32(add32(mul32(row, (long)g_element_width_70d14), column), 4));
-    row = add32(row, row_start);
-    key = (key >> 11) & 0x1fff;
-    row_data = (u8 *)g_header_pointer_70d54;
-    descriptor = (u8 *)g_header_pointer_70d58 +
-        shift32((long)*(u16 *)(row_data + key * 4), 4);
-    packed = *(long *)(descriptor + 8);
-    initial_angle = (long)(((u32)packed >> 24) << 4);
-    angle = packed & 0xfff;
-    offset = g_mode_table_value_70d00 ? 0x20 : 0;
-    phase = g_camera_x_70ca0 & 0x3f;
-    angle = sub32(angle, initial_angle);
-    angle = shift32(angle, 20) >> 20;
-    angle = add32(mul32(angle, phase) >> 6, offset);
-    angle = add32(angle, initial_angle) & 0xfff;
-    base_x = *(long *)descriptor;
-    base_y = *(long *)(descriptor + 4);
-    field = *(short *)(descriptor + 0xe);
-    trig = g_sine_table_70f34;
-    if (!((u16)field & 0xc000)) {
-        row = shift32(sub32(row, field & 0x3fff), 6);
-        base_x = add32(base_x, mul32((long)trig[packed & 0xfff], row));
-        base_y = add32(base_y, mul32((long)trig[sub32(packed & 0xfff, 0x400) & 0xfff], row));
+    column = (short)column >> 6;
+    layer = ((short)z + 0x40) >> 7;
+    if (layer < 0)
+        layer = 0;
+    else if (layer > g_group_count_70ece - 1)
+        layer = g_group_count_70ece - 1;
+    start = g_rebuilt_row_offsets_70e0c[layer + 16];
+    row -= start;
+    if (row < 0)
+        row = 0;
+    else if (row > g_rebuilt_row_offsets_70e0c[layer] - 1)
+        row = g_rebuilt_row_offsets_70e0c[layer] - 1;
+    if (column < 0)
+        column = 0;
+    else if (column > g_element_width_70d14 - 1)
+        column = g_element_width_70d14 - 1;
+    key = (g_rebuilt_row_pointers_70dcc[layer][g_element_width_70d14 * row + column] >> 11) & 0x1fff;
+    row += start;
+    cell = &g_header_pointer_70d58[g_header_pointer_70d54[key].ref_000];
+    packed = cell->angle_008;
+    base = (long)(packed >> 24) * 16;
+    first = packed & 0xfff;
+    if (g_mode_table_value_70d00)
+        offset = 0x20;
+    angle = ((((first - base) << 20 >> 20) * (g_camera_x_70ca0 & 0x3f) >> 6) + offset + base) & 0xfff;
+    x = cell->x;
+    depth = cell->z;
+    anchor = cell->row_00e;
+    if ((anchor & 0xc000) == 0) {
+        row = (row - (anchor & 0x3fff)) << 6;
+        x += g_sine_table_70f34[first & 0xfff] * row;
+        depth += g_sine_table_70f34[(first - 0x400) & 0xfff] * row;
     }
-    sine = (long)trig[angle & 0xfff];
-    cosine = (long)trig[sub32(angle, 0x400) & 0xfff];
-    base_x = add32(base_x, mul32(sine, phase));
-    base_y = add32(base_y, mul32(cosine, phase));
-    actor_z = sub32(actor_z, g_camera_z_base_70d1c);
-    initial_angle = add32(g_camera_angle_y_70cd4, 0x400);
-    z_shift = mul32(sub32(0x1000, (long)trig[sub32(initial_angle, 0x400) & 0xfff]), actor_z) >> 6;
-    x_shift = mul32((long)trig[initial_angle & 0xfff], actor_z) >> 6;
-    flags = g_camera_flags_70d10;
-    if ((u8)flags & 0x10) {
-        actor = (u8 *)g_frame_global_734f4;
-        row = sub32(g_camera_x_70ca0, actor_long(actor, 0) >> 16);
-        z_shift = sub32(z_shift, mul32((long)trig[sub32(g_camera_angle_y_70cd4, 0x400) & 0xfff], row) >> 6);
-        x_shift = sub32(x_shift, mul32(sub32(0x1000, (long)trig[g_camera_angle_y_70cd4 & 0xfff]), row) >> 6);
+    s = g_sine_table_70f34[angle & 0xfff];
+    x += s * (g_camera_x_70ca0 & 0x3f);
+    c = g_sine_table_70f34[(angle - 0x400) & 0xfff];
+    depth += c * (g_camera_x_70ca0 & 0x3f);
+    yaw = g_camera_angle_y_70cd4 + 0x400;
+    height = z - g_camera_z_base_70d1c;
+    dz = (0x1000 - g_sine_table_70f34[(yaw - 0x400) & 0xfff]) * height >> 6;
+    dx = g_sine_table_70f34[yaw & 0xfff] * height >> 6;
+    if (g_camera_flags_70d10 & 0x10) {
+        long ahead = g_camera_x_70ca0 - (g_frame_global_734f4->x_000 >> 16);
+
+        dz -= g_sine_table_70f34[(g_camera_angle_y_70cd4 - 0x400) & 0xfff] * ahead >> 6;
+        dx -= (0x1000 - g_sine_table_70f34[g_camera_angle_y_70cd4 & 0xfff]) * ahead >> 6;
     }
-    base_x = add32(base_x, sub32(mul32(x_shift, sine), mul32(z_shift, cosine)) >> 6);
-    base_y = add32(base_y, add32(mul32(x_shift, cosine), mul32(z_shift, sine)) >> 6);
-    x_shift = g_camera_offset_x_70cb8 >> 10;
-    z_shift = g_camera_offset_z_70cc0 >> 10;
-    base_x = add32(base_x, sub32(mul32(x_shift, sine), mul32(z_shift, cosine)) >> 6);
-    base_y = add32(base_y, add32(mul32(x_shift, cosine), mul32(z_shift, sine)) >> 6);
-    g_render_transform_70c60[0] = base_x;
-    g_render_transform_70c60[2] = base_y;
-    g_render_transform_70c60[1] = add32((long)(short)(g_camera_offset_y_70cbc >> 16), g_camera_y_70ca4);
-    if (angle == 1) angle = 0;
+    depth += (c * dx + s * dz) >> 6;
+    x += (dx * s - dz * c) >> 6;
+    dx = g_camera_offset_x_70cb8 >> 10;
+    dz = g_camera_offset_z_70cc0 >> 10;
+    depth += (c * dx + s * dz) >> 6;
+    x += (dx * s - dz * c) >> 6;
+    g_render_transform_70c60[0] = x;
+    g_render_transform_70c60[2] = depth;
+    g_render_transform_70c60[1] = (short)(g_camera_offset_y_70cbc >> 16) + g_camera_y_70ca4;
+    if (angle == 1)
+        angle = 0;
     g_render_transform_70c60[3] = g_camera_angle_x_70cd0;
-    g_render_transform_70c60[4] = sub32(g_camera_angle_y_70cd4, angle);
-    g_render_transform_70c60[7] = add32(sub32(g_camera_y_70ca4, 0x20) >> 6, 2);
-    screen_y = g_camera_center_y_70ce0;
-    screen_x = g_camera_center_x_70cdc;
-    g_render_transform_70c60[6] = sub32(g_camera_x_70ca0, 0x20) >> 6;
-    dispatch_engine_2c9d0((u32)screen_x, (u32)screen_y);
-    dispatch_engine_2c9f0((u32)g_camera_focal_70ce4);
+    g_render_transform_70c60[4] = g_camera_angle_y_70cd4 - angle;
+    g_render_transform_70c60[6] = (g_camera_x_70ca0 - 0x20) >> 6;
+    g_render_transform_70c60[7] = ((g_camera_y_70ca4 - 0x20) >> 6) + 2;
+    dispatch_engine_2c9d0(g_camera_center_x_70cdc, g_camera_center_y_70ce0);
+    dispatch_engine_2c9f0(g_camera_focal_70ce4);
 }
 
 extern long g_camera_z_70ca8;
@@ -773,138 +788,183 @@ extern unsigned short g_camera_threshold_y_5e080[];
 extern unsigned short g_camera_threshold_z_5e0a8[];
 int dispatch_local_20ea0(short *bounds, int id, int mode, long x);
 
-void __cdecl dispatch_local_2fb70(void)
+/* The camera flag cell is tested as a 16-bit value. */
+static __inline int camera_flag(short flags, unsigned long bits)
 {
-    long x, delta, step, value, scale;
-    int index, bounded;
-    u32 flags;
-    u8 *actor;
-    /* 20ea0 writes seven WORDs for every nonzero mode, including 0x18. */
-    short bounds[7];
+    short on = (short)(flags & bits);
 
+    return on != 0;
+}
+
+static __inline long depth_scaled(short a, short b, long delta)
+{
+    long d = (a - b + 0x10) << 4;
+    if (d > 0x200)
+        d = 0x200;
+    return d * delta >> 8;
+}
+
+void dispatch_local_2fb70(void)
+{
+    short bounds[7];
+    unsigned short *p;
+    int bounded;
+    long x;
+    long size;
+    short depth;
+    long value;
+    long y;
+    long delta;
+    long z;
+    long step;
+    long index;
+
+    /* The original tests the camera flags as a byte and as the whole dword at 0x70d10 (as
+     * simulation_iteration.c does); it never loads them as a 16-bit value. */
     g_camera_prior_y_70cc8 = g_camera_y_70ca4;
+    bounded = 0;
     x = g_camera_x_70ca0;
     g_camera_prior_x_70cc4 = x;
-    bounded = 0;
-    if ((u8)g_camera_flags_70d10 & 0x80) {
-        bounded = dispatch_local_20ea0(bounds,
-            (int)(s8)g_camera_bounds_id_70cff, 0x18, x);
+    if (g_camera_flags_70d10 & 0x80) {
+        bounded = dispatch_local_20ea0(bounds, g_camera_bounds_id_70cff, 0x18, x);
         x = g_camera_x_70ca0;
     }
-
-    index = 0;
-    if ((int)(s8)g_camera_iterations_70cfd > 0) {
-        flags = g_camera_flags_70d10;
-        actor = (u8 *)g_frame_global_734f4;
-        do {
-            flags = g_camera_flags_70d10;
-            if (!(flags & 0x100)) {
-                if ((u8)flags & 2) {
-                    delta = sub32(actor_coord(actor, 0), x);
-                    if (flags & 1) delta = shift32(delta, 20) >> 20;
-                    delta = add32(delta, g_camera_center_x_70cdc);
-                    delta = sub32(shift32(delta, 1), 0x140);
-                    if (flags & 1) delta = shift32(delta, 19) >> 19;
-                    value = (long)g_camera_adjust_x_70d02;
-                    if (actor[0x94] == 0) value = neg32(value);
-                    delta = sub32(delta, value);
-                    step = camera_step(g_camera_threshold_x_5e058, delta);
-                    if (flags & 1) {
-                        x = delta > 0 ? add32(x, step) : sub32(x, step);
-                        x = (long)(((u32)sub32(x, 0x80) & 0xfffUL) + 0x80UL);
+    for (index = 0; index < g_camera_iterations_70cfd; index++) {
+        if (!(short)(*(long *)&g_camera_flags_70d10 & 0x100)) {
+            if (*(long *)&g_camera_flags_70d10 & 2) {
+                delta = (short)(g_frame_global_734f4->x_000 >> 16);
+                delta -= x;
+                if ((short)(*(long *)&g_camera_flags_70d10 & 1))
+                    delta = delta << 20 >> 20;
+                delta = (delta + g_camera_center_x_70cdc) * 2 - 0x140;
+                if ((short)(*(long *)&g_camera_flags_70d10 & 1))
+                    delta = delta << 19 >> 19;
+                value = g_camera_adjust_x_70d02;
+                if (g_frame_global_734f4->facing_094 == 0)
+                    value = -value;
+                delta -= value;
+                size = delta;
+                if (delta < 0)
+                    delta = -delta;
+                p = g_camera_threshold_x_5e058;
+                while (*p++ < (unsigned short)delta)
+                    ;
+                step = p - g_camera_threshold_x_5e058 - 1;
+                if ((short)(*(long *)&g_camera_flags_70d10 & 1)) {
+                    if (size > 0)
+                        x += step;
+                    else
+                        x -= step;
+                    x = ((x - 0x80) & 0xfff) + 0x80;
+                    g_camera_x_70ca0 = x;
+                } else if (step) {
+                    if (size > 0) {
+                        x += step;
                         g_camera_x_70ca0 = x;
-                    } else if (step != 0) {
-                        if (delta > 0) {
-                            x = add32(x, step);
+                        if (x > g_frame_global_70cec) {
+                            x = g_frame_global_70cec;
                             g_camera_x_70ca0 = x;
-                            if (x <= (long)g_frame_global_70cec) goto camera_z;
-                            x = (long)g_frame_global_70cec;
-                        } else {
-                            x = sub32(x, step);
-                            g_camera_x_70ca0 = x;
-                            if (x >= (long)g_frame_global_70ce8) goto camera_z;
-                            x = (long)g_frame_global_70ce8;
                         }
+                    } else {
+                        x -= step;
                         g_camera_x_70ca0 = x;
+                        if (x < g_frame_global_70ce8) {
+                            x = g_frame_global_70ce8;
+                            g_camera_x_70ca0 = x;
+                        }
                     }
-                } else {
-                    x = actor_coord(actor, 0);
-                    g_camera_x_70ca0 = x;
-                    if (x > (long)g_frame_global_70cec)
-                        x = (long)g_frame_global_70cec;
-                    else if (x < (long)g_frame_global_70ce8)
-                        x = (long)g_frame_global_70ce8;
-                    g_camera_x_70ca0 = x;
                 }
-            }
-camera_z:
-            if ((u8)g_camera_flags_70d10 & 8) {
-                delta = sub32(actor_coord(actor, 8), g_camera_z_70ca8);
-                delta = sub32(add32(delta, g_camera_z_offset_70d18),
-                              g_camera_focal_70ce4);
-                delta = add32(shift32(delta, 1), (long)g_camera_adjust_z_70d06);
-                step = camera_step(g_camera_threshold_z_5e0a8, delta);
-                value = g_camera_z_70ca8;
-                if (step != 0)
-                    value = delta > 0 ? add32(value, step) : sub32(value, step);
-                g_camera_z_70ca8 = value;
-                /* Native TEST step,(index>0), not step!=0 && index>0. */
-                if (((u32)step & (u32)(index > 0)) != 0) goto next_iteration;
             } else {
-                value = sub32(add32(actor_coord(actor, 8), g_camera_z_offset_70d18),
-                              g_camera_focal_70ce4);
-                g_camera_z_70ca8 = value;
+                x = (short)(g_frame_global_734f4->x_000 >> 16);
+                g_camera_x_70ca0 = x;
+                if (x > g_frame_global_70cec) {
+                    x = g_frame_global_70cec;
+                    g_camera_x_70ca0 = x;
+                } else if (x < g_frame_global_70ce8) {
+                    x = g_frame_global_70ce8;
+                    g_camera_x_70ca0 = x;
+                }
             }
+        }
+        if (g_camera_flags_70d10 & 8) {
+            z = g_camera_z_70ca8;
+            delta = (short)(g_frame_global_734f4->z_008 >> 16) - z + g_camera_z_offset_70d18 - g_camera_focal_70ce4;
+            delta = delta * 2 + g_camera_adjust_z_70d06;
+            size = delta;
+            if (delta < 0)
+                delta = -delta;
+            p = g_camera_threshold_z_5e0a8;
+            while (*p++ < (unsigned short)delta)
+                ;
+            step = p - g_camera_threshold_z_5e0a8 - 1;
+            if (step) {
+                if (size > 0)
+                    z += step;
+                else
+                    z -= step;
+            }
+            g_camera_z_70ca8 = z;
+            if ((index > 0) & step)
+                continue;
+        } else {
+            g_camera_z_70ca8 = (short)(g_frame_global_734f4->z_008 >> 16) + g_camera_z_offset_70d18 - g_camera_focal_70ce4;
+        }
+        if ((short)(*(long *)&g_camera_flags_70d10 & 0x200))
+            continue;
+        if (*(long *)&g_camera_flags_70d10 & 4) {
+            y = g_camera_y_70ca4;
+            delta = (short)(g_frame_global_734f4->y_004 >> 16) - y + g_camera_center_y_70ce0;
+            delta = delta * 2 - 0x168;
+            if (g_camera_flags_70d10 & 0x40) {
+                short high;
+                short low;
 
-            flags = g_camera_flags_70d10;
-            if (!(flags & 0x200)) {
-                if ((u8)flags & 4) {
-                    value = g_camera_y_70ca4;
-                    delta = sub32(actor_coord(actor, 4), value);
-                    delta = add32(delta, g_camera_center_y_70ce0);
-                    delta = sub32(shift32(delta, 1), 0x168);
-                    if ((u8)g_camera_flags_70d10 & 0x40) {
-                        short depth;
-                        depth = *(short *)(actor + 0xe);
-                        if (depth < g_camera_depth_low_70d0c) {
-                            scale = shift32(add32(sub32(g_camera_depth_low_70d0c, depth), 0x10), 4);
-                            if (scale > 0x200) scale = 0x200;
-                            delta = mul32(scale, delta) >> 8;
-                        }
-                        if (depth > g_camera_depth_high_70d0e) {
-                            scale = shift32(add32(sub32(depth, g_camera_depth_high_70d0e), 0x10), 4);
-                            if (scale > 0x200) scale = 0x200;
-                            delta = mul32(scale, delta) >> 8;
-                        }
-                    }
-                    delta = add32(delta, (long)g_camera_adjust_y_70d04);
-                    step = camera_step(g_camera_threshold_y_5e080, delta);
-                    if (step != 0) {
-                        if (delta > 0) {
-                            value = add32(value, step);
-                            scale = sub32(shift32((long)g_element_width_70d14, 6), 0x40);
-                            if (value > scale) value = scale;
-                        } else {
-                            value = sub32(value, step);
-                            if (value < 0x7c) value = 0x7c;
-                        }
-                    }
-                } else {
-                    value = actor_coord(actor, 4);
-                    if (!bounded) {
-                        scale = sub32(shift32((long)g_element_width_70d14, 6), 0x40);
-                        if (value > scale) value = scale;
-                    }
-                }
-                if (bounded) {
-                    if (value < (long)bounds[0]) value = (long)bounds[0];
-                    else if (value > (long)bounds[2]) value = (long)bounds[2];
-                }
-                g_camera_y_70ca4 = value;
+                depth = g_frame_global_734f4->depth_00e;
+                low = g_camera_depth_low_70d0c;
+                if (depth < low)
+                    delta = depth_scaled(low, depth, delta);
+                high = g_camera_depth_high_70d0e;
+                if (depth > high)
+                    delta = depth_scaled(depth, high, delta);
             }
-next_iteration:
-            ++index;
-        } while (index < (int)(s8)g_camera_iterations_70cfd);
+            delta += g_camera_adjust_y_70d04;
+            size = delta;
+            if (delta < 0)
+                delta = -delta;
+            p = g_camera_threshold_y_5e080;
+            while (*p++ < (unsigned short)delta)
+                ;
+            step = p - g_camera_threshold_y_5e080 - 1;
+            if (step) {
+                if (size > 0) {
+                    y += step;
+                    if (y > (g_element_width_70d14 - 1) * 64)
+                        y = (g_element_width_70d14 - 1) * 64;
+                } else {
+                    y -= step;
+                    if (y < 0x7c)
+                        y = 0x7c;
+                }
+            }
+            if (bounded) {
+                if (y < bounds[0])
+                    y = bounds[0];
+                else if (y > bounds[2])
+                    y = bounds[2];
+            }
+        } else {
+            y = (short)(g_frame_global_734f4->y_004 >> 16);
+            if (bounded) {
+                if (y < bounds[0])
+                    y = bounds[0];
+                else if (y > bounds[2])
+                    y = bounds[2];
+            } else {
+                if (y > (g_element_width_70d14 - 1) * 64)
+                    y = (g_element_width_70d14 - 1) * 64;
+            }
+        }
+        g_camera_y_70ca4 = y;
     }
     g_camera_grid_y_70cb0 = g_camera_y_70ca4 >> 6;
     g_camera_grid_x_70cac = x >> 6;

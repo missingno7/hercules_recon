@@ -49,7 +49,7 @@ __declspec(dllexport) void __cdecl setup_fixture_anchor(void) { host_service_106
     env['PATH']=str(DEFAULT_TOOLCHAIN/'bin')+os.pathsep+env.get('PATH','')
     cmd=[str(DEFAULT_TOOLCHAIN/'bin/link.exe'),'/nologo','/DLL','/NOENTRY','/NODEFAULTLIB','/INCREMENTAL:NO','/OPT:REF','/OPT:NOICF','/OUT:'+str(dll),'/MAP:'+str(mp),*[str(p)for p in objects]]
     p=subprocess.run(cmd,cwd=OUT,env=env,capture_output=True,text=True);(OUT/'link.log').write_bytes((p.stdout+p.stderr).encode());assert p.returncode==0,(p.stdout,p.stderr)
-    symbols=maps(mp);needed=[v[0]for v in PROFILE.values()]+['_g_host_engine_interface','_g_host_pool','_g_host_callback_prefix','_g_host_input_packet_68e78c','_g_host_setup_input_buffer0_7a2a00','_g_host_setup_input_buffer1_7a2a40','_g_host_setup_prefix_3a630','_g_host_setup_slots_first_3744c','_g_public_file_count','_g_public_file_handles','_g_archive_logical_positions'];assert all(s in symbols for s in needed)
+    symbols=maps(mp);needed=[v[0]for v in PROFILE.values()]+['_g_host_engine_interface','_g_host_pool','_g_host_callback_prefix','_g_host_input_packet_68e78c','_g_host_setup_input_buffer0_7a2a00','_g_host_setup_input_buffer1_7a2a40','_g_host_setup_prefix_3a630','_g_host_setup_slots_first_3744c','_g_public_file_count','_g_public_file_handles','_g_archive_array_state_5177d0'];assert all(s in symbols for s in needed)
     comps=[]
     for role,(sym,rva,size)in PROFILE.items():
         obj,width=defs[sym];comps.append(dict(role=role,symbol=sym,source_size=width,native_size=size,raw=compare(obj,sym,ORACLE,rva,size),diagnostic=masked_compare(obj,sym,ORACLE,rva,size)))
@@ -67,7 +67,7 @@ __declspec(dllexport) void __cdecl setup_fixture_anchor(void) { host_service_106
         storage_fields.append(dict(symbol=s['name'],rva=hex(rv),bytes=width,kind='loader_zero'if zero else'initialized',sha256=hashlib.sha256(actual).hexdigest()))
     # Existing public-file storage is shared with setup, not defined again here.
     public_fields=[]
-    for symbol,owner,rva,width in [('_g_public_file_count','archive_storage.c',0x56e638,4),('_g_public_file_handles','public_file_handles.c',0x56e640,64),('_g_archive_logical_positions','archive_array_prefixes.c',0x51a7d0,4096)]:
+    for symbol,owner,rva,width in [('_g_public_file_count','archive_storage.c',0x56e638,4),('_g_public_file_handles','public_file_handles.c',0x56e640,64),('_g_archive_array_state_5177d0','archive_array_prefixes.c',0x5177d0,0x4000)]:
         providers=[]
         for receipt in compiles:
             c=COFF(receipt['object'])
@@ -94,7 +94,7 @@ def execute(kind,b,scenario):
     u=Uc(UC_ARCH_X86,UC_MODE_32);u.mem_map(base,(size+4095)&~4095);u.mem_write(base,pe.get_memory_mapped_image().ljust(size,b'\0'));u.mem_map(DATA,0x40000);u.mem_map(HEAP-32,0x2000);u.mem_map(STACK,0x10000)
     addresses={role:0x400000+rva if kind=='native'else b['symbols'][sym]for role,(sym,rva,n)in PROFILE.items()}
     if kind=='native':table,pool,callback,packet_cell,buf0,buf1,record,first,current,slots,positions=0x4361b8,0xba29c0,0xa8e780,0xa8e78c,0xba2a00,0xba2a40,0x43a630,0x43744c,0x96e638,0x96e640,0x91a7d0
-    else:table,pool,callback,packet_cell,buf0,buf1,record,first,current,slots,positions=(b['symbols'][s]for s in ['_g_host_engine_interface','_g_host_pool','_g_host_callback_prefix','_g_host_input_packet_68e78c','_g_host_setup_input_buffer0_7a2a00','_g_host_setup_input_buffer1_7a2a40','_g_host_setup_prefix_3a630','_g_host_setup_slots_first_3744c','_g_public_file_count','_g_public_file_handles','_g_archive_logical_positions'])
+    else:table,pool,callback,packet_cell,buf0,buf1,record,first,current,slots,archive_state=(b['symbols'][s]for s in ['_g_host_engine_interface','_g_host_pool','_g_host_callback_prefix','_g_host_input_packet_68e78c','_g_host_setup_input_buffer0_7a2a00','_g_host_setup_input_buffer1_7a2a40','_g_host_setup_prefix_3a630','_g_host_setup_slots_first_3744c','_g_public_file_count','_g_public_file_handles','_g_archive_array_state_5177d0']);positions=archive_state+0x3000
     expected=[bytearray(bytes([0xa1+i])*CTX_SIZE)for i in range(2)];expected[0][9]=scenario['byte9']
     for a,x in zip(CTXS,expected):u.mem_write(a-32,bytes([0xc1])*32+x+bytes([0xc2])*32)
     tab=bytearray(bytes([0x2d])*1000);tab[4:8]=pack(CTXS[0]);u.mem_write(table,bytes(tab));pool_before=bytearray(bytes([0x3d])*48);pool_before[32:36]=pack(HEAP);pool_before[36:40]=pack(128);u.mem_write(pool,bytes(pool_before))

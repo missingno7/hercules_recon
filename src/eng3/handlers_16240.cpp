@@ -1,15 +1,21 @@
+#include <stdio.h>
 #include <string.h>
+#include <stddef.h>
+#include "view_state_405a0.h"
+/* Measured compiler steering (owner ruling 2026-12-24): one whole-unit CRT
+ * diagnostics/memory/layout context preserves every equal row with the 405a0
+ * owner. Header measurements do not identify the original includes. The XY
+ * provider type stays with its later configuration declarations. */
 extern "C" {
 /* ENG3.DLL 0x16240..0x180e0: level-object handlers, HUD/backdrop helpers and the level driver
  * (lane y11 candidate; follows calibration/eng3/handlers_14190.cpp at 0x14190..0x16240).
  * One C++ unit (functions in extern "C"): C++ is 17/20 masked equal, C 14/20 (0x16f30, 0x17090,
  * 0x17130 base/index order only in C++; 0x16c40's /2 vs /10 evaluation order only in C).
- * <string.h> is a genuine use (memset in 0x171a0).
+ * memset in 0x171a0 requires a memory declaration.
  * Type views follow handlers_14190.cpp, widened at unchanged offsets: Actor +0x21, +0x3e, +0x11e,
  * +0x126 and size 0x134 (array stride of g_eng3_actor_42540); LevelContext +0x03..+0x05, +0x0d,
  * +0x10, +0x26..+0x2c, +0x30, +0x38 (tick), +0x65.  Offsets are provisional shared names.
- * Open residues: 0x16c40 commutative operand order (two sites), 0x171a0 one store scheduled
- * across the memset expansion, 0x174e0 one memory-operand test loaded into al. */
+ * Operand/register choices depend on the measured unit context. */
 typedef struct Actor Actor;
 
 typedef struct Bounds3D {
@@ -233,15 +239,17 @@ extern short g_eng3_height_40640;
 extern signed char g_eng3_layer_40638;
 extern signed char g_eng3_bounds_id_40639;
 extern long g_eng3_unknown_40580;
-extern long g_eng3_405b0;
+extern Eng3View g_eng3_view_405a0;
+/* Existing scalar view used by 0x16c40: the section-image bridge binds it to
+ * g_camera_y_70ca4 (+4), not another allocation. See CAMERA.md. Keeping
+ * this used declaration also preserves the two original declaration groups. */
 extern long g_camera_y_70ca4;
 extern long g_eng3_camera_z_405e8;
 extern long g_eng3_center_y_40620;
 extern long g_eng3_unknown_3fb88;
 extern long g_eng3_unknown_3fb8c;
 extern long g_eng3_unknown_38520;
-extern Rect16 g_eng3_rect_35110;
-extern Rect16 g_eng3_rect_35118;
+extern Rect16 g_4d800[2];
 extern long g_eng3_3803c;
 extern long g_eng3_38040;
 /* Six adjacent native DWORD one-shot flags at 37b8c..37ba3.
@@ -367,7 +375,7 @@ extern unsigned char g_eng3_image_37f50[];
 extern unsigned char g_eng3_image_37f88[];
 extern unsigned char g_eng3_image_37fb8[];
 extern unsigned char g_eng3_image_37fe8[];
-extern signed char g_eng3_4063a;
+extern signed char g_eng3_camera_flags_4063a;
 extern signed char g_eng3_iterations_x_40635;
 extern long g_eng3_view_angle_40614;
 extern long g_eng3_38038;
@@ -726,7 +734,7 @@ void eng3_16c40(void)
 {
     long x, y, w, rest;
 
-    x = ((g_eng3_405b0 >> 1) + (g_eng3_camera_z_405e8 >> 4)) & 0x1ff;
+    x = ((g_eng3_view_405a0.yaw >> 1) + (g_eng3_camera_z_405e8 >> 4)) & 0x1ff;
     y = g_eng3_unknown_40580 / 2 - g_camera_y_70ca4 / 10 + g_eng3_center_y_40620 - 0x108;
     if (x < 0xff) {
         w = 0x100 - x;
@@ -742,17 +750,20 @@ void eng3_16c40(void)
             g_eng3_unknown_3fb88 = 0xf0;
         if (g_eng3_unknown_3fb88 > 0xf0)
             g_eng3_unknown_3fb88 = 0xf0;
-        g_eng3_rect_35110.y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
-        dispatch_engine_2c960(g_eng3_prim_43164, &g_eng3_rect_35110);
+        g_4d800[0].y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
+        dispatch_engine_2c960(g_eng3_prim_43164, &g_4d800[0]);
         title_0c650(g_eng3_frame_41448->ot[3], g_eng3_prim_43164);
         g_eng3_prim_43164 += 0xc;
         eng3_072a0(0, y + 0x100, w, 0x100, x, 0, 1);
         eng3_072a0(w, y + 0x100, 0x100, 0x100, 0, 0, 1);
-        g_eng3_rect_35118.x = 0;
-        g_eng3_rect_35118.w = 0x140;
-        g_eng3_rect_35118.y = (short)g_eng3_unknown_38520 + g_eng3_rect_35110.y;
-        g_eng3_rect_35118.h = g_eng3_unknown_3fb88 - g_eng3_unknown_38520;
-        dispatch_engine_2c960(g_eng3_prim_43164, &g_eng3_rect_35118);
+        g_4d800[1].x = 0;
+        g_4d800[1].w = 0x140;
+        {
+            short top = g_eng3_unknown_38520;
+            g_4d800[1].y = top + g_4d800[0].y;
+        }
+        g_4d800[1].h = g_eng3_unknown_3fb88 - g_eng3_unknown_38520;
+        dispatch_engine_2c960(g_eng3_prim_43164, &g_4d800[1]);
         title_0c650(g_eng3_frame_41448->ot[2], g_eng3_prim_43164);
         g_eng3_prim_43164 += 0xc;
     }
@@ -883,14 +894,14 @@ void eng3_17130(void)
 
 void eng3_171a0(void)
 {
-    g_eng3_hud_40110.cell[1] = 0xb9;
     g_eng3_41c70 = 0xb9;
-    memset(g_eng3_41d20, 0, 6 * sizeof(long));
-    g_eng3_hud_40110.unknown_0a = 0;
     g_eng3_hud_40110.cell[0] = 0x7d;
+    g_eng3_hud_40110.cell[1] = 0xb9;
+    memset(g_eng3_41d20, 0, 6 * sizeof(long));
     g_eng3_41c6e = 0x7d;
     g_eng3_41cfc = 0;
     g_eng3_41cfe = 0;
+    g_eng3_hud_40110.unknown_0a = 0;
     g_eng3_41c6c = 0;
     g_eng3_41d00 = 0x64;
     g_eng3_38140 = 0;
@@ -1383,7 +1394,7 @@ void eng3_180e0(void)
     if (g_eng3_actor_3fb48)
         g_eng3_actor_3fb48->profile = g_focus->profile;
     g_eng3_bounds_id_40639 = g_eng3_3fb9c;
-    g_eng3_4063a = 0x3e;
+    g_eng3_camera_flags_4063a = 0x3e;
     eng3_1b650(bounds, g_eng3_3fb9c, 0x19, g_focus->x >> 16);
     if (g_engine_interface.context_004->level == 2 && g_focus->x < 0x3000000) {
         if ((g_focus->profile == 2 || g_focus->profile == 6 || g_focus->profile == 4) && g_focus->z <= 0x200000)
@@ -2072,14 +2083,14 @@ void eng3_195d0(void)
         g_focus->image = g_eng3_image_37fb8;
     switch (g_focus->unknown_116) {
     case 2:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 4:
@@ -2087,12 +2098,12 @@ void eng3_195d0(void)
         eng3_19f30();
         break;
     case 8:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x10:
@@ -2113,32 +2124,33 @@ void eng3_195d0(void)
         if (g_focus->z >= g_eng3_3fb78 << 16) {
             g_focus->render_flags |= 0x10;
             g_focus->z += 0x20000;
+            g_focus->x -= 0x10000;
         } else {
             g_focus->render_flags &= ~0x10;
             g_focus->z -= 0x20000;
+            g_focus->x -= 0x10000;
         }
-        g_focus->x -= 0x10000;
         break;
     case 0x100:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x200:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x400:
@@ -2148,26 +2160,74 @@ void eng3_195d0(void)
         g_focus->x -= 0x10000;
         break;
     case 0x36:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x35:
         vec_diff_fixed_1420((const int *)g_focus->unknown_110, (const int *)g_focus, d);
-        if (d[2] < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x38000;
-        } else {
+        if (d[2] >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x38000;
+        }
+        break;
+    case 0x2b:
+        if (g_focus->unknown_110->z >= 0) {
+            g_focus->render_flags &= ~0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z -= 0x10000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x10000;
+        }
+        break;
+    case 0x2c:
+        g_focus->x -= 0x10000;
+        break;
+    case 0x2d:
+        if (g_focus->unknown_110->z >= 0) {
+            g_focus->render_flags &= ~0x10;
+            g_focus->x -= 0x10000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+        }
+        break;
+    case 0x29:
+        if (g_focus->unknown_110->z >= 0) {
+            g_focus->render_flags &= ~0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z -= 0x10000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x10000;
+        }
+        break;
+    case 0x2a:
+        g_focus->x -= 0x10000;
+        break;
+    case 0x25:
+        if (g_focus->unknown_110->z >= 0) {
+            g_focus->render_flags &= ~0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x34:
@@ -2183,14 +2243,14 @@ void eng3_195d0(void)
         eng3_19f30();
         break;
     case 0x31:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
+        if (g_focus->unknown_110->z >= 0) {
             g_focus->render_flags &= ~0x10;
             g_focus->x -= 0x10000;
             g_focus->z -= 0x30000;
+        } else {
+            g_focus->render_flags |= 0x10;
+            g_focus->x -= 0x10000;
+            g_focus->z += 0x30000;
         }
         break;
     case 0x30:
@@ -2205,63 +2265,17 @@ void eng3_195d0(void)
         g_eng3_actor_42540->unknown_ac = 0x80000;
         eng3_19f30();
         break;
-    case 0x2d:
-        if (g_focus->unknown_110->z < 0)
-            g_focus->render_flags |= 0x10;
-        else
-            g_focus->render_flags &= ~0x10;
-        g_focus->x -= 0x10000;
-        break;
-    case 0x2c:
-        g_focus->x -= 0x10000;
-        break;
-    case 0x2b:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x10000;
-        } else {
-            g_focus->render_flags &= ~0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z -= 0x10000;
-        }
-        break;
-    case 0x2a:
-        g_focus->x -= 0x10000;
-        break;
-    case 0x29:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x10000;
-        } else {
-            g_focus->render_flags &= ~0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z -= 0x10000;
-        }
-        break;
-    case 0x28:
+    case 0x24:
         g_eng3_actor_42540->unknown_ac = 0x80000;
         eng3_19f30();
-        break;
-    case 0x27:
-        g_focus->x -= 0x10000;
         break;
     case 0x26:
         g_focus->x -= 0x10000;
         break;
-    case 0x25:
-        if (g_focus->unknown_110->z < 0) {
-            g_focus->render_flags |= 0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z += 0x30000;
-        } else {
-            g_focus->render_flags &= ~0x10;
-            g_focus->x -= 0x10000;
-            g_focus->z -= 0x30000;
-        }
+    case 0x27:
+        g_focus->x -= 0x10000;
         break;
-    case 0x24:
+    case 0x28:
         g_eng3_actor_42540->unknown_ac = 0x80000;
         eng3_19f30();
         break;
@@ -2544,10 +2558,10 @@ typedef struct Eng3GridScale {
     long stride;
 } Eng3GridScale;
 
-/* 16-byte layer header (g_eng3_layers_40674); the shorts are self-relative offsets. */
+/* 16-byte layer header (g_eng3_layers_40674); the signed shorts are self-relative offsets. */
 typedef struct Eng3Layer {
-    unsigned char link;
-    unsigned char width;
+    unsigned char MapLink;
+    unsigned char XposLink;  /* 2285f..22892: cell index within the linked layer. */
     unsigned char extent;
     unsigned char depth;
     unsigned short rotation;
@@ -2645,7 +2659,7 @@ typedef struct Eng3Map {
     unsigned long *table_70;
     Eng3Layer *layers_74;
     unsigned long *shades_78;
-    unsigned short *cell_flags_7c;
+    unsigned short (*cell_flags_7c)[2];  /* OV10 MAPindex: special, light (1b564, 20761). */
     unsigned long *table_80;
     unsigned long *lanes_84[32];
     short lane_rows_104[32];
@@ -2695,7 +2709,7 @@ extern void title_041d0(void);
 extern void eng3_0a700(void);
 extern void title_04760(void);
 extern void title_04870(void);
-extern void eng3_0aaa0(int, int, int, int, int, int);
+extern void eng1_color_grid_update_5a60(int, int, int, int, int, int);
 extern void eng1_color_fade_step_5d50(void);
 extern void demo_load_5ea0(void);
 extern void demo_step_6005(void);
@@ -2934,7 +2948,7 @@ void eng3_1a560(void)
     ((unsigned char *)&g_eng3_431d0)[1] = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_01;
     ((unsigned char *)&g_eng3_431d0)[2] = g_eng3_levels_39870[g_engine_interface.context_004->level].unknown_02;
     g_eng3_colour_40630 = -1;
-    eng3_0aaa0(0, 0, 0, g_eng3_35168, g_eng3_35168, g_eng3_35168);
+    eng1_color_grid_update_5a60(0, 0, 0, g_eng3_35168, g_eng3_35168, g_eng3_35168);
     g_eng3_4063e = 0x7fff;
     g_eng3_spread_4063b = 0x10;
     g_eng3_spread_4063c = 0;
@@ -3210,7 +3224,7 @@ void eng3_1af10(void)
     }
     g_eng3_map_40650.table_80 = p + (*p >> 2);
     p++;
-    g_eng3_map_40650.cell_flags_7c = (unsigned short *)(p + (*p >> 2));
+    g_eng3_map_40650.cell_flags_7c = (unsigned short (*)[2])(p + (*p >> 2));
     p++;
     g_eng3_map_40650.shades_78 = p + (*p >> 2);
     p++;
@@ -3228,7 +3242,7 @@ short eng3_1b100(long fx, long fz, signed char *p)
 {
     int type, xi, zi;
     unsigned short h0, h1, h2, h3;
-    long a, b;
+    long a, b, m, scale, stride;
 
     type = *p++;
     if (type == 0) {
@@ -3251,45 +3265,54 @@ short eng3_1b100(long fx, long fz, signed char *p)
         h1 = (signed char)(*p & 0x3f) << 1;
         return ((g_eng3_grid_39a68[xi].mask & fx) * g_eng3_grid_39a68[xi].scale * (h1 - h0) >> 8) + h0;
     }
-    xi = type & 0xf;
     zi = (type >> 4) - 1;
-    p += g_eng3_grid_39a68[xi].step * fx >> 8;
-    p += (g_eng3_grid_39a68[zi].step * fz >> 8) * (g_eng3_grid_39a68[xi].stride + 1);
-    h0 = *p++ << 1;
+    type &= 0xf;
+    p += g_eng3_grid_39a68[type].step * fx >> 8;
+    stride = g_eng3_grid_39a68[type].stride;
+    h0 = p[(g_eng3_grid_39a68[zi].step * fz >> 8) * (stride + 1)] << 1;
+    p += (g_eng3_grid_39a68[zi].step * fz >> 8) * (stride + 1);
+    p++;
     if (h0 & 0x100)
         return -1;
     if (h0 & 0x80)
         return h0 & 0x7f;
+    m = g_eng3_grid_39a68[type].mask & fx;
+    scale = g_eng3_grid_39a68[type].scale;
     h1 = (signed char)(*p & 0x3f) << 1;
-    p += g_eng3_grid_39a68[xi].stride;
-    a = ((h1 - h0) * g_eng3_grid_39a68[xi].scale * (g_eng3_grid_39a68[xi].mask & fx) >> 8) + h0;
+    p += stride;
+    a = ((h1 - h0) * scale * m >> 8) + h0;
     h2 = *p++ << 1;
     if (h2 & 0x100)
         return -1;
     h3 = (signed char)(*p & 0x3f) << 1;
-    b = ((h3 - h2) * g_eng3_grid_39a68[xi].scale * (g_eng3_grid_39a68[xi].mask & fx) >> 8) + h2;
-    return ((g_eng3_grid_39a68[zi].mask & fz) * g_eng3_grid_39a68[zi].scale * (b - a) >> 8) + a;
+    b = ((h3 - h2) * scale * m >> 8) + h2;
+    m = g_eng3_grid_39a68[zi].mask & fz;
+    return (m * g_eng3_grid_39a68[zi].scale * (b - a) >> 8) + a;
 }
 
 long eng3_1b2e0(unsigned short x, short y, unsigned short z, int layer)
 {
     unsigned char *entry;
+    short *ep;
     unsigned long *cell;
     short *shape;
-    long value, flip, height, above, below, off;
-    long cx, cz;
-    int fx, fz, count, lane, r;
+    long height, dy;
+    signed char *p;
+    long value, flip, above, below;
+    long cx, cz, off;
+    int fx, fz, count, lane;
+    long r;
 
     z += 0x300;
-    above = 0x7fff;
-    below = 0x7fff;
+    below = above = 0x7fff;
     if (x >= 0x8000)
         x = 0x80;
-    fx = (x >> 1) & 0x3f;
-    fz = (z >> 1) & 0x3f;
-    entry = (unsigned char *)&g_eng3_map_40650.layers_74[layer].entries + g_eng3_map_40650.layers_74[layer].entries;
     cx = x >> 7;
     cz = z >> 7;
+    fx = (x >> 1) & 0x3f;
+    fz = (z >> 1) & 0x3f;
+    ep = &g_eng3_map_40650.layers_74[layer].entries;
+    entry = (unsigned char *)ep + *ep;
     count = *entry++;
     while (count--) {
         lane = *entry++;
@@ -3307,15 +3330,16 @@ long eng3_1b2e0(unsigned short x, short y, unsigned short z, int layer)
         off = *shape;
         if (!off)
             continue;
-        r = eng3_1b100(flip ? 0x3f - fz : fz, fx, (signed char *)shape + off);
+        p = off + (signed char *)shape;
+        r = eng3_1b100(!flip ? fz : 0x3f - fz, fx, p);
         if (r == -1)
             continue;
-        height = height - r * 2 - (((signed char)(*cell >> 24) & ~1) << 1) - y + 0x40;
-        if (height < 0) {
-            if (height < below)
-                below = -height;
-        } else if (height < above) {
-            above = height;
+        dy = height - (r << 1) - (((signed char)(*cell >> 24) & ~1) << 1) - y + 0x40;
+        if (dy >= 0) {
+            if (dy < above)
+                above = dy;
+        } else if (dy < below) {
+            below = -dy;
         }
     }
     if (above == 0x7fff && g_eng3_4063e != 0x7fff) {
@@ -3352,7 +3376,7 @@ unsigned short eng3_1b4a0(unsigned short x, short y, unsigned short z, int layer
             continue;
         cell = &g_eng3_map_40650.lanes_84[lane][cx * g_eng3_map_40650.lane_columns_144[lane] + cz];
         dy = height - (((signed char)(*cell >> 24) & ~1) << 1) - y + 0x40;
-        flag = g_eng3_map_40650.cell_flags_7c[((*cell >> 11) & 0x1fff) * 2];
+        flag = g_eng3_map_40650.cell_flags_7c[(*cell >> 11) & 0x1fff][0];
         if (!flag)
             continue;
         shape = (unsigned char *)&g_eng3_map_40650.table_68[flag - 1];
@@ -3930,6 +3954,6 @@ void eng3_1c720(void)
         g_eng3_step_tolerance_431e0 = 8;
     }
     g_eng3_bounds_id_40639 = g_eng3_3fb9c;
-    g_eng3_4063a = 0x2a;
+    g_eng3_camera_flags_4063a = 0x2a;
 }
 }

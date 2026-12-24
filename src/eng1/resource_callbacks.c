@@ -1,6 +1,6 @@
 /* PC-backed callback hypotheses; source names and complete context extent unknown. */
 #include <stddef.h>
-#include "../shared/resource_context.h"
+#include "../shared/engine_interface.h"
 typedef short ActorReference[2];
 typedef struct ActorResource {
     void *path;
@@ -13,7 +13,7 @@ typedef char resource_record_is_20[sizeof(ActorResource)==20 ? 1:-1];
 typedef char callbacks_at_b0[offsetof(ResourceCallbackContext,load_complete)==0xb0 ? 1:-1];
 extern ActorResource g_actor_resources[81];
 extern int g_loading_resource;
-extern ResourceCallbackContext *g_resource_context;
+extern EngineInterface g_engine_interface;
 extern void __cdecl host_cancel_load(void);
 extern void __cdecl resource_destroy(int resource_id);
 void __cdecl resource_reset(int resource_id);
@@ -35,8 +35,8 @@ void __cdecl resource_cancel(int resource_id)
 {
     switch (g_actor_resources[resource_id].residency_state) {
     case 2:
-        g_resource_context->load_complete = 0;
-        g_resource_context->load_failed = 0;
+        g_engine_interface.context_004->load_complete = 0;
+        g_engine_interface.context_004->load_failed = 0;
         host_cancel_load();
     case 1:
     case 3:

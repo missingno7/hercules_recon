@@ -3,15 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <setjmp.h>
-#define HERC_COMPLETE_OWNER_DECLARATIONS_ONLY 1
-#include "../src/pc/archive_array_prefixes.c"
-#undef HERC_COMPLETE_OWNER_DECLARATIONS_ONLY
-#undef g_archive_directory
-#undef g_archive_logical_positions
+#include "../src/pc/archive_arrays.h"
+ArchiveArrayState g_archive_array_state_5177d0;
+#define g_archive_directory (g_archive_array_state_5177d0.fields.directory)
+#define g_archive_logical_positions (g_archive_array_state_5177d0.fields.logical_positions)
 typedef ArchiveOwnerDirectoryEntry ArchiveDirectoryEntry;
-ArchiveDirectoryEntry g_archive_directory[1024];
-int g_archive_logical_positions[1024];
-extern ArchiveArrayState g_archive_array_state_5177d0;
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
 int g_archive_last_stream_handle=-1;

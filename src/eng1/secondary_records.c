@@ -38,22 +38,6 @@ Eng1SpawnRecord g_eng1_spawn_records_056508[2] = {
 };
 
 /* RVA0x51b28: readable motion prefix only; runtime index capacity is unknown. */
-Eng1MotionPair g_eng1_motion_pairs_051b28[14] = {
-    { 1, 0 },
-    { 2, 0 },
-    { 3, 0 },
-    { 4, 0 },
-    { 5, 0 },
-    { 6, 0 },
-    { 7, 0 },
-    { 8, 0 },
-    { 9, 0 },
-    { 10, 0 },
-    { 11, 0 },
-    { 12, 0 },
-    { 13, 0 },
-    { 14, 0 },
-};
 
 /* RVA0x51f00: readable motion prefix only; runtime index capacity is unknown. */
 Eng1MotionPair g_eng1_motion_pairs_051f00[8] = {

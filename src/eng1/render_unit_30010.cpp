@@ -406,7 +406,7 @@ extern void *g_5cec0[8];         /* handler table */
 extern TitleRecord g_5cee0[];
 int ensure_actor_resource_ready(int index, int key);
 extern TitlePair8 g_70840[];
-extern TitlePair8 *g_70c40;
+extern TitlePair8 *g_2bb20;
 extern signed char g_header_byte_70ecd;
 extern char *g_header_pointer_70d2c;
 int eng1_313e0(TitleObj *o);
@@ -598,8 +598,8 @@ extern int g_frame_setup_gate_72868;
 extern unsigned int *g_header_pointer_70d28;
 extern unsigned char *g_header_pointer_70d30;
 extern int g_scene_cell_6ffbc;
-extern int *g_70c44;
-void eng1_31d30(TitleObj *o, int k);
+extern int *g_2bb28;
+void title_193e0(TitleObj *o, int k);
 
 void title_0c770(void *a, void *b, void *c);
 void title_0c7c0(void);
@@ -636,6 +636,7 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
     int x;
     int x2;
     int y;
+    int y2;
     unsigned char u1;
     unsigned int off;
     TitlePrim *p;
@@ -684,12 +685,13 @@ void eng1_30790(unsigned char *stream, TitleObj *obj, unsigned char count)
             x2 = x + dw;
         }
         y = b + (signed char)*stream++ * 2;
+        y2 = y + h;
         v0.x = x;
-        v2.x = x;
-        v1.y = y;
-        v0.y = y + h;
-        v2.y = y;
+        v0.y = y2;
         v1.x = x2;
+        v1.y = y;
+        v2.x = x;
+        v2.y = y;
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
@@ -1047,8 +1049,8 @@ void eng1_310e0(unsigned char *stream, TitleObj *p, unsigned char count)
     }
 }
 
-extern unsigned long g_6f4e8[8][64];
-extern int *g_70d50;
+extern unsigned long g_mesh_colors_6f4e8[8][64];
+extern int *g_header_pointer_70d50;
 extern int g_frame_global_70cfc;
 extern unsigned long g_frame_global_70cf4;
 
@@ -1069,16 +1071,16 @@ unsigned long eng1_311a0(TitleObj *p)
     if (flags & 0x600) {
         w = p->w_02c;
         if (w & 8) {
-            c = g_6f4e8[w & 7][(w >> 6) & 0xff];
+            c = g_mesh_colors_6f4e8[w & 7][(w >> 6) & 0xff];
         } else {
-            v = g_70d50[w >> 4];
+            v = g_header_pointer_70d50[w >> 4];
             if ((flags & 0x600) == 0x600) {
                 fx = (p->pos_000.x >> 16) & 0x3f;
                 fy = 0x3f - ((p->pos_000.y >> 16) & 0x3f);
                 lo = (unsigned char)(v >> 8);
-                t0 = ((((v & 0xff) - lo) * fx) >> 6) + lo;
                 hi = (unsigned char)(v >> 24);
-                t1 = (((((v >> 16) & 0xff) - hi) * fx) >> 6) + hi;
+                t0 = (((unsigned char)v - lo) * fx >> 6) + lo;
+                t1 = (((unsigned char)(v >> 16) - hi) * fx >> 6) + hi;
                 v = (((t1 - t0) * fy) >> 6) + t0;
             }
             base = g_frame_global_70cfc & 0xff;
@@ -1088,7 +1090,7 @@ unsigned long eng1_311a0(TitleObj *p)
             } else if (v > 0x3f) {
                 v = 0x3f;
             }
-            c = g_6f4e8[w & 7][v];
+            c = g_mesh_colors_6f4e8[w & 7][v];
         }
     } else {
         c = g_frame_global_70cf4;
@@ -1136,7 +1138,7 @@ void eng1_31330(TitleObj *arg)
         } while (arg != (TitleObj *)-1);
     }
     o = first;
-    g_70c40 = g_70840;
+    g_2bb20 = g_70840;
     if (first != (TitleObj *)-1) {
         do {
             if (o->flags_054 & 0x20000000) {
@@ -1144,7 +1146,7 @@ void eng1_31330(TitleObj *arg)
             } else {
                 o->flags_01f |= 8;
                 if (o->flags_01f) {
-                    o->byte_020 = (unsigned char)(g_70c40 - g_70840);
+                    o->byte_020 = (unsigned char)(g_2bb20 - g_70840);
                     eng1_313e0(o);
                 }
             }
@@ -1217,38 +1219,38 @@ void eng1_31470(TitleObj *o)
 
 int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
 {
-    TitleVertex *v1;
-    short more;
     TitleVertex *v0;
+    TitleVertex *v1;
+    TitleVertex *v2;
+    TitleVertex *v3;
+    short more;
     int lvl;
     int dbl;
+    unsigned int u0;
+    unsigned int u1;
     unsigned int u2;
     unsigned long xy1;
     unsigned short m;
     unsigned short h;
     unsigned short n;
-    TitleVertex *v3;
     int k;
     unsigned int w;
     TitlePrim **ot;
-    TitleVertex *v2;
     unsigned long col;
     int x;
     int clip;
     TitlePrim *prim;
     unsigned long xy3;
     int z;
-    TitlePair8 *rec;
+    size_t rec;
     unsigned char *uvt;
     unsigned int uv;
     char *vtx;
-    unsigned char *b;
-    unsigned int *t;
     TitleVertex *d;
     unsigned short i;
     int cnt;
 
-    g_70c44 = 0;
+    g_2bb28 = 0;
     ot = (TitlePrim **)&g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41];
     lvl = o->w_10 >> 5;
     if (lvl < 1) {
@@ -1256,7 +1258,7 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
     } else if (lvl > 0x1d) {
         lvl = 0x1d;
     }
-    rec = (TitlePair8 *)(g_header_pointer_70d28 + *(short *)q);
+    rec = (size_t)(g_header_pointer_70d28 + *(short *)q);
     q += 2;
     k = *q;
     q += 2;
@@ -1264,7 +1266,7 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
     x = *(int *)q;
     q += k * 8 + 6;
     if (x != 0) {
-        eng1_31d30(o, x);
+        title_193e0(o, x);
     } else {
         title_0c7e0(o->trans_078);
     }
@@ -1283,10 +1285,11 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
         ((TitleHandler)g_5cec0[h])(o, q, cnt);
         n = ((short *)rec)[0];
         more = ((short *)rec)[1];
-        rec = (TitlePair8 *)((char *)rec - 4);
+        /* Four-byte header, eight-byte pairs. Keep the preincrement bias in bytes. */
+        rec -= 4;
         do {
-            rec++;
-            w = rec->a_00;
+            rec += sizeof(TitlePair8);
+            w = ((TitlePair8 *)rec)->a_00;
             v0 = (TitleVertex *)(vtx + (w & 0x3f) * 8);
             w >>= 3;
             v1 = (TitleVertex *)(vtx + (w & 0x1f8));
@@ -1329,15 +1332,10 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
             }
         emit:
             prim->xy_020 = v2->xy;
-            z = v2->z;
             if (dbl) {
-                z += v3->z;
-                z += v0->z;
-                z += v1->z;
-                z >>= 4;
+                z = (v0->z + v1->z + v2->z + v3->z) >> 4;
             } else {
-                z += v0->z;
-                z >>= 3;
+                z = (v0->z + v2->z) >> 3;
             }
             if ((unsigned int)z > 0x4bf) {
                 z = 0x4bf;
@@ -1345,7 +1343,7 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
             prim->next_000 = ot[-z];
             ot[-z] = prim;
             prim->tex_004 = c;
-            uv = rec->b_04;
+            uv = ((TitlePair8 *)rec)->b_04;
             if (uv & 0xff000000) {
                 uv = (unsigned short)uv;
                 uv |= 0xff00;
@@ -1354,11 +1352,12 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
                 prim->uv_01c.words.uv = (unsigned short)uv;
                 prim->uv_024.words.uv = (unsigned short)uv;
             } else {
-                t = (unsigned int *)(uvt + uv);
-                u2 = t[2];
+                u0 = ((unsigned int *)(uvt + uv))[0];
+                u1 = ((unsigned int *)(uvt + uv))[1];
+                u2 = ((unsigned int *)(uvt + uv))[2];
+                prim->uv_00c.packed = col | u0;
                 prim->uv_01c.words.uv = (unsigned short)u2;
-                prim->uv_014.packed = t[1];
-                prim->uv_00c.packed = col | t[0];
+                prim->uv_014.packed = u1;
                 prim->uv_024.words.uv = (unsigned short)(u2 >> 16);
             }
             prim++;
@@ -1368,17 +1367,17 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
         if (more == 0) {
             break;
         }
-        b = (unsigned char *)(rec + 1);
+        rec += sizeof(TitlePair8);
         q += cnt * 4 + 2;
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
-                d = (TitleVertex *)(vtx + (*b & 0x3f) * 8);
-                g_70c40->a_00 = d->xy;
-                g_70c40->b_04 = d->z;
-                g_70c40++;
-                b++;
+            d = (TitleVertex *)(vtx + (*(unsigned char *)rec & 0x3f) * 8);
+            g_2bb20->a_00 = d->xy;
+            g_2bb20->b_04 = d->z;
+            g_2bb20++;
+            rec++;
         }
-        rec = (TitlePair8 *)(((int)b + 3) & ~3);
+        rec = (rec + 3) & ~(size_t)3;
     } while ((char)more != 0);
     g_frame_global_73484 = (TitleTile *)prim;
     return 1;
@@ -1424,7 +1423,7 @@ tail:
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
-void eng1_31990(TitleStream *s, int *vals, int n)
+void title_19040(TitleStream *s, int *vals, int n)
 {
     TitlePair8 *dst = (TitlePair8 *)((char *)g_engine_interface.data_010 + 0x18);
     unsigned char *p = s->stream_05c;
@@ -1450,7 +1449,7 @@ void eng1_31990(TitleStream *s, int *vals, int n)
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
-void eng1_31a20(TitleStream *s)
+void title_190d0(TitleStream *s)
 {
     TitlePair8 *dst = (TitlePair8 *)((char *)g_engine_interface.data_010 + 0x18);
     unsigned char *p = s->stream_05c;
@@ -1467,7 +1466,7 @@ void eng1_31a20(TitleStream *s)
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
-void eng1_31a70(TitleObj *o, int *vals, int count)
+void title_19120(TitleObj *o, int *vals, int count)
 {
     int t;
     unsigned char *q;
@@ -1482,8 +1481,8 @@ void eng1_31a70(TitleObj *o, int *vals, int count)
         title_18f80((int)o, vals, count);
         return;
     }
-    if (g_70c44 != 0) {
-        src = g_70c44;
+    if (g_2bb28 != 0) {
+        src = g_2bb28;
     } else {
         q = (unsigned char *)(g_header_pointer_70d2c + *(int *)(g_header_pointer_70d2c + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
@@ -1507,11 +1506,11 @@ void eng1_31a70(TitleObj *o, int *vals, int count)
     } while (--count);
     title_0c810(dst);
     title_0c840(dst + 4);
-    g_70c44 = src + 1;
+    g_2bb28 = src + 1;
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
-void eng1_31bc0(TitleObj *o, int *vals, int count)
+void title_19270(TitleObj *o, int *vals, int count)
 {
     int *src;
     unsigned char *s;
@@ -1525,8 +1524,8 @@ void eng1_31bc0(TitleObj *o, int *vals, int count)
     int *dst4;
     int pair[2];
 
-    if (g_70c44 != 0) {
-        src = g_70c44;
+    if (g_2bb28 != 0) {
+        src = g_2bb28;
     } else {
         q = (unsigned char *)(g_header_pointer_70d2c + *(int *)(g_header_pointer_70d2c + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
@@ -1565,11 +1564,11 @@ void eng1_31bc0(TitleObj *o, int *vals, int count)
         dst4 += 2;
         i++;
     } while (i != count);
-    g_70c44 = src + 1;
+    g_2bb28 = src + 1;
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u17cb0.cpp. */
-void eng1_31d30(TitleObj *o, int k)
+void title_193e0(TitleObj *o, int k)
 {
     int v[4];
     int ox = (signed char)k;
@@ -1773,18 +1772,19 @@ void eng1_32130(TitleObj *o)
         if (flags & 0x1000) {
             x = o->w_014;
             z = o->w_018;
-            c = (unsigned short)g_70c70;
+            c = g_70c70;
             s0 = g_sine_table_70f34[(c - 0x400) & 0xfff];
             s1 = g_sine_table_70f34[c & 0xfff];
-            t[0] = ((x * s1 - z * s0) >> 12) + g_5ce70.t[0];
+            int rz = (z * s1 + x * s0) >> 12;
+            x = (x * s1 - z * s0) >> 12;
+            t[0] = x + g_5ce70.t[0];
             t[1] = o->w_016 + g_5ce70.t[1];
-            t[2] = ((z * s1 + x * s0) >> 12) + g_5ce70.t[2];
+            t[2] = rz + g_5ce70.t[2];
             title_0c7e0(t);
-            title_0c7b0();
         } else {
             dispatch_engine_2c710(&g_5ce70);
-            title_0c7b0();
         }
+        title_0c7b0();
     } else {
         r = eng1_32300(o);
         if (r == -1) {
@@ -1941,11 +1941,13 @@ int eng1_32300(TitleObj *o)
     if (o->flags_054 & 0x1000) {
         x = o->w_014;
         z = o->w_018;
-        s = g_sine_table_70f34[yaw & 0xfff];
         c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
-        t[0] = ((x * s - z * c) >> 12) + g_5ce70.t[0];
+        s = g_sine_table_70f34[yaw & 0xfff];
+        dz = (z * s + x * c) >> 12;
+        x = (x * s - z * c) >> 12;
+        t[0] = x + g_5ce70.t[0];
         t[1] = o->w_016 + g_5ce70.t[1];
-        t[2] = ((z * s + x * c) >> 12) + g_5ce70.t[2];
+        t[2] = dz + g_5ce70.t[2];
         title_0c7e0(t);
     } else {
         dispatch_engine_2c710(&g_5ce70);
@@ -1970,10 +1972,10 @@ void eng1_32810(TitleObj *o, int v)
     unsigned int flags;
     int s;
 
-    flags = o->flags_054;
     src[0] = (short)((o->rot_070.vx << 2) + g_camera_angle_x_70cd0);
-    src[1] = (short)(v / 2 + (o->rot_070.vy << 2));
+    src[1] = (short)((o->rot_070.vy << 2) + v / 2);
     src[2] = (short)(o->rot_070.vz << 2);
+    flags = o->flags_054;
     if (flags & 0x4000) {
         eng1_2c900(src, m);
     } else {

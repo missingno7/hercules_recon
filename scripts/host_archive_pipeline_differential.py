@@ -21,7 +21,7 @@ PROFILE={'vopen':('_virtual_file_open',0xa210,112),'vseek':('_virtual_file_seek'
 MODELS={'format':('_sprintf',0x10f40),'crt_seek':('_fseek',0x112f0),'crt_read':('_fread',0x10dc0),'fatal':('_archive_fatal',0x10460)}
 proof=json.loads((ROOT/'evidence/archive_storage_closure_2026_10_11.json').read_bytes())
 DATA_SPECS=[('_'+x['name'],int(x['rva'],0),x['bytes'])for x in archive_storage_strings(proof)]
-DATA_SPECS +=[('_g_archive_stream',0x51bbd0,4),('_g_archive_directory_count',0x51bbd4,4),('_g_archive_last_stream_handle',0x365a4,4),('_g_public_file_count',0x56e638,4),('_g_public_file_handles',0x56e640,64),('_g_archive_directory',0x5177d0,12288),('_g_archive_logical_positions',0x51a7d0,4096)]
+DATA_SPECS +=[('_g_archive_stream',0x51bbd0,4),('_g_archive_directory_count',0x51bbd4,4),('_g_archive_last_stream_handle',0x365a4,4),('_g_public_file_count',0x56e638,4),('_g_public_file_handles',0x56e640,64),('_g_archive_array_state_5177d0',0x5177d0,0x4000)]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 def u32(u,a):return struct.unpack('<I',u.mem_read(a,4))[0]
 def read_cstring(u,a,limit=512):
@@ -180,15 +180,15 @@ def main():
  cache=next(c for c in cases if c['scenario']['name']=='shared_cache_after_other_seek')['native'];assert len([x for x in cache['events']if x['call']=='crt_seek'])==2
  reads=[x for x in cache['events']if x['call']=='crt_read'];assert reads[-1]['offset']!=reads[0]['offset']+4 and reads[-1]['sha256']!=reads[0]['sha256']
  texts={p:(ROOT/p).read_text()for p in ['src/pc/archive_names.c','src/pc/archive_backend.c','src/pc/archive_read.c','src/pc/virtual_file.c']};negative_specs=[
-  ('uppercase_removed','src/pc/archive_names.c',texts['src/pc/archive_names.c'].replace("value = (unsigned char)(value - (unsigned char)('a' - 'A'));","value = value;"),next(s['name']for s in ss if s['commands'][0].get('path')=='q:\\training\\sfx.sfx'and s['commands'][0]['op']=='normalize'),None),
+  ('uppercase_removed','src/pc/archive_names.c',texts['src/pc/archive_names.c'].replace("value >= 'a' && value <= 'z' ?\n                                            value - 0x20 : value","value"),next(s['name']for s in ss if s['commands'][0].get('path')=='q:\\training\\sfx.sfx'and s['commands'][0]['op']=='normalize'),None),
   ('archive_handle_zero_based','src/pc/archive_backend.c',texts['src/pc/archive_backend.c'].replace('return row + 1;','return row;'),ss[0]['name'],None),
-  ('negative_seek_clamps_signed','src/pc/archive_backend.c',texts['src/pc/archive_backend.c'].replace('(unsigned long)g_archive_logical_positions[handle - 1] > file_length','g_archive_logical_positions[handle - 1] > (long)file_length'),'seek_-1_0',None),
+  ('negative_seek_clamps_signed','src/pc/archive_backend.c',texts['src/pc/archive_backend.c'].replace('if (g_archive_array_state_5177d0.fields.logical_positions[handle - 1] > g_archive_array_state_5177d0.fields.directory[handle - 1].length)','if (g_archive_array_state_5177d0.fields.logical_positions[handle - 1] > (long)g_archive_array_state_5177d0.fields.directory[handle - 1].length)'),'seek_-1_0',None),
   ('seek_repairs_read_cache','src/pc/archive_backend.c',texts['src/pc/archive_backend.c'].replace('return fseek(g_archive_stream,','g_archive_last_stream_handle = -1;\n    return fseek(g_archive_stream,'),'shared_cache_after_other_seek',None),
   ('handle_validation_uses16','src/pc/virtual_file.c',texts['src/pc/virtual_file.c'].replace('handle>g_public_file_count','handle>16'),'public_hole_read',None),
   ('read_ceil_instead_of_floor','src/pc/archive_read.c',texts['src/pc/archive_read.c'].replace('(file_length - position) / divisor','(file_length - position + divisor - 1) / divisor'),'item_sizes',2)]
  negatives=[]
  for name,owner,code,case,command_limit in negative_specs:
-  assert code!=texts[owner],name;lane=out/name;lane.mkdir(exist_ok=True);source=lane/'wrong.c';source.write_bytes(code.encode());kwargs={dict([('archive_names.c','normalizer'),('archive_backend.c','backend'),('archive_read.c','read_source'),('virtual_file.c','virtual_source')])[Path(owner).name]:source};bad=build(oracle,lane/'build',**kwargs);bp=prepare(bad);s=dict(next(x for x in ss if x['name']==case))
+  assert code!=texts[owner],name;lane=out/name;lane.mkdir(exist_ok=True);source=lane/'wrong.c';code=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(ROOT/Path(owner).parent/m.group(1)).resolve().as_posix()+'"',code);source.write_bytes(code.encode());kwargs={dict([('archive_names.c','normalizer'),('archive_backend.c','backend'),('archive_read.c','read_source'),('virtual_file.c','virtual_source')])[Path(owner).name]:source};bad=build(oracle,lane/'build',**kwargs);bp=prepare(bad);s=dict(next(x for x in ss if x['name']==case))
   if command_limit:s['commands']=s['commands'][:command_limit]
   n=execute(True,b,plan,oracle,archive,s);c=execute(False,bad,bp,oracle,archive,s);assert n!=c,name;negatives.append(dict(name=name,detected=True,scenario=s,native=n,wrong=c,build=bad))
  assert b['inputs']=={p:sha(p)for p in b['inputs']}

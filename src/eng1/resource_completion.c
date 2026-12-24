@@ -1,3 +1,4 @@
+#include "hydra_effect_data.h"
 /* ENG1 resource completion.
  *
  * These RVA-named routines are behavioral source hypotheses from the local PC
@@ -19,8 +20,7 @@ extern u8 g_pending_resource_row_70c50;
 /* Independently owned frame data cells / literal prefix. */
 extern u32 g_frame_global_734f4;
 extern long g_camera_x_70ca0;
-extern u8 g_frame_transition_flag_5ce48;
-extern u8 g_frame_setup_callback_58a60[64];
+extern signed char g_frame_transition_flag_5ce48;
 
 /* Existing genuine providers: keep each allocation, file, callback and
  * resource-rebind implementation at its measured source owner. */
@@ -91,7 +91,7 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
         eng1_target_02c400(
             (const char *)eng1_descriptor_rows_5a690[
                 (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
-            "MAP_PSX.BIN");
+            g_eng1_hydra_static_data_588a8.fields.map_filename);
         eng1_target_02c4f0((unsigned long)sector_offset);
         eng1_target_02c480(
             g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
@@ -107,7 +107,7 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
     title_0c2a0(
         (const char *)eng1_descriptor_rows_5a690[
             (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
-        "MAP_PSX.BIN", (int)sector_offset,
+        g_eng1_hydra_static_data_588a8.fields.map_filename, (int)sector_offset,
         g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
         byte_count);
     return 1;
@@ -119,50 +119,35 @@ int __cdecl dispatch_local_1f9e0(int row, int load_mode)
  * loop, not evidence that the resource has no additional allocation slots. */
 void __cdecl dispatch_local_1fb90(void)
 {
-    int row;
     int category;
     int row_index;
-    int slot_index;
-    int selector;
-    s16 signed_delta;
-    unsigned long delta_bits;
-    unsigned long *actor_x;
-    u8 *record;
-    u8 *slot;
+    long delta;
 
-    if (g_frame_transition_flag_5ce48 != 0xffU) {
-        row = (int)(signed char)g_active_row_70d01;
-        record = g_header_pointer_70d48 + row * 12;
-        signed_delta = *(s16 *)(record + 0x10);
-        delta_bits = (unsigned long)(long)signed_delta << 6;
-        g_camera_x_70ca0 -= delta_bits;
-        actor_x = (unsigned long *)g_frame_global_734f4;
-        *actor_x -= delta_bits << 16;
+    if (g_frame_transition_flag_5ce48 != -1) {
+        delta = *(s16 *)(g_header_pointer_70d48 +
+                         (signed char)g_active_row_70d01 * 12 + 0x10) << 6;
+        g_camera_x_70ca0 -= delta;
+        *(long *)g_frame_global_734f4 -= delta << 16;
 
-        selector = (int)(signed char)g_frame_transition_flag_5ce48;
-        g_active_category_70cfe = (signed char)selector;
-        resource_select_group(selector);
-        selector = (int)(signed char)g_frame_transition_flag_5ce48;
-        resource_select_group(selector);
+        g_active_category_70cfe = g_frame_transition_flag_5ce48;
+        resource_select_group(g_frame_transition_flag_5ce48);
+        resource_select_group(g_frame_transition_flag_5ce48);
 
-        g_frame_transition_flag_5ce48 = 0xffU;
+        g_frame_transition_flag_5ce48 = -1;
         for (category = 0; category < 4; ++category) {
             /* Native 1fc06 reloads the transition byte for each category;
              * 1fc18 tests row_index in category zero, then 1fc20 loads the
              * current category slot. A null current slot is still freed. */
-            if (category == (int)(signed char)g_frame_transition_flag_5ce48)
+            if (category == g_frame_transition_flag_5ce48)
                 continue;
             for (row_index = 0; row_index < 8; ++row_index) {
-                slot_index = row_index + category * 8;
-                if (g_allocated_row_slots_71e40[row_index] != 0) {
-                    slot = g_allocated_row_slots_71e40[slot_index];
-                    title_0c330(slot);
-                }
+                if (g_allocated_row_slots_71e40[row_index] != 0)
+                    title_0c330(g_allocated_row_slots_71e40[row_index + category * 8]);
             }
         }
     }
 
-    g_active_row_70d01 = (signed char)g_pending_resource_row_70c50;
+    g_active_row_70d01 = g_pending_resource_row_70c50;
     resource_rebuild_group_rows();
 }
 
@@ -186,36 +171,24 @@ void __cdecl dispatch_local_1fc60(void)
  * original rectangle field names are unknown. */
 unsigned long __cdecl dispatch_local_1fc90(unsigned long byte_count)
 {
-    u8 *root;
-    u8 *field;
-    u8 *texels;
-    unsigned long relative;
+    u32 *field;
     u16 rectangle[4];
 
     (void)byte_count;
-    root = g_resource_root;
-    field = root + 0x14;
+    field = (u32 *)(g_resource_root + 0x14);
 
     rectangle[0] = 0;
     rectangle[1] = 0;
     rectangle[2] = 0x300;
     rectangle[3] = 0x200;
-    relative = *(u32 *)field;
-    texels = field + ((relative >> 2) * 4UL);
-    title_0c890(rectangle, texels);
+    title_0c890(rectangle, (u8 *)(field + (*field >> 2)));
 
-    field += 4;
+    field++;
     rectangle[0] = 0x300;
     rectangle[1] = 0x100;
     rectangle[2] = 0x100;
     rectangle[3] = 0x100;
-    relative = *(u32 *)field;
-    texels = field + ((relative >> 2) * 4UL);
-    title_0c890(rectangle, texels);
+    title_0c890(rectangle, (u8 *)(field + (*field >> 2)));
 
-    /* Native 1fcfd reads [ESI+4] while ESI still denotes root+0x18. */
-    relative = *(u32 *)(field + 4);
-    field += 4;
-    root = g_resource_root;
-    return (unsigned long)field + relative - (unsigned long)root;
+    return field[1] + (unsigned long)(field + 1) - (unsigned long)g_resource_root;
 }

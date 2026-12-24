@@ -62,46 +62,46 @@ void host_input_initialize_7bb0(void)
 
 DWORD host_input_sample_7c50(int device)
 {
-    DWORD button_masks[28] = {
+    /* Native local table has all 32 masks; the button loop scans only the first 28. */
+    DWORD button_masks[32] = {
         0x00000001UL, 0x00000002UL, 0x00000004UL, 0x00000008UL,
         0x00000010UL, 0x00000020UL, 0x00000040UL, 0x00000080UL,
         0x00000100UL, 0x00000200UL, 0x00000400UL, 0x00000800UL,
         0x00001000UL, 0x00002000UL, 0x00004000UL, 0x00008000UL,
         0x00010000UL, 0x00020000UL, 0x00040000UL, 0x00080000UL,
         0x00100000UL, 0x00200000UL, 0x00400000UL, 0x00800000UL,
-        0x01000000UL, 0x02000000UL, 0x04000000UL, 0x08000000UL
+        0x01000000UL, 0x02000000UL, 0x04000000UL, 0x08000000UL,
+        0x10000000UL, 0x20000000UL, 0x40000000UL, 0x80000000UL
     };
     JOYINFOEX position;
-    JOYCAPSA *capabilities;
     DWORD result;
-    DWORD index;
+    int index;
     DWORD range;
     LONG axis;
 
+    result = 0;
     if (g_host_input_joy_available_rva_79e8a0[device] == 0)
         return 0;
     memset(&position, 0, sizeof(position));
     position.dwSize = sizeof(position);
     position.dwFlags = JOY_RETURNX | JOY_RETURNY | JOY_RETURNBUTTONS;
     joyGetPosEx((UINT)device, &position);
-    result = 0;
     for (index = 0; index < 28; ++index) {
         if ((position.dwButtons & button_masks[index]) != 0)
             result |= 1UL << index;
     }
-    capabilities = &g_host_input_joy_caps_rva_79e8b0[device];
-    range = capabilities->wXmax - capabilities->wXmin;
+    range = g_host_input_joy_caps_rva_79e8b0[device].wXmax - g_host_input_joy_caps_rva_79e8b0[device].wXmin;
     axis = (LONG)range;
     if (range != 0)
-        axis = (LONG)((position.dwXpos * 200UL - capabilities->wXmin * 200UL) / range) - 100;
+        axis = (LONG)((position.dwXpos * 200UL - g_host_input_joy_caps_rva_79e8b0[device].wXmin * 200UL) / range) - 100;
     if (axis < -33)
         result |= 0x10000000UL;
     if (axis > 33)
         result |= 0x20000000UL;
-    range = capabilities->wYmax - capabilities->wYmin;
+    range = g_host_input_joy_caps_rva_79e8b0[device].wYmax - g_host_input_joy_caps_rva_79e8b0[device].wYmin;
     axis = (LONG)range;
     if (range != 0)
-        axis = (LONG)((position.dwYpos * 200UL - capabilities->wYmin * 200UL) / range) - 100;
+        axis = (LONG)((position.dwYpos * 200UL - g_host_input_joy_caps_rva_79e8b0[device].wYmin * 200UL) / range) - 100;
     if (axis < -33)
         result |= 0x40000000UL;
     if (axis > 33)

@@ -3,6 +3,7 @@
  * 0xe2f0 is a mirrored neighbour, not an equivalence oracle: 0xdc20 assigns
  * the sine angle before the sound gates and adds the WORD fall increment. */
 #include "../shared/engine_interface.h"
+#include "../shared/vc5_compat.h"
 typedef struct Actor Actor;
 typedef union PendingActionGroup PendingActionGroup;
 
@@ -93,8 +94,6 @@ void eng3_dc20(Actor *o)
     short d[6];
     int i, j;
     int landed;
-    long burst_z, burst_y;
-    unsigned int burst_rand;
 
     group = o->unknown_120;
     if (group) {
@@ -154,12 +153,25 @@ void eng3_dc20(Actor *o)
                             g_eng3_host_40bb4->method_b0(created);
                         for (j = 0; j < 8; j++) {
                             /* 0xdede..0xdf02: Z RNG, live Z read, Y RNG,
-                             * live Y and X reads, then the creation call. */
-                            burst_rand = random_limit(0x200000);
-                            burst_z = (long)((unsigned long)c->z + burst_rand);
-                            burst_rand = random_limit(0x200000);
-                            burst_y = (long)((unsigned long)c->y + burst_rand);
-                            created = create_eng3_middle_actor(c->x, burst_y, burst_z, 0x4002);
+                             * live Y and X reads, then the creation call
+                             * (arguments are evaluated right to left). */
+#if HERC_VC5
+                            /* ENG3+dede..df02: Z draw, then Y draw. */
+                            created = create_eng3_middle_actor(c->x,
+                                c->y + random_limit(0x200000),
+                                c->z + random_limit(0x200000), 0x4002);
+#else
+                            {
+                                unsigned long burst_y, burst_z;
+
+                                burst_z = random_limit(0x200000);
+                                burst_z += c->z;
+                                burst_y = random_limit(0x200000);
+                                burst_y += c->y;
+                                created = create_eng3_middle_actor(c->x, (long)burst_y,
+                                    (long)burst_z, 0x4002);
+                            }
+#endif
                             if (created) {
                                 g_eng3_middle_actions_40b98[2].init(created);
                                 created->unknown_ac = created->unknown_bc = random_limit(0x200000) + 0x300000;

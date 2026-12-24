@@ -397,13 +397,13 @@ def main():
     # A regression control reintroduces only the already diagnosed stale snapshots.
     original=ROOT/'src/pc/host_platform_sync.cpp'
     wrong=original.read_text()
-    for before,after in [
-        ('if (g_exe_ba0230 != 0)', 'if (requested_depth != 0)'),
-        ('if (g_exe_ba0238 < 2 || g_exe_ba0228 != 0)', 'if (requested_mode < 2 || requested_type != 0)'),
-        ('g_exe_436638 = (BYTE)g_exe_ba0238;', 'g_exe_436638 = (BYTE)requested_mode;'),
-        ('g_exe_43663c = (BYTE)g_exe_ba0228;', 'g_exe_43663c = (BYTE)requested_type;'),
-        ('g_exe_436640 = g_exe_ba0230;', 'g_exe_436640 = requested_depth;')]:
-        assert wrong.count(before)==1,before
+    for before,after,count in [
+        ('if (g_exe_ba0230 != 0)', 'if (g_exe_436640 != 0)', 2),
+        ('if (g_exe_ba0238 >= 2 && (signed char)g_exe_ba0228 == 0 && g_exe_ba0230 == 0)',
+         'if (g_exe_436638 >= 2 && (signed char)g_exe_43663c == 0 && g_exe_436640 == 0)', 1),
+        ('if (g_exe_ba0238 < 2 || g_exe_ba0228 != 0)',
+         'if (g_exe_436638 < 2 || g_exe_43663c != 0)', 1)]:
+        assert wrong.count(before)==count,before
         wrong=wrong.replace(before,after)
     wrong=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(original.parent/m[1]).resolve().as_posix()+'"',wrong)
     negative=OUT/'negative_snapshot.cpp';negative.write_bytes(wrong.encode())
@@ -411,7 +411,7 @@ def main():
     scenario=next(x for x in scenarios()if x['name']=='suspend_reloads').copy()
     scenario.pop('requires',None)
     native=execute('native',b,scenario);incorrect=execute('source',negative_build,scenario)
-    assert native!=incorrect and 'sound_pause'in native['entries']and 'sound_pause'not in incorrect['entries']
+    assert native!=incorrect and native['views']['pending'] != incorrect['views']['pending'],(native,incorrect)
     assert b['inputs']=={p:sha(Path(p))for p in b['inputs']}
     report=dict(scope='Actual platform caller and17original/recovered callback/helper bodies. Only explicit archive,fatal,CRT,OS and COM boundaries are modeled;no original process or real device.',
                 build=b,cases=cases,case_count=len(cases),all_equal=True,

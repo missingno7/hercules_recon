@@ -1,3 +1,4 @@
+#include "word_frames_52778.h"
 /* ENG1.DLL 0x10120..0x12620: level-1 actor handlers (debris burst 0x10120, spatial effect 0x102c0, the
  * climbing creature state machine 0x105a0 with its state helpers 0x107c0..0x113c0 and callbacks 0x11450..0x11df0)
  * and the HUD/boss-bar update pair 0x11fc0/0x12040 (diverged ENG1 counterparts of ENG3 0x171a0/0x17210,
@@ -142,7 +143,6 @@ extern unsigned short g_native_word_72168;
 extern unsigned short g_boss_state_6ffda;
 extern long g_boss_threshold_72184;
 extern long g_eng1_cursor_721ac;
-extern unsigned short g_eng1_words_52790[];
 extern unsigned short g_eng1_word_6ffdc;
 extern long g_eng1_setup_dword_72188;
 extern long g_eng1_dword_721b0;
@@ -634,7 +634,7 @@ void eng1_10cc0(Actor *p)
     if (home != 0) {
         p->home_x = ((random_limit(0x80) - 0x40) << 16) + home->x;
         p->home_y = 0x3500000;
-        p->home_z = g_eng1_words_52790[g_eng1_cursor_721ac] << 16;
+        p->home_z = g_eng1_row3_actor_frames_052778.shared.words[g_eng1_cursor_721ac] << 16;
         g_eng1_cursor_721ac = (g_eng1_cursor_721ac + 1) & 0x1f;
     }
     select_frame(p, 0xd);

@@ -143,7 +143,7 @@
     },
     {
       "rva": "0x9da0",
-      "symbol": "_eng3_9da0",
+      "symbol": "_title_03da0",
       "source": "src/eng3/sprite_cells_09da0.c",
       "evidence": "evidence/e3g_guarded_entries.json: original cell/quadrant/RLE instructions and call-boundary differential fixtures.",
       "flags": [
@@ -163,7 +163,7 @@
     },
     {
       "rva": "0xaaa0",
-      "symbol": "_eng3_0aaa0",
+      "symbol": "_eng1_color_grid_update_5a60",
       "source": "src/eng3/color_fade_targets.c",
       "evidence": "ENG3 0xaaa0 computes the fade color and 8x64 palette banks from native instructions and callers 0xad20/0x1a560.",
       "flags": [
@@ -363,7 +363,7 @@
     },
     {
       "rva": "0x8610",
-      "symbol": "_eng3_08610",
+      "symbol": "_title_04b70",
       "source": "src/eng3/guarded_entries_078f0_08b20.c",
       "evidence": "evidence/e3g_guarded_entries.json: original instruction effects through offset views; no capacity assumptions.",
       "flags": [
@@ -1801,7 +1801,7 @@
         "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
       },
       {
-        "function": "dispatch_local_050d0",
+        "function": "title_041d0",
         "native_rva": "0xa1d0",
         "provider": "src/title/u02b70.c",
         "provider_symbol": "_title_041d0",
@@ -1934,7 +1934,7 @@
         "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
       },
       {
-        "function": "eng1_target_04ca0",
+        "function": "title_03da0",
         "native_rva": null,
         "provider": null,
         "provider_symbol": null,
@@ -3829,35 +3829,35 @@
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       },
       {
-        "function": "eng1_31990",
+        "function": "title_19040",
         "native_rva": null,
         "provider": null,
         "provider_symbol": null,
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       },
       {
-        "function": "eng1_31a20",
+        "function": "title_190d0",
         "native_rva": null,
         "provider": null,
         "provider_symbol": null,
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       },
       {
-        "function": "eng1_31a70",
+        "function": "title_19120",
         "native_rva": null,
         "provider": null,
         "provider_symbol": null,
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       },
       {
-        "function": "eng1_31bc0",
+        "function": "title_19270",
         "native_rva": null,
         "provider": null,
         "provider_symbol": null,
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       },
       {
-        "function": "eng1_31d30",
+        "function": "title_193e0",
         "native_rva": "0x246e0",
         "provider": "src/title/u17cb0.cpp",
         "provider_symbol": "_title_193e0",
@@ -4143,7 +4143,7 @@
       "evidence": "Existing ENG3 native reference map and module provider selection; see evidence/L3_eng3_selection_2026_12_01.json."
     },
     "eng1_color_grid_update_5a60": {
-      "provider": "eng3_0aaa0",
+      "provider": "eng1_color_grid_update_5a60",
       "native_rva": "0xaaa0",
       "evidence": "ENG3 caller and callee instructions bind the existing cross-module spelling to the ENG3-local reconstruction in src/eng3/color_fade_targets.c."
     },
@@ -4387,7 +4387,7 @@
       "native_rva": "0xa6b0",
       "evidence": "Existing ENG3 native reference map and module provider selection; see evidence/L3_eng3_selection_2026_12_01.json."
     },
-    "dispatch_local_050d0": {
+    "title_041d0": {
       "provider": "title_041d0",
       "native_rva": "0xa1d0",
       "evidence": "Existing ENG3 native reference map and module provider selection; see evidence/L3_eng3_selection_2026_12_01.json."
@@ -4522,7 +4522,7 @@
       "native_rva": "0x23e20",
       "evidence": "Existing ENG3 native reference map and module provider selection; see evidence/L3_eng3_selection_2026_12_01.json."
     },
-    "eng1_31d30": {
+    "title_193e0": {
       "provider": "title_193e0",
       "native_rva": "0x246e0",
       "evidence": "Existing ENG3 native reference map and module provider selection; see evidence/L3_eng3_selection_2026_12_01.json."
@@ -4610,8 +4610,8 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleTabEntry g_2d2a0[32];",
-        "after": "\nextern TitleTabEntry g_2d2a0[32];",
+        "before": "\nstruct TitleTabEntry g_2d2a0[32];",
+        "after": "\nextern struct TitleTabEntry g_2d2a0[32];",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {

@@ -2726,13 +2726,7 @@ void eng1_3e3d0(Actor *p)
 }
 
 
-typedef struct SpawnRecord {        /* 12-byte child placement: offsets, kind, sprite, direction */
-    short x, y, z;
-    short kind;
-    short sprite;
-    unsigned char direction_x;
-    unsigned char unknown_0b;
-} SpawnRecord;
+#include "spawn_record_661a0.h"
 typedef struct KindInfo { unsigned char *owner; long count; } KindInfo;
 
 extern KindInfo g_kind_info[];

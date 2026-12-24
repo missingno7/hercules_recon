@@ -1,11 +1,14 @@
 #include <stdio.h>
 #include <string.h>
+#include "../src/pc/archive_arrays.h"
+typedef ArchiveOwnerDirectoryEntry ArchiveDirectoryEntry;
+ArchiveArrayState g_archive_array_state_5177d0;
+#define g_archive_directory (g_archive_array_state_5177d0.fields.directory)
+#define g_archive_logical_positions (g_archive_array_state_5177d0.fields.logical_positions)
 #include "../src/pc/archive_backend.c"
 extern size_t __cdecl archive_read(void *, size_t, size_t, int);
 
-ArchiveDirectoryEntry g_archive_directory[1024];
 unsigned long g_archive_directory_count;
-int g_archive_logical_positions[1024];
 FILE *g_archive_stream;
 int g_archive_last_stream_handle;
 char g_archive_open_error_format[] = "PC_fopen(\"%s\")";

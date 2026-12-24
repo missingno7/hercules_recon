@@ -20,14 +20,14 @@ extern int g_2d32c;
 extern void title_0c6d0(int);
 extern void title_041d0(void);
 
-unsigned short eng3_9da0(const unsigned char *q, unsigned int n, int m)
+unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
 {
+    unsigned char *buf;
     const unsigned char *src;
     unsigned short *link;
     int first;
     int cur;
     int cnt;
-    int c;
     int quad;
     int i;
     int k;
@@ -38,7 +38,6 @@ unsigned short eng3_9da0(const unsigned char *q, unsigned int n, int m)
     int w;
     int t;
     unsigned short mask;
-    unsigned char *buf;
     unsigned short *dst;
     unsigned short *p;
     signed char b;
@@ -52,9 +51,11 @@ unsigned short eng3_9da0(const unsigned char *q, unsigned int n, int m)
     cnt = g_29d94;
     slot = 0;
     do {
+        int c;
+
         c = (char)*q;
         if (!(c & 0x80)) {
-            quad = ((c >> 1) & 1) + ((c >> 2) & 2);
+            quad = ((c >> 2) & 2) + ((c >> 1) & 1);
             if (quad != 3) {
                 i = 0;
                 if (i < cnt) {

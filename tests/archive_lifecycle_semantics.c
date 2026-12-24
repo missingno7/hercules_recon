@@ -1,11 +1,13 @@
 #include <setjmp.h>
 #include <stdio.h>
 #include <string.h>
-
+#include "../src/pc/archive_arrays.h"
+ArchiveArrayState g_archive_array_state_5177d0;
+#define g_archive_directory (g_archive_array_state_5177d0.fields.directory)
+#define g_archive_logical_positions (g_archive_array_state_5177d0.fields.logical_positions)
 #include "../src/pc/archive_lifecycle.c"
 extern void __cdecl archive_shutdown(void);
 
-ArchiveArrayState g_archive_array_state_5177d0;
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
 char g_archive_read_mode[] = "rb";

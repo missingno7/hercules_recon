@@ -1,5 +1,8 @@
-#include "../shared/vc5_compat.h"
 #include <windows.h>
+#include "view_state_405a0.h"
+extern Eng3View g_eng3_view_405a0;
+#include "../shared/vc5_compat.h"
+#include "../shared/resource_record.h"   /* TU context: VC5 operand order in 06ca0 */
 /* ENG3.DLL 0x23a0..0x6150: level actor handler family (lane y15 candidate).
  * Extended through 0x7330 by q10. Actor offsets are provisional shared names (from calibration/eng3/handlers_10370.c), not recovered types. */
 typedef struct Actor Actor;
@@ -140,7 +143,8 @@ extern void play_sound(unsigned short, Actor *);
 extern void stop_actor_sounds(Actor *);
 extern void eng3_15340(Actor *);
 extern void eng3_19200(void);
-extern unsigned short eng3_1b4a0(short, short, short, int);
+/* X/Z are unsigned 16-bit coordinates in the definition in handlers_16240.cpp. */
+extern unsigned short eng3_1b4a0(unsigned short, short, unsigned short, int);
 extern int eng3_1b920(Actor *, int);
 extern int eng3_1dbc0(Actor *);
 extern int eng1_2a660(Actor *, Actor *);
@@ -187,8 +191,12 @@ struct Eng3Box { short x, y, z, size_z, size_y, size_x; };
 extern int eng3_24870(Actor *, Eng3Box *, int);
 extern long g_eng3_431dc;
 extern short g_eng3_table_34ff8[][2];
-extern int g_eng3_40580, g_eng3_405b0;
-extern long g_camera_y_70ca4, g_eng3_camera_z_405e8, g_eng3_center_y_40620;
+extern int g_eng3_unknown_40580;
+extern long g_camera_y_70ca4, g_eng3_camera_z_405e8;
+extern int g_2cbe0[3];
+extern long g_eng3_center_y_40620;
+/* Measured compiler steering: this declaration order keeps the two
+ * scroll shifts in 071a0 in native order. */
 
 typedef struct Eng3Primitive {
     struct Eng3Primitive *next;
@@ -2532,18 +2540,25 @@ void eng3_06c20(Actor *o)
     o->y -= 0x200000;
 }
 
-void eng3_06ca0(Actor *o)
+/* The focus is inside the box of this actor. */
+static __inline int eng3_focus_touches(Actor *o)
 {
     short d[6];
     Eng3Box bounds;
-    Actor *created;
-    int i;
-    long y, z;
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
     eng3_24870(o, &bounds, 1);
-    if (d[2] > -(bounds.size_z >> 1) && d[2] < (bounds.size_z >> 1) &&
+    return d[2] > -(bounds.size_z >> 1) && d[2] < (bounds.size_z >> 1) &&
         d[0] > -(bounds.size_x >> 1) && d[0] < (bounds.size_x >> 1) &&
-        d[1] > -bounds.size_y && d[1] < bounds.size_y) {
+        d[1] > -bounds.size_y && d[1] < bounds.size_y;
+}
+void eng3_06ca0(Actor *o)
+{
+    Actor *created;
+    int i;
+#if !HERC_VC5
+    long y, z;
+#endif
+    if (eng3_focus_touches(o)) {
         g_focus->unknown_116 = 0x36;
         g_focus->unknown_110 = o;
         if (g_eng3_mode_41cb4 != 5)
@@ -2554,6 +2569,16 @@ void eng3_06ca0(Actor *o)
                 g_eng3_host_40bb4->method_b0(created);
             play_sound(0x22b, 0);
             for (i = 0; i < 16; ++i) {
+#if HERC_VC5
+                /* ENG3 RVA 0x6dbd..0x6e26: 0x4004 is pushed, then z is drawn
+                 * (the first draw of the pair is the minuend) and pushed, then
+                 * y in the same way.  VC5 evaluates arguments right to left and
+                 * these operands first to second; C fixes neither order, and a
+                 * form that draws into locals first pushes 0x4004 too late. */
+                created = create_eng3_middle_actor(o->x + 0x800000,
+                    ((random_limit(0x40) << 16) - (random_limit(0x40) << 16)) + o->y,
+                    ((random_limit(0x80) - random_limit(0x80)) << 16) + o->z, 0x4004);
+#else
                 z = random_limit(0x80);
                 z -= random_limit(0x80);
                 z = (z << 16) + o->z;
@@ -2561,6 +2586,7 @@ void eng3_06ca0(Actor *o)
                 y -= random_limit(0x40) << 16;
                 y += o->y;
                 created = create_eng3_middle_actor(o->x + 0x800000, y, z, 0x4004);
+#endif
                 if (created) {
                     g_eng3_middle_actions_40b98[4].init(created);
                     created->unknown_b8 = created->unknown_bc = (eng3_01010(4) + 0x10) << 16;
@@ -2658,10 +2684,10 @@ void eng3_070b0(Actor *o)
 void eng3_071a0(void)
 {
     int scroll, y, width, remaining;
-    scroll = g_eng3_405b0 >> 1;
+    scroll = g_eng3_view_405a0.yaw >> 1;
     scroll += g_eng3_camera_z_405e8 >> 4;
     scroll &= 0x1ff;
-    y = g_eng3_40580 / 2 + (g_eng3_center_y_40620 - 0xa8 - g_camera_y_70ca4 / 6);
+    y = g_eng3_unknown_40580 / 2 + (g_eng3_center_y_40620 - 0xa8 - g_camera_y_70ca4 / 6);
     width = 0x100;
     if (scroll >= 0xff)
         width = 0x200;

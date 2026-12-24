@@ -5,20 +5,20 @@ struct ClusterActor;
 
 extern void __cdecl eng1_native_code_target_0015e0();
 extern void __cdecl eng1_native_code_target_001910();
-extern void __cdecl eng1_native_code_target_00c720();
+extern void __cdecl eng1_empty_c720();
 extern void __cdecl eng1_native_code_target_00f770();
 extern void __cdecl eng1_native_code_target_011450();
 extern void __cdecl eng1_native_code_target_0117b0();
 extern void __cdecl eng1_native_code_target_021810();
 extern void __cdecl eng1_native_code_target_021880();
-extern void __cdecl eng1_native_code_target_021a40();
+extern void __cdecl start_spawn_phase();
 extern void __cdecl eng1_native_code_target_021f60(struct ClusterActor *);
 extern void __cdecl eng1_native_code_target_0220c0();
 extern void __cdecl eng1_native_code_target_023340();
 extern void __cdecl eng1_244d0(struct Actor *);
 extern void __cdecl eng1_native_code_target_02d1f0();
 extern void __cdecl eng1_native_code_target_02d320();
-extern void __cdecl eng1_native_code_target_034570();
+extern void __cdecl eng1_34570();
 extern void __cdecl eng1_350a0(struct Actor *);
 extern void __cdecl eng1_35590(struct Actor *);
 extern void __cdecl eng1_405e0(struct Actor *);
@@ -36,13 +36,13 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_04ed90[6] = {
 
 /* RVA0x4eda8: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_04eda8[10] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     eng1_native_code_target_00f770,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     eng1_native_code_target_0015e0,
     eng1_native_code_target_001910,
     0,
@@ -50,11 +50,11 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_04eda8[10] = {
 
 /* RVA0x4edd0: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_04edd0[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -70,21 +70,21 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_058758[6] = {
 
 /* RVA0x58770: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_058770[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
 /* RVA0x58788: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_058788[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -100,19 +100,19 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_059f88[6] = {
 
 /* RVA0x59fa0: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_059fa0[14] = {
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
     eng1_native_code_target_021810,
     eng1_native_code_target_021880,
-    eng1_native_code_target_021a40,
+    start_spawn_phase,
     eng1_native_code_target_021f60,
     eng1_native_code_target_0220c0,
     eng1_native_code_target_023340,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -128,23 +128,23 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_0610d0[6] = {
 
 /* RVA0x610e8: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_0610e8[18] = {
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
     eng1_350a0,
-    eng1_native_code_target_034570,
+    eng1_34570,
     eng1_native_code_target_00f770,
     eng1_35590,
     eng1_native_code_target_011450,
     eng1_244d0,
     eng1_native_code_target_0015e0,
     eng1_native_code_target_001910,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     eng1_native_code_target_0117b0,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -160,13 +160,13 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_062ba0[6] = {
 
 /* RVA0x62bb8: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_062bb8[10] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     eng1_native_code_target_0015e0,
     eng1_native_code_target_001910,
     0,
@@ -174,11 +174,11 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_062bb8[10] = {
 
 /* RVA0x62be0: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_062be0[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -194,23 +194,23 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_068120[6] = {
 
 /* RVA0x68138: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_068138[8] = {
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
     eng1_405e0,
     eng1_native_code_target_02d1f0,
     eng1_native_code_target_00f770,
     eng1_native_code_target_02d320,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
 /* RVA0x68158: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_068158[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
@@ -226,20 +226,20 @@ Eng1ConfigRawCallback g_eng1_config_aux_callbacks_06b0d0[6] = {
 
 /* RVA0x6b0e8: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_06b0e8[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };
 
 /* RVA0x6b100: initialized prefix through first null; no maximum-index proof. */
 Eng1ConfigRawCallback g_eng1_config_aux_callbacks_06b100[6] = {
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
-    eng1_native_code_target_00c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
+    eng1_empty_c720,
     0,
 };

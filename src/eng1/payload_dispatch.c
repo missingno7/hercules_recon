@@ -24,12 +24,12 @@ extern signed char g_actor_link_map[16];
 extern Eng1Byte g_actor_group_sequence_5e138[112];
 extern void *g_frame_owner_72870;
 extern Eng1Word g_frame_upload_coordinates_734a0[32];
-extern Eng1Dword g_frame_upload_pending_6ee7c;
-extern Eng1Dword g_frame_upload_cursor_6ee78;
+extern int g_29d94;
+extern int g_29d90;
 extern Eng1Byte g_frame_decode_scratch_6e660[0x400];
 extern void __cdecl eng1_incomplete_behavior(Eng1Dword, const char *);
 extern void __cdecl title_0c6d0(Eng1Dword);
-extern void __cdecl dispatch_local_050d0(void);
+extern void __cdecl title_041d0(void);
 
 static void __cdecl payload_unsupported(const char *reason)
 {

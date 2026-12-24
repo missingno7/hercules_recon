@@ -1,4 +1,9 @@
-#include <string.h>
+/* Measured compiler steering (owner ruling 2026-12-24): this whole-unit header
+ * context closes 0xb320/0xbc30 and preserves equal peers. It does not identify
+ * the original includes. The pinned d3d.h includes the string declarations
+ * used by memcpy below; the same two-header context also closes TITLE 0x4fe0. */
+#include <stddef.h>
+#include <d3d.h>
 /* HERCULES.EXE GTE (geometry) emulation 0xb2f0..0xbcd0 (lane h2 candidate).
  * PSX libgte-style entries reached through the host interface table.
  * Names provisional; one aggregate is required (pointer-relative cross-field access in 0xb320). */

@@ -9,19 +9,19 @@ typedef void (__cdecl *Eng1RenderDispatch)(void *, int *, int);
 typedef char eng1_render_dispatch_pointer32[sizeof(Eng1RenderDispatch)==4?1:-1];
 extern void __cdecl title_18f80(int, int *, int);
 extern void __cdecl eng1_32920(TitleObj *, int *, int);
-extern void __cdecl eng1_31990(TitleStream *, int *, int);
-extern void __cdecl eng1_31a70(TitleObj *, int *, int);
+extern void __cdecl title_19040(TitleStream *, int *, int);
+extern void __cdecl title_19120(TitleObj *, int *, int);
 extern void __cdecl eng1_32a30(TitleObj *, int *, int);
-extern void __cdecl eng1_31a20(TitleStream *);
-extern void __cdecl eng1_31bc0(TitleObj *, int *, int);
+extern void __cdecl title_190d0(TitleStream *);
+extern void __cdecl title_19270(TitleObj *, int *, int);
 extern void __cdecl eng1_32aa0(TitleObj *, int *, int);
 Eng1RenderDispatch g_5cec0[8] = {
     (Eng1RenderDispatch)title_18f80,
     (Eng1RenderDispatch)eng1_32920,
-    (Eng1RenderDispatch)eng1_31990,
-    (Eng1RenderDispatch)eng1_31a70,
+    (Eng1RenderDispatch)title_19040,
+    (Eng1RenderDispatch)title_19120,
     (Eng1RenderDispatch)eng1_32a30,
-    (Eng1RenderDispatch)eng1_31a20,
-    (Eng1RenderDispatch)eng1_31bc0,
+    (Eng1RenderDispatch)title_190d0,
+    (Eng1RenderDispatch)title_19270,
     (Eng1RenderDispatch)eng1_32aa0
 };

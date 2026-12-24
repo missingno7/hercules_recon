@@ -1,8 +1,8 @@
+#include "event_motion_51ac0.h"
 /* Include after target externs and before initializers. */
 #include "flags_word_programs.h"
 #define eng1_frame_target_050528 ((unsigned char *)g_eng1_flag_program_050528)
 #define eng1_frame_target_0512b8 ((unsigned char *)g_eng1_flag_program_0512b8)
-#define eng1_frame_target_051b20 ((unsigned char *)g_eng1_flag_program_051b20)
 #define eng1_frame_target_051fd8 ((unsigned char *)g_eng1_flag_program_051fd8)
 #define eng1_frame_target_055538 ((unsigned char *)g_eng1_flag_program_055538)
 #define eng1_frame_target_060130 ((unsigned char *)g_eng1_flag_program_060130)

@@ -345,8 +345,11 @@ int eng3_1e000(Actor *p)
 
 unsigned long eng3_1e540(Actor *p)
 {
-    long x = p->x, y = p->y, z = p->z;
-    unsigned short above = 0x7fff, below = 0x7fff;
+    long x = p->x, y = p->y, z;
+    /* ENG3 0x1e686 retains the full distance in EBX; only comparisons and
+     * the packed return narrow it. Same form as the ENG1 0x296e0 twin. */
+    unsigned long above = 0x7fff;
+    unsigned long below = 0x7fff;
     Actor *above_actor = 0;
     Actor *q;
     long d;
@@ -354,6 +357,7 @@ unsigned long eng3_1e540(Actor *p)
     int i;
     Bounds3D b;
 
+    z = p->z;
     g_scene_anchor = 0;
     for (i = 0; i < g_eng3_40d20[0]; ) {
         q = (Actor *)g_eng3_40d20[++i];
@@ -365,15 +369,14 @@ unsigned long eng3_1e540(Actor *p)
                 continue;
             d = eng3_1ef50(q, x, z) - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_scene_anchor = q;
                 }
             }
@@ -386,23 +389,22 @@ unsigned long eng3_1e540(Actor *p)
                 continue;
             d = (b.min_y << 16) + q->y - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_scene_anchor = q;
                 }
             }
         }
     }
-    if (above < below)
+    if ((unsigned short)above < (unsigned short)below)
         g_scene_anchor = above_actor;
-    return ((unsigned long)above << 16) | below;
+    return ((unsigned long)(unsigned short)above << 16) | (unsigned short)below;
 }
 
 unsigned long eng3_1e6d0(Actor *p)

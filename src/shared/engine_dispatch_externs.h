@@ -69,7 +69,7 @@ extern void __cdecl dispatch_local_1f6f0(void);
 extern void __cdecl title_0c6d0(u32);
 extern void __cdecl title_0c5b0(void *);
 extern void __cdecl dispatch_local_02cb0(void);
-extern void __cdecl dispatch_local_050d0(void);
+extern void __cdecl title_041d0(void);
 extern void __cdecl dispatch_local_058b0(void);
 extern void __cdecl title_0c6b0(void *);
 extern void __cdecl dispatch_local_0666b(void);

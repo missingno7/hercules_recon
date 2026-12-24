@@ -121,6 +121,26 @@ def shared_views(root, output, config, ledger):
         view = output / ("shared__" + source.replace("/", "__"))
         write_changed(view, f'#line 1 "{path.as_posix()}"\n' + projected)
         paths.append((view, path))
+    # Select only the original shared pointer cells, never the full TITLE BSS.
+    for source, unit in config.get("shared_storage_projections", {}).items():
+        path = root / source
+        text = path.read_text(encoding="utf-8")
+        declarations = []
+        for name in unit.get("types", []):
+            pattern = r"typedef struct " + re.escape(name) + r"\s*\{[^}]*\}\s*" + re.escape(name) + r";"
+            matches = re.findall(pattern, text)
+            if len(matches) != 1:
+                raise ValueError(f"review shared storage type {source}: {name}")
+            declarations.append(matches[0])
+        for name in unit["storage"]:
+            pattern = r"^(?!extern\b)(?:static\s+)?[A-Za-z_][\w \t*]*\b" + re.escape(name) + r"\b[^;]*;"
+            matches = re.findall(pattern, text, re.M)
+            if len(matches) != 1:
+                raise ValueError(f"review shared storage owner {source}: {name}")
+            declarations.append(matches[0])
+        view = output / ("storage__" + source.replace("/", "__"))
+        write_changed(view, f'#line 1 "{path.as_posix()}"\n' + "\n".join(declarations) + "\n")
+        paths.append((view, path))
     return paths, omissions
 
 

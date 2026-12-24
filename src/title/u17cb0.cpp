@@ -382,6 +382,7 @@ void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
     int x;
     int x2;
     int y;
+    int y2;
     unsigned char u1;
     unsigned int off;
     TitlePrim *p;
@@ -430,12 +431,13 @@ void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
             x2 = x + dw;
         }
         y = b + (signed char)*stream++ * 2;
+        y2 = y + h;
         v0.x = x;
-        v2.x = x;
-        v1.y = y;
-        v0.y = y + h;
-        v2.y = y;
+        v0.y = y2;
         v1.x = x2;
+        v1.y = y;
+        v2.x = x;
+        v2.y = y;
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
@@ -781,9 +783,8 @@ void title_186e0(unsigned char *stream, TitleObj *obj, unsigned char count)
         p->next_000 = (TitlePrim *)*ot;
         *ot = (unsigned long)p;
         p++;
-        more = *stream;
-        code = more;
-        more &= 0x80;
+        code = *stream;
+        more = code & 0x80;
         stream++;
         if (!more) {
             w = ((TitleCell *)((char *)g_2d340 + off))->next_04[g_264f8[w & 15]];
@@ -923,33 +924,34 @@ void title_18b20(TitleObj *o)
 /* Duplicate retained for proof; canonical provider: src/eng3/render_unit_22f00.cpp. */
 int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
 {
-    TitleVertex *v1;
     short more;
-    TitleVertex *v0;
     int lvl;
+    TitleVertex *v0;
+    TitleVertex *v2;
+    TitleVertex *v3;
+    TitleVertex *v1;
     int dbl;
+    unsigned int u0;
+    unsigned int u1;
     unsigned int u2;
+    unsigned int *t;
     unsigned long xy1;
     unsigned short m;
     unsigned short h;
     unsigned short n;
-    TitleVertex *v3;
     int k;
     unsigned int w;
     TitlePrim **ot;
-    TitleVertex *v2;
     unsigned long col;
     int x;
     int clip;
     TitlePrim *prim;
     unsigned long xy3;
     int z;
-    TitlePair8 *rec;
+    size_t rec;
     unsigned char *uvt;
     unsigned int uv;
     char *vtx;
-    unsigned char *b;
-    unsigned int *t;
     TitleVertex *d;
     unsigned short i;
     int cnt;
@@ -962,7 +964,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else if (lvl > 0x1d) {
         lvl = 0x1d;
     }
-    rec = (TitlePair8 *)(g_2cbec + *(short *)q);
+    rec = (size_t)(g_2cbec + *(short *)q);
     q += 2;
     k = *q;
     q += 2;
@@ -989,10 +991,11 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
         ((TitleHandler)g_260f0[h])(o, q, cnt);
         n = ((short *)rec)[0];
         more = ((short *)rec)[1];
-        rec = (TitlePair8 *)((char *)rec - 4);
+        /* Four-byte header, eight-byte pairs. Keep the preincrement bias in bytes. */
+        rec -= 4;
         do {
-            rec++;
-            w = rec->a_00;
+            rec += sizeof(TitlePair8);
+            w = ((TitlePair8 *)rec)->a_00;
             v0 = (TitleVertex *)(vtx + (w & 0x3f) * 8);
             w >>= 3;
             v1 = (TitleVertex *)(vtx + (w & 0x1f8));
@@ -1035,15 +1038,10 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
             }
         emit:
             prim->xy_020 = v2->xy;
-            z = v2->z;
             if (dbl) {
-                z += v3->z;
-                z += v0->z;
-                z += v1->z;
-                z >>= 4;
+                z = (v0->z + v1->z + v2->z + v3->z) >> 4;
             } else {
-                z += v0->z;
-                z >>= 3;
+                z = (v0->z + v2->z) >> 3;
             }
             if ((unsigned int)z > 0x4fe) {
                 z = 0x4fe;
@@ -1051,7 +1049,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
             prim->next_000 = ot[-z];
             ot[-z] = prim;
             prim->tex_004 = c;
-            uv = rec->b_04;
+            uv = ((TitlePair8 *)rec)->b_04;
             if (uv & 0xff000000) {
                 uv = (unsigned short)uv;
                 uv |= 0xff00;
@@ -1061,10 +1059,12 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
                 prim->uv_024.words.uv = (unsigned short)uv;
             } else {
                 t = (unsigned int *)(uvt + uv);
+                u0 = t[0];
+                u1 = t[1];
                 u2 = t[2];
+                prim->uv_00c.packed = col | u0;
                 prim->uv_01c.words.uv = (unsigned short)u2;
-                prim->uv_014.packed = t[1];
-                prim->uv_00c.packed = col | t[0];
+                prim->uv_014.packed = u1;
                 prim->uv_024.words.uv = (unsigned short)(u2 >> 16);
             }
             prim++;
@@ -1074,17 +1074,17 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
         if (more == 0) {
             break;
         }
-        b = (unsigned char *)(rec + 1);
+        rec += sizeof(TitlePair8);
         q += cnt * 4 + 2;
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
-                d = (TitleVertex *)(vtx + (*b & 0x3f) * 8);
-                g_2bb20->a_00 = d->xy;
-                g_2bb20->b_04 = d->z;
-                g_2bb20++;
-                b++;
+            d = (TitleVertex *)(vtx + (*(unsigned char *)rec & 0x3f) * 8);
+            g_2bb20->a_00 = d->xy;
+            g_2bb20->b_04 = d->z;
+            g_2bb20++;
+            rec++;
         }
-        rec = (TitlePair8 *)(((int)b + 3) & ~3);
+        rec = (rec + 3) & ~(size_t)3;
     } while ((char)more != 0);
     g_2df40 = (TitleTile *)prim;
     return 1;

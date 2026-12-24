@@ -1,3 +1,4 @@
+#include "hydra_effect_data.h"
 /*
  * Private behavioral source for the ENG1 resource/frame startup helpers.
  *
@@ -18,7 +19,6 @@ typedef signed char s8;
 typedef short s16;
 
 extern Eng1FrameDescriptorRow24 eng1_descriptor_rows_5a690[12];
-extern u8 g_frame_setup_callback_58a60[64];
 
 extern signed char g_root_count_70ed0;
 extern signed char g_active_category_70cfe;
@@ -101,7 +101,7 @@ unsigned long __cdecl dispatch_local_1f750(void)
     context = g_engine_interface.context_004;
     level = (int)(s8)context->unknown_000[0];
     prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
-    suffix = (const char *)(g_frame_setup_callback_58a60 + 8);
+    suffix = g_eng1_hydra_static_data_588a8.fields.map_filename;
     title_0c3f0(prefix, suffix, file_header, 8UL);
 
     file_bytes = file_header[1];

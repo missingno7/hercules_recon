@@ -136,11 +136,12 @@ extern short g_eng3_mode_41cb4;
 extern FrameBuffer *g_eng3_frame_41448;
 extern unsigned char *g_eng3_prim_43164;
 extern unsigned long g_eng3_color_43168;
-extern long g_eng3_timer_3faa8;
+extern long g_demo_index;
 typedef struct HudCells {
     unsigned short cell[2];
     unsigned short cached[2];
     unsigned short gauge;
+    unsigned short unknown_0a;
 } HudCells;
 
 extern HudCells g_eng3_hud_40110;
@@ -211,17 +212,17 @@ void eng3_250f0(void)
     int span;
     int count;
     int i;
-    int rows;
     int remainder;
     int extra;
     int base;
+    int rest;
     Rect16 rect;
 
     if (g_engine_interface.context->mode == 3) {
-        seconds = (g_eng3_timer_3faa8 + 30) / 60;
+        seconds = (g_demo_index + 30) / 60;
         eng3_25620(0x18, 0x20, 0xf0, seconds / 10 * 16 + 0x28, 16, 16, 3);
         eng3_25620(0x25, 0x20, 0xf0, seconds % 10 * 16 + 0x28, 16, 16, 3);
-        if (--g_eng3_timer_3faa8 < 0)
+        if (--g_demo_index < 0)
             g_engine_interface.context->next_state = 0x13;
     }
     if (g_engine_interface.context->state == 0) {
@@ -278,21 +279,20 @@ void eng3_250f0(void)
         eng3_25620(0x5c + i * 64, 0xca, 0x18, 0x28, 0x40, 0xd, 0);
     eng3_25620(0x5c + i * 64, 0xca, 0x18, 0x28, span & 0x3f, 0xd, 0);
     remainder = value % 24;
-    rows = value / 24;
-    for (i = 0; i < rows; i++)
+    for (i = 0; i < value / 24; i++)
         eng3_25620(0x52 + i * 24, 0xcd, 0, 0x28, 0x18, 6, 1);
     eng3_25620(0x52 + i * 24, 0xcd, 0, 0x28, remainder, 6, 1);
-    extra = length / 24 - rows;
+    extra = length / 24 - value / 24;
     if (extra == 0) {
         eng3_25620(0x52 + value, 0xcd, remainder, 0x30, length - value, 6, 1);
     } else {
         eng3_25620(0x52 + value, 0xcd, remainder, 0x30, 24 - remainder, 6, 1);
-        base = (rows + 1) * 24;
+        base = (value / 24 + 1) * 24;
         for (i = 0; i < extra - 1; i++)
             eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, 0x18, 6, 1);
-        length = length - base - i * 24;
-        if (length > 0)
-            eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, length, 6, 1);
+        rest = length - base - i * 24;
+        if (rest > 0)
+            eng3_25620(0x52 + base + i * 24, 0xcd, 0, 0x30, rest, 6, 1);
     }
     dispatch_local_1f40();
     dispatch_engine_2c980(g_eng3_prim_43164, 0, 0, 0x180, 0);
@@ -775,10 +775,10 @@ void eng3_26770(Actor *o)
                 g_eng3_game_40b8c->method_2c4(child);
                 {
                     unsigned int negative, positive;
-                    negative = eng3_01010(0x10);
+                    negative = eng3_01010(0x10) << 16;
                     positive = eng3_01010(0x10);
                     child->unknown_b8 = child->unknown_bc =
-                        ((positive + 0x14) << 16) - (negative << 16);
+                        ((positive + 0x14) << 16) - negative;
                 }
                 child->unknown_a8 = 0;
                 child->unknown_c8 = 0;

@@ -196,11 +196,14 @@ void eng1_059f0(TitleObject *p, unsigned long *ot);
 void eng1_03bd0(TitleObject *p);
 void eng1_03cd0(TitleObject *p);
 void eng1_03f60(unsigned char *stream, TitleObject *p, unsigned char count);
-unsigned short eng1_target_04ca0(unsigned char *q, int n, int m);
+unsigned short title_03da0(unsigned char *q, int n, int m);
 void eng1_30790(unsigned char *stream, TitleObject *p, unsigned char count);
 int title_184c0(TitleObject *p, unsigned char *box, int pass);
 
-typedef struct TitleTabEntry { unsigned short a_00; unsigned short b_02; } TitleTabEntry;
+/* OV10 SprtFRAME. ENG1 3dc6/3e16/3e30, ENG3 8e96/8ee6/8f00,
+   TITLE 2eb6/2f06/2f20. The palette table instead stores a count and key. */
+struct SprtFRAME { unsigned short Count; unsigned short Index; };
+struct TitleTabEntry { unsigned short a_00; unsigned short b_02; };
 extern short g_actor_token_references[32][2];
 extern unsigned char g_frame_global_73498;
 extern int g_frame_owner_7348c;
@@ -212,7 +215,7 @@ unsigned char dispatch_local_056c0(char *p, int b, int c, int d);
 unsigned char dispatch_local_05660(unsigned short key, unsigned int f);
 void dispatch_local_05780(int a, int v, int b);
 void release_actor_resource_state(TitleObject *p);
-TitleTabEntry *release_actor_token(TitleObject *c);
+struct TitleTabEntry *release_actor_token(TitleObject *c);
 static int g_6ee7c;
 extern int g_frame_owner_72870;
 extern unsigned short g_frame_upload_coordinates_734a0[0x20];
@@ -284,7 +287,7 @@ void eng1_03cd0(TitleObject *p)
     long frame;
     unsigned char *s;
     unsigned short n;
-    TitleTabEntry *use;
+    struct SprtFRAME *use;
     unsigned long *src;
     unsigned int pal;
     unsigned int slot;
@@ -325,20 +328,20 @@ void eng1_03cd0(TitleObject *p)
     s += 4;
     stream = s;
     if (p->unknown_046 == 0xffff) {
-        use = &((TitleTabEntry *)g_5cee0[p->unknown_022].table_0c)[(short)p->unknown_034];
-        if (use->a_00 == 0) {
+        use = &((struct SprtFRAME *)g_5cee0[p->unknown_022].table_0c)[(short)p->unknown_034];
+        if (use->Count == 0) {
             src = (unsigned long *)(base + 4) + *(unsigned short *)base;
             ((unsigned long *)g_engine_interface.data_010)[0] = src[0];
             ((unsigned long *)g_engine_interface.data_010)[1] = src[1];
-            cell = eng1_target_04ca0(s += 2, count, frame);
+            cell = title_03da0(s += 2, count, frame);
             if (cell == 0xffff)
                 return;
-            use->b_02 = cell;
+            use->Index = cell;
             if (frame & 0x40)
-                use->a_00 = 0x40;
+                use->Count = 0x40;
         }
-        p->unknown_046 = use->b_02;
-        use->a_00++;
+        p->unknown_046 = use->Index;
+        use->Count++;
     }
     if (p->unknown_01c != 0xff)
         pal = p->unknown_01c;
@@ -893,10 +896,10 @@ extern signed char g_5e120[4];
 extern unsigned char g_actor_group_sequence_5e138[0x70];
 extern unsigned char g_frame_decode_scratch_6e660[0x400];
 void title_0c6d0(int a);
-void dispatch_local_050d0(void);
+void title_041d0(void);
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
+unsigned short title_03da0(unsigned char *q, int n, int m)
 {
     unsigned char *src;
     unsigned short *link;
@@ -1026,7 +1029,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
             if (cnt >= 0x20) {
                 title_0c6d0(0);
                 g_6ee7c = cnt;
-                dispatch_local_050d0();
+                title_041d0();
                 title_0c6d0(0);
                 cnt = 0;
             }
@@ -1084,7 +1087,7 @@ unsigned short eng1_target_04ca0(unsigned char *q, int n, int m)
 }
 
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
-void dispatch_local_050d0(void)
+void title_041d0(void)
 {
     int a;
     TitleRect rect;
@@ -1136,7 +1139,7 @@ void release_actor_resource_state(TitleObject *p)
     int last;
     int state;
     unsigned int off;
-    TitleTabEntry *t;
+    struct SprtFRAME *t;
 
     if (p->unknown_044 == 0xffff)
         return;
@@ -1144,10 +1147,10 @@ void release_actor_resource_state(TitleObject *p)
     k = p->unknown_046;
     if (k != 0xffff) {
         last = 0;
-        t = (TitleTabEntry *)g_5cee0[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_5cee0[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_040;
-            if (--t->a_00 == 0)
+            if (--t->Count == 0)
                 last = 1;
         }
         if (state == 0)
@@ -1164,10 +1167,10 @@ void release_actor_resource_state(TitleObject *p)
     k = p->unknown_048;
     if (k != 0xffff) {
         last = 0;
-        t = (TitleTabEntry *)g_5cee0[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_5cee0[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_042;
-            if (--t->a_00 == 0)
+            if (--t->Count == 0)
                 last = 1;
         }
         if (state == 0)
@@ -1343,18 +1346,18 @@ void dispatch_local_05600(void)
 unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
 {
     unsigned int flag = ((f & 0x80) | 2) >> 1;
-    TitleTabEntry *p;
+    struct TitleTabEntry *p;
     int i;
-    for (p = ((TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
+    for (p = ((struct TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
         if (p->b_02 == key) {
             p->a_00++;
             return (unsigned char)i;
         }
     }
-    for (p = ((TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
+    for (p = ((struct TitleTabEntry *)(void *)g_actor_token_references), i = 0; i < 0x20; p++, i++) {
         if (p->a_00 == 0) {
-            ((TitleTabEntry *)(void *)g_actor_token_references)[i].b_02 = key;
-            ((TitleTabEntry *)(void *)g_actor_token_references)[i].a_00 = (unsigned short)flag;
+            ((struct TitleTabEntry *)(void *)g_actor_token_references)[i].b_02 = key;
+            ((struct TitleTabEntry *)(void *)g_actor_token_references)[i].a_00 = (unsigned short)flag;
             return (unsigned char)(i | 0x80);
         }
     }
@@ -1376,7 +1379,7 @@ unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 /* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
 void title_04760(void)
 {
-    TitleTabEntry *p = ((TitleTabEntry *)(void *)g_actor_token_references);
+    struct TitleTabEntry *p = ((struct TitleTabEntry *)(void *)g_actor_token_references);
     int i = 0x20;
     do {
         p->b_02 = 0xffff;
@@ -1388,11 +1391,11 @@ void title_04760(void)
 
 /* 0x5750 (TITLE 0x47a0) */
 /* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u02b70.c. */
-TitleTabEntry *release_actor_token(TitleObject *c)
+struct TitleTabEntry *release_actor_token(TitleObject *c)
 {
-    TitleTabEntry *entry;
+    struct TitleTabEntry *entry;
     if (c->unknown_01e != 0xff) {
-        entry = &((TitleTabEntry *)(void *)g_actor_token_references)[c->unknown_01e];
+        entry = &((struct TitleTabEntry *)(void *)g_actor_token_references)[c->unknown_01e];
         entry->a_00--;
         c->unknown_01e = 0xff;
         c->unknown_01d = 0xff;

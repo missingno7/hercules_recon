@@ -142,7 +142,7 @@ extern Eng1CommandPair g_eng1_row3_actor_pair_0600b0[5];
 extern Eng1CommandPair g_eng1_row3_actor_pair_0600c8[13];
 extern Eng1CommandPair g_eng1_row3_actor_pair_060100[5];
 extern void *g_eng1_row3_actor_frames_052628[49];
-extern void *g_eng1_row3_actor_frames_052778[8];
+#include "word_frames_52778.h"
 extern void *g_eng1_row3_actor_frames_052a90[13];
 extern void *g_eng1_row3_actor_frames_052ac8[13];
 extern void *g_eng1_row3_actor_frames_052b00[13];

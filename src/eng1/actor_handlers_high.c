@@ -318,7 +318,7 @@ extern void eng1_27410(Actor *);
 extern int eng1_2a710(void *, Actor *);
 extern int eng1_native_code_target_00266a0(Actor *, int, int);
 extern int eng1_19b40(int);
-extern void eng1_0ef10(Actor *);
+extern void eng1_native_code_target_000ef10(Actor *);
 extern unsigned short g_eng1_classifier_rows_65678[][6];
 extern short g_eng1_word_70000;
 extern long g_camera_x_70ca0, g_camera_y_70ca4;
@@ -333,7 +333,6 @@ extern Actor *g_frame_owner_72860;
 extern unsigned short *g_configuration_dword_713bc;
 extern HighKindInfo g_kind_info[];
 extern unsigned long eng1_sim_state_72110;
-extern unsigned short g_eng1_word_70ef0;
 #include "actor_control_state.h"
 /* Incomplete WORD view of the existing actor-pipeline backing storage. */
 extern unsigned short g_actor_pipeline_storage_71440[];
@@ -791,9 +790,9 @@ void eng1_43440(Actor *p)
     unsigned short tile;
     int hit;
     eng1_440d0(p,0x26);
-    dx = p->x-g_frame_owner_72860->x; dy=p->y-g_frame_owner_72860->y;
+    dy=p->y-g_frame_owner_72860->y; dx = p->x-g_frame_owner_72860->x;
     if ((unsigned short)grid_query_20d30(p->x >> 16,p->y >> 16,p->z >> 16,p->profile)==0x1a) dy=0xff0000;
-    absolute=dx; if (absolute<0) absolute=-absolute;
+    absolute=dx<0?-dx:dx;
     switch ((unsigned short)p->state) {
     case 38:
         if ((unsigned long)absolute < random_limit(0x300000)+0x480000) {
@@ -817,20 +816,19 @@ void eng1_43440(Actor *p)
         if (eng1_interpret_signed_pairs(p)) { p->unknown_b8=0; p->state=2; p->unknown_a8=0x80000; select_frame(p,2); p->frame=2; }
         break;
     case 2: case 39:
-        if (eng1_interpret_signed_pairs(p)) eng1_43b50(p,dx);
-        else {
+        if (!eng1_interpret_signed_pairs(p)) {
             if (dy > -0x400000) p->y-=0x60000;
             if (dy < -0x800000) p->y+=0x60000;
             eng1_43d80(p);
-        }
+        } else eng1_43b50(p,dx);
         break;
     case 9:
         if (p->frame>13) {
             p->unknown_a8+=0x8000; if(p->unknown_a8>0x80000)p->unknown_a8=0x80000;
         } else {p->unknown_a8-=0x8000;if(p->unknown_a8<0)p->unknown_a8=0;}
         eng1_43d80(p);
-        if(eng1_interpret_signed_pairs(p)) eng1_43b50(p,dx);
-        else {if(dy > -0x400000)p->y-=0x60000;if(dy < -0x800000)p->y+=0x60000;}
+        if(!eng1_interpret_signed_pairs(p)) {if(dy > -0x400000)p->y-=0x60000;if(dy < -0x800000)p->y+=0x60000;}
+        else eng1_43b50(p,dx);
         break;
     case 34:
         if (p->frame<10) {p->unknown_a8-=0x4000;if(p->unknown_a8<0x40000)p->unknown_a8=0x40000;}
@@ -866,7 +864,10 @@ void eng1_43440(Actor *p)
     }
     if(p->state!=35){
         if(eng1_2a710((unsigned char *)g_collision_context+0x88,p)){
-            eng1_native_code_target_00266a0(p,17,0);g_eng1_word_70ef0+=2;
+            /* The original tests state 5 here although both arms are the same. */
+            if(p->state==5)eng1_native_code_target_00266a0(p,17,0);
+            else eng1_native_code_target_00266a0(p,17,0);
+            g_eng1_actor_control_state_70ed8.words[12]+=2;
         }else{
             hit=eng1_26de0(p);
             if(hit){
@@ -876,7 +877,7 @@ void eng1_43440(Actor *p)
         }
         if(p->state!=38 && eng1_29e20(p))eng1_43e20(p);
     }
-    eng1_0ef10(p);
+    eng1_native_code_target_000ef10(p);
     if(eng1_native_code_target_002aa30(p,500,320))remove_actor(p);
 }
 extern Actor *g_normal_actor_pool;
@@ -1280,6 +1281,23 @@ void eng1_41820(HighActor *p)
     } else remove_actor(p);
 }
 
+/* The attachment holds the record offset inside the kind table of the profile. */
+static __inline void high_record_suspend(HighActor *p)
+{
+    HighRecord *r = (HighRecord *)p->attachment;
+    if (r) {
+        r = (HighRecord *)((long)r + (long)g_kind_info[p->profile].owner);
+        r->flags = (r->flags & 0x3fff) | 0x4000;
+    }
+}
+static __inline void high_record_release(HighActor *p)
+{
+    HighRecord *r = (HighRecord *)p->attachment;
+    if (r) {
+        r = (HighRecord *)((long)r + (long)g_kind_info[p->profile].owner);
+        r->flags &= 0x7fff;
+    }
+}
 void eng1_418a0(HighActor *p)
 {
     long *list;
@@ -1318,11 +1336,7 @@ void eng1_418a0(HighActor *p)
             }
         }
         if (list[0] < 1) {
-            if (p->attachment) {
-                record = (HighRecord *)p->attachment;
-                record = (HighRecord *)((long)record + (long)g_kind_info[p->profile].owner);
-                record->flags = (record->flags & 0x3fff) | 0x4000;
-            }
+            high_record_suspend(p);
             remove_actor_preserving_resource(p);
             return;
         }
@@ -1330,18 +1344,10 @@ void eng1_418a0(HighActor *p)
     eng1_native_code_target_002ae50(p);
     if (p->screen_x > 1008 || p->screen_x < -1008) {
         if (p->state == 0) {
-            if (p->attachment) {
-                record = (HighRecord *)p->attachment;
-                record = (HighRecord *)((long)record + (long)g_kind_info[p->profile].owner);
-                record->flags &= 0x7fff;
-            }
+            high_record_release(p);
             remove_actor(p);
         } else {
-            if (p->attachment) {
-                record = (HighRecord *)p->attachment;
-                record = (HighRecord *)((long)record + (long)g_kind_info[p->profile].owner);
-                record->flags = (record->flags & 0x3fff) | 0x4000;
-            }
+            high_record_suspend(p);
             remove_actor_preserving_resource(p);
         }
     }

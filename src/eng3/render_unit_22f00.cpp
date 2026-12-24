@@ -1,11 +1,16 @@
+#include <assert.h>
+#include "map_hud_storage.h"
+/* Measured compiler steering (owner ruling 2026-12-24): the single assert.h
+ * diagnostics context preserves every equal row with the canonical map view.
+ * This measurement does not identify an original include. */
 /* ENG3.DLL 0x22f00..0x25040 (lane y7, 2026-10-20): ENG3's copy of the shared primitive/renderer unit
  * (TITLE calibration/title/u17cb0.cpp, ENG1 calibration/eng1/render_unit_30010.cpp), adapted with ENG3
  * names and per-DLL constants: ordering table 0x800 entries indexed by (depth & ~3), vertex scratch at
  * interface data +0x10 (ENG1 +0x18), depth limits 0x67f/0x7fe, reversed NCLIP sign, the track-lane colour
  * routine 0x23b00, the track-relative camera transform 0x24bb0 and its callers 0x24a80/0x24b00.
  * Recorded twins keep their recorded symbols (title_*, extent_producer_30e40). One C++ unit (extern "C");
- * No count-only context header (owner guidance 2026-10-20); with <string.h> first, as in the ENG1 unit,
- * 0x22f00 is masked equal too (2 bytes otherwise). Unit data tables are extern. */
+ * The measured whole-unit context follows the superseding 2026-12-24 owner
+ * ruling; no count-only declarations are supplied. Unit data tables are extern. */
 #include "../title/title_engine.h"
 
 extern "C" {
@@ -335,7 +340,7 @@ typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 extern TitleCell g_eng3_sprite_cells_42560[];
 extern signed char g_eng3_cell_order_39ac0[];
 extern int g_eng3_42548;
-extern unsigned int *g_eng3_40650;
+extern Eng3Map g_eng3_map_40650;
 extern unsigned char *g_eng3_uvs_40658;
 extern int g_eng3_3fc7c;
 extern int *g_eng3_40524;
@@ -376,6 +381,7 @@ void eng3_231a0(unsigned char *stream, TitleObj *obj, unsigned char count)
     int x;
     int x2;
     int y;
+    int y2;
     unsigned char u1;
     unsigned int off;
     TitlePrim *p;
@@ -424,12 +430,13 @@ void eng3_231a0(unsigned char *stream, TitleObj *obj, unsigned char count)
             x2 = x + dw;
         }
         y = b + (signed char)*stream++ * 2;
+        y2 = y + h;
         v0.x = x;
-        v2.x = x;
-        v1.y = y;
-        v0.y = y + h;
-        v2.y = y;
+        v0.y = y2;
         v1.x = x2;
+        v1.y = y;
+        v2.x = x;
+        v2.y = y;
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
@@ -755,23 +762,24 @@ unsigned char *resource_metadata_pointer(int index, int key)
     return (unsigned char *)entries + (value >> 8);
 }
 
-typedef struct Eng3Layer {            /* 16-byte track layer header; the shorts are self-relative offsets */
-    unsigned char link;
-    unsigned char width;
+typedef struct Eng3Layer {            /* 16-byte track layer header; the signed shorts are self-relative offsets */
+    unsigned char MapLink;
+    unsigned char XposLink;  /* 2285f..22892: cell index within the linked layer. */
     unsigned char extent;
     unsigned char depth;
     unsigned short rotation;
     short entries;
     short neighbours;
     short shape;
-    unsigned char unknown_0c[4];
+    unsigned short placement_count;
+    short placements;  /* 1c074 count, 1c0b8 signed displacement from this word. */
 } Eng3Layer;
 
 extern Eng3Layer *g_eng3_layers_40674;
 extern unsigned long *g_eng3_lanes_40684[];
 extern short g_eng3_lane_rows_40704[];
 extern short g_eng3_lane_columns_40744[];
-extern unsigned short *g_eng3_cell_flags_4067c;
+extern unsigned short (*g_eng3_cell_flags_4067c)[2];  /* special, light (1b564, 23ba3) */
 extern int *g_eng3_shades_40678;
 extern int g_eng3_ambient_40634;
 extern long g_eng3_colour_40630;
@@ -796,7 +804,7 @@ unsigned long eng3_23b00(TitleObj *p)
     short lo, hi;
     int t0, t1;
     int base;
-    unsigned int n;
+    int n;
 
     k = 0;
     flags = p->flags_054;
@@ -814,18 +822,19 @@ unsigned long eng3_23b00(TitleObj *p)
             e = &g_eng3_lanes_40684[lane][(g_eng3_lane_rows_40704[lane] - col - 1) * g_eng3_lane_columns_40744[lane] + row];
             k = (*e >> 11) & 0x1fff;
         }
-        w = g_eng3_cell_flags_4067c[k * 2 + 1];
-        if (w & 8) {
-            v = w >> 4;
+        v = g_eng3_cell_flags_4067c[k][1];
+        w = v;
+        if (v & 8) {
+            v >>= 4;
         } else {
-            v = g_eng3_shades_40678[w >> 4];
+            v = g_eng3_shades_40678[v >> 4];
             if (mode == 0x600) {
                 fz = z & 0x7f;
                 fx = x & 0x7f;
                 lo = (unsigned char)(v >> 8);
                 hi = (unsigned char)(v >> 24);
                 t0 = ((((v & 0xff) - lo) * fz) >> 7) + lo;
-                t1 = (((((v >> 16) & 0xff) - hi) * fz) >> 7) + hi;
+                t1 = ((((unsigned char)(v >> 16) - hi) * fz) >> 7) + hi;
                 v = (((t1 - t0) * fx) >> 7) + t0;
             }
         }
@@ -842,7 +851,7 @@ unsigned long eng3_23b00(TitleObj *p)
     }
     n = p->w_04a;
     if (n != 0x80) {
-        c = (((unsigned char)(((c >> 16) & 0xff) * n >> 7) << 8 | (unsigned char)(((c >> 8) & 0xff) * n >> 7)) << 8) |
+        c = (((unsigned char)((unsigned char)(c >> 16) * n >> 7) << 8 | (unsigned char)((unsigned char)(c >> 8) * n >> 7)) << 8) |
             (unsigned char)((c & 0xff) * n >> 7);
     }
     if (flags & 4) {
@@ -961,33 +970,34 @@ void title_18b20(TitleObj *o)
 
 int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
 {
-    TitleVertex *v1;
     short more;
-    TitleVertex *v0;
     int lvl;
+    TitleVertex *v0;
+    TitleVertex *v1;
+    TitleVertex *v2;
+    TitleVertex *v3;
     int dbl;
+    unsigned int u0;
+    unsigned int u1;
     unsigned int u2;
+    unsigned int *t;
     unsigned long xy1;
     unsigned short m;
     unsigned short h;
     unsigned short n;
-    TitleVertex *v3;
     int k;
     unsigned int w;
     TitlePrim **ot;
-    TitleVertex *v2;
     unsigned long col;
     int x;
     int clip;
     TitlePrim *prim;
     unsigned long xy3;
     int z;
-    TitlePair8 *rec;
+    size_t rec;
     unsigned char *uvt;
     unsigned int uv;
     char *vtx;
-    unsigned char *b;
-    unsigned int *t;
     TitleVertex *d;
     unsigned short i;
     int cnt;
@@ -1000,7 +1010,7 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
     } else if (lvl > 0x1d) {
         lvl = 0x1d;
     }
-    rec = (TitlePair8 *)(g_eng3_40650 + *(short *)q);
+    rec = (size_t)(g_eng3_map_40650.table_50 + *(short *)q);
     q += 2;
     k = *q;
     q += 2;
@@ -1027,10 +1037,11 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
         ((TitleHandler)g_eng3_handlers_39528[h])(o, q, cnt);
         n = ((short *)rec)[0];
         more = ((short *)rec)[1];
-        rec = (TitlePair8 *)((char *)rec - 4);
+        /* Four-byte header, eight-byte pairs. Keep the preincrement bias in bytes. */
+        rec -= 4;
         do {
-            rec++;
-            w = rec->a_00;
+            rec += sizeof(TitlePair8);
+            w = ((TitlePair8 *)rec)->a_00;
             v0 = (TitleVertex *)(vtx + (w & 0x3f) * 8);
             w >>= 3;
             v1 = (TitleVertex *)(vtx + (w & 0x1f8));
@@ -1073,11 +1084,10 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
             }
         emit:
             prim->xy_020 = v2->xy;
-            z = v0->z;
             if (dbl) {
-                z = (z + v3->z + v1->z + v2->z) >> 4;
+                z = (v0->z + v1->z + v2->z + v3->z) >> 4;
             } else {
-                z = (z + v2->z) >> 3;
+                z = (v0->z + v2->z) >> 3;
             }
             if ((unsigned int)z > 0x7fe) {
                 z = 0x7fe;
@@ -1085,7 +1095,7 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
             prim->next_000 = ot[-z];
             ot[-z] = prim;
             prim->tex_004 = c;
-            uv = rec->b_04;
+            uv = ((TitlePair8 *)rec)->b_04;
             if (uv & 0xff000000) {
                 uv = (unsigned short)uv;
                 uv |= 0xff00;
@@ -1095,10 +1105,12 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
                 prim->uv_024.words.uv = (unsigned short)uv;
             } else {
                 t = (unsigned int *)(uvt + uv);
+                u0 = t[0];
+                u1 = t[1];
                 u2 = t[2];
+                prim->uv_00c.packed = col | u0;
                 prim->uv_01c.words.uv = (unsigned short)u2;
-                prim->uv_00c.packed = col | t[0];
-                prim->uv_014.packed = t[1];
+                prim->uv_014.packed = u1;
                 prim->uv_024.words.uv = (unsigned short)(u2 >> 16);
             }
             prim++;
@@ -1108,17 +1120,17 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
         if (more == 0) {
             break;
         }
-        b = (unsigned char *)(rec + 1);
+        rec += sizeof(TitlePair8);
         q += cnt * 4 + 2;
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
-                d = (TitleVertex *)(vtx + (*b & 0x3f) * 8);
-                g_2bb20->a_00 = d->xy;
-                g_2bb20->b_04 = d->z;
-                g_2bb20++;
-                b++;
+            d = (TitleVertex *)(vtx + (*(unsigned char *)rec & 0x3f) * 8);
+            g_2bb20->a_00 = d->xy;
+            g_2bb20->b_04 = d->z;
+            g_2bb20++;
+            rec++;
         }
-        rec = (TitlePair8 *)(((int)b + 3) & ~3);
+        rec = (rec + 3) & ~(size_t)3;
     } while ((char)more != 0);
     g_eng3_prim_43164 = (TitleTile *)prim;
     return 1;
@@ -1458,7 +1470,7 @@ typedef struct Eng3Cell {             /* 16-byte track cell (g_eng3_cells_40540[
     short angle_0a;
     unsigned short unknown_0c;
     unsigned char curve;
-    unsigned char pivot;
+    unsigned char start;  /* 228ac: first cell of this span. */
 } Eng3Cell;
 typedef struct Eng3View {             /* camera transform at 0x405a0 */
     long x, y, z;
@@ -1544,6 +1556,9 @@ int eng3_24bb0(TitleObj *o)
     int x, y;
     int k;
     int r;
+    int s2, c2;
+    int half;
+    int dist;
 
     v = (short *)g_engine_interface.data_010;
     col = (short)(o->pos_000.x >> 16) >> 7;
@@ -1553,19 +1568,17 @@ int eng3_24bb0(TitleObj *o)
     cell = g_eng3_cells_40540[o->w_038] + col;
     o->w_02c = 0;
     yaw = g_eng3_view_405a0.yaw;
-    pivot = cell->pivot;
+    pivot = cell->start;
     curve = cell->curve;
     if (curve == 0) {
-        dx = cell->x - g_eng3_view_405a0.x;
+        dx = (cell->x - g_eng3_view_405a0.x) >> 6;
         r = -(cell->angle_08 + yaw);
-        dz = cell->z - g_eng3_view_405a0.z;
-        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
         c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
-        dz >>= 6;
-        dx >>= 6;
+        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        dz = (cell->z - g_eng3_view_405a0.z) >> 6;
         g_eng3_matrix_394f8.t[0] = ((dx * s - dz * c) >> 18) << 1;
         g_eng3_matrix_394f8.t[1] = 0;
-        g_eng3_matrix_394f8.t[2] = (((dz * s + dx * c) >> 18) + g_eng3_height_40640) * 2;
+        g_eng3_matrix_394f8.t[2] = (((dz * s + dx * c) >> 18) + g_eng3_height_40640) << 1;
         angles[0] = (short)g_eng3_view_405a0.pitch;
         angles[1] = (short)r;
         angles[2] = 0;
@@ -1577,13 +1590,13 @@ int eng3_24bb0(TitleObj *o)
         v[2] = (short)((o->pos_000.x >> 16) - (pivot << 7));
     } else {
         a = -(cell->angle_0a + yaw);
-        pc = g_eng3_cells_40540[o->w_038] + pivot;
-        dz = (pc->z - g_eng3_view_405a0.z) >> 6;
+        pc = &g_eng3_cells_40540[o->w_038][pivot];
         dx = (pc->x - g_eng3_view_405a0.x) >> 6;
-        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
-        c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
-        x = (dx * s - dz * c) >> 6;
-        y = (dz * s + dx * c) >> 6;
+        dz = (pc->z - g_eng3_view_405a0.z) >> 6;
+        s2 = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        c2 = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
+        y = (dz * s2 + dx * c2) >> 6;
+        x = (dx * s2 - dz * c2) >> 6;
         if (curve == 1) {
             x += ((short *)g_engine_interface.data_014)[a & 0xfff] * 0x518;
             k = a + 0x400;
@@ -1603,15 +1616,17 @@ int eng3_24bb0(TitleObj *o)
         title_0c7d0(&g_eng3_matrix_394d8);
         dispatch_engine_2c710(&g_eng3_matrix_394d8);
         if (curve == 1) {
-            k = 0x518 - (short)(o->z_008 >> 16);
-            a += ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2 - 0x400;
+            dist = 0x518 - (short)(o->z_008 >> 16);
+            half = ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2;
+            a += half - 0x400;
         } else {
-            k = (short)(o->z_008 >> 16) + 0x518;
-            a -= ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2 - 0x400;
+            dist = (short)(o->z_008 >> 16) + 0x518;
+            half = ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2;
+            a -= half - 0x400;
         }
         r = -(cell->angle_08 + yaw);
-        v[0] = (short)((((short *)g_engine_interface.data_014)[(a - 0x400) & 0xfff] * k) >> 12);
-        v[2] = (short)((((short *)g_engine_interface.data_014)[a & 0xfff] * k) >> 12);
+        v[0] = (short)((((short *)g_engine_interface.data_014)[(a - 0x400) & 0xfff] * dist) >> 12);
+        v[2] = (short)((((short *)g_engine_interface.data_014)[a & 0xfff] * dist) >> 12);
     }
     v[1] = (short)((o->pos_000.y >> 16) - g_eng3_view_405a0.y);
     title_0c760(v);

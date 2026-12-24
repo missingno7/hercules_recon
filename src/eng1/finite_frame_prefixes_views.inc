@@ -13,7 +13,6 @@
 #define eng1_frame_target_051570 ((unsigned char *)(g_eng1_finite_pair_051570 + 0))
 #define eng1_frame_target_0591a8 ((unsigned char *)(g_eng1_finite_pair_0591a8 + 0))
 #define eng1_frame_target_0591f0 ((unsigned char *)(g_eng1_finite_pair_0591f0 + 0))
-#define eng1_frame_target_059228 ((unsigned char *)(g_eng1_finite_pair_059228 + 0))
 #define eng1_frame_target_059288 ((unsigned char *)(g_eng1_finite_pair_059288 + 0))
 #define eng1_frame_target_0592a8 ((unsigned char *)(g_eng1_finite_pair_0592a8 + 0))
 #define eng1_frame_target_0592f8 ((unsigned char *)(g_eng1_finite_pair_0592f8 + 0))

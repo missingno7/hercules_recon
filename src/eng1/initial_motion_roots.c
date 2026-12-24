@@ -15,9 +15,6 @@ Eng1InitialMotion2 g_eng1_initial_motion_0527d0[9] = {
 /* Native291d0/stride6; measured producer indices [0, 1, 2, 3, 4, 5, 6]. */
 /* Native291d0/stride6; measured producer indices [14]. */
 /* Native291d0/stride6; measured producer indices [0]. */
-Eng1InitialMotion3 g_eng1_initial_motion_066230[1] = {
-    { 0, 0, 8 },
-};
 
 /* RVA5c3a0: six signed Step2 pairs before the distinct5c3b8 lookup root.
  * Initializer2cc50 seeds index1; wider runtime indices remain unproved. */

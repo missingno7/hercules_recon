@@ -51,7 +51,7 @@ extern void remove_actor(Actor *);
 extern void play_sound(int,int);
 extern void finish_actor(Actor *);
 extern void attach_actor(Actor *,int);
-extern int query_collision(void *,Actor *);
+extern int eng1_200e0(void *,Actor *);
 extern long eng1_native_code_target_00266a0(Actor *,int,int);
 extern void LinkedSoundFxAt_75e3(unsigned short,Actor *,Actor *);
 
@@ -133,7 +133,7 @@ void tick_spinning_particle(Actor *p)
     p->angle_x=(p->angle_x+p->spin_x.step)&4095;
     p->angle_y=(p->angle_y+p->spin_y.step)&4095;
     p->angle_z=(p->angle_z+p->spin_z.step)&4095;
-    collision=query_collision(g_collision_context+0x88,p);
+    collision=eng1_200e0(g_collision_context+0x88,p);
     if(p->y>=0x2d80000 || collision) {
         if(collision) eng1_native_code_target_00266a0(p,0,0);
         n=0;

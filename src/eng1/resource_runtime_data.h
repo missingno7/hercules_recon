@@ -69,7 +69,7 @@ extern ResourceKindInfo g_kind_info[1];
 extern ActorResource *g_active_resource_record;
 extern int g_loading_resource;
 extern unsigned long g_reported_total_bytes;
-extern unsigned long g_resource_start_tick;
+extern unsigned long g_6ee70;
 extern const char g_resource_suffix[];
 extern const char g_provider_bad_id_format[];
 
@@ -118,8 +118,6 @@ extern unsigned char *g_allocated_row_slots_71e40[32];
 
 /* Source-level names for independently observed references to shared cells. */
 #define g_special_kind g_active_category_70cfe
-#define g_frame_byte_70d01 g_active_row_70d01
-#define g_frame_word_70d12 g_selected_width_70d12
 
 /* All names below denote subobjects of the single 70d5c allocation. */
 #define g_root_group_rows_70d5c (g_resource_rebind_state_70d5c.fields.root_group_rows)

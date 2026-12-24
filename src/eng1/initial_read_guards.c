@@ -27,7 +27,7 @@ static const Eng1InitialReadLimit limits[] = {
     { g_eng1_initial_motion_05c3a0, 0x5c3a0UL, 24UL },
     { g_eng1_initial_motion_05fa20, 0x5fa20UL, 42UL },
     { g_eng1_initial_motion_060148, 0x60148UL, 90UL },
-    { g_eng1_initial_motion_066230, 0x66230UL, 6UL },
+    { &g_spawn_records_661a0[12], 0x66230UL, 6UL },
     { eng1_resource_byte_list_04fec0, 0x4fec0UL, 557UL },
     { eng1_resource_byte_list_050d88, 0x50d88UL, 167UL },
     { &g_eng1_unreadable_initialized_identity_065750, 0x65750UL,

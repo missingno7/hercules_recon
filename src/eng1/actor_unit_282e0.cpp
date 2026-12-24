@@ -6,9 +6,10 @@
  * neighbours (command table, frame motion/state, chain/scene links, detach
  * helpers, planar_bounds_overlap); point_in_planar_bounds (0x2a520) is left to
  * its own recorded unit. Compiled as C++ (change_kind SIB order) with
- * <string.h>, <windows.h> and <malloc.h> as TU-context (declaration-count)
+ * <limits.h>, <string.h>, <windows.h> and <malloc.h> as TU-context (declaration-count)
  * hypotheses only. */
 
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
@@ -133,7 +134,7 @@ extern long g_actor_worklist_714c0[];
 extern long g_actor_worklist_716c0[];
 /* Native DWORD count/list 0x716c0 is pipeline +0x280. */
 extern long g_actor_worklist_71b20[];
-extern Actor *g_support_actor_6fed8;
+extern Actor *g_scene_anchor;
 extern Actor *g_eng1_spatial_match_actor_6fedc;
 
 extern int remove_actor(Actor *p);
@@ -155,7 +156,6 @@ extern int release_actor(Actor *p);
 extern void remove_fx_links(Actor *p);
 extern void *title_0c450(void **slot, unsigned long bytes, unsigned long flags);
 extern unsigned short *g_command_slot_storage_71320[20];
-extern Actor *g_scene_anchor;
 void reset_frame_state(Actor *p);
 void advance_frame(Actor *p);
 void select_frame(Actor *p, int index);
@@ -941,13 +941,15 @@ unsigned long eng1_296e0(Actor *p)
     unsigned long below = 0x7fff;
     Actor *above_actor = 0;
     Actor *q;
+    /* Measured VC5 declaration steering: this placement preserves the
+     * native Z operands and orders the unsigned Y-offset addition. */
+    Bounds3D b;
     long d;
     long lo;
     int i;
-    Bounds3D b;
 
     z = p->z;
-    g_support_actor_6fed8 = 0;
+    g_scene_anchor = 0;
     for (i = 0; i < g_actor_worklist_714c0[0]; ) {
         q = (Actor *)g_actor_worklist_714c0[++i];
         if (q == p)
@@ -966,7 +968,7 @@ unsigned long eng1_296e0(Actor *p)
             } else {
                 if ((unsigned short)(d >> 16) < (unsigned short)below) {
                     below = d >> 16;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         } else {
@@ -976,7 +978,8 @@ unsigned long eng1_296e0(Actor *p)
                 continue;
             if ((lo = q->x + (b.min_x << 16)) > x || (b.max_x << 16) + lo < x)
                 continue;
-            d = (b.min_y << 16) + q->y - y;
+            /* 0x297f6: scale the signed WORD with defined low-32 arithmetic. */
+            d = b.min_y * 0x10000UL + q->y - y;
             if (d < 0) {
                 d = ~d + 1;
                 if ((unsigned short)(d >> 16) < (unsigned short)above) {
@@ -986,13 +989,13 @@ unsigned long eng1_296e0(Actor *p)
             } else {
                 if ((unsigned short)(d >> 16) < (unsigned short)below) {
                     below = d >> 16;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         }
     }
     if ((unsigned short)above < (unsigned short)below)
-        g_support_actor_6fed8 = above_actor;
+        g_scene_anchor = above_actor;
     return ((unsigned long)(unsigned short)above << 16) | (unsigned short)below;
 }
 
@@ -1001,12 +1004,14 @@ unsigned long eng1_29870(Actor *p)
     long x, y, z;
     unsigned short above;
     Actor *q;
+    /* Measured VC5 declaration steering: this placement preserves the
+     * native Z operands and orders the unsigned Y-offset addition. */
+    Bounds3D b;
     long d;
     long lo;
     int i;
-    Bounds3D b;
 
-    g_support_actor_6fed8 = 0;
+    g_scene_anchor = 0;
     x = p->x;
     y = p->y;
     z = p->z;
@@ -1024,7 +1029,7 @@ unsigned long eng1_29870(Actor *p)
                 d = ~d + 1 >> 16;
                 if ((unsigned short)d < above) {
                     above = (unsigned short)d;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         } else {
@@ -1034,12 +1039,13 @@ unsigned long eng1_29870(Actor *p)
                 continue;
             if ((lo = q->x + (b.min_x << 16)) > x || (b.max_x << 16) + lo < x)
                 continue;
-            d = (b.min_y << 16) + q->y - y;
+            /* 0x29975: scale the signed WORD with defined low-32 arithmetic. */
+            d = b.min_y * 0x10000UL + q->y - y;
             if (d < 0) {
                 d = ~(d >> 16) + 1;
                 if ((unsigned short)d < above) {
                     above = (unsigned short)d;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         }
@@ -1060,7 +1066,7 @@ unsigned long eng1_299d0(Actor *p)
     Bounds3D b;
 
     z = p->z;
-    g_support_actor_6fed8 = 0;
+    g_scene_anchor = 0;
     for (i = 0; i < g_actor_worklist_714c0[0]; ) {
         q = (Actor *)g_actor_worklist_714c0[++i];
         if (q == p || (q->flags & 0x80000000))
@@ -1079,7 +1085,7 @@ unsigned long eng1_299d0(Actor *p)
             } else {
                 if ((unsigned short)(d >> 16) < (unsigned short)below) {
                     below = d >> 16;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         } else {
@@ -1089,7 +1095,9 @@ unsigned long eng1_299d0(Actor *p)
                 continue;
             if ((lo = q->x + (b.min_x << 16)) > x || (b.max_x << 16) + lo < x)
                 continue;
-            d = (b.min_y << 16) + q->y - y;
+            /* Native 0x29af1: signed WORD scaled to a low-32 fixed-point
+             * offset. Unsigned multiplication also defines negative inputs. */
+            d = b.min_y * 0x10000UL + q->y - y;
             if (d < 0) {
                 d = ~d + 1;
                 if ((unsigned short)(d >> 16) < (unsigned short)above) {
@@ -1099,13 +1107,13 @@ unsigned long eng1_299d0(Actor *p)
             } else {
                 if ((unsigned short)(d >> 16) < (unsigned short)below) {
                     below = d >> 16;
-                    g_support_actor_6fed8 = q;
+                    g_scene_anchor = q;
                 }
             }
         }
     }
     if ((unsigned short)above < (unsigned short)below)
-        g_support_actor_6fed8 = above_actor;
+        g_scene_anchor = above_actor;
     return ((unsigned long)(unsigned short)above << 16) | (unsigned short)below;
 }
 

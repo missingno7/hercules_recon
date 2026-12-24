@@ -59,8 +59,11 @@ unsigned short title_03da0(unsigned char *q, int n, int m);
 void title_17f50(unsigned char *stream, TitleObject *p, unsigned char count);
 int title_184c0(TitleObject *p, unsigned char *box, int pass);
 
-typedef struct TitleTabEntry { unsigned short a_00; unsigned short b_02; } TitleTabEntry;
-TitleTabEntry g_2d2a0[32];
+/* OV10 SprtFRAME. ENG1 3dc6/3e16/3e30, ENG3 8e96/8ee6/8f00,
+   TITLE 2eb6/2f06/2f20. The palette table instead stores a count and key. */
+struct SprtFRAME { unsigned short Count; unsigned short Index; };
+struct TitleTabEntry { unsigned short a_00; unsigned short b_02; };
+struct TitleTabEntry g_2d2a0[32];
 unsigned char g_2df50;
 int g_2df44;
 extern TitleRect g_22100;
@@ -71,7 +74,7 @@ unsigned char title_04710(char *p, int b, int c, int d);
 unsigned char title_046b0(unsigned short key, unsigned int f);
 void title_047d0(int a, int v, int b);
 void title_042d0(TitleObject *p);
-TitleTabEntry *title_047a0(TitleObject *c);
+struct TitleTabEntry *title_047a0(TitleObject *c);
 /* Shared renderer counter; engine startup and sprite_cells_09da0 use it too. */
 int g_29d94;
 int g_2d32c;
@@ -79,7 +82,7 @@ unsigned short g_2df60[0x20];
 void title_0c890(void *p, int n);
 
 extern TitleRect g_220f0[2];
-static int g_29d90;
+int g_29d90;
 extern unsigned short g_2bf58;
 extern unsigned short g_2bf60;
 extern unsigned short g_2bf6e;
@@ -225,7 +228,7 @@ void title_02dc0(TitleObject *p)
     long frame;
     unsigned char *s;
     unsigned short n;
-    TitleTabEntry *use;
+    struct SprtFRAME *use;
     unsigned long *src;
     unsigned int pal;
     unsigned int slot;
@@ -266,20 +269,20 @@ void title_02dc0(TitleObject *p)
     s += 4;
     stream = s;
     if (p->unknown_046 == 0xffff) {
-        use = &((TitleTabEntry *)g_26110[p->unknown_022].table_0c)[(short)p->unknown_034];
-        if (use->a_00 == 0) {
+        use = &((struct SprtFRAME *)g_26110[p->unknown_022].table_0c)[(short)p->unknown_034];
+        if (use->Count == 0) {
             src = (unsigned long *)(base + 4) + *(unsigned short *)base;
             ((unsigned long *)g_engine_interface.data_010)[0] = src[0];
             ((unsigned long *)g_engine_interface.data_010)[1] = src[1];
             cell = title_03da0(s += 2, count, frame);
             if (cell == 0xffff)
                 return;
-            use->b_02 = cell;
+            use->Index = cell;
             if (frame & 0x40)
-                use->a_00 = 0x40;
+                use->Count = 0x40;
         }
-        p->unknown_046 = use->b_02;
-        use->a_00++;
+        p->unknown_046 = use->Index;
+        use->Count++;
     }
     if (p->unknown_01c != 0xff)
         pal = p->unknown_01c;
@@ -1065,7 +1068,7 @@ void title_042d0(TitleObject *p)
     int last;
     int state;
     unsigned int off;
-    TitleTabEntry *t;
+    struct SprtFRAME *t;
 
     if (p->unknown_044 == 0xffff)
         return;
@@ -1073,10 +1076,10 @@ void title_042d0(TitleObject *p)
     k = p->unknown_046;
     if (k != 0xffff) {
         last = 0;
-        t = (TitleTabEntry *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_040;
-            if (--t->a_00 == 0)
+            if (--t->Count == 0)
                 last = 1;
         }
         if (state == 0)
@@ -1093,10 +1096,10 @@ void title_042d0(TitleObject *p)
     k = p->unknown_048;
     if (k != 0xffff) {
         last = 0;
-        t = (TitleTabEntry *)g_26110[p->unknown_044].table_0c;
+        t = (struct SprtFRAME *)g_26110[p->unknown_044].table_0c;
         if (t) {
             t += (short)p->unknown_042;
-            if (--t->a_00 == 0)
+            if (--t->Count == 0)
                 last = 1;
         }
         if (state == 0)
@@ -1230,7 +1233,7 @@ void title_04660(void)
 unsigned char title_046b0(unsigned short key, unsigned int f)
 {
     unsigned int flag = ((f & 0x80) | 2) >> 1;
-    TitleTabEntry *p;
+    struct TitleTabEntry *p;
     int i;
     for (p = g_2d2a0, i = 0; i < 0x20; p++, i++) {
         if (p->b_02 == key) {
@@ -1261,7 +1264,7 @@ unsigned char title_04710(char *p, int b, int c, int d)
 /* f_4760 */
 void title_04760(void)
 {
-    TitleTabEntry *p = g_2d2a0;
+    struct TitleTabEntry *p = g_2d2a0;
     int i = 0x20;
     do {
         p->b_02 = 0xffff;
@@ -1272,9 +1275,9 @@ void title_04760(void)
 }
 
 /* f_47a0 (integrator) */
-TitleTabEntry *title_047a0(TitleObject *c)
+struct TitleTabEntry *title_047a0(TitleObject *c)
 {
-    TitleTabEntry *entry;
+    struct TitleTabEntry *entry;
     if (c->unknown_01e != 0xff) {
         entry = &g_2d2a0[c->unknown_01e];
         entry->a_00--;

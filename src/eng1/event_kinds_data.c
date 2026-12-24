@@ -1,6 +1,8 @@
-/* ENG1 0x51ac0: native 0x30290 masks actor kind by 15 and uses eight-byte row stride with event WORD index; row 1 is also read by the small-integer producer.
- * Minimum native-backed typed storage; no historical TU/capacity claim. */
-unsigned short g_51ac0[16][4] = {
+/* 30290 reads the first 16 eight-byte event rows. The flag program at
+ * 51b20 and the 14 motion pairs at 51b28 overlap these WORDs and extend to
+ * 51b60. This observed 160-byte allocation owns all three mutable views. */
+#include "event_motion_51ac0.h"
+unsigned short g_51ac0[20][4] = {
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
     { 0, 0, 0, 0 },
@@ -17,4 +19,8 @@ unsigned short g_51ac0[16][4] = {
     { 1, 0, 2, 0 },
     { 3, 0, 4, 0 },
     { 5, 0, 6, 0 },
+    { 7, 0, 8, 0 },
+    { 9, 0, 10, 0 },
+    { 11, 0, 12, 0 },
+    { 13, 0, 14, 0 },
 };

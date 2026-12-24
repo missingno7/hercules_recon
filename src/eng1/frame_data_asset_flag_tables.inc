@@ -50,13 +50,10 @@ extern unsigned char eng1_frame_target_0514f0[];
 extern unsigned char eng1_frame_target_051520[];
 extern unsigned char eng1_frame_target_051590[];
 extern unsigned char eng1_frame_target_0515e8[];
-extern unsigned char eng1_frame_target_051b20[];
-extern unsigned char eng1_frame_target_051b28[];
 extern unsigned char eng1_frame_target_051f00[];
 extern unsigned char eng1_frame_target_051f20[];
 extern unsigned char eng1_frame_target_051fd8[];
 extern unsigned char eng1_frame_target_052628[];
-extern unsigned char eng1_frame_target_052778[];
 extern unsigned char eng1_frame_target_0527d0[];
 extern unsigned char eng1_frame_target_052a90[];
 extern unsigned char eng1_frame_target_052ac8[];
@@ -158,7 +155,6 @@ extern unsigned char eng1_frame_target_066060[];
 extern unsigned char eng1_frame_target_0660b8[];
 extern unsigned char eng1_frame_target_066100[];
 extern unsigned char eng1_frame_target_066148[];
-extern unsigned char eng1_frame_target_066230[];
 extern unsigned char eng1_frame_target_0664f0[];
 extern unsigned char eng1_frame_target_066510[];
 extern unsigned char eng1_frame_target_066530[];
@@ -255,11 +251,11 @@ Eng1ConfigAction16 g_eng1_config_assets_067118[79] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x067348 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x067358 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x067368 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x067378 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x067388 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x067378 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x067388 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x067398 */
     { 0, 0, 0, { 0x27U, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x0673a8 */
-    { 0, &eng1_frame_target_065b28[0], &eng1_frame_target_066230[0], { 0x1fU, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x0673b8 */
+    { 0, &eng1_frame_target_065b28[0], ((unsigned char *)&g_spawn_records_661a0[12]), { 0x1fU, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x0673b8 */
     { 0, &eng1_frame_target_0664f0[0], &eng1_frame_target_066568[0], { 0x20U, 0x00U, 0x00U, 0x00U } }, /* record 43, RVA 0x0673c8 */
     { 0, &eng1_frame_target_066510[0], &eng1_frame_target_066638[0], { 0x20U, 0x00U, 0x00U, 0x00U } }, /* record 44, RVA 0x0673d8 */
     { 0, &eng1_frame_target_066530[0], &eng1_frame_target_0666c0[0], { 0x20U, 0x00U, 0x00U, 0x00U } }, /* record 45, RVA 0x0673e8 */
@@ -338,8 +334,8 @@ Eng1ConfigAction16 g_eng1_config_assets_04dcf8[87] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x04df28 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x04df38 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x04df48 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x04df58 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x04df68 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x04df58 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x04df68 */
     { 0, &eng1_frame_target_04f690[0], 0, { 0x2aU, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x04df78 */
     { 0, &eng1_frame_target_04faf0[0], 0, { 0x2bU, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x04df88 */
     { 0, &eng1_frame_target_050278[0], 0, { 0x2cU, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x04df98 */
@@ -429,40 +425,40 @@ Eng1ConfigAction16 g_eng1_config_assets_0602c8[75] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x0604f8 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x060508 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x060518 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x060528 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x060538 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x060528 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x060538 */
     { 0, &eng1_frame_target_05e990[0], 0, { 0x19U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x060548 */
-    { 0, &eng1_frame_target_05e378[0], &eng1_frame_target_051b28[0], { 0x1aU, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x060558 */
-    { 0, &eng1_frame_target_05e578[0], &eng1_frame_target_051b28[0], { 0x14U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x060568 */
-    { 0, &eng1_frame_target_05eef8[0], &eng1_frame_target_051b28[0], { 0x16U, 0x00U, 0x00U, 0x00U } }, /* record 43, RVA 0x060578 */
-    { 0, &eng1_frame_target_05eb78[0], &eng1_frame_target_051b28[0], { 0x15U, 0x00U, 0x00U, 0x00U } }, /* record 44, RVA 0x060588 */
+    { 0, &eng1_frame_target_05e378[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1aU, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x060558 */
+    { 0, &eng1_frame_target_05e578[0], ((unsigned char *)&g_51ac0[13][0]), { 0x14U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x060568 */
+    { 0, &eng1_frame_target_05eef8[0], ((unsigned char *)&g_51ac0[13][0]), { 0x16U, 0x00U, 0x00U, 0x00U } }, /* record 43, RVA 0x060578 */
+    { 0, &eng1_frame_target_05eb78[0], ((unsigned char *)&g_51ac0[13][0]), { 0x15U, 0x00U, 0x00U, 0x00U } }, /* record 44, RVA 0x060588 */
     { 0, &eng1_frame_target_05e870[0], 0, { 0x1dU, 0x00U, 0x00U, 0x00U } }, /* record 45, RVA 0x060598 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 46, RVA 0x0605a8 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 47, RVA 0x0605b8 */
     { 0, &eng1_frame_target_05f4c0[0], 0, { 0x24U, 0x00U, 0x00U, 0x00U } }, /* record 48, RVA 0x0605c8 */
     { 0, &eng1_frame_target_05f4f8[0], 0, { 0x24U, 0x00U, 0x00U, 0x00U } }, /* record 49, RVA 0x0605d8 */
     { 0, &eng1_frame_target_05f530[0], 0, { 0x24U, 0x00U, 0x00U, 0x00U } }, /* record 50, RVA 0x0605e8 */
-    { 0, &eng1_frame_target_05f690[0], &eng1_frame_target_051b28[0], { 0x18U, 0x00U, 0x00U, 0x00U } }, /* record 51, RVA 0x0605f8 */
+    { 0, &eng1_frame_target_05f690[0], ((unsigned char *)&g_51ac0[13][0]), { 0x18U, 0x00U, 0x00U, 0x00U } }, /* record 51, RVA 0x0605f8 */
     { 0, &eng1_frame_target_05f9b0[0], &eng1_frame_target_05fa20[0], { 0x1cU, 0x00U, 0x00U, 0x00U } }, /* record 52, RVA 0x060608 */
     { &eng1_frame_target_05ebf0[0], 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 53, RVA 0x060618 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 54, RVA 0x060628 */
     { 0, &eng1_frame_target_05a3c0[0], 0, { 0x28U, 0x00U, 0x00U, 0x00U } }, /* record 55, RVA 0x060638 */
     { 0, &eng1_frame_target_052628[0], &eng1_frame_target_0527d0[0], { 0x29U, 0x00U, 0x00U, 0x00U } }, /* record 56, RVA 0x060648 */
-    { 0, &eng1_frame_target_052ac8[0], &eng1_frame_target_051b28[0], { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 57, RVA 0x060658 */
-    { 0, &eng1_frame_target_052a90[0], &eng1_frame_target_051b28[0], { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 58, RVA 0x060668 */
-    { 0, &eng1_frame_target_052b00[0], &eng1_frame_target_051b28[0], { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 59, RVA 0x060678 */
+    { 0, &eng1_frame_target_052ac8[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 57, RVA 0x060658 */
+    { 0, &eng1_frame_target_052a90[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 58, RVA 0x060668 */
+    { 0, &eng1_frame_target_052b00[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1eU, 0x00U, 0x00U, 0x00U } }, /* record 59, RVA 0x060678 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 60, RVA 0x060688 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 61, RVA 0x060698 */
-    { 0, &eng1_frame_target_05fed0[0], &eng1_frame_target_051b28[0], { 0x25U, 0x00U, 0x00U, 0x00U } }, /* record 62, RVA 0x0606a8 */
+    { 0, &eng1_frame_target_05fed0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x25U, 0x00U, 0x00U, 0x00U } }, /* record 62, RVA 0x0606a8 */
     { 0, &eng1_frame_target_060118[0], &eng1_frame_target_060148[0], { 0x1dU, 0x00U, 0x00U, 0x00U } }, /* record 63, RVA 0x0606b8 */
     { 0, &eng1_frame_target_060118[0], &eng1_frame_target_060148[0], { 0x1dU, 0x00U, 0x00U, 0x00U } }, /* record 64, RVA 0x0606c8 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 65, RVA 0x0606d8 */
     { 0, 0, 0, { 0x15U, 0x00U, 0x00U, 0x00U } }, /* record 66, RVA 0x0606e8 */
     { 0, 0, 0, { 0x28U, 0x00U, 0x00U, 0x00U } }, /* record 67, RVA 0x0606f8 */
-    { 0, &eng1_frame_target_05fb50[0], &eng1_frame_target_051b28[0], { 0x17U, 0x00U, 0x00U, 0x00U } }, /* record 68, RVA 0x060708 */
+    { 0, &eng1_frame_target_05fb50[0], ((unsigned char *)&g_51ac0[13][0]), { 0x17U, 0x00U, 0x00U, 0x00U } }, /* record 68, RVA 0x060708 */
     { &eng1_frame_target_05e5c8[0], 0, 0, { 0x14U, 0x00U, 0x00U, 0x00U } }, /* record 69, RVA 0x060718 */
     { &eng1_frame_target_060238[0], 0, &eng1_frame_target_0601c0[0], { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 70, RVA 0x060728 */
-    { 0, &eng1_frame_target_052778[0], 0, { 0x29U, 0x00U, 0x00U, 0x00U } }, /* record 71, RVA 0x060738 */
+    { 0, ((unsigned char *)g_eng1_row3_actor_frames_052778.frames), 0, { 0x29U, 0x00U, 0x00U, 0x00U } }, /* record 71, RVA 0x060738 */
     { &eng1_frame_target_0601a8[0], 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 72, RVA 0x060748 */
     { 0, 0, &eng1_frame_target_060278[0], { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 73, RVA 0x060758 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 74, RVA 0x060768 */
@@ -508,8 +504,8 @@ Eng1ConfigAction16 g_eng1_config_assets_057bb0[54] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x057de0 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x057df0 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x057e00 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x057e10 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x057e20 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x057e10 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x057e20 */
     { 0, 0, 0, { 0x27U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x057e30 */
     { 0, &eng1_frame_target_057450[0], &eng1_frame_target_0563f8[0], { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x057e40 */
     { 0, 0, &eng1_frame_target_056508[0], { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x057e50 */
@@ -566,8 +562,8 @@ Eng1ConfigAction16 g_eng1_config_assets_0593c0[54] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x0595f0 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x059600 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x059610 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x059620 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x059630 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x059620 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x059630 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x059640 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x059650 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x059660 */
@@ -624,8 +620,8 @@ Eng1ConfigAction16 g_eng1_config_assets_061840[116] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x061a70 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x061a80 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x061a90 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x061aa0 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x061ab0 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x061aa0 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x061ab0 */
     { 0, &eng1_frame_target_0636d0[0], 0, { 0x31U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x061ac0 */
     { 0, &eng1_frame_target_063a38[0], 0, { 0x32U, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x061ad0 */
     { 0, &eng1_frame_target_063e18[0], 0, { 0x33U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x061ae0 */
@@ -744,8 +740,8 @@ Eng1ConfigAction16 g_eng1_config_assets_06a6b8[43] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x06a8e8 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x06a8f8 */
     { 0, &eng1_frame_target_051f20[0], &eng1_frame_target_051f00[0], { 0x26U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x06a908 */
-    { 0, &eng1_frame_target_04d5e0[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x06a918 */
-    { 0, &eng1_frame_target_04d668[0], &eng1_frame_target_051b28[0], { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x06a928 */
+    { 0, &eng1_frame_target_04d5e0[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 38, RVA 0x06a918 */
+    { 0, &eng1_frame_target_04d668[0], ((unsigned char *)&g_51ac0[13][0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* record 39, RVA 0x06a928 */
     { 0, 0, 0, { 0x50U, 0x00U, 0x00U, 0x00U } }, /* record 40, RVA 0x06a938 */
     { 0, 0, 0, { 0x50U, 0x00U, 0x00U, 0x00U } }, /* record 41, RVA 0x06a948 */
     { 0, 0, 0, { 0x50U, 0x00U, 0x00U, 0x00U } }, /* record 42, RVA 0x06a958 */
@@ -1166,7 +1162,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_067de0[52] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x067ed8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x067ee0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x067ee8 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x067ef0 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x067ef0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x067ef8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x067f00 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x067f08 */
@@ -1222,7 +1218,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_04eb10[40] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x04ec08 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x04ec10 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x04ec18 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x04ec20 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x04ec20 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x04ec28 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x04ec30 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x04ec38 */
@@ -1266,7 +1262,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_060de0[47] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x060ed8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x060ee0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x060ee8 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x060ef0 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x060ef0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x060ef8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x060f00 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x060f08 */
@@ -1317,7 +1313,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_058428[51] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x058520 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x058528 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x058530 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x058538 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x058538 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x058540 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x058548 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x058550 */
@@ -1372,7 +1368,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_059c48[52] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x059d40 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x059d48 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x059d50 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x059d58 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x059d58 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x059d60 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x059d68 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x059d70 */
@@ -1428,7 +1424,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_062920[40] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x062a18 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x062a20 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x062a28 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x062a30 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x062a30 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x062a38 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x062a40 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x062a48 */
@@ -1472,7 +1468,7 @@ Eng1InitializerFlags8 g_eng1_initializer_flags_06adf0[46] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 31, RVA 0x06aee8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 32, RVA 0x06aef0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 33, RVA 0x06aef8 */
-    { &eng1_frame_target_051b20[0], { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x06af00 */
+    { ((unsigned char *)&g_51ac0[12][0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* record 34, RVA 0x06af00 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 35, RVA 0x06af08 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 36, RVA 0x06af10 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* record 37, RVA 0x06af18 */

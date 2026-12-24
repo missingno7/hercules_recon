@@ -11,7 +11,7 @@ extern u32 g_frame_global_73484;
 extern u8 g_frame_global_73498;
 extern u8 g_frame_config_5df08[];
 
-extern u32 g_frame_upload_pending_6ee7c;
+extern int g_29d94;
 extern u16 g_frame_upload_coordinates_734a0[];
 extern u8 *g_header_pointer_70d38;
 extern u8 g_root_count_70ed1;
@@ -120,14 +120,14 @@ void __cdecl dispatch_local_02cb0(void)
 }
 
 /* Duplicate retained for proof; canonical provider: src/eng1/sprite_unit_03cd0.c. */
-void __cdecl dispatch_local_050d0(void)
+void __cdecl title_041d0(void)
 {
     u32 pending;
     u8 *pixels;
     u16 *coordinate_cursor;
     u16 coordinate;
 
-    pending = g_frame_upload_pending_6ee7c;
+    pending = g_29d94;
     if (pending == 0)
         return;
 
@@ -148,8 +148,8 @@ void __cdecl dispatch_local_050d0(void)
         rectangle[2] = 0x10;
         rectangle_height = 0x20;
 
-        pending = g_frame_upload_pending_6ee7c - 1UL;
-        g_frame_upload_pending_6ee7c = pending;
+        pending = g_29d94 - 1UL;
+        g_29d94 = pending;
 
         while (pending != 0) {
             u16 next_coordinate;
@@ -170,15 +170,15 @@ void __cdecl dispatch_local_050d0(void)
             previous_x = next_x;
             previous_y = next_y;
             rectangle_height += 0x20;
-            pending = g_frame_upload_pending_6ee7c - 1UL;
-            g_frame_upload_pending_6ee7c = pending;
+            pending = g_29d94 - 1UL;
+            g_29d94 = pending;
         }
 
         rectangle[3] = (u16)rectangle_height;
         title_0c890(rectangle, pixels);
         pixels += rectangle_height * 32UL;
 
-        if (g_frame_upload_pending_6ee7c == 0)
+        if (g_29d94 == 0)
             return;
     }
 }

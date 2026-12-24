@@ -241,9 +241,6 @@ Eng1CommandPair g_eng1_finite_pair_0591f0[38] = {
 };
 
 /* RVA 0x59228: 4-byte command records through first native terminal. */
-Eng1CommandPair g_eng1_finite_pair_059228[1] = {
-    { 26, 2 },
-};
 
 /* RVA 0x59288: 4-byte command records through first native terminal. */
 Eng1CommandPair g_eng1_finite_pair_059288[1] = {
@@ -1098,7 +1095,7 @@ void *g_eng1_finite_frames_051590[5] = {
 void *g_eng1_finite_frames_059398[10] = {
     (void *)(g_eng1_finite_pair_0591a8 + 0), /* RVA 0x59398 */
     (void *)(g_eng1_finite_pair_0592a8 + 0), /* RVA 0x5939c */
-    (void *)(g_eng1_finite_pair_059228 + 0), /* RVA 0x593a0 */
+    (void *)(g_eng1_finite_pair_0591f0 + 14), /* RVA 0x593a0 */
     (void *)(g_eng1_finite_pair_0591f0 + 0), /* RVA 0x593a4 */
     (void *)(g_eng1_finite_pair_0592f8 + 0), /* RVA 0x593a8 */
     (void *)(g_eng1_finite_pair_059288 + 0), /* RVA 0x593ac */

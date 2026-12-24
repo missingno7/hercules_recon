@@ -54,7 +54,7 @@ extern void title_02dc0(void *);
 extern void eng3_08ca0(void *);
 extern void (__cdecl *g_220d0[])(void *);
 extern ActorResource *g_2d324;
-extern unsigned long g_29d98, g_29d9c;
+extern unsigned long g_29d98, g_6ee70;
 extern int g_22148;
 extern void dbg_printf(const char *, ...);
 extern unsigned long title_0c350(const char *, const char *);
@@ -399,7 +399,7 @@ void eng3_08b20(void)
     }
 }
 
-int eng3_08610(int resource_id, int async_mode)
+int title_04b70(int resource_id, int async_mode)
 {
     unsigned long size;
     unsigned long end;
@@ -441,7 +441,7 @@ int eng3_08610(int resource_id, int async_mode)
         g_29d98 = end;
         g_22148 = resource_id;
         g_eng3_records_39548[resource_id].unknown_012 = 1;
-        g_29d9c = g_engine_interface.context_004->tick_038;
+        g_6ee70 = g_engine_interface.context_004->tick_038;
         if (async_mode != 0) {
             g_engine_interface.context_004->load_complete = title_04e40;
             g_engine_interface.context_004->load_failed = title_04e60;

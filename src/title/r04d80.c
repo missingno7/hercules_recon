@@ -1,5 +1,8 @@
 /* TITLE region 0x4d80..0x5c60 (sound-effect unit and its neighbours), ascending RVA. */
-#include <string.h>
+/* Measured compiler steering (owner ruling 2026-12-24): one period SDK geometry
+ * context closes 0x4fe0 and preserves all equal rows, including 0x54f0. It is the
+ * smallest passing set in the measured families, not evidence of original includes. */
+#include <d3d.h>
 #include "title_engine.h"
 #include "title_slots.h"
 #include "title_screen.h"

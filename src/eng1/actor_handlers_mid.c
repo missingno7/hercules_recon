@@ -113,46 +113,37 @@ extern grid_u8 *g_header_pointer_70d40;
  */
 extern long g_grid_query_coefficients_5e0d0[][4];
 
-short __cdecl grid_query_20d30(long x, long y, long z, unsigned long step)
+short __cdecl grid_query_20d30(unsigned short x, unsigned short y, unsigned short z, unsigned long step)
 {
     long layer;
-    long z_low;
-    long x_low, y_low;
-    unsigned long column_x, column_y;
-    short width;
-    unsigned long record;
+    unsigned long column;
+    unsigned long row;
+    unsigned long tag;
     unsigned char *sample;
     unsigned long packed;
-    unsigned long ix, iy, iz;
+    unsigned long ix;
+    unsigned long iy;
+    unsigned long iz;
 
     if (g_active_row_70d01 == -1)
         return 0;
-    z_low = z & 0xffff;
-    layer = (z_low + 0x40) >> 7;
+    layer = (z + 0x40) >> 7;
     if (layer < 0)
         layer = 0;
     else if (layer > g_group_count_70ece - 1)
         layer = g_group_count_70ece - 1;
-    x_low = x;
-    x_low += (unsigned short)(g_rebuilt_row_offsets_70e0c[layer + 16] * -64);
-    x_low &= 0xffff;
-    column_x = (unsigned long)x_low >> 6;
-    if ((unsigned short)column_x >= g_rebuilt_row_offsets_70e0c[layer])
+    x += (unsigned short)(g_rebuilt_row_offsets_70e0c[layer + 16] * -64);
+    column = x >> 6;
+    if ((unsigned short)column >= g_rebuilt_row_offsets_70e0c[layer])
         return 0;
-    y_low = y;
-    y_low += 0x20;
-    y_low &= 0xffff;
-    column_y = (unsigned long)y_low >> 6;
-    width = g_element_width_70d14;
-    if ((unsigned short)column_y >= (unsigned short)width)
+    y += 0x20;
+    row = y >> 6;
+    if ((unsigned short)row >= (unsigned short)g_element_width_70d14)
         return 0;
-    column_x *= width;
-    column_x += column_y;
-    record = ((unsigned long *)g_rebuilt_row_pointers_70dcc[layer])[column_x];
-    record = (record >> 24) & 0x7f;
-    if (!record)
+    tag = (((unsigned long *)g_rebuilt_row_pointers_70dcc[layer])[column * g_element_width_70d14 + row] >> 24) & 0x7f;
+    if (!tag)
         return 0;
-    sample = g_header_pointer_70d40 + record * 4 - 4;
+    sample = g_header_pointer_70d40 + tag * 4 - 4;
     sample += *(long *)sample;
     packed = *(unsigned short *)sample;
     sample += 2;
@@ -162,18 +153,13 @@ short __cdecl grid_query_20d30(long x, long y, long z, unsigned long step)
         iy >>= 4;
         iz = packed >> 8;
         if (ix)
-            sample += (g_grid_query_coefficients_5e0d0[ix][0] * (x_low & 63)) >> 8;
+            sample += (g_grid_query_coefficients_5e0d0[ix][0] * (x & 63)) >> 8;
         if (iy)
-            sample += ((g_grid_query_coefficients_5e0d0[iy][0] * (y_low & 63)) >> 8)
+            sample += ((g_grid_query_coefficients_5e0d0[iy][0] * (y & 63)) >> 8)
                     * g_grid_query_coefficients_5e0d0[ix][3];
-        if (iz) {
-            long term;
-            term = g_grid_query_coefficients_5e0d0[iz][0] * (((z_low + 63) >> 1) & 63);
-            term >>= 8;
-            term *= g_grid_query_coefficients_5e0d0[ix][3];
-            term *= g_grid_query_coefficients_5e0d0[iy][3];
-            sample += term;
-        }
+        if (iz)
+            sample += ((g_grid_query_coefficients_5e0d0[iz][0] * (((z + 63) >> 1) & 63)) >> 8)
+                    * g_grid_query_coefficients_5e0d0[ix][3] * g_grid_query_coefficients_5e0d0[iy][3];
     }
     return *(signed char *)sample;
 }
@@ -373,14 +359,14 @@ static void require_cluster_group_index(long index, unsigned long owner_rva,
  * The callback at 0x59fb0 receives one actor pointer. */
 void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
 {
-    /* The read-policy declaration and read_field above take the two symbol
-     * slots that two inert locals held here (VC5 symbol bookkeeping keeps the
-     * accepted same-unit contributions; measured, lane guard1). */
     long scroll;
-    long group_index;
-    ClusterActor **group,**cursor;
-    ClusterActor *q,*a;
-    int i,j;
+    ClusterActor **group;
+    ClusterActor **cursor;
+    ClusterActor *a;
+    ClusterActor *q;
+    int i;
+    int j;
+
     LinkedSoundFx_6da0(0x1c7,0);
     scroll=g_camera_x_70ca0-g_camera_offset_70cc4;
     p->state=1;
@@ -398,26 +384,20 @@ void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
     a->z=p->z;
     a->sprite=5;
     g_cluster_left_6fdf0.state=0;
-    g_cluster_right_6fdfc.state=0;
     g_cluster_left_6fdf0.index=-1;
-    g_cluster_right_6fdfc.target=g_cluster_left_6fdf0.target;
-    g_cluster_right_6fdfc.index=-1;
-    i=g_configuration_word_713b4;
-    if(i>0) {
-    q=g_frame_owner_72860;
-    do {
+    g_cluster_right_6fdfc=g_cluster_left_6fdf0;
+    for(i=0;i<g_configuration_word_713b4;++i) {
+        q=g_frame_owner_72860+i;
         if(q->kind==0x2d) {
             for(j=0;j<2;++j) {
-                if(cursor[j*3]->x>=q->x-0x200000 && cursor[j*3]->x<=q->x+0x200000) {
-                    group_index=q->index;
-                    require_cluster_group_index(group_index,0x21f60UL,&g_cluster_groups_6fd00->phase);
-                    if(g_cluster_groups_6fd00[group_index].phase==6 && g_cluster_count_6fe20==1)
+                a=cursor[j*3];
+                if(a->x>=q->x-0x200000 && a->x<=q->x+0x200000) {
+                    require_cluster_group_index(q->index,0x21f60UL,&g_cluster_groups_6fd00->phase);
+                    if(g_cluster_groups_6fd00[q->index].phase==6 && g_cluster_count_6fe20==1)
                         g_eng1_setup_dword_72014=1;
                 }
             }
         }
-        ++q;
-    } while(--i);
     }
     eng1_22280(p);
 }
@@ -979,14 +959,11 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
     ClusterActor **group=g_cluster_actor_6fe3c->group;
     long x=g_frame_owner_72860->x;
     ClusterActor *a=group[index],*b,*q;
-    long tx;
-    long dx,dy;
     int i;
     switch(s->state) {
     case 2:
-        tx=s->target->x;
-        if(index<4) tx-=0x80000; else tx+=0x80000;
-        a->x+=signed_step(a->x,tx,2);
+        if(index<4) a->x+=signed_step(a->x,s->target->x-0x80000,2);
+        else a->x+=signed_step(a->x,s->target->x+0x80000,2);
         a->y+=signed_step(a->y,s->target->y,2);
         a->z+=signed_step(a->z,g_frame_owner_72860->z+0xa40000,2);
         b=group[index+1];
@@ -1008,9 +985,11 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
     case 1:
         a->y-=0x40000;
         if(!(g_cluster_tick_6fe30&1)) {
-            dy=eng1_21630(0x20);
-            dx=eng1_21630(0x20);
-            q=spawn_kind(a->x+dx,a->y+dy,a->z,0x202a);
+            {   /* 0x225d7 draws the y offset, then 0x225e7 the x offset. */
+                long dy=eng1_21630(0x20);
+                long dx=eng1_21630(0x20);
+                q=spawn_kind(a->x+dx,a->y+dy,a->z,0x202a);
+            }
             if(q) g_configuration_dword_7139c->slot[0x150/4](q);
         }
         if(a->y<0x2400000) {
@@ -1054,30 +1033,30 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
     case 0:
         a->z-=0x200000;
         for(i=0;i<g_configuration_word_713b4;++i) {
-            q=g_frame_owner_72860+i;
-            switch(q->kind) {
+            q=g_frame_owner_72860;
+            switch(q[i].kind) {
             case 0x32:
-                if(a->z<g_frame_owner_72860->z+0x80000 && a->x>=q->x-0xf0000 && a->x<=q->x+0xf0000) q->hits=0;
+                if(a->z<g_frame_owner_72860->z+0x80000 && a->x>=q[i].x-0xf0000 && a->x<=q[i].x+0xf0000) q[i].hits=0;
                 break;
             case 0x30:
-                if(a->z<g_frame_owner_72860->z+0x840000 && a->x>=q->x-0x2c0000 && a->x<=q->x+0x2c0000) {
-                    require_cluster_group_index(q->index,0x22440UL,&g_cluster_groups_6fd00->phase);
-                    if(!g_cluster_groups_6fd00[q->index].phase) {
-                        s->state=1; s->index=q->index;
-                        require_cluster_group_index(q->index,0x22440UL,&g_cluster_groups_6fd00->top);
-                        LinkedSoundFx_6da0(0x51c9,g_cluster_groups_6fd00[q->index].top);
+                if(a->z<g_frame_owner_72860->z+0x840000 && a->x>=q[i].x-0x2c0000 && a->x<=q[i].x+0x2c0000) {
+                    require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);
+                    if(!g_cluster_groups_6fd00[q[i].index].phase) {
+                        s->state=1; s->index=q[i].index;
+                        require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);
+                        LinkedSoundFx_6da0(0x51c9,g_cluster_groups_6fd00[q[i].index].top);
                     }
                 }
                 break;
             case 0x2d:
-                if(a->z<g_frame_owner_72860->z+0xa40000 && a->x>=q->x-0x200000 && a->x<=q->x+0x200000) {
-                    require_cluster_group_index(q->index,0x22440UL,&g_cluster_groups_6fd00->phase);
-                    if(g_cluster_groups_6fd00[q->index].phase==6) {
-                        s->state=2; s->index=q->index; s->target=q;
+                if(a->z<g_frame_owner_72860->z+0xa40000 && a->x>=q[i].x-0x200000 && a->x<=q[i].x+0x200000) {
+                    require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);
+                    if(g_cluster_groups_6fd00[q[i].index].phase==6) {
+                        s->state=2; s->index=q[i].index; s->target=q+i;
                         g_cluster_timer_6fe2c=0x1e;
-                        require_cluster_group_index(q->index,0x22440UL,&g_cluster_groups_6fd00->top);
-                        RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q->index].top);
-                        LinkedSoundFx_6da0(0x51ce,q);
+                        require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);
+                        RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q[i].index].top);
+                        LinkedSoundFx_6da0(0x51ce,q+i);
                         if(g_cluster_once_6fe14) {g_cluster_once_6fe14=0; title_0c4d0(0x26);}
                     }
                 }
@@ -1087,8 +1066,8 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
         }
         if(!s->state) {
             for(i=0;i<g_configuration_word_713b4;++i) {
-                q=g_frame_owner_72860+i;
-                if(q->kind==1 && g_frame_owner_72860->y>=0x2d00000 && a->z<g_frame_owner_72860->z+0x80000 && a->x>=q->x-0x100000 && a->x<=q->x+0x100000) {
+                q=g_frame_owner_72860;
+                if(q[i].kind==1 && g_frame_owner_72860->y>=0x2d00000 && a->z<g_frame_owner_72860->z+0x80000 && a->x>=q[i].x-0x100000 && a->x<=q[i].x+0x100000) {
                     RemoveFxIdLinks_7f8e(0x1c7,0);
                     /* Native 22a79..22a87 indexes the eight-record group
                      * table with the player's +0x32 WORD, which is the
@@ -1102,9 +1081,9 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                      * 0x6fcf0..0x70d5b. That proven domain maps to record
                      * 0 for the guard; any other value reports. See
                      * evidence/own7_player_cursor_2026_12_06.json. */
-                    require_cluster_group_index(q->index*((unsigned long)(q->index+1)>150UL),0x22440UL,
+                    require_cluster_group_index(q[i].index*((unsigned long)(q[i].index+1)>150UL),0x22440UL,
                         &g_cluster_groups_6fd00->top);
-                    RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q->index].top);
+                    RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q[i].index].top);
                     eng1_native_code_target_00266a0(p,3,0);
                     if(!random_limit(4)) LinkedSoundFx_6da0(0x1c5,0);
                     s->state=-1;

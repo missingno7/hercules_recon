@@ -1,8 +1,10 @@
+#include "../src/pc/archive_arrays.h"
+ArchiveArrayState g_archive_array_state_5177d0;
+#define g_archive_logical_positions (g_archive_array_state_5177d0.fields.logical_positions)
 #include "../src/pc/archive_positions.c"
 
 #include <stdio.h>
 
-int g_archive_logical_positions[1024];
 static int expected_positions[1024];
 static int checks;
 static int failures;

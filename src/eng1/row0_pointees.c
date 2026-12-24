@@ -68,8 +68,6 @@ extern void __cdecl eng1_41810(struct HighActor *);
 extern void __cdecl eng1_native_code_target_04ad20();
 extern unsigned char eng1_frame_target_04d5e0[];
 extern unsigned char eng1_frame_target_04d668[];
-extern unsigned char eng1_frame_target_051b20[];
-extern unsigned char eng1_frame_target_051b28[];
 extern unsigned char eng1_frame_target_051f00[];
 extern unsigned char eng1_frame_target_051f20[];
 extern unsigned char eng1_frame_target_051fd8[];
@@ -156,8 +154,8 @@ Eng1ConfigAction16 g_eng1_row0_config_action_5c408[40] = {
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 35; RVA 0x5c638 */
     { 0, 0, 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 36; RVA 0x5c648 */
     { 0, ((void *)&eng1_frame_target_051f20[0]), ((void *)&eng1_frame_target_051f00[0]), { 0x26U, 0x00U, 0x00U, 0x00U } }, /* row 37; RVA 0x5c658 */
-    { 0, ((void *)&eng1_frame_target_04d5e0[0]), ((void *)&eng1_frame_target_051b28[0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* row 38; RVA 0x5c668 */
-    { 0, ((void *)&eng1_frame_target_04d668[0]), ((void *)&eng1_frame_target_051b28[0]), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* row 39; RVA 0x5c678 */
+    { 0, ((void *)&eng1_frame_target_04d5e0[0]), ((void *)((unsigned char *)&g_51ac0[13][0])), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* row 38; RVA 0x5c668 */
+    { 0, ((void *)&eng1_frame_target_04d668[0]), ((void *)((unsigned char *)&g_51ac0[13][0])), { 0x1bU, 0x00U, 0x00U, 0x00U } }, /* row 39; RVA 0x5c678 */
 };
 
 /* 0x5c688..0x5c868: 40 observed records, 12 bytes each; three callback pointers per record. */
@@ -328,7 +326,7 @@ Eng1InitializerFlags8 g_eng1_row0_initializer_flags_5cae8[40] = {
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 31; RVA 0x5cbe0 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 32; RVA 0x5cbe8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 33; RVA 0x5cbf0 */
-    { ((void *)&eng1_frame_target_051b20[0]), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* row 34; RVA 0x5cbf8 */
+    { ((void *)((unsigned char *)&g_51ac0[12][0])), { 0x00U, 0x00U, 0x27U, 0x00U } }, /* row 34; RVA 0x5cbf8 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 35; RVA 0x5cc00 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 36; RVA 0x5cc08 */
     { 0, { 0x00U, 0x00U, 0x00U, 0x00U } }, /* row 37; RVA 0x5cc10 */
