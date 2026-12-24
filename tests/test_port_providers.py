@@ -309,9 +309,9 @@ class SharedStorageProjectionTests(unittest.TestCase):
         paths, omissions = self.project(ROOT, self.output, selection, {'functions': []})
         self.assertEqual(len(paths), 1)
         view, donor = paths[0]
-        self.assertEqual(donor, ROOT / 'src/title/title_common.c')
+        self.assertEqual(donor, ROOT / 'src/title/r17ad0.c')
         text = view.read_text(encoding='utf-8')
-        self.assertIn('TitlePair8 *g_2bb20;', text)
+        self.assertIn('TitlePair8 *g_render_pair_cursor;', text)
         self.assertIn('int *g_2bb28;', text)
         self.assertNotIn('g_2bb24', text)
         self.assertNotIn('g_2b720', text)

@@ -16,7 +16,7 @@ extern unsigned short g_normal_limit_primary, g_eng3_middle_limit_primary, g_alt
 extern uint16_t g_eng3_sprite_cells_42560[256][6];
 extern signed char g_eng3_cell_order_39ac0[];
 /* 9DA0's window list/pending owners (TITLE 2DF60/29D94 names in ENG3). */
-extern unsigned short g_2df60[0x20];
+extern unsigned short g_cell_uploads[0x20];
 extern int g_29d94;
 extern uint32_t g_eng3_colors_41460[512];
 extern HudCells g_eng3_hud_40110;
@@ -33,7 +33,7 @@ extern int32_t g_eng3_matrix_394b8[8];
 extern void (*g_eng3_after_draw_4064c)(void);
 extern void eng3_16c40(void),eng3_071a0(void);
 extern int32_t g_eng3_unknown_3fb8c;
-extern uint16_t g_2d2a0[32][2];
+extern uint16_t g_sprite_clut_cache[32][2];
 extern int32_t g_2cbe0[3];
 extern unsigned char *g_2df44,*g_eng3_42550;
 extern uint16_t g_22108[32];
@@ -69,7 +69,7 @@ static int __cdecl read_eng3(SceneEngineView *v)
     v->band_rects[0]=g_4d800[0];v->band_rects[1]=g_4d800[1];v->band_active=g_eng3_unknown_3fb8c;
     v->backdrop_kind=g_eng3_after_draw_4064c==eng3_16c40?1:g_eng3_after_draw_4064c==eng3_071a0?2:0;
     {unsigned i;for(i=0;i<32;i++){
-        uint16_t key=g_2d2a0[i][1];v->palette_cache.keys[i]=key;
+        uint16_t key=g_sprite_clut_cache[i][1];v->palette_cache.keys[i]=key;
         if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;
     }}
     memcpy(&v->sprite_projection,g_2cbe0,sizeof(v->sprite_projection));
@@ -87,10 +87,10 @@ __declspec(dllexport) int __cdecl hercules_scene_producers_v1(uint32_t bytes,Sce
     unsigned i;if(bytes!=sizeof(*v) || !v)return 0;memset(v,0,sizeof(*v));
     v->version=3;v->size=sizeof(*v);v->palette=g_2df44;
     v->cells=&g_eng3_sprite_cells_42560[0][0];v->cell_order=g_eng3_cell_order_39ac0;
-    v->window_cells=g_2df60;v->window_pending=(const uint32_t *)&g_29d94;v->staging=g_eng3_42550;
+    v->window_cells=g_cell_uploads;v->window_pending=(const uint32_t *)&g_29d94;v->staging=g_eng3_42550;
     v->palette_owner=&g_2df44;v->staging_owner=&g_eng3_42550;
     v->resources=g_eng3_records_39548;v->resource_count=10;
-    for(i=0;i<32;i++)v->keys[i]=g_2d2a0[i][1];
+    for(i=0;i<32;i++)v->keys[i]=g_sprite_clut_cache[i][1];
     v->seed=g_22108;v->seed_count=32;v->seed_key=0x7641; /* 04760's permanent seed */
     return 1;
 }

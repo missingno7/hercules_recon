@@ -13,7 +13,7 @@
 #include "eng1_probe_driver.h"
 #include "../../src/pc/host_warm_delivery.h"
 extern SDL_Scancode probe_title_password_key(int level);
-extern int g_2bb34, g_2bb38;
+#include "../../src/title/title_menu_result.h"
 #endif
 #include <inttypes.h>
 #include <stdio.h>
@@ -33,8 +33,7 @@ extern unsigned int g_2a030;
 #define g_2a038 (*(int *)smoke_title_symbol("g_2a038"))
 #define g_2a068 (*(int *)smoke_title_symbol("g_2a068"))
 #define g_2a030 (*(int *)smoke_title_symbol("g_2a030"))
-#define g_2bb34 (*(int *)smoke_title_symbol("g_2bb34"))
-#define g_2bb38 (*(int *)smoke_title_symbol("g_2bb38"))
+#define g_menu_result (*(TitleMenuResult *)smoke_title_symbol("g_menu_result"))
 #define title_07510 ((void (*)(TitleProc *))smoke_title_symbol("title_07510"))
 #define title_0f460 ((void (*)(TitleProc *))smoke_title_symbol("title_0f460"))
 #define title_164b0 ((void (*)(TitleProc *))smoke_title_symbol("title_164b0"))
@@ -143,7 +142,7 @@ void probe_walk_controls(int password_level)
         break;
     case confirm_password:
 #ifdef HERCULES_TRACE_ENG1
-        if (g_2bb34 && g_2bb38 == password_level) {
+        if (g_menu_result.use_password && g_menu_result.level == password_level) {
             stage = choose_start;
         } else {
             held = probe_title_password_key(password_level);

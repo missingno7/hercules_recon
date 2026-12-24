@@ -12,8 +12,7 @@ file(CONFIGURE OUTPUT "${smoke_title_exports}" CONTENT
  g_2a038 DATA
  g_2a068 DATA
  g_2a030 DATA
- g_2bb34 DATA
- g_2bb38 DATA
+ g_menu_result DATA
  title_07510
  title_0f460
  title_164b0

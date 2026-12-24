@@ -6034,12 +6034,6 @@
         "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
       },
       {
-        "before": "extern signed char g_5e128[];\n",
-        "after": "#include \"grid_query_20d30.h\"\n#define g_5e128 ((signed char *)&g_eng1_grid_query_coefficient_prefix_5e0d0[22])\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
         "before": "extern Eng1Level g_frame_config_5df08[];\n",
         "after": "extern Eng1Level eng1_profile_rows_5df08[];\n",
         "count": 1,
@@ -9745,24 +9739,24 @@
       "context_before_function": "title_02b70",
       "extern_storage": [
         "g_2df40",
-        "g_2d328",
-        "g_2d2a0",
-        "g_2df50",
+        "g_display_draw_flag",
+        "g_sprite_clut_cache",
+        "g_title_palette_dirty",
         "g_2df44",
-        "g_2dfac",
-        "g_2d32c",
-        "g_2df60",
-        "g_2d320",
-        "g_2df48",
+        "g_default_palette",
+        "g_sprite_upload_staging",
+        "g_cell_uploads",
+        "g_title_frame_main_pool",
+        "g_sprite_projection_list",
         "g_2df4c",
         "g_2dfa0",
         "g_2dfa4",
-        "g_2dfb4"
+        "g_objects_800"
       ],
       "types": [
         "TitleCell"
       ],
-      "declarations": "extern TitleCell g_2d340[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_29590[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
+      "declarations": "extern TitleCell g_render_cells[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_29590[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
       "context_edits": [
         {
           "before": "void title_047d0(int a, int v, int b);",
@@ -9877,12 +9871,12 @@
     }
   },
   "shared_storage_projections": {
-    "src/title/title_common.c": {
+    "src/title/r17ad0.c": {
       "types": [
         "TitlePair8"
       ],
       "storage": [
-        "g_2bb20",
+        "g_render_pair_cursor",
         "g_2bb28"
       ]
     }

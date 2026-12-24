@@ -152,7 +152,7 @@ def run(output):
     symbols = read_map(BUILT_MAP)
     reset_rva = address_rva(symbols, '_title_094c0', candidate.image_base)
     cell_fn_rva = address_rva(symbols, '_title_04fe0', candidate.image_base)
-    cell_data_rva = address_rva(symbols, '_g_2d340', candidate.image_base)
+    cell_data_rva = address_rva(symbols, '_g_render_cells', candidate.image_base)
     interface_rva = address_rva(symbols, '_g_engine_interface', candidate.image_base)
     flag_rva = address_rva(symbols, '_g_257e8', candidate.image_base)
     exports = {item['name']: item for item in candidate_info['exports']}
@@ -236,11 +236,11 @@ def run(output):
         },
         'loaded_addressing': {
             'original_rvas': {'object_reset': hex(0x94c0), 'cell_initializer': hex(0x4fe0),
-                              'g_2d340': hex(NATIVE_CELL_DATA_RVA), 'interface': hex(0x2bb40),
+                              'g_render_cells': hex(NATIVE_CELL_DATA_RVA), 'interface': hex(0x2bb40),
                               'first_use_flag': hex(0x257e8), 'entry': hex(0xc1f0)},
             'candidate_rvas_from_fresh_map': {'object_reset': hex(reset_rva),
                                               'cell_initializer': hex(cell_fn_rva),
-                                              'g_2d340': hex(cell_data_rva),
+                                              'g_render_cells': hex(cell_data_rva),
                                               'interface': hex(interface_rva),
                                               'first_use_flag': hex(flag_rva),
                                               'entry_export': hex(entry_rva)},

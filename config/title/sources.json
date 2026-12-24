@@ -61,9 +61,9 @@
       "contract": "Decode count unrotated, unscaled sprite parts; map each atlas cell to a texture page and enqueue four-corner textured primitives in the active ordering table, including horizontal flip and linked-cell traversal.",
       "dependencies": [
         "g_2df40",
-        "g_2cc04",
+        "g_title_draw_buffer",
         "g_264f8",
-        "g_2d340",
+        "g_render_cells",
         "g_243e0",
         "make_colour"
       ],
@@ -78,9 +78,9 @@
       "contract": "Decode and enqueue unscaled rotated sprite parts using the object's angle and the shared sine table, preserving cell UVs, flip, page, CLUT, and ordering-table links.",
       "dependencies": [
         "g_2df40",
-        "g_2cc04",
+        "g_title_draw_buffer",
         "g_264f8",
-        "g_2d340",
+        "g_render_cells",
         "g_243e0",
         "make_colour"
       ],
@@ -95,9 +95,9 @@
       "contract": "Scale decoded part offsets and dimensions in signed fixed-point, then enqueue unrotated textured quads with the active page, CLUT, flip, and linked-cell behavior.",
       "dependencies": [
         "g_2df40",
-        "g_2cc04",
+        "g_title_draw_buffer",
         "g_264f8",
-        "g_2d340",
+        "g_render_cells",
         "make_colour"
       ],
       "uncertainty": "The signed scale view is inferred from callers; scale units and historical parameter types are not independently established."
@@ -111,9 +111,9 @@
       "contract": "Scale and rotate decoded sprite-part corners from the object's angle, then enqueue textured quads and advance through the cell-link table.",
       "dependencies": [
         "g_2df40",
-        "g_2cc04",
+        "g_title_draw_buffer",
         "g_264f8",
-        "g_2d340",
+        "g_render_cells",
         "g_243e0",
         "make_colour"
       ],
@@ -127,7 +127,7 @@
       "implementation_status": "behaviorally_validated_limited",
       "contract": "Initialize all 256 12-byte sprite cells with empty masks and their texture-page selectors, then reserve the four observed corner cells.",
       "dependencies": [
-        "g_2d340"
+        "g_render_cells"
       ],
       "uncertainty": "The 256-cell writable view is supplied by title_data.c; this does not establish its original aggregate owner or extent.",
       "behavioral_verification": "Linked replacement versus original x86 execution passed deterministic guarded-state tests.",
@@ -356,21 +356,21 @@
       },
       {
         "before": "    title_05e40();",
-        "after": "    title_trace(\"scheduler_begin\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);\n    title_05e40();\n    title_trace(\"scheduler_return\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);",
+        "after": "    title_trace(\"scheduler_begin\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);\n    title_05e40();\n    title_trace(\"scheduler_return\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);",
         "count": 1,
         "reason": "Optional frame-stage diagnostics to identify earliest runtime divergence; matching source remains untouched.",
         "diagnostic_only": true
       },
       {
         "before": "    title_02b70();",
-        "after": "    title_trace(\"emit_begin\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);\n    title_02b70();\n    title_trace(\"emit_return\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);",
+        "after": "    title_trace(\"emit_begin\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);\n    title_02b70();\n    title_trace(\"emit_return\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);",
         "count": 1,
         "reason": "Optional frame-stage diagnostics to identify earliest runtime divergence; matching source remains untouched.",
         "diagnostic_only": true
       },
       {
-        "before": "    title_0c6b0(g_2cc04->ot);",
-        "after": "    title_trace(\"host_draw_begin\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);\n    title_0c6b0(g_2cc04->ot);\n    title_trace(\"host_draw_return\", CTX->tick_038, (unsigned long)g_2cc04, (unsigned long)g_2cc04->ot);",
+        "before": "    title_0c6b0(g_title_draw_buffer->ot);",
+        "after": "    title_trace(\"host_draw_begin\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);\n    title_0c6b0(g_title_draw_buffer->ot);\n    title_trace(\"host_draw_return\", CTX->tick_038, (unsigned long)g_title_draw_buffer, (unsigned long)g_title_draw_buffer->ot);",
         "count": 1,
         "reason": "Optional frame-stage diagnostics to identify earliest runtime divergence; matching source remains untouched.",
         "diagnostic_only": true

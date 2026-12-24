@@ -12,7 +12,7 @@
 
 SDL_Scancode probe_title_password_key(int level)
 {
-    const TitleObject *icons[] = {g_2a278, g_2a27c, g_2a280, g_2a274};
+    const TitleObject *icons[] = {pass_dial_1, pass_dial_2, pass_dial_3, s_fourth_dial};
     static const int sprite_base[] = {0x1e3, 0x121, 0x182, 0xc0};
     const int *password = NULL;
     unsigned int column;
@@ -20,7 +20,7 @@ SDL_Scancode probe_title_password_key(int level)
 
     /* TITLE D4B0 handles keys in these four idle/talk phases. The four
      * wheels keep their own animation until they settle on an icon. */
-    if (g_2a394 != 1 || g_2a254 < 4 || g_2a254 > 7 || !g_2a264)
+    if (pw_stage != 1 || s_password_state < 4 || s_password_state > 7 || !s_pw_actor)
         return SDL_SCANCODE_UNKNOWN;
     for (i = 0; i < 36; ++i) {
         if (g_25a30[i * 6 + 4] == level) {
@@ -40,7 +40,7 @@ SDL_Scancode probe_title_password_key(int level)
         if (g_25a28 < column)
             return SDL_SCANCODE_RIGHT;
         /* D910 cases 8 and 9 reverse wheel direction with the actor. */
-        return (g_2a264->unknown_054 & 0x10) ? SDL_SCANCODE_DOWN : SDL_SCANCODE_UP;
+        return (s_pw_actor->unknown_054 & 0x10) ? SDL_SCANCODE_DOWN : SDL_SCANCODE_UP;
     }
     return SDL_SCANCODE_RETURN;
 }

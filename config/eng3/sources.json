@@ -595,7 +595,8 @@
     {
       "source": "src/title/u06bb0.cpp",
       "flags": [
-        "/O2"
+        "/O2",
+        "/DHERCULES_ENGINE3"
       ],
       "role": "code_unit",
       "evidence": "recovery.json module contribution",
@@ -777,7 +778,8 @@
     {
       "source": "src/title/r097f0.c",
       "flags": [
-        "/O2"
+        "/O2",
+        "/DHERCULES_ENGINE3"
       ],
       "role": "code_unit",
       "evidence": "recovery.json module contribution",
@@ -1461,6 +1463,14 @@
       ],
       "role": "additional_unit",
       "evidence": "evidence/m3c_eng3_targets_2026_12_03.json: new reconstructed ENG3 record-action owner; original compiler-unit boundary is unproven."
+    },
+    {
+      "source": "src/title/title_buffer_cells.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "additional_unit",
+      "evidence": "Shared renderer cells formerly in title_common.c, including the screen centre at ENG3 0x4061c used by 0x24a00."
     },
     {
       "source": "src/title/title_common.c",
@@ -4542,7 +4552,7 @@
       "native_rva": "0xad60",
       "evidence": "ENG3 0xaaa0 calls the byte writer at 0xad60; src/eng3/color_fade_targets.c provides the native ENG3 stride and offsets."
     },
-    "g_2d320": {
+    "g_title_frame_main_pool": {
       "provider": "g_eng3_actor_42540",
       "native_rva": "0x42540",
       "evidence": "evidence/own3_eng3_interfaces/owners.json: complete native pointer cell; existing source owner reused; distinct pointee obligations remain provisional."
@@ -4610,33 +4620,33 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nstruct TitleTabEntry g_2d2a0[32];",
-        "after": "\nextern struct TitleTabEntry g_2d2a0[32];",
+        "before": "\nstruct TitleTabEntry g_sprite_clut_cache[32];",
+        "after": "\nextern struct TitleTabEntry g_sprite_clut_cache[32];",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2d32c;",
-        "after": "\nextern int g_2d32c;",
+        "before": "\nint g_sprite_upload_staging;",
+        "after": "\nextern int g_sprite_upload_staging;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned char g_2dfac;",
-        "after": "\nextern unsigned char g_2dfac;",
+        "before": "\nunsigned char g_default_palette;",
+        "after": "\nextern unsigned char g_default_palette;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleObject *g_2dfb4;",
-        "after": "\nextern TitleObject *g_2dfb4;",
+        "before": "\nTitleObject *g_objects_800;",
+        "after": "\nextern TitleObject *g_objects_800;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRecord *g_2d324;",
-        "after": "\nextern TitleRecord *g_2d324;",
+        "before": "\nTitleRecord *g_title_frame_loading_slot;",
+        "after": "\nextern TitleRecord *g_title_frame_loading_slot;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nvoid *g_2d320;",
-        "after": "\nextern void *g_2d320;",
+        "before": "\nvoid *g_title_frame_main_pool;",
+        "after": "\nextern void *g_title_frame_main_pool;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
@@ -4645,13 +4655,13 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2d328;",
-        "after": "\nextern int g_2d328;",
+        "before": "\nint g_display_draw_flag;",
+        "after": "\nextern int g_display_draw_flag;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleCell g_2d340[256];",
-        "after": "\nextern TitleCell g_2d340[256];",
+        "before": "\nTitleCell g_render_cells[256];",
+        "after": "\nextern TitleCell g_render_cells[256];",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
@@ -4665,8 +4675,8 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned char g_2df50;",
-        "after": "\nextern unsigned char g_2df50;",
+        "before": "\nunsigned char g_title_palette_dirty;",
+        "after": "\nextern unsigned char g_title_palette_dirty;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
@@ -4680,13 +4690,13 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned short g_2df60[0x20];",
-        "after": "\nextern unsigned short g_2df60[0x20];",
+        "before": "\nunsigned short g_cell_uploads[0x20];",
+        "after": "\nextern unsigned short g_cell_uploads[0x20];",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleObject *g_2df48;",
-        "after": "\nextern TitleObject *g_2df48;",
+        "before": "\nTitleObject *g_sprite_projection_list;",
+        "after": "\nextern TitleObject *g_sprite_projection_list;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       }
     ],
@@ -4697,38 +4707,38 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc7c;",
-        "after": "\nextern int g_2cc7c;",
+        "before": "\nint g_fx_depth_gain;",
+        "after": "\nextern int g_fx_depth_gain;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc6c;",
-        "after": "\nextern int g_2cc6c;",
+        "before": "\nint g_fx_pan_delta;",
+        "after": "\nextern int g_fx_pan_delta;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc78;",
-        "after": "\nextern int g_2cc78;",
+        "before": "\nint g_pan_depth;",
+        "after": "\nextern int g_pan_depth;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc84;",
-        "after": "\nextern int g_2cc84;",
+        "before": "\nint g_fx_right_level_squared;",
+        "after": "\nextern int g_fx_right_level_squared;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc74;",
-        "after": "\nextern int g_2cc74;",
+        "before": "\nint g_sound_pan_right;",
+        "after": "\nextern int g_sound_pan_right;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc80;",
-        "after": "\nextern int g_2cc80;",
+        "before": "\nint g_effect_scaled_left;",
+        "after": "\nextern int g_effect_scaled_left;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2cc70;",
-        "after": "\nextern int g_2cc70;",
+        "before": "\nint g_fx_left_gain;",
+        "after": "\nextern int g_fx_left_gain;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
@@ -4799,207 +4809,207 @@
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a084;",
+        "before": "\nint g_2a084 = 0;",
         "after": "\nextern int g_2a084;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a078;",
+        "before": "\nint g_2a078 = 0;",
         "after": "\nextern int g_2a078;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a080;",
+        "before": "\nint g_2a080 = 0;",
         "after": "\nextern int g_2a080;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a068;",
+        "before": "\nint g_2a068 = 0;",
         "after": "\nextern int g_2a068;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned int g_2a074;",
+        "before": "\nunsigned int g_2a074 = 0;",
         "after": "\nextern unsigned int g_2a074;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a088;",
+        "before": "\nint g_2a088 = 0;",
         "after": "\nextern int g_2a088;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a050;",
+        "before": "\nTitleRec *g_2a050 = 0;",
         "after": "\nextern TitleRec *g_2a050;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a044;",
+        "before": "\nint g_2a044 = 0;",
         "after": "\nextern int g_2a044;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a038;",
+        "before": "\nint g_2a038 = 0;",
         "after": "\nextern int g_2a038;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a034;",
+        "before": "\nint g_2a034 = 0;",
         "after": "\nextern int g_2a034;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned long g_2a028;",
+        "before": "\nunsigned long g_2a028 = 0;",
         "after": "\nextern unsigned long g_2a028;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a040;",
+        "before": "\nint g_2a040 = 0;",
         "after": "\nextern int g_2a040;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a058;",
+        "before": "\nTitleRec *g_2a058 = 0;",
         "after": "\nextern TitleRec *g_2a058;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a064;",
+        "before": "\nTitleRec *g_2a064 = 0;",
         "after": "\nextern TitleRec *g_2a064;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a070;",
+        "before": "\nTitleRec *g_2a070 = 0;",
         "after": "\nextern TitleRec *g_2a070;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a048;",
+        "before": "\nTitleRec *g_2a048 = 0;",
         "after": "\nextern TitleRec *g_2a048;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a054;",
+        "before": "\nTitleRec *g_2a054 = 0;",
         "after": "\nextern TitleRec *g_2a054;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a060;",
+        "before": "\nTitleRec *g_2a060 = 0;",
         "after": "\nextern TitleRec *g_2a060;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a010;",
+        "before": "\nint g_2a010 = 0;",
         "after": "\nextern int g_2a010;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a004;",
+        "before": "\nTitleRec *g_2a004 = 0;",
         "after": "\nextern TitleRec *g_2a004;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a000;",
+        "before": "\nTitleRec *g_2a000 = 0;",
         "after": "\nextern TitleRec *g_2a000;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a024;",
+        "before": "\nint g_2a024 = 0;",
         "after": "\nextern int g_2a024;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a018;",
+        "before": "\nint g_2a018 = 0;",
         "after": "\nextern int g_2a018;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned int g_2a030;",
+        "before": "\nunsigned int g_2a030 = 0;",
         "after": "\nextern unsigned int g_2a030;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a008;",
+        "before": "\nint g_2a008 = 0;",
         "after": "\nextern int g_2a008;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a020;",
+        "before": "\nint g_2a020 = 0;",
         "after": "\nextern int g_2a020;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a014;",
+        "before": "\nint g_2a014 = 0;",
         "after": "\nextern int g_2a014;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_29ffc;",
+        "before": "\nTitleRec *g_29ffc = 0;",
         "after": "\nextern TitleRec *g_29ffc;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nunsigned long g_29fec;",
+        "before": "\nunsigned long g_29fec = 0;",
         "after": "\nextern unsigned long g_29fec;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_29ff0;",
+        "before": "\nint g_29ff0 = 0;",
         "after": "\nextern int g_29ff0;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_29ff8;",
+        "before": "\nint g_29ff8 = 0;",
         "after": "\nextern int g_29ff8;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_29ff4;",
+        "before": "\nTitleRec *g_29ff4 = 0;",
         "after": "\nextern TitleRec *g_29ff4;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleTab g_2a0a0[2];",
-        "after": "\nextern TitleTab g_2a0a0[2];",
+        "before": "\nTitleTab g_2a0a0[20] = {0};",
+        "after": "\nextern TitleTab g_2a0a0[20];",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a08c;",
+        "before": "\nint g_2a08c = 0;",
         "after": "\nextern int g_2a08c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a07c;",
+        "before": "\nint g_2a07c = 0;",
         "after": "\nextern int g_2a07c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a04c;",
+        "before": "\nTitleRec *g_2a04c = 0;",
         "after": "\nextern TitleRec *g_2a04c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a03c;",
+        "before": "\nint g_2a03c = 0;",
         "after": "\nextern int g_2a03c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a06c;",
+        "before": "\nTitleRec *g_2a06c = 0;",
         "after": "\nextern TitleRec *g_2a06c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nTitleRec *g_2a05c;",
+        "before": "\nTitleRec *g_2a05c = 0;",
         "after": "\nextern TitleRec *g_2a05c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a02c;",
+        "before": "\nint g_2a02c = 0;",
         "after": "\nextern int g_2a02c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       },
       {
-        "before": "\nint g_2a01c;",
+        "before": "\nint g_2a01c = 0;",
         "after": "\nextern int g_2a01c;",
         "reason": "Borrow only this unit's selected functions; TITLE storage is not an ENG3 data owner. Retain the data dependency for its owner lane."
       }
