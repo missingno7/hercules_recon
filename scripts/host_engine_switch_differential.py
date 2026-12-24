@@ -6,6 +6,7 @@ sys.path[:0]=[str(ROOT/'scripts'),'C:/tools/hercules/python','C:/tools/hercules/
 from match import compile_source,compare,verify_toolchain,DEFAULT_TOOLCHAIN
 from masked import masked_compare
 from coff import COFF
+from pooled_literals import pooled
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP
@@ -33,8 +34,8 @@ def maps(path):
     return {m.group(1):int(m.group(2),16)for l in path.read_text(errors='replace').splitlines()if (m:=pat.match(l))}
 def build():
     assert sha(ORACLE)==ORACLE_SHA;verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_pool_repaired.c','src/pc/host_pool_lifecycle_repaired.c','src/pc/host_pool_counts.c','src/pc/pool_reverse_copy.c','src/pc/host_pool_storage.c','src/pc/host_callback_protocol.c','src/pc/host_callback_storage.c','src/pc/host_zero_callback.c','src/pc/interface_callbacks.c','src/pc/host_diagnostic.c','src/pc/host_pool_formats.c','src/pc/host_pool_compact_format.c']]]
-    watched=[*files,*[ROOT/p for p in ['src/shared/engine_interface.h','src/shared/resource_context.h','src/pc/host_callback_protocol_externs.h','toolchains/manifest.json','scripts/coff.py','scripts/match.py','scripts/masked.py']],ORACLE,Path(__file__).resolve()]
+    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_pool_repaired.c','src/pc/host_pool_lifecycle_repaired.c','src/pc/host_pool_counts.c','src/pc/pool_reverse_copy.c','src/pc/host_pool_storage.c','src/pc/host_callback_protocol.c','src/pc/host_callback_storage.c','src/pc/host_zero_callback.c','src/pc/interface_callbacks.c','src/pc/host_diagnostic.c']]]
+    watched=[*files,*[ROOT/p for p in ['src/shared/engine_interface.h','src/shared/resource_context.h','src/pc/host_callback_protocol_externs.h','toolchains/manifest.json','scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pooled_literals.py']],ORACLE,Path(__file__).resolve()]
     before={str(p):sha(p)for p in watched}
     h=os.path.relpath(ROOT/'src/shared/engine_interface.h',OUT).replace('\\','/')
     fixture=OUT/'fixture.c';fixture.write_bytes(('''#include "%s"
@@ -64,15 +65,12 @@ __declspec(dllexport) int __cdecl engine_switch_fixture_anchor(const char *a,con
         comps.append(dict(role=name,symbol=symbol,source_extent=width,native_extent=size,raw=raw,diagnostic=diag))
     assert next(r for r in comps if r['role']=='switch')['diagnostic']['masked_equal']
     assert all(next(r for r in comps if r['role']==name)['raw']['exact']for name in ['zero','empty','diagnostic'])
-    format_index=next(i for i,p in enumerate(files) if p==ROOT/'src/pc/host_pool_compact_format.c')
-    co=COFF(objects[format_index]);defined=[s for s in co.symbols.values() if s['storage']==2 and s['section']>0]
-    assert len(defined)==1 and defined[0]['name']=='_g_fmt_compact'
-    symbol=defined[0];section=co.sections[symbol['section']-1]
-    assert not section['flags']&0x20 and not section['relocations']
-    actual=section['data'][symbol['value']:symbol['value']+37]
+    format_index=next(i for i,p in enumerate(files) if p==ROOT/'src/pc/host_pool_lifecycle_repaired.c')
+    literals=dict(pooled([COFF(objects[format_index])]));assert len(literals)==1
+    symbol,actual=next(iter(literals.items()))
     original=pefile.PE(str(ORACLE)).get_data(0x36130,37)
     assert actual==original and actual.endswith(b'\0') and b'\0'not in actual[:-1]
-    format_receipt=dict(rva='0x36130',symbol='_g_fmt_compact',bytes=37,sha256=hashlib.sha256(actual).hexdigest(),object_sha256=sha(objects[format_index]))
+    format_receipt=dict(rva='0x36130',symbol=symbol,bytes=37,sha256=hashlib.sha256(actual).hexdigest(),object_sha256=sha(objects[format_index]))
     assert before=={str(p):sha(p)for p in watched}
     return dict(inputs=before,compiles=compiles,fixture_source_sha256=sha(fixture),link_command=cmd,dll=str(dll),dll_sha256=sha(dll),map=str(mp),map_sha256=sha(mp),symbols=symbols,source_sizes={s:n for s,(o,n)in definitions.items()},comparisons=comps,compact_format=format_receipt)
 def execute(kind,b,scenario):

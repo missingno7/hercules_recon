@@ -14,19 +14,19 @@ unsigned long __cdecl host_file_sync(const char *prefix, const char *suffix,
                                      void *destination, unsigned long byte_count)
 {
     host_file_prepare();
-    sprintf(g_resource_filename, g_resource_filename_format, prefix, suffix);
+    sprintf(g_resource_filename, "%s%s", prefix, suffix);
     g_host_engine_interface.context_004->virtual_handle_0b8 = virtual_file_open(g_resource_filename, 0, 0);
     while (g_host_engine_interface.context_004->virtual_handle_0b8 != -1) {
-        host_diagnostic(g_resource_loading_format, g_resource_filename, destination, (int)byte_count);
+        host_diagnostic("Loading %s @ 0x%x,size %d ", g_resource_filename, destination, (int)byte_count);
         (void)virtual_file_read(g_host_engine_interface.context_004->virtual_handle_0b8, destination, byte_count);
         if (virtual_file_close(g_host_engine_interface.context_004->virtual_handle_0b8) == 0) {
             g_host_engine_interface.context_004->transfer_status_0dc = 0;
-            host_diagnostic(g_resource_sync_loaded_format);
+            host_diagnostic("- Loaded \n");
             return byte_count;
         }
         g_host_engine_interface.context_004->virtual_handle_0b8 = virtual_file_open(g_resource_filename, 0, 0);
     }
-    host_diagnostic(g_resource_sync_open_failure_format, g_resource_filename);
+    host_diagnostic("Unable to open %s \n", g_resource_filename);
     return 0;
 }
 
@@ -40,12 +40,12 @@ int __cdecl host_file_async(
         return 1;
 
     host_file_prepare();
-    sprintf(g_resource_filename, g_resource_filename_format, prefix, suffix);
+    sprintf(g_resource_filename, "%s%s", prefix, suffix);
     handle = virtual_file_open(g_resource_filename, 0, 0);
     g_host_engine_interface.context_004->virtual_handle_0b8 = handle;
     handle = g_host_engine_interface.context_004->virtual_handle_0b8;
     if (handle == -1) {
-        host_diagnostic(g_resource_async_open_failure_format,
+        host_diagnostic("Unable to open %s (%d)\n",
                         g_resource_filename, (int)byte_count);
         return 3;
     }
@@ -74,7 +74,7 @@ int __cdecl host_cancel_load(void)
 
     handle = context->virtual_handle_0b8;
     if (virtual_file_close(handle) != 0) {
-        host_diagnostic(g_resource_close_failure_format);
+        host_diagnostic("- Failed \n");
         return 0;
     }
 
@@ -147,7 +147,7 @@ unsigned long __cdecl resource_file_length(const char *prefix, const char *suffi
 {
     unsigned long length;
     int opened;
-    sprintf(g_resource_filename, g_resource_filename_format, prefix, suffix);
+    sprintf(g_resource_filename, "%s%s", prefix, suffix);
     /* Native 40f6 calls open before 40fb reloads the context owner. Keep
      * that order explicit: open can replace context_004 on either compiler. */
     opened = virtual_file_open(g_resource_filename, 0, 0);

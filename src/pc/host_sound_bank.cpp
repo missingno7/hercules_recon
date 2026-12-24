@@ -17,7 +17,6 @@ typedef char pcm_bits_are_at_14[(offsetof(PCMWAVEFORMAT,wBitsPerSample)==14)?1:-
 
 extern IDirectSound *g_exe_79e440;
 extern IDirectSoundBuffer *g_exe_799908[4800];
-extern char g_archive_read_mode[];
 int __cdecl archive_open(const char *,const char *);
 int __cdecl archive_close(int);
 size_t __cdecl archive_read(void *,size_t,size_t,int);
@@ -39,7 +38,7 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     if(g_exe_799908[index*4]!=0)
         return;
     sprintf(filename,g_host_sound_filename_format,index&0xffff);
-    file=archive_open(filename,g_archive_read_mode);
+    file=archive_open(filename,"rb");
     archive_read(&g_host_sound_header_699838,16,1,file);
     if(g_host_sound_header_699838.magic!=0x03465345)
         archive_fatal(g_host_sound_create_error);

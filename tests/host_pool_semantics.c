@@ -2,10 +2,6 @@
 #include "../src/pc/host_pool_repaired.c"
 
 HostPoolState g_host_pool;
-const char g_fmt_init_pool[] = "init";
-const char g_fmt_alloc_failed[] = "old";
-const char g_fmt_alloc[] = "alloc";
-const char g_fmt_free[] = "free";
 
 static U32 checks;
 static U32 failures;

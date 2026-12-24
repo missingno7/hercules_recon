@@ -49,7 +49,7 @@ void __cdecl host_music_set_bases_10b0(MusicU32 music,MusicU32 effects)
 }
 void __cdecl host_music_initialize_10e0(void)
 {
-    host_diagnostic(g_host_music_init_text);
+    host_diagnostic("\n InitSoundControls");
     MUSIC_DWORD(0x1b0c)=256;
     MUSIC_DWORD(0x1b10)=256;
 }
@@ -87,13 +87,13 @@ int __cdecl host_music_load_1110(unsigned char bank,unsigned char slot)
     long delta_words;
     int bank_index = bank;
     int slot_index = slot;
-    host_diagnostic(g_host_music_load_text,bank_index,slot_index);
+    host_diagnostic("LoadMusic %d %d\n",bank_index,slot_index);
     MUSIC_WORD(0x2b0+slot_index*2)=(unsigned short)bank;
-    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,g_host_music_filename);
+    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,"MUSIC.MUS");
     aligned=bytes&0xfffff800UL;
     if (host_allocate((void **)(MUSIC_CONTEXT+(0x13c+slot_index*4)),aligned+0x1000UL,0x10)==0)
         return -1;
-    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,g_host_music_filename,
+    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,"MUSIC.MUS",
                    MUSIC_POINTER((0x13c+slot_index*4)),bytes);
     cursor=(MusicU32 *)MUSIC_POINTER((0x13c+slot_index*4));
     base=(MusicU8 *)cursor;
@@ -106,11 +106,11 @@ int __cdecl host_music_load_1110(unsigned char bank,unsigned char slot)
     MUSIC_POINTER(0x29c+slot_index*4)=base+cursor[1];
     empty_host_callback();
     if (host_music_bank_register_c040(MUSIC_POINTER((0x150+slot_index*4)),(short)slot)<0) {
-        host_diagnostic(g_host_music_open_error);
+        host_diagnostic("\n Unable to open VAB");
         return -1;
     }
     if (host_music_bank_preload_c090(MUSIC_POINTER(0x164+slot_index*4),(short)slot)<0) {
-        host_diagnostic(g_host_music_download_error);
+        host_diagnostic("\n Unable to down load VAB");
         return -1;
     }
     (void)return_true(1);

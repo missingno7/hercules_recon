@@ -7,6 +7,7 @@ sys.path[:0]=[str(ROOT/'scripts'),'C:/tools/hercules/python','C:/tools/hercules/
 from match import compile_source,compare,DEFAULT_TOOLCHAIN,verify_toolchain
 from masked import masked_compare
 from coff import COFF
+from pooled_literals import image_strings, pooled
 from pe import PE
 from host_dispatch_differential import archive_members
 import pefile
@@ -45,7 +46,7 @@ def map_symbols(path):
 def build():
     assert sha(ORACLE)==ORACLE_SHA
     verify_toolchain(DEFAULT_TOOLCHAIN)
-    watched=[SOURCE,ROOT/'src/shared/engine_interface.h',ROOT/'src/shared/resource_context.h',ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',ROOT/'src/pc/host_pool_formats.c',ROOT/'src/pc/host_diagnostic.c',Path(__file__).resolve(),ROOT/'toolchains/manifest.json',ROOT/'scripts/host_dispatch_differential.py',ROOT/'scripts/coff.py',ROOT/'scripts/match.py',ROOT/'scripts/masked.py',ORACLE]
+    watched=[SOURCE,ROOT/'src/shared/engine_interface.h',ROOT/'src/shared/resource_context.h',ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'scripts/pooled_literals.py',Path(__file__).resolve(),ROOT/'toolchains/manifest.json',ROOT/'scripts/host_dispatch_differential.py',ROOT/'scripts/coff.py',ROOT/'scripts/match.py',ROOT/'scripts/masked.py',ORACLE]
     watched += [DEFAULT_TOOLCHAIN/'include/stdlib.h',DEFAULT_TOOLCHAIN/'include/string.h',ROOT/'src/pc/host_bootstrap_text.c',ROOT/'src/pc/host_bootstrap_text.h']
     archives=[DEFAULT_TOOLCHAIN/'lib'/n for n in ['libcmt.lib','kernel32.lib','user32.lib','advapi32.lib']]
     watched+=archives
@@ -69,7 +70,7 @@ int __cdecl host_service_4040(const char *a,const char *b) { return 0; }
 int main(void) { for (;;) {} }
 __declspec(dllexport) void __cdecl context_bootstrap_fixture_anchor(void) { host_service_1ff0(); }
 '''%header).encode())
-    sources=[SOURCE,ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',fixture,ROOT/'src/pc/host_pool_formats.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_bootstrap_text.c']
+    sources=[SOURCE,ROOT/'src/pc/host_pool_repaired.c',ROOT/'src/pc/host_pool_storage.c',fixture,ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_bootstrap_text.c']
     objects=[];compiles=[]
     for s in sources:
         obj,cmd=compile_source(s,['/O2'])
@@ -86,21 +87,16 @@ __declspec(dllexport) void __cdecl context_bootstrap_fixture_anchor(void) { host
     needed=['_host_service_1ff0','_save_arena','_host_service_10690','_host_service_4040','_srand','_g_host_engine_interface','_g_host_pool','_g_host_default_engine_name_cell_35100','_g_host_empty_text_3f74c']
     assert all(n in symbols for n in needed)
     comparisons=[]
-    for obj,sym,rva,size in [(objects[0],'_host_service_1ff0',0x1ff0,208),(objects[1],'_save_arena',0x4450,32),(objects[5],'_host_diagnostic',0x63c0,16)]:
+    for obj,sym,rva,size in [(objects[0],'_host_service_1ff0',0x1ff0,208),(objects[1],'_save_arena',0x4450,32),(objects[4],'_host_diagnostic',0x63c0,16)]:
         raw=compare(obj,sym,ORACLE,rva,size);diag=masked_compare(obj,sym,ORACLE,rva,size)
         assert diag['masked_equal']
         comparisons.append(dict(symbol=sym,raw=raw,diagnostic=diag,ordered_relocations=COFF(obj).function(sym)['relocations']))
     assert comparisons[2]['raw']['exact']
-    strings=[];coff=COFF(objects[4]);native=PE(ORACLE)
-    defined=[s for s in coff.symbols.values() if s['storage']==2 and s['section']>0]
-    string_specs={'_g_fmt_init_pool':(0x3608c,32),'_g_fmt_alloc':(0x360ac,30),'_g_fmt_alloc_failed':(0x360cc,36),'_g_fmt_free':(0x36110,29)}
-    assert {s['name'] for s in defined}==set(string_specs)
-    for symbol in defined:
-        rva,size=string_specs[symbol['name']];section=coff.sections[symbol['section']-1]
-        assert not section['flags']&0x20 and not section['relocations']
-        original=native.read_rva(rva,size);actual=section['data'][symbol['value']:symbol['value']+size]
-        assert actual==original and actual.endswith(b'\0') and b'\0' not in actual[:-1]
-        strings.append(dict(symbol=symbol['name'],rva=hex(rva),bytes=size,sha256=hashlib.sha256(actual).hexdigest(),compiled_offset=symbol['value']))
+    strings=[];coff=COFF(objects[1]);literals=dict(pooled([coff]))
+    found=image_strings([coff],PE(ORACLE),[(0x3608c,32),(0x360ac,30),(0x360cc,36),(0x36110,29)])
+    assert {name for name,_,_ in found}==set(literals)
+    for name,rva,size in found:
+        strings.append(dict(symbol=name,rva=hex(rva),bytes=size,sha256=hashlib.sha256(literals[name]).hexdigest(),compiled_offset=0))
     assert before=={str(p):sha(p)for p in watched}
     return dict(inputs=before,compiles=compiles,fixture_source_sha256=sha(fixture),link_command=command,link_returncode=p.returncode,dll=str(dll),dll_sha256=sha(dll),map=str(mp),map_sha256=sha(mp),symbols=symbols,comparisons=comparisons,pool_format_fields=strings,crt_srand=dict(member_index=307,member_sha256=sha(crt),raw=crt_raw,diagnostic=crt_diagnostic))
 def execute(kind,build,scenario):

@@ -9,7 +9,6 @@ extern FILE *g_archive_stream;
 extern int g_archive_last_stream_handle;
 extern char * __cdecl archive_normalize_name(const char *path);
 extern int __cdecl name_hash(const char *path);
-extern char g_archive_open_error_format[];
 extern void __cdecl archive_fatal(const char *message);
 
 int __cdecl archive_open(const char *path, const char *ignored_mode)
@@ -42,7 +41,7 @@ int __cdecl archive_open(const char *path, const char *ignored_mode)
     }
 
     if (key != g_archive_array_state_5177d0.fields.directory[row].key) {
-        sprintf(message, g_archive_open_error_format, path);
+        sprintf(message, "PC_fopen(\"%s\")", path);
         archive_fatal(message);
     }
 

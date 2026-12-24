@@ -9,6 +9,7 @@ from coff import COFF
 from pe import PE
 from title_behavioral import context_files
 from legacy_replay import archive_storage_strings
+from pooled_literals import image_strings,pooled
 from host_resize_differential import verified_copy
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -20,8 +21,8 @@ SOURCE_FILES=['src/pc/virtual_file.c','src/pc/archive_backend.c','src/pc/archive
 PROFILE={'vopen':('_virtual_file_open',0xa210,112),'vseek':('_virtual_file_seek',0xa280,112),'vread':('_virtual_file_read',0xa2f0,80),'vclose':('_virtual_file_close',0xa350,80),'aopen':('_archive_open',0x5130,192),'aseek':('_archive_seek',0x52c0,128),'aread':('_archive_read',0x5210,176),'aclose':('_archive_close',0x51f0,32),'position':('_archive_position',0x5340,16),'normalize':('_archive_normalize_name',0x4e10,464),'hash':('_name_hash',0x4fe0,64),'copy':('_memmove',0x10fb0,821)}
 MODELS={'format':('_sprintf',0x10f40),'crt_seek':('_fseek',0x112f0),'crt_read':('_fread',0x10dc0),'fatal':('_archive_fatal',0x10460)}
 proof=json.loads((ROOT/'evidence/archive_storage_closure_2026_10_11.json').read_bytes())
-DATA_SPECS=[('_'+x['name'],int(x['rva'],0),x['bytes'])for x in archive_storage_strings(proof)]
-DATA_SPECS +=[('_g_archive_stream',0x51bbd0,4),('_g_archive_directory_count',0x51bbd4,4),('_g_archive_last_stream_handle',0x365a4,4),('_g_public_file_count',0x56e638,4),('_g_public_file_handles',0x56e640,64),('_g_archive_array_state_5177d0',0x5177d0,0x4000)]
+STRINGS=[(int(x['rva'],0),x['bytes'])for x in archive_storage_strings(proof)]
+DATA_SPECS=[('_g_archive_stream',0x51bbd0,4),('_g_archive_directory_count',0x51bbd4,4),('_g_archive_last_stream_handle',0x365a4,4),('_g_public_file_count',0x56e638,4),('_g_public_file_handles',0x56e640,64),('_g_archive_array_state_5177d0',0x5177d0,0x4000)]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 def u32(u,a):return struct.unpack('<I',u.mem_read(a,4))[0]
 def read_cstring(u,a,limit=512):
@@ -32,9 +33,11 @@ def read_cstring(u,a,limit=512):
   out.append(b)
  raise AssertionError('unterminated string')
 def describe_data(coffs,oracle,specs=None):
- pe=PE(oracle);fields=[]
- for name,rv,n in (DATA_SPECS if specs is None else specs):
-  owners=[(c,s)for c in coffs for s in c.symbols.values()if s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0)];assert len(owners)==1,name;c,s=owners[0]
+ pe=PE(oracle);fields=[];spelled={data for _,data in pooled(coffs)}
+ # The strings of archive_lifecycle.c have no user in these units; every string that is spelled here must be the original one.
+ strings=image_strings(coffs,pe,[(rv,n)for rv,n in STRINGS if pe.read_rva(rv,n)in spelled])
+ for name,rv,n in strings+(DATA_SPECS if specs is None else specs):
+  owners=[(c,s)for c in coffs for s in c.symbols.values()if s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0)];assert len(owners)==1 or name.startswith('??_C@'),name;c,s=owners[0]
   if s['section']==0:assert s['value']==n;raw=bytes(n)
   else:section=c.sections[s['section']-1];assert s['value']+n<=section['size']and not section['relocations'];raw=section['data'][s['value']:s['value']+n]if section['data']else bytes(n)
   sec=next(t for t in pe.pe.sections if t.VirtualAddress<=rv and rv+n<=t.VirtualAddress+t.Misc_VirtualSize);virtual=rv>=sec.VirtualAddress+sec.SizeOfRawData;assert raw==(bytes(n)if virtual else pe.read_rva(rv,n)),name
@@ -45,7 +48,7 @@ def build(oracle,out,normalizer=None,backend=None,read_source=None,virtual_sourc
  files=[ROOT/p for p in (SOURCE_FILES if source_files is None else source_files)]+[ROOT/'src/pc/exe_helpers.c']
  replacements={'archive_names.c':normalizer,'archive_backend.c':backend,'archive_read.c':read_source,'virtual_file.c':virtual_source};files=[Path(replacements.get(p.name)or p).resolve()for p in files]
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- watched={Path(__file__),oracle,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',ROOT/'evidence/archive_storage_closure_2026_10_11.json',ROOT/'evidence/host_music_paths_data.json',oracle.parents[3]/'assets/pc/HERCULES/HERCULES.FS',ROOT/'scripts/host_resize_differential.py',ROOT/'scripts/crt_copy_evidence.py',Path(library['archive']),*[ROOT/'scripts'/p for p in ['match.py','coff.py','masked.py','pe.py','env.py','title_behavioral.py','legacy_replay.py']]}
+ watched={Path(__file__),oracle,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',ROOT/'evidence/archive_storage_closure_2026_10_11.json',ROOT/'evidence/host_music_paths_data.json',oracle.parents[3]/'assets/pc/HERCULES/HERCULES.FS',ROOT/'scripts/host_resize_differential.py',ROOT/'scripts/crt_copy_evidence.py',Path(library['archive']),*[ROOT/'scripts'/p for p in ['match.py','coff.py','masked.py','pe.py','env.py','title_behavioral.py','legacy_replay.py','pooled_literals.py']]}
  for p in files:watched.update(context_files(p))
  pins={str(p):sha(p)for p in watched};compiles=[];coffs=[]
  for p in files:

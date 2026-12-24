@@ -5,7 +5,9 @@
 enum { config_bytes = 0x48 };
 static wchar_t profile_directory[MAX_PATH];
 static wchar_t config_path[MAX_PATH];
-extern char g_registry_key[], g_registry_value_name[];
+/* The key and value name of cleanup_registry.c and host_config_readers.c. */
+static const char registry_key[] = "Software\\Disney Interactive\\Hercules\\1.00";
+static const char registry_value_name[] = "Config";
 extern _Noreturn void __cdecl archive_fatal(const char *message);
 
 static bool resolve_directory(const char *path, wchar_t output[MAX_PATH])
@@ -60,7 +62,7 @@ LONG native_profile_open_key(HKEY root, LPCSTR path, DWORD options, REGSAM acces
 {
     (void)options;
     (void)access;
-    if (root != HKEY_LOCAL_MACHINE || strcmp(path, g_registry_key) || !config_path[0]) {
+    if (root != HKEY_LOCAL_MACHINE || strcmp(path, registry_key) || !config_path[0]) {
         *result = NULL;
         return ERROR_FILE_NOT_FOUND;
     }
@@ -84,7 +86,7 @@ LONG native_profile_query_value(HKEY key, LPCSTR name, LPDWORD reserved, LPDWORD
 {
     (void)reserved;
     (void)type;
-    if (key != profile_key() || strcmp(name, g_registry_value_name) || *size != config_bytes)
+    if (key != profile_key() || strcmp(name, registry_value_name) || *size != config_bytes)
         return ERROR_INVALID_PARAMETER;
     HANDLE file = CreateFileW(config_path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE,
                               NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -103,7 +105,7 @@ LONG native_profile_set_value(HKEY key, LPCSTR name, DWORD reserved, DWORD type,
 {
     wchar_t temporary[MAX_PATH];
     (void)reserved;
-    if (key != profile_key() || strcmp(name, g_registry_value_name) || type != REG_BINARY || size != config_bytes)
+    if (key != profile_key() || strcmp(name, registry_value_name) || type != REG_BINARY || size != config_bytes)
         return ERROR_INVALID_PARAMETER;
     if (!GetTempFileNameW(profile_directory, L"cfg", 0, temporary))
         archive_fatal("could not create the temporary profile Config file");

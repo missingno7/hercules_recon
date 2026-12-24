@@ -11,7 +11,6 @@ extern size_t __cdecl archive_read(void *, size_t, size_t, int);
 unsigned long g_archive_directory_count;
 FILE *g_archive_stream;
 int g_archive_last_stream_handle;
-char g_archive_open_error_format[] = "PC_fopen(\"%s\")";
 
 static int checks, failures;
 static char normalized_path[128];

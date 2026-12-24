@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#define SAME(text, expected) ((text) && !strcmp((text), (expected)))
 #include "../src/shared/resource_context.h"
 #include "../src/shared/engine_interface.h"
 #include "../src/pc/host_file_callbacks.h"
@@ -9,14 +10,6 @@ ResourceCallbackContext *g_resource_context;
 EngineInterface g_host_engine_interface;
 /* Synthetic fixture storage only; this does not claim the shipped capacity. */
 char g_resource_filename[512];
-char g_resource_filename_format[] = "%s%s";
-char g_resource_loading_format[] = "Loading %s @ 0x%x,size %d ";
-char g_resource_async_open_failure_format[] = "Unable to open %s (%d)\n";
-char g_resource_sync_open_failure_format[] = "Unable to open %s \n";
-char g_resource_sync_loaded_format[] = "- Loaded \n";
-char g_resource_close_failure_format[] = "- Failed \n";
-char g_resource_close_success_format[] = "- Closed \n";
-char g_resource_opening_format[] = "Opening %s";
 unsigned long g_resource_prepare_scalar;
 
 #define MAX_CALLS 32
@@ -167,7 +160,7 @@ void __cdecl host_diagnostic(const char *format, ...)
     last_diagnostic_format = format;
     diagnostic_integer = 0;
     diagnostic_pointer = 0;
-    if (format == g_resource_loading_format) {
+    if (SAME(format, "Loading %s @ 0x%x,size %d ")) {
         record_event('L');
         va_start(args, format);
         path = va_arg(args, char *);
@@ -186,22 +179,22 @@ void __cdecl host_diagnostic(const char *format, ...)
             set_context(loading_redirect);
             loading_redirect = 0;
         }
-    } else if (format == g_resource_sync_open_failure_format) {
+    } else if (SAME(format, "Unable to open %s \n")) {
         record_event('F');
         va_start(args, format);
         path = va_arg(args, char *);
         va_end(args);
         strncpy(diagnostic_filename, path, sizeof(diagnostic_filename) - 1);
-    } else if (format == g_resource_async_open_failure_format) {
+    } else if (SAME(format, "Unable to open %s (%d)\n")) {
         record_event('A');
         va_start(args, format);
         path = va_arg(args, char *);
         diagnostic_integer = va_arg(args, int);
         va_end(args);
         strncpy(diagnostic_filename, path, sizeof(diagnostic_filename) - 1);
-    } else if (format == g_resource_sync_loaded_format) {
+    } else if (SAME(format, "- Loaded \n")) {
         record_event('D');
-    } else if (format == g_resource_close_failure_format) {
+    } else if (SAME(format, "- Failed \n")) {
         record_event('X');
         if (close_diag_redirect != 0) {
             set_context(close_diag_redirect);
@@ -328,14 +321,14 @@ static void test_prepare_and_sync(void)
     expect("sync reloads live handle after diagnostic and read", read_index == 2 && read_handles[0] == 33 && read_handles[1] == 22 && closed_handles[0] == 44 && closed_handles[1] == 22);
     expect("sync captures destination and request despite short read", read_destinations[0] == data_a && read_destinations[1] == data_a && read_sizes[0] == 3000 && read_sizes[1] == 3000);
     expect("sync records captured loading arguments before log mutation", loading_diagnostic_calls == 2 && loading_diagnostic_pointer == data_a && loading_diagnostic_integer == 3000);
-    expect("sync success status is written to post-close context before loaded log", contexts[5].transfer_status_0dc == 0 && last_diagnostic_format == g_resource_sync_loaded_format);
+    expect("sync success status is written to post-close context before loaded log", contexts[5].transfer_status_0dc == 0 && SAME(last_diagnostic_format, "- Loaded \n"));
     expect("sync failure-close retry and completion order", strcmp(events, "EOLRCOLRCD") == 0);
 
     reset_fixture();
     queue_open(-1, 0);
     result = host_file_sync("BAD", ".DAT", data_a, 8);
     expect("sync initial open failure returns zero", result == 0);
-    expect("sync failure logs filename and skips read/close", open_index == 1 && read_index == 0 && close_index == 0 && last_diagnostic_format == g_resource_sync_open_failure_format && strcmp(diagnostic_filename, "BAD.DAT") == 0);
+    expect("sync failure logs filename and skips read/close", open_index == 1 && read_index == 0 && close_index == 0 && SAME(last_diagnostic_format, "Unable to open %s \n") && strcmp(diagnostic_filename, "BAD.DAT") == 0);
 }
 
 static void test_async_and_length(void)
@@ -364,7 +357,7 @@ static void test_async_and_length(void)
     queue_open(-1, 0);
     result = host_file_async("BAD", ".BIN", 99, data_a, 0x1234UL);
     expect("async open error returns three and keeps service state", result == 3 && contexts[0].mode_09c == 3 && contexts[0].destination_cursor_a4 == data_b + 8 && contexts[0].total_sectors_0a0 == 19 && contexts[0].remaining_sectors_09e == -5 && contexts[0].countdown_0bc == 27 && contexts[0].transfer_status_0dc == 0x123);
-    expect("async open error records handle and formats byte request", contexts[0].virtual_handle_0b8 == -1 && seek_index == 0 && last_diagnostic_format == g_resource_async_open_failure_format && diagnostic_integer == 0x1234);
+    expect("async open error records handle and formats byte request", contexts[0].virtual_handle_0b8 == -1 && seek_index == 0 && SAME(last_diagnostic_format, "Unable to open %s (%d)\n") && diagnostic_integer == 0x1234);
 
     for (i = 0; i < (int)(sizeof(requests) / sizeof(requests[0])); ++i) {
         reset_fixture();
@@ -405,7 +398,7 @@ static void test_cancel_and_progress(void)
     contexts[0].unknown_0ac = 7;
     queue_close(4, 0);
     host_cancel_load();
-    expect("cancel close failure preserves mode and opaque field", contexts[0].mode_09c == 1 && contexts[0].unknown_0ac == 7 && last_diagnostic_format == g_resource_close_failure_format);
+    expect("cancel close failure preserves mode and opaque field", contexts[0].mode_09c == 1 && contexts[0].unknown_0ac == 7 && SAME(last_diagnostic_format, "- Failed \n"));
 
     reset_fixture();
     contexts[0].mode_09c = 1;

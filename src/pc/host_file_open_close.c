@@ -14,25 +14,25 @@ int __cdecl host_file_open_only(const char *prefix, const char *suffix)
     if (g_host_engine_interface.context_004->mode_09c == 1)
         return 0;
     host_file_prepare();
-    sprintf(g_resource_filename, g_resource_filename_format, prefix, suffix);
+    sprintf(g_resource_filename, "%s%s", prefix, suffix);
     opened = virtual_file_open(g_resource_filename, 0, 0);
     g_host_engine_interface.context_004->virtual_handle_0b8 = opened;
     if (g_host_engine_interface.context_004->virtual_handle_0b8 == -1) {
-        host_diagnostic(g_resource_sync_open_failure_format, g_resource_filename);
+        host_diagnostic("Unable to open %s \n", g_resource_filename);
         return 0;
     }
-    host_diagnostic(g_resource_opening_format, g_resource_filename);
+    host_diagnostic("Opening %s ", g_resource_filename);
     return opened;
 }
 
 int __cdecl host_frame_close_state(void)
 {
     if (virtual_file_close(g_host_engine_interface.context_004->virtual_handle_0b8) != 0) {
-        host_diagnostic(g_resource_close_failure_format);
+        host_diagnostic("- Failed \n");
         return 0;
     }
     g_host_engine_interface.context_004->unknown_0ac = 0;
     g_host_engine_interface.context_004->mode_09c = 0;
-    host_diagnostic(g_resource_close_success_format);
+    host_diagnostic("- Closed \n");
     return 1;
 }

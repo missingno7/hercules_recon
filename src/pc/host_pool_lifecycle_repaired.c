@@ -24,7 +24,6 @@ struct HostPoolState {
 };
 
 extern HostPoolState g_host_pool;
-extern const char g_fmt_compact[];
 extern void __cdecl host_free(void *payload);
 extern void __cdecl coalesce_pool(U32 pool_id);
 extern U32 __cdecl count_used(U32 pool_id);
@@ -107,7 +106,7 @@ U32 __cdecl compact_pool(U32 pool_id, U32 byte_limit)
                             *owner_slot = destination;
 
                             coalesce_pool(pool_id);
-                            host_diagnostic(g_fmt_compact, pool_id, destination, (words << 2) - 8);
+                            host_diagnostic("CompactMalloc Heap%d @ 0x%x,Size %d\n", pool_id, destination, (words << 2) - 8);
                             if (moved_words > 0x8000)
                                 return 0;
                         }

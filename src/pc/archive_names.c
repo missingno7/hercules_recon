@@ -2,9 +2,6 @@
 
 /* One shared-scratch view; these external bounds are intentionally unknown. */
 extern char g_archive_scratch[];
-extern char g_archive_prefix_maps[15];
-extern char g_archive_prefix_chop[15];
-extern char g_archive_prefix_sonix[18];
 
 char * __cdecl archive_normalize_name(const char *input)
 {
@@ -35,18 +32,18 @@ char * __cdecl archive_normalize_name(const char *input)
     switch ((signed char)g_archive_scratch[start]) {
     case 'O':
         start -= 12;
-        memcpy(&g_archive_scratch[start], g_archive_prefix_maps, 15);
+        memcpy(&g_archive_scratch[start], "M:\\GRAFIX\\MAPS", 15);
         g_archive_scratch[start + 14] = '\\';
         return &g_archive_scratch[start];
     case 'P':
         start -= 12;
-        memcpy(&g_archive_scratch[start], g_archive_prefix_chop, 15);
+        memcpy(&g_archive_scratch[start], "M:\\GRAFIX\\CHOP", 15);
         g_archive_scratch[start + 14] = '\\';
         return &g_archive_scratch[start];
     case 'Q':
     case 'R':
         start -= 15;
-        memcpy(&g_archive_scratch[start], g_archive_prefix_sonix, 18);
+        memcpy(&g_archive_scratch[start], "M:\\LANGUAGE\\SONIX", 18);
         g_archive_scratch[start + 17] = '\\';
         return &g_archive_scratch[start];
     case 'N':

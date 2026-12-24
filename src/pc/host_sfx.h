@@ -20,9 +20,6 @@ typedef char sfx_tone_byte_at2[(offsetof(HostSfxToneAttributes,byte_002)==2)?1:-
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char g_host_sfx_load_text[],g_host_sfx_filename[];
-extern char g_host_sfx_warning_begin[],g_host_sfx_warning_detail[];
-extern char g_host_sfx_warning_program[],g_host_sfx_warning_end[];
 short __cdecl host_sfx_program_attributes_be60(short,short,HostSfxProgramAttributes *);
 short __cdecl host_sfx_tone_attributes_bec0(short,short,short,HostSfxToneAttributes *);
 int __cdecl host_sfx_load_1330(unsigned char,unsigned char);

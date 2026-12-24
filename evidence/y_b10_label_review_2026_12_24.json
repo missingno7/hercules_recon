@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "profile": "reviewed-binding-rename-v1",
+  "reason": "The accepted rows compile to the same bytes with the same relocation offsets, types and destinations. VC5 numbers the labels of the whole unit, so changed neighbours renumbered their switch labels. Old and new names are paired by the relocation offset in the two objects, and every record keeps its address, size and uses. A text that had an invented array name is now the string literal at its use. The accepted rows compile to the same bytes and relocations; the compiler-named literal has the same bytes, extent and address as the array it replaces. ",
+  "evidence_files": {},
+  "bindings": {
+    "exe.host_file_cancel_3ea0": {
+      "bindings_path": "evidence/bind3_bindings_2026_10_27.json",
+      "bindings_sha256": "71cc5bab6f49ca985cd78f39222c0858ae1f24448a9693fb1a7b8ac86070e6b6",
+      "renames": {
+        "_g_resource_close_failure_format": "??_C@_0L@OAEP@?9?5Failed?5?6?$AA@"
+      }
+    },
+    "exe.host_frame_close_state_3d30": {
+      "bindings_path": "evidence/exe_filedata_bindings_2026_10_26.json",
+      "bindings_sha256": "96719be9c460b23b1db2c2817926379142b0a80fa549a55a4f0da14aeb29ec77",
+      "renames": {
+        "_g_resource_close_failure_format": "??_C@_0L@OAEP@?9?5Failed?5?6?$AA@",
+        "_g_resource_close_success_format": "??_C@_0L@HGPA@?9?5Closed?5?6?$AA@"
+      }
+    },
+    "exe.host_music_initialize_10e0": {
+      "bindings_path": "evidence/exe_filedata_bindings_2026_10_26.json",
+      "bindings_sha256": "96719be9c460b23b1db2c2817926379142b0a80fa549a55a4f0da14aeb29ec77",
+      "renames": {
+        "_g_host_music_init_text": "??_C@_0BE@PGBL@?6?5InitSoundControls?$AA@"
+      }
+    },
+    "eng3.19410": {
+      "bindings_path": "evidence/rename_cab3245a2d64_4588b464dbf0.json",
+      "bindings_sha256": "b31ac9aeea15532c4091f6d411fba9c6920021ab849188bba4ea73198ff1b8d0",
+      "renames": {
+        "$L3095": "$L3094"
+      }
+    }
+  }
+}

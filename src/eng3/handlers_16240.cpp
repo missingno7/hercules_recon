@@ -2645,7 +2645,9 @@ extern signed char g_eng3_spread_4063b;
 extern signed char g_eng3_spread_4063c;
 extern short g_eng3_4063e;
 extern void (*g_eng3_after_draw_4064c)(void);
-extern unsigned long g_eng3_40628;
+extern unsigned char g_eng3_40628;
+extern unsigned char g_eng3_40629;
+extern unsigned char g_eng3_4062a;
 /* Map header globals 0x40650..0x4078b (one object: stores to its arrays reload its pointers). */
 typedef struct Eng3Map {
     unsigned long *table_50;
@@ -3213,9 +3215,9 @@ void eng3_1af10(void)
     g_eng3_map_40650.layers_74 = (Eng3Layer *)(p + (*p >> 2));
     p++;
     colour = *p++;
-    *(unsigned char *)&g_eng3_40628 = colour;
-    *((unsigned char *)&g_eng3_40628 + 1) = colour >> 8;
-    *((unsigned char *)&g_eng3_40628 + 2) = colour >> 16;
+    g_eng3_40628 = colour;
+    g_eng3_40629 = colour >> 8;
+    g_eng3_4062a = colour >> 16;
     for (i = 0; i < lanes; i++, p++) {
         g_eng3_map_40650.lanes_84[i] = (unsigned long *)((unsigned short *)p + (*p >> 1));
         g_eng3_map_40650.lane_columns_144[i] = ((short *)g_eng3_map_40650.lanes_84[i])[0];
@@ -3358,7 +3360,7 @@ unsigned short eng3_1b4a0(unsigned short x, short y, unsigned short z, int layer
     unsigned char *shape;
     long cx, cz, height, dy;
     int flag, info;
-    int count, lane, zs, ys, xs;
+    int count, lane, zs, xs, ys;
 
     x -= 0x40;
     z += 0x300;

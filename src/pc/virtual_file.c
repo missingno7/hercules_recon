@@ -2,9 +2,6 @@
 #include <stdio.h>
 extern int g_public_file_count;
 extern int g_public_file_handles[16];
-extern char g_open_capacity_error[], g_open_mode_error[];
-extern char g_seek_handle_error[], g_read_handle_error[];
-extern char g_archive_read_mode[];
 extern void __cdecl archive_fatal(const char *message);
 extern int __cdecl archive_open(const char *path, const char *mode);
 extern int __cdecl archive_close(int handle);
@@ -16,13 +13,13 @@ int __cdecl virtual_file_open(const char *path, int mode, int ignored)
 {
     int slot;
     if (g_public_file_count >= 16)
-        archive_fatal(g_open_capacity_error);
+        archive_fatal("PCopen(1)");
     if (mode != 0)
-        archive_fatal(g_open_mode_error);
+        archive_fatal("PCopen(2)");
     for (slot=0;slot<16;++slot)
         if (g_public_file_handles[slot]==0)
             break;
-    g_public_file_handles[slot]=archive_open(path,g_archive_read_mode);
+    g_public_file_handles[slot]=archive_open(path,"rb");
     ++g_public_file_count;
     return slot+1;
 }
@@ -31,7 +28,7 @@ long __cdecl virtual_file_seek(int handle, long offset, int mode)
 {
     int origin;
     if (handle>g_public_file_count || handle<1 || g_public_file_handles[handle-1]==0)
-        archive_fatal(g_seek_handle_error);
+        archive_fatal("PClseek(1)");
     origin = mode==0 ? 0 : mode==1 ? 1 : 2;
     archive_seek(g_public_file_handles[handle-1],offset,origin);
     return archive_position(g_public_file_handles[handle-1]);
@@ -40,7 +37,7 @@ long __cdecl virtual_file_seek(int handle, long offset, int mode)
 size_t __cdecl virtual_file_read(int handle, void *destination, size_t bytes)
 {
     if (handle>g_public_file_count || handle<1 || g_public_file_handles[handle-1]==0)
-        archive_fatal(g_read_handle_error);
+        archive_fatal("PCread(1)");
     return archive_read(destination,1,bytes,g_public_file_handles[handle-1]);
 }
 

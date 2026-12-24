@@ -1,11 +1,9 @@
 #include <stdio.h>
 #include <string.h>
+#define SAME(text, expected) ((text) && !strcmp((text), (expected)))
 #include "../src/pc/virtual_file.c"
 int g_public_file_count;
 int g_public_file_handles[16];
-char g_open_capacity_error[]="PCopen(1)",g_open_mode_error[]="PCopen(2)";
-char g_seek_handle_error[]="PCseek",g_read_handle_error[]="PCread";
-char g_archive_read_mode[]="rb";
 static unsigned long checks,failures;
 static int fatal_calls,open_calls,seek_calls,position_calls,read_calls,close_calls;
 static const char *fatal_message;
@@ -64,7 +62,7 @@ int main(void) {
     EXPECT(virtual_file_close(1)==close_result);
     EXPECT(g_public_file_count==1 && g_public_file_handles[1]==102);
     EXPECT(virtual_file_read(2,destination,0xfedcba98U)==read_result);
-    EXPECT(fatal_calls==1 && fatal_message==g_read_handle_error);
+    EXPECT(fatal_calls==1 && SAME(fatal_message, "PCread(1)"));
     EXPECT(read_destination==destination && read_size==1 && read_count==0xfedcba98U && backend_handle==102);
     for(i=0;i<3;++i) {
         reset();g_public_file_count=2;g_public_file_handles[1]=90;
@@ -85,18 +83,18 @@ int main(void) {
     reset();g_public_file_count=1;g_public_file_handles[3]=90;
     redirect_slot=3;redirect_value=91;
     EXPECT(virtual_file_seek(4,4L,0)==position_result);
-    EXPECT(fatal_calls==1 && fatal_message==g_seek_handle_error && backend_handle==91);
+    EXPECT(fatal_calls==1 && SAME(fatal_message, "PClseek(1)") && backend_handle==91);
     for(i=0;i<16;++i) {
         reset();g_public_file_count=15;
         for(handle=0;handle<16;++handle)g_public_file_handles[handle]=100+handle;
         g_public_file_handles[i]=0;
         EXPECT(virtual_file_open(path,0,0x12345678)==i+1);
         EXPECT(g_public_file_handles[i]==77 && g_public_file_count==16);
-        EXPECT(open_path==path && open_mode==g_archive_read_mode && open_calls==1 && fatal_calls==0);
+        EXPECT(open_path==path && SAME(open_mode, "rb") && open_calls==1 && fatal_calls==0);
     }
     reset();g_public_file_count=16;
     EXPECT(virtual_file_open(path,3,0)==1);
-    EXPECT(fatal_calls==2 && fatal_message==g_open_mode_error && open_calls==1 && g_public_file_count==17);
+    EXPECT(fatal_calls==2 && SAME(fatal_message, "PCopen(2)") && open_calls==1 && g_public_file_count==17);
     reset();open_result=0;
     EXPECT(virtual_file_open(path,0,0)==1);
     EXPECT(g_public_file_count==1 && g_public_file_handles[0]==0);

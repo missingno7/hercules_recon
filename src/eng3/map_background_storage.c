@@ -1,5 +1,8 @@
-/* ENG3 background packed DWORD: native BYTE stores at+0/+1/+2 and DWORD read at+0. */
-unsigned long g_eng3_40628;
+/* ENG3 background colour: three byte variables, as ENG1 70cf0/70cf1/70cf2. Native BYTE stores at
+   40628/40629/4062a (0x1af10); 0xaaa0 reads red through a masked DWORD load, green and blue as bytes. */
+unsigned char g_eng3_40628;
+unsigned char g_eng3_40629;
+unsigned char g_eng3_4062a;
 
 /* Per-level clear colour, same native DWORD/BYTE access pattern. */
 unsigned long g_eng3_431d0;

@@ -2,6 +2,7 @@
  * Fatal UI/termination and initial data remain explicit fixture boundaries. */
 #include <stdio.h>
 #include <string.h>
+#define SAME(text, expected) ((text) && !strcmp((text), (expected)))
 #include <setjmp.h>
 #include "../src/pc/archive_arrays.h"
 ArchiveArrayState g_archive_array_state_5177d0;
@@ -13,19 +14,8 @@ unsigned long g_archive_directory_count;
 int g_archive_last_stream_handle=-1;
 int g_public_file_count;
 int g_public_file_handles[16];
-char g_archive_read_mode[]="rb";
-char g_archive_filename[]="hercules.fs";
-char g_archive_init_open_failure[]="PC_InitFileSys(1)";
-char g_archive_init_read_failure[]="PC_InitFileSys(2)";
-char g_archive_init_sort_failure[]="PC_InitFileSys(3)";
-char g_archive_open_error_format[]="PC_fopen(\"%s\")";
-char g_open_capacity_error[]="PCopen(1)",g_open_mode_error[]="PCopen(2)";
-char g_seek_handle_error[]="PCseek",g_read_handle_error[]="PCread";
 /* Synthetic backing extent; no assertion about target scratch capacity. */
 char g_archive_scratch[512];
-char g_archive_prefix_maps[15]="M:\\GRAFIX\\MAPS";
-char g_archive_prefix_chop[15]="M:\\GRAFIX\\CHOP";
-char g_archive_prefix_sonix[18]="M:\\LANGUAGE\\SONIX";
 extern void archive_initialize(void);
 extern void archive_shutdown(void);
 extern int virtual_file_open(const char*,int,int);
@@ -54,7 +44,7 @@ int main(void) {
     g_archive_directory[1].key=name_hash(archive_normalize_name("B"));
     g_archive_directory[1].offset=0x3004;g_archive_directory[1].length=4;
     /* test_pilot executes in a fresh ignored build/tests directory. */
-    created=fopen(g_archive_filename,"wb");
+    created=fopen("hercules.fs","wb");
     if(!created)return 2;
     EXPECT(fwrite(g_archive_directory,0x3000,1,created)==1);
     EXPECT(fwrite(payload,1,8,created)==8);
@@ -81,11 +71,11 @@ int main(void) {
     if(setjmp(fatal_jump)==0) {
         virtual_file_read(second,bytes,1);
         EXPECT(0);
-    } else EXPECT(fatal_seen==g_read_handle_error);
+    } else EXPECT(SAME(fatal_seen, "PCread(1)"));
     EXPECT(virtual_file_close(second)==-1);
     EXPECT((archive_shutdown(), g_archive_stream==0));
     EXPECT((archive_shutdown(), g_archive_stream==0));
-    EXPECT(remove(g_archive_filename)==0);
+    EXPECT(remove("hercules.fs")==0);
     printf("archive pipeline: %d checks, %d failures\n",checks,failures);
     return failures?1:0;
 }

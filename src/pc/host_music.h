@@ -15,8 +15,6 @@ extern EngineInterface g_host_engine_interface;
 extern HostMusicPathRecord g_host_music_paths_rva_35178[];
 /* Sixteen-slot registration prefix, not a complete original ownership claim. */
 extern void *g_host_music_bank_headers_rva_68e790[16];
-extern char g_host_music_init_text[],g_host_music_load_text[],g_host_music_filename[];
-extern char g_host_music_open_error[],g_host_music_download_error[];
 void __cdecl host_music_apply_1000(void);
 void __cdecl host_music_signal_1090(void);
 void __cdecl host_music_set_bases_10b0(MusicU32,MusicU32);

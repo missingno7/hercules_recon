@@ -61,7 +61,6 @@ source_units = [
     ("audio", "audio_small_helpers", source_root / "src/pc/audio_small_helpers.c"),
     ("registry_storage", "registry_storage", source_root / "src/shared/registry_storage.c"),
     ("audio_storage", "audio_gain_storage", source_root / "src/pc/audio_gain_storage.c"),
-    ("literals", "registry_literals", source_root / "src/shared/registry_literals.c"),
     ("startup_storage", "host_startup_storage", source_root / "src/pc/host_startup_storage.c"),
 ]
 for _, _, source in source_units:
@@ -145,6 +144,7 @@ sys.path.insert(0, r"C:/tools/hercules/python")
 sys.path.insert(0, r"C:/tools/hercules/renderer-oracle-python")
 from pe import PE
 from coff import COFF
+from pooled_literals import pooled, pooled_name
 from match import compare
 from masked import masked_compare
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
@@ -265,13 +265,19 @@ for symbol_name, expected_owner in {
     "_g_registry_config": "registry_storage",
     "_g_exe_79e438": "audio_storage",
     "_g_exe_79e43c": "audio_storage",
-    "_g_registry_key": "literals",
-    "_g_registry_value_name": "literals",
 }.items():
     if object_symbol_owners.get(symbol_name) != [expected_owner]:
         raise RuntimeError(f"Shared storage/literal provider identity changed for {symbol_name}: {object_symbol_owners.get(symbol_name)}")
-for symbol_name in ("_g_registry_config", "_g_exe_79e438", "_g_exe_79e43c",
-                    "_g_registry_key", "_g_registry_value_name"):
+# The write path and the read path spell the same two strings; the original has one copy of each.
+pooled_by_object = {name: set(pooled([coff])) for name, coff in objects.items()}
+for rva, size in ((0x36184, 42), (0x361b0, 7)):
+    payload = pe.read_rva(rva, size)
+    literal = pooled_name(objects.values(), payload)
+    if [name for name in objects if (literal, payload) in pooled_by_object[name]] != ["reader", "cleanup"]:
+        raise RuntimeError(f"Shared registry literal provider identity changed for {literal}")
+if len({name for found in pooled_by_object.values() for name, _ in found}) != len(set().union(*pooled_by_object.values())):
+    raise RuntimeError("One pooled literal name has two contents")
+for symbol_name in ("_g_registry_config", "_g_exe_79e438", "_g_exe_79e43c"):
     if symbol_name in {sym["name"] for sym in startup_storage.symbols.values() if sym["section"] > 0}:
         raise RuntimeError(f"Duplicate Config/audio/literal storage in startup provider: {symbol_name}")
 if len(startup_storage_prefixes) != 12 or not all(row["exact_initial_bytes"] for row in startup_storage_prefixes):
@@ -341,6 +347,8 @@ def map_candidate_objects(uc):
     for obj_index, (object_name, coff) in enumerate(object_items):
         for symbol in coff.symbols.values():
             if symbol["section"] > 0 and not symbol["name"].startswith("."):
+                if symbol["name"].startswith("??_C@") and symbol["name"] in definitions:
+                    continue  # One pooled literal: checked complete and equal below, before any mapping.
                 if symbol["name"] in definitions:
                     raise RuntimeError(
                         f"duplicate candidate definition {symbol['name']}: "
@@ -394,7 +402,7 @@ def map_candidate_objects(uc):
         funcs[symbol_name] = symbols[symbol_name]
     bound_names = [
         "_g_registry_config", "_g_exe_79e438", "_g_exe_79e43c",
-        "_g_registry_key", "_g_registry_value_name", "_g_exe_b9e458",
+        "_g_exe_b9e458",
         "_g_config_default_values_rva_36158", "_g_config_table_a_rva_56e4f0",
         "_g_config_table_b_rva_56e560", "_g_startup_apply_guard_rva_51c450",
         "_g_host_input_joy_available_rva_79e8a0", "_g_host_input_joy_caps_rva_79e8b0",
@@ -811,8 +819,8 @@ for label, (entry, fixture) in scenarios.items():
 
 if len(results) != 24:
     raise AssertionError(f"The bounded scenario inventory changed: {len(results)} != 24")
-if len(compile_commands) != 9:
-    raise AssertionError(f"Provider inventory changed: {len(compile_commands)} != 9")
+if len(compile_commands) != 8:
+    raise AssertionError(f"Provider inventory changed: {len(compile_commands)} != 8")
 for row in startup_storage_prefixes:
     binding = candidate_symbol_bindings[row["symbol"]]
     address = int(binding["address"], 16)
@@ -825,8 +833,6 @@ for symbol_name, owner in {
     "_g_registry_config": "registry_storage",
     "_g_exe_79e438": "audio_storage",
     "_g_exe_79e43c": "audio_storage",
-    "_g_registry_key": "literals",
-    "_g_registry_value_name": "literals",
 }.items():
     if candidate_symbol_bindings[symbol_name]["provider"] != owner:
         raise RuntimeError(f"Candidate shared provider changed for {symbol_name}")

@@ -6,9 +6,6 @@ extern int __cdecl name_hash(const char *);
 
 /* A synthetic test backing store, not a declaration of target capacity. */
 char g_archive_scratch[512];
-char g_archive_prefix_maps[15] = "M:\\GRAFIX\\MAPS";
-char g_archive_prefix_chop[15] = "M:\\GRAFIX\\CHOP";
-char g_archive_prefix_sonix[18] = "M:\\LANGUAGE\\SONIX";
 
 static int checks;
 static int failures;

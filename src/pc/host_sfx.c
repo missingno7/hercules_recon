@@ -1,11 +1,13 @@
-/* Measured compiler steering (owner ruling 2026-12-24): the Windows/stdio
+/* Measured compiler steering (owner ruling 2026-12-24): the Windows/stdio/time
  * translation-unit context fixes address operand order in 0x1330 while keeping
- * both attribute readers instruction/reference unchanged. Original includes
+ * both attribute readers instruction/reference unchanged. With the strings as
+ * literals, no set of fewer standard headers gives that order. Original includes
  * are not identified by this experiment. */
 #ifdef _WIN32
 #include <windows.h>
 #endif
 #include <stdio.h>
+#include <time.h>
 /* Original PC SFX loading source hypothesis; source names/TU unproved. */
 #include <string.h>
 #include "host_sfx.h"
@@ -53,13 +55,13 @@ int __cdecl host_sfx_load_1330(unsigned char bank,unsigned char slot)
     HostSfxToneAttributes tone;
     int bank_index = bank;
     int slot_index = slot;
-    host_diagnostic(g_host_sfx_load_text,bank_index,slot_index);
+    host_diagnostic("LoadSfx %d %d\n",bank_index,slot_index);
     SFX_WORD(0x2b0+slot_index*2)=(unsigned short)bank;
-    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,g_host_sfx_filename);
+    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,"SFX.SFX");
     aligned=bytes&0xfffff800UL;
     if (host_allocate((void **)(SFX_CONTEXT+(0x13c+slot_index*4)),aligned+0x1000UL,0x10)==0)
         return -1;
-    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,g_host_sfx_filename,
+    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,"SFX.SFX",
                    SFX_POINTER((0x13c+slot_index*4)),bytes);
     cursor=(MusicU32 *)SFX_POINTER((0x13c+slot_index*4));
     base=(MusicU8 *)cursor;
@@ -67,11 +69,11 @@ int __cdecl host_sfx_load_1330(unsigned char bank,unsigned char slot)
     SFX_POINTER((0x150+slot_index*4))=base+cursor[1];
     empty_host_callback();
     if (host_music_bank_register_c040(SFX_POINTER((0x150+slot_index*4)),(short)slot)<0) {
-        host_diagnostic(g_host_music_open_error);
+        host_diagnostic("\n Unable to open VAB");
         return -1;
     }
     if (host_music_bank_preload_c090(SFX_POINTER(0x164+slot_index*4),(short)slot)<0) {
-        host_diagnostic(g_host_music_download_error);
+        host_diagnostic("\n Unable to down load VAB");
         return -1;
     }
     (void)return_true(1);
@@ -84,10 +86,10 @@ int __cdecl host_sfx_load_1330(unsigned char bank,unsigned char slot)
         (void)host_sfx_program_attributes_be60((short)slot,(short)program,&attributes);
         if (attributes.sample_006!=0) {
             if (SFX_BYTE(0x2f0+(long)attributes.sample_006*3)!=0xff) {
-                host_diagnostic(g_host_sfx_warning_begin);
-                host_diagnostic(g_host_sfx_warning_detail);
-                host_diagnostic(g_host_sfx_warning_program,program,(int)attributes.sample_006);
-                host_diagnostic(g_host_sfx_warning_end);
+                host_diagnostic("\n***********************************************************");
+                host_diagnostic("\n\nTwo or more sound effects have been assigned the same ");
+                host_diagnostic("\nattribute number:: FX_ID %d Attribute %d",program,(int)attributes.sample_006);
+                host_diagnostic("\n\n***********************************************************");
             }
             SFX_BYTE(0x2f0+(long)attributes.sample_006*3)=(MusicU8)slot;
             SFX_BYTE(0x2f1+(long)attributes.sample_006*3)=(MusicU8)program;

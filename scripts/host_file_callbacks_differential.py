@@ -6,6 +6,7 @@ sys.path[:0]=[str(ROOT/'scripts'),'C:/tools/hercules/python','C:/tools/hercules/
 from match import compile_source,compare,DEFAULT_TOOLCHAIN,verify_toolchain
 from masked import masked_compare
 from coff import COFF
+from pooled_literals import image_strings,pooled
 from pe import PE
 from title_behavioral import context_files
 import pefile
@@ -13,7 +14,6 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source',type=Path,default=ROOT/'src/pc/host_file_callbacks.c')
-parser.add_argument('--formats',type=Path,default=ROOT/'src/pc/host_file_callback_formats.c')
 parser.add_argument('--open-close-source',type=Path,default=ROOT/'src/pc/host_file_open_close.c')
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--original-root',type=Path,default=Path('D:/Prog/hercules_recon'))
@@ -26,10 +26,7 @@ PROFILE={'sync':('_host_file_sync',0x3b50,256),'async':('_host_file_async',0x3d9
  'empty':('_empty_host_callback',0xbe30,16),'diagnostic':('_host_diagnostic',0x63c0,16),
  'open_only':('_host_file_open_only',0x3c50,144),'close_state':('_host_frame_close_state',0x3d30,96),
  'sector_seek':('_host_sector_seek',0x3ce0,32),'sector_read':('_host_sector_read',0x3d00,48)}
-FORMATS=[('_g_resource_filename_format',0x36024,5),('_g_resource_loading_format',0x36008,27),
- ('_g_resource_async_open_failure_format',0x36050,24),('_g_resource_sync_open_failure_format',0x35ff4,20),
- ('_g_resource_sync_loaded_format',0x35fe8,11),('_g_resource_close_failure_format',0x36044,11),
- ('_g_resource_opening_format',0x3602c,12),('_g_resource_close_success_format',0x36038,11)]
+FORMATS=[(0x36024,5),(0x36008,27),(0x36050,24),(0x35ff4,20),(0x35fe8,11),(0x36044,11),(0x3602c,12),(0x36038,11)]
 MODELS={'format':('_sprintf',0x10f40),'open':('_virtual_file_open',0xa210),
  'read':('_virtual_file_read',0xa2f0),'close':('_virtual_file_close',0xa350),'seek':('_virtual_file_seek',0xa280)}
 BASE=0x400000;TABLE=BASE+0x361b8;FILENAME=BASE+0x215c10;SCALAR=BASE+0x352b0
@@ -48,15 +45,15 @@ def cstring(u,a):
   b.append(v)
  raise AssertionError('Unterminated fixture string')
 
-def build(source,formats,out,open_close_source=None):
+def build(source,out,open_close_source=None):
  verify_toolchain(DEFAULT_TOOLCHAIN);out.mkdir(parents=True,exist_ok=True)
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll')
  assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- paths=[source,open_close_source or args.open_close_source.resolve(),ROOT/'src/pc/host_sector_io.c',ROOT/'src/pc/host_file_prepare.c',ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',formats,ROOT/'src/pc/host_resource_storage.c']
+ paths=[source,open_close_source or args.open_close_source.resolve(),ROOT/'src/pc/host_sector_io.c',ROOT/'src/pc/host_file_prepare.c',ROOT/'src/pc/interface_callbacks.c',ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_resource_storage.c']
  watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json'}
  for p in paths:watched.update(context_files(p))
- for name in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py']:watched.add(ROOT/'scripts'/name)
+ for name in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','pooled_literals.py']:watched.add(ROOT/'scripts'/name)
  pins={str(p):sha(p)for p in watched};compiles=[];coffs=[];measurements=[];native=PE(ORACLE)
  for p in paths:
   obj,cmd=compile_source(p,['/O2']);co=COFF(obj);coffs.append(co)
@@ -68,9 +65,8 @@ def build(source,formats,out,open_close_source=None):
   if role in ['empty','diagnostic']:assert raw['exact']
   measurements.append(dict(role=role,symbol=sym,rva=hex(rva),target_size=n,compiled_size=coffs[index].function(sym)['size'],raw=raw,diagnostic=diag))
  data=[]
- for name,rva,n in [*FORMATS,('_g_resource_prepare_scalar',0x352b0,4)]:
-  co=coffs[6 if name!='_g_resource_prepare_scalar'else 7]
-  s=next(s for s in co.symbols.values()if s['name']==name and s['section']>0);sec=co.sections[s['section']-1]
+ for name,rva,n in [*image_strings(coffs,native,FORMATS),('_g_resource_prepare_scalar',0x352b0,4)]:
+  co,s=next((co,s)for co in coffs for s in co.symbols.values()if s['name']==name and s['section']>0);sec=co.sections[s['section']-1]
   raw=sec['data'][s['value']:s['value']+n];assert len(raw)==n and not sec['relocations']and raw==native.read_rva(rva,n)
   data.append(dict(symbol=name,rva=hex(rva),bytes=n,data=raw.hex(),sha256=hashlib.sha256(raw).hexdigest()))
  assert pins=={str(p):sha(p)for p in watched}
@@ -86,7 +82,7 @@ def prepare(b):
    if not s['flags']&0x20 or not s['size']:continue
    addr[k,i]=cursor;cursor+=(s['size']+15)&~15
   for s in co.symbols.values():
-   if s['storage']==2 and s['section']>0:
+   if s['storage']==2 and s['section']>0 and not s['name'].startswith('??_C@'):
     assert (k,s['section'])in addr and s['name']not in symbols,s['name']
     symbols[s['name']]=addr[k,s['section']]+s['value']
  for k,co in enumerate(coffs):
@@ -95,7 +91,7 @@ def prepare(b):
    raw=bytearray(s['data']);assert len(raw)==s['size']
    for rel in s['relocations']:
     name=rel['symbol'];local=next((x for x in co.symbols.values()if x['name']==name and x['section']>0),None)
-    target=addr[k,local['section']]+local['value']if local else symbols[name]
+    target=addr[k,local['section']]+local['value']if local and(k,local['section'])in addr else symbols[name]
     off=rel['offset'];assert rel['type']in [6,20]
     value=struct.unpack_from('<I',raw,off)[0]+target-(addr[k,i]+off+4 if rel['type']==20 else 0)
     struct.pack_into('<I',raw,off,value&0xffffffff)
@@ -238,7 +234,7 @@ def scenarios():
  return cases
 
 def main():
- b=build(args.source.resolve(),args.formats.resolve(),OUT/'build');p=prepare(b);ss=scenarios();cases=[]
+ b=build(args.source.resolve(),OUT/'build');p=prepare(b);ss=scenarios();cases=[]
  assert next(x for x in b['measurements']if x['role']=='close_state')['diagnostic']['masked_equal']
  for s in ss:
   native=execute(True,b,p,s);source=execute(False,b,p,s);assert native==source,(s,native,source)
@@ -256,7 +252,7 @@ def main():
   assert code!=text,name
   lane=OUT/name;lane.mkdir(exist_ok=True)
   code=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(args.source.resolve().parent/m.group(1)).resolve().as_posix()+'"',code)
-  source=lane/'wrong.c';source.write_bytes(code.encode());bad=build(source,args.formats.resolve(),lane/'build');plan=prepare(bad)
+  source=lane/'wrong.c';source.write_bytes(code.encode());bad=build(source,lane/'build');plan=prepare(bad)
   s=next(x for x in ss if x['name']==names[name]);a=execute(True,b,p,s);c=execute(False,bad,plan,s);assert a!=c,name
   negatives.append(dict(name=name,detected=True,scenario=s,native=a,wrong=c,build=bad))
  extension=args.open_close_source.resolve();ext_text=extension.read_text();close_at=ext_text.index('int __cdecl host_frame_close_state')
@@ -267,7 +263,7 @@ def main():
  for name,code in wrong_ext.items():
   assert code!=ext_text,name
   lane=OUT/name;lane.mkdir(exist_ok=True);code=re.sub(r'#include "([^"]+)"',lambda m:'#include "'+(extension.parent/m.group(1)).resolve().as_posix()+'"',code)
-  source=lane/'wrong.c';source.write_bytes(code.encode());bad=build(args.source.resolve(),args.formats.resolve(),lane/'build',source);plan=prepare(bad)
+  source=lane/'wrong.c';source.write_bytes(code.encode());bad=build(args.source.resolve(),lane/'build',source);plan=prepare(bad)
   case='open_0_80000001'if name=='open_loses_return'else'close_4_0';s=next(x for x in ss if x['name']==case);a=execute(True,b,p,s);c=execute(False,bad,plan,s);assert a!=c,name
   negatives.append(dict(name=name,detected=True,scenario=s,native=a,wrong=c,build=bad))
  assert b['inputs']=={path:sha(path)for path in b['inputs']}

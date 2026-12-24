@@ -3,7 +3,6 @@
 #include <stdio.h>
 
 HostPoolState g_host_pool;
-const char g_fmt_compact[] = "CompactMalloc Heap%d @ 0x%x,Size %d\n";
 
 static PoolWord test_pool[64];
 static unsigned long checks;

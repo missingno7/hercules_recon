@@ -152,7 +152,7 @@ extern Slot g_6f188[];
 extern Placement g_574d8[];
 extern Flash g_57b18[];
 extern long g_57778[][10],g_56398[][3],g_562d8[][3],g_56338[][3],g_578b8[][16],g_57ab8[],g_57ae8[];
-extern short g_562b8[],g_55c28[],g_5a848[];
+extern short g_562b8[],g_55c28[],g_sine_table_5a848[];
 extern short *g_57498[];
 extern Vec3s g_70840[];
 extern Eng1SpawnRecord g_eng1_spawn_records_0563f8[11];
@@ -424,18 +424,21 @@ void eng1_native_code_target_001c6c0(void)
 }
 void eng1_native_code_target_001c720(NStype *p)
 {
- int index=p->Aux2Index,i,changed,lo,hi,t,limit,delta;
+ unsigned int index;
+ int i,changed,lo,hi,t,limit,delta;
  NStype **list,*q=0,*effect;
  long ox,oy,oz,x,y,z,base,angle,a,b,radius=0;
  short *program;
+ index=p->Aux2Index;
   if(g_6f188[index].override){p->Xaim=g_6f188[index].aim;p->Yaim=g_6f188[index].aim;g_6f188[index].program=index+g_6f188[index].sequence*8;p->Zaim=0;p->Zmove=0;}
- list=(NStype **)p->Aux3Ptr;changed=0;
- ox=g_scene_cell_6f3f8;oy=g_scene_cell_6f444;oz=g_scene_cell_6f448;
+ list=(NStype **)p->Aux3Ptr;
  program=g_57498[g_6f188[index].program];
+ ox=g_scene_cell_6f3f8;oy=g_scene_cell_6f444;oz=g_scene_cell_6f448;
  p->XYZOffset.x=(short)(ox+g_574d8[index].ox);p->XYZOffset.y=(short)(oy+g_574d8[index].oy);p->XYZOffset.z=(short)(oz+g_574d8[index].oz);
+ changed=0;
  x=p->Xpos;y=p->Ypos;z=p->Zpos;base=angle=p->Angle.x;b=-512;a=-512;
  for(i=0;i<(long)list[0];){
-  ox>>=1;oy>>=1;oz>>=1;q=list[++i];
+  q=list[++i];ox>>=1;oy>>=1;oz>>=1;
   q->XYZOffset.x=(short)(ox+g_574d8[index].ox);q->XYZOffset.y=(short)(oy+g_574d8[index].oy);q->XYZOffset.z=(short)(oz+g_574d8[index].oz);
   x=p->Xpos;
   switch(p->NAStatus){
@@ -448,7 +451,7 @@ void eng1_native_code_target_001c720(NStype *p)
     else radius=g_578b8[index][i]*(t-lo)/(hi-lo);
    }
    if(i==1&&t<24){if(index==1)radius+=(24-t)*110/24;if(index==3)radius+=(24-t)*40/24;if(index==5)radius+=(24-t)*114/24;}
-   x+=g_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
+   x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
   case 1:
    t=p->Aux3Index;lo=g_57ab8[i];
    if(t<lo)radius=0;
@@ -457,16 +460,16 @@ void eng1_native_code_target_001c720(NStype *p)
     if(t>hi)radius=g_578b8[index][i];
     else{changed=1;radius=g_578b8[index][i]*(t-lo)/(hi-lo);}
    }
-   x+=(g_5a848[(p->Zmove+(short)(i*102))&1023]*i)<<6;break;
+   x+=(g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i)<<6;break;
   case 2:radius=0;break;
-  case 3:radius=g_578b8[index][i];x+=g_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
+  case 3:radius=g_578b8[index][i];x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*i*6;break;
   case 4:
    radius=g_578b8[index][i]+g_6f188[index].bend;x+=g_6f188[index].shift*i/10;
-   if(p->Aux3Index<=16)x+=g_5a848[(p->Zmove+(short)(i*102))&1023]*(16-p->Aux3Index)*i*6/16;
-   else if(p->Aux3Index>=56)x+=g_5a848[(p->Zmove+(short)(i*102))&1023]*(p->Aux3Index-56)*i*6/8;
+   if(p->Aux3Index<=16)x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*(16-p->Aux3Index)*i*6/16;
+   else if(p->Aux3Index>=56)x+=g_sine_table_5a848[(p->Zmove+(short)(i*102))&1023]*(p->Aux3Index-56)*i*6/8;
    break;
   }
-  y+=(g_5a848[angle&1023]<<1)*radius;z-=(g_5a848[(angle+256)&1023]<<1)*radius;
+  y+=(g_sine_table_5a848[angle&1023]<<1)*radius;z-=(g_sine_table_5a848[(angle+256)&1023]<<1)*radius;
   q->Xpos=x;q->Ypos=y;q->Zpos=z;
   a+=program[p->Xaim*11+i];b+=program[p->Yaim*11+i];
   angle=base-(((b-a)*p->Zaim)>>16)-a;q->Angle.x=(short)(angle+512);
@@ -488,7 +491,7 @@ void eng1_native_code_target_001c720(NStype *p)
   delta=wrap_delta_461a0(delta+512,effect->Angle.y);
   limit=12;if(p->NAStatus==4&&p->Aux3Index>=38)limit=0;
   if(delta>limit)delta=limit;if(delta< -limit)delta=-limit;g_6f188[index].tracking=1;
- }else{delta=wrap_delta_461a0((g_5a848[(p->Zmove*2+256)&1023]<<7)>>16,effect->Angle.y);if(delta>4)delta=4;if(delta< -4)delta=-4;}
+ }else{delta=wrap_delta_461a0((g_sine_table_5a848[(p->Zmove*2+256)&1023]<<7)>>16,effect->Angle.y);if(delta>4)delta=4;if(delta< -4)delta=-4;}
  effect->Angle.y-=delta;
  effect->XYZOffset.x=q->XYZOffset.x;effect->XYZOffset.y=q->XYZOffset.y;effect->XYZOffset.z=q->XYZOffset.z;
  q->Angle.x=effect->Angle.x-96;q->Angle.y=effect->Angle.y;q->Angle.z=effect->Angle.z+512;

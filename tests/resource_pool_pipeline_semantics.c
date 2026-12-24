@@ -202,8 +202,6 @@ typedef struct HostPoolState {
     PoolWord *bulk_first_header;u32 bulk_first_words;
 } HostPoolState;
 HostPoolState g_host_pool;
-const char g_fmt_init_pool[]="init",g_fmt_alloc_failed[]="old";
-const char g_fmt_alloc[]="alloc",g_fmt_free[]="free",g_fmt_compact[]="compact";
 extern void initialize_pool(u8 *,u32,u32);
 extern void *host_allocate(void **,u32,u32);
 extern void host_free(void *);

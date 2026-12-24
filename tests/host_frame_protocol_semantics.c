@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#define SAME(text, expected) ((text) && !strcmp((text), (expected)))
 #include "../src/shared/resource_context.h"
 #include "../src/shared/engine_interface.h"
 #include "../src/pc/host_callback_protocol_externs.h"
@@ -14,18 +15,8 @@ ResourceCallbackContext *g_resource_context;
 EngineInterface g_host_engine_interface;
 int g_public_file_count;
 int g_public_file_handles[16];
-char g_open_capacity_error[] = "capacity";
-char g_open_mode_error[] = "mode";
-char g_seek_handle_error[] = "seek";
-char g_read_handle_error[] = "read";
-char g_archive_read_mode[] = "rb";
 char g_resource_filename[512];
-char g_resource_filename_format[] = "%s%s";
-char g_resource_sync_open_failure_format[] = "Unable to open %s \n";
-char g_resource_opening_format[] = "Opening %s";
 unsigned long g_resource_prepare_scalar;
-const char g_resource_close_failure_format[] = "- Failed \n";
-const char g_resource_close_success_format[] = "- Closed \n";
 HostCallbackStoragePrefix g_host_callback_prefix;
 
 static int archive_close_result;
@@ -186,7 +177,7 @@ int main(void)
            "real virtual close updates its actual public-handle table even on archive error");
     EXPECT(failure_context.unknown_0ac == 0x11223344UL && failure_context.mode_09c == 3,
            "close failure leaves both context fields untouched");
-    EXPECT(diagnostic_calls == 1 && diagnostic_format == g_resource_close_failure_format,
+    EXPECT(diagnostic_calls == 1 && SAME(diagnostic_format, "- Failed \n"),
            "close failure reports the observed failure string once");
     EXPECT(diagnostic_archive_close_calls == 1 && diagnostic_context == &failure_context &&
            diagnostic_ac == 0x11223344UL && diagnostic_mode == 3,
@@ -213,7 +204,7 @@ int main(void)
            "post-close stores do not use a cached entry context");
     EXPECT(replacement_context.unknown_0ac == 0 && replacement_context.mode_09c == 0,
            "success clears DWORD +0xac before WORD +0x9c in the current context");
-    EXPECT(diagnostic_calls == 1 && diagnostic_format == g_resource_close_success_format,
+    EXPECT(diagnostic_calls == 1 && SAME(diagnostic_format, "- Closed \n"),
            "success reports the observed closed string once");
     EXPECT(diagnostic_archive_close_calls == 1 && diagnostic_context == &replacement_context &&
            diagnostic_ac == 0 && diagnostic_mode == 0,
@@ -232,7 +223,7 @@ int main(void)
     EXPECT(result == 0 && archive_close_calls == 0,
            "invalid virtual handle returns through the close-error path without archive call");
     EXPECT(failure_context.unknown_0ac == 0xabcdef01UL && failure_context.mode_09c == 9 &&
-           diagnostic_format == g_resource_close_failure_format,
+           SAME(diagnostic_format, "- Failed \n"),
            "invalid-handle error also preserves state and reports failure");
 
     memset(&g_host_callback_prefix, 0, sizeof(g_host_callback_prefix));

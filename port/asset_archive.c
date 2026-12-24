@@ -17,7 +17,6 @@ typedef char archive_row_is_12_bytes[sizeof(ArchiveRow) == 12 ? 1 : -1];
 extern FILE *g_archive_stream;
 extern unsigned long g_archive_directory_count;
 extern int g_archive_last_stream_handle;
-extern char g_archive_filename[], g_archive_read_mode[];
 extern void __cdecl archive_initialize(void);
 extern void __cdecl archive_shutdown(void);
 extern char *__cdecl archive_normalize_name(const char *input);
@@ -30,7 +29,7 @@ static FILE *pending_archive;
 FILE *__cdecl native_archive_fopen(const char *filename, const char *mode)
 {
     FILE *stream;
-    if (strcmp(filename, g_archive_filename) || strcmp(mode, g_archive_read_mode))
+    if (strcmp(filename, "hercules.fs") || strcmp(mode, "rb"))
         return NULL;
     stream = pending_archive;
     pending_archive = NULL;

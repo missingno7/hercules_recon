@@ -10,11 +10,6 @@ extern void __cdecl archive_shutdown(void);
 
 FILE *g_archive_stream;
 unsigned long g_archive_directory_count;
-char g_archive_read_mode[] = "rb";
-char g_archive_filename[] = "hercules.fs";
-char g_archive_init_open_failure[] = "PC_InitFileSys(1)";
-char g_archive_init_read_failure[] = "PC_InitFileSys(2)";
-char g_archive_init_sort_failure[] = "PC_InitFileSys(3)";
 
 static jmp_buf diagnostic_jump;
 static int diagnostic_jump_enabled;
@@ -126,14 +121,14 @@ int main(void)
     check("write unsorted synthetic directory", make_archive(unsorted_keys, 3, 1));
     reset_diagnostics();
     archive_initialize();
-    check("unsorted key pair is diagnosed without stopping later work", diagnostic_count == 1 && strcmp(diagnostic_last, g_archive_init_sort_failure) == 0 && g_archive_directory_count == 3UL);
+    check("unsorted key pair is diagnosed without stopping later work", diagnostic_count == 1 && strcmp(diagnostic_last, "PC_InitFileSys(3)") == 0 && g_archive_directory_count == 3UL);
     check("shutdown closes unsorted-directory stream", (archive_shutdown(), g_archive_stream == NULL));
 
     short_keys[0] = 4UL;
     check("write one-record short file", make_archive(short_keys, 1, 0));
     reset_diagnostics();
     archive_initialize();
-    check("short fread is diagnosed with the observed message", diagnostic_count >= 1 && strcmp(diagnostic_last, g_archive_init_read_failure) == 0);
+    check("short fread is diagnosed with the observed message", diagnostic_count >= 1 && strcmp(diagnostic_last, "PC_InitFileSys(2)") == 0);
     check("short read still leaves a closable stream", g_archive_stream != NULL && (archive_shutdown(), g_archive_stream == NULL));
 
     remove("hercules.fs");
@@ -143,7 +138,7 @@ int main(void)
         archive_initialize();
         check("missing file takes the expected failure path", 0);
     } else {
-        check("open failure diagnoses before the following fread", strcmp(diagnostic_last, g_archive_init_open_failure) == 0 && g_archive_stream == NULL);
+        check("open failure diagnoses before the following fread", strcmp(diagnostic_last, "PC_InitFileSys(1)") == 0 && g_archive_stream == NULL);
     }
     diagnostic_jump_enabled = 0;
     check("null-stream shutdown preserves cleared stream", (archive_shutdown(), g_archive_stream == NULL));

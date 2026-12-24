@@ -13,19 +13,8 @@ unsigned long g_archive_directory_count;
 int g_archive_last_stream_handle=-1;
 int g_public_file_count;
 int g_public_file_handles[16];
-char g_archive_read_mode[]="rb";
-char g_archive_filename[]="hercules.fs";
-char g_archive_init_open_failure[]="PC_InitFileSys(1)";
-char g_archive_init_read_failure[]="PC_InitFileSys(2)";
-char g_archive_init_sort_failure[]="PC_InitFileSys(3)";
-char g_archive_open_error_format[]="PC_fopen(\"%s\")";
-char g_open_capacity_error[]="PCopen(1)",g_open_mode_error[]="PCopen(2)";
-char g_seek_handle_error[]="PCseek",g_read_handle_error[]="PCread";
 /* Synthetic backing extent; no assertion about target scratch capacity. */
 char g_archive_scratch[512];
-char g_archive_prefix_maps[15]="M:\\GRAFIX\\MAPS";
-char g_archive_prefix_chop[15]="M:\\GRAFIX\\CHOP";
-char g_archive_prefix_sonix[18]="M:\\LANGUAGE\\SONIX";
 extern void archive_initialize(void);
 extern void archive_shutdown(void);
 extern int virtual_file_open(const char*,int,int);
@@ -48,14 +37,6 @@ ResourceCallbackContext *g_resource_context=&context;
 EngineInterface g_host_engine_interface;
 /* Test-only capacities; original complete backing declarations remain unknown. */
 char g_resource_filename[512];
-const char g_resource_filename_format[]="%s%s";
-const char g_resource_loading_format[]="Loading %s @ 0x%x,size %d ";
-const char g_resource_async_open_failure_format[]="Unable to open %s (%d)\n";
-const char g_resource_sync_open_failure_format[]="Unable to open %s \n";
-const char g_resource_sync_loaded_format[]="- Loaded \n";
-const char g_resource_close_failure_format[]="- Failed \n";
-const char g_resource_close_success_format[]="- Closed \n";
-const char g_resource_opening_format[]="Opening %s";
 unsigned long g_resource_prepare_scalar;
 extern void host_file_prepare(void);
 extern unsigned long host_file_sync(const char*,const char*,void*,unsigned long);
@@ -85,7 +66,7 @@ int main(void) {
     memset(g_archive_directory,0,sizeof(g_archive_directory));
     g_archive_directory[0].key=name_hash(archive_normalize_name("A"));
     g_archive_directory[0].offset=0x3000;g_archive_directory[0].length=4;
-    created=fopen(g_archive_filename,"wb");if(!created)return 2;
+    created=fopen("hercules.fs","wb");if(!created)return 2;
     EXPECT(fwrite(g_archive_directory,0x3000,1,created)==1);
     EXPECT(fwrite(payload,1,4,created)==4);
     EXPECT(fclose(created)==0);
@@ -121,7 +102,7 @@ int main(void) {
     EXPECT(failed_count==1 && complete_count==1);
     EXPECT(context.mode_09c==0 && context.transfer_result_0d8==0 && g_public_file_count==0);
     EXPECT((archive_shutdown(), g_archive_stream==0));
-    EXPECT(remove(g_archive_filename)==0);
+    EXPECT(remove("hercules.fs")==0);
     printf("host archive pipeline: %d checks, %d failures\n",checks,failures);
     return failures?1:0;
 }

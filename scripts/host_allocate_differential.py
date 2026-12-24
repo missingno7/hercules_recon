@@ -6,6 +6,7 @@ sys.path[:0]=[str(ROOT/'scripts'),'C:/tools/hercules/python','C:/tools/hercules/
 from match import compile_source,compare,DEFAULT_TOOLCHAIN,verify_toolchain
 from masked import masked_compare
 from coff import COFF
+from pooled_literals import image_strings
 from pe import PE
 from title_behavioral import context_files
 import pefile
@@ -15,7 +16,7 @@ ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 BASE=0x400000;POOL=BASE+0x7a29c0;HEAP=0x64000040;DATA=0x61000000;OWNER=DATA+0x400;STACK=0x63000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=[UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP];SEEDS=[0x11223344,0x22334455,0x33445566,0x44556677]
 PROFILE={'allocate':('_host_allocate',0x4570,288),'initialize':('_initialize_pool',0x4510,96),'diagnostic':('_host_diagnostic',0x63c0,16)}
-SPECS=[('_g_host_pool',0x7a29c0,48),('_g_fmt_init_pool',0x3608c,32),('_g_fmt_alloc',0x360ac,30),('_g_fmt_alloc_failed',0x360cc,36),('_g_fmt_free',0x36110,29)]
+SPECS=[('_g_host_pool',0x7a29c0,48)];STRINGS=[(0x3608c,32),(0x360ac,30),(0x360cc,36),(0x36110,29)]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 def u32(u,a):return struct.unpack('<I',u.mem_read(a,4))[0]
 def text_at(u,a):
@@ -23,7 +24,7 @@ def text_at(u,a):
 def build(source,out):
  verify_toolchain(DEFAULT_TOOLCHAIN);out.mkdir(parents=True,exist_ok=True);assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll');assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_pool_storage.c',ROOT/'src/pc/host_pool_formats.c'];watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',*[ROOT/'scripts'/p for p in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py']]}
+ files=[source,ROOT/'src/pc/host_diagnostic.c',ROOT/'src/pc/host_pool_storage.c'];watched={Path(__file__),ORACLE,runtime,ROOT/'recovery.json',ROOT/'toolchains/manifest.json',*[ROOT/'scripts'/p for p in ['match.py','masked.py','coff.py','pe.py','env.py','title_behavioral.py','pooled_literals.py']]}
  for p in files:watched.update(context_files(p))
  pins={str(p):sha(p)for p in watched};compiles=[];coffs=[]
  for p in files:
@@ -34,7 +35,7 @@ def build(source,out):
   if role=='diagnostic':assert raw['exact']
   measurements.append(dict(role=role,symbol=symbol,rva=hex(rv),native_size=n,compiled_size=coffs[i].function(symbol)['size'],raw=raw,diagnostic=masked_compare(Path(compiles[i]['object']),symbol,ORACLE,rv,n)))
  data=[];native=PE(ORACLE)
- for name,rv,n in SPECS:
+ for name,rv,n in SPECS+image_strings(coffs,native,STRINGS):
   c,s=next((c,s)for c in coffs for s in c.symbols.values()if s['name']==name and(s['section']>0 or s['section']==0 and s['value']>0))
   if s['section']==0:assert s['value']==n;raw=bytes(n)
   else:sec=c.sections[s['section']-1];assert not sec['relocations']and s['value']+n<=sec['size'];raw=sec['data'][s['value']:s['value']+n]if sec['data']else bytes(n)
@@ -55,7 +56,7 @@ def prepare(b):
    if(k,i)not in where:continue
    raw=bytearray(s['data'])
    for r in s['relocations']:
-    local=next((v for v in c.symbols.values()if v['name']==r['symbol']and v['section']>0),None);target=where[k,local['section']]+local['value']if local else symbols[r['symbol']];at=r['offset'];assert r['type']in [6,20];value=struct.unpack_from('<I',raw,at)[0]+target-(where[k,i]+at+4 if r['type']==20 else 0);struct.pack_into('<I',raw,at,value&0xffffffff)
+    local=next((v for v in c.symbols.values()if v['name']==r['symbol']and v['section']>0),None);target=where[k,local['section']]+local['value']if local and(k,local['section'])in where else symbols[r['symbol']];at=r['offset'];assert r['type']in [6,20];value=struct.unpack_from('<I',raw,at)[0]+target-(where[k,i]+at+4 if r['type']==20 else 0);struct.pack_into('<I',raw,at,value&0xffffffff)
    segments.append((where[k,i],bytes(raw)))
  addresses={role:symbols[sym]for role,(sym,rv,n)in PROFILE.items()};allowed=[(addresses[x['role']],addresses[x['role']]+x['compiled_size'])for x in b['measurements']]
  return dict(segments=segments,addresses=addresses,allowed=allowed)

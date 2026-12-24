@@ -50,7 +50,6 @@ extern unsigned char g_registry_config[72];
 extern short __cdecl host_0f900(void);
 extern long __cdecl host_0fb10(short left, short right);
 extern void __cdecl cleanup_native_ff40(int release);
-extern char g_archive_read_mode[];
 extern int __cdecl archive_open(const char *, const char *);
 extern size_t __cdecl archive_read(void *, size_t, size_t, int);
 extern int __cdecl archive_close(int);
@@ -89,7 +88,7 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
     if (index >= bank_count || banks[index].pcm)
         return;
     SDL_snprintf(name, sizeof(name), g_host_sound_filename_format, (long)index);
-    file = archive_open(name, g_archive_read_mode);
+    file = archive_open(name, "rb");
     if (archive_read(header, sizeof(*header), 1, file) != 1 || header->magic != 0x03465345)
         archive_fatal(g_host_sound_create_error);
     bytes = header->sample_bytes;

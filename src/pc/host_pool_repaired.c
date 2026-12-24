@@ -23,10 +23,6 @@ struct HostPoolState {
 };
 
 extern HostPoolState g_host_pool;
-extern const char g_fmt_init_pool[];
-extern const char g_fmt_alloc_failed[];
-extern const char g_fmt_alloc[];
-extern const char g_fmt_free[];
 extern void __cdecl host_diagnostic(const char *format, ...);
 
 void __cdecl save_arena(U8 *arena, U32 bytes)
@@ -39,7 +35,7 @@ void __cdecl initialize_pool(PoolWord *arena, U32 bytes, U32 pool_id)
 {
     U32 words;
 
-    host_diagnostic(g_fmt_init_pool, pool_id, arena, bytes);
+    host_diagnostic("Initheap Heap%d @ 0x%x,size %d\n", pool_id, arena, bytes);
     words = (bytes >> 2) - 2;
     g_host_pool.starts[pool_id] = arena;
     g_host_pool.ends[pool_id] = arena + words;
@@ -86,7 +82,7 @@ void *__cdecl host_allocate(void **output_slot, U32 requested_bytes,
     PoolWord *end;
 
     if (*output_slot)
-        host_diagnostic(g_fmt_alloc_failed, output_slot, *output_slot);
+        host_diagnostic("Malloc FAILED , Address %x,data %x\n", output_slot, *output_slot);
 
     pinned = 0;
     if (flags & 0x10)
@@ -122,7 +118,7 @@ void *__cdecl host_allocate(void **output_slot, U32 requested_bytes,
         }
         payload = (U8 *)&selected[remaining + 2];
 
-        host_diagnostic(g_fmt_alloc, flags, payload,
+        host_diagnostic("Malloc Heap%d @ 0x%x,Size %d\n", flags, payload,
                         (need_words << 2) - 8);
         *output_slot = payload;
         return payload;
@@ -147,7 +143,7 @@ void __cdecl host_free(void *payload)
             (PoolWord *)payload < g_host_pool.ends[pool_id]) {
             header = (PoolWord *)payload - 2;
             header->descriptor |= POOL_FREE;
-            host_diagnostic(g_fmt_free, pool_id, payload,
+            host_diagnostic("Free id=%d @ 0x%x,Size = %d\n", pool_id, payload,
                             (header->descriptor << 2) - 8);
             coalesce_pool(pool_id);
             owner_slot = ((PoolWord *)payload)[-1].owner_slot;
