@@ -172,10 +172,19 @@ def declared_additions(item):
     addition may raise that count by exactly the declared symbols, which must be
     defined functions of the fresh after object. Everything else stays identical.
     """
-    added = item.get('added_functions', [])
+    return _function_list(item, 'added_functions')
+
+
+def declared_removals(item):
+    """Function definitions one changed source loses (moved to their own unit); the count falls by exactly these."""
+    return _function_list(item, 'removed_functions')
+
+
+def _function_list(item, key):
+    added = item.get(key, [])
     if (not isinstance(added, list) or len(set(added)) != len(added) or
             any(not isinstance(s, str) or not s.startswith('_') for s in added)):
-        raise ValueError('added_functions must list distinct COFF function symbols')
+        raise ValueError(key + ' must list distinct COFF function symbols')
     return added
 
 
@@ -192,18 +201,20 @@ def check_refresh_additions(plan, inventory_refresh):
             raise ValueError('Inventory refresh and plan disagree about added functions: ' + name)
 
 
-def expected_after(result, added, after_object):
-    """The before findings as they must read after the declared additions."""
-    if not added or not result.get('source_alias_checks'):
+def expected_after(result, added, after_object, removed=()):
+    """The before findings as they must read after the declared additions and removals."""
+    if not (added or removed) or not result.get('source_alias_checks'):
         return invariant(result)
     from coff import COFF
     defined = {s['name'] for s in COFF(after_object).symbols.values() if s['type'] & 0x20 and s['section'] > 0}
     if not set(added) <= defined:
         raise ValueError('Declared added functions are not defined after the change')
+    if set(removed) & defined:
+        raise ValueError('Declared removed functions are still defined after the change')
     expected = copy.deepcopy(invariant(result))
     for check in expected['source_alias_checks'].values():
         if check.get('functions'):
-            check['functions'] += len(added)
+            check['functions'] += len(added) - len(removed)
     return expected
 
 
@@ -213,13 +224,15 @@ def addition_keys(additions):
                    for k, v in declared.items()} for name, declared in additions.items() if declared}
 
 
-def binding_renames(state, plan, changed, additions=None, *, candidates=None, directory=None):
+def binding_renames(state, plan, changed, additions=None, *, candidates=None, directory=None, removed=()):
     """Optional reviewed binding renames (binding_rename.py); an absent review changes nothing."""
     import binding_rename
     if 'binding_review' not in plan:
         return binding_rename.Plan()
     review, raw = binding_rename.load_review(plan['binding_review'])
     hashes = {name: (item['before_sha256'], item['candidate_sha256']) for name, item in plan['sources'].items()}
+    hashes.update((name, (None, item['candidate_sha256'])) for name, item in plan.get('created_sources', {}).items())
+    hashes.update((name, (before, None)) for name, before in plan.get('removed_sources', {}).items())
     args = (state, review, binding_rename.parent_documents(review), plan['binding_review']['path'],
             sha(raw), changed, hashes, addition_keys(additions or {}))
     if not any(item.get('storage_renames') or item.get('storage_splits') for item in review.get('bindings', {}).values()):
@@ -231,8 +244,9 @@ def binding_renames(state, plan, changed, additions=None, *, candidates=None, di
     with tempfile.TemporaryDirectory(prefix='owner-review-', dir=directory) as scratch:
         after = Path(scratch)
         shutil.copytree(ROOT / 'src', after / 'src')
-        for path, data in candidates.items():
-            (after / path.relative_to(ROOT)).write_bytes(data)
+        from row_moves import apply_tree
+        apply_tree(after, {path.relative_to(ROOT): data for path, data in candidates.items()},
+                   [path.relative_to(ROOT) for path in removed])
         return binding_rename.derive(*args, owner_build=OwnerBuilds(ROOT, after))
 
 
@@ -520,7 +534,7 @@ def check_owner_pins(rows, renames, document_of):
 
 
 def transaction(entries, journal, action):
-    """Recoverable publication using the existing promotion lock and atomic writer."""
+    """Recoverable publication using the existing promotion lock and atomic writer; None removes the file."""
     from promote import atomic_bytes
     if journal.exists():
         raise ValueError('Interrupted reviewed re-pin: recover it before retrying')
@@ -530,11 +544,14 @@ def transaction(entries, journal, action):
         records.append(dict(path=path.relative_to(ROOT).as_posix(),
                             before=None if before is None else base64.b64encode(before).decode(),
                             before_sha256=None if before is None else sha(before),
-                            after_sha256=sha(data)))
+                            after_sha256=None if data is None else sha(data)))
     atomic_bytes(journal, (json.dumps(records, indent=2)+'\n').encode())
     try:
         for path, data in entries.items():
-            atomic_bytes(path, data)
+            if data is None:
+                path.unlink()
+            else:
+                atomic_bytes(path, data)
         result = action()
     except BaseException:
         recover_transaction(journal)
@@ -545,12 +562,14 @@ def transaction(entries, journal, action):
 
 
 def recover_transaction(journal):
+    import row_moves
     from promote import atomic_bytes
     records = load_json(journal.read_bytes())
     for record in records:
         path = (ROOT / record['path']).resolve()
         created_manifest = path.is_relative_to(ROOT / 'evidence') and record['before'] is None
-        if path != ROOT / 'recovery.json' and not path.is_relative_to(ROOT / 'src') and not created_manifest:
+        if (path != ROOT / 'recovery.json' and not path.is_relative_to(ROOT / 'src') and not created_manifest and
+                not row_moves.restorable(path)):
             raise ValueError('Unsafe reviewed re-pin journal destination')
         current = sha(path.read_bytes()) if path.exists() else None
         if current not in (record['before_sha256'], record['after_sha256'], record.get('intermediate_sha256')):
@@ -642,8 +661,15 @@ def apply(plan_path, before_path, original_root, directory):
         baseline = before.get('historical_evidence', {})
         old_results = {r['id']: r for r in before['results']}
         frozen_before(state, before['results'], original_root, baseline)
-        changed = set(plan['sources'])
+        import row_moves
+        moves = row_moves.load(plan)
+        created = {p.relative_to(ROOT).as_posix(): data for p, data in moves.created.items()}
+        removed = {p.relative_to(ROOT).as_posix(): data for p, data in moves.removed.items()}
+        moves.compile_before(old_state)
+        moves.place(state)
+        changed = set(plan['sources']) | set(created) | set(removed)
         added_functions = {name: declared_additions(item) for name, item in plan['sources'].items()}
+        removed_functions = {name: declared_removals(item) for name, item in plan['sources'].items()}
         check_refresh_additions(plan, inventory_refresh)
         source_before, candidates, additions, removals = {}, {}, {}, {}
         for name, item in plan['sources'].items():
@@ -656,16 +682,21 @@ def apply(plan_path, before_path, original_root, directory):
             data = candidate.read_bytes()
             require_equal(sha(data), item['candidate_sha256'], 'candidate identity')
             candidates[path] = data
+        candidates.update(moves.created)
+        source_before.update(removed)
+        moves.closures(state, directory, candidates)
         revised = {path: sha(data) for path, data in candidates.items()}
         for name, item in plan['sources'].items():
             additions[name] = context_additions(item, revised)
             removals[name] = context_removals(item)
         from linked_repin import prepare as prepare_linked_repin
         linked_gate = prepare_linked_repin(state, plan, directory, original_root)
+        moves.open_gate(linked_gate, state)
         docs = documents()
         audit = impact(state, docs, changed)
         import binding_rename
-        renames = binding_renames(state, plan, changed, additions, candidates=candidates, directory=directory)
+        renames = binding_renames(state, plan, changed, additions, candidates=candidates, directory=directory,
+                                  removed=moves.removed)
         snapshots = dict(baseline)
         for name, data in source_before.items():
             snapshots[name] = snapshot(name, data)
@@ -696,7 +727,7 @@ def apply(plan_path, before_path, original_root, directory):
                 affected.append(row['id'])
             proof = row['proof']
             prior_context = copy.deepcopy(proof.get('context_sha256', {}))
-            if row['id'] in renames.definitions:
+            if row['id'] in renames.definitions and row['id'] not in moves.rows:
                 row.setdefault('symbol_history', []).append(dict(review=renames.review[0], before=row['symbol']))
                 row['symbol'] = renames.definitions[row['id']]
             if row['id'] in renames.rows:
@@ -720,7 +751,7 @@ def apply(plan_path, before_path, original_root, directory):
             # Each pin of a changed source reads the snapshot of exactly the hash it pins.
             # A reviewed owner revision pins the new bytes, which the live file already satisfies: no redirect,
             # and any older redirect of that source is dropped so the pin reads the canonical file.
-            candidate_hashes = {n: sha(candidates[ROOT/n]) for n in source_before}
+            candidate_hashes = {n: None if n in removed else sha(candidates[ROOT/n]) for n in source_before}
             current, mapping = reference_redirects(pins, source_before, candidate_hashes, snapshots)
             pinned_changes = {changed_source(changed, key) for key in canonical_keys(pins).values()} - {None}
             for n in current & set(proof.get('reference_snapshots', {})):
@@ -730,9 +761,12 @@ def apply(plan_path, before_path, original_root, directory):
             if mapping:
                 # Merge: a row may already read older pins through earlier snapshots.
                 proof['reference_snapshots'] = {**proof.get('reference_snapshots', {}), **mapping}
-            if row['source'] in changed:
+            if row['id'] in moves.rows:
+                moves.renew(row, {row['source']: sha(candidates[ROOT/row['source']] if ROOT/row['source'] in candidates
+                                                     else (ROOT/row['source']).read_bytes())})
+            elif row['source'] in changed:
                 proof['source_sha256'] = sha(candidates[ROOT/row['source']])
-            if isinstance(proof.get('context_sha256'), dict):
+            if row['id'] not in moves.rows and isinstance(proof.get('context_sha256'), dict):
                 for name in changed & set(proof['context_sha256']):
                     if removals.get(name):
                         proof['context_sha256'] = without_context(
@@ -749,7 +783,7 @@ def apply(plan_path, before_path, original_root, directory):
                         if set(keyed) & set(proof['context_sha256']):
                             raise ValueError('Declared context addition is already pinned: ' + row['id'])
                         proof['context_sha256'].update(keyed)
-            if row['source'] in changed or pinned_changes or mapping or row['id'] in renames.rows:
+            if row['source'] in changed or pinned_changes or mapping or row['id'] in renames.rows or row['id'] in moves.rows:
                 affected.append(row['id'])
             # Legacy default still refuses whole-unit changes. The opt-in gate
             # checks complete old/new inventories and all accepted contributions.
@@ -764,6 +798,8 @@ def apply(plan_path, before_path, original_root, directory):
         # A unit may be both a revised owner (manifest pins, binding_rename) and an accepted caller unit (source
         # and context pins, above): check that every pin of it was written once, by its one writer.
         check_owner_pins(old_rows, renames, lambda path: renames.binding_document(path) or docs.get(path, {}))
+        moves.rename(state, renames)
+        moves.check_owners(state, lambda path: renames.binding_document(path) or docs[path])
         # LINKED_MATCH inputs are protected by the explicit complete-object gate.
         pending = {}
         selected = []
@@ -791,7 +827,7 @@ def apply(plan_path, before_path, original_root, directory):
         # Protect unchanged evidence, all source/include closures and old witnesses
         # across the write/verify/publication interval.
         guard = {ROOT/'toolchains/manifest.json': (ROOT/'toolchains/manifest.json').read_bytes(),
-                 plan_path: plan_bytes, before_path: before_bytes}
+                 plan_path: plan_bytes, before_path: before_bytes, **moves.guard}
         for p in docs:
             guard[ROOT/p] = (ROOT/p).read_bytes()
         if 'binding_review' in plan:
@@ -817,7 +853,7 @@ def apply(plan_path, before_path, original_root, directory):
         for result in before['results']:
             for p in result['compile_inputs']:
                 path = Path(p)
-                if path not in candidates:
+                if path not in candidates and path not in moves.removed:
                     guard[path] = path.read_bytes()
         frozen_guard = {}
         merge_frozen_inputs(frozen_guard, {path: sha(data) for path, data in guard.items()})
@@ -834,7 +870,8 @@ def apply(plan_path, before_path, original_root, directory):
             inventory_receipts = []
             if inventory_refresh:
                 from unit_refresh import refresh
-                inventory_receipts = refresh(accepted_rows(state['functions']), old_results,
+                peers = [r for r in accepted_rows(state['functions']) if r['id'] not in moves.rows]
+                inventory_receipts = refresh(peers, old_results,
                                             inventory_refresh, original_root,
                                             renamed={i: before_symbols[i] for i in renames.definitions},
                                             changes={k: v for k, v in renames.rows.items() if v})
@@ -857,15 +894,17 @@ def apply(plan_path, before_path, original_root, directory):
                 # re-issue has no symbol changes but still moves to its descendant manifest.
                 provenance = (binding_rename.reissued_provenance(new_proofs[old['id']])
                               if old['id'] in renames.rows else None)
-                require_equal(binding_rename.expected_findings(
-                                  expected_after(a, added_functions.get(old.get('source'), []), b['object']), changes,
+                expected = (row_moves.expected_moved(a, b['object']) if old['id'] in moves.rows else
+                            expected_after(a, added_functions.get(old.get('source'), []), b['object'],
+                                           removed_functions.get(old.get('source'), [])))
+                require_equal(binding_rename.expected_findings(expected, changes,
                                   rebound.get(old['id']), provenance),
                               binding_rename.observed_findings(invariant(b), changes, provenance),
                               'all verified findings '+old['id'])
                 callee = renames.callee_names.get(old['target'], {})
                 old_part = binding_rename.expected_contribution(
                     COFF(a['object']).function(old['symbol']), changes,
-                    callee if old['source'] in changed or old['id'] in renames.rows else {})
+                    callee if old['source'] in changed or old['id'] in renames.rows or old['id'] in moves.rows else {})
                 new_part = contribution(b['object'], renames.definitions.get(old['id'], old['symbol']))
                 require_equal(old_part, new_part, 'complete contribution/ordered relocations '+old['id'])
                 if {r['symbol'] for r in new_part['relocations']} & set(callee):
@@ -874,6 +913,7 @@ def apply(plan_path, before_path, original_root, directory):
             owner_contexts = check_owner_contexts(
                 old_results, by_id, renames, candidates,
                 lambda path: renames.binding_document(path) or load_json((ROOT / path).read_bytes()), removals)
+            moved = moves.verify(state, old_state, original_root)
             assert_verified_inputs(rows, results, original_root)
             linked_gate.assert_after(candidates)
             for path, data in candidates.items():
@@ -896,13 +936,13 @@ def apply(plan_path, before_path, original_root, directory):
                            snapshots=snapshots, preserved=preserved, results=results,
                            compiler_profile_review=profile_review, compiler_profile_changes=profile_changes,
                            inventory_refresh=inventory_receipts, owner_context_changes=owner_contexts,
-                           linked_object_unchanged=linked_receipts,
+                           linked_object_unchanged=linked_receipts, row_moves=moved,
                            linked_discovery_inputs={str(p): h for p, h in linked_gate.inputs.items()},
                            binding_renames=dict(
                                review=list(renames.review), definitions=renames.definitions,
                                owner_revisions=renames.owner_revisions(),
                                rows={k: {o: list(v) for o, v in c.items()} for k, c in renames.rows.items()},
-                               manifests={p: m[0] for p, m in renames.manifests.items()}) if renames else None)
+                               manifests={p: m[0] for p, m in renames.manifests.items()}) if renames and renames.review else None)
             atomic_bytes(directory/'after.json', (json.dumps(receipt,indent=2)+'\n').encode())
             # Keep journal recovery valid across the final ledger replacement.
             records=load_json(journal.read_bytes())
@@ -917,8 +957,11 @@ def apply(plan_path, before_path, original_root, directory):
         staged_state = (json.dumps(state,indent=2)+'\n').encode()
         entries = dict(candidates)
         entries.update(manifests)
+        entries.update((path, data) for path, (_, data) in moves.companions.items())
         entries[ROOT/'recovery.json'] = staged_state
+        entries.update((path, None) for path in moves.removed)
         check_guard()
+        moves.check_base()
         receipt = transaction(entries,journal,finish)
         print(json.dumps(dict(promoted=receipt['promoted'],preserved=len(old_results),statistics=receipt['statistics'])))
         return receipt

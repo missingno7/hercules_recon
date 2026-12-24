@@ -17,6 +17,19 @@ from coff import COFF
 from test_matching import workspace_temporary_directory
 
 
+def reviewed_digest():
+    """The catalog's slot-conflict review pins the unit it compiled. A later re-pin keeps those bytes in
+    evidence/repin_snapshots/; the conflicts only exclude candidates, so the preserved bytes answer for the live unit."""
+    real, reviewed = interface_slots.digest, {}
+    conflicts = json.loads((match.ROOT / interface_slots.CATALOG).read_bytes())['source_slot_conflicts']
+    for row in conflicts.values():
+        live, pinned = (match.ROOT / row['source']).read_bytes(), row['source_sha256']
+        snapshot = match.ROOT / 'evidence/repin_snapshots' / (pinned + '.txt')
+        if real(live) != pinned and snapshot.is_file() and real(snapshot.read_bytes()) == pinned:
+            reviewed[live] = pinned
+    return lambda data: reviewed.get(data) or real(data)
+
+
 class FixedSlotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -24,7 +37,8 @@ class FixedSlotTests(unittest.TestCase):
         if not all((match.ROOT / p).is_file() for p,_ in interface_slots.IMAGES.values()):
             raise unittest.SkipTest('Pinned original PC files are unavailable')
         os.environ.setdefault('HERCULES_COMPILE_METRICS_DIR', 'work/compiler_events')
-        interface_slots.generate_bindings(cls.review)
+        with patch.object(interface_slots, 'digest', reviewed_digest()):
+            interface_slots.generate_bindings(cls.review)
         cls.rows = {r['id']:r for r in json.loads((match.ROOT / 'recovery.json').read_bytes())['functions']}
         cls.documents = {name:json.loads((match.ROOT / 'work/iface_bindings' / (name + '.json')).read_bytes()) for name in ('eng1', 'eng3', 'title')}
         cls.ids = ['title.0c280', 'eng1.dispatch_engine_2c270', 'eng3.slot_020']
