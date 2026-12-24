@@ -69,6 +69,11 @@ def render(modules):
         lines.append(f"| {mark}{m['label']}{mark} | {bar(m['strict_bytes'], m['total_bytes'])} | "
                      f"{m['strict']:,} / {m['functions']:,} | {m['strict_bytes']:,} / {m['total_bytes']:,} | "
                      f"{bar(m['strict_bytes'] + m['equal_bytes'], m['total_bytes'], 15)} |")
+    lines += ['', '| Bytes of game code | Strict | Equal, awaiting reference proof | Reconstructed, code differs | Not recorded |',
+              '|---|---:|---:|---:|---:|']
+    for m, mark in [(m, '') for m in modules] + [(dict(total, label='All four modules'), '**')]:
+        differs, missing = m['recorded_bytes'] - m['strict_bytes'] - m['equal_bytes'], m['total_bytes'] - m['recorded_bytes']
+        lines.append(f"| {mark}{m['label']}{mark} | {m['strict_bytes']:,} | {m['equal_bytes']:,} | {differs:,} | {missing:,} |")
     lines += ['',
               '- **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our '
               'source, and every address in them is proven to point to the right place.',
@@ -76,9 +81,8 @@ def render(modules):
               'address is not proven yet.',
               '- Bars show code bytes of the game itself. The C runtime, MFC and CTL3D libraries inside the modules are '
               'excluded.',
-              f"- The function column counts functions in `recovery.json`. Another "
-              f"{total['total_bytes'] - total['recorded_bytes']:,} bytes have no entry there yet; the bars include "
-              'them as open.']
+              '- The function column counts functions in `recovery.json`. Bytes without an entry there (including padding '
+              'and jump tables between functions) are listed as not recorded; the bars include them as open.']
     return '\n'.join(lines)
 
 

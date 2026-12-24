@@ -25,10 +25,18 @@ Task branches are temporary and are removed after integration.
 | Level engine 3 (ENG3.DLL) | `███████████████░░░░░░░░░░░░░░░` 52.4% | 458 / 615 | 88,392 / 168,464 | `███████████░░░░` 79.4% |
 | **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `███████████░░░░` 74.8% |
 
+| Bytes of game code | Strict | Equal, awaiting reference proof | Reconstructed, code differs | Not recorded |
+|---|---:|---:|---:|---:|
+| Host program (HERCULES.EXE) | 6,864 | 42,480 | 14,672 | 48 |
+| Title and menus (TITLE.DLL) | 13,440 | 76,720 | 26,496 | 0 |
+| Level engine 1 (ENG1.DLL) | 129,816 | 70,592 | 67,328 | 16,136 |
+| Level engine 3 (ENG3.DLL) | 88,392 | 45,479 | 27,328 | 7,265 |
+| **All four modules** | 238,512 | 235,271 | 135,824 | 23,449 |
+
 - **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
 - **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.
 - Bars show code bytes of the game itself. The C runtime, MFC and CTL3D libraries inside the modules are excluded.
-- The function column counts functions in `recovery.json`. Another 23,449 bytes have no entry there yet; the bars include them as open.
+- The function column counts functions in `recovery.json`. Bytes without an entry there (including padding and jump tables between functions) are listed as not recorded; the bars include them as open.
 
 <!-- progress:end -->
 
