@@ -222,7 +222,7 @@ def binding_renames(state, plan, changed, additions=None, *, candidates=None, di
     hashes = {name: (item['before_sha256'], item['candidate_sha256']) for name, item in plan['sources'].items()}
     args = (state, review, binding_rename.parent_documents(review), plan['binding_review']['path'],
             sha(raw), changed, hashes, addition_keys(additions or {}))
-    if not any(item.get('storage_renames') for item in review.get('bindings', {}).values()):
+    if not any(item.get('storage_renames') or item.get('storage_splits') for item in review.get('bindings', {}).values()):
         return binding_rename.derive(*args)
     if candidates is None or directory is None:
         raise ValueError('Storage rename review requires the pinned candidate sources')
@@ -355,22 +355,31 @@ def check_owner_contexts(old_results, new_results, renames, candidates, document
         if row_id in renames.owner_rows and not before:
             raise ValueError('Preservation failed: owner object receipt missing before: ' + row_id)
         storage = renames.storage_renames.get(row_id, {})
-        names = (before.keys() - storage.keys()) | {spec[0] for spec in storage.values()}
-        if not storage.keys() <= before.keys() or names != after.keys():
+        splits = renames.storage_splits.get(row_id, {})
+        names = ((before.keys() - storage.keys() - splits.keys()) | {spec[0] for spec in storage.values()} |
+                 {cell for _, _, cells in splits.values() for cell in cells})
+        if not storage.keys() | splits.keys() <= before.keys() or names != after.keys():
             raise ValueError('Preservation failed: owner object set changed: ' + row_id)
+        def reviewed_owner(results, receipt, ref, pins, expected_identity):
+            record = binding_of(results[row_id]['bindings_path'], row_id)['symbols'][ref]
+            context, wrappers = owner_context(receipt['compile_inputs'])
+            require_equal(({(ROOT / p).resolve(): h for p, h in pins.items()}, []), (context, wrappers),
+                          'reviewed storage owner context ' + ref)
+            require_equal(expected_identity, storage_rename_identity(
+                          receipt['object'], record, receipt.get('codeview_object')),
+                          'reviewed storage owner identity ' + ref)
+
         for name in sorted(before):
+            if name in splits:
+                old_identity, old_pins, cells = splits[name]
+                reviewed_owner(old_results, before[name], name, old_pins, old_identity)
+                for cell, (identity, pins) in cells.items():
+                    reviewed_owner(new_results, after[cell], cell, pins, identity)
+                continue
             if name in storage:
                 new_name, old_identity, new_identity, old_pins, new_pins = storage[name]
-                for results, receipt, ref, pins, expected_identity in (
-                        (old_results, before[name], name, old_pins, old_identity),
-                        (new_results, after[new_name], new_name, new_pins, new_identity)):
-                    record = binding_of(results[row_id]['bindings_path'], row_id)['symbols'][ref]
-                    expected = {(ROOT / p).resolve(): h for p, h in pins.items()}
-                    context, wrappers = owner_context(receipt['compile_inputs'])
-                    require_equal((expected, []), (context, wrappers), 'reviewed storage owner context ' + ref)
-                    require_equal(expected_identity, storage_rename_identity(
-                                  receipt['object'], record, receipt.get('codeview_object')),
-                                  'reviewed storage owner identity ' + ref)
+                reviewed_owner(old_results, before[name], name, old_pins, old_identity)
+                reviewed_owner(new_results, after[new_name], new_name, new_pins, new_identity)
                 continue
             old, new = before[name], after[name]
             old_context, old_generated = owner_context(old['compile_inputs'])
@@ -699,7 +708,7 @@ def apply(plan_path, before_path, original_root, directory):
                     parent_bindings_sha256=parent_sha, proof=copy.deepcopy(proof)))
                 proof['bindings_path'] = new_path
                 proof.update(binding_rename.proof_fields(document, row['id']))
-                if any(delta for _, delta in renames.rows[row['id']].values()):
+                if binding_rename.reexpressed(renames.rows[row['id']]):
                     # A rebind re-expresses addend fields; the fresh gate must reproduce exactly these bytes.
                     from coff import COFF
                     section = COFF(old_results[row['id']]['object']).function(row['symbol'])

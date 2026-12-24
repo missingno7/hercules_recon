@@ -1124,6 +1124,59 @@ class OwnerRevisionApplyTests(unittest.TestCase):
         self.assertEqual((self.root / destination).read_bytes(), after)
         self.assertEqual(receipt['binding_renames']['rows']['m.p1'], {'_pipe': ['_renamed', 0]})
 
+    def split_plan(self, code_after):
+        """Every user of _pipe (0x6000, 0x40 bytes) reads the separate variable _cell at 0x6010 after the change."""
+        after = b'int cell;\n'
+        self.fx.write('work/cand/pipe.c', after)
+        self.fx.owner_objects[sha(after)] = write_common(self.root / 'objects/cell.obj', '_cell', 4)
+        review_pin = self.fx.review()
+        review = json.loads((self.root / review_pin['path']).read_bytes())
+        users = review.pop('owner_revisions')['src/pipe.c']['rows']
+        cell = dict(symbol='_cell', offset=0x10, size=4, owner_source='src/pipe.c',
+                    identity=dict(rva=0x3100, size=6, operand=1, sha256='b' * 64))
+        review['bindings'] = {rid: dict(pin, storage_splits={'_pipe': [cell]}) for rid, pin in users.items()}
+        self.fx.write_json(review_pin['path'], review)
+        review_pin['sha256'] = sha((self.root / review_pin['path']).read_bytes())
+        plan = self.fx.plan(review_pin)
+        plan['sources']['src/pipe.c']['candidate_sha256'] = sha(after)
+        for rid in users:
+            short = rid.split('.')[1]
+            old = (self.root / ('src/%s.c' % short)).read_bytes()
+            new = old.replace(b'g_pipe.w[4]', b'cell')
+            self.fx.write('work/cand/%s.c' % short, new)
+            plan['sources']['src/%s.c' % short] = dict(candidate='work/cand/%s.c' % short, before_sha256=sha(old),
+                                                       candidate_sha256=sha(new))
+            self.fx.objects[sha(new)] = write_coff(self.root / 'objects' / (short + '_new.obj'),
+                                                  [('_' + short, code_after, [(1, '_cell', 6)])], [('_cell', 0)])
+        return plan
+
+    def apply_split(self, plan):
+        def compile_owner(source, flags):
+            return self.fx.owner_objects.get(sha(source.read_bytes()), self.fx.owner_default), ['cl']
+        with patch.object(match, 'compile_source', compile_owner):
+            return self.run_apply(plan)
+
+    def test_a_split_owner_is_reissued_with_reexpressed_addends(self):
+        receipt = self.apply_split(self.split_plan(b'\xa1\0\0\0\0\xc3' + b'\x90' * 10))
+        self.assertEqual(len(receipt['preserved']), 4)
+        self.assertEqual(receipt['binding_renames']['rows']['m.p1'], {'_pipe': [('_cell', 0x10, 4)]})
+        rows = {r['id']: r for r in json.loads((self.root / 'recovery.json').read_bytes())['functions']}
+        for rid in ('m.p1', 'm.p2', 'm.p3'):
+            proof = rows[rid]['proof']
+            document = json.loads((self.root / proof['bindings_path']).read_bytes())
+            self.assertEqual(set(document['functions'][rid]['symbols']), {'_cell'})
+            self.assertEqual(rows[rid]['reference_rename_history'][0]['proof']['bindings_path'][:14], 'evidence/pipe_')
+        self.assertEqual(rows['m.p4']['proof']['bindings_path'], 'evidence/pipe_a.json')
+
+    def test_a_split_whose_code_reads_another_place_rolls_back(self):
+        plan = self.split_plan(b'\xa1\x02\0\0\0\xc3' + b'\x90' * 10)  # inside the cell, but not the old destination
+        before = (self.root / 'recovery.json').read_bytes()
+        with self.assertRaises(ValueError):
+            self.apply_split(plan)
+        self.assertEqual((self.root / 'recovery.json').read_bytes(), before)
+        self.assertEqual((self.root / 'src/pipe.c').read_bytes(), OwnerFixture.PIPE_BEFORE)
+        self.assertEqual(list((self.root / 'evidence').glob('rename_*.json')), [])
+
     def test_a_user_missing_from_the_review_fails_before_anything_is_written(self):
         review = self.fx.review()
         document = json.loads((self.root / review['path']).read_bytes())
@@ -2395,6 +2448,136 @@ class StorageRenameTests(unittest.TestCase):
         write_common(self.after, '_renamed', 0x40)
         with self.assertRaisesRegex(ValueError, 'strong data object'):
             self.derive(review, docs)
+
+
+class StorageSplitTests(unittest.TestCase):
+    """storage_splits: _pipe (0x6000, 0x40 bytes) is several variables; m.p1 uses two of them."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve()
+        self.fx = OwnerFixture(self.root)
+        self.enterContext(patch.object(binding_rename, 'ROOT', self.root))
+        self.fx.write('src/other.c', b'short other;\n')
+        self.changed = {'src/pipe.c', 'src/p1.c', 'src/p2.c', 'src/p3.c'}
+        self.hashes = {n: (sha((self.root / n).read_bytes()), sha(('after ' + n).encode())) for n in self.changed}
+        self.other = sha((self.root / 'src/other.c').read_bytes())  # an owner unit that the re-pin does not change
+        self.objects = {'src/pipe.c': write_common(self.root / 'objects/cell.obj', '_cell', 4),
+                        'src/other.c': write_common(self.root / 'objects/other.obj', '_other', 2)}
+        self.fx.doc_a['functions']['m.p1']['symbols']['_pipe']['references'].append(dict(offset=7, type=6, addend=0x20))
+        self.review, self.documents = self.make()
+
+    @staticmethod
+    def cell(symbol, offset, size, source='src/pipe.c', rva=0x3100):
+        return dict(symbol=symbol, offset=offset, size=size, owner_source=source,
+                    identity=dict(rva=rva, size=6, operand=1, sha256='b' * 64))
+
+    def make(self):
+        bindings, documents = {}, {}
+        for letter in ('a', 'b'):
+            name, doc = 'evidence/pipe_%s.json' % letter, getattr(self.fx, 'doc_' + letter)
+            self.fx.write_json(name, doc)
+            raw = (self.root / name).read_bytes()
+            documents[name] = raw, doc
+            for row in self.fx.state['functions']:
+                if row['id'] not in doc['functions']:
+                    continue
+                row['proof'].update(binding_rename.proof_fields(doc, row['id']))
+                if '_pipe' in doc['functions'][row['id']]['symbols']:
+                    cells = [self.cell('_cell', 0x10, 4)]
+                    if row['id'] == 'm.p1':
+                        cells.append(self.cell('_other', 0x20, 2, 'src/other.c', 0x3200))
+                    bindings[row['id']] = dict(bindings_path=name, bindings_sha256=sha(raw), storage_splits={'_pipe': cells})
+        return dict(schema=1, profile=binding_rename.PROFILE, reason='Separate variables.', bindings=bindings), documents
+
+    def derive(self):
+        def build(side, source, flags):
+            if side == 0:
+                return self.fx.owner_default, {source: self.hashes[source][0]}
+            return self.objects[source], {source: self.hashes[source][1] if source in self.hashes else self.other}
+        return binding_rename.derive(self.fx.state, self.review, self.documents, 'evidence/split_review.json', 'a' * 64,
+                                     self.changed, self.hashes, owner_build=build)
+
+    def refuses(self, pattern, change):
+        self.review, self.documents = self.make()
+        change(self.review['bindings'])
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.derive()
+
+    def cells(self, bindings, row='m.p1'):
+        return bindings[row]['storage_splits']['_pipe']
+
+    def test_uses_keep_their_destinations_and_every_cell_has_its_own_record(self):
+        plan = self.derive()
+        document = plan.manifests['evidence/pipe_a.json'][1]
+        symbols = document['functions']['m.p1']['symbols']
+        self.assertEqual({n: (r['rva'], r['size'], r['references'], r['owner']['source']) for n, r in symbols.items()}, {
+            '_cell': (0x6010, 4, [dict(offset=1, type=6, addend=0)], 'src/pipe.c'),
+            '_other': (0x6020, 2, [dict(offset=7, type=6, addend=0)], 'src/other.c')})
+        self.assertEqual(symbols['_other']['identity']['rva'], 0x3200)
+        self.assertEqual(document['evidence_files']['src/pipe.c'], self.hashes['src/pipe.c'][1])
+        self.assertEqual(document['evidence_files']['src/other.c'], self.other)
+        self.assertEqual(document['functions']['m.p4'], self.fx.doc_a['functions']['m.p4'])
+
+    def test_findings_and_contribution_follow_each_use(self):
+        changes = {'_pipe': binding_rename.Split([('_cell', 0x10, 4), ('_other', 0x20, 2)])}
+        result = dict(references=[dict(symbol='_pipe', addend=0x10), dict(symbol='_pipe', addend=0x21)])
+        self.assertEqual(binding_rename.expected_findings(result, changes)['references'],
+                         [dict(symbol='_cell', addend=0), dict(symbol='_other', addend=1)])
+        section = dict(size=8, flags=0, data=struct.pack('<ii', 0x10, 0x21),
+                       relocations=[dict(offset=0, type=6, symbol='_pipe'), dict(offset=4, type=6, symbol='_pipe')])
+        part = binding_rename.expected_contribution(section, changes, {})
+        self.assertEqual(part['sha256'], sha(struct.pack('<ii', 0, 1)))
+        self.assertEqual([r['symbol'] for r in part['relocations']], ['_cell', '_other'])
+        with self.assertRaisesRegex(ValueError, 'outside every reviewed cell'):
+            binding_rename.expected_findings(dict(references=[dict(symbol='_pipe', addend=0x14)]), changes)
+
+    def test_cells_must_cover_the_uses_and_stay_inside_the_object(self):
+        self.refuses('outside every reviewed cell', lambda b: self.cells(b).pop())
+        self.refuses('does not use', lambda b: self.cells(b).append(self.cell('_third', 0x30, 2)))
+        self.refuses('ascending, disjoint', lambda b: self.cells(b).reverse())
+        self.refuses('ascending, disjoint', lambda b: self.cells(b)[0].update(size=0x12))
+        self.refuses('ascending, disjoint', lambda b: self.cells(b)[1].update(size=0x40))
+        self.refuses('storage rename', lambda b: b['m.p2']['storage_splits'].update(_pipe=[self.cell('_cell', 0, 0x40)]))
+        self.refuses('distinct names', lambda b: self.cells(b)[1].update(symbol='_cell'))
+        self.refuses('Invalid reviewed storage split', lambda b: self.cells(b)[0].update(rva=0x7000))
+
+    def test_every_accepted_user_is_split_the_same_way(self):
+        self.refuses('not reviewed: m.p3', lambda b: b.pop('m.p3'))
+        self.refuses('reviewed in two ways', lambda b: self.cells(b, 'm.p3')[0].update(size=8))
+        self.refuses('overlap', lambda b: self.cells(b, 'm.p3')[0].update(symbol='_wide', offset=0xe, size=4))
+
+    def test_a_cell_needs_an_independent_anchor_and_a_free_name(self):
+        self.refuses('inside the caller', lambda b: self.cells(b)[0]['identity'].update(rva=0x2004))
+        self.refuses('native anchor|Invalid reviewed storage split', lambda b: self.cells(b)[0]['identity'].pop('sha256'))
+        self.refuses('name of a function', lambda b: [self.cells(b, i)[0].update(symbol='_p4') for i in ('m.p1', 'm.p2', 'm.p3')])
+        self.refuses('already bound otherwise', lambda b: [self.cells(b, i)[0].update(symbol='_helper') for i in ('m.p1', 'm.p2', 'm.p3')])
+
+    def test_owner_objects_are_complete_and_exact(self):
+        self.objects['src/other.c'] = write_common(self.root / 'objects/wide.obj', '_other', 4)
+        self.refuses('Storage rename owner _other', lambda b: None)
+        self.objects['src/other.c'] = write_common(self.root / 'objects/absent.obj', '_absent', 2)
+        self.refuses('missing or ambiguous', lambda b: None)
+
+    def test_only_common_owners_with_plain_uses_are_split(self):
+        record = self.fx.doc_a['functions']['m.p1']['symbols']['_pipe']
+        record['references'][0]['one_past'] = True
+        self.refuses('plain uses', lambda b: None)
+        del record['references'][0]['one_past']
+        record['owner_storage'] = 'zero-section-v1'
+        self.refuses('same-name COMMON', lambda b: None)
+
+    def test_the_inverse_refuses_a_moved_use(self):
+        original = binding_rename._split_storage
+
+        def tamper(*args):
+            records, change = original(*args)
+            records['_cell']['references'][0]['addend'] += 1
+            return records, change
+        with patch.object(binding_rename, '_split_storage', tamper):
+            with self.assertRaisesRegex(ValueError, 'differ from the original uses'):
+                self.derive()
 
 
 if __name__ == '__main__':

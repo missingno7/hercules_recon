@@ -31,6 +31,17 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                the after gate rechecks both the new object and the original native anchor.
                An existing section member can be renamed while preserving its COFF identity.
                No transition back to COMMON is permitted.
+      storage_splits
+               {old: [{"symbol": new, "offset": n, "size": n, "owner_source": source,
+               "owner_flags": optional flags, "identity": native anchor}, ...]}: one COMMON owner turns out
+               to be several separate variables. The cells are ascending, disjoint and inside the old
+               extent; every use of the row lies inside exactly one of its cells and keeps its offset, type
+               and native destination (addend minus the cell offset), and every cell is used. A cell needs
+               its own native anchor: an instruction outside the caller whose operand is that cell. All
+               accepted users of the old owner in the module must be split by the same review, with one
+               owner, offset and size per cell. Each new owner is compiled fresh and must be one complete COMMON
+               object of exactly the cell size; the after gate verifies every new record and anchor like
+               any other binding. Nothing else of the row changes.
 
   owner_revisions
                {source: {"before", "after", "rows": {row_id: {"bindings_path", "bindings_sha256"}}}}: a
@@ -90,6 +101,30 @@ def reference_digest(value):
     return digest(json.dumps(value, sort_keys=True, separators=(',', ':')).encode())
 
 
+class Split(tuple):
+    """The reviewed cells of one former owner in one row: ((symbol, offset, size), ...)."""
+
+    def at(self, addend):
+        for name, start, size in self:
+            if start <= addend < start + size:
+                return name, -start
+        raise ValueError('A use lies outside every reviewed cell of its split owner: %d' % addend)
+
+
+def moved(change, addend):
+    """(new name, addend delta) of one use under one reviewed change"""
+    return change.at(addend) if isinstance(change, Split) else change
+
+
+def new_names(change):
+    return [name for name, _, _ in change] if isinstance(change, Split) else [change[0]]
+
+
+def reexpressed(changes):
+    """Do these changes alter an addend field of the contribution?"""
+    return any(any(start for _, start, _ in c) if isinstance(c, Split) else c[1] for c in changes.values())
+
+
 class Plan:
     """Validated outcome: per-row record maps, row symbol renames and descendant manifests."""
 
@@ -106,6 +141,7 @@ class Plan:
         self.context_pins = {}  # parent path -> {header: sha256} added by reviewed owner context additions
         self.context_additions = {}  # revised owner source -> {header: sha256}
         self.storage_renames = {}  # row -> old -> (new, old/new identity, old/new compile context)
+        self.storage_splits = {}  # row -> old -> (old identity, old context, {new: (identity, context)})
         self.storage_pins = {}  # parent -> {key: (parent hash or None, new hash)}
         self.review = None
 
@@ -283,7 +319,7 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
     targets = {}
     for row_id, item in sorted(bindings.items()):
         row = rows.get(row_id)
-        forms = ('renames', 'rebinds', 'members', 'storage_renames')
+        forms = ('renames', 'rebinds', 'members', 'storage_renames', 'storage_splits')
         if (not isinstance(item, dict) or set(item) - {'bindings_path', 'bindings_sha256', *forms} or
                 any(not isinstance(item.get(form, {}), dict) for form in forms) or
                 not any(item.get(form) for form in forms)):
@@ -326,6 +362,15 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 raise ValueError('A renamed storage owner is also referenced by name elsewhere in its binding: ' + old)
             renamed[new] = record
             changes[old] = (new, 0)
+        for old, cells in item.get('storage_splits', {}).items():
+            records, change = _split_storage(symbols.get(old), old, cells, row, review_path, changed_sources)
+            other_fields = {key: value for key, value in binding.items() if key != 'symbols'}
+            if _mentions(other_fields, old) or any(_mentions(value, old) for name, value in symbols.items() if name != old):
+                raise ValueError('A split storage owner is also referenced by name elsewhere in its binding: ' + old)
+            if set(records) & set(renamed):
+                raise ValueError('A split cell collides with another reviewed name in ' + row_id)
+            renamed.update(records)
+            changes[old] = change
         for old, spec in item.get('rebinds', {}).items():
             record = symbols.get(old)
             if (record is None or not isinstance(spec, dict) or set(spec) != {'symbol', 'from'} or
@@ -358,13 +403,15 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
             member_profile(record, spec['symbol'])
             renamed[spec['symbol']] = record
             changes[old] = (spec['symbol'], 0)
-        for old, (new, _) in changes.items():
-            if old not in labels:
+        for old, change in changes.items():
+            if old not in labels and not isinstance(change, Split):  # _split_inventory checks the cells of a split
+                new = change[0]
                 if names.get(old, new) != new:
                     raise ValueError('One old name maps to two new names in one module: ' + old)
                 names[old] = new
             del derived['symbols'][old]
-        if set(renamed) & set(derived['symbols']) or len(renamed) != len(changes):
+        if (set(renamed) & set(derived['symbols']) or
+                len(renamed) != sum(len(new_names(change)) for change in changes.values())):
             raise ValueError('A reviewed name collides with another bound symbol in ' + row_id)
         derived['symbols'].update(renamed)
         label_map = {old: changes[old][0] for old in labels}
@@ -374,8 +421,15 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
         restored = copy.deepcopy(derived)
         if 'tables' in restored:
             restored['tables'] = _rename_table_labels(restored['tables'], {n: o for o, n in label_map.items()})
-        taken = {old: restored['symbols'].pop(new) for old, (new, _) in changes.items()}  # simultaneous: labels may permute
-        for old, (new, delta) in changes.items():
+        for old, change in changes.items():
+            if isinstance(change, Split):
+                records = {name: restored['symbols'].pop(name) for name in new_names(change)}
+                if not _undo_split(records, change, symbols[old]):
+                    raise ValueError('Split cells differ from the original uses: ' + old)
+                restored['symbols'][old] = copy.deepcopy(symbols[old])
+        plain = {old: change for old, change in changes.items() if not isinstance(change, Split)}
+        taken = {old: restored['symbols'].pop(new) for old, (new, _) in plain.items()}  # simultaneous: labels may permute
+        for old, (new, delta) in plain.items():
             record = taken[old]
             if old in item.get('storage_renames', {}):
                 original_owner = symbols[old]['owner']
@@ -412,6 +466,8 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
     if revisions:
         _revise_owners(plan, state, rows, revisions, documents, bindings, changed_sources, source_hashes,
                        review_path, review_sha, context_additions or {})
+    if any(item.get('storage_splits') for item in bindings.values()):
+        _verify_storage_splits(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
     if any(item.get('storage_renames') for item in bindings.values()):
         _verify_storage_renames(plan, rows, bindings, documents, source_hashes or {}, owner_build, review_path)
     return plan
@@ -467,6 +523,108 @@ def _renamed_storage(original, old, spec, changed_sources):
         record.update(owner_storage=ZERO_MEMBER, section_member=copy.deepcopy(spec['section_member']))
     (member_profile if old_member or transition else owner_profile)(record, spec['symbol'], ROOT)
     return record
+
+
+def _split_storage(original, old, cells, row, review_path, changed_sources):
+    """{new: record} of one COMMON owner that is several variables; see storage_splits above."""
+    from zero_storage import owner_profile
+    if (not isinstance(original, dict) or original.get('kind') != 'bss' or
+            set(original) != {'kind', 'rva', 'size', 'owner', 'identity', 'evidence', 'references'} or
+            original['owner'].get('symbol') != old):
+        raise ValueError('Only a same-name COMMON owner can be split: ' + old)
+    owner_profile(original, old, ROOT)
+    if original['owner']['source'] not in changed_sources:
+        raise ValueError('The re-pin must change the owner unit of a split object: ' + old)
+    required = {'symbol', 'offset', 'size', 'owner_source', 'identity'}
+    if not isinstance(cells, list) or len(cells) < 1 or any(
+            not isinstance(c, dict) or set(c) - {'owner_flags'} != required or not _identifier(c['symbol']) or
+            _is_label(c['symbol']) or c['symbol'] == old or type(c['offset']) is not int or
+            type(c['size']) is not int or c['size'] <= 0 or not isinstance(c['identity'], dict) or
+            set(c['identity']) != {'rva', 'size', 'operand', 'sha256'} for c in cells):
+        raise ValueError('Invalid reviewed storage split: ' + old)
+    end = 0
+    for cell in cells:
+        if cell['offset'] < end or cell['offset'] + cell['size'] > original['size']:
+            raise ValueError('Split cells must be ascending, disjoint and inside the old object: ' + old)
+        end = cell['offset'] + cell['size']
+        if cell['size'] == original['size']:
+            raise ValueError('A cell with the whole extent is a storage rename: ' + old)
+    if len({c['symbol'] for c in cells}) != len(cells):
+        raise ValueError('Split cells need distinct names: ' + old)
+    change = Split((c['symbol'], c['offset'], c['size']) for c in cells)
+    uses = {c['symbol']: [] for c in cells}
+    for use in original['references']:
+        if set(use) != {'offset', 'type', 'addend'}:
+            raise ValueError('Only plain uses can move to a split cell: ' + old)
+        name, delta = change.at(use['addend'])
+        uses[name].append(dict(use, addend=use['addend'] + delta))
+    records = {}
+    for cell in cells:
+        if not uses[cell['symbol']]:
+            raise ValueError('A split names a cell the row does not use: ' + cell['symbol'])
+        if _canonical_owner_source(cell['owner_source']).suffix not in ('.c', '.cpp'):
+            raise ValueError('Split cells require canonical C/C++ owner units: ' + cell['symbol'])
+        anchor = cell['identity']
+        if any(type(anchor[k]) is not int for k in ('rva', 'size', 'operand')):
+            raise ValueError('Invalid native anchor of a split cell: ' + cell['symbol'])
+        start = int(row['rva'], 16)
+        if anchor['rva'] < start + row['size'] and start < anchor['rva'] + anchor['size']:
+            raise ValueError('A split cell anchor lies inside the caller: ' + cell['symbol'])
+        record = dict(kind='bss', rva=original['rva'] + cell['offset'], size=cell['size'],
+                      owner=dict(source=cell['owner_source'], symbol=cell['symbol'],
+                                 flags=list(cell.get('owner_flags', original['owner']['flags']))),
+                      identity=copy.deepcopy(anchor), evidence=[review_path], references=uses[cell['symbol']])
+        owner_profile(record, cell['symbol'], ROOT)
+        records[cell['symbol']] = record
+    return records, change
+
+
+def _undo_split(records, change, original):
+    """True when the cells' uses, put back at their offsets, are exactly the original uses."""
+    uses = [dict(u, addend=u['addend'] + start) for name, start, _ in change for u in records[name]['references']]
+    places = [u['offset'] for u in uses]
+    order = lambda items: sorted(items, key=lambda u: u['offset'])
+    return (len(set(places)) == len(places) and order(uses) == order(original['references']) and
+            all(records[name]['rva'] == original['rva'] + start for name, start, _ in change))
+
+
+def _split_inventory(plan, rows, bindings, documents):
+    """Every accepted user of a split owner is split alike, and no cell name has another address or extent."""
+    import match
+    owners, cells = {}, {}
+    for row_id, item in bindings.items():
+        target = rows[row_id]['target']
+        parent = documents[plan.parents[row_id][0]][1]['functions'][row_id] if row_id in plan.parents else None
+        for old, spec in item.get('storage_splits', {}).items():
+            rva = parent['symbols'][old]['rva']
+            if owners.setdefault((target, old), rva) != rva:
+                raise ValueError('Accepted storage name identifies multiple addresses: ' + old)
+            for cell in spec:
+                key = rva + cell['offset'], cell['size'], cell['owner_source'], tuple(cell.get('owner_flags', ()))
+                if cells.setdefault((target, cell['symbol']), key) != key:
+                    raise ValueError('One split cell is reviewed in two ways: ' + cell['symbol'])
+    spans = sorted((target, rva, size, name) for (target, name), (rva, size, *_) in cells.items())
+    for (t, a, n, x), (u, b, _, y) in zip(spans, spans[1:]):
+        if t == u and b < a + n:
+            raise ValueError('Split cells of different rows overlap: %s, %s' % (x, y))
+    cache = {path: doc for path, (_, doc) in documents.items()}
+    for row in match.accepted_rows(rows.values()):
+        target, row_id = row['target'], row['id']
+        if (target, row.get('symbol')) in cells:
+            raise ValueError('A split cell takes the name of a function: ' + row['symbol'])
+        if row['status'] != RELOCATED:
+            continue
+        path = row['proof']['bindings_path']
+        if path not in cache:
+            cache[path] = load_json((ROOT / path).read_bytes())
+        reviewed = bindings.get(row_id, {}).get('storage_splits', {})
+        for name, record in cache[path]['functions'][row_id].get('symbols', {}).items():
+            owner = (record.get('owner') or {}).get('symbol')
+            for old in {name, owner}:
+                if (target, old) in owners and name not in reviewed:
+                    raise ValueError('An accepted row also uses the split storage and is not reviewed: ' + row_id)
+                if (target, old) in cells and (record.get('rva'), record.get('size')) != cells[target, old][:2]:
+                    raise ValueError('Split cell name already bound otherwise: %s in %s' % (old, row_id))
 
 
 def _storage_inventory(plan, rows, bindings, documents):
@@ -533,6 +691,62 @@ def _input_keys(pins, name):
     return [key for key in pins if repository_key(key) is None and Path(key) == Path(name)]
 
 
+def _pin_owner_context(plan, path, descendant, hashes, context):
+    pins = descendant['evidence_files']
+    for name, expected in sorted(context.items()):
+        for key in _input_keys(pins, name) or [name]:
+            if pins.get(key) == expected:
+                continue
+            prior = pins.get(key)
+            if prior is not None and (name not in hashes or (prior, expected) != tuple(hashes[name])):
+                raise ValueError('Conflicting new storage owner compile pin: ' + key)
+            pins[key] = expected
+            plan.storage_pins.setdefault(path, {})[key] = (prior, expected)
+
+
+def _check_old_context(parent, context):
+    for name, expected in context.items():
+        keys = _input_keys(parent['evidence_files'], name)
+        if not keys or any(parent['evidence_files'][key] != expected for key in keys):
+            raise ValueError('Old storage owner compile input does not match the accepted pin: ' + name)
+
+
+def _verify_storage_splits(plan, rows, bindings, documents, hashes, owner_build, review_path):
+    """Fresh owners on both sides: the old complete COMMON, and one complete COMMON per cell."""
+    from coff import COFF
+    from repin import storage_rename_identity
+    _split_inventory(plan, rows, bindings, documents)
+    if owner_build is None:
+        raise ValueError('Reviewed storage splits require fresh before and after owner builds')
+    for row_id, item in bindings.items():
+        path = plan.parents[row_id][0]
+        parent, descendant = documents[path][1], plan.manifests[path][1]
+        for old, cells in item.get('storage_splits', {}).items():
+            record = parent['functions'][row_id]['symbols'][old]
+            source = record['owner']['source']
+            obj, old_context = owner_build(0, source, tuple(record['owner']['flags']))
+            if old_context.get(source) != hashes[source][0]:
+                raise ValueError('Storage owner build does not use its reviewed source hash: ' + source)
+            before = storage_rename_identity(obj, record)
+            _check_old_context(parent, old_context)
+            found = {}
+            for cell in cells:
+                new = descendant['functions'][row_id]['symbols'][cell['symbol']]
+                source = new['owner']['source']
+                obj, context = owner_build(1, source, tuple(new['owner']['flags']))
+                if source in hashes and context.get(source) != hashes[source][1]:
+                    raise ValueError('Storage owner build does not use its reviewed source hash: ' + source)
+                if any(s['name'] == old for s in COFF(obj).symbols.values()):
+                    raise ValueError('The new owner unit still names the split object: ' + old)
+                found[cell['symbol']] = storage_rename_identity(obj, new), context
+                _pin_owner_context(plan, path, descendant, hashes, context)
+            plan.storage_splits.setdefault(row_id, {})[old] = before, old_context, found
+    for path in {plan.parents[row_id][0] for row_id in plan.storage_splits}:
+        canonical_keys(plan.manifests[path][1]['evidence_files'])
+        if not any(plan.parents[r][0] == path and bindings[r].get('storage_renames') for r in bindings):
+            _check_owner_undo(plan, documents, path, plan.owner_pins.get(path, {}), review_path)
+
+
 def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build, review_path):
     from repin import storage_rename_identity
     from zero_section_member import PROFILE as ZERO_MEMBER
@@ -574,20 +788,8 @@ def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build
                 raise ValueError('Storage transition changes external symbol attributes: ' + old)
             if not transition and before != after:
                 raise ValueError('Storage rename changes complete COFF identity: %s -> %s' % (old, new))
-            for name, expected in old_context.items():
-                keys = _input_keys(parent['evidence_files'], name)
-                if not keys or any(parent['evidence_files'][key] != expected for key in keys):
-                    raise ValueError('Old storage owner compile input does not match the accepted pin: ' + name)
-            for name, expected in sorted(new_context.items()):
-                pins = descendant['evidence_files']
-                for key in _input_keys(pins, name) or [name]:
-                    if pins.get(key) == expected:
-                        continue
-                    prior = pins.get(key)
-                    if prior is not None and (name not in hashes or (prior, expected) != tuple(hashes[name])):
-                        raise ValueError('Conflicting new storage owner compile pin: ' + key)
-                    pins[key] = expected
-                    plan.storage_pins.setdefault(path, {})[key] = (prior, expected)
+            _check_old_context(parent, old_context)
+            _pin_owner_context(plan, path, descendant, hashes, new_context)
             plan.storage_renames.setdefault(row_id, {})[old] = (new, before, after, old_context, new_context)
     for path in {plan.parents[row_id][0] for row_id in plan.storage_renames}:
         canonical_keys(plan.manifests[path][1]['evidence_files'])
@@ -907,7 +1109,7 @@ def expected_findings(result, changes, compiled_sha256=None, provenance=None):
         result['compiled_sha256'] = compiled_sha256
     for receipt in result.get('references', []):
         if receipt['symbol'] in changes:
-            new, delta = changes[receipt['symbol']]
+            new, delta = moved(changes[receipt['symbol']], receipt['addend'])
             receipt.update(symbol=new, addend=receipt['addend'] + delta)
         receipt.pop('evidence', None)
     # Byte-table receipts name their table label; a reviewed label rename is the only change they may show.
@@ -934,7 +1136,7 @@ def observed_findings(result, changes, provenance=None):
         receipt.pop('evidence', None)
     checks = result.get('source_alias_checks')
     if isinstance(checks, dict):
-        for new, _ in changes.values():
+        for new in [name for change in changes.values() for name in new_names(change)]:
             checks.pop(new, None)
         if not checks:
             result.pop('source_alias_checks')
@@ -949,10 +1151,10 @@ def expected_contribution(section, changes, callee_names):
     for relocation in section['relocations']:
         name = relocation['symbol']
         if name in changes:
-            new, delta = changes[name]
+            addend = struct.unpack_from('<i', data, relocation['offset'])[0]
+            new, delta = moved(changes[name], addend)
             if delta:
-                struct.pack_into('<i', data, relocation['offset'],
-                                 struct.unpack_from('<i', data, relocation['offset'])[0] + delta)
+                struct.pack_into('<i', data, relocation['offset'], addend + delta)
             name = new
         elif name in callee_names:
             name = callee_names[name]
