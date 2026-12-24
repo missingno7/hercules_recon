@@ -1,0 +1,126 @@
+{
+ "evidence_files": {
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/interface_fixed_slot_eng1_bindings_2026_10_26.json": "ea43ead11df50d571d500e4720bd34d3cc45d96e09b91d7452d2e0588eb0b2b8",
+  "evidence/rename_9ef5ea8378ce_8517715a3c21.json": "e26178b03bb8a6d4fa22ed39eca89da3efacc664022356af965c2a2a17dfb684",
+  "src/eng1/camera_storage.c": "0e3b04822e7a8842601f1a0872eee805d04ce66dd1ffb7d53c5775d91d8afddc",
+  "src/eng1/tile_draw_2ff0.c": "1442684f0123e7e8408317d94a4c70c4b6ecfcc992536ed13ae847c489372054",
+  "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+  "src/shared/engine_interface_storage.c": "608a2ef0fa60071f45fb7efccc8bdb2ee7451b0998841a68ad8c7c6fb2e882b5",
+  "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+ },
+ "function_identities": {},
+ "functions": {
+  "eng1.u1_02fa0": {
+   "symbols": {
+    "_eng1_tile_draw_2ff0": {
+     "evidence": [
+      "evidence/eng1_tile_draw_2ff0.json#native_entry",
+      "native_review:callees._eng1_tile_draw_2ff0"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 65,
+       "type": 20
+      }
+     ],
+     "rva": 12272,
+     "size": 640
+    },
+    "_g_camera_x_70ca0": {
+     "evidence": [
+      "evidence/bindK3_proposal_2026_11_01.json#native_owner_review._g_camera_x_70ca0"
+     ],
+     "identity": {
+      "operand": 1,
+      "rva": 230913,
+      "sha256": "ea74be9ce9f29eef19deafbae378d8a9af1268ec120d1d55bc2e20de6619dd67",
+      "size": 6
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/camera_storage.c",
+      "symbol": "_g_camera_x_70ca0"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 4,
+       "type": 6
+      }
+     ],
+     "rva": 461984,
+     "size": 4
+    },
+    "_g_camera_y_70ca4": {
+     "evidence": [
+      "native_owner_review:_g_camera_y_70ca4"
+     ],
+     "identity": {
+      "operand": 1,
+      "rva": 58389,
+      "sha256": "1b5af140e7e0a6647402887a90887a1c64edddcbcfceb2f1834615f07a1e7f9a",
+      "size": 5
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/camera_storage.c",
+      "symbol": "_g_camera_y_70ca4"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 28,
+       "type": 6
+      }
+     ],
+     "rva": 461988,
+     "size": 4
+    },
+    "_g_engine_interface": {
+     "evidence": [
+      "evidence/engine_interface_storage_adoption_2026_10_11.json#oracles.ENG1.DLL",
+      "evidence/engine_interface_binding.json#destination_table",
+      "evidence/source_layout_2026_10_25/review.json#moves.calibration/engine_interface_storage.c",
+      "evidence/interface_transfer_review_2026_10_25.json#owners"
+     ],
+     "identity": {
+      "operand": 1,
+      "rva": 180634,
+      "sha256": "5d052be9cb3a2701ebf0d708801ceaf31160766215fffcd979d243a148234932",
+      "size": 5
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/shared/engine_interface_storage.c",
+      "symbol": "_g_engine_interface"
+     },
+     "owner_storage": "zero-section-v1",
+     "references": [
+      {
+       "addend": 4,
+       "offset": 10,
+       "type": 6
+      }
+     ],
+     "rva": 462624,
+     "size": 1000
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.u1_02fa0: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

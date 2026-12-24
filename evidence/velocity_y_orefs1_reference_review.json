@@ -1,0 +1,966 @@
+{
+ "schema": 1,
+ "task_id": "velocity_j/orefs1",
+ "profile": "opaque-indirect-call-v1",
+ "scope": "Native review of near indirect CALL sites admitted as opaque-indirect-call-v1: instruction identity only. Every target is explicitly unidentified and no calling convention, argument use or runtime ABI compatibility is claimed. Static bytes only; no original execution.",
+ "targets": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+ },
+ "call_sites": {
+  "eng1.native_code_target_001c4d0@0x140": {
+   "row": "eng1.native_code_target_001c4d0",
+   "offset": 320,
+   "rva": "0x1c610",
+   "bytes": "ff901c020000",
+   "disassembly": "call dword ptr [eax + 0x21c]",
+   "operand": {
+    "form": "memory",
+    "base": "eax",
+    "index": null,
+    "scale": 1,
+    "disp": 540
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng1.eng1_call_27720@0xb4": {
+   "row": "eng1.eng1_call_27720",
+   "offset": 180,
+   "rva": "0x277d4",
+   "bytes": "ff1418",
+   "disassembly": "call dword ptr [eax + ebx]",
+   "operand": {
+    "form": "memory",
+    "base": "eax",
+    "index": "ebx",
+    "scale": 1,
+    "disp": 0
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng1.45ef0@0x35": {
+   "row": "eng1.45ef0",
+   "offset": 53,
+   "rva": "0x45f25",
+   "bytes": "ff9060010000",
+   "disassembly": "call dword ptr [eax + 0x160]",
+   "operand": {
+    "form": "memory",
+    "base": "eax",
+    "index": null,
+    "scale": 1,
+    "disp": 352
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  }
+ },
+ "symbols": {
+  "ENG1.DLL:_g_frame_setup_gate_72868": {
+   "kind": "loader-zero owner",
+   "rva": "0x72868",
+   "size": 4,
+   "owner": "src/eng1/level_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x10072868], 1 @0x3a76",
+   "witnesses": [
+    {
+     "rva": "0x3c2e",
+     "instruction": "mov dword ptr [0x10072868], 0",
+     "host": "eng1.03bd0",
+     "host_name": "_g_frame_setup_gate_72868"
+    },
+    {
+     "rva": "0x3c5a",
+     "instruction": "mov dword ptr [0x10072868], 0",
+     "host": "eng1.03bd0",
+     "host_name": "_g_frame_setup_gate_72868"
+    },
+    {
+     "rva": "0x3c88",
+     "instruction": "mov dword ptr [0x10072868], 1",
+     "host": "eng1.03bd0",
+     "host_name": "_g_frame_setup_gate_72868"
+    },
+    {
+     "rva": "0x3a76",
+     "instruction": "mov dword ptr [0x10072868], 1",
+     "host": "outside every ledger row",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_264f8": {
+   "kind": "complete-initialized-owner-v1",
+   "rva": "0x5e128",
+   "size": 16,
+   "owner": "src/title/u197f0.c",
+   "sha256": "5402650c7af3eb52fccbc6a02e2b0cc66693be5c9bd8cc264c3609cf3772dea8",
+   "placements_in_image": 1,
+   "literal_children": null,
+   "basis": "The complete compiled object (exact CodeView extent, pointer fields resolved through independently placed literal children) occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_render_cells": {
+   "kind": "loader-zero owner",
+   "rva": "0x72880",
+   "size": 3072,
+   "owner": "src/title/u02b70.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov edi, 0x10072880 @0x39b3",
+   "witnesses": [
+    {
+     "rva": "0x39b3",
+     "instruction": "mov edi, 0x10072880",
+     "host": "outside every ledger row",
+     "host_name": null
+    },
+    {
+     "rva": "0x3a29",
+     "instruction": "mov word ptr [0x10072880], bx",
+     "host": "outside every ledger row",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_eng1_spawn_records_52100": {
+   "kind": "initialized data",
+   "rva": "0x52100",
+   "size": 96,
+   "source": "src/eng1/spawn_records_52100_data.c",
+   "nonzero_bytes": 66,
+   "sha256": "534f92e4d677fe2717c5a6173341c69a77ae616c822873bf2a664eaca6c83e90",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_simulation_lookup_owner_537e0": {
+   "kind": "complete-initialized-owner-v1",
+   "rva": "0x537e0",
+   "size": 336,
+   "owner": "src/eng1/simulation_data_owners.c",
+   "sha256": "4cb6e9410d75142fe050042ca44e6feef8f3106f814f0b7c6f9677cf41c26506",
+   "placements_in_image": 1,
+   "literal_children": {
+    "_g_eng1_simulation_data_bytes_53620": {
+     "rva": 341536,
+     "size": 448,
+     "sha256": "8d158fbfbe7da3d86c05a9f37e5e9265fe3364769d71bbfc338b73a7f1302928"
+    }
+   },
+   "basis": "The complete compiled object (exact CodeView extent, pointer fields resolved through independently placed literal children) occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_57778": {
+   "kind": "initialized data",
+   "rva": "0x57778",
+   "size": 320,
+   "source": "src/eng1/57778_data.c",
+   "nonzero_bytes": 96,
+   "sha256": "1366be18bd2fccbf18569c7a482ded48278aadee4c4aad451e257e5fe0115547",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_562d8": {
+   "kind": "initialized data",
+   "rva": "0x562d8",
+   "size": 96,
+   "source": "src/eng1/effect_vectors_data.c",
+   "nonzero_bytes": 45,
+   "sha256": "98fc907b02ab634f7a5501a92bb9c097608d14a0ccef18cdb726ccc8757d48f9",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_6f3f4": {
+   "kind": "loader-zero owner",
+   "rva": "0x6f3f4",
+   "size": 4,
+   "owner": "src/eng1/effect_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov eax, dword ptr [0x1006f3f4] @0x1aed3",
+   "witnesses": [
+    {
+     "rva": "0x1aed3",
+     "instruction": "mov eax, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001ae00",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1aede",
+     "instruction": "mov ecx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001ae00",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9ab",
+     "instruction": "mov dword ptr [0x1006f3f4], eax",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9b5",
+     "instruction": "mov ecx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9c4",
+     "instruction": "mov edx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9d2",
+     "instruction": "mov eax, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9de",
+     "instruction": "mov ecx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9eb",
+     "instruction": "mov edx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1b9f5",
+     "instruction": "mov eax, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1ba01",
+     "instruction": "mov ecx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1ba0e",
+     "instruction": "mov edx, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    },
+    {
+     "rva": "0x1ba1a",
+     "instruction": "mov eax, dword ptr [0x1006f3f4]",
+     "host": "eng1.native_code_target_001b9a0",
+     "host_name": "_g_6f3f4"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_562b8": {
+   "kind": "initialized data",
+   "rva": "0x562b8",
+   "size": 22,
+   "source": "src/eng1/562b8_data.c",
+   "nonzero_bytes": 10,
+   "sha256": "cc176a05437309adeb30e91f1a9cb1e396662258e05d6bca52e45d96da01987d",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_spawn_records_0563f8": {
+   "kind": "initialized data",
+   "rva": "0x563f8",
+   "size": 136,
+   "source": "src/eng1/secondary_records.c",
+   "nonzero_bytes": 39,
+   "sha256": "ad07a37ace7b426cf5059fcfbed710a6cbc4ec2e4c5f8c6b4fff6cd91c7844a4",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_57b18": {
+   "kind": "initialized data",
+   "rva": "0x57b18",
+   "size": 120,
+   "source": "src/eng1/effect_flash_data.c",
+   "nonzero_bytes": 30,
+   "sha256": "926873537d2e6e294d052fab655ec93a412343c5696d1699db330071be349e64",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_scene_cell_6f3f8": {
+   "kind": "loader-zero owner",
+   "rva": "0x6f3f8",
+   "size": 4,
+   "owner": "src/eng1/effect_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1006f3f8], ebx @0x1ac52",
+   "witnesses": [
+    {
+     "rva": "0x1ac52",
+     "instruction": "mov dword ptr [0x1006f3f8], ebx",
+     "host": "eng1.native_code_target_001ac10",
+     "host_name": "_g_scene_cell_6f3f8"
+    },
+    {
+     "rva": "0x1bb30",
+     "instruction": "mov dword ptr [0x1006f3f8], edx",
+     "host": "eng1.native_code_target_001bab0",
+     "host_name": "_g_scene_cell_6f3f8"
+    },
+    {
+     "rva": "0x1c7aa",
+     "instruction": "mov ecx, dword ptr [0x1006f3f8]",
+     "host": "eng1.native_code_target_001c720",
+     "host_name": "_g_scene_cell_6f3f8"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_scene_cell_6f444": {
+   "kind": "loader-zero owner",
+   "rva": "0x6f444",
+   "size": 4,
+   "owner": "src/eng1/effect_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1006f444], ebx @0x1ac4c",
+   "witnesses": [
+    {
+     "rva": "0x1ac4c",
+     "instruction": "mov dword ptr [0x1006f444], ebx",
+     "host": "eng1.native_code_target_001ac10",
+     "host_name": "_g_scene_cell_6f444"
+    },
+    {
+     "rva": "0x1bb59",
+     "instruction": "mov dword ptr [0x1006f444], edx",
+     "host": "eng1.native_code_target_001bab0",
+     "host_name": "_g_scene_cell_6f444"
+    },
+    {
+     "rva": "0x1c79b",
+     "instruction": "mov ebx, dword ptr [0x1006f444]",
+     "host": "eng1.native_code_target_001c720",
+     "host_name": "_g_scene_cell_6f444"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_scene_cell_6f448": {
+   "kind": "loader-zero owner",
+   "rva": "0x6f448",
+   "size": 4,
+   "owner": "src/eng1/effect_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1006f448], ebx @0x1ac46",
+   "witnesses": [
+    {
+     "rva": "0x1ac46",
+     "instruction": "mov dword ptr [0x1006f448], ebx",
+     "host": "eng1.native_code_target_001ac10",
+     "host_name": "_g_scene_cell_6f448"
+    },
+    {
+     "rva": "0x1bb78",
+     "instruction": "mov dword ptr [0x1006f448], edx",
+     "host": "eng1.native_code_target_001bab0",
+     "host_name": "_g_scene_cell_6f448"
+    },
+    {
+     "rva": "0x1c782",
+     "instruction": "mov ebp, dword ptr [0x1006f448]",
+     "host": "eng1.native_code_target_001c720",
+     "host_name": "_g_scene_cell_6f448"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_eng1_color_transition_state_6f4a8": {
+   "kind": "loader-zero owner",
+   "rva": "0x6f4a8",
+   "size": 32,
+   "owner": "src/eng1/color_transition_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1006f4a8], eax @0x1ebc0",
+   "witnesses": [
+    {
+     "rva": "0x1ebc0",
+     "instruction": "mov dword ptr [0x1006f4a8], eax",
+     "host": "eng1.color_transition_initialize",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1ebf0",
+     "instruction": "mov eax, dword ptr [0x1006f4a8]",
+     "host": "eng1.native_code_target_01ebf0",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1ed59",
+     "instruction": "cmp dword ptr [0x1006f4a8], eax",
+     "host": "eng1.native_code_target_01ed30",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1ed67",
+     "instruction": "mov dword ptr [0x1006f4a8], eax",
+     "host": "eng1.native_code_target_01ed30",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1eeba",
+     "instruction": "mov eax, dword ptr [0x1006f4a8]",
+     "host": "eng1.native_code_target_01ed30",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1eeff",
+     "instruction": "mov eax, dword ptr [0x1006f4a8]",
+     "host": "eng1.native_code_target_01ed30",
+     "host_name": "_g_eng1_color_transition_state_6f4a8"
+    },
+    {
+     "rva": "0x1ef36",
+     "instruction": "mov eax, dword ptr [0x1006f4a8]",
+     "host": "eng1.native_code_target_01ed30",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_camera_center_x_70cdc": {
+   "kind": "loader-zero owner",
+   "rva": "0x70cdc",
+   "size": 4,
+   "owner": "src/eng1/camera_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x10070cdc], 0xa0 @0x154b6",
+   "witnesses": [
+    {
+     "rva": "0x154b6",
+     "instruction": "mov dword ptr [0x10070cdc], 0xa0",
+     "host": "eng1.dispatch_local_15090",
+     "host_name": "_g_camera_center_x_70cdc"
+    },
+    {
+     "rva": "0x262b9",
+     "instruction": "mov edi, dword ptr [0x10070cdc]",
+     "host": "eng1.dispatch_local_262a0",
+     "host_name": "_g_camera_center_x_70cdc"
+    },
+    {
+     "rva": "0x2fb24",
+     "instruction": "mov edx, dword ptr [0x10070cdc]",
+     "host": "eng1.dispatch_local_2f840",
+     "host_name": null
+    },
+    {
+     "rva": "0x2fc20",
+     "instruction": "mov ecx, dword ptr [0x10070cdc]",
+     "host": "eng1.dispatch_local_2fb70",
+     "host_name": "_g_camera_center_x_70cdc"
+    },
+    {
+     "rva": "0x37626",
+     "instruction": "mov dword ptr [0x10070cdc], 0xa0",
+     "host": "eng1.374c0",
+     "host_name": "_g_camera_center_x_70cdc"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_pipeline_actor_7200c": {
+   "kind": "loader-zero owner",
+   "rva": "0x7200c",
+   "size": 4,
+   "owner": "src/eng1/actor_pipeline_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1007200c], eax @0x1e5b",
+   "witnesses": [
+    {
+     "rva": "0x1e5b",
+     "instruction": "mov dword ptr [0x1007200c], eax",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1e91",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1ea2",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1eb4",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1ee2",
+     "instruction": "mov eax, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1eeb",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1ef5",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x1f10",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.call_01e50",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x25f26",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.dispatch_local_25d00",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x262e7",
+     "instruction": "mov ecx, dword ptr [0x1007200c]",
+     "host": "eng1.dispatch_local_262a0",
+     "host_name": "_g_pipeline_actor_7200c"
+    },
+    {
+     "rva": "0x2637d",
+     "instruction": "mov eax, dword ptr [0x1007200c]",
+     "host": "eng1.dispatch_local_262a0",
+     "host_name": "_g_pipeline_actor_7200c"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_5ce50": {
+   "kind": "initialized data",
+   "rva": "0x5ce50",
+   "size": 32,
+   "source": "src/eng1/matrix_5ce50_data.c",
+   "nonzero_bytes": 3,
+   "sha256": "30a2425cefb863c6f71d315c334f68844b1715bd3b5907a9d2f1a0dccfeac147",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_level_images_5e678": {
+   "kind": "complete-initialized-owner-v1",
+   "rva": "0x5e678",
+   "size": 12,
+   "owner": "src/eng1/level_image_programs.c",
+   "sha256": "227da74b96758d54860396e8680a14e12338891f08f00086cc5f66417bfcdb0c",
+   "placements_in_image": 1,
+   "literal_children": {
+    "_g_level_image_program_5e600": {
+     "rva": 386560,
+     "size": 34,
+     "sha256": "356e6afe23947415d5cd51af0133cc4991e3e18204c9774cabdcf847d2727526"
+    },
+    "_g_level_image_program_5e628": {
+     "rva": 386600,
+     "size": 40,
+     "sha256": "c21eb982d4aacb18be601a83ac478fd9093e66049b78797e8eed9f6cca422667"
+    },
+    "_g_level_image_program_5e650": {
+     "rva": 386640,
+     "size": 34,
+     "sha256": "4b4e26ed373a7399301aa9255d7f7f6e506ab6526bea57e2158ba87e0bd3c657"
+    }
+   },
+   "basis": "The complete compiled object (exact CodeView extent, pointer fields resolved through independently placed literal children) occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_level_noise_5ef88": {
+   "kind": "initialized data",
+   "rva": "0x5ef88",
+   "size": 80,
+   "source": "src/eng1/level_noise_5ef88.c",
+   "nonzero_bytes": 34,
+   "sha256": "d85c457af81f8706ca8518a2e3f5eaca4407617cfa476eaaaae80f01e649946c",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_dispatch_key_7286c": {
+   "kind": "loader-zero owner",
+   "rva": "0x7286c",
+   "size": 1,
+   "owner": "src/eng1/dispatch_storage.c",
+   "owner_form": "zero-section-member-v1",
+   "selected_anchor": "mov al, byte ptr [0x1007286c] @0x27a0",
+   "witnesses": [
+    {
+     "rva": "0x5d50",
+     "instruction": "mov cl, byte ptr [0x1007286c]",
+     "host": "eng1.color_fade_step_5d50",
+     "host_name": "_g_dispatch_key_7286c"
+    },
+    {
+     "rva": "0x5d8e",
+     "instruction": "mov byte ptr [0x1007286c], dl",
+     "host": "eng1.color_fade_step_5d50",
+     "host_name": "_g_dispatch_key_7286c"
+    },
+    {
+     "rva": "0x15f59",
+     "instruction": "mov byte ptr [0x1007286c], 0xf8",
+     "host": "eng1.dispatch_local_15d00",
+     "host_name": null
+    },
+    {
+     "rva": "0x37a67",
+     "instruction": "mov byte ptr [0x1007286c], 0xf8",
+     "host": "eng1.379e0",
+     "host_name": "_g_dispatch_key_7286c"
+    },
+    {
+     "rva": "0x27a0",
+     "instruction": "mov al, byte ptr [0x1007286c]",
+     "host": "outside every ledger row",
+     "host_name": null
+    },
+    {
+     "rva": "0x1f374",
+     "instruction": "mov byte ptr [0x1007286c], 0",
+     "host": "outside every ledger row",
+     "host_name": null
+    },
+    {
+     "rva": "0x2043e",
+     "instruction": "mov byte ptr [0x1007286c], 8",
+     "host": "outside every ledger row",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_dispatch_setting_4d858": {
+   "kind": "file-data-owner-v1",
+   "rva": "0x4d858",
+   "size": 2,
+   "owner": "src/eng1/dispatch_storage.c",
+   "consistent_hosts": [
+    "eng1.379e0"
+   ],
+   "selected_anchor": "mov word ptr [0x1004d858], bp @0x20445 in code outside every ledger row",
+   "basis": "The selected original instruction lies in an accepted function, outside every ledger row, or in one of at least three functions that name this cell alike in fresh compiles; the complete owner object equals the original file bytes there."
+  },
+  "ENG1.DLL:_g_dispatch_word_6ee80": {
+   "kind": "loader-zero owner",
+   "rva": "0x6ee80",
+   "size": 2,
+   "owner": "src/eng1/dispatch_storage.c",
+   "owner_form": "zero-section-member-v1",
+   "selected_anchor": "mov word ptr [0x1006ee80], bx @0x2044c",
+   "witnesses": [
+    {
+     "rva": "0x5d7f",
+     "instruction": "mov cx, word ptr [0x1006ee80]",
+     "host": "eng1.color_fade_step_5d50",
+     "host_name": "_g_dispatch_word_6ee80"
+    },
+    {
+     "rva": "0x15f69",
+     "instruction": "mov word ptr [0x1006ee80], 0",
+     "host": "eng1.dispatch_local_15d00",
+     "host_name": null
+    },
+    {
+     "rva": "0x37a77",
+     "instruction": "mov word ptr [0x1006ee80], bx",
+     "host": "eng1.379e0",
+     "host_name": "_g_dispatch_word_6ee80"
+    },
+    {
+     "rva": "0x2044c",
+     "instruction": "mov word ptr [0x1006ee80], bx",
+     "host": "outside every ledger row",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_eng1_control_70ee6": {
+   "kind": "loader-zero owner",
+   "rva": "0x70ee6",
+   "size": 2,
+   "owner": "src/eng1/forest_level_state.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov word ptr [0x10070ee6], dx @0x2d151",
+   "witnesses": [
+    {
+     "rva": "0x2d151",
+     "instruction": "mov word ptr [0x10070ee6], dx",
+     "host": "eng1.eng1_native_code_target_02cd30",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x2d184",
+     "instruction": "mov word ptr [0x10070ee6], 0x10",
+     "host": "eng1.eng1_native_code_target_02cd30",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3cd64",
+     "instruction": "mov dx, word ptr [0x10070ee6]",
+     "host": "eng1.3cb90",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3cd82",
+     "instruction": "cmp word ptr [0x10070ee6], 0",
+     "host": "eng1.3cb90",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3d00e",
+     "instruction": "mov ax, word ptr [0x10070ee6]",
+     "host": "eng1.3cf90",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3d282",
+     "instruction": "mov dx, word ptr [0x10070ee6]",
+     "host": "eng1.3cf90",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3d2a0",
+     "instruction": "cmp word ptr [0x10070ee6], 0",
+     "host": "eng1.3cf90",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3d6f8",
+     "instruction": "mov ax, word ptr [0x10070ee6]",
+     "host": "eng1.3d440",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3d715",
+     "instruction": "cmp word ptr [0x10070ee6], 0",
+     "host": "eng1.3d440",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3db05",
+     "instruction": "mov dx, word ptr [0x10070ee6]",
+     "host": "eng1.3d930",
+     "host_name": "_g_eng1_control_70ee6"
+    },
+    {
+     "rva": "0x3db23",
+     "instruction": "cmp word ptr [0x10070ee6], 0",
+     "host": "eng1.3d930",
+     "host_name": "_g_eng1_control_70ee6"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_platform_sound_70004": {
+   "kind": "loader-zero owner",
+   "rva": "0x70004",
+   "size": 2,
+   "owner": "src/eng1/platform_sound_state.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov word ptr [0x10070004], 0 @0x3db62",
+   "witnesses": [
+    {
+     "rva": "0x3cd8c",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3cb90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3cdab",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3cb90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3cdc1",
+     "instruction": "mov word ptr [0x10070004], 0",
+     "host": "eng1.3cb90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3cde8",
+     "instruction": "mov word ptr [0x10070004], 0",
+     "host": "eng1.3cb90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d2aa",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3cf90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d2c9",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3cf90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d2df",
+     "instruction": "mov word ptr [0x10070004], 0",
+     "host": "eng1.3cf90",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d71f",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3d440",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d73e",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3d440",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3d754",
+     "instruction": "mov word ptr [0x10070004], 0",
+     "host": "eng1.3d440",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3db2d",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3d930",
+     "host_name": "_g_platform_sound_70004"
+    },
+    {
+     "rva": "0x3db4c",
+     "instruction": "cmp word ptr [0x10070004], 0",
+     "host": "eng1.3d930",
+     "host_name": "_g_platform_sound_70004"
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  },
+  "ENG1.DLL:_g_eng1_burst_65b98": {
+   "kind": "initialized data",
+   "rva": "0x65b98",
+   "size": 156,
+   "source": "src/eng1/burst_entries_65b98.c",
+   "nonzero_bytes": 61,
+   "sha256": "12c1e459d23a0f647f4a6e363b7352878fd9fd1816c970c7a463f50993e373a5",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_programs_67070": {
+   "kind": "complete-initialized-owner-v1",
+   "rva": "0x67070",
+   "size": 8,
+   "owner": "src/eng1/burst_frame_programs.c",
+   "sha256": "3d896ccb43d88410de46aaed0814c763c79fe6bc9cce43f8ce59ef66877d506d",
+   "placements_in_image": 1,
+   "literal_children": {
+    "_g_burst_frame_program_67050": {
+     "rva": 421968,
+     "size": 12,
+     "sha256": "b4d904c6d95b5db72f044b54afcd004e304077acc248d42a6995e3a1d3d30c2b"
+    },
+    "_g_burst_frame_program_67060": {
+     "rva": 421984,
+     "size": 12,
+     "sha256": "a50c68c6b95ea2dae3b5244e5cd0c29e7d3751939cc7515c3a273319aa78e235"
+    }
+   },
+   "basis": "The complete compiled object (exact CodeView extent, pointer fields resolved through independently placed literal children) occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_native_state_7028c": {
+   "kind": "loader-zero owner",
+   "rva": "0x7028c",
+   "size": 4,
+   "owner": "src/eng1/actor_handler_storage.c",
+   "owner_form": "COMMON",
+   "selected_anchor": "mov dword ptr [0x1007028c], 0x12c @0x44ea0",
+   "witnesses": [
+    {
+     "rva": "0x444fa",
+     "instruction": "mov edi, dword ptr [0x1007028c]",
+     "host": "eng1.native_code_target_0044240",
+     "host_name": null
+    },
+    {
+     "rva": "0x44506",
+     "instruction": "mov dword ptr [0x1007028c], edi",
+     "host": "eng1.native_code_target_0044240",
+     "host_name": null
+    },
+    {
+     "rva": "0x44561",
+     "instruction": "mov eax, dword ptr [0x1007028c]",
+     "host": "eng1.native_code_target_0044240",
+     "host_name": null
+    },
+    {
+     "rva": "0x44ea0",
+     "instruction": "mov dword ptr [0x1007028c], 0x12c",
+     "host": "outside every ledger row",
+     "host_name": null
+    },
+    {
+     "rva": "0x44f15",
+     "instruction": "test byte ptr [0x1007028c], 7",
+     "host": "outside every ledger row",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and has exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  }
+ },
+ "tables": {
+  "eng1.43440@table_0x6ac": {
+   "row": "eng1.43440",
+   "offset": 1708,
+   "size": 48,
+   "native_entry_offsets_in_function": [
+    485,
+    1307,
+    546,
+    198,
+    684,
+    1002,
+    125,
+    485,
+    1053,
+    1118,
+    1393,
+    1454
+   ],
+   "compiled_entry_labels": [
+    "$L545",
+    "$L593",
+    "$L550",
+    "$L531",
+    "$L559",
+    "$L573",
+    "$L528",
+    "$L545",
+    "$L575",
+    "$L584",
+    "$L597",
+    "$L599"
+   ],
+   "basis": "Embedded jump table: every entry is a DIR32 to a local code label; the comparator checks each native entry against its own decoded instruction boundary and the original HIGHLOW inventory."
+  },
+  "eng1.43440@bytes_0x6dc": {
+   "row": "eng1.43440",
+   "offset": 1756,
+   "size": 52,
+   "bytes": "000b0b0b0b0b01020b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0304050b0b06070b0b0b08090a9090909090909090",
+   "basis": "Relocation-free compiler-local byte table; complete COFF allocation equals the native bytes."
+  }
+ }
+}

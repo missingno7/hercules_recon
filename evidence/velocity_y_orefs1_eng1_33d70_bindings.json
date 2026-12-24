@@ -1,0 +1,111 @@
+{
+ "evidence_files": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/rename_e92f720365d9_1f3eb7b32d9a.json": "b27f053d9e19377795200bbaadc6a9f94ab9cb2d310cd49c6c3f0d00f4871ab0",
+  "evidence/source_layout_2026_10_25/context_9d3222369d7d_cbf2b6df6980.json": "6fddd0b4428105eed29dd1e89ac082a2ab876eac71071700d5c38fffeb643489",
+  "evidence/velocity_y_orefs1_reference_review.json": "e9807154500e10538b1b374e8555e78aac5fa7d99eddb4357c46d0ddf14918f4",
+  "src/eng1/flags_word_programs.h": "928dd20bab7abc6f498a1f0e49b80635c192d68f13d0c7125e52567ac7d84f6f",
+  "src/eng1/level_image_programs.c": "0ee6b25498eb7acb128cebc3913bbafe59b0cbd1ccf2397ed7dea97a4fa55c2d",
+  "src/eng1/status_panel_32b10.c": "346e43f8f98825e4002738001256c3ed5a18b8cc1af4a46217df50203e05bee8",
+  "src/shared/frame_state.c": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859"
+ },
+ "function_identities": {
+  "eng1.reset_frame_state": {
+   "fresh_own_masked_sha256": "ba631c2bd2102adf95e20e91f2f34552fa31221257a0ebd723623f295d4f34bd",
+   "fresh_own_shape_equal": true,
+   "origin": "Pre-promotion recovery own function record eng1.reset_frame_state; no caller implied symbols",
+   "prior_evidence_sha256": "ed7c437590870f8eef27689879e88de2a5e785977875a2c8fe214793fbc7f635",
+   "prior_proof_scope": "complete relocation-free function COFF contribution",
+   "prior_source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+   "rva": 168544,
+   "size": 16,
+   "source": "src/shared/frame_state.c",
+   "source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+   "symbol": "_reset_frame_state",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.33d70": {
+   "symbols": {
+    "_g_level_images_5e678": {
+     "data_profile": "complete-initialized-owner-v1",
+     "evidence": [
+      "evidence/velocity_y_orefs1_reference_review.json#symbols.ENG1.DLL:_g_level_images_5e678"
+     ],
+     "kind": "data",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/level_image_programs.c",
+      "symbol": "_g_level_images_5e678"
+     },
+     "pointer_payload": {
+      "children": {
+       "_g_level_image_program_5e600": {
+        "rva": 386560,
+        "sha256": "356e6afe23947415d5cd51af0133cc4991e3e18204c9774cabdcf847d2727526",
+        "size": 34
+       },
+       "_g_level_image_program_5e628": {
+        "rva": 386600,
+        "sha256": "c21eb982d4aacb18be601a83ac478fd9093e66049b78797e8eed9f6cca422667",
+        "size": 40
+       },
+       "_g_level_image_program_5e650": {
+        "rva": 386640,
+        "sha256": "4b4e26ed373a7399301aa9255d7f7f6e506ab6526bea57e2158ba87e0bd3c657",
+        "size": 34
+       }
+      },
+      "profile": "literal-child-pointer-payload-v1"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 33,
+       "type": 6
+      }
+     ],
+     "rva": 386680,
+     "sha256": "227da74b96758d54860396e8680a14e12338891f08f00086cc5f66417bfcdb0c",
+     "size": 12
+    },
+    "_random_limit": {
+     "evidence": [
+      "evidence/eng1_actor_followup_matching_2026_10_24.json#callee_identities.eng1.dispatch_engine_2c460"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 26,
+       "type": 20
+      }
+     ],
+     "rva": 181344,
+     "size": 16
+    },
+    "_reset_frame_state": {
+     "evidence": [
+      "function_identities:eng1.reset_frame_state"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 45,
+       "type": 20
+      }
+     ],
+     "rva": 168544,
+     "size": 16
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.33d70: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}
