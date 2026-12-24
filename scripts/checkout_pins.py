@@ -44,6 +44,19 @@ def check_tree(tree):
             hashes[path] = digest(path)
         return hashes[path]
 
+    outcomes = {}  # the tree is read-only here, so (name, hash, redirect) decides a pin; every row still reports it
+
+    def pin_problem(relative, name, expected, redirects):
+        try:
+            # Provenance confinement first, then the exact content address of any redirect.
+            item = checked_path(tree, relative.split('/'), verified)
+            item = snapshot_path(tree, name, expected, redirects) or item
+        except ValueError as error:
+            return 'invalid pin path', str(error)
+        if not item.exists():
+            return ('missing pin',)
+        return ('pin hash',) if digest_once(item) != expected else None
+
     for snapshot in sorted((tree / SNAPSHOTS).glob('*.txt')):
         counts['snapshots'] += 1
         if digest(snapshot) != snapshot.stem:
@@ -87,17 +100,12 @@ def check_tree(tree):
                     problems.append(('invalid snapshot redirect', row['id'], name))
                 continue  # uncommitted originals: verified by match.py --original-root
             counts['pins'] += 1
-            try:
-                # Provenance confinement first, then the exact content address of any redirect.
-                item = checked_path(tree, relative.split('/'), verified)
-                item = snapshot_path(tree, name, expected, redirects) or item
-            except ValueError as error:
-                problems.append(('invalid pin path', row['id'], name, str(error)))
-                continue
-            if not item.exists():
-                problems.append(('missing pin', row['id'], name))
-            elif digest_once(item) != expected:
-                problems.append(('pin hash', row['id'], name))
+            key = name, expected, redirects.get(name, False)
+            if key not in outcomes:
+                outcomes[key] = pin_problem(relative, name, expected, redirects)
+            if outcomes[key]:
+                kind, *detail = outcomes[key]
+                problems.append((kind, row['id'], name, *detail))
     return counts, problems
 
 
