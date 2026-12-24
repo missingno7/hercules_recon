@@ -135,7 +135,8 @@ class LinkedRepinTests(unittest.TestCase):
         header=self.root/'src/joined.h';header.write_bytes(b'/* already in the repository */\n')
         reviewed=linked.digest(header.read_bytes());candidate=b'#include "joined.h"\nint unit;\n'
         self.relink()
-        cases=[({},False),({'src/joined.h':'0'*64},False),({'src/unrelated.h':reviewed},False),({'src/joined.h':reviewed},True)]
+        joined,unrelated=str(header),str(self.root/'src/unrelated.h')  # absolute, as repin requires
+        cases=[({},False),({joined:'0'*64},False),({unrelated:reviewed},False),({joined:reviewed},True)]
         for declared,accepted in cases:
             with self.subTest(declared=declared):
                 (self.root/self.source).write_bytes(b'int unit;\n')

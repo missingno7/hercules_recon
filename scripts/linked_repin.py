@@ -463,9 +463,11 @@ def prepare(state, plan, directory, original_root):
                                     objects=old_objects, proofs=proofs, out=out,
                                     toolchain=link_plan['toolchain'], libraries=lib_hashes, opaque=opaque,
                                     dependencies=dependencies)
+        # repin.context_additions checks these absolute paths and hashes; toolchain headers are no link sources.
         gate.modules[module]['additions'] = {
-            header: reviewed for name in sorted(touched)
-            for header, reviewed in plan['sources'][name].get('context_additions', {}).items()}
+            Path(header).relative_to(ROOT).as_posix(): reviewed for name in sorted(touched)
+            for header, reviewed in plan['sources'][name].get('context_additions', {}).items()
+            if Path(header).is_relative_to(ROOT)}
     gate.assert_after({})
     gate.guard = {p: h for p, h in gate.inputs.items() if p not in {ROOT / n for n in changed}}
     return gate
