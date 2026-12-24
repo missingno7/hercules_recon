@@ -5,6 +5,7 @@ import datetime
 import hashlib
 import os
 from collections import OrderedDict
+from bisect import bisect_left
 from operator import itemgetter
 from threading import RLock
 from pathlib import Path
@@ -68,8 +69,10 @@ def _freeze_parse(value, trail=(), memo=None):
                                  for name, item in fields.items() if isinstance(item, dict))
             fields = {name: item for name, item in fields.items()
                       if not callable(item) and not isinstance(item, (dict, pefile.PE))}
-            result = (3, trail, names, tuple(fields), dictionaries,
-                      tuple(freeze(item, (True, name)) for name, item in fields.items()))
+            values = tuple(freeze(item, (True, name)) for name, item in fields.items())
+            shape = tuple(fields)
+            layout = shape, tuple(type(item) is tuple for item in values)
+            result = (3, trail, names, shape, dictionaries, values, layout)
         memo[key] = result
     return memo[key]
 
@@ -78,12 +81,10 @@ def _consumer_view(snapshot, data):
     # Every construction owns its types, descriptors and containers. In
     # particular, type(record).type = 0 cannot change any later construction.
     types, memo = {}, {}
-    def iterate(self):
-        return (view(item) for item in tuple.__iter__(self))
-    def item(self, index):
-        value = tuple.__getitem__(self, index)
-        return tuple(view(part) for part in value) if isinstance(index, slice) else view(value)
-    sequence = type('_PESequence', (tuple,), dict(__slots__=(), __iter__=iterate, __getitem__=item))
+    # Containers hold already viewed immutable records. Scanning a relocation
+    # table repeatedly must not re-enter view() for every element of every scan.
+    # The container type and all record descriptors remain consumer-private.
+    sequence = type('_PESequence', (tuple,), dict(__slots__=()))
     def field(index):
         return property(lambda self: view(self[index]))
     def view(facts, dictionary=False):
@@ -97,13 +98,23 @@ def _consumer_view(snapshot, data):
                     values = (view(item, True) for item in facts[1])
                     result = list(values) if kind == 0 else tuple(values)
                 else:
-                    result = sequence(facts[1])
+                    items = facts[1]
+                    if (items and type(items[0]) is tuple and items[0][0] == 3 and not items[0][4] and
+                            all(type(item) is tuple and item[0] == 3 and not item[4] and item[6] == items[0][6]
+                                for item in items)):
+                        # Homogeneous record tables (notably base fixups) need
+                        # no per-element view/memo lookup. Structured fields
+                        # still resolve lazily through private descriptors.
+                        record_type = type(view(items[0]))
+                        result = sequence(record_type((data, item[1], item[2], (), *item[5]))
+                                          for item in items)
+                    else:
+                        result = sequence(view(item) for item in items)
             elif kind == 2:
                 result = {key: view(item, True) for key, item in facts[1]}
             else:
-                _, trail, names, shape, dictionaries, fields = facts
-                structured = tuple(type(item) is tuple for item in fields)
-                type_key = shape, structured
+                _, trail, names, shape, dictionaries, fields, type_key = facts
+                structured = type_key[1]
                 if type_key not in types:
                     attributes = dict(__slots__=(), _private=_private_record,
                                       __getattr__=_record_attribute, __str__=_record_string,
@@ -130,21 +141,34 @@ _PARSE_LOCK = RLock()
 def _parsed_image(path, data):
     key = (path.resolve(), hashlib.sha256(data).digest())
     if os.environ.get('HERCULES_PE_CACHE') == '0':
-        return pefile.PE(data=data, fast_load=False)
+        parsed = pefile.PE(data=data, fast_load=False)
+        relocations = tuple((entry.rva, entry.type)
+                            for block in getattr(parsed, 'DIRECTORY_ENTRY_BASERELOC', ())
+                            for entry in block.entries)
+        return parsed, relocations, tuple(sorted((rva, kind, ordinal)
+            for ordinal, (rva, kind) in enumerate(relocations)))
     with _PARSE_LOCK:
         if key not in _PARSES:
-            _PARSES[key] = _freeze_parse(pefile.PE(data=data, fast_load=False))
+            parsed = pefile.PE(data=data, fast_load=False)
+            relocations = tuple((entry.rva, entry.type)
+                                for block in getattr(parsed, 'DIRECTORY_ENTRY_BASERELOC', ())
+                                for entry in block.entries)
+            # Original order is retained for receipt compatibility; sorted facts
+            # carry original ordinals so duplicate fixups are never collapsed.
+            index = tuple(sorted((rva, kind, ordinal)
+                                 for ordinal, (rva, kind) in enumerate(relocations)))
+            _PARSES[key] = (_freeze_parse(parsed), relocations, index)
         _PARSES.move_to_end(key)
         if len(_PARSES) > 16:
             _PARSES.popitem(last=False)
-        snapshot = _PARSES[key]
-    return _consumer_view(snapshot, data)
+        snapshot, relocations, index = _PARSES[key]
+    return _consumer_view(snapshot, data), relocations, index
 
 class PE:
     def __init__(self, path):
         self.path = Path(path)
         self.data = self.path.read_bytes()
-        self.pe = _parsed_image(self.path, self.data)
+        self.pe, self._relocations, self._relocation_index = _parsed_image(self.path, self.data)
         self.image_base = self.pe.OPTIONAL_HEADER.ImageBase
         self.sections = [dict(name=_text(s.Name.rstrip(b"\0")),
                               virtual_address=s.VirtualAddress,
@@ -153,6 +177,19 @@ class PE:
                               raw_size=s.SizeOfRawData,
                               characteristics=s.Characteristics)
                          for s in self.pe.sections]
+
+    @property
+    def base_relocations(self):
+        """Immutable sorted (RVA, type) facts, including padding and duplicates."""
+        return tuple((rva, kind) for rva, kind, _ in self._relocation_index)
+
+    def relocations_in(self, start, end):
+        """Non-padding fixups in [start, end), in original parser order."""
+        index = self._relocation_index
+        first = bisect_left(index, (start,))
+        last = bisect_left(index, (end,))
+        return tuple((rva, kind) for rva, kind, ordinal in
+                     sorted(index[first:last], key=itemgetter(2)) if kind)
 
     def rva_to_offset(self, rva):
         if rva < 0:

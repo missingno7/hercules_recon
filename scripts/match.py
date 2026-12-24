@@ -10,6 +10,12 @@ import subprocess
 import tempfile
 import time
 from functools import lru_cache
+from verification_hashes import HashPool
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar
+from inspect import signature
+
+_INCLUDE_TEXT = ContextVar("include_text", default=None)
 
 from env import ROOT
 from evidence_keys import load_json
@@ -177,9 +183,7 @@ def compare(obj, symbol, target, rva, size):
                            rva + size <= s["virtual_address"] + min(s["virtual_size"], s["raw_size"])
                            for s in pe.sections):
         raise ValueError("Target interval must be wholly inside file-backed executable code")
-    target_relocations = [entry.rva - rva for block in getattr(pe.pe, "DIRECTORY_ENTRY_BASERELOC", [])
-                          for entry in block.entries if entry.type and
-                          entry.rva < rva + size and entry.rva + 4 > rva]
+    target_relocations = [at - rva for at, kind in pe.relocations_in(rva - 3, rva + size)]
     expected = pe.read_rva(rva, size)
     differences = [i for i in range(max(len(expected), len(actual)))
                    if expected[i:i+1] != actual[i:i+1]]
@@ -266,14 +270,23 @@ def compile_inputs(source, flags, toolchain):
         if path in result:
             return
         data = path.read_bytes()
-        result[path] = digest(data)
-        text = data.decode('latin1').replace('\\\r\n', '').replace('\\\n', '')
-        # Preserve strings while removing comments, including multiline comments.
-        text = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
-                      lambda m: ' ' + '\n' * m[0].count('\n') if m[0].startswith('/') else m[0], text, flags=re.S)
-        for directive in re.finditer(r'^\s*#\s*(include\w*|import)\b\s*([^\n]*)', text, re.M):
-            name = re.fullmatch(r'"([^"\n]+)"|<([^>\n]+)>', directive[2].strip())
-            if directive[1] != 'include' or name is None:
+        sha = digest(data)
+        result[path] = sha
+        cache = _INCLUDE_TEXT.get()
+        if cache is not None and sha in cache:
+            directives = cache[sha]
+        else:
+            text = data.decode('latin1').replace('\\\r\n', '').replace('\\\n', '')
+            # Lexical facts depend only on these freshly read bytes. Include
+            # search, missing candidates and resolved OS paths are never cached.
+            text = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+                          lambda m: ' ' + '\n' * m[0].count('\n') if m[0].startswith('/') else m[0], text, flags=re.S)
+            directives = tuple((m[1], m[2], re.fullmatch(r'"([^"\n]+)"|<([^>\n]+)>', m[2].strip()))
+                               for m in re.finditer(r'^\s*#\s*(include\w*|import)\b\s*([^\n]*)', text, re.M))
+            if cache is not None:
+                cache[sha] = directives
+        for kind, body, name in directives:
+            if kind != 'include' or name is None:
                 raise ValueError('Unsupported include directive in ' + str(path))
             roots = ([path.parent] if name[1] else []) + include_dirs
             choices = [root / (name[1] or name[2]) for root in roots]
@@ -285,7 +298,7 @@ def compile_inputs(source, flags, toolchain):
                 if path.is_relative_to(shipped) and name[1]:
                     absent.append((path, name[1]))
                     continue
-                raise ValueError('Unresolved include in ' + str(path) + ': ' + directive[2])
+                raise ValueError('Unresolved include in ' + str(path) + ': ' + body)
             visit(found)
     visit(source)
     # CL also searches the folders of the files that include a header.
@@ -304,6 +317,7 @@ class ReferenceSnapshot:
     def __init__(self, original_root=None, historical_evidence=None):
         self.files = {}
         self.documents = {}
+        self.pin_paths = {}
         self.original_root = original_root
         self.historical_evidence = historical_evidence or {}
 
@@ -324,33 +338,20 @@ class ReferenceSnapshot:
             if document.get('schema') != 1 or not document.get('evidence_files'):
                 raise ValueError('Reference bindings need versioned, pinned independent evidence')
             observed = {path: actual}
-            from evidence_keys import canonical_keys, confined_path, external_parts, key_identity
-            from original_evidence import original_evidence_path
-            from reviewed_evidence import snapshot_path
-            outside = 'Reference evidence must be repository evidence or pinned SDK inputs, independent of recovery state'
-            keys = canonical_keys(document['evidence_files'])  # one shared spelling; ambiguous aliases refused
+            from evidence_keys import canonical_keys
+            keys = canonical_keys(document['evidence_files'])
             for name, expected in document['evidence_files'].items():
-                # The pinned provenance itself is confined (OS identity per component) BEFORE any
-                # historical redirect may replace it.
-                if keys[name] is None:
-                    parts = external_parts(name, DEFAULT_TOOLCHAIN)
-                    if parts is None:
-                        raise ValueError(outside + ': ' + name)
-                    item, original = confined_path(DEFAULT_TOOLCHAIN, parts), False
+                if not isinstance(expected, str):
+                    # Preserve the legacy pin-mismatch refusal for malformed
+                    # JSON values, including unhashable lists/dictionaries.
+                    item, original = self._resolve_pin(name, expected, keys[name], snapshots)
                 else:
-                    item, original = original_evidence_path(ROOT, name, self.original_root)
-                    state = ROOT / 'recovery.json'
-                    if (key_identity(keys[name]) == 'recovery.json' or
-                            (item.exists() and state.exists() and item.samefile(state))):
-                        raise ValueError(outside)
-                if not original and not any(item.is_relative_to(root.resolve()) for root in (ROOT, DEFAULT_TOOLCHAIN)):
-                    raise ValueError(outside)
-                historical = snapshot_path(ROOT, name, expected, snapshots)
-                if historical is not None:
-                    item, original = historical, False
-                if (not original and not any(item.is_relative_to(root.resolve()) for root in (ROOT, DEFAULT_TOOLCHAIN)) or
-                        item == ROOT / 'recovery.json'):
-                    raise ValueError(outside)
+                    redirect = {name: snapshots[name]} if name in snapshots else {}
+                    key = (name, expected, reference_digest(redirect))
+                    if key not in self.pin_paths:
+                        item, original = self._resolve_pin(name, expected, keys[name], snapshots)
+                        self.pin_paths[key] = keys[name], item, original, redirect
+                    _, item, original, _ = self.pin_paths[key]
                 if item not in self.files:
                     self.files[item] = digest(item.read_bytes())
                 if self.files[item] != expected:
@@ -365,7 +366,43 @@ class ReferenceSnapshot:
         # Callers cannot alter a later row's frozen metadata by mutating a result.
         return copy.deepcopy(document['functions'][row['id']]), copy.deepcopy(context), dict(observed)
 
+    def _resolve_pin(self, name, expected, relative, snapshots):
+        from evidence_keys import confined_path, external_parts, key_identity
+        from original_evidence import original_evidence_path
+        from reviewed_evidence import snapshot_path
+        outside = 'Reference evidence must be repository evidence or pinned SDK inputs, independent of recovery state'
+        # The pinned provenance itself is confined (OS identity per component) BEFORE any
+        # historical redirect may replace it.
+        if relative is None:
+            parts = external_parts(name, DEFAULT_TOOLCHAIN)
+            if parts is None:
+                raise ValueError(outside + ': ' + name)
+            item, original = confined_path(DEFAULT_TOOLCHAIN, parts), False
+        else:
+            item, original = original_evidence_path(ROOT, name, self.original_root)
+            state = ROOT / 'recovery.json'
+            if (key_identity(relative) == 'recovery.json' or
+                    (item.exists() and state.exists() and item.samefile(state))):
+                raise ValueError(outside)
+        if not original and not any(item.is_relative_to(root.resolve()) for root in (ROOT, DEFAULT_TOOLCHAIN)):
+            raise ValueError(outside)
+        historical = snapshot_path(ROOT, name, expected, snapshots)
+        if historical is not None:
+            item, original = historical, False
+        if (not original and not any(item.is_relative_to(root.resolve()) for root in (ROOT, DEFAULT_TOOLCHAIN)) or
+                item == ROOT / 'recovery.json'):
+            raise ValueError(outside)
+        return item, original
+
+    def assert_paths_unchanged(self):
+        # Memoization is confined to this snapshot. Recheck every original
+        # provenance and redirect against OS identity at the final guard.
+        for (name, expected, _), (relative, item, original, snapshots) in self.pin_paths.items():
+            if self._resolve_pin(name, expected, relative, snapshots) != (item, original):
+                raise ValueError('Independent reference input changed during verification: ' + str(item))
+
     def assert_unchanged(self):
+        self.assert_paths_unchanged()
         for path, expected in self.files.items():
             if digest(path.read_bytes()) != expected:
                 raise ValueError('Independent reference input changed during verification: ' + str(path))
@@ -376,8 +413,34 @@ def reference_inputs(path, row, *, snapshot=None):
     return (snapshot if snapshot is not None else ReferenceSnapshot()).read(path, row)
 
 
+def _freeze_compile_contexts(keys, toolchain):
+    """Independent initial include scans; join before the first hash guard."""
+    keys = tuple(keys)
+    if len(keys) < 2:
+        return {key: compile_inputs(*key, toolchain) for key in keys}
+    # The lexical cache contains only freshly hashed byte-derived facts. All
+    # filesystem reads, include searches and resolutions still happen per scan.
+    cache = _INCLUDE_TEXT.get()
+    with ThreadPoolExecutor(max_workers=7, initializer=lambda: _INCLUDE_TEXT.set(cache)) as pool:
+        return dict(zip(keys, pool.map(lambda key: compile_inputs(*key, toolchain), keys)))
+
+
 def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocation_candidates=None,
                 historical_evidence=None):
+    # Initial include scans join before any hash worker starts. Compilations,
+    # comparisons, cross-row reviews and guard barriers retain their ordering.
+    # Context exit joins workers on both success and refusal.
+    token = _INCLUDE_TEXT.set({})
+    try:
+        with HashPool() as guard_pool:
+            return _verify_rows(rows, toolchain, original_root, relocation_candidates,
+                                historical_evidence, guard_pool)
+    finally:
+        _INCLUDE_TEXT.reset(token)
+
+
+def _verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocation_candidates=None,
+                historical_evidence=None, guard_pool=None):
     """One fresh compile per immutable source/ordered-profile group, per run only."""
     from profile_history import history_inputs
     profile_inputs = {row['id']: history_inputs(row, ROOT) for row in rows}
@@ -513,8 +576,8 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                 if sha != row['proof']['bindings_sha256']:
                     raise ValueError('Accepted reference bindings changed: ' + row['id'])
         groups.setdefault((source, tuple(row['flags'])), []).append(row)
-    contexts = {key: compile_inputs(*key, toolchain) for key in groups}
-    owner_contexts = {key: compile_inputs(*key, toolchain) for key in dict.fromkeys(storage_profiles.values())}
+    contexts = _freeze_compile_contexts(groups, toolchain)
+    owner_contexts = _freeze_compile_contexts(dict.fromkeys(storage_profiles.values()), toolchain)
     debug_contexts = {key: owner_contexts[storage_profiles[selection]]
                       for selection, key in (initialized_profiles | zero_member_profiles).items()}
 
@@ -583,7 +646,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         key = (wrapper, (*row['flags'], '/I' + str(source.parent), '/WX'))
         alias_profiles[(row_id, name)] = key
         alias_origins[(row_id, name)] = (source, tuple(row['flags']))
-    alias_contexts = {key: compile_inputs(*key, toolchain) for key in dict.fromkeys(alias_profiles.values())}
+    alias_contexts = _freeze_compile_contexts(dict.fromkeys(alias_profiles.values()), toolchain)
     for (row_id, name), key in alias_profiles.items():
         row = row_by_id[row_id]
         origin = alias_origins[(row_id, name)]
@@ -617,18 +680,21 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                 raise ValueError('Conflicting frozen compiler input')
             frozen_inputs[path] = expected
 
-    def stable(resolve_includes=False):
+    def stable(resolve_includes=False, resolve_paths=False):
         if manifest.read_bytes() != manifest_before:
             raise ValueError('Toolchain manifest changed during verification')
-        for target, expected in targets.items():
-            if digest(target.read_bytes()) != expected:
-                raise ValueError('Target hash mismatch or mutation: ' + str(target))
-        for path, expected in evidence_inputs.items():
-            if digest(path.read_bytes()) != expected:
-                raise ValueError('Independent reference input changed during verification: ' + str(path))
-        for path, expected in frozen_inputs.items():
-            if digest(path.read_bytes()) != expected:
-                raise ValueError('Compile inputs changed during verification: ' + str(path))
+        # Hashes yield in insertion order, including read exceptions, so the
+        # first refusal and category precedence match the serial verifier. Every file
+        # is opened and hashed again at every original barrier; no stat cache.
+        for inputs, message in (
+                (targets, 'Target hash mismatch or mutation: '),
+                (evidence_inputs, 'Independent reference input changed during verification: '),
+                (frozen_inputs, 'Compile inputs changed during verification: ')):
+            for (path, expected), actual in zip(inputs.items(), guard_pool.hashes(inputs)):
+                if actual != expected:
+                    raise ValueError(message + str(path))
+        if resolve_includes or resolve_paths:
+            reference_snapshot.assert_paths_unchanged()
         if resolve_includes:
             for key, expected in all_contexts.items():
                 if compile_context_for(key) != expected:
@@ -667,7 +733,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         for row in members:
             validate_unit_proof(row, contexts[(source, flags)], obj, original_root)
             if row['id'] in references:
-                from masked import relocated_compare
+                from indexed_masked import relocated_compare
                 binding, evidence, path = references[row['id']]
                 tables = binding.get('tables', [])
                 byte_tables = isinstance(tables, list) and any(isinstance(table, dict) and
@@ -753,7 +819,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         raise ValueError('Object changed during verification')
     verify_toolchain.cache_clear()
     verify_toolchain(toolchain)
-    stable()
+    stable(resolve_paths=True)
     for row in rows:
         if history_inputs(row, ROOT) != profile_inputs[row['id']]:
             raise ValueError('Compiler profile reviews changed during verification: ' + row['id'])
@@ -762,6 +828,13 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         raise ValueError('Duplicate recovery IDs')
     return [by_id[r['id']] for r in rows], dict(compiler_calls=len(compiled), rows=len(rows),
                                                elapsed_seconds=time.perf_counter() - started)
+
+
+# Preserve public introspection for source-based routing audits while the small
+# run-lifetime wrapper owns and joins workers. Keep the public call signature.
+verify_rows.__signature__ = signature(verify_rows)
+verify_rows.__wrapped__ = _verify_rows
+verify_rows.__doc__ = _verify_rows.__doc__
 
 
 def main():

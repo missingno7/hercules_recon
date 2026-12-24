@@ -264,7 +264,8 @@ def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners=N
             elif 'data_profile' in record:
                 raise ValueError('Relocated data profile requires a caller-defined payload')
         elif kind == 'bss':
-            from zero_storage import verify_common, verify_zero_section, verify_native
+            from zero_storage import verify_common, verify_zero_section
+            from indexed_zero_storage import verify_native
             from zero_section_member import PROFILE as ZERO_MEMBER, verify_caller as verify_zero_member
             owner = (storage_owners or {}).get(name)
             owner_name = record.get('owner', {}).get('symbol')
@@ -463,8 +464,7 @@ def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners=N
             raise ValueError('Register indirect control transfer needs separate verification')
 
     if pe.pe.OPTIONAL_HEADER.DATA_DIRECTORY[5].Size:
-        native_relocs = [(e.rva - rva, e.type) for block in getattr(pe.pe, 'DIRECTORY_ENTRY_BASERELOC', [])
-                         for e in block.entries if e.type and rva - 3 <= e.rva < rva + size]
+        native_relocs = [(at - rva, kind) for at, kind in pe.relocations_in(rva - 3, rva + size)]
         wanted = sorted((rel['offset'], 3) for rel in section['relocations'] if rel['type'] == DIR32)
         if sorted(native_relocs) != wanted:
             raise ValueError('Original HIGHLOW relocation inventory differs from compiler DIR32 fields')

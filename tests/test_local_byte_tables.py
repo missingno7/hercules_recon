@@ -220,6 +220,14 @@ class LocalByteTableTests(unittest.TestCase):
         expected = expected.replace('    has offset, size and evidence and delimits an embedded DIR32 jump table.\n', '    has offset, size and evidence and delimits an embedded DIR32 jump table;\n    coff-local-byte-table-v1 additionally declares a complete relocation-free\n    byte allocation with its symbol and SHA-256. Each local table record must\n    equal exactly one declared table, never a subrange or a union of tables.\n', 1)
         from zero_member_edits import apply_zero_member_edits
         expected = apply_zero_member_edits(self, expected)
+        expected = expected.replace(
+            'from zero_storage import verify_common, verify_zero_section, verify_native',
+            'from zero_storage import verify_common, verify_zero_section\n'
+            '            from indexed_zero_storage import verify_native')
+        expected = expected.replace(
+            "        native_relocs = [(e.rva - rva, e.type) for block in getattr(pe.pe, 'DIRECTORY_ENTRY_BASERELOC', [])\n"
+            "                         for e in block.entries if e.type and rva - 3 <= e.rva < rva + size]",
+            '        native_relocs = [(at - rva, kind) for at, kind in pe.relocations_in(rva - 3, rva + size)]')
         self.assertEqual(inspect.getsource(local.relocated_compare), expected)
 
 

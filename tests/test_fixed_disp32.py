@@ -351,6 +351,16 @@ class FixedDisp32Tests(unittest.TestCase):
              "    if tail_count:\n"
              "        result['scope'] += '; %d opaque tail JMP(s): targets unidentified, ABI unclaimed' % tail_count\n"),
         ]
+        # Only the indexed scans/import change; retain the complete source
+        # preservation assertion for every other check in this derived reader.
+        changes += [
+            ('from zero_storage import verify_common, verify_zero_section, verify_native',
+             'from zero_storage import verify_common, verify_zero_section\n'
+             '            from indexed_zero_storage import verify_native'),
+            ("        native_relocs = [(e.rva - rva, e.type) for block in getattr(pe.pe, 'DIRECTORY_ENTRY_BASERELOC', [])\n"
+             "                         for e in block.entries if e.type and rva - 3 <= e.rva < rva + size]",
+             '        native_relocs = [(at - rva, kind) for at, kind in pe.relocations_in(rva - 3, rva + size)]'),
+        ]
         for old, new in changes:
             self.assertEqual(expected.count(old), 1, old)
             expected = expected.replace(old, new, 1)

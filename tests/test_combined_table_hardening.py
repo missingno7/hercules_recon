@@ -30,7 +30,7 @@ def route(which, bindings):
     start = source.index('\n', start) + 1
     end = source.index('                owners = ', start)
     code = source[start:end] if which == 'patched' else LEGACY_ROUTING
-    saved = {n: sys.modules.get(n) for n in ('masked', 'fixed_disp32', 'local_byte_tables')}
+    saved = {n: sys.modules.get(n) for n in ('masked', 'indexed_masked', 'fixed_disp32', 'local_byte_tables')}
     try:
         for name in saved:
             stub = types.ModuleType(name)
@@ -221,7 +221,7 @@ class PairedRoutingScope(HubByteTableTests):
 
     def test_same_paired_record_without_table_is_refused_by_routing(self):
         self.build(with_table=False)
-        self.assertEqual(route('patched', self.bindings), 'masked')
+        self.assertEqual(route('patched', self.bindings), 'indexed_masked')
         self.assertEqual(route('head', self.bindings), 'masked')
         with self.assertRaisesRegex(ValueError, 'Unsupported explicit loader-zero anchor'):
             self.run_with(masked.relocated_compare)
