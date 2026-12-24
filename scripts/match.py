@@ -393,7 +393,9 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
     groups, targets, references, evidence_inputs = {}, {}, {}, {}
     storage_profiles, storage_evidence, alias_records = {}, {}, {}
     from initialized_owner import PROFILE as INITIALIZED_OWNER
+    from zero_section_member import PROFILE as ZERO_MEMBER
     initialized_profiles = {}
+    zero_member_profiles = {}
     member_records = {}
     reference_snapshot = ReferenceSnapshot(original_root, historical_evidence)
     for row in rows:
@@ -435,6 +437,8 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                         storage_profiles[(row['id'], name)] = owner_wrapper(record, name, ROOT)
                         storage_evidence[row['id']] = observed
                         member_records[(row['id'], name)] = record
+                    elif record.get('owner_storage') == ZERO_MEMBER:
+                        from zero_section_member import owner_profile
                     elif 'alias_profile' in record:
                         from storage_alias_byte import owner_profile
                     else:
@@ -442,6 +446,9 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                     if (row['id'], name) not in member_records:
                         storage_profiles[(row['id'], name)] = owner_profile(record, name, ROOT)
                         storage_evidence[row['id']] = observed
+                    if record.get('owner_storage') == ZERO_MEMBER:
+                        profile = storage_profiles[(row['id'], name)]
+                        zero_member_profiles[(row['id'], name)] = (profile[0], (*profile[1], '/Z7'))
                     if (row['id'], name) not in member_records and record['owner']['symbol'] != name:
                         if 'alias_profile' in record:
                             from storage_alias_byte import alias_profile
@@ -509,7 +516,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
     contexts = {key: compile_inputs(*key, toolchain) for key in groups}
     owner_contexts = {key: compile_inputs(*key, toolchain) for key in dict.fromkeys(storage_profiles.values())}
     debug_contexts = {key: owner_contexts[storage_profiles[selection]]
-                      for selection, key in initialized_profiles.items()}
+                      for selection, key in (initialized_profiles | zero_member_profiles).items()}
 
     def compile_context_for(key):
         source, flags = key
@@ -524,6 +531,25 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
             bound = references[row['id']][0].get('symbols', {}) if row['id'] in references else {}
             by_target.setdefault(row['target'], []).extend(bound.items())
         for records in by_target.values():
+            verify_disjoint(records)
+    if zero_member_profiles:
+        from zero_section_member import verify_disjoint
+        selected = {rid for rid, _ in zero_member_profiles}
+        targets_with_members = {row['target'] for row in rows if row['id'] in selected}
+        claims = {target: [] for target in targets_with_members}
+        for row in rows:
+            if row['target'] in claims and row['id'] in references:
+                claims[row['target']].extend(references[row['id']][0].get('symbols', {}).items())
+        manifests = {}
+        for row in load_json((ROOT / 'recovery.json').read_bytes())['functions']:
+            if row['target'] not in claims or row['id'] in references or row['status'] != RELOCATED:
+                continue
+            path = row['proof']['bindings_path']
+            if path not in manifests:
+                manifests[path] = load_json((ROOT / path).read_bytes())
+            bound = manifests[path]['functions'][row['id']].get('symbols', {})
+            claims[row['target']].extend(bound.items())
+        for records in claims.values():
             verify_disjoint(records)
     alias_profiles, alias_wrappers, alias_origins, caller_alias_profiles = {}, {}, {}, {}
     row_by_id = {row['id']: row for row in rows}
@@ -662,6 +688,13 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                                         for record in binding.get('symbols', {}).values()):
                     from local_byte_tables import relocated_compare
                 owners = {name: compiled[key][0] for (row_id, name), key in storage_profiles.items() if row_id == row['id']}
+                zero_members = {name: compiled[key][0] for (row_id, name), key in zero_member_profiles.items()
+                                if row_id == row['id']}
+                # The legacy comparator is hash-pinned. Its opt-in successors check the new profile.
+                if zero_members and not hub and not byte_tables and not any(
+                        record.get('role') == 'table' for record in binding['symbols'].values()):
+                    from fixed_disp32 import relocated_compare
+                comparison_owners = {**owners, **{name: (owners[name], sidecar) for name, sidecar in zero_members.items()}}
                 debug = {name: compiled[key][0] for (row_id, name), key in initialized_profiles.items()
                          if row_id == row['id']}
                 if debug:
@@ -672,7 +705,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                 aliases = {name: compiled[alias_profiles[(row['id'], name)]][0]
                            for row_id, name in alias_profiles if row_id == row['id']}
                 result = relocated_compare(obj, row['symbol'], (original_root or ROOT) / row['target'],
-                                           int(row['rva'], 0), row['size'], binding, storage_owners=owners,
+                                           int(row['rva'], 0), row['size'], binding, storage_owners=comparison_owners,
                                            storage_aliases=aliases, **({'debug_owners': debug} if debug else {}))
                 if any(isinstance(check, dict) and check.get('profile') == 'file-data-owner-v1'
                        for check in result.get('data_checks', [])):
@@ -685,6 +718,9 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                         for name, owner in owners.items()}
                 for name, debug_object in debug.items():
                     result['storage_objects'][name]['codeview_object_sha256'] = objects[debug_object]
+                for name, sidecar in zero_members.items():
+                    result['storage_objects'][name].update(codeview_object=str(sidecar.resolve()),
+                                                           codeview_object_sha256=objects[sidecar])
                 for name, owner_object in owners.items():
                     record = binding.get('symbols', {}).get(name, {})
                     if record.get('owner_storage') == 'complete-owner-member-v1':

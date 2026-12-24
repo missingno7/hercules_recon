@@ -24,7 +24,13 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                another unit may keep the name (new == old). Both
                complete objects must pass the parent's storage profile and have equal COFF identities.
                The descendant pins the verified new owner's compile inputs. Aliased and member owners
-               cannot use this form.
+               cannot use this form. An optional section_member declaration (offset, section_size
+               and ordered offsets) transitions COMMON to zero-section-member-v1. The old exact
+               COMMON and the new strong .bss object's exact CodeView type independently prove
+               the same size. The inverse fixes the RVA, extent, uses and native evidence, and
+               the after gate rechecks both the new object and the original native anchor.
+               An existing section member can be renamed while preserving its COFF identity.
+               No transition back to COMMON is permitted.
 
   owner_revisions
                {source: {"before", "after", "rows": {row_id: {"bindings_path", "bindings_sha256"}}}}: a
@@ -99,7 +105,7 @@ class Plan:
         self.rebind_pins = {}  # parent path -> {name: sha256} added from rebound owners' manifests
         self.context_pins = {}  # parent path -> {header: sha256} added by reviewed owner context additions
         self.context_additions = {}  # revised owner source -> {header: sha256}
-        self.storage_renames = {}  # row -> old -> (new, before/after owner evidence)
+        self.storage_renames = {}  # row -> old -> (new, old/new identity, old/new compile context)
         self.storage_pins = {}  # parent -> {key: (parent hash or None, new hash)}
         self.review = None
 
@@ -283,7 +289,11 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 not any(item.get(form) for form in forms)):
             raise ValueError('Invalid binding rename: ' + row_id)
         binding = _accepted_binding(row, documents, item.get('bindings_path'), item.get('bindings_sha256'))
-        if row['source'] not in changed_sources and not item.get('members'):
+        storage_specs = item.get('storage_renames', {})
+        same_name_transitions = (storage_specs and not (item.get('renames') or item.get('rebinds')) and
+                                 all(isinstance(spec, dict) and 'section_member' in spec and spec.get('symbol') == old
+                                     for old, spec in storage_specs.items()))
+        if row['source'] not in changed_sources and not (item.get('members') or same_name_transitions):
             raise ValueError('A re-issued caller must be in a changed source: ' + row_id)
         symbols = binding.get('symbols', {})
         categories = [set(item.get(k, {})) for k in forms]
@@ -375,6 +385,11 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 if record['owner'] != expected:
                     raise ValueError('Storage rename changed an unreviewed owner field: ' + old)
                 record['owner'] = copy.deepcopy(original_owner)
+                if 'section_member' in reviewed_owner:
+                    from zero_section_member import PROFILE as ZERO_MEMBER
+                    if (record.pop('owner_storage', None) != ZERO_MEMBER
+                            or record.pop('section_member', None) != reviewed_owner['section_member']):
+                        raise ValueError('Storage transition differs from its reviewed member layout: ' + old)
             elif old in item.get('members', {}):
                 # The member constructor above changed only these exact fields;
                 # all native identities, uses, widths and access profiles remain verbatim.
@@ -421,35 +436,43 @@ def _canonical_owner_source(name):
 
 
 def _renamed_storage(original, old, spec, changed_sources):
+    from zero_section_member import PROFILE as ZERO_MEMBER, owner_profile as member_profile
     if (not isinstance(original, dict) or original.get('kind') != 'bss' or
-            original.get('owner_storage') not in (None, 'zero-section-v1') or
+            original.get('owner_storage') not in (None, 'zero-section-v1', ZERO_MEMBER) or
             set(original) & {'source_alias', 'alias_profile', 'member'} or
-            not isinstance(spec, dict) or set(spec) - {'owner_flags'} != {'symbol', 'owner_source'} or
+            not isinstance(spec, dict) or set(spec) - {'owner_flags', 'section_member'} != {'symbol', 'owner_source'} or
             not _identifier(spec['symbol']) or _is_label(spec['symbol'])):
         raise ValueError('Invalid reviewed bss storage rename: ' + old)
     from zero_storage import owner_profile
     owner = original.get('owner', {})
     if not isinstance(owner, dict) or owner.get('symbol') != old:
         raise ValueError('A storage rename requires a same-name owner: ' + old)
-    owner_profile(original, old, ROOT)
+    old_member = original.get('owner_storage') == ZERO_MEMBER
+    (member_profile if old_member else owner_profile)(original, old, ROOT)
+    transition = 'section_member' in spec
+    if transition and ('owner_storage' in original or 'section_member' in original):
+        raise ValueError('A reviewed storage transition must begin with COMMON: ' + old)
     before, after = owner['source'], spec['owner_source']
     if any(_canonical_owner_source(source).suffix not in ('.c', '.cpp') for source in (before, after)):
         raise ValueError('Storage renames require canonical C/C++ owner units: ' + old)
     if before not in changed_sources or after not in changed_sources:
         raise ValueError('Both storage owner units must be named by the re-pin: ' + old)
-    if spec['symbol'] == old and before == after:
+    if spec['symbol'] == old and before == after and not transition:
         raise ValueError('A storage rename changes the name, the owner unit or both: ' + old)
     if before == after and 'owner_flags' in spec:
         raise ValueError('Owner flags may change only when moving storage: ' + old)
     record = copy.deepcopy(original)
     record['owner'] = dict(source=after, symbol=spec['symbol'], flags=spec.get('owner_flags', owner['flags']))
-    owner_profile(record, spec['symbol'], ROOT)
+    if transition:
+        record.update(owner_storage=ZERO_MEMBER, section_member=copy.deepcopy(spec['section_member']))
+    (member_profile if old_member or transition else owner_profile)(record, spec['symbol'], ROOT)
     return record
 
 
 def _storage_inventory(plan, rows, bindings, documents):
     """Check all accepted users and occupied names in the affected modules."""
-    inventory, destinations = {}, {}
+    from zero_section_member import PROFILE as ZERO_MEMBER, verify_disjoint
+    inventory, destinations, member_claims = {}, {}, {}
     for row_id, item in bindings.items():
         target = rows[row_id]['target']
         parent = documents[plan.parents[row_id][0]][1]['functions'][row_id]
@@ -461,6 +484,8 @@ def _storage_inventory(plan, rows, bindings, documents):
             names = destinations.setdefault(target, {})
             if names.setdefault(spec['symbol'], (old, rva)) != (old, rva):
                 raise ValueError('Reviewed storage renames collide at ' + spec['symbol'])
+            if 'section_member' in spec or parent['symbols'][old].get('owner_storage') == ZERO_MEMBER:
+                member_claims.setdefault(target, [])
     cache = {path: doc for path, (_, doc) in documents.items()}
     import match
     for row in match.accepted_rows(rows.values()):
@@ -494,6 +519,11 @@ def _storage_inventory(plan, rows, bindings, documents):
             for name, record in binding.get('symbols', {}).items():
                 check(name, record.get('rva'))
                 check((record.get('owner') or {}).get('symbol'), record.get('rva'))
+        if target in member_claims:
+            final = plan.manifests[path][1]['functions'][row_id] if row_id in plan.parents else parent
+            member_claims[target].extend(final.get('symbols', {}).items())
+    for records in member_claims.values():
+        verify_disjoint(records)
 
 
 def _input_keys(pins, name):
@@ -505,6 +535,7 @@ def _input_keys(pins, name):
 
 def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build, review_path):
     from repin import storage_rename_identity
+    from zero_section_member import PROFILE as ZERO_MEMBER
     _storage_inventory(plan, rows, bindings, documents)
     if owner_build is None:
         raise ValueError('Reviewed storage renames require fresh before and after owner builds')
@@ -527,11 +558,21 @@ def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build
                 if source not in hashes or context.get(source) != hashes[source][side]:
                     raise ValueError('Storage owner build does not use its reviewed source hash: ' + source)
                 key = (obj, owner['symbol'], record['size'], record.get('owner_storage'))
-                if key not in identities:
-                    identities[key] = storage_rename_identity(obj, record)
-                evidence.append((identities[key], context))
+                if record.get('owner_storage') == ZERO_MEMBER:
+                    debug, debug_context = owner_build(side, source, flags, debug=True)
+                    if debug_context != context:
+                        raise ValueError('Storage owner CodeView context differs from ordinary build: ' + source)
+                    identity = storage_rename_identity(obj, record, debug)
+                else:
+                    if key not in identities:
+                        identities[key] = storage_rename_identity(obj, record)
+                    identity = identities[key]
+                evidence.append((identity, context))
             (before, old_context), (after, new_context) = evidence
-            if before != after:
+            transition = 'section_member' in spec
+            if transition and any(before[k] != after[k] for k in ('storage', 'type', 'aux')):
+                raise ValueError('Storage transition changes external symbol attributes: ' + old)
+            if not transition and before != after:
                 raise ValueError('Storage rename changes complete COFF identity: %s -> %s' % (old, new))
             for name, expected in old_context.items():
                 keys = _input_keys(parent['evidence_files'], name)
@@ -547,7 +588,7 @@ def _verify_storage_renames(plan, rows, bindings, documents, hashes, owner_build
                         raise ValueError('Conflicting new storage owner compile pin: ' + key)
                     pins[key] = expected
                     plan.storage_pins.setdefault(path, {})[key] = (prior, expected)
-            plan.storage_renames.setdefault(row_id, {})[old] = (new, before, old_context, new_context)
+            plan.storage_renames.setdefault(row_id, {})[old] = (new, before, after, old_context, new_context)
     for path in {plan.parents[row_id][0] for row_id in plan.storage_renames}:
         canonical_keys(plan.manifests[path][1]['evidence_files'])
         _check_owner_undo(plan, documents, path, plan.owner_pins.get(path, {}), review_path)

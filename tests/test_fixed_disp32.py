@@ -354,6 +354,8 @@ class FixedDisp32Tests(unittest.TestCase):
         for old, new in changes:
             self.assertEqual(expected.count(old), 1, old)
             expected = expected.replace(old, new, 1)
+        from zero_member_edits import apply_zero_member_edits
+        expected = apply_zero_member_edits(self, expected)
         self.assertEqual(inspect.getsource(fixed.relocated_compare), expected)
 
 

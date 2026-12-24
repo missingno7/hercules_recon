@@ -400,3 +400,21 @@ Independent anchors, not owners or content, now limit storage identities:
 - Stubborn register residues stayed open after 40-50 logged hypotheses each: title_0d910 (36 -> 15 register
   differences), title_1c500, eng1_35d70/33830, 0x20300 (4 bytes, register cursor). Their traces and findings are in
   work/velocity_q/t1, t2, t3, n1.
+
+## External objects inside a unit's zero storage (`zero-section-member-v1`)
+
+An explicit zero object such as `int g_29d94 = 0;` shares one `.bss` contribution with the
+unit's other explicit zeros. `zero-section-v1` accepts only a section with a single object.
+The member form (`scripts/zero_section_member.py`, 2026-12-24) accepts one strong external
+symbol in an ordinary `.bss` when all of these hold:
+
+- the record states its offset, the section size and the complete ordered list of object
+  offsets, and a fresh object has exactly that inventory;
+- a fresh `/Z7` object has the same layout, and its CodeView type gives exactly the bound size,
+  so an alignment gap never counts as capacity;
+- the section has no payload, relocations or COMDAT, and every use stays inside the object;
+- the native zero-tail and independent anchor checks pass unchanged, and no other storage
+  record of the module overlaps the object.
+
+Compiler-private names can delimit the inventory, but are never the owner. A re-pin may move an
+accepted COMMON owner to this form with the same address, size, uses and anchor, never back.

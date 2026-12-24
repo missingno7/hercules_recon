@@ -537,6 +537,9 @@ def assert_verified_inputs(rows, results, original_root=None):
         for storage in result.get('storage_objects', {}).values():
             if digest(Path(storage['object']).read_bytes()) != storage['object_sha256']:
                 raise ValueError('Loader-zero owner object changed before publication')
+            if ('codeview_object' in storage and
+                    digest(Path(storage['codeview_object']).read_bytes()) != storage['codeview_object_sha256']):
+                raise ValueError('Loader-zero owner CodeView object changed before publication')
             for path, expected in storage['compile_inputs'].items():
                 if digest(Path(path).read_bytes()) != expected:
                     raise ValueError('Loader-zero owner input changed before publication')

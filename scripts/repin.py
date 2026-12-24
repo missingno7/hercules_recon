@@ -243,9 +243,9 @@ class OwnerBuilds:
         self.roots = (before.resolve(), after.resolve())
         self.objects = {}
 
-    def __call__(self, side, source, flags):
+    def __call__(self, side, source, flags, *, debug=False):
         import match
-        key = (side, source, flags)
+        key = (side, source, flags, debug)
         if key not in self.objects:
             root = self.roots[side]
             mapped = []
@@ -263,7 +263,7 @@ class OwnerBuilds:
             if any(not (p.is_relative_to(root / 'src') or p.is_relative_to(match.DEFAULT_TOOLCHAIN / 'include'))
                    for p in context):
                 raise ValueError('Storage owner build needs canonical src/ or pinned toolchain inputs: ' + source)
-            obj, _ = match.compile_source(path, mapped)
+            obj, _ = match.compile_source(path, [*mapped, '/Z7'] if debug else mapped)
             require_equal(context, match.compile_inputs(path, mapped, match.DEFAULT_TOOLCHAIN),
                           'frozen storage owner inputs ' + source)
             self.objects[key] = obj, {(p.relative_to(root).as_posix() if p.is_relative_to(root) else str(p)): h
@@ -271,13 +271,16 @@ class OwnerBuilds:
         return self.objects[key]
 
 
-def storage_rename_identity(path, record):
+def storage_rename_identity(path, record, sidecar=None):
     """The accepted bss representation and its complete COFF identity, independent of symbol name."""
     from zero_storage import verify_common, verify_zero_section
+    from zero_section_member import PROFILE as ZERO_MEMBER, verify_object
     symbol, size = record['owner']['symbol'], record['size']
     identity = owner_identity(path, symbol)
     try:
-        if record.get('owner_storage') == 'zero-section-v1':
+        if record.get('owner_storage') == ZERO_MEMBER:
+            verify_object((path, sidecar) if sidecar is not None else None, symbol, record)
+        elif record.get('owner_storage') == 'zero-section-v1':
             verify_zero_section(path, symbol, size)
         else:
             verify_common(path, symbol, size)
@@ -357,15 +360,16 @@ def check_owner_contexts(old_results, new_results, renames, candidates, document
             raise ValueError('Preservation failed: owner object set changed: ' + row_id)
         for name in sorted(before):
             if name in storage:
-                new_name, expected_identity, old_pins, new_pins = storage[name]
-                for results, receipt, ref, pins in (
-                        (old_results, before[name], name, old_pins),
-                        (new_results, after[new_name], new_name, new_pins)):
+                new_name, old_identity, new_identity, old_pins, new_pins = storage[name]
+                for results, receipt, ref, pins, expected_identity in (
+                        (old_results, before[name], name, old_pins, old_identity),
+                        (new_results, after[new_name], new_name, new_pins, new_identity)):
                     record = binding_of(results[row_id]['bindings_path'], row_id)['symbols'][ref]
                     expected = {(ROOT / p).resolve(): h for p, h in pins.items()}
                     context, wrappers = owner_context(receipt['compile_inputs'])
                     require_equal((expected, []), (context, wrappers), 'reviewed storage owner context ' + ref)
-                    require_equal(expected_identity, identity_of(receipt['object'], record['owner']['symbol']),
+                    require_equal(expected_identity, storage_rename_identity(
+                                  receipt['object'], record, receipt.get('codeview_object')),
                                   'reviewed storage owner identity ' + ref)
                 continue
             old, new = before[name], after[name]

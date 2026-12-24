@@ -415,12 +415,16 @@ def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners=N
                 raise ValueError('Relocated data profile requires a caller-defined payload')
         elif kind == 'bss':
             from zero_storage import verify_common, verify_zero_section, verify_native
-            if sym['type'] & 0x20 or sym['section'] != 0 or sym['value'] not in (0, extent):
-                raise ValueError('Loader-zero caller symbol must be undefined or exact-size COMMON data')
+            from zero_section_member import PROFILE as ZERO_MEMBER, verify_caller as verify_zero_member
             owner = (storage_owners or {}).get(name)
             owner_name = record.get('owner', {}).get('symbol')
             if owner is None or not isinstance(owner_name, str):
                 raise ValueError('Loader-zero binding needs its independently compiled owner object')
+            representation = record.get('owner_storage')
+            if representation == ZERO_MEMBER:
+                verify_zero_member(obj, sym, owner, name, record)
+            elif sym['type'] & 0x20 or sym['section'] != 0 or sym['value'] not in (0, extent):
+                raise ValueError('Loader-zero caller symbol must be undefined or exact-size COMMON data')
             if 'alias_profile' in record:
                 from storage_alias_byte import verify_record
                 alias_checks[name] = verify_record(obj, (storage_aliases or {}).get(name), symbol, name, record)
@@ -436,9 +440,10 @@ def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners=N
                     alias_checks[name] = verify_alias_object(obj, adapted, symbol, names)
             elif 'source_alias' in record:
                 raise ValueError('Same-name loader-zero owner cannot carry an alias adapter')
-            representation = record.get('owner_storage')
             if representation == 'zero-section-v1':
                 verify_zero_section(owner, owner_name, extent)
+            elif representation == ZERO_MEMBER:
+                pass  # The exact member and caller identity were checked above.
             elif 'owner_storage' not in record:
                 verify_common(owner, owner_name, extent)
             else:

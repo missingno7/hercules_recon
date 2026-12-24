@@ -218,6 +218,8 @@ class LocalByteTableTests(unittest.TestCase):
         expected = expected.replace("                if not positions <= table_bytes:\n                    raise ValueError('Local table binding exceeds declared jump table')\n", "                if not positions <= table_bytes:\n                    raise ValueError('Local table binding exceeds declared jump table')\n                if sum(table['offset'] == dest - rva and table['size'] == extent\n                       for table in tables) != 1:\n                    raise ValueError('Local table binding must equal exactly one declared table')\n", 1)
         self.assertEqual(expected.count('    has offset, size and evidence and delimits an embedded DIR32 jump table.\n'), 1)
         expected = expected.replace('    has offset, size and evidence and delimits an embedded DIR32 jump table.\n', '    has offset, size and evidence and delimits an embedded DIR32 jump table;\n    coff-local-byte-table-v1 additionally declares a complete relocation-free\n    byte allocation with its symbol and SHA-256. Each local table record must\n    equal exactly one declared table, never a subrange or a union of tables.\n', 1)
+        from zero_member_edits import apply_zero_member_edits
+        expected = apply_zero_member_edits(self, expected)
         self.assertEqual(inspect.getsource(local.relocated_compare), expected)
 
 
