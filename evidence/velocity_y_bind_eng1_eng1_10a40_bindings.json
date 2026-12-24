@@ -1,0 +1,92 @@
+{
+ "evidence_files": {
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/rename_7840ae9a9104_526063873a35.json": "1de9897b191058316ccfe4f1c202d9aeacce0fdc85d87ed8519f2f238be5cc4b",
+  "evidence/rename_cbcff60a5851_526063873a35.json": "f91044872aa7ed9b586e978169fa3ccfbdfc38285db6363f7073a528a503a9dd",
+  "src/eng1/group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+  "src/eng1/level_unit_10120.c": "ef684de520dba8a18f90e82a8159b6b08f99cc9e0eacaefbf253f072bec046ed",
+  "src/eng1/resource_data.c": "75f511f8f7609864e322c54f99ac7f3dfec398a2ebeecf8f2cb0cc29853aca33",
+  "src/eng1/resource_runtime_data.h": "4b4cf48f40bda6dd8bf73419fec25db9991f4643f8a2c5f303894e1f00b21fa5",
+  "src/shared/resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92"
+ },
+ "function_identities": {},
+ "functions": {
+  "eng1.eng1_10a40": {
+   "symbols": {
+    "_g_kind_info": {
+     "access_profile": "loader-zero-indexed-v1",
+     "evidence": [
+      "evidence/bindK_review_2026_10_31.json#eng1_kind_info"
+     ],
+     "identity": {
+      "operand": 1,
+      "rva": 268373,
+      "sha256": "6185a93c2947efefec0cc1c8533dafa3e82aef18be8a5597e31c45c8634b27e4",
+      "size": 5
+     },
+     "kind": "bss",
+     "loader_zero_indexed": {
+      "accesses": [
+       {
+        "addend": 0,
+        "encoding": {
+         "address_size": 4,
+         "base": null,
+         "disp_offset": 3,
+         "disp_size": 4,
+         "index": "ecx",
+         "instruction": "8b0ccd00000000",
+         "mnemonic": "mov",
+         "modrm": 12,
+         "operand": 1,
+         "scale": 8,
+         "sib": 205,
+         "width": 4
+        },
+        "offset": 156,
+        "profile": "loader-zero-indexed-v1",
+        "width": 4
+       }
+      ],
+      "extent_claim": "minimum"
+     },
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/resource_data.c",
+      "symbol": "_g_kind_info"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 156,
+       "type": 6
+      }
+     ],
+     "rva": 458472,
+     "size": 8
+    },
+    "_select_frame": {
+     "evidence": [
+      "evidence/eng1_direct_call_matching_2026_10_24.json#callee_identities.eng1.select_frame",
+      "recovery.json:eng1.select_frame accepted FUNCTION_MATCH"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 194,
+       "type": 20
+      }
+     ],
+     "rva": 168688,
+     "size": 48
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.eng1_10a40: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

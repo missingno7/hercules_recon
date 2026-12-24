@@ -1,0 +1,133 @@
+{
+ "evidence_files": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/rename_09cfb196d762_526063873a35.json": "3506802f98d7387ac74185dc78eccbd01d88b10e1d636536169c2f143a39378d",
+  "evidence/rename_32c90d2ea3f5_526063873a35.json": "ba3710fbe47183926cc5a71fb1368acb7bb2bd56851e958d38b962ce973e75d6",
+  "evidence/rename_4218080aee1b_526063873a35.json": "9ceae883778f21d220a6b6f88be100ec61ade9e9a900a342a3c6fa96bca85d3b",
+  "evidence/rename_d01b045b635f_310de8efa563.json": "29abdcf322f382aee0e3f5372f795ac6b29831167aaf17db2185f003f3c5e371",
+  "evidence/rename_e92f720365d9_1f3eb7b32d9a.json": "b27f053d9e19377795200bbaadc6a9f94ab9cb2d310cd49c6c3f0d00f4871ab0",
+  "evidence/source_layout_2026_10_25/motion_contacts_bindings_2026_10_25.json": "dcc5738b9b2002296665542c2e659c5b30e78a7777aa28dee6edf70a86ca3d1a",
+  "src/eng1/actor_handlers_high.c": "9b493cf4402f11fb0b20c2c267f495ae1dd8c7e45e248faea800bdcb0eab7819",
+  "src/eng1/contact_motion.c": "384601e3f2bb4905f2cb12b8c03e708a6eac22cf0fd9dbdf63672c06a443deab",
+  "src/eng1/render_unit_30010.cpp": "cfac2dda6a75bd2988110fc95b9f89d3c592d36490c9e069f2bf2fac4a06588f",
+  "src/shared/remove_actor.c": "a852a2fe2ca795016206777fc4a37bff7b54708432b3113300d4830d033e0a60"
+ },
+ "function_identities": {
+  "eng1.damped_contact_motion": {
+   "accepted_proof": {
+    "bindings_path": "evidence/source_layout_2026_10_25/motion_contacts_bindings_2026_10_25.json",
+    "bindings_sha256": "7289eb9d72693a035c136b45c75392e802c4aebdaf81abbd2f6d5d1ed224bff7",
+    "compiled_sha256": "455f30de999fea6684f5350a543379ada4c42f0277806edd8f02c1cb3390b9ca"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "recovery.json#functions.eng1.damped_contact_motion; the FUNCTION_MATCH_RELOCATED ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 179280,
+   "size": 208,
+   "source": "src/eng1/contact_motion.c",
+   "source_sha256": "384601e3f2bb4905f2cb12b8c03e708a6eac22cf0fd9dbdf63672c06a443deab",
+   "symbol": "_damped_contact_motion",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "eng1.dispatch_local_30010": {
+   "accepted_proof": {
+    "bindings_path": "evidence/rename_4218080aee1b_526063873a35.json",
+    "bindings_sha256": "afd59acc7477b278d78a5b733a0112b5a06a5e0fa384e4b7c4d9cd9c67f752e4",
+    "compiled_sha256": "08d0ba3df6e8fc9df9d999690fbb46996635da13bac2b063c7f0074900000b92"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "recovery.json#functions.eng1.dispatch_local_30010; the FUNCTION_MATCH_RELOCATED ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 196624,
+   "size": 64,
+   "source": "src/eng1/render_unit_30010.cpp",
+   "source_sha256": "cfac2dda6a75bd2988110fc95b9f89d3c592d36490c9e069f2bf2fac4a06588f",
+   "symbol": "_dispatch_local_30010",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "eng1.remove_actor_variant": {
+   "accepted_proof": {
+    "bindings_path": "evidence/rename_d01b045b635f_310de8efa563.json",
+    "bindings_sha256": "db763cda30406f4fc8ed957a658036ccf0ed8ae0b6bb7d7284d355c51cacf3f6",
+    "compiled_sha256": "3869e51184bf3ee71ed9941e46bd33de0d1e7cfce04c47c92190fed4a7e4e2c3"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "Independently accepted entry in the 1be0b25 recovery.json ledger.",
+   "rva": 161888,
+   "size": 320,
+   "source": "src/shared/remove_actor.c",
+   "source_sha256": "a852a2fe2ca795016206777fc4a37bff7b54708432b3113300d4830d033e0a60",
+   "symbol": "_remove_actor_variant",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.native_code_target_0408b0": {
+   "symbols": {
+    "_damped_contact_motion": {
+     "evidence": [
+      "function_identities:eng1.damped_contact_motion"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 7,
+       "type": 20
+      }
+     ],
+     "rva": 179280,
+     "size": 208
+    },
+    "_dispatch_local_30010": {
+     "evidence": [
+      "function_identities:eng1.dispatch_local_30010"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 53,
+       "type": 20
+      }
+     ],
+     "rva": 196624,
+     "size": 64
+    },
+    "_random_limit": {
+     "evidence": [
+      "evidence/eng1_actor_followup_matching_2026_10_24.json#callee_identities.eng1.dispatch_engine_2c460"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 96,
+       "type": 20
+      }
+     ],
+     "rva": 181344,
+     "size": 16
+    },
+    "_remove_actor_variant": {
+     "evidence": [
+      "function_identities:eng1.remove_actor_variant"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 125,
+       "type": 20
+      }
+     ],
+     "rva": 161888,
+     "size": 320
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.native_code_target_0408b0: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

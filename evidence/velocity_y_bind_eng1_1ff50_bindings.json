@@ -1,0 +1,97 @@
+{
+ "evidence_files": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/rename_6c9d5d0fc551_5673e9c191ce.json": "b46e7910e6aa2edb08b179df998dee30ce1743a197aeaef86f927ff57c8f0ac2",
+  "evidence/rename_8d217f968507_526063873a35.json": "f0b56bbbcfe65fee0cd236f9f7ee08bc2a2986dc55a1dc8f3a43c41394679c15",
+  "evidence/solSP_eng1_native_code_target_001d80_bindings_2026_11_02.json": "2e8cfd7a68334d0b9764c1aeb52565e774df60974b4014545503e5c0bbe1f8a3",
+  "src/eng1/actor_spatial_predicates.cpp": "aa24a31dedafbeda8673b65e2fded19780bcad78f13c926567b7dad67a851107",
+  "src/eng1/setup_dispatch.c": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8"
+ },
+ "function_identities": {
+  "eng1.1fe40": {
+   "ledger_status": "CODEGEN_SIMILAR",
+   "origin": "recovery.json#functions.eng1.1fe40; the CODEGEN_SIMILAR ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 130624,
+   "size": 96,
+   "source": "src/eng1/setup_dispatch.c",
+   "source_sha256": "fa50d364678210b71645ce7d79de1ccceeb48f9eb1642db935a66d2e4f3b2dd8",
+   "symbol": "_eng1_1fe40",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "eng1.native_code_target_002aa30": {
+   "accepted_proof": {
+    "bindings_path": "evidence/rename_6c9d5d0fc551_5673e9c191ce.json",
+    "bindings_sha256": "1083b84e66ca501570f7c2a26b42f3cfe187a7d2b22966df50acbc560a76e190",
+    "compiled_sha256": "652d6f0ec6430479d7c82822a5140887f7c7fce400ccaeeb45f35ded032a4f51"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "Existing own callee ledger row and fresh own complete shape; caller-implied destination is navigation only",
+   "rva": 174640,
+   "size": 128,
+   "source": "src/eng1/actor_spatial_predicates.cpp",
+   "source_sha256": "aa24a31dedafbeda8673b65e2fded19780bcad78f13c926567b7dad67a851107",
+   "symbol": "_eng1_native_code_target_002aa30",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.1ff50": {
+   "symbols": {
+    "_eng1_1fe40": {
+     "evidence": [
+      "function_identities:eng1.1fe40"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 81,
+       "type": 20
+      }
+     ],
+     "rva": 130624,
+     "size": 96
+    },
+    "_eng1_native_code_target_002aa30": {
+     "evidence": [
+      "function_identities:eng1.native_code_target_002aa30"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 133,
+       "type": 20
+      }
+     ],
+     "rva": 174640,
+     "size": 128
+    },
+    "_release_actor": {
+     "evidence": [
+      "evidence/pool_limit_alias_references_2026_10_25.json#callees._release_actor"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 146,
+       "type": 20
+      },
+      {
+       "addend": 0,
+       "offset": 164,
+       "type": 20
+      }
+     ],
+     "rva": 163360,
+     "size": 304
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.1ff50: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

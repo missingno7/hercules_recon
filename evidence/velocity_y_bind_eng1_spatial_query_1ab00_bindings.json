@@ -1,0 +1,97 @@
+{
+ "evidence_files": {
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/matching_harvest_bindings_2026_10_25.json": "615693ec4a7f2aa54d11356a5eaaadbc859d5f3a2240a75af02d50240bd3fc8b",
+  "evidence/rename_3b7547ce35a2_526063873a35.json": "0a9235f2beefb265483938e537c15a1f79dabffdc79ee705f264bbf3f693032c",
+  "evidence/rename_7c69d0f74fcf_526063873a35.json": "0a900a0a41865b76a1e651e40aeb6ca847e5d4820b905e14a9c67a082a7124ed",
+  "src/eng1/actor_pipeline_storage.h": "090c43d2de6f5714a07970077e932cc0f83db1094ba9d4e5d0652b5594bfab6c",
+  "src/eng1/group_layouts.h": "0bea932408e48788665ab942cf42e0bd9057d912a97539f5d29519dec0dfb9dc",
+  "src/eng1/resource_runtime_data.h": "4b4cf48f40bda6dd8bf73419fec25db9991f4643f8a2c5f303894e1f00b21fa5",
+  "src/eng1/setup_shared_state.c": "8306f684b22f7b924f7f0bc4db39dfa25ab54dc71b88abb3a6239f51cb9b3457",
+  "src/eng1/setup_shared_state.h": "8f0b50908434a003c4c4ca8e1a63c13cfed2adfbdeb57a1a83f825d808aebd38",
+  "src/eng1/spatial_query_family_1a9b0.c": "08c78193e25562d29f988b9deaca88439e90ca75d945558a5c8995ca430388d8",
+  "src/shared/bounds.c": "203ab5ed560c5f96bc75e4eac37203d436ebca49e2024bc013056c4165728533",
+  "src/shared/resource_record.h": "680b677d8e2e6310bb8f205d7bcc4fa87ab7c658169160c5dbf68e7655b08b92"
+ },
+ "function_identities": {
+  "eng1.bounds_overlap": {
+   "ledger_status": "FUNCTION_MATCH",
+   "origin": "recovery.json#functions.eng1.bounds_overlap; the FUNCTION_MATCH ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 173984,
+   "size": 112,
+   "source": "src/shared/bounds.c",
+   "source_sha256": "203ab5ed560c5f96bc75e4eac37203d436ebca49e2024bc013056c4165728533",
+   "symbol": "_bounds_overlap",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.spatial_query_1ab00": {
+   "symbols": {
+    "_actor_bounds_2a880": {
+     "evidence": [
+      "evidence/spatial_predicates_references_2026_10_25.json#function_entries._actor_bounds_2a880",
+      "accepted_relocation:evidence/source_layout_2026_10_25/spatial_predicates_bindings_2026_10_25.json#functions[eng1.native_code_target_002a710].symbols[_actor_bounds_2a880]"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 24,
+       "type": 20
+      }
+     ],
+     "rva": 174208,
+     "size": 208
+    },
+    "_bounds_overlap": {
+     "evidence": [
+      "function_identities:eng1.bounds_overlap"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 46,
+       "type": 20
+      }
+     ],
+     "rva": 173984,
+     "size": 112
+    },
+    "_g_eng1_setup_pointer_72018": {
+     "evidence": [
+      "evidence/solSIM_native_review_2026_11_01.json#surveys._g_eng1_setup_pointer_72018"
+     ],
+     "identity": {
+      "operand": 0,
+      "rva": 86734,
+      "sha256": "2455cbc40eb8029f10632729c6d2d48f3c763f56cb727d39c3084a92945fbf73",
+      "size": 6
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/setup_shared_state.c",
+      "symbol": "_g_eng1_setup_pointer_72018"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 1,
+       "type": 6
+      }
+     ],
+     "rva": 466968,
+     "size": 4
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.spatial_query_1ab00: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

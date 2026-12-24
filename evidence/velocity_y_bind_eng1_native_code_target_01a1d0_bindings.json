@@ -1,0 +1,117 @@
+{
+ "evidence_files": {
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/interface_fixed_slot_eng1_bindings_2026_10_26.json": "ea43ead11df50d571d500e4720bd34d3cc45d96e09b91d7452d2e0588eb0b2b8",
+  "evidence/rename_04ca663257ae_526063873a35.json": "fec11415901d7ede9b81df4f83a06529142189f46f0e3072a73c796a958f24ad",
+  "evidence/source_layout_2026_10_25/context_9d3222369d7d_cbf2b6df6980.json": "6fddd0b4428105eed29dd1e89ac082a2ab876eac71071700d5c38fffeb643489",
+  "src/eng1/actor_control_cells.c": "2bc12ffd0ada012a7fa5d027c326123d6a4a8a192755279643bcfc17df27abb4",
+  "src/eng1/actor_control_cells.h": "b367659f10059f662f45acddd904ce50b19dc09d97ce3b495d7c6b5c1ecf2e6f",
+  "src/eng1/actor_pair_animation.c": "b4a644e90190efb4eec6adabcac2719963babfc9e45c1081a3fdaf4509e22292",
+  "src/shared/engine_interface.h": "5a4cf5dd7a4d996d1b5f7f196977f611f2afe0891ba7e063730d07e8d8633529",
+  "src/shared/engine_interface_storage.c": "608a2ef0fa60071f45fb7efccc8bdb2ee7451b0998841a68ad8c7c6fb2e882b5",
+  "src/shared/frame_state.c": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+  "src/shared/resource_context.h": "38192b0401d08795f15b2f9605bcbdc6d2e92b0a55aae7651171129bdebd0608"
+ },
+ "function_identities": {
+  "eng1.reset_frame_state": {
+   "fresh_own_masked_sha256": "ba631c2bd2102adf95e20e91f2f34552fa31221257a0ebd723623f295d4f34bd",
+   "fresh_own_shape_equal": true,
+   "origin": "Pre-promotion recovery own function record eng1.reset_frame_state; no caller implied symbols",
+   "prior_evidence_sha256": "ed7c437590870f8eef27689879e88de2a5e785977875a2c8fe214793fbc7f635",
+   "prior_proof_scope": "complete relocation-free function COFF contribution",
+   "prior_source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+   "rva": 168544,
+   "size": 16,
+   "source": "src/shared/frame_state.c",
+   "source_sha256": "132e3f19b7f61030a70811999473e49b572891bf86e8c24de42199c0db7c9859",
+   "symbol": "_reset_frame_state",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.native_code_target_01a1d0": {
+   "symbols": {
+    "_g_collision_context": {
+     "evidence": [
+      "evidence/collision_owner_matching_2026_10_25.json#collision_cell",
+      "evidence/eng1_actor_control_cells.json"
+     ],
+     "identity": {
+      "operand": 0,
+      "rva": 87043,
+      "sha256": "5643f772837e8044d1c932dbfa548ad4224aeded6fadfc7193293340b1aab5c1",
+      "size": 5
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/actor_control_cells.c",
+      "symbol": "_g_collision_context"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 27,
+       "type": 6
+      }
+     ],
+     "rva": 467324,
+     "size": 4
+    },
+    "_g_engine_interface": {
+     "evidence": [
+      "evidence/engine_interface_storage_adoption_2026_10_11.json#oracles.ENG1.DLL",
+      "evidence/engine_interface_binding.json#destination_table",
+      "evidence/source_layout_2026_10_25/review.json#moves.calibration/engine_interface_storage.c",
+      "evidence/interface_transfer_review_2026_10_25.json#owners"
+     ],
+     "identity": {
+      "operand": 1,
+      "rva": 180634,
+      "sha256": "5d052be9cb3a2701ebf0d708801ceaf31160766215fffcd979d243a148234932",
+      "size": 5
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/shared/engine_interface_storage.c",
+      "symbol": "_g_engine_interface"
+     },
+     "owner_storage": "zero-section-v1",
+     "references": [
+      {
+       "addend": 4,
+       "offset": 55,
+       "type": 6
+      }
+     ],
+     "rva": 462624,
+     "size": 1000
+    },
+    "_reset_frame_state": {
+     "evidence": [
+      "function_identities:eng1.reset_frame_state"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 7,
+       "type": 20
+      }
+     ],
+     "rva": 168544,
+     "size": 16
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.native_code_target_01a1d0: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

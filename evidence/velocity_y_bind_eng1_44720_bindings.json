@@ -1,0 +1,91 @@
+{
+ "evidence_files": {
+  "C:\\tools\\hercules\\msvc500-8abf95ce980161ad87b0b02402269cce76988953\\include\\stddef.h": "54177f0a56974ea8db942bc2e09343762aee85be504e31b6d97ebc58b873b6a9",
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/velocity_y_bind_reference_review.json": "7b275a464bcf3ddfc89dbbae53025c3a99e8ae7591a955f914e3e4a92a7aee46",
+  "src/eng1/actor_handler_storage.c": "28608adb68b7c686d2597ad05f3062c7976d126ae9a732deb3725ca5d26df95f",
+  "src/eng1/cursor_init.c": "cef328bce9699f9e954fd1417dc16236fec598b4dfd7c03b61f3fffc86b1e850",
+  "src/eng1/high_actor_initialized_data.h": "028c53d605e525f0334ee025577c127e5ef043afe7b29b1ee86665f978259f91",
+  "src/eng1/vortex_path_696e8_data.c": "1cd3c5158f20fa09393f08b047d89622a3b211cb40fbfa00ac0c02efefd1d56e"
+ },
+ "function_identities": {
+  "eng1.init_cursor_44740": {
+   "ledger_status": "FUNCTION_MATCH",
+   "origin": "recovery.json#functions.eng1.init_cursor_44740; the FUNCTION_MATCH ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 280384,
+   "size": 128,
+   "source": "src/eng1/cursor_init.c",
+   "source_sha256": "cef328bce9699f9e954fd1417dc16236fec598b4dfd7c03b61f3fffc86b1e850",
+   "symbol": "_init_cursor_44740",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.44720": {
+   "symbols": {
+    "_g_eng1_cursor_701b8": {
+     "evidence": [
+      "evidence/velocity_y_bind_reference_review.json#symbols.ENG1.DLL:_g_eng1_cursor_701b8"
+     ],
+     "identity": {
+      "operand": 0,
+      "rva": 281355,
+      "sha256": "35bbf857ab7402d4ebb44178f4b4080d2f78cf7ee5d4e0890913ef1fce5390b1",
+      "size": 5
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng1/actor_handler_storage.c",
+      "symbol": "_g_eng1_cursor_701b8"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 3,
+       "type": 6
+      }
+     ],
+     "rva": 459192,
+     "size": 132
+    },
+    "_g_eng1_path_696e8": {
+     "evidence": [
+      "evidence/velocity_y_bind_reference_review.json#symbols.ENG1.DLL:_g_eng1_path_696e8"
+     ],
+     "kind": "data",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 10,
+       "type": 6
+      }
+     ],
+     "rva": 431848,
+     "sha256": "107b4cc27f6bba08497bee28cca24e976427f7ebc9e312e0e15697f60619a2ff",
+     "size": 368
+    },
+    "_init_cursor_44740": {
+     "evidence": [
+      "function_identities:eng1.init_cursor_44740"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 15,
+       "type": 20
+      }
+     ],
+     "rva": 280384,
+     "size": 128
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.44720: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

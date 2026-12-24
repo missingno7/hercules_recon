@@ -1,0 +1,187 @@
+{
+ "evidence_files": {
+  "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7",
+  "evidence/anchor_bd6766542317_b0c44110f2f1.json": "be99b3403349c5c12e2c883376a89e1a5c705c4c4f2f1df0b182daebe890aff0",
+  "evidence/campaign_m_m5_round3_bindings.json": "66815b05975bf82d5540b526d76099a5915bdb76f9c5e4884130ce887f67971e",
+  "evidence/rename_de3e83745a1e_3735c90bde24.json": "a0ba26e5388f2dde9ebe0d9b49bb6288d1f6c49a7b92ccbb9de62751b589f6af",
+  "evidence/source_layout_2026_10_25/caller_entry_bindings_2026_10_25.json": "8e9bd30af305947f85caa785c61c9936afa0067684121fdfd98bad67de31a411",
+  "evidence/velocity_y_bind_reference_review.json": "7b275a464bcf3ddfc89dbbae53025c3a99e8ae7591a955f914e3e4a92a7aee46",
+  "src/eng3/engine_pointer_cells.c": "d124c9ac3df67b06e03d1754ed7305ebe42209b3f8eaf8e5425803309e39ad0a",
+  "src/eng3/forest_record_actions_1c9f0.c": "c231085038dd8eb254bc58088fdb9d3edb833047e7b1181268ca824dc04b73db",
+  "src/eng3/kind_info_storage.c": "c8883c91962b6ae07020662a6994653f17ec586857b35574a981c1e92c8cd1f9",
+  "src/title/title_common.c": "07b69ad6f4fe3c87ae485e592c19cffd1d8982ce851ebb80d3c83298ff19a052"
+ },
+ "function_identities": {},
+ "functions": {
+  "eng3.1d570": {
+   "indirect_calls": [
+    {
+     "abi": "unclaimed",
+     "evidence": [
+      "evidence/velocity_y_bind_reference_review.json#call_sites.eng3.1d570@0x77"
+     ],
+     "offset": 119,
+     "operand": {
+      "base": "ecx",
+      "disp": 0,
+      "form": "memory",
+      "index": "ebx",
+      "scale": 1
+     },
+     "profile": "opaque-indirect-call-v1",
+     "target": "unidentified"
+    }
+   ],
+   "symbols": {
+    "_g_2bf5c": {
+     "evidence": [
+      "evidence/campaign_m_m5_round3_identity.json#anchors._g_2bf5c"
+     ],
+     "identity": {
+      "operand": 0,
+      "rva": 121499,
+      "sha256": "73bf3567e58a3f81c21b71df14cc13deefe1739338eda0cbd5f5d21b4ac27066",
+      "size": 6
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/title/title_common.c",
+      "symbol": "_g_2bf5c"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 86,
+       "type": 6
+      },
+      {
+       "addend": 0,
+       "offset": 103,
+       "type": 6
+      }
+     ],
+     "rva": 265148,
+     "size": 4
+    },
+    "_g_eng3_host_40bb4": {
+     "evidence": [
+      "evidence/bindP_review_2026_10_31.json#_g_eng3_host_40bb4"
+     ],
+     "identity": {
+      "operand": 0,
+      "rva": 121511,
+      "sha256": "6d02fe262734d8bcd8cfa9f515e21cad88216834728bf63183dc5013d174bfa8",
+      "size": 6
+     },
+     "kind": "bss",
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng3/engine_pointer_cells.c",
+      "symbol": "_g_eng3_host_40bb4"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 115,
+       "type": 6
+      }
+     ],
+     "rva": 265140,
+     "size": 4
+    },
+    "_g_kind_info": {
+     "access_profile": "loader-zero-indexed-v1",
+     "anchor_profile": "loader-zero-paired-v1",
+     "evidence": [
+      "evidence/bindK3_review_2026_10_31.json#eng3_kind_info"
+     ],
+     "identity": {
+      "addend": 4,
+      "rva": 115125,
+      "sha256": "a5697269686124f4b975ebe571a3a49629792bd53e87a20768912d4a2a6955c4",
+      "size": 8
+     },
+     "kind": "bss",
+     "loader_zero_indexed": {
+      "accesses": [
+       {
+        "addend": 0,
+        "encoding": {
+         "address_size": 4,
+         "base": null,
+         "disp_offset": 3,
+         "disp_size": 4,
+         "index": "eax",
+         "instruction": "8b0cc500000000",
+         "mnemonic": "mov",
+         "modrm": 12,
+         "operand": 1,
+         "scale": 8,
+         "sib": 197,
+         "width": 4
+        },
+        "offset": 72,
+        "profile": "loader-zero-indexed-v1",
+        "width": 4
+       }
+      ],
+      "extent_claim": "minimum"
+     },
+     "owner": {
+      "flags": [
+       "/O2"
+      ],
+      "source": "src/eng3/kind_info_storage.c",
+      "symbol": "_g_kind_info"
+     },
+     "references": [
+      {
+       "addend": 0,
+       "offset": 72,
+       "type": 6
+      }
+     ],
+     "rva": 261072,
+     "size": 8
+    },
+    "_initialize_alternate_actor": {
+     "evidence": [
+      "evidence/caller_entry_matching_2026_10_25.json#callee_identities.eng3.initialize_alternate_actor"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 28,
+       "type": 20
+      }
+     ],
+     "rva": 120992,
+     "size": 272
+    },
+    "_title_091a0": {
+     "evidence": [
+      "evidence/campaign_m_m5_round3_identity.json#callees._title_091a0"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 13,
+       "type": 20
+      }
+     ],
+     "rva": 119856,
+     "size": 320
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng3.1d570: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 1 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}
