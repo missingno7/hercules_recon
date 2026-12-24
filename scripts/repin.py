@@ -105,13 +105,14 @@ def snapshot(name, data):
     return relative
 
 
-def context_additions(item):
+def context_additions(item, revised=None):
     """Reviewed, explicitly declared include-context additions of one changed source.
 
     Only regular files inside the manifest-pinned toolchain tree (a documented
     TU-context header such as <windows.h>) or existing canonical headers under src/
-    may be added; each must match its declared hash now. Nothing is removed or
-    replaced here: the full after verification still recomputes the closure and every
+    may be added; each must match its declared hash now. A header the same plan revises
+    (revised: resolved path -> candidate sha256) must be declared at exactly its candidate
+    hash, never at the bytes the plan replaces. Nothing is removed or replaced here: the full after verification still recomputes the closure and every
     accepted contribution, relocation and reference.
     """
     from match import DEFAULT_TOOLCHAIN
@@ -125,7 +126,7 @@ def context_additions(item):
         inside = path.is_relative_to(toolchain) or (path.is_relative_to(canonical) and path.suffix == '.h')
         if not path.is_absolute() or path.resolve() != path or not inside or not path.is_file():
             raise ValueError('Context additions must be existing toolchain files or canonical src/ headers: ' + name)
-        if sha(path.read_bytes()) != expected:
+        if ((revised or {}).get(path) or sha(path.read_bytes())) != expected:
             raise ValueError('Context addition hash mismatch: ' + name)
     return dict(declared)
 
@@ -530,7 +531,9 @@ def apply(plan_path, before_path, original_root, directory):
             data = candidate.read_bytes()
             require_equal(sha(data), item['candidate_sha256'], 'candidate identity')
             candidates[path] = data
-            additions[name] = context_additions(item)
+        revised = {path: sha(data) for path, data in candidates.items()}
+        for name, item in plan['sources'].items():
+            additions[name] = context_additions(item, revised)
         from linked_repin import prepare as prepare_linked_repin
         linked_gate = prepare_linked_repin(state, plan, directory, original_root)
         docs = documents()
@@ -689,8 +692,10 @@ def apply(plan_path, before_path, original_root, directory):
         frozen_guard = {}
         merge_frozen_inputs(frozen_guard, {path: sha(data) for path, data in guard.items()})
         merge_frozen_inputs(frozen_guard, linked_gate.guard)
-        # Reviewed context additions are new compile inputs: freeze them at their declared hashes.
-        merge_frozen_inputs(frozen_guard, {Path(k): v for declared in additions.values() for k, v in declared.items()})
+        # Reviewed context additions are new compile inputs: freeze them at their declared hashes. One this
+        # plan revises is a candidate, whose bytes are compared after verification like every candidate's.
+        merge_frozen_inputs(frozen_guard, {Path(k): v for declared in additions.values() for k, v in declared.items()
+                                           if Path(k) not in candidates})
         def check_guard():
             assert_frozen_inputs(frozen_guard)
         def finish():

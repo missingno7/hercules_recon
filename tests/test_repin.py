@@ -253,6 +253,16 @@ class ContextAdditionTests(unittest.TestCase):
             with self.subTest(path=path.name), self.assertRaises(ValueError):
                 repin.context_additions(dict(context_additions={str(path): repin.sha(path.read_bytes())}))
 
+    def test_header_revised_by_the_same_plan_is_declared_at_its_candidate_hash_only(self):
+        header = (repin.ROOT / 'src' / 'shared' / 'engine_interface.h').resolve()
+        candidate, now = 'c' * 64, repin.sha(header.read_bytes())
+        plan = {header: candidate}
+        self.assertEqual(repin.context_additions(dict(context_additions={str(header): candidate}), plan),
+                         {str(header): candidate})
+        for declared, revised in ((now, plan), ('d' * 64, plan), (candidate, None), (candidate, {self.header: candidate})):
+            with self.subTest(declared=declared[:4]), self.assertRaisesRegex(ValueError, 'hash mismatch'):
+                repin.context_additions(dict(context_additions={str(header): declared}), revised)
+
     def test_outside_toolchain_wrong_hash_missing_or_malformed_refuses(self):
         good = repin.sha(self.header.read_bytes())
         for declared in ({str(self.outside): repin.sha(self.outside.read_bytes())},

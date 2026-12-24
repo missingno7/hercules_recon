@@ -1644,6 +1644,22 @@ class ContextAdditionDeriveTests(unittest.TestCase):
             with self.subTest(label):
                 self.refuses(pattern, mutate, declared=declared)
 
+    def test_a_header_the_plan_revises_is_reviewed_at_its_after_hash_only(self):
+        now, after = sha(ContextFixture.VIEW), 'e' * 64
+        hashes = dict(self.HASHES, **{'src/view.h': (now, after)})
+        revised = dict(self.fx.additions(), **{'src/view.h': after})
+        def derive(additions, source_hashes):
+            item = self.fx.review()
+            review = json.loads((self.root / item['path']).read_bytes())
+            review['owner_revisions']['src/pipe.c']['context_additions'] = additions
+            return binding_rename.derive(self.fx.state, review, binding_rename.parent_documents(review), item['path'],
+                                         'c' * 64, {'src/pipe.c', 'src/view.h'}, source_hashes, {'src/pipe.c': additions})
+        plan = derive(revised, hashes)
+        self.assertEqual(plan.manifests['evidence/pipe_a.json'][1]['evidence_files']['src/view.h'], after)
+        for additions, source_hashes in ((self.fx.additions(), hashes), (revised, self.HASHES)):
+            with self.assertRaisesRegex(ValueError, 'Stale owner context addition'):
+                derive(additions, source_hashes)
+
     def test_a_parent_pin_of_the_header_must_already_be_the_reviewed_bytes(self):
         self.fx.doc_b['evidence_files']['src/view.h'] = sha(b'an older view')
         self.fx.write_json('evidence/pipe_b.json', self.fx.doc_b)

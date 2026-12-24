@@ -453,8 +453,10 @@ def _owner_pin_key(document, source):
     return keys[0]
 
 
-def _context_additions(source, item, declared):
-    """The reviewed include-context additions of one revised owner source, checked against disk and the plan."""
+def _context_additions(source, item, declared, source_hashes=None):
+    """The reviewed include-context additions of one revised owner source, checked against disk and the plan.
+
+    A header the plan itself revises is reviewed at its after hash (source_hashes), not at the bytes on disk."""
     additions = item.get('context_additions', {})
     if 'context_additions' in item and (not isinstance(additions, dict) or not additions):
         raise ValueError('Invalid owner context additions: ' + source)
@@ -464,7 +466,8 @@ def _context_additions(source, item, declared):
             raise ValueError('Owner context additions are canonical src/ headers: %s' % name)
         if not isinstance(expected, str) or not HEX.fullmatch(expected):
             raise ValueError('Invalid owner context addition hash: ' + name)
-        if digest(path.read_bytes()) != expected:
+        revised = (source_hashes or {}).get(name)
+        if (revised[1] if revised else digest(path.read_bytes())) != expected:
             raise ValueError('Stale owner context addition: %s is not its reviewed hash' % name)
     if additions != declared.get(source, {}):
         raise ValueError('Owner context additions disagree with the re-pin plan: ' + source)
@@ -511,7 +514,7 @@ def _revise_owners(plan, state, rows, revisions, documents, bindings, changed_so
             raise ValueError('A revised owner must be a changed source: ' + source)
         if source_hashes is None or tuple(source_hashes.get(source, ())) != (item['before'], item['after']):
             raise ValueError('Owner revision disagrees with the re-pin plan: ' + source)
-        additions = _context_additions(source, item, declared_additions or {})
+        additions = _context_additions(source, item, declared_additions or {}, source_hashes)
         if additions:
             plan.context_additions[source] = additions
         # Every row the strict gate treats as accepted (retained RAW proofs and FUNCTION_MATCH_RAW included).
