@@ -1,3 +1,6 @@
+/* TU-context hypothesis, not proven original text: a real CRT header sets the declaration count that eng3_12820
+ * needs (its body is otherwise equal; no other row of the unit changes). */
+#include <stdio.h>
 #include "../shared/vc5_compat.h"
 
 /* ENG3.DLL 0x12190..0x14190: actor handler family (lane y10 candidate), plain C.

@@ -6,6 +6,9 @@
  * that slot before storing kind|4000, coordinates, category and image. Reloads
  * between stores are intentional. Neither view establishes native capacities.
  */
+/* TU context: the shared engine interface declarations; VC5 index operand
+ * order in the descriptor reads depends on the declaration count. */
+#include "../shared/engine_interface.h"
 extern "C" {
 typedef struct MiddleFactoryDescriptor {
     unsigned long d0;
@@ -131,41 +134,39 @@ extern MiddleWorklistAction *g_configuration_dword_7137c;
 MiddleWorklistActor *eng1_call_27720(MiddleWorklistRecord *record,
                                     unsigned long group_index)
 {
-    unsigned short kind = record->kind;
-    MiddleWorklistActor *actor =
-        (MiddleWorklistActor *)allocate_middle_actor(kind);
-    long coordinate;
-    unsigned long inherited, render_flags;
-    unsigned char direction_y;
+    unsigned short kind;
+    MiddleWorklistActor *actor;
+    long coordinate, inherited, render_flags;
     unsigned char *owner;
-    unsigned int asset_index;
+    int x_direction_flag;
 
+    kind = record->kind;
+    actor = (MiddleWorklistActor *)allocate_middle_actor(kind);
     if (actor) {
         initialize_middle_actor(actor);
-        ((unsigned char *)record)[0x0d] |= 0x80;
+        record->flags |= 0x8000U;
         actor->kind = kind;
         coordinate = record->x;
-        direction_y = actor->direction_y;
+        inherited = actor->direction_y & 0x20;
+        render_flags = actor->render_flags;
         actor->x = coordinate;
         actor->saved_x = coordinate;
         coordinate = record->y;
-        render_flags = actor->render_flags;
         actor->y = coordinate;
         actor->saved_y = coordinate;
         coordinate = record->z;
-        inherited = direction_y & 0x20;
         actor->z = coordinate;
         actor->saved_z = coordinate;
         actor->direction_x = (unsigned char)-(int)((record->flags >> 12) & 1);
-        asset_index = kind & 0xfff;
-        inherited |= actor->direction_x & 0x10;
+        x_direction_flag = actor->direction_x & 0x10;
+        inherited |= x_direction_flag;
         actor->render_flags = render_flags | inherited;
         owner = g_kind_info[group_index].owner;
         actor->record_offset = (long)((unsigned long)record - (unsigned long)owner);
         actor->profile = (unsigned short)group_index;
-        actor->category = middle_descriptors[asset_index].b6;
-        actor->asset = middle_descriptors[asset_index].d0;
-        g_configuration_dword_7137c[asset_index * 2](actor);
+        actor->category = middle_descriptors[kind & 0xfff].b6;
+        actor->asset = middle_descriptors[kind & 0xfff].d0;
+        g_configuration_dword_7137c[(kind & 0xfff) * 2](actor);
     }
     return actor;
 }

@@ -7,6 +7,7 @@
  * context dwords. Direct local dependencies without a current provider remain
  * explicitly named by RVA.
  */
+#include <windows.h>
 #include "../shared/engine_interface.h"
 #include "data_layouts.h"
 
@@ -53,7 +54,7 @@ extern void __cdecl resource_select_group(int selector);      /* RVA 0x20830 */
 extern void __cdecl resource_rebuild_group_rows(void);        /* RVA 0x208f0 */
 extern unsigned long __cdecl eng1_target_01fc90(
     unsigned long byte_count);                               /* RVA 0x1fc90 */
-extern unsigned long __cdecl eng1_target_01f9e0(
+extern int __cdecl dispatch_local_1f9e0(
     int row, int load_mode);                                  /* RVA 0x1f9e0 */
 
 void __cdecl dispatch_local_1f6f0(void)
@@ -135,80 +136,52 @@ unsigned long __cdecl dispatch_local_1f750(void)
 
 void __cdecl dispatch_local_1f870(int force_update)
 {
-    ResourceCallbackContext *context;
-    u8 *row;
-    u8 *slot;
-    int row_count;
-    int row_index;
     int candidate_row;
-    int active_row;
-    int category;
+    int row_index;
     int x;
-    int row_start;
-    int row_end;
-    int row_width;
-    int row_height;
-    int slot_index;
-    int relative_end;
 
+    candidate_row = 0;
     if (force_update != 0) {
-        context = g_engine_interface.context_004;
-        if (context->mode_09c != 0 || context->blocked_0df != 0)
+        if (g_engine_interface.context_004->mode_09c != 0 ||
+            g_engine_interface.context_004->blocked_0df != 0)
             return;
     }
 
     x = (int)(g_camera_x_70ca0 >> 6);
-    row_count = (int)(s8)g_group_flag_70ecf;
-    candidate_row = 0;
-    row = g_header_pointer_70d48;
 
-    for (row_index = 0; row_index < row_count; ++row_index) {
-        row_start = (int)*(s16 *)(row + row_index * 12 + 4);
-        row_height = (int)*(s16 *)(row + row_index * 12 + 6);
-        row_width = (int)*(s16 *)(row + row_index * 12 + 8);
-        row_end = row_start + row_width;
-        if (x >= row_end)
+    for (row_index = 0; row_index < g_group_flag_70ecf; ++row_index) {
+        if (x >= *(s16 *)(g_header_pointer_70d48 + row_index * 12 + 4) +
+                 *(s16 *)(g_header_pointer_70d48 + row_index * 12 + 8))
             candidate_row = row_index;
 
-        if (x < row_start || x > row_start + row_height) {
-            active_row = (int)(s8)g_active_row_70d01;
-            if (row_index != active_row) {
-                category = (int)(s8)g_active_category_70cfe;
-                slot_index = row_index + category * 8;
-                slot = g_allocated_row_slots_71e40[slot_index];
-                if (slot != 0)
-                    title_0c330(slot);
-            }
+        if ((x < *(s16 *)(g_header_pointer_70d48 + row_index * 12 + 4) ||
+             x > *(s16 *)(g_header_pointer_70d48 + row_index * 12 + 4) +
+                 *(s16 *)(g_header_pointer_70d48 + row_index * 12 + 6)) &&
+            row_index != g_active_row_70d01) {
+            if (g_allocated_row_slots_71e40[row_index + g_active_category_70cfe * 8] != 0)
+                title_0c330(g_allocated_row_slots_71e40[row_index + g_active_category_70cfe * 8]);
         }
     }
 
-    if ((int)(s8)g_root_count_70ed0 > 0) {
-        row = g_header_pointer_70d48 + candidate_row * 12;
-        relative_end = (int)*(s16 *)(row + 0x0a);
-        row_start = (int)*(s16 *)(row + 4);
-        if (row_start + relative_end == (int)(s16)g_selected_width_70d12) {
-            g_active_category_70cfe = (s8)(g_active_category_70cfe + 1);
-            resource_select_group((int)g_active_category_70cfe);
-            eng1_target_01f9e0(0, 1);
-            g_active_category_70cfe = (s8)(g_active_category_70cfe - 1);
-            resource_select_group((int)g_active_category_70cfe);
+    if (g_root_count_70ed0 > 0) {
+        if (*(s16 *)(g_header_pointer_70d48 + candidate_row * 12 + 4) +
+            *(s16 *)(g_header_pointer_70d48 + candidate_row * 12 + 0x0a) ==
+            g_selected_width_70d12) {
+            resource_select_group(++g_active_category_70cfe);
+            dispatch_local_1f9e0(0, 1);
+            resource_select_group(--g_active_category_70cfe);
             g_frame_transition_flag_5ce48 = 1;
             return;
         }
     }
 
-    category = (int)(s8)g_active_category_70cfe;
-    slot_index = candidate_row + category * 8;
-    slot = g_allocated_row_slots_71e40[slot_index];
-    if (slot != 0) {
+    if (g_allocated_row_slots_71e40[candidate_row + g_active_category_70cfe * 8] == 0) {
+        if (g_active_row_70d01 == -1)
+            dispatch_local_1f9e0(candidate_row, 0);
+        else
+            dispatch_local_1f9e0(candidate_row, 1);
+    } else {
         g_active_row_70d01 = (s8)candidate_row;
         resource_rebuild_group_rows();
-        return;
     }
-
-    active_row = (int)(s8)g_active_row_70d01;
-    if (active_row == -1)
-        eng1_target_01f9e0(candidate_row, 0);
-    else
-        eng1_target_01f9e0(candidate_row, 1);
 }

@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "family": "eng1_001e140_eval_order",
+  "scope": "ENG1 0x1e140 timed debris path: the two HERC_VC5 argument-list regions (0x1e225/0x1e237 before spawn_normal, 0x1e271/0x1e283 before spawn_kind), plus one case that also takes the preceding timer spawn. Globals sit at their original addresses; actor, setup tables and spawned object are synthetic; random_limit, both spawn functions and the three indirect setup callbacks are explicit stubs. Distinct responses expose the depth-then-X draw order in the call trace and spawn arguments. No callee behaviour is claimed.",
+  "functions": [
+    "eng1.native_code_target_001e140"
+  ],
+  "regions": [
+    {
+      "name": "cell_6efb8",
+      "rva": "0x6efb8",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "wait_6f4a4",
+      "rva": "0x6f4a4",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "actor_pool",
+      "rva": "0x72860",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "cell_6f180",
+      "rva": "0x6f180",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "countdown_6f45c",
+      "rva": "0x6f45c",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "table_ptr_71370",
+      "rva": "0x71370",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "table_ptr_7139c",
+      "rva": "0x7139c",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "shake_6f450",
+      "rva": "0x6f450",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "cell_6f3d0",
+      "rva": "0x6f3d0",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "camera_70cbc",
+      "rva": "0x70cbc",
+      "size": 4,
+      "kind": "global",
+      "trace_writes": true
+    },
+    {
+      "name": "player",
+      "va": "0x50000000",
+      "size": 308,
+      "writes": [
+        [
+          0,
+          "u32",
+          "0x08000000"
+        ],
+        [
+          8,
+          "u32",
+          "0x02000000"
+        ]
+      ]
+    },
+    {
+      "name": "table_71370",
+      "va": "0x50001000",
+      "size": 1024,
+      "writes": [
+        [
+          564,
+          "u32",
+          "0x51004000"
+        ],
+        [
+          612,
+          "u32",
+          "0x51005000"
+        ]
+      ]
+    },
+    {
+      "name": "table_7139c",
+      "va": "0x50002000",
+      "size": 512,
+      "writes": [
+        [
+          360,
+          "u32",
+          "0x51006000"
+        ]
+      ]
+    },
+    {
+      "name": "spawned",
+      "va": "0x50003000",
+      "size": 308
+    }
+  ],
+  "bindings": {
+    "_g_scene_cell_6efb8": "$cell_6efb8",
+    "_g_scene_effect_wait_6f4a4": "$wait_6f4a4",
+    "_g_normal_actor_pool": "$actor_pool",
+    "_g_scene_cell_6f180": "$cell_6f180",
+    "_g_scene_countdown_6f45c": "$countdown_6f45c",
+    "_g_configuration_dword_71370": "$table_ptr_71370",
+    "_g_configuration_dword_7139c": "$table_ptr_7139c",
+    "_g_scene_cell_6f450": "$shake_6f450",
+    "_g_scene_cell_6f3d0": "$cell_6f3d0",
+    "_g_camera_offset_y_70cbc": "$camera_70cbc"
+  },
+  "stubs": {
+    "random_limit": {
+      "args": [
+        "u32"
+      ],
+      "symbols": [
+        "_random_limit"
+      ],
+      "rva": "0x2c460"
+    },
+    "spawn_normal": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_spawn_normal"
+      ],
+      "rva": "0x271d0"
+    },
+    "spawn_kind": {
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "symbols": [
+        "_spawn_kind"
+      ],
+      "rva": "0x27db0"
+    },
+    "setup_0x234": {
+      "args": [
+        "u32"
+      ],
+      "va": "0x51004000",
+      "default": {}
+    },
+    "setup_0x264": {
+      "args": [
+        "u32"
+      ],
+      "va": "0x51005000",
+      "default": {}
+    },
+    "setup_0x168": {
+      "args": [
+        "u32"
+      ],
+      "va": "0x51006000",
+      "default": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "both_regions_distinct_rng",
+      "entry": "eng1.native_code_target_001e140",
+      "writes": {
+        "cell_6efb8": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "wait_6f4a4": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "actor_pool": [
+          [
+            0,
+            "u32",
+            "$player"
+          ]
+        ],
+        "cell_6f180": [
+          [
+            0,
+            "u32",
+            5
+          ]
+        ],
+        "countdown_6f45c": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "table_ptr_71370": [
+          [
+            0,
+            "u32",
+            "$table_71370"
+          ]
+        ],
+        "table_ptr_7139c": [
+          [
+            0,
+            "u32",
+            "$table_7139c"
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 17
+          },
+          {
+            "eax": 1234
+          },
+          {
+            "eax": 93
+          },
+          {
+            "eax": 3210
+          }
+        ],
+        "spawn_normal": [
+          {
+            "eax": "$spawned"
+          }
+        ],
+        "spawn_kind": [
+          {
+            "eax": "$spawned"
+          }
+        ]
+      }
+    },
+    {
+      "name": "both_regions_null_spawns",
+      "entry": "eng1.native_code_target_001e140",
+      "writes": {
+        "cell_6efb8": [
+          [
+            0,
+            "u32",
+            0
+          ]
+        ],
+        "wait_6f4a4": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "actor_pool": [
+          [
+            0,
+            "u32",
+            "$player"
+          ]
+        ],
+        "cell_6f180": [
+          [
+            0,
+            "u32",
+            5
+          ]
+        ],
+        "countdown_6f45c": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "table_ptr_71370": [
+          [
+            0,
+            "u32",
+            "$table_71370"
+          ]
+        ],
+        "table_ptr_7139c": [
+          [
+            0,
+            "u32",
+            "$table_7139c"
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 127
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 0
+          },
+          {
+            "eax": 4095
+          }
+        ],
+        "spawn_normal": [
+          {
+            "eax": 0
+          }
+        ],
+        "spawn_kind": [
+          {
+            "eax": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "timer_spawn_then_both_regions",
+      "entry": "eng1.native_code_target_001e140",
+      "writes": {
+        "cell_6efb8": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "wait_6f4a4": [
+          [
+            0,
+            "u32",
+            1
+          ]
+        ],
+        "actor_pool": [
+          [
+            0,
+            "u32",
+            "$player"
+          ]
+        ],
+        "cell_6f180": [
+          [
+            0,
+            "u32",
+            5
+          ]
+        ],
+        "countdown_6f45c": [
+          [
+            0,
+            "u32",
+            4
+          ]
+        ],
+        "table_ptr_71370": [
+          [
+            0,
+            "u32",
+            "$table_71370"
+          ]
+        ],
+        "table_ptr_7139c": [
+          [
+            0,
+            "u32",
+            "$table_7139c"
+          ]
+        ]
+      },
+      "responses": {
+        "random_limit": [
+          {
+            "eax": 11
+          },
+          {
+            "eax": 70
+          },
+          {
+            "eax": 41
+          },
+          {
+            "eax": 2222
+          },
+          {
+            "eax": 88
+          },
+          {
+            "eax": 333
+          }
+        ],
+        "spawn_normal": [
+          {
+            "eax": "$spawned"
+          },
+          {
+            "eax": "$spawned"
+          }
+        ],
+        "spawn_kind": [
+          {
+            "eax": "$spawned"
+          }
+        ]
+      }
+    }
+  ]
+}

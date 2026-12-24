@@ -28,33 +28,24 @@ int __cdecl initialize_command_table(unsigned long bytes,
                                      unsigned int opcode,
                                      unsigned long count)
 {
-    unsigned long index;
-    unsigned long remaining;
+    int index;
     unsigned short *command;
-    unsigned short **slot;
 
-    remaining = count;
-    for (;;) {
-        index = 0;
-        for (slot = g_command_slot_storage_71320;
-             slot < g_command_slot_storage_71320 + ENG1_COMMAND_SLOT_COUNT;
-             ++slot) {
-            if (!*slot)
+    do {
+        for (index = 0; index < ENG1_COMMAND_SLOT_COUNT; ++index) {
+            if (!g_command_slot_storage_71320[index]) {
+                command = (unsigned short *)title_0c450(
+                    (void **)&g_command_slot_storage_71320[index], bytes, 0);
+                if (!command)
+                    return 0;
+                *command = (unsigned short)opcode;
                 break;
-            ++index;
+            }
         }
         if (index == ENG1_COMMAND_SLOT_COUNT)
             return 0;
-
-        command = (unsigned short *)title_0c450(
-            (void **)&g_command_slot_storage_71320[index], bytes, 0);
-        if (!command)
-            return 0;
-
-        *command = (unsigned short)opcode;
-        if (--remaining == 0)
-            return 1;
-    }
+    } while (--count);
+    return 1;
 }
 
 /* ENG1 0x28360. Compare the pointed WORD zero-extended against the full

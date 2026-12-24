@@ -197,7 +197,11 @@ extern long g_player_cruise_707e8;
 extern LiftRow g_lift_rows_52c08[];
 extern LiftRow g_lift_rows_530d8[];
 extern unsigned short g_eng1_setup_word_6ef98;
-extern short g_eng1_setup_word_6ef9c;
+typedef union Eng1SetupCell6ef9c {
+    unsigned long dword;
+    unsigned short words[2];
+} Eng1SetupCell6ef9c;
+extern Eng1SetupCell6ef9c g_eng1_setup_cell_6ef9c;
 extern long g_lift_sound_6ef60;
 extern Actor *g_eng1_spatial_match_actor_6fedc;
 extern unsigned long eng1_sim_state_72170;
@@ -1072,10 +1076,10 @@ void eng1_native_code_target_013d70(Actor *o)
             return;
         } else {
             o->saved_x = o->x;
-            d = g_lift_rows_52c08[0].x;
-            if (!g_frame_owner_72860->direction_x)
-                d = g_lift_rows_52c08[0].y;
-            d <<= 16;
+            if (g_frame_owner_72860->direction_x)
+                d = g_lift_rows_52c08[0].x << 16;
+            else
+                d = g_lift_rows_52c08[0].y << 16;
             o->y = (g_lift_rows_52c08[g_eng1_setup_word_6ef98].y << 16) - (g_lift_rows_52c08[0].angle_y << 16)
                 + g_frame_owner_72860->y;
             o->angle_70 = g_lift_rows_52c08[g_eng1_setup_word_6ef98].angle_x;
@@ -1087,7 +1091,7 @@ void eng1_native_code_target_013d70(Actor *o)
             } else {
                 o->x = (g_lift_rows_52c08[g_eng1_setup_word_6ef98].x << 16) + d + g_frame_owner_72860->x;
             }
-            o->angle_72 += g_eng1_setup_word_6ef9c;
+            o->angle_72 += (short)g_eng1_setup_cell_6ef9c.words[0];
             if (eng1_14d80(o, 0x200000, 0, 7) && g_eng1_spatial_match_actor_6fedc != o)
                 o->x = o->saved_x;
             return;
@@ -1227,10 +1231,10 @@ void eng1_native_code_target_0142d0(Actor *o)
             return;
         } else {
             o->saved_x = o->x;
-            d = g_lift_rows_530d8[0].x;
-            if (!g_frame_owner_72860->direction_x)
-                d = g_lift_rows_52c08[0].y;
-            d <<= 16;
+            if (g_frame_owner_72860->direction_x)
+                d = g_lift_rows_530d8[0].x << 16;
+            else
+                d = g_lift_rows_52c08[0].y << 16;
             o->y = (g_lift_rows_52c08[g_eng1_setup_word_6ef98].y << 16) - (g_lift_rows_52c08[0].angle_y << 16)
                 + g_frame_owner_72860->y;
             o->angle_70 = g_lift_rows_530d8[g_eng1_setup_word_6ef98].angle_x;
@@ -1242,7 +1246,7 @@ void eng1_native_code_target_0142d0(Actor *o)
             } else {
                 o->x = (g_lift_rows_530d8[g_eng1_setup_word_6ef98].x << 16) + d + g_frame_owner_72860->x;
             }
-            o->angle_72 += g_eng1_setup_word_6ef9c;
+            o->angle_72 += (short)g_eng1_setup_cell_6ef9c.words[0];
             if (eng1_14d80(o, 0x200000, 0, 7) && g_eng1_spatial_match_actor_6fedc != o)
                 o->x = o->saved_x;
             return;
@@ -1337,7 +1341,7 @@ void eng1_native_code_target_0142d0(Actor *o)
  * their shared meaning is expressed by the grouped cases below. */
 extern LiftRow g_lift_rows_52e70[];
 /* Physical low-WORD view of the existing four-byte owner; no new storage. */
-extern unsigned char g_eng1_setup_cell_6ef9c[];
+extern Eng1SetupCell6ef9c g_eng1_setup_cell_6ef9c;
 extern unsigned short *g_configuration_dword_713bc;
 extern long g_eng1_dword_6ef14, g_eng1_dword_72178;
 extern Actor *g_frame_global_734f4;
@@ -1353,11 +1357,11 @@ void eng1_native_code_target_00266a0(unsigned long value, int command, int argum
 void eng1_native_code_target_014790(Actor *o)
 {
     o->sprite = 3;
+    o->render_flags |= 0x10000000;
+    o->flags |= 0x140000;
     o->unknown_11e = 3;
     o->direction_z = 0xff;
     o->direction_y = 0xff;
-    o->render_flags |= 0x10000000;
-    o->flags |= 0x140000;
     o->unknown_0d8 = 7;
     o->state = 1;
     o->lifetime = 2;
@@ -1394,16 +1398,16 @@ void eng1_native_code_target_014850(Actor *o)
             o->y -= (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16);
             return;
         } else {
-            d = g_lift_rows_52e70[0].x;
-            if (!g_frame_owner_72860->direction_x)
-                d = g_lift_rows_52e70[0].y;
-            d = (long)((unsigned long)d << 16);
+            if (g_frame_owner_72860->direction_x)
+                d = (long)((unsigned long)g_lift_rows_52e70[0].x << 16);
+            else
+                d = (long)((unsigned long)g_lift_rows_52e70[0].y << 16);
             o->y = (long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].y << 16)
                 - (long)((unsigned long)g_lift_rows_52e70[0].angle_y << 16) + g_frame_owner_72860->y;
             o->angle_70 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_x;
             o->angle_72 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_y;
-            o->saved_x = o->x;
             o->angle_74 = g_lift_rows_52e70[g_eng1_setup_word_6ef98].angle_z;
+            o->saved_x = o->x;
             if (g_frame_owner_72860->direction_x) {
                 o->x = ~(long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].x << 16)
                     + d + g_frame_owner_72860->x;
@@ -1413,7 +1417,7 @@ void eng1_native_code_target_014850(Actor *o)
                 o->x = (long)((unsigned long)g_lift_rows_52e70[g_eng1_setup_word_6ef98].x << 16)
                     + d + g_frame_owner_72860->x;
             }
-            o->angle_72 += (*(short *)(void *)g_eng1_setup_cell_6ef9c) >> 1;
+            o->angle_72 += ((short)g_eng1_setup_cell_6ef9c.words[0]) >> 1;
             if (eng1_14d80(o, 0x200000, 0, 7) && g_eng1_spatial_match_actor_6fedc != o)
                 o->x = o->saved_x;
             return;
@@ -1485,9 +1489,9 @@ void eng1_native_code_target_014850(Actor *o)
 void eng1_native_code_target_014c50(Actor *o)
 {
     o->sprite = 3;
-    o->unknown_11e = 3;
     o->render_flags |= 0x10000000;
     o->flags |= 0x140000;
+    o->unknown_11e = 3;
     o->unknown_0d8 = 7;
     o->state = 1;
     o->lifetime = 2;
@@ -1505,9 +1509,15 @@ void eng1_native_code_target_014c50(Actor *o)
 void eng1_native_code_target_014cf0(Actor *o)
 {
     o->render_flags &= ~0x30;
+    if (o->delay == 0) {
+        eng1_native_code_target_002a290(o);
+        return;
+    }
     if (o->delay == 1 && g_eng1_setup_word_6ef98) {
-        o->x = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].x << 16)
-            + g_frame_owner_72860->x;
+        if (g_frame_owner_72860->direction_x)
+            o->x = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].x << 16) + g_frame_owner_72860->x;
+        else
+            o->x = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].x << 16) + g_frame_owner_72860->x;
         o->y = (long)((unsigned long)g_lift_rows_52c08[g_eng1_setup_word_6ef98].y << 16)
             + g_frame_owner_72860->y;
         return;

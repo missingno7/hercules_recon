@@ -6,10 +6,13 @@
  * neighbours (command table, frame motion/state, chain/scene links, detach
  * helpers, planar_bounds_overlap); point_in_planar_bounds (0x2a520) is left to
  * its own recorded unit. Compiled as C++ (change_kind SIB order) with
- * <string.h> as a TU-context (declaration-count) hypothesis only. */
+ * <string.h>, <windows.h> and <malloc.h> as TU-context (declaration-count)
+ * hypotheses only. */
 
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
+#include <malloc.h>
 
 extern "C" {
 
@@ -658,14 +661,15 @@ int eng1_interpret_animation_triples(Actor *p)
         target = TRIPLE(p).operand_002;
         if (target < 0) {
             c->x_current = target;
-            c->x_step = -target;
+            dest = -target;
         } else {
             if (ticks < 1)
                 ticks = 1;
+            dest = (dest - target) / ticks;
             p->interpolation_position = target;
-            c->x_step = (dest - target) / ticks;
             c->x_current = target;
         }
+        c->x_step = dest;
     } else if (p->frame_ticks) {
         p->interpolation_position += c->x_step;
     } else if (c->x_current >= 0) {
@@ -932,8 +936,9 @@ void hide_and_unlink(Actor *p)
 /* Duplicate retained for proof; canonical provider: src/eng3/actor_services_1e000.c. */
 unsigned long eng1_296e0(Actor *p)
 {
-    long x = p->x, y = p->y, z = p->z;
-    unsigned short above = 0x7fff, below = 0x7fff;
+    long x = p->x, y = p->y, z;
+    unsigned long above = 0x7fff;
+    unsigned long below = 0x7fff;
     Actor *above_actor = 0;
     Actor *q;
     long d;
@@ -941,6 +946,7 @@ unsigned long eng1_296e0(Actor *p)
     int i;
     Bounds3D b;
 
+    z = p->z;
     g_support_actor_6fed8 = 0;
     for (i = 0; i < g_actor_worklist_714c0[0]; ) {
         q = (Actor *)g_actor_worklist_714c0[++i];
@@ -952,15 +958,14 @@ unsigned long eng1_296e0(Actor *p)
                 continue;
             d = eng1_2a330(q, x, z) - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_support_actor_6fed8 = q;
                 }
             }
@@ -973,23 +978,22 @@ unsigned long eng1_296e0(Actor *p)
                 continue;
             d = (b.min_y << 16) + q->y - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_support_actor_6fed8 = q;
                 }
             }
         }
     }
-    if (above < below)
+    if ((unsigned short)above < (unsigned short)below)
         g_support_actor_6fed8 = above_actor;
-    return ((unsigned long)above << 16) | below;
+    return ((unsigned long)(unsigned short)above << 16) | (unsigned short)below;
 }
 
 unsigned long eng1_29870(Actor *p)
@@ -1045,8 +1049,9 @@ unsigned long eng1_29870(Actor *p)
 
 unsigned long eng1_299d0(Actor *p)
 {
-    long x = p->x, y = p->y, z = p->z;
-    unsigned short above = 0x7fff, below = 0x7fff;
+    long x = p->x, y = p->y, z;
+    unsigned long above = 0x7fff;
+    unsigned long below = 0x7fff;
     Actor *above_actor = 0;
     Actor *q;
     long d;
@@ -1054,6 +1059,7 @@ unsigned long eng1_299d0(Actor *p)
     int i;
     Bounds3D b;
 
+    z = p->z;
     g_support_actor_6fed8 = 0;
     for (i = 0; i < g_actor_worklist_714c0[0]; ) {
         q = (Actor *)g_actor_worklist_714c0[++i];
@@ -1065,15 +1071,14 @@ unsigned long eng1_299d0(Actor *p)
                 continue;
             d = eng1_2a330(q, x, z) - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_support_actor_6fed8 = q;
                 }
             }
@@ -1086,23 +1091,22 @@ unsigned long eng1_299d0(Actor *p)
                 continue;
             d = (b.min_y << 16) + q->y - y;
             if (d < 0) {
-                d = ~d + 1 >> 16;
-                if ((unsigned short)d < above) {
-                    above = (unsigned short)d;
+                d = ~d + 1;
+                if ((unsigned short)(d >> 16) < (unsigned short)above) {
+                    above = d >> 16;
                     above_actor = q;
                 }
             } else {
-                d >>= 16;
-                if ((unsigned short)d < below) {
-                    below = (unsigned short)d;
+                if ((unsigned short)(d >> 16) < (unsigned short)below) {
+                    below = d >> 16;
                     g_support_actor_6fed8 = q;
                 }
             }
         }
     }
-    if (above < below)
+    if ((unsigned short)above < (unsigned short)below)
         g_support_actor_6fed8 = above_actor;
-    return ((unsigned long)above << 16) | below;
+    return ((unsigned long)(unsigned short)above << 16) | (unsigned short)below;
 }
 
 long eng1_29b70(Actor *q, long x, long z)
@@ -1228,7 +1232,7 @@ int eng1_29f50(Actor *p)
 {
     /* Measured VC5 declaration order preserves native promoted-sum order
      * with the real pipeline owner header in this unit. */
-    short dy, dx, dz;
+    short dz, dy, dx;
     long r;
 
     dy = (short)((p->y - p->prev_y) >> 16);
@@ -1260,7 +1264,7 @@ long eng1_2a010(long x, long y, long z, int group)
     long lo;
     int i;
     Bounds3D b;
-    long low, a, g;
+    long low, g, a;
 
     for (i = 0; i < g_actor_worklist_714c0[0]; ) {
         q = (Actor *)g_actor_worklist_714c0[++i];

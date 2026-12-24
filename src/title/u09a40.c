@@ -168,6 +168,23 @@ void title_0c6d0(int a);
 void title_0c330();
 void title_04b50(int a);
 
+/* How an animation sound relates to its object: 0x54f0 tests 0x4000 of the sound number for an effect
+   that follows its owner. The helper's form is a hypothesis: the switch keeps the number in a variable of
+   its own, which the original register assignment of 0x9a40, 0x9c90 and 0xa020 shows. */
+enum { TITLE_SOUND_PLAIN, TITLE_SOUND_LINKED };
+
+static __inline void play_object_sound(int id, TitleObject *owner, int mode)
+{
+    switch (mode) {
+    case TITLE_SOUND_PLAIN:
+        break;
+    case TITLE_SOUND_LINKED:
+        id |= 0x4000;
+        break;
+    }
+    title_054f0(id, owner);
+}
+
 void title_09a40(void)
 {
     switch (g_2a1e8) {
@@ -180,7 +197,7 @@ void title_09a40(void)
     case 7:
         g_2a228->unknown_034 = g_255d0[g_2a1f0] + 0x70;
         while (g_255d0[++g_2a1f0] == 999) {
-            title_054f0(g_255d0[g_2a1f0 + 1] | 0x4000, g_2a228);
+            play_object_sound(g_255d0[g_2a1f0 + 1], g_2a228, TITLE_SOUND_LINKED);
             g_2a1f0++;
         }
         if (g_255d0[g_2a1f0] == -1)
@@ -210,7 +227,7 @@ void title_09a40(void)
     case 5:
         g_2a228->unknown_034 = g_25568[g_2a1f0] + 0x50;
         while (g_25568[++g_2a1f0] == 999) {
-            title_054f0(g_25568[g_2a1f0 + 1] | 0x4000, g_2a228);
+            play_object_sound(g_25568[g_2a1f0 + 1], g_2a228, TITLE_SOUND_LINKED);
             g_2a1f0++;
         }
         if (g_25568[g_2a1f0] == 14)
@@ -224,7 +241,6 @@ void title_09a40(void)
         break;
     }
 }
-
 void title_09c90(void)
 {
     switch (g_2a1e0) {
@@ -232,7 +248,7 @@ void title_09c90(void)
     case 5:
         break;
     case 1:
-        title_054f0(0x430a, g_2a230);
+        play_object_sound(0x30a, g_2a230, TITLE_SOUND_LINKED);
         g_2a1e0 = 2;
         g_2a1d8 = 0;
         break;
@@ -251,7 +267,7 @@ void title_09c90(void)
     case 4:
         g_2a230->unknown_034 = g_25638[g_2a1d8] + 0x36;
         while (g_25638[++g_2a1d8] == 999) {
-            title_054f0(g_25638[g_2a1d8 + 1] | 0x4000, g_2a230);
+            play_object_sound(g_25638[g_2a1d8 + 1], g_2a230, TITLE_SOUND_LINKED);
             g_2a1d8++;
         }
         if (g_25638[g_2a1d8] == -1)
@@ -270,7 +286,7 @@ void title_09c90(void)
     case 8:
         g_2a230->unknown_034 = g_25680[g_2a1d8] + 0x1a;
         while (g_25680[++g_2a1d8] == 999) {
-            title_054f0(g_25680[g_2a1d8 + 1] | 0x4000, g_2a230);
+            play_object_sound(g_25680[g_2a1d8 + 1], g_2a230, TITLE_SOUND_LINKED);
             g_2a1d8++;
         }
         if (g_25680[g_2a1d8] == 0x18) {
@@ -295,7 +311,7 @@ void title_09c90(void)
     case 11:
         g_2a230->unknown_034 = g_256c8[g_2a1d8] + 0x70;
         while (g_256c8[++g_2a1d8] == 999) {
-            title_054f0(g_256c8[g_2a1d8 + 1] | 0x4000, g_2a230);
+            play_object_sound(g_256c8[g_2a1d8 + 1], g_2a230, TITLE_SOUND_LINKED);
             g_2a1d8++;
         }
         if (g_256c8[g_2a1d8] == 0x11) {
@@ -309,7 +325,6 @@ void title_09c90(void)
         break;
     }
 }
-
 void title_0a020(void)
 {
     switch (g_2a1c4) {
@@ -323,14 +338,14 @@ void title_0a020(void)
     case 2:
         g_2a234->unknown_034 = g_25710[g_2a1c0] + 0x1a;
         while (g_25710[++g_2a1c0] == 999) {
-            title_054f0(g_25710[g_2a1c0 + 1] | 0x4000, g_2a234);
+            play_object_sound(g_25710[g_2a1c0 + 1], g_2a234, TITLE_SOUND_LINKED);
             g_2a1c0++;
         }
         if (g_25710[g_2a1c0] == -1)
             g_2a1c4 = 3;
         break;
     case 4:
-        title_054f0(0x430c, g_2a234);
+        play_object_sound(0x30c, g_2a234, TITLE_SOUND_LINKED);
         g_2a1c4 = 5;
         g_2a1c0 = 0;
         break;
@@ -364,7 +379,7 @@ void title_0a020(void)
     case 9:
         g_2a234->unknown_034 = g_25790[g_2a1c0] + 0x36;
         while (g_25790[++g_2a1c0] == 999) {
-            title_054f0(g_25790[g_2a1c0 + 1] | 0x4000, g_2a234);
+            play_object_sound(g_25790[g_2a1c0 + 1], g_2a234, TITLE_SOUND_LINKED);
             g_2a1c0++;
         }
         if (g_25790[g_2a1c0] == 0x18) {

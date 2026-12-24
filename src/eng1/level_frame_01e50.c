@@ -217,7 +217,7 @@ extern short g_frame_word_6ee84;
 extern Rect16 g_effect_rect_4d7f0;
 extern void *title_0c450(void *slot, unsigned long size, unsigned long flags);
 extern void dispatch_engine_2ca00(PolyFT3 *p);
-extern u8 dispatch_local_056c0(void *palette, int key, int c, int d);
+extern u8 title_04710(char *palette, int key, int c, int d);
 extern u16 dispatch_engine_2c7c0(int x, int y);
 extern void title_0c790(void);
 extern void title_0c890(Rect16 *rect, void *pixels);
@@ -472,13 +472,15 @@ void dispatch_local_2450(int x, int y, int script, int mode)
 int eng1_02500(Effect *e, EffectDescriptor *d)
 {
     int n;
-    int q;
+    int prims_size;
     int verts_size;
+    int total;
+    int v;
     int i;
+    int q;
     u16 tpage;
     PolyFT3 *p0;
     PolyFT3 *p1;
-    int v;
 
     e->x = d->x << 16;
     e->y = d->y << 16;
@@ -489,7 +491,6 @@ int eng1_02500(Effect *e, EffectDescriptor *d)
     e->prims = d->prims;
     e->count = d->count;
     e->scroll = d->scroll;
-    n = e->prims;
     e->blend = d->blend;
     e->range = 0x240;
     e->offset = 0;
@@ -502,19 +503,22 @@ int eng1_02500(Effect *e, EffectDescriptor *d)
     e->descriptor = d;
     q = 0x100 / d->divisor;
     e->step = q;
+    n = e->prims;
     verts_size = n * sizeof(SVector);
-    if (!title_0c450(&e->polys, verts_size + n * 2 * sizeof(PolyFT3) + 0x400, 0))
+    prims_size = n * 2 * sizeof(PolyFT3);
+    total = verts_size + prims_size + 0x400;
+    if (!title_0c450(&e->polys, total, 0))
         return 0;
     p0 = e->polys;
-    e->verts = (SVector *)((u8 *)p0 + n * 2 * sizeof(PolyFT3));
+    e->verts = (SVector *)((u8 *)p0 + prims_size);
     e->image = (long *)((u8 *)e->verts + verts_size);
-    memset(p0, 0, verts_size + n * 2 * sizeof(PolyFT3) + 0x400);
+    memset(p0, 0, total);
     eng1_02b30(e, d->density);
     tpage = ((e->blend & 3) << 5) | 0x195;
     p1 = p0 + n;
-    e->clut_row = dispatch_local_056c0(e->palette, 0x7650, 0x100, 0);
+    e->clut_row = title_04710(e->palette, 0x7650, 0x100, 0);
     e->clut = dispatch_engine_2c7c0(0x300, e->clut_row + 0xe0);
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n; p1++, p0++, i++) {
         dispatch_engine_2ca00(p0);
         p0->code |= 2;
         dispatch_engine_2ca00(p1);
@@ -542,8 +546,6 @@ int eng1_02500(Effect *e, EffectDescriptor *d)
         p1->v1 = v + q;
         p1->u2 = 0xff;
         p1->v2 = v;
-        p0++;
-        p1++;
     }
     for (i = 0; i < n; i++)
         e->place(e, i);

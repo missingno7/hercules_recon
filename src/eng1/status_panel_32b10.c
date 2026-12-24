@@ -553,6 +553,12 @@ void eng1_337f0(Actor *p)
     eng1_native_code_target_002a290(p);
 }
 
+/* Sprite mirror bit (render flag 0x10) follows the facing byte. */
+static __inline void set_mirror_flag(Actor *p, unsigned char facing)
+{
+    p->render_flags = (p->render_flags & ~0x10) | (facing & 0x10);
+}
+
 void eng1_33830(Actor *p)
 {
     unsigned int w;
@@ -570,7 +576,7 @@ void eng1_33830(Actor *p)
             select_frame(p, 8);
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x140)) {
         remove_actor(p);
     }
@@ -679,7 +685,7 @@ void eng1_33990(Actor *p)
         p->render_flags &= ~0x800000;
         break;
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x400)) {
         remove_actor(p);
     }
@@ -952,7 +958,7 @@ void eng1_34000(Actor *p)
         p->unknown_097 = p->state;
         p->state = t;
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x140)) {
         remove_actor(p);
     }
@@ -990,7 +996,7 @@ void eng1_34210(Actor *p)
             select_frame(p, 8);
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x200)) {
         remove_actor(p);
     }
@@ -1019,7 +1025,7 @@ void eng1_34350(Actor *p)
     } else {
         eng1_interpret_signed_pairs(p);
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x200)) {
         remove_actor(p);
     }
@@ -1074,7 +1080,7 @@ void eng1_343e0(Actor *p)
             }
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x200)) {
         remove_actor(p);
     }
@@ -1217,7 +1223,7 @@ void eng1_34910(Actor *p)
             select_frame(p, 0xc);
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_native_code_target_002aab0(p, 0x40, 0x40) || eng1_2a9e0(p, 0x400)) {
         remove_actor(p);
     }
@@ -1361,7 +1367,7 @@ void eng1_34d00(Actor *p)
             select_frame(p, 0);
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (eng1_2a9e0(p, 0x140)) {
         remove_actor(p);
     }
@@ -1448,7 +1454,7 @@ void eng1_34e20(Actor *p)
             break;
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
     if (abs((p->x - g_frame_global_734f4->x) >> 16) > 0x1000) {
         remove_actor(p);
     }
@@ -1602,7 +1608,7 @@ void eng1_352f0(Actor *p)
             play_sound(0x51dd, p);
             p->parameter = 0x14;
         }
-        p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+        set_mirror_flag(p, p->direction_x);
         return;
     }
     if (actor_bounds_2a880(p, &b, 2) && bounds_overlap(&g_native_pointer_7217c->bounds, &b)) {
@@ -1612,7 +1618,7 @@ void eng1_352f0(Actor *p)
             p->parameter = 0x14;
         }
     }
-    p->render_flags = (p->render_flags & ~0x10) | (p->direction_x & 0x10);
+    set_mirror_flag(p, p->direction_x);
 }
 
 void eng1_35590(Actor *p)

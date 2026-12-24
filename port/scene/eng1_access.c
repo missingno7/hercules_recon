@@ -25,7 +25,7 @@ extern uint32_t g_frame_owner_list_73490;
 extern unsigned long g_frame_actor_list_734f8;
 extern unsigned char *g_dispatch_frame_current_71ec4;
 extern long g_camera_x_70ca0,g_camera_y_70ca4;
-extern uint16_t g_tile_texture_word_73480;
+extern uint16_t g_frame_global_73480;
 extern int32_t g_5ce50[8];
 extern unsigned char *g_header_pointer_70d50;
 extern uint32_t g_mesh_colors_6f4e8[512];
@@ -85,7 +85,7 @@ __declspec(dllexport) int __cdecl hercules_scene_eng1_v1(uint32_t bytes,SceneEng
         memcpy(&flags,p+0x54,4);memcpy(&kind,p+0x2e,2);
         if(kind&&(flags&0x60000000u)&&(p[0x23]==5||(flags&8)))v->unsafe_submissions=1;
     }}
-    v->tilemap=g_header_pointer_70d44;v->backdrop.color=g_frame_global_70cf8;v->backdrop.clut=g_tile_texture_word_73480;
+    v->tilemap=g_header_pointer_70d44;v->backdrop.color=g_frame_global_70cf8;v->backdrop.clut=g_frame_global_73480;
     /* Compare the actual copied callback binding, including the verified
      * data bridge's source dispatch entry. Row1 binds42320, row11 binds2FA0;
      * this is callback identity, not a current-level-number assumption. */

@@ -8,7 +8,9 @@ typedef struct HostSoundHeaderPrefix {
     DWORD magic;
     DWORD sample_bytes;
     DWORD rate_word;
-    DWORD flags;
+    BYTE loop_flag;
+    BYTE eight_bit;
+    WORD unknown_00e;
 } HostSoundHeaderPrefix;
 extern HostSoundHeaderPrefix g_host_sound_header_699838;
 extern WORD g_host_sound_bank_counters_698ed8[1200];

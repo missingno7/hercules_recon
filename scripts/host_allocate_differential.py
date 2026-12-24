@@ -122,11 +122,11 @@ def main():
  for s in ss:
   native=execute(True,b,plan,s);source=execute(False,b,plan,s);assert native==source,(s,native,source);cases.append(dict(scenario=s,equal=True,native=native,source=source))
  text=a.source.resolve().read_text();wrong={
-  'first_adequate_block':(text.replace('selected_words = words;','selected_words = words;\n                break;'),'matrix_4_5_10_0'),
+  'first_adequate_block':(text.replace('selected_words = cursor->descriptor & POOL_SIZE;','selected_words = cursor->descriptor & POOL_SIZE;\n            break;'),'matrix_4_5_10_0'),
   'pinned_flag_lost':(text.replace('pinned = POOL_PINNED;','pinned = 0;'),'matrix_2_5_10_0'),
   'preserve_failure_ignored':(text.replace('preserve_output = 1;','preserve_output = 0;'),'matrix_6_5_20_11112222'),
   'request_rounds_down':(text.replace('need_words = ((requested_bytes + 3) >> 2) + 2;','need_words = (requested_bytes >> 2) + 2;'),'matrix_2_5_10_0'),
-  'exact_fit_rejected':(text.replace('if (words >= need_words)','if (words > need_words)'),'matrix_1_8_10_0')};negatives=[]
+  'exact_fit_rejected':(text.replace('(cursor->descriptor & POOL_SIZE) >= need_words','(cursor->descriptor & POOL_SIZE) > need_words'),'matrix_1_8_10_0')};negatives=[]
  for name,(code,case)in wrong.items():
   assert code!=text;lane=out/name;lane.mkdir(exist_ok=True);candidate=lane/'wrong.c';candidate.write_bytes(code.encode());bad=build(candidate,lane/'build');bp=prepare(bad);s=next(x for x in ss if x['name']==case);native=execute(True,b,plan,s);source=execute(False,bad,bp,s);assert native!=source,name;negatives.append(dict(name=name,detected=True,scenario=s,native=native,wrong=source,build=bad))
  assert b['inputs']=={p:sha(p)for p in b['inputs']}

@@ -7,8 +7,8 @@ extern BYTE g_registry_config[72];
 extern EngineInterface g_host_engine_interface;
 extern void __cdecl audio_native_fdd0(unsigned short first,
                                       unsigned short second);
-extern void __cdecl cleanup_native_1fb0(BYTE value);
-extern void __cdecl cleanup_native_1fd0(BYTE value);
+extern void __cdecl cleanup_native_1fb0(int value);
+extern void __cdecl cleanup_native_1fd0(int value);
 
 extern DWORD g_config_default_values_rva_36158[9];
 extern DWORD g_config_table_a_rva_56e4f0[28];
@@ -17,11 +17,10 @@ extern DWORD g_startup_apply_guard_rva_51c450;
 
 void __cdecl cleanup_native_4ac0(void)
 {
-    DWORD mode = *(DWORD *)(g_registry_config + 0x10);
-
-    audio_native_fdd0((unsigned short)mode, (unsigned short)mode);
+    audio_native_fdd0((unsigned short)*(DWORD *)(g_registry_config + 0x10),
+                      (unsigned short)*(DWORD *)(g_registry_config + 0x10));
     if (g_startup_apply_guard_rva_51c450 != 0) {
-        cleanup_native_1fb0((BYTE)*(DWORD *)(g_registry_config + 0x18));
+        cleanup_native_1fb0(*(DWORD *)(g_registry_config + 0x18));
         cleanup_native_1fd0(g_registry_config[0x0c]);
     }
 }

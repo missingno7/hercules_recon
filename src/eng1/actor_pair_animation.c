@@ -3,6 +3,7 @@
  * Preserve live root reloads, low-WORD arithmetic and post-service flag reads.
  */
 #include <stddef.h>
+#include <stdlib.h>
 #include "setup_shared_state.h"
 
 typedef struct PairActor {
@@ -20,7 +21,8 @@ typedef struct PairActor {
     unsigned long d50,d54,d58,d5c,d60;
     unsigned short *d64;
     unsigned char unknown68[8];
-    unsigned short w70,w72,w74;
+    unsigned short w70,w72;
+    short w74;
     unsigned char unknown76[0x1e];
     unsigned char b94,b95,b96,b97;
     unsigned short w98,w9a;
@@ -158,22 +160,23 @@ typedef char weapon_entry_16[(sizeof(WeaponEntry)==16 &&
 
 void eng1_native_code_target_019f50(PairActor *p)
 {
-    unsigned int direction;
+    int direction;
     unsigned char *context;
     int category;
+    short *health;
     reset_frame_state(p);
     p->d50 |= 0x20000UL;
     p->d54 |= 0x2005UL;
+    p->w3e = (unsigned short)(COLLISION->w10 - 0x10);
     p->b23 = 5;
     p->w4a = 0xe0;
-    p->w3e = (unsigned short)(COLLISION->w10 - 0x10);
     p->b94 = COLLISION->b94;
     p->b95 = 0xff;
     p->x = (long)((unsigned long)p->x + ((unsigned long)(long)g_eng1_rows_54d60[g_eng1_setup_word_6ef78].x << 16));
     p->y = (long)((unsigned long)p->y + ((unsigned long)(long)g_eng1_rows_54d60[g_eng1_setup_word_6ef78].y << 16));
     p->z = NORMAL->z;
     /* Native reads the LOW BYTE of the signed angle record, then shifts it. */
-    direction = (((unsigned char)g_eng1_rows_54d60[g_eng1_setup_word_6ef78].angle) >> 2) & 0x3e;
+    direction = (g_eng1_rows_54d60[g_eng1_setup_word_6ef78].angle & 0xff) >> 2 & 0x3e;
     p->a8 = g_eng1_weapon_velocity_55448[direction];
     p->ac = 0xf0000; p->b0 = 0xa000; p->b4 = 0xf000;
     p->b8 = g_eng1_weapon_velocity_55448[direction + 1];
@@ -184,11 +187,12 @@ void eng1_native_code_target_019f50(PairActor *p)
     category = (signed char)g_eng1_setup_byte_6efb4;
     if (!g_eng1_setup_clear_72140[category]) {
         context = (unsigned char *)g_engine_interface.context_004;
-        ((unsigned short *)(context + 0x24))[category] -= 12;
+        ((short *)(context + 0x24))[category] -= 12;
         context = (unsigned char *)g_engine_interface.context_004;
         category = (signed char)g_eng1_setup_byte_6efb4;
-        if (((short *)(context + 0x24))[category] <= 0) {
-            ((unsigned short *)(context + 0x24))[category] = 0;
+        health = (short *)(context + 0x24) + category;
+        if (*health <= 0) {
+            *health = 0;
             g_eng1_setup_byte_6efb4 = 0;
         }
     }
@@ -203,7 +207,10 @@ void eng1_native_code_target_01a0f0(PairActor *p)
         target = (PairActor *)eng1_native_code_target_002aea0(p, 0x30, 0x140);
     else if (!(target->d50 & 0x200UL) || target->w2e == 0)
         target = 0;
-    eng1_native_code_target_002b5e0(p, target, target ? 3 : 0x40);
+    if (target)
+        eng1_native_code_target_002b5e0(p, target, 3);
+    else
+        eng1_native_code_target_002b5e0(p, 0, 0x40);
     p->d5c = (unsigned long)target;
     if (eng1_29f50(p))
         eng1_30290(p, 1);
@@ -220,9 +227,9 @@ void eng1_native_code_target_01a1d0(PairActor *p)
 {
     reset_frame_state(p);
     p->d54 |= 0x2005UL;
+    p->w3e = (unsigned short)(COLLISION->w10 - 0x10);
     p->b23 = 5;
     p->w4a = 0xa0;
-    p->w3e = (unsigned short)(COLLISION->w10 - 0x10);
     p->w74 = (unsigned short)((g_engine_interface.context_004->tick_038 & 7) << 7);
 }
 
@@ -241,8 +248,7 @@ void eng1_native_code_target_001a220(void)
 void eng1_native_code_target_01a440(PairActor *p)
 {
     unsigned short angle;
-    unsigned int i;
-    WeaponBounds *bounds;
+    int i;
     p->d50 |= 0x20800UL;
     p->d54 |= 0x20700000UL;
     p->b23 = 4;
@@ -261,13 +267,11 @@ void eng1_native_code_target_01a440(PairActor *p)
     g_eng1_weapon_trail_71fd2 = 0;
     p->w74 = angle;
     g_eng1_weapon_angle_71fd0 = angle;
-    for (i = 0; i < 20; ++i)
-        g_eng1_weapon_angles_71fe0[i] = angle;
-    bounds = (WeaponBounds *)(void *)g_71ee0;
     for (i = 0; i < 20; ++i) {
-        bounds[i].lo[0] = 0; bounds[i].hi[0] = 0;
-        bounds[i].lo[1] = 0; bounds[i].hi[1] = 0;
-        bounds[i].lo[2] = 0; bounds[i].hi[2] = 0;
+        g_eng1_weapon_angles_71fe0[i] = angle;
+        ((WeaponBounds *)(void *)g_71ee0)[i].lo[0] = 0; ((WeaponBounds *)(void *)g_71ee0)[i].hi[0] = 0;
+        ((WeaponBounds *)(void *)g_71ee0)[i].lo[1] = 0; ((WeaponBounds *)(void *)g_71ee0)[i].hi[1] = 0;
+        ((WeaponBounds *)(void *)g_71ee0)[i].lo[2] = 0; ((WeaponBounds *)(void *)g_71ee0)[i].hi[2] = 0;
     }
     if (((unsigned char *)g_engine_interface.context_004)[0] != 9 &&
             g_camera_z_offset_70d18 > -0x50)
@@ -280,8 +284,10 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     WeaponEntry *entries, *read_entry, *write_entry;
     WeaponBounds *bounds = (WeaponBounds *)(void *)g_71ee0;
     PairActor *trail;
-    unsigned int sprite, i;
+    int sprite;
+    int i;
     unsigned long x, y, z, phase;
+    unsigned short old;
     long angle, increment, delta, rate, distance;
     eng1_interpret_word_stream(p);
     entries = (WeaponEntry *)p->d5c;
@@ -298,13 +304,13 @@ void eng1_native_code_target_01a5a0(PairActor *p)
             trail->w74 = g_eng1_weapon_angle_71fd0;
             reset_frame_state(trail);
             eng1_interpret_word_stream(trail);
+            sprite = trail->w34;
             write_entry = g_eng1_weapon_trails_55c18[g_eng1_weapon_trail_71fd2];
             trail->d5c = (unsigned long)write_entry;
             ++g_eng1_weapon_trail_71fd2;
-            sprite = trail->w34;
             trail->w36 = p->w36;
             g_eng1_weapon_trail_71fd2 &= 3;
-            read_entry = entries;
+            read_entry = ((WeaponEntry *)p->d5c);
             for (i = 0; i < p->w36; ++i) {
                 write_entry->angle = read_entry->angle;
                 write_entry->x = read_entry->x;
@@ -319,16 +325,16 @@ void eng1_native_code_target_01a5a0(PairActor *p)
     x = (unsigned long)p->x >> 16;
     y = (unsigned long)p->y >> 16;
     z = p->z >> 16;
-    phase = g_engine_interface.context_004->tick_038;
-    increment = ((g_sine_table_5a848[(phase & 0x3f) << 4] * 126L) >> 16) + 0xbc;
-    phase <<= 7;
+    phase = g_engine_interface.context_004->tick_038 << 7;
+    increment = ((g_sine_table_5a848[(g_engine_interface.context_004->tick_038 & 0x3f) << 4] * 126L) >> 16) + 0xbc;
     for (i = 0; i < p->w36; ++i) {
-        delta = (unsigned int)g_eng1_weapon_angle_71fd0 - (unsigned int)g_eng1_weapon_angles_71fe0[i];
+        old = g_eng1_weapon_angles_71fe0[i];
+        delta = g_eng1_weapon_angle_71fd0 - old;
         if (delta) {
             /* 553a8 is the WORD view beginning 96 bytes into the already named
              * damage region. Its historical boundary is unresolved. */
             rate = ((unsigned short *)(void *)g_damage_table_55348)[48 + i];
-            distance = delta < 0 ? -delta : delta;
+            distance = abs(delta);
             if (distance <= rate)
                 delta = 0;
             else if (delta < 0)
@@ -336,31 +342,34 @@ void eng1_native_code_target_01a5a0(PairActor *p)
             else
                 delta -= rate;
         }
-        g_eng1_weapon_angles_71fe0[i] = (unsigned short)(g_eng1_weapon_angles_71fe0[i] + delta);
+        g_eng1_weapon_angles_71fe0[i] = (unsigned short)(old + delta);
         entries[i].sprite = (unsigned short)sprite;
         if (++sprite > 20)
             sprite = 5;
-        entries[i].angle = ((g_sine_table_5a848[phase & 0x3ff] * 36L) >> 16) + delta / 2;
+        entries[i].angle = delta / 2 + ((g_sine_table_5a848[phase & 0x3ff] * 36L) >> 16);
         phase += increment;
-        bounds[i].lo[0] = (short)(x - 8); bounds[i].hi[0] = (short)(x + 8);
-        bounds[i].lo[1] = (short)(y - 8); bounds[i].hi[1] = (short)(y + 0x18);
-        bounds[i].lo[2] = (short)(z - 0x10); bounds[i].hi[2] = (short)(z + 0x10);
+        bounds[i].lo[0] = (short)(x - 8);
+        bounds[i].lo[1] = (short)(y - 8);
+        bounds[i].hi[0] = (short)(x + 8);
+        bounds[i].hi[1] = (short)(y + 0x18);
+        bounds[i].lo[2] = (short)(z - 0x10);
+        bounds[i].hi[2] = (short)(z + 0x10);
         angle = (long)((unsigned long)angle - (unsigned long)entries[i].angle);
         y -= (g_sine_table_5a848[(angle - 0x100) & 0x3ff] * 2L) >> 12;
         x += (g_sine_table_5a848[(angle - 0x200) & 0x3ff] * 2L) >> 12;
     }
     for (i = 0; i < ((PairActor *)g_eng1_setup_pointer_72020)->w36; ++i) {
         unsigned long hit = dispatch_local_2a170(
-            (unsigned long)((long)bounds[i].hi[0] + (NORMAL->b94 ? -0x20 : 0x10)) << 16,
-            (unsigned long)(long)bounds[i].hi[1] << 16,
-            (unsigned long)(long)bounds[i].hi[2] << 16, 0);
+            ((NORMAL->b94 ? -0x20 : 0x10) + bounds[i].hi[0]) << 16,
+            bounds[i].hi[1] << 16,
+            bounds[i].hi[2] << 16, 0);
         /* MOV AX preserves the query result's upper half before the mask. */
         hit = (hit & 0xffff0000UL) | g_configuration_dword_713bc[hit];
         if ((hit & 0x201) == 1) {
             ((PairActor *)g_eng1_setup_pointer_72020)->w36 = (unsigned short)(i + 1);
-            eng1_129e0((long)((unsigned long)((long)bounds[i].lo[0] + (NORMAL->b94 ? 0 : 0x10)) << 16),
-                (long)((unsigned long)(long)bounds[i].lo[1] << 16),
-                (long)((unsigned long)(long)bounds[i].lo[2] << 16), 0x2010, 5);
+            eng1_129e0(((NORMAL->b94 ? 0 : 0x10) + bounds[i].lo[0]) << 16,
+                bounds[i].lo[1] << 16,
+                bounds[i].lo[2] << 16, 0x2010, 5);
         }
     }
 }

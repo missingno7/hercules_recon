@@ -106,7 +106,7 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
     SDL_free(compressed);
 
     bank = &banks[index];
-    narrow = (header->flags & 0xff00) != 0;
+    narrow = header->eight_bit != 0;
     bank->pcm = decoded;
     bank->bytes = (unsigned int)(narrow ? bytes / 2 : bytes);
     bank->format = (SDL_AudioSpec){narrow ? SDL_AUDIO_U8 : SDL_AUDIO_S16LE, 1,
@@ -117,7 +117,7 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
             pcm[i] = (unsigned char)(127 - (decoded[i] >> 8));
     }
     g_host_sound_bank_counters_698ed8[index] = 0;
-    g_host_sound_loop_flags_698a18[index] = (unsigned char)header->flags;
+    g_host_sound_loop_flags_698a18[index] = header->loop_flag;
 }
 
 void initialize_headless_audio(void)

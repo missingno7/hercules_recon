@@ -58,94 +58,58 @@ extern void __cdecl resource_reclaim(int wait_for_compaction);
  * mask, and addition. The row/category expressions have no invented clamp. */
 int __cdecl dispatch_local_1f9e0(int row, int load_mode)
 {
-    u8 *record;
-    u8 *slot;
-    int category;
-    int slot_index;
-    u16 sector_offset;
-    s16 signed_byte_count;
-    unsigned long allocation_bytes;
-    ResourceCallbackContext *context;
-    int level;
-    const char *prefix;
-    const char *suffix;
+    int sector_offset;
+    int sector_count;
+    int byte_count;
 
     if (row >= (int)(signed char)g_group_flag_70ecf)
         return 0;
 
-    record = g_header_pointer_70d48 + row * 12;
-    sector_offset = *(u16 *)(record + 0);
-    signed_byte_count = *(s16 *)(record + 2);
-    allocation_bytes =
-        (((unsigned long)(long)signed_byte_count << 11) & 0xfffff800UL)
-        + 0x1000UL;
+    sector_offset = *(u16 *)(g_header_pointer_70d48 + row * 12);
+    sector_count = *(s16 *)(g_header_pointer_70d48 + row * 12 + 2);
 
-    category = (int)(signed char)g_active_category_70cfe;
-    slot_index = row + category * 8;
-    slot = g_allocated_row_slots_71e40[slot_index];
-    if (slot != 0)
-        title_0c330(slot);
+    if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] != 0)
+        title_0c330(g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8]);
 
     /* The allocator owns this pointer cell and writes its result through it. */
-    category = (int)(signed char)g_active_category_70cfe;
-    slot_index = row + category * 8;
-    title_0c450((void **)&g_allocated_row_slots_71e40[slot_index],
-                         allocation_bytes, 0x20UL);
+    byte_count = sector_count << 11;
+    title_0c450(
+        (void **)&g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+        (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
 
-    category = (int)(signed char)g_active_category_70cfe;
-    slot_index = row + category * 8;
-    slot = g_allocated_row_slots_71e40[slot_index];
-    if (slot == 0) {
+    if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] == 0) {
         resource_reclaim(0);
-
-        category = (int)(signed char)g_active_category_70cfe;
-        slot_index = row + category * 8;
         title_0c450(
-            (void **)&g_allocated_row_slots_71e40[slot_index],
-            allocation_bytes, 0x20UL);
-
-        category = (int)(signed char)g_active_category_70cfe;
-        slot_index = row + category * 8;
-        slot = g_allocated_row_slots_71e40[slot_index];
-        if (slot == 0)
+            (void **)&g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+            (byte_count & 0xfffff800UL) + 0x1000UL, 0x20UL);
+        if (g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8] == 0)
             return 0;
     }
 
     g_pending_resource_row_70c50 = (u8)row;
     if (load_mode == 0) {
-        context = g_engine_interface.context_004;
-        level = (int)(signed char)context->unknown_000[0];
-        prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
-        suffix = (const char *)(g_frame_setup_callback_58a60 + 8);
-
-        eng1_target_02c400(prefix, suffix);
+        eng1_target_02c400(
+            (const char *)eng1_descriptor_rows_5a690[
+                (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+            "MAP_PSX.BIN");
         eng1_target_02c4f0((unsigned long)sector_offset);
-        category = (int)(signed char)g_active_category_70cfe;
-        slot_index = row + category * 8;
-        slot = g_allocated_row_slots_71e40[slot_index];
-        /* Native 1faf4 reads the saved sector count at ESP+18 after
-         * 1fae7 PUSH, not the mode argument at the entry stack +18. */
-        eng1_target_02c480(slot, (int)signed_byte_count);
+        eng1_target_02c480(
+            g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+            sector_count);
         title_0c300();
         dispatch_local_1fb90();
         return 1;
     }
 
-    context = g_engine_interface.context_004;
-    context->load_complete = dispatch_local_1fb90;
-    context = g_engine_interface.context_004;
-    context->load_failed = dispatch_local_1fc60;
+    g_engine_interface.context_004->load_complete = dispatch_local_1fb90;
+    g_engine_interface.context_004->load_failed = dispatch_local_1fc60;
 
-    category = (int)(signed char)g_active_category_70cfe;
-    slot_index = row + category * 8;
-    slot = g_allocated_row_slots_71e40[slot_index];
-    context = g_engine_interface.context_004;
-    level = (int)(signed char)context->unknown_000[0];
-    prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
-    suffix = (const char *)(g_frame_setup_callback_58a60 + 8);
-    title_0c2a0(prefix, suffix, (int)sector_offset, slot,
-                           /* ESI was shifted left 11 at native 1fa39. */
-                           (unsigned long)(long)signed_byte_count << 11);
+    title_0c2a0(
+        (const char *)eng1_descriptor_rows_5a690[
+            (signed char)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+        "MAP_PSX.BIN", (int)sector_offset,
+        g_allocated_row_slots_71e40[row + g_active_category_70cfe * 8],
+        byte_count);
     return 1;
 }
 

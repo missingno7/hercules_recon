@@ -2,8 +2,8 @@
 #include <mmsystem.h>
 #include <stdio.h>
 
-extern DWORD g_exe_96e61c;
-extern DWORD g_exe_96e620;
+extern int g_exe_96e61c;
+extern int g_exe_96e620;
 extern DWORD g_exe_96e624;
 extern DWORD g_exe_96e62c;
 extern int g_exe_91c46c;
@@ -25,12 +25,8 @@ void __cdecl host_cd_play_9e60(DWORD start, DWORD end)
             g_exe_96e62c != 0)
             break;
         mciSendStringA("set cdaudio time format tmsf", 0, 0, 0);
-        from = MCI_MAKE_TMSF((BYTE)(g_exe_96e61c >> 16),
-                            (BYTE)(g_exe_96e61c >> 8),
-                            (BYTE)g_exe_96e61c, 0);
-        to = MCI_MAKE_TMSF((BYTE)(g_exe_96e61c >> 16),
-                          (BYTE)(g_exe_96e620 >> 8),
-                          (BYTE)g_exe_96e620, 0);
+        from = MCI_MAKE_TMSF(g_exe_96e61c >> 16, (g_exe_96e61c >> 8) & 0xff, g_exe_96e61c, 0);
+        to = MCI_MAKE_TMSF(g_exe_96e61c >> 16, (g_exe_96e620 >> 8) & 0xff, g_exe_96e620, 0);
         sprintf(command, "play cdaudio from %d to %d", from, to);
         g_exe_96e62c = mciSendStringA(command, 0, 0, 0) == 0;
         if (g_exe_96e62c == 0)

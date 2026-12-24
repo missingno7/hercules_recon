@@ -181,48 +181,43 @@ extern void __cdecl initialize_alternate_actor(void *actor);
 WorklistActorView *eng1_call_270c0(WorklistForestRecord *record,
                                    unsigned long group_index)
 {
-    unsigned short kind = record->kind;
-    WorklistActorView *actor =
-        (WorklistActorView *)allocate_normal_actor(kind);
-
-    long coordinate;
-    long inherited, render_flags;
-    unsigned long callback_kind, group_snapshot;
-    unsigned char direction_y_value;
+    unsigned short kind;
+    WorklistActorView *actor;
+    long coordinate, inherited, render_flags;
     unsigned char *owner;
+    int x_direction_flag;
 
+    kind = record->kind;
+    actor = (WorklistActorView *)allocate_normal_actor(kind);
     if (actor != 0) {
         initialize_normal_actor(actor);
         record->flags.word |= 0x8000U;
         actor->kind = kind;
         coordinate = record->x;
-        direction_y_value = actor->direction_y;
+        inherited = actor->direction_y & 0x20;
         render_flags = actor->render_flags;
-        inherited = direction_y_value;
         actor->x = coordinate;
         actor->saved_x = coordinate;
         coordinate = record->y;
-        group_snapshot = group_index;
         actor->y = coordinate;
         actor->saved_y = coordinate;
         coordinate = record->z;
-        inherited &= 0x20;
-        callback_kind = kind;
         actor->z = coordinate;
         actor->saved_z = coordinate;
         actor->state = record->state;
         actor->direction_x = (unsigned char)-(int)((record->flags.word >> 12) & 1);
-        inherited |= actor->direction_x & 0x10;
+        x_direction_flag = actor->direction_x & 0x10;
+        inherited |= x_direction_flag;
         actor->render_flags = render_flags | inherited;
         actor->category = g_configuration_dword_71388[record->kind].b0c;
         actor->asset_64 = g_configuration_dword_71388[record->kind].d00;
         actor->asset_110 = g_configuration_dword_71388[record->kind].d04;
         actor->asset_118 = g_configuration_dword_71388[record->kind].d08;
-        owner = g_kind_info[group_snapshot].owner;
-        actor->profile = (unsigned short)group_snapshot;
+        owner = g_kind_info[group_index].owner;
+        actor->profile = (unsigned short)group_index;
         actor->record_offset = (long)((unsigned long)record -
             (unsigned long)owner);
-        g_configuration_dword_71370[callback_kind * 3](actor);
+        g_configuration_dword_71370[kind * 3](actor);
     }
     return actor;
 }

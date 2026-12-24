@@ -597,7 +597,7 @@ extern signed char g_5e128[];
 extern int g_frame_setup_gate_72868;
 extern unsigned int *g_header_pointer_70d28;
 extern unsigned char *g_header_pointer_70d30;
-extern int g_6ffbc;
+extern int g_scene_cell_6ffbc;
 extern int *g_70c44;
 void eng1_31d30(TitleObj *o, int k);
 
@@ -1302,7 +1302,7 @@ int eng1_31540(TitleObj *o, unsigned char *q, unsigned long c)
                     prim->xy_018 = v3->xy;
                     goto emit;
                 }
-                if ((w & 4) && g_6ffbc == 0) {
+                if ((w & 4) && g_scene_cell_6ffbc == 0) {
                     goto next;
                 }
             }

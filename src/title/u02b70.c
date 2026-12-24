@@ -72,7 +72,8 @@ unsigned char title_046b0(unsigned short key, unsigned int f);
 void title_047d0(int a, int v, int b);
 void title_042d0(TitleObject *p);
 TitleTabEntry *title_047a0(TitleObject *c);
-static int g_29d94;
+/* Shared renderer counter; engine startup and sprite_cells_09da0 use it too. */
+int g_29d94;
 int g_2d32c;
 unsigned short g_2df60[0x20];
 void title_0c890(void *p, int n);

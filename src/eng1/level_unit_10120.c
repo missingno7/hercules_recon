@@ -59,7 +59,7 @@ typedef struct PanelContext {       /* view of g_engine_interface.context_004 */
     short value_022;
     short energy_024[6];
     unsigned char unknown_030[0x5c - 0x30];
-    unsigned short held_05c;
+    volatile unsigned short held_05c; /* volatile per owner ruling 2026-10-20 (context +0x5c, re-read at 0x121a9) */
     unsigned char unknown_05e[0x74 - 0x5e];
     unsigned short previous_key_074;
     unsigned short next_key_076;
@@ -526,23 +526,23 @@ void eng1_10a40(Actor *p)
 {
     FixedPosition *home;
 
-    p->direction_x = 0xff;
-    p->direction_y = 0xff;
-    p->direction_z = 0xff;
     p->counter_021 = 0x28;
     p->state = 4;
     p->motion_x_velocity = 0;
     p->motion_x_target = 0xf0000;
     p->motion_x_rate = 0x8000;
     p->motion_x_unknown = 0xf000;
+    p->direction_x = 0xff;
     p->motion_y_velocity = 0;
     p->motion_y_target = 0x80000;
     p->motion_y_rate = 0x6000;
     p->motion_y_unknown = 0xf000;
+    p->direction_y = 0xff;
     p->motion_z_velocity = 0;
     p->motion_z_target = 0xf0000;
     p->motion_z_rate = 0x8000;
     p->motion_z_unknown = 0xa000;
+    p->direction_z = 0xff;
     home = (FixedPosition *)(g_kind_info[p->profile].owner + p->record_offset);
     if (home != 0) {
         p->home_x = home->x;
@@ -613,23 +613,23 @@ void eng1_10cc0(Actor *p)
 {
     FixedPosition *home;
 
-    p->direction_x = 0xff;
-    p->direction_y = 0xff;
-    p->direction_z = 0xff;
     p->counter_021 = 0x28;
     p->state = 7;
     p->motion_x_velocity = 0;
     p->motion_x_target = 0xf0000;
     p->motion_x_rate = 0x8000;
     p->motion_x_unknown = 0xf000;
+    p->direction_x = 0xff;
     p->motion_y_velocity = 0;
     p->motion_y_target = 0x80000;
     p->motion_y_rate = 0x6000;
     p->motion_y_unknown = 0xf000;
+    p->direction_y = 0xff;
     p->motion_z_velocity = 0;
     p->motion_z_target = 0xf0000;
     p->motion_z_rate = 0x8000;
     p->motion_z_unknown = 0xa000;
+    p->direction_z = 0xff;
     home = (FixedPosition *)(g_kind_info[p->profile].owner + p->record_offset);
     if (home != 0) {
         p->home_x = ((random_limit(0x80) - 0x40) << 16) + home->x;

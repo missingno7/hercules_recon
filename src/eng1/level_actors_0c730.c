@@ -1516,7 +1516,8 @@ void eng1_0e8d0(void)
     g_engine_interface.context->sfx_banks[g_sfx_bank_slot_6ef2c] = (unsigned char)g_sfx_file_51698;
     header = (unsigned long *)g_sfx_buffer_6ef34;
     base = (unsigned char *)g_sfx_buffer_6ef34;
-    g_engine_interface.context->vab_bodies[g_sfx_bank_slot_6ef2c] = (unsigned long *)(base + header[0]);
+    g_engine_interface.context->vab_bodies[g_sfx_bank_slot_6ef2c] =
+        (unsigned long *)(base + ((unsigned long *)g_sfx_buffer_6ef34)[0]);
     body = base + header[1];
     size = (g_sfx_file_size_6ef20 / 0x800 + 2) * 0x800 - (body - base);
     eng1_2cbd0((short)g_sfx_bank_slot_6ef2c);
@@ -1539,10 +1540,10 @@ void eng1_0e8d0(void)
         eng1_2cb20((short)g_sfx_bank_slot_6ef2c, i, &program);
         if (program.attribute) {
             if (g_engine_interface.context->sfx_slots[program.attribute].bank != 0xff) {
-                dbg_printf("\n************************************************************\n");
+                dbg_printf("\n***********************************************************");
                 dbg_printf("\n\nTwo or more sound effects have been assigned the same ");
                 dbg_printf("\nattribute number:: FX_ID %d Attribute %d", i, program.attribute);
-                dbg_printf("\n\n************************************************************");
+                dbg_printf("\n\n***********************************************************");
             }
             g_engine_interface.context->sfx_slots[program.attribute].bank = (unsigned char)g_sfx_bank_slot_6ef2c;
             g_engine_interface.context->sfx_slots[program.attribute].program = (unsigned char)i;
@@ -1572,6 +1573,7 @@ void eng1_0eba0(void)
 int eng1_0ebd0(void)
 {
     int music = g_music_file_51690;
+    unsigned short bank = g_music_file_51690;
 
     if (g_engine_interface.context->unknown_09c == 1)
         return -1;
@@ -1580,7 +1582,7 @@ int eng1_0ebd0(void)
     g_music_slot_6ef24 = 0;
     g_music_file_size_6ef30 = g_level_files_516a0[music].size;
     dbg_printf("LoadMusicSeqData %d %d\n", music, g_music_slot_6ef24);
-    g_engine_interface.context->sfx_banks[g_music_slot_6ef24] = (unsigned short)music;
+    g_engine_interface.context->sfx_banks[g_music_slot_6ef24] = bank;
     g_music_file_size_6ef30 = title_0c350(g_level_files_516a0[music].directory, "MUSIC.MUS");
     g_engine_interface.context->music_buffers[g_music_slot_6ef24] = 0;
     if (!title_0c450((void **)&g_engine_interface.context->music_buffers[g_music_slot_6ef24],

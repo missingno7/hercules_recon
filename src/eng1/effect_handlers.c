@@ -1,6 +1,8 @@
 /* ENG1 effect handlers reached through the data tables at 0x58108..0x58750.
  * Uses the provisional shared Effect layout of src/shared/effect_state.c,
  * extended by the countdown at 0x108. Not a recovered original translation unit. */
+#include "../shared/vc5_compat.h"
+
 typedef struct Effect Effect;
 struct Effect {
     long x, y, z;
@@ -137,7 +139,7 @@ typedef struct Slot {
 } Slot;
 typedef struct Placement { long x,y,z,ax,ay,az,ox,oy,oz,bend,unused0,unused1,unused2,follow,unused3,unused4,min_x,max_x,ex,ey,ez; } Placement;
 typedef struct Flash { NStype *actor; long x,y,z,ax,ay,az,index,state,timer; } Flash;
-extern long g_6f3ec,g_scene_cell_6f44c,g_scene_cell_6efb8,g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f454,g_6f468,g_scene_cell_6f3e4,g_6f480,g_5602c,g_56030,g_6f3e8,g_6f440,eng1_sim_state_72110,g_56040,g_6f460,g_6f464,g_boss_threshold_72184,g_eng1_color_transition_timer_71ecc,g_6f3d8,g_6ffbc,g_6f3d4,g_6f380;
+extern long g_6f3ec,g_scene_cell_6f44c,g_scene_cell_6efb8,g_scene_cell_6f3f8,g_scene_cell_6f444,g_scene_cell_6f448,g_scene_cell_6f454,g_6f468,g_scene_cell_6f3e4,g_6f480,g_5602c,g_56030,g_6f3e8,g_6f440,eng1_sim_state_72110,g_56040,g_6f460,g_6f464,g_boss_threshold_72184,g_eng1_color_transition_timer_71ecc,g_6f3d8,g_scene_cell_6ffbc,g_6f3d4,g_6f380;
 extern unsigned long g_6f46c,g_6f470;
 extern long *g_scene_current_palette_6f3c8,*g_scene_palette_6f3cc;
 extern NStype *g_normal_actor_pool,*g_6f3f4,*g_6f474,*g_6f478,*g_frame_global_734f4,*g_6f47c;
@@ -151,7 +153,7 @@ extern short *g_57498[];
 extern Vec3s g_70840[];
 extern unsigned short g_72168,g_configuration_word_713b4,g_56400;
 extern short g_pipeline_word_71740[],g_pipeline_word_71720[],g_pipeline_word_71ca0[];
-extern long g_6f488,g_6f48c,g_6f484,g_70cd0,g_70cd4,g_70d18;
+extern long g_6f488,g_6f48c,g_6f484,g_70cd0,g_70cd4,g_camera_z_offset_70d18;
 extern short g_6f490,g_camera_adjust_y_70d04;
 extern unsigned long g_actor_worklist_71580[];
 extern void (**g_configuration_dword_71370)(NStype *),(**g_configuration_dword_7139c)(NStype *);
@@ -246,15 +248,15 @@ int eng1_native_code_target_001b760(void)
 }
 void eng1_native_code_target_01b7f0(NStype *p)
 {
- Slot *s=&g_6f188[p->Special1];NStype *q=s->actor;int done=0;
- if(eng1_interpret_animation_triples(p))switch(s->state){
+ int index=p->Special1;NStype *q=g_6f188[index].actor;
+ if(eng1_interpret_animation_triples(p))switch(g_6f188[index].state){
  case 1:p->StepRate=0;p->Aspeed=10;break;
- case 2:s->state=3;select_frame(p,1);play_sound(0x5984,p);break;
- case 3:s->state=0;s->timer=random_limit(30)+30;break;
+ case 2:g_6f188[index].state=3;select_frame(p,1);play_sound(0x5984,p);break;
+ case 3:g_6f188[index].state=0;g_6f188[index].timer=random_limit(30)+30;break;
  }
- switch(s->fall){
+ switch(g_6f188[index].fall){
  case 0:eng1_native_code_target_001b370(p,q);break;
- case 1:
+ case 1:{int done=0;
   p->Xpos+=p->XvelActing<<16;p->Ypos+=p->YvelActing<<16;p->Zpos+=p->ZvelActing<<16;
   if(p->YvelActing<32)++p->YvelActing;
   p->Angle.x+=16;p->Angle.y-=p->YvelActing>>1;p->Angle.z+=p->YvelActing>>1;
@@ -265,7 +267,7 @@ void eng1_native_code_target_01b7f0(NStype *p)
    if(p->NAStatus++>=2 || (p->pFlag&8) || !(p->pFlag&2))done=1;
   }
   if(p->Zpos<0x80000)done=1;
-  if(done){remove_actor(p);s->effect=0;}
+  if(done){remove_actor(p);g_6f188[index].effect=0;}}
   break;
  }
 }
@@ -304,44 +306,45 @@ void eng1_native_code_target_001bca0(NStype *p)
 }
 void eng1_native_code_target_001bce0(NStype *p)
 {
- int a=g_6f3f4->Frame-34,b=g_6f3f4->SubFrame-34,i;long rate=g_6f3f4->StepRate;
- long x=g_562d8[a][0]+((g_562d8[b][0]-g_562d8[a][0])*rate)/255;
- long y=g_562d8[a][1]+((g_562d8[b][1]-g_562d8[a][1])*rate)/255;
- long z=g_562d8[a][2]+((g_562d8[b][2]-g_562d8[a][2])*rate)/255;
- NStype **list=(NStype **)p->Aux3Ptr,*q,*prev=p;long yoff=0x40000,zoff=0x100000;
- p->XYZOffset.x=(short)x;p->XYZOffset.y=(short)y;p->Zmove-=81;p->XYZOffset.z=(short)z;
+ int a,b,i;long rate;
+ long x,y,z;
+ NStype **list,*q,*prev;long yoff,zoff;
+ a=g_6f3f4->Frame-34;b=g_6f3f4->SubFrame-34;rate=g_6f3f4->StepRate;
+ x=g_562d8[a][0]+((g_562d8[b][0]-g_562d8[a][0])*rate)/255;p->XYZOffset.x=(short)x;
+ y=g_562d8[a][1]+((g_562d8[b][1]-g_562d8[a][1])*rate)/255;p->XYZOffset.y=(short)y;
+ z=g_562d8[a][2]+((g_562d8[b][2]-g_562d8[a][2])*rate)/255;p->Zmove-=81;p->XYZOffset.z=(short)z;
  if(p->Zmove<0)p->Zmove+=11520;
- for(i=0;i<(long)list[0];i++){
-  yoff+=0x40000;zoff+=0x100000;q=list[i+1];q->XYZOffset.x=(short)z;x>>=1;y>>=1;
-  q->Xpos=p->Xpos+(rounded_sine_angle(((i*320+p->Zmove)/16)<<16)<<4)*(i+1);z>>=1;
+ list=(NStype **)p->Aux3Ptr;q=p;
+ for(i=0;i<(long)list[0];){
+  prev=q;q=list[++i];yoff=(i+1)*0x40000;zoff=(i+1)*0x100000;q->XYZOffset.x=(short)z;x>>=1;y>>=1;z>>=1;
+  a=(((i-1)*320+p->Zmove)/16)<<16;q->Xpos=p->Xpos+(rounded_sine_angle(a)<<4)*i;
   q->Ypos=p->Ypos+yoff;if(q->Ypos>0x3e00000)q->Ypos=0x3e00000;
   q->Zpos=p->Zpos+zoff;q->Angle.x=0x1e2;
   if(yoff>0x80000)prev->Angle.x=(prev->Angle.x+0x1e2)>>1;
-  if(yoff>0x280000){if(q->Angle.y>0x200)q->Angle.y-=0x400;q->Angle.y=(q->Angle.y>>2)*(10-(i+1));}
-  prev=q;
+  if(yoff>0x280000){if(q->Angle.y>0x200)q->Angle.y-=0x400;q->Angle.y=(q->Angle.y>>2)*(10-i);}
  }
  if(--p->Aindex<0){p->Aindex=0;p->NAStatus=1;p->Aspeed=random_limit(16)+8;}
  if(g_scene_cell_6f454>=2)remove_actor(p);
 }
 void eng1_native_code_target_001bf40(NStype *p)
 {
- int a=g_6f3f4->Frame-34,b=g_6f3f4->SubFrame-34,i;long rate=g_6f3f4->StepRate;
- long x=g_562d8[a][0]+((g_562d8[b][0]-g_562d8[a][0])*rate)/255;
- long y=g_562d8[a][1]+((g_562d8[b][1]-g_562d8[a][1])*rate)/255;
- long z=g_562d8[a][2]+((g_562d8[b][2]-g_562d8[a][2])*rate)/255;
- NStype **list=(NStype **)p->Aux3Ptr,*q,*prev=p;long yoff=0x40000,zoff=0x100000,w;
- p->XYZOffset.x=(short)x;p->XYZOffset.y=(short)y;p->Zmove-=81;p->XYZOffset.z=(short)z;
+ int a,b,i;long rate,x,y,z,yoff,zoff,w;
+ NStype **list,*q,*prev;
+ a=g_6f3f4->Frame-34;b=g_6f3f4->SubFrame-34;rate=g_6f3f4->StepRate;
+ x=g_562d8[a][0]+((g_562d8[b][0]-g_562d8[a][0])*rate)/255;p->XYZOffset.x=(short)x;
+ y=g_562d8[a][1]+((g_562d8[b][1]-g_562d8[a][1])*rate)/255;p->XYZOffset.y=(short)y;
+ z=g_562d8[a][2]+((g_562d8[b][2]-g_562d8[a][2])*rate)/255;p->Zmove-=81;p->XYZOffset.z=(short)z;
  if(p->Zmove<0)p->Zmove+=11520;p->Aindex-=150;
- for(i=0;i<(long)list[0];i++){
-  yoff+=0x40000;zoff+=0x100000;q=list[i+1];q->XYZOffset.x=(short)z;y>>=1;z>>=1;x>>=1;
-  w=rounded_sine_angle(((i*320+p->Zmove)/16)<<16)<<4;
-  a=rounded_sine_angle(((i*320+p->Aindex)/16)<<16)*p->Aspeed;if(a>0)a=0;
-  q->Xpos=p->Xpos+w*(i+1);
-  q->Ypos=p->Ypos+yoff+((a*(unsigned short)g_562b8[i+1])>>2);if(q->Ypos>0x3e00000)q->Ypos=0x3e00000;
+ list=(NStype **)p->Aux3Ptr;q=p;
+ for(i=0;i<(long)list[0];){
+  prev=q;q=list[++i];yoff=(i+1)*0x40000;zoff=(i+1)*0x100000;q->XYZOffset.x=(short)z;x>>=1;y>>=1;z>>=1;
+  w=rounded_sine_angle((((i-1)*320+p->Zmove)/16)<<16)<<4;
+  a=rounded_sine_angle((((i-1)*320+p->Aindex)/16)<<16)*p->Aspeed;if(a>0)a=0;
+  q->Xpos=p->Xpos+w*i;
+  q->Ypos=p->Ypos+yoff+((a*(unsigned short)g_562b8[i])>>2);if(q->Ypos>0x3e00000)q->Ypos=0x3e00000;
   q->Zpos=p->Zpos+zoff;q->Angle.x=0x200;
   if(yoff>0x80000)prev->Angle.x=(prev->Angle.x+0x200)>>1;
-  if(yoff>0x280000){if(q->Angle.y>0x200)q->Angle.y-=0x400;q->Angle.y=(q->Angle.y>>2)*(10-(i+1));}
-  prev=q;
+  if(yoff>0x280000){if(q->Angle.y>0x200)q->Angle.y-=0x400;q->Angle.y=(q->Angle.y>>2)*(10-i);}
  }
  if(p->Aindex< -5760){p->Aindex=random_limit(100);p->NAStatus=0;}
  if(g_scene_cell_6f454>=2)remove_actor(p);
@@ -415,15 +418,16 @@ void eng1_native_code_target_001c6c0(void)
 void eng1_native_code_target_001c720(NStype *p)
 {
  int index=p->Aux2Index,i,changed=0,lo,hi,t,limit,delta;
- Slot *s=&g_6f188[index];NStype **list=(NStype **)p->Aux3Ptr,*q=0,*effect;
- long ox=g_scene_cell_6f3f8,oy=g_scene_cell_6f444,oz=g_scene_cell_6f448,x=p->Xpos,y=p->Ypos,z=p->Zpos;
- long base=p->Angle.x,angle=base,a=-512,b=-512,radius=0;
+ NStype **list=(NStype **)p->Aux3Ptr,*q=0,*effect;
+ long ox,oy,oz,x,y,z,base,angle,a,b,radius;
  short *program;
- if(s->override){p->Xaim=s->aim;p->Yaim=s->aim;s->program=index+s->sequence*8;p->Zaim=0;p->Zmove=0;}
- program=g_57498[s->program];
+  if(g_6f188[index].override){p->Xaim=g_6f188[index].aim;p->Yaim=g_6f188[index].aim;g_6f188[index].program=index+g_6f188[index].sequence*8;p->Zaim=0;p->Zmove=0;}
+ ox=g_scene_cell_6f3f8;oy=g_scene_cell_6f444;oz=g_scene_cell_6f448;
+ program=g_57498[g_6f188[index].program];
  p->XYZOffset.x=(short)(ox+g_574d8[index].ox);p->XYZOffset.y=(short)(oy+g_574d8[index].oy);p->XYZOffset.z=(short)(oz+g_574d8[index].oz);
- for(i=1;i<=(long)list[0];i++){
-  q=list[i];ox>>=1;oy>>=1;oz>>=1;
+ x=p->Xpos;y=p->Ypos;z=p->Zpos;base=p->Angle.x;angle=base;a=-512;b=-512;radius=0;
+ for(i=0;i<(long)list[0];){
+  ox>>=1;oy>>=1;oz>>=1;q=list[++i];
   q->XYZOffset.x=(short)(ox+g_574d8[index].ox);q->XYZOffset.y=(short)(oy+g_574d8[index].oy);q->XYZOffset.z=(short)(oz+g_574d8[index].oz);
   x=p->Xpos;
   switch(p->NAStatus){
@@ -439,33 +443,33 @@ void eng1_native_code_target_001c720(NStype *p)
   case 2:radius=0;break;
   case 3:radius=g_578b8[index][i];x+=g_5a848[(p->Zmove+i*102)&1023]*i*6;break;
   case 4:
-   radius=g_578b8[index][i]+s->bend;x+=s->shift*i/10;
-   t=p->Aux3Index;
-   if(t<=16)x+=g_5a848[(p->Zmove+i*102)&1023]*(16-t)*i*6/16;
-   else if(t>=56)x+=g_5a848[(p->Zmove+i*102)&1023]*(t-56)*i*6/8;
+   radius=g_578b8[index][i]+g_6f188[index].bend;x+=g_6f188[index].shift*i/10;
+   if(p->Aux3Index<=16)x+=g_5a848[(p->Zmove+i*102)&1023]*(16-p->Aux3Index)*i*6/16;
+   else if(p->Aux3Index>=56)x+=g_5a848[(p->Zmove+i*102)&1023]*(p->Aux3Index-56)*i*6/8;
    break;
   }
-  y+=(g_5a848[angle&1023]*2)*radius;z-=(g_5a848[(angle+256)&1023]*2)*radius;
+  y+=(g_5a848[angle&1023]<<1)*radius;z-=(g_5a848[(angle+256)&1023]<<1)*radius;
   q->Xpos=x;q->Ypos=y;q->Zpos=z;
   a+=program[p->Xaim*11+i];b+=program[p->Yaim*11+i];
   angle=base-(((b-a)*p->Zaim)>>16)-a;q->Angle.x=(short)(angle+512);
  }
  if(changed){
-  if(s->extra){s->extra->Xpos=x+g_574d8[index].ex;s->extra->Ypos=y+g_574d8[index].ey;s->extra->Zpos=z-g_574d8[index].ez;}
+  if(g_6f188[index].extra){g_6f188[index].extra->Xpos=x+g_574d8[index].ex;g_6f188[index].extra->Ypos=y+g_574d8[index].ey;g_6f188[index].extra->Zpos=z-g_574d8[index].ez;}
   effect=spawn_kind(x,y,z,0x202f);if(effect)g_configuration_dword_7139c[0x178/4](effect);
  }
- s->tracking=0;effect=s->effect;
+ g_6f188[index].tracking=0;effect=g_6f188[index].effect;
  if(!effect || p->NAStatus==1 || p->NAStatus==2)return;
  effect->Xpos=q->Xpos;effect->Ypos=q->Ypos;effect->Zpos=q->Zpos;
  if(g_scene_cell_6efb8<=0){
   delta=wrap_delta_461a0(0x180,effect->Angle.x);if(delta>8)delta=8;if(delta< -8)delta=-8;effect->Angle.x-=delta;
-  if(delta<0x1c8 && !s->sound){s->sound=1;select_frame(effect,3);if(g_6f460){g_6f460=0;play_sound(0x19e,0);}}
+  if(delta<0x1c8 && !g_6f188[index].sound){g_6f188[index].sound=1;select_frame(effect,3);if(g_6f460){g_6f460=0;play_sound(0x19e,0);}}
   if(!random_limit(120))play_sound(0x184,0);
  }else effect->Angle.x=q->Angle.x+(short)g_574d8[index].follow;
  if(eng1_native_code_target_001cf10(p)){
-  delta=wrap_delta_461a0(eng1_native_code_target_001ce80(effect->Zpos,effect->Xpos,g_normal_actor_pool->Zpos,g_normal_actor_pool->Xpos)+512,effect->Angle.y);
+  delta=eng1_native_code_target_001ce80(effect->Zpos,effect->Xpos,g_normal_actor_pool->Zpos,g_normal_actor_pool->Xpos);
+  delta=wrap_delta_461a0(delta+512,effect->Angle.y);
   limit=12;if(p->NAStatus==4&&p->Aux3Index>=38)limit=0;
-  if(delta>limit)delta=limit;if(delta< -limit)delta=-limit;s->tracking=1;
+  if(delta>limit)delta=limit;if(delta< -limit)delta=-limit;g_6f188[index].tracking=1;
  }else{delta=wrap_delta_461a0((g_5a848[(p->Zmove*2+256)&1023]<<7)>>16,effect->Angle.y);if(delta>4)delta=4;if(delta< -4)delta=-4;}
  effect->Angle.y-=delta;
  effect->XYZOffset.x=q->XYZOffset.x;effect->XYZOffset.y=q->XYZOffset.y;effect->XYZOffset.z=q->XYZOffset.z;
@@ -507,16 +511,17 @@ void eng1_native_code_target_001d0b0(NStype *p)
 }
 void eng1_native_code_target_001d170(NStype *p)
 {
- int index=p->Aux2Index,i,clear;Slot *s;long target;
+ int index=p->Aux2Index,i,clear;long target;
  p->Zmove+=6;
  if(g_6f3e8 && g_6f188[index].delay--<=0 && !eng1_sim_state_72110 && g_56040 && eng1_native_code_target_001cf10(p) && !g_6f188[index].state && g_scene_cell_6efb8>0){
   target=g_normal_actor_pool->Xpos;
-  target=(long)((unsigned long)target+((random_limit(32)-16)<<16)+(g_574d8[index].ox<<7));
+  target+=(long)((random_limit(32)-16)<<16);
+  target+=g_574d8[index].ox<<7;
   if(target<0x4800000)target=0x4800000;if(target>0xcf00000)target=0xcf00000;
   clear=1;
-  for(i=0;i<7;i++){s=&g_6f188[i];if(s->actor&&s->actor->NAStatus==4){
-   if(((s->target_x+0x3e0000>=target-0x3e0000)&&(s->target_x-0x3e0000<=target-0x3e0000)) ||
-      ((s->target_x+0x3e0000>=target+0x3e0000)&&(s->target_x-0x3e0000<=target+0x3e0000))){clear=0;break;}
+  for(i=0;i<7;i++){if(g_6f188[i].actor&&g_6f188[i].actor->NAStatus==4){
+   if(((g_6f188[i].target_x+0x3e0000>=target-0x3e0000)&&(g_6f188[i].target_x-0x3e0000<=target-0x3e0000)) ||
+      ((g_6f188[i].target_x+0x3e0000>=target+0x3e0000)&&(g_6f188[i].target_x-0x3e0000<=target+0x3e0000))){clear=0;break;}
   }}
   if(clear){g_6f188[index].old_x=g_574d8[index].x;g_6f188[index].target_x=target;p->NAStatus=4;p->Aux3Index=0;eng1_native_code_target_001d070(p,8);g_6f188[index].state=1;}
  }
@@ -555,16 +560,16 @@ void eng1_native_code_target_001d6c0(NStype *p)
 }
 void eng1_native_code_target_001d780(NStype *p)
 {
- Flash *f;NStype *q;int i,index;
+ NStype *q;int i;
  if(p->Aux3Index>0){
   p->Zmove+=80;
   if(--p->Aux3Index==1){
    if(g_6f188[p->Aux2Index].effect){p->Aux3Index=2;return;}
-   if(!g_scene_cell_6f3e4){g_scene_cell_6f3e4=1;g_6f3d8=5;g_6ffbc=1;
-    for(f=g_57b18;f<g_57b18+3;f++){
-     if(g_scene_cell_6f44c==1){index=f->index;q=spawn_normal(g_574d8[index].x,g_574d8[index].y,g_574d8[index].z,0x30);f->actor=q;if(q)g_configuration_dword_71370[0x240/4](q);f->state=0;
-      f->actor->Xpos=f->x;f->actor->Ypos=f->y;f->actor->Zpos=f->z;f->actor->Angle.x=(short)f->ax;f->actor->Angle.y=(short)f->ay;f->actor->Angle.z=(short)f->az;f->actor->Scale=64;
-     }else f->actor=0;
+   if(!g_scene_cell_6f3e4){g_scene_cell_6f3e4=1;g_6f3d8=5;g_scene_cell_6ffbc=1;
+    for(i=0;i<3;i++){
+     if(g_scene_cell_6f44c==1){q=spawn_normal(g_574d8[g_57b18[i].index].x,g_574d8[g_57b18[i].index].y,g_574d8[g_57b18[i].index].z,0x30);g_57b18[i].actor=q;if(q)g_configuration_dword_71370[0x240/4](q);g_57b18[i].state=0;
+      g_57b18[i].actor->Xpos=g_57b18[i].x;g_57b18[i].actor->Ypos=g_57b18[i].y;g_57b18[i].actor->Zpos=g_57b18[i].z;g_57b18[i].actor->Angle.x=(short)g_57b18[i].ax;g_57b18[i].actor->Angle.y=(short)g_57b18[i].ay;g_57b18[i].actor->Angle.z=(short)g_57b18[i].az;g_57b18[i].actor->Scale=64;
+     }else g_57b18[i].actor=0;
     }
    }
   }
@@ -611,8 +616,8 @@ void eng1_native_code_target_001dbc0(NStype *p)
 }
 void eng1_native_code_target_001dc00(NStype *p)
 {
- g_70cd0=g_6f488;g_70cd4=g_6f48c;g_camera_adjust_y_70d04=g_6f490;g_70d18=g_6f484;
- g_pipeline_word_71740[++g_pipeline_word_71740[0]]=(short)g_70cd0;g_pipeline_word_71720[++g_pipeline_word_71720[0]]=(short)g_70cd4;g_pipeline_word_71ca0[++g_pipeline_word_71ca0[0]]=(short)g_70d18;
+ g_70cd0=g_6f488;g_70cd4=g_6f48c;g_camera_adjust_y_70d04=g_6f490;g_camera_z_offset_70d18=g_6f484;
+ g_pipeline_word_71740[++g_pipeline_word_71740[0]]=(short)g_70cd0;g_pipeline_word_71720[++g_pipeline_word_71720[0]]=(short)g_70cd4;g_pipeline_word_71ca0[++g_pipeline_word_71ca0[0]]=(short)g_camera_z_offset_70d18;
 }
 /* Appended to the existing effect_handlers.c candidate. Native PC code is
  * authoritative; these are ordinary typed bodies, with no storage guesses. */
@@ -648,7 +653,8 @@ void eng1_native_code_target_01dd00(NStype *p)
  * This interpreter is distinct from the existing triples interpreter. */
 int eng1_native_code_target_001dd50(NStype *p)
 {
-    int changed = 0, code, duration, value;
+    int code, duration, value, changed = 0;
+    long target;
     short *record;
     if (--p->Aspeed < 0) {
         do {
@@ -657,9 +663,9 @@ int eng1_native_code_target_001dd50(NStype *p)
             code = record[0];
             if (code < 0) {
                 switch (code) {
-                case -42:
-                    g_6f440 = record[1];
-                    p->Atable = ((void **)p->Aux1Ptr)[g_6f440];
+                case -4:
+                    advance_frame(p);
+                    if (p->Atable == (void *)-1) return 1;
                     p->Aindex = -1;
                     changed = 1;
                     break;
@@ -667,9 +673,9 @@ int eng1_native_code_target_001dd50(NStype *p)
                     p->Yaim = record[2];
                     p->Pindex = record[1];
                     break;
-                case -4:
-                    advance_frame(p);
-                    if (p->Atable == (void *)-1) return 1;
+                case -42:
+                    g_6f440 = record[1];
+                    p->Atable = ((void **)p->Aux1Ptr)[g_6f440];
                     p->Aindex = -1;
                     changed = 1;
                     break;
@@ -691,6 +697,7 @@ int eng1_native_code_target_001dd50(NStype *p)
             duration /= 3;
             if (duration < 1) duration = 1;
         }
+        target = p->Pindex;
         p->Aspeed = (short)duration;
         value = ((short *)p->Atable)[p->Aindex * 3 + 1];
         if (value < 0) {
@@ -701,7 +708,7 @@ int eng1_native_code_target_001dd50(NStype *p)
             p->Ptable = (long)((unsigned long)value << 8);
             if (duration < 1) duration = 1;
             p->Pspeed =
-                (long)(((unsigned long)p->Pindex - value) << 8) / duration;
+                (long)(((unsigned long)target - value) << 8) / duration;
         }
     } else if (p->Aspeed != 0) {
         p->Zaim = (long)((unsigned long)p->Zaim + p->Pspeed);
@@ -730,9 +737,8 @@ void eng1_native_code_target_01e020(NStype *p)
     p->Zpos = (long)((unsigned long)p->Zpos + ((unsigned long)p->Angle.z << 16));
     p->Angle.y += 2;
     if (--p->Aindex == 0) {
-        ++p->Frame;
         p->Aindex = 3;
-        if (p->Frame > 20) release_actor(p);
+        if (++p->Frame > 20) release_actor(p);
     }
 }
 
@@ -765,13 +771,27 @@ void eng1_native_code_target_001e140(NStype *p)
     if (g_scene_cell_6f180 > 0) {
         --g_scene_cell_6f180;
         if (!((unsigned char)g_scene_countdown_6f45c & 3)) {
+#if HERC_VC5
+            /* ENG1+0x1e225, 0x1e237: original depth draw before the X draw, both inside the
+             * argument list; the other arm sequences the same order. */
+            q = spawn_normal((long)((unsigned long)random_limit(4096) << 16), 0xc00000,
+                (long)((256UL - random_limit(128)) << 16), 0x2f);
+#else
             z = (long)((256UL - random_limit(128)) << 16);
             x = (long)((unsigned long)random_limit(4096) << 16);
             q = spawn_normal(x, 0xc00000, z, 0x2f);
+#endif
             if (q) g_configuration_dword_71370[0x234 / 4](q);
+#if HERC_VC5
+            /* ENG1+0x1e271, 0x1e283: original depth draw before the X draw, both inside the
+             * argument list; the other arm sequences the same order. */
+            q = spawn_kind((long)((unsigned long)random_limit(4096) << 16), 0xc00000,
+                (long)((256UL - random_limit(128)) << 16), 0x202d);
+#else
             z = (long)((256UL - random_limit(128)) << 16);
             x = (long)((unsigned long)random_limit(4096) << 16);
             q = spawn_kind(x, 0xc00000, z, 0x202d);
+#endif
             if (q) g_configuration_dword_7139c[0x168 / 4](q);
         }
         g_scene_cell_6f450 = 0x30000;
@@ -809,15 +829,21 @@ void eng1_native_code_target_01e3f0(NStype *p)
 {
     p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->YvelActing << 16));
     p->YvelActing += 2;
-    p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
     p->Angle.x = (short)((p->Angle.x + p->Xaim) & 0xfff);
+    p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
     p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
     if (p->Ypos >= 0x3d80000) {
         g_scene_cell_6f3d0 = 1;
         if (!random_limit(2)) switch (random_limit(9)) {
-        case 0: case 1: case 2: play_sound(0x188, 0); break;
-        case 3: case 4: case 5: play_sound(0x189, 0); break;
-        case 6: case 7: case 8: play_sound(0x18a, 0); break;
+        case 0: play_sound(0x188, 0); break;
+        case 1: play_sound(0x188, 0); break;
+        case 2: play_sound(0x188, 0); break;
+        case 3: play_sound(0x189, 0); break;
+        case 4: play_sound(0x189, 0); break;
+        case 5: play_sound(0x189, 0); break;
+        case 6: play_sound(0x18a, 0); break;
+        case 7: play_sound(0x18a, 0); break;
+        case 8: play_sound(0x18a, 0); break;
         }
         remove_actor(p);
     }
@@ -844,41 +870,43 @@ void eng1_native_code_target_01e500(NStype *p)
 
 void eng1_native_code_target_01e600(NStype *p)
 {
-    NStype *q, *player;
+    NStype *q;
     unsigned int i;
     int hit, code, kind;
     p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->YvelActing << 16));
     ++p->YvelActing;
     p->Angle.x = (short)((p->Angle.x + p->Xaim) & 0xfff);
-    p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
     p->Angle.y = (short)((p->Angle.y + p->Yaim) & 0xfff);
+    p->Angle.z = (short)((p->Angle.z + p->Zaim) & 0xfff);
     hit = eng1_native_code_target_002a710((unsigned char *)g_collision_context + 0x88, p);
     if (p->Ypos < 0x3d80000 && !hit) return;
     if (!hit) p->Ypos = 0x3d80000;
     else eng1_native_code_target_00266a0(p, 0, 0);
     /* Native draws once before the first iteration, then again at every
      * loop test. Its draw count must not be cached as a conventional bound. */
-    random_limit(4);
-    i = 0;
-    do {
+    for (i = 0; i <= random_limit(4); ++i) {
         q = spawn_kind(p->Xpos, p->Ypos, p->Zpos, 0x202d);
         if (q) g_configuration_dword_7139c[0x168 / 4](q);
-        ++i;
-    } while (i <= random_limit(4));
+    }
     q = spawn_kind(p->Xpos, p->Ypos + 0x100000, p->Zpos, 0x2032);
     if (q) g_configuration_dword_7139c[0x190 / 4](q);
     g_scene_cell_6f3d0 = 1;
     switch (random_limit(9)) {
-    case 0: case 1: case 2: play_sound(0x188, 0); break;
-    case 3: case 4: case 5: play_sound(0x189, 0); break;
-    case 6: case 7: case 8: play_sound(0x18a, 0); break;
+    case 0: play_sound(0x188, 0); break;
+    case 1: play_sound(0x188, 0); break;
+    case 2: play_sound(0x188, 0); break;
+    case 3: play_sound(0x189, 0); break;
+    case 4: play_sound(0x189, 0); break;
+    case 5: play_sound(0x189, 0); break;
+    case 6: play_sound(0x18a, 0); break;
+    case 7: play_sound(0x18a, 0); break;
+    case 8: play_sound(0x18a, 0); break;
     }
     if (!hit && (code = eng1_native_code_target_001b760()) != 0) {
-        player = g_normal_actor_pool;
         kind = 0x280;
-        if (player->Xpos <= 0x4e00000) kind = 0x220;
-        if (player->Xpos >= 0xca00000) kind = 0x240;
-        eng1_131c0(p->Xpos, p->Ypos, player->Zpos, kind | code);
+        if (g_normal_actor_pool->Xpos <= 0x4e00000) kind = 0x220;
+        if (g_normal_actor_pool->Xpos >= 0xca00000) kind = 0x240;
+        eng1_131c0(p->Xpos, p->Ypos, g_normal_actor_pool->Zpos, kind | code);
     }
     remove_actor(p);
 }
@@ -895,7 +923,7 @@ void eng1_native_code_target_01e870(NStype *p)
 void eng1_native_code_target_01e8b0(NStype *p)
 {
     p->Ypos = (long)((unsigned long)p->Ypos - ((unsigned long)p->Aspeed << 15));
-    if (((unsigned char)g_scene_countdown_6f45c & 1) == 1) {
+    if ((g_scene_countdown_6f45c & 1) == 1) {
         if (++p->Frame >= 0x3e) release_actor(p);
     }
 }
@@ -925,21 +953,19 @@ void eng1_native_code_target_01e950(NStype *p)
 void eng1_native_code_target_01e9d0(NStype *p)
 {
     p->Xpos = (long)((unsigned long)p->Xpos + ((unsigned long)p->Angle.x << 16));
-    p->Scale -= 4;
     p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)p->Angle.y << 16));
     p->Zpos = (long)((unsigned long)p->Zpos + ((unsigned long)p->Angle.z << 16));
     ++p->Angle.y;
+    p->Scale -= 4;
     if (p->Scale <= 5 || p->Ypos >= 0x3d80000) release_actor(p);
 }
 
 void eng1_native_code_target_01ea90(NStype *p)
 {
     NStype *q;
-    unsigned short velocity;
     if (!p->ScaleY) {
-        velocity = p->NAStatus;
+        p->Ypos += p->NAStatus << 16;
         p->NAStatus += 2;
-        p->Ypos = (long)((unsigned long)p->Ypos + ((unsigned long)velocity << 16));
         if ((p->Ypos >> 16) >= p->Aspeed) {
             p->Ypos = (long)((unsigned long)p->Aspeed << 16);
             g_scene_cell_6f3d0 = 1;

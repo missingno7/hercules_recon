@@ -14,7 +14,7 @@ unsigned long g_eng1_setup_dword_72180;
 unsigned short g_eng1_setup_word_72158, g_eng1_setup_word_7216a;
 unsigned char g_eng1_setup_byte_7215c;
 unsigned char *g_eng1_setup_pointer_72164;
-unsigned short g_eng1_setup_word_6ef74, g_eng1_setup_word_6ef78;
+/* 6ef74/6ef78 are defined by mode_handlers_16840.cpp; one shared pair. */
 unsigned short g_eng1_setup_word_6ef7c, g_eng1_setup_word_6ef80;
 unsigned short g_eng1_setup_word_6ef84;
 unsigned short g_eng1_setup_word_6ef8c, g_eng1_setup_word_6ef90;

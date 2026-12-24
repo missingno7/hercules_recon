@@ -1,5 +1,5 @@
 #include "asset_archive.h"
-#include "archive_positions_view.h"
+#include "../src/pc/archive_arrays.h"
 
 #include <SDL3/SDL.h>
 #include <stdio.h>
@@ -97,7 +97,7 @@ static int find_member(const char *path)
     normalized = archive_normalize_name(path);
     key = (Uint32)name_hash(normalized);
     for (i = 0; i < g_archive_directory_count; ++i) {
-        if (g_archive_directory[i].key == key)
+        if (g_archive_array_state_5177d0.fields.directory[i].key == key)
             return (int)i;
     }
     SDL_SetError("Archive member missing: %s", normalized);
@@ -118,7 +118,7 @@ bool asset_archive_read(const char *prefix, const char *suffix, void *destinatio
     index = find_member(path);
     if (index < 0)
         return false;
-    row = &g_archive_directory[index];
+    row = &g_archive_array_state_5177d0.fields.directory[index];
     bytes = requested < row->length ? requested : row->length;
     /* This direct asset read shares the canonical stream. Force its next
      * archive_read call to seek even if it reuses the same logical handle. */

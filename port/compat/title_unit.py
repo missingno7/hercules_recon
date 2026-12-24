@@ -26,7 +26,7 @@ DISPLAY_CALLS = (
      b"title_0c370(0x140, 0x100, -4, -4, 0x100);", b"",
      b"hercules_title_display_environment(0x140, 0x100, 0x04, 0x140, 0x100);"),
     (b"", b"title_0c370(0x140, 0x100, -4, -4, 0x100);",
-     b"\n        title_0cc80(title_0c320);\n        handle = 0;",
+     b"\n        title_0cc80(title_0c320);\n        GS->unknown_128 = 0x14;\n        {\n            void *handle = 0;",
      b"hercules_title_display_environment(0x140, 0x100, 0xac, 0x140, 0x100);"),
 )
 

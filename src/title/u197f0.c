@@ -529,16 +529,18 @@ void title_1a180(void)
 void set_decimal_digits(struct DigitSprite *thousands, struct DigitSprite *hundreds,
                         struct DigitSprite *tens, struct DigitSprite *units, int value)
 {
-    int r1, r2, r3, digit;
-    digit = value / 1000;
-    thousands->frame = digit;
-    r1 = value - digit * 1000;
-    digit = r1 / 100;
-    r2 = r1 - digit * 100;
-    hundreds->frame = digit;
-    digit = r2 / 10;
-    tens->frame = digit;
-    r3 = r2 - digit * 10;
+    int r1, r2, r3, d1, d2, d3;
+
+    /* The quotients are taken from the remainder expression, not only from the named remainder. */
+    d1 = value / 1000;
+    r1 = value - d1 * 1000;
+    thousands->frame = d1;
+    d2 = (value - d1 * 1000) / 100;
+    r2 = r1 - d2 * 100;
+    hundreds->frame = d2;
+    d3 = r2 / 10;
+    tens->frame = d3;
+    r3 = r2 - d3 * 10;
     units->frame = r3;
     thousands->frame += 90;
     hundreds->frame += 90;

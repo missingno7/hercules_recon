@@ -62,6 +62,8 @@ FIXTURE_RUNS = (
     ("title.1b150", "title_1b150.json"),
     ("title.1beb0", "title_1beb0.json"),
     ("eng3.133b0", "eng3_133b0.json"),
+    ("eng1.native_code_target_001e140", "eng1_1e140.json"),
+    ("eng3.eng3_0eeb0", "eng3_0eeb0.json"),
 )
 
 # Evidence strings and fixture names are mirrored in docs/compiler_exceptions.md
@@ -86,6 +88,9 @@ SITE_COVERAGE = (
     ("src/title/u197f0.c", "title_1beb0 state 3", "TITLE.DLL+0x1c051, +0x1c05e, +0x1c080", "title_1beb0.json"),
     ("src/title/u197f0.c", "title_1beb0 state 4", "TITLE.DLL+0x1c1ad, +0x1c1ba, +0x1c1dc", "title_1beb0.json"),
     ("src/eng3/handlers_121c0.c", "eng3.133b0", "ENG3.DLL 0x1360c, 0x1361b, 0x13633", "eng3_133b0.json"),
+    ("src/eng1/effect_handlers.c", "eng1_001e140 spawn 1", "ENG1.DLL 0x1e225, 0x1e237, 0x1e253", "eng1_1e140.json"),
+    ("src/eng1/effect_handlers.c", "eng1_001e140 spawn 2", "ENG1.DLL 0x1e271, 0x1e283, 0x1e2a2", "eng1_1e140.json"),
+    ("src/eng3/handlers_0e020.cpp", "eng3_0eeb0", "ENG3.DLL 0xf16e, 0xf17d, 0xf195", "eng3_0eeb0.json"),
 )
 
 

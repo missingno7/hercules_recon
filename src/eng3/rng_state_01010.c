@@ -11,9 +11,11 @@ static unsigned int eng3_rng_state_33074 = 0x1c8U;
 
 unsigned int __cdecl eng3_01010(unsigned int limit)
 {
+    unsigned int previous = eng3_rng_state_33074;
+
     eng3_rng_state_33074 += eng3_rng_state_33070;
     eng3_rng_state_33070 += eng3_rng_state_33074;
-    if ((eng3_rng_state_33074 & 0x80000000U) != 0)
+    if (((unsigned short)previous ^ eng3_rng_state_33074) & 0x80000000U)
         eng3_rng_state_33070++;
 
     /* Native DIV has no zero guard. Callers require a nonzero limit. */

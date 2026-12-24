@@ -150,10 +150,10 @@ def main():
  for s in ss:
   a=execute(True,b,p,s);c=execute(False,b,p,s);assert a==c,(s,a,c);cases.append(dict(scenario=s,equal=True,native=a,source=c))
  text=args.source.resolve().read_text();wrong={
-  'cached_owner_word':(text.replace('new_header[1].owner_slot = old_header[1].owner_slot;','new_header[1].owner_slot = owner_slot;'),'base_10_1c_1_1'),
-  'returns_new_payload':(text.replace('    return old_payload;\n}', '    return new_payload;\n}'),'base_10_0_1_1'),
-  'loses_pinned_flag':(text.replace('retained_flags = old_descriptor & POOL_PINNED;','retained_flags = 0;'),'base_10_0_1_1'),
-  'copy_omits_final_word':(text.replace('memmove(&new_header[1], &old_header[1], (new_words << 2) - 4);','memmove(&new_header[1], &old_header[1], (new_words << 2) - 8);'),'base_10_1c_1_0'),
+  'cached_owner_word':(text.replace('cursor->owner_slot = block[-1].owner_slot;','cursor->owner_slot = owner_slot;'),'base_10_1c_1_1'),
+  'returns_new_payload':(text.replace('            return payload;','            return new_payload;'),'base_10_0_1_1'),
+  'loses_pinned_flag':(text.replace('(descriptor & POOL_PINNED) | new_words','new_words'),'base_10_0_1_1'),
+  'copy_omits_final_word':(text.replace('memmove(cursor, &block[-1], (new_words << 2) - 4);','memmove(cursor, &block[-1], (new_words << 2) - 8);'),'base_10_1c_1_0'),
   'omits_coalescence':(text.replace('    coalesce_pool(pool_id);','    /* deliberately wrong: no coalescence */'),'neighbors_1_5_7_1')};negatives=[]
  for name,(code,case)in wrong.items():
   assert code!=text,name

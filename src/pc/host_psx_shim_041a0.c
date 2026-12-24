@@ -1,6 +1,7 @@
 /* HERCULES.EXE PSX-shim continuation 0x41a0..0x42e0 (lane h4 candidate):
  * pad read, display-buffer put, bounded random and its generator.
  * Names and TU unproved; continues the h1 shim view (calibration/host_psx_shim_01bd0.c). */
+#include <windows.h>
 #include "../shared/engine_interface.h"
 
 extern EngineInterface g_host_engine_interface;
@@ -25,6 +26,15 @@ typedef struct HostDisplayBuffer {
 #define CTX_BYTES ((unsigned char *)g_host_engine_interface.context_004)
 #define CTX_WORD(off) (*(unsigned short *)(CTX_BYTES + (off)))
 
+/* Pad words of the context. Both are read again at every use, as in TITLE
+ * (ScreenContext), ENG1 and ENG3; volatile per the owner ruling for +0x5c/+0x5e. */
+typedef struct HostPadWords {
+    unsigned char unknown_000[0x5c];
+    volatile unsigned short held_05c;
+    volatile unsigned short pressed_05e;
+} HostPadWords;
+#define PAD ((HostPadWords *)g_host_engine_interface.context_004)
+
 unsigned long __cdecl host_04280(void);
 
 void __cdecl host_041a0(void)
@@ -40,9 +50,9 @@ void __cdecl host_041a0(void)
         CTX->unknown_060 |= 2;
     if (CTX->unknown_060 != 0)
         pad = 0;
-    previous = CTX->unknown_05c;
-    CTX->unknown_05c = (unsigned short)pad;
-    CTX->unknown_05e = (unsigned short)((previous ^ CTX->unknown_05c) & CTX->unknown_05c);
+    previous = PAD->held_05c;
+    PAD->held_05c = (unsigned short)pad;
+    PAD->pressed_05e = (previous ^ PAD->held_05c) & PAD->held_05c;
     CTX_WORD(0x64) = 0;
     CTX->unknown_062 = 0;
     CTX_WORD(0x66) = 0;

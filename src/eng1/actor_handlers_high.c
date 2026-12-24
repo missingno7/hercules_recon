@@ -1810,13 +1810,12 @@ void eng1_native_code_target_0445a0(Actor *p)
 void eng1_446d0(void *data)
 {
     unsigned char *source = (unsigned char *)data;
-    unsigned short *destination = (unsigned short *)g_eng1_palette_70248;
     int count;
     for (count = 0; count < 32; ++count) {
         unsigned long red = *source++ >> 3;
         unsigned long green = *source++ >> 3;
         unsigned long blue = *source++ >> 3;
-        *destination++ = (unsigned short)(((blue * 32) + green) * 32 + red);
+        ((unsigned short *)g_eng1_palette_70248)[count] = (unsigned short)(((blue * 32) + green) * 32 + red);
     }
 }
 
@@ -1832,9 +1831,9 @@ void eng1_native_code_target_0461f0(Actor *p)
 {
     unsigned long remove = g_eng1_setup_dword_72014;
     if (--p->frame_tick <= 0) {
+        p->frame_tick = 2;
         if (++p->sprite >= 0x1d0)
             remove = 1;
-        p->frame_tick = 2;
     }
     if (remove)
         release_actor(p);
@@ -1853,11 +1852,9 @@ void eng1_native_code_target_046230(Actor *p)
     p->x = (random_limit(0x4c0) + 64) << 16;
     p->y = (random_limit(0x2b0) + 208) << 16;
     if (!random_limit(2)) {
-        long offset = (random_limit(256) + 24) << 16;
-        p->z = offset + g_normal_actor_pool->z;
+        p->z = ((random_limit(256) + 24) << 16) + g_normal_actor_pool->z;
     } else {
-        long offset = random_limit(128) << 16;
-        p->z = g_normal_actor_pool->z - offset - 0x180000;
+        p->z = g_normal_actor_pool->z - (random_limit(128) << 16) - 0x180000;
     }
     p->timer = random_limit(2);
     p->category = (unsigned char)(random_limit(8) + 2);
@@ -1866,7 +1863,8 @@ void eng1_native_code_target_046230(Actor *p)
 
 void eng1_native_code_target_046320(Actor *p)
 {
-    unsigned int previous, choice;
+    int previous;
+    unsigned int choice;
     unsigned long allowed;
     switch ((unsigned short)p->state) {
     case 0:
@@ -1908,12 +1906,16 @@ void eng1_native_code_target_046320(Actor *p)
             p->sprite = (unsigned short)g_eng1_animation_rows_69388[previous].first;
         }
     }
-    if (previous == 1) {
-        if (p->timer & 1) p->x -= (long)p->category << 16;
-        else p->x += (long)p->category << 16;
-    } else if (previous > 3 && previous <= 5) {
+    switch (previous) {
+    case 4:
+    case 5:
         if (p->timer & 2) p->y += (long)p->category << 16;
         else p->y -= (long)p->category << 16;
+        break;
+    case 1:
+        if (p->timer & 1) p->x -= (long)p->category << 16;
+        else p->x += (long)p->category << 16;
+        break;
     }
     if (p->timer & 2) {
         p->unknown_74 = 0x200;
@@ -2033,12 +2035,8 @@ void eng1_native_code_target_040a30(Actor *p)
 
 void eng1_native_code_target_040b00(Actor *p)
 {
-    unsigned long render = p->render_flags;
-    unsigned long flags = p->flags;
-    render |= 0x20000600;
-    flags |= 0x800;
-    p->render_flags = render;
-    p->flags = flags;
+    p->flags |= 0x800;
+    p->render_flags |= 0x20000600;
     p->sprite = 1;
     p->mode = 4;
     p->unknown_22 = 1;
@@ -2078,19 +2076,10 @@ void eng1_native_code_target_040ba0(Actor *p)
 void eng1_native_code_target_040c10(Actor *p)
 {
     int count;
-    long x, y, z;
-    unsigned long value;
     if (p->state && (damped_contact_motion(p) & 1)) {
-        count = random_limit(6) + 4;
-        while (count > 0) {
-            z = p->z;
-            value = dispatch_engine_2c470() & 0x1f00UL;
-            y = p->y - (value << 8);
-            value = (dispatch_engine_2c470() & 0x1f00UL) + 0x1000UL;
-            x = p->x + (value << 8);
-            spawn_at_group_300c0(x, y, z, 0x4026, 0);
-            --count;
-        }
+        for (count = random_limit(6) + 4; count > 0; --count)
+            spawn_at_group_300c0(p->x + (((dispatch_engine_2c470() & 0x1f00UL) + 0x1000UL) << 8),
+                p->y - ((dispatch_engine_2c470() & 0x1f00UL) << 8), p->z, 0x4026, 0);
         p->sprite = 0;
         p->state = 0;
     }
@@ -2135,11 +2124,29 @@ void eng1_native_code_target_040de0(Actor *p)
         remove_actor_variant(p);
 }
 
+/* The original expands this twice: after the helper call and after the contact. */
+static __inline void stagger_40e50(Actor *p)
+{
+    *(unsigned short *)&p->state &= 0xfffc;
+    switch (p->anim_id) {
+    case 2:
+        select_frame(p, 7);
+        p->state |= 3;
+        break;
+    case 1:
+        select_frame(p, 7);
+    default:
+        p->state |= 3;
+        break;
+    case 0:
+        select_frame(p, 4);
+        p->state |= 2;
+        break;
+    }
+}
 void eng1_native_code_target_040e50(Actor *p)
 {
-    int hit, damage;
-    unsigned char kind;
-    long x, y, z;
+    int hit;
     if ((unsigned short)p->state < 8) {
         if ((p->state & 4) && eng1_native_code_target_002a710((char *)g_collision_context + 0x88, p)) {
             select_frame(p, 13);
@@ -2147,37 +2154,21 @@ void eng1_native_code_target_040e50(Actor *p)
                 LinkedSoundFx_6da0(0x406f, p);
             else
                 LinkedSoundFx_6da0(0x403e, p);
-            kind = g_eng1_spawn_kinds_66e88[eng1_native_code_target_0041fd0(p->x)];
-            z = p->z; y = p->y; x = p->x;
-            eng1_131c0(x, y, z, kind);
-            x = p->x; y = p->y + 0x200000; z = p->z;
-            spawn_at_group_300c0(x, y, z, 0x2027, 0);
+            eng1_131c0(p->x, p->y, p->z, g_eng1_spawn_kinds_66e88[eng1_native_code_target_0041fd0(p->x)]);
+            spawn_at_group_300c0(p->x, p->y + 0x200000, p->z, 0x2027, 0);
             g_eng1_actor_control_state_70ed8.words[0x32 / 2] = 1;
         }
         if ((unsigned short)p->state <= 7) {
             hit = eng1_26de0(p);
             if (hit) {
-                damage = 1;
                 if (hit == 128) {
-                    damage = eng1_19b40(~g_native_word_72168 & 0x5f);
-                    if (damage) eng1_1ab50();
+                    if (eng1_19b40(~g_native_word_72168 & 0x5f)) {
+                        eng1_1ab50();
+                        stagger_40e50(p);
+                    }
                 } else {
                     eng1_30290(hit, 0);
-                }
-                if (damage) {
-                    p->state &= (short)~3;
-                    switch (p->anim_id) {
-                    case 0:
-                        select_frame(p, 4);
-                        *(unsigned char *)&p->state |= 2;
-                        break;
-                    case 1:
-                    case 2:
-                        select_frame(p, 7);
-                    default:
-                        *(unsigned char *)&p->state |= 3;
-                        break;
-                    }
+                    stagger_40e50(p);
                 }
                 p->invuln = 40;
             }
@@ -2186,3 +2177,4 @@ void eng1_native_code_target_040e50(Actor *p)
     eng1_interpret_signed_pairs(p);
     p->render_flags = (p->render_flags & ~0x10UL) | (p->unknown_94 & 0x10);
 }
+

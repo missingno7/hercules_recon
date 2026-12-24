@@ -23,61 +23,34 @@ extern int __cdecl bounds_overlap(
 
 unsigned long __cdecl eng1_1a9e0(Query2a170Bounds *query_bounds)
 {
-    unsigned char *owner;
-    unsigned short count;
-    short *query_words;
-    short query_min_x;
-    short query_min_y;
-    short query_min_z;
-    short query_max_x;
-    short query_max_y;
-    short query_max_z;
-    unsigned long index;
+    int count;
+    int index;
+    int separated;
 
-    owner = g_eng1_setup_pointer_72020;
-    if (*(unsigned short *)(void *)(owner + 0x2e) == 0)
+    if (*(unsigned short *)(void *)(g_eng1_setup_pointer_72020 + 0x2e) == 0)
         return 0;
 
-    count = *(unsigned short *)(void *)(owner + 0x36);
-    if (count == 0)
-        return 0;
+    count = *(unsigned short *)(void *)(g_eng1_setup_pointer_72020 + 0x36);
+    for (index = 0; index < count; ++index) {
+        /* The six words are loop invariants: native loads them once. */
+        Query2a170Bounds record = ((Query2a170Bounds *)(void *)g_71ee0)[index];
+        short query_min_x = query_bounds->mn[0];
+        short query_min_y = query_bounds->mn[1];
+        short query_max_z = query_bounds->mx[2];
+        short query_max_y = query_bounds->mx[1];
+        short query_min_z = query_bounds->mn[2];
+        short query_max_x = query_bounds->mx[0];
 
-    /* Native copies the complete six-WORD query before its first table read. */
-    query_words = (short *)(void *)query_bounds;
-    query_max_z = query_words[5];
-    query_min_z = query_words[2];
-    query_min_y = query_words[1];
-    query_max_y = query_words[4];
-    query_max_x = query_words[3];
-    query_min_x = query_words[0];
-
-    for (index = 0; index < (unsigned long)count; ++index) {
-        short *record = (short *)(void *)(
-            g_71ee0 + index * 12UL);
-        short min_x = record[0];
-        short min_y = record[1];
-        short min_z = record[2];
-        short max_x = record[3];
-        short max_y = record[4];
-        short max_z = record[5];
-        int separated;
-
-        separated = (max_y < query_min_y);
-        separated |= (query_max_z < min_z);
-        separated |= (query_max_y < min_y);
-        separated |= (max_x < query_min_x);
-        separated |= (query_max_x < min_x);
-        separated |= (max_z < query_min_z);
-        if (separated == 0) {
-            unsigned char *current_owner;
-            unsigned short selected;
-
-            selected = (unsigned short)(index + 1UL);
-            /* Native reloads this cell at the write site; retain the source
-             * reload without asserting cross-thread volatile semantics. */
-            current_owner = g_eng1_setup_pointer_72020;
-            *(unsigned short *)(void *)(current_owner + 0x36) = selected;
-            return (unsigned long)selected;
+        separated = record.mx[0] < query_min_x;
+        separated |= (query_max_x < record.mn[0]);
+        separated |= (query_max_y < record.mn[1]);
+        separated |= (record.mx[1] < query_min_y);
+        separated |= (query_max_z < record.mn[2]);
+        separated |= (record.mx[2] < query_min_z);
+        if (!separated) {
+            *(unsigned short *)(void *)(g_eng1_setup_pointer_72020 + 0x36) =
+                (unsigned short)(index + 1);
+            return index + 1;
         }
     }
 
@@ -90,16 +63,12 @@ unsigned long __cdecl eng1_1ab00(Query2a170Bounds *query_bounds)
     Query2a170Bounds context_bounds;
 
     context_actor = g_eng1_setup_pointer_72018;
-    if (*(unsigned short *)(void *)(context_actor + 0x2e) == 0)
-        return 0;
+    if (*(unsigned short *)(void *)(context_actor + 0x2e) != 0 &&
+            actor_bounds_2a880(context_actor, &context_bounds, 2UL) &&
+            bounds_overlap(query_bounds, &context_bounds))
+        return 0x20;
 
-    if (!actor_bounds_2a880(context_actor, &context_bounds, 2UL))
-        return 0;
-
-    if (!bounds_overlap(query_bounds, &context_bounds))
-        return 0;
-
-    return 0x20;
+    return 0;
 }
 
 unsigned long __cdecl eng1_1a9b0(Query2a170Bounds *query_bounds)

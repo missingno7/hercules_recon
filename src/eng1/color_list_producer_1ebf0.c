@@ -11,10 +11,7 @@ extern void __cdecl play_sound(unsigned short effect, void *actor);
 void __cdecl eng1_native_code_target_01ebf0(void *object)
 {
     short *selection;
-    unsigned int value;
-    long count;
     unsigned char *row;
-    ResourceCallbackContext *context;
     if (g_eng1_color_transition_state_6f4a8.previous_selection == 0xffffffffUL) {
         if (random_limit((int)g_eng1_color_transition_state_6f4a8.current_value) == 10)
             play_sound(0x19c, 0);
@@ -23,15 +20,17 @@ void __cdecl eng1_native_code_target_01ebf0(void *object)
     selection = (short *)((unsigned char *)object + 0x32);
     if (*selection == -69) {
         *selection = 9;
-        value = random_limit(2);
-        if (value == 0) play_sound(0x18b, 0);
-        else if (value == 1) play_sound(0x190, 0);
+        switch (random_limit(2)) {
+        case 0: play_sound(0x18b, 0); break;
+        case 1: play_sound(0x190, 0); break;
+        }
     } else {
         if (random_limit((int)g_eng1_color_transition_state_6f4a8.current_value) == 0) {
             *selection = 4;
-            value = random_limit(2);
-            if (value == 0) play_sound(0x18b, 0);
-            else if (value == 1) play_sound(0x190, 0);
+            switch (random_limit(2)) {
+            case 0: play_sound(0x18b, 0); break;
+            case 1: play_sound(0x190, 0); break;
+            }
         }
         if (random_limit((int)(g_eng1_color_transition_state_6f4a8.current_value * 2UL)) == 10)
             play_sound(0x19c, 0);
@@ -39,11 +38,10 @@ void __cdecl eng1_native_code_target_01ebf0(void *object)
     if (*selection < 0) return;
     /* Native indexing has no prefix guards. Data allocation capacities
      * remain a separate owner obligation; preserve the late state reloads. */
-    context = g_engine_interface.context_004;
     row = g_eng1_color_list_rows_58a20[*selection];
-    count = (long)g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4];
-    g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4] = count + 1;
-    g_actor_pipeline_storage_71440.dword_cells[0x6a4 / 4 + count] =
+    ++g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4];
+    g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4 +
+        g_actor_pipeline_storage_71440.dword_cells[0x6a0 / 4]] =
         (unsigned long)row;
-    if (context->tick_038 & 1) --*selection;
+    if (g_engine_interface.context_004->tick_038 & 1) --*selection;
 }

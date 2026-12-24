@@ -183,8 +183,7 @@ extern void title_0c4d0(int);
 void __cdecl eng1_native_code_target_001ae00(void)
 {
     SceneActor *actor, *left, *right;
-    unsigned long *item;
-    long count, pass, i, distance;
+    long count, pass, i;
     unsigned char *context;
 
     --g_scene_wait_6f458;
@@ -192,11 +191,9 @@ void __cdecl eng1_native_code_target_001ae00(void)
     g_6f468 = 1;
     g_6f464 = 1;
     g_6f460 = 1;
-    for (i = 1; i <= (long)g_actor_worklist_71580[0]; ++i) {
-        actor = (SceneActor *)g_actor_worklist_71580[i];
-        distance = (long)((unsigned long)actor->x - (unsigned long)g_normal_actor_pool->x);
-        if (distance < 0) distance = (long)(0UL - (unsigned long)distance);
-        actor->sort_value_10c = distance >> 16;
+    for (i = 0; i < (long)g_actor_worklist_71580[0];) {
+        actor = (SceneActor *)g_actor_worklist_71580[++i];
+        actor->sort_value_10c = abs(actor->x - g_normal_actor_pool->x) >> 16;
         context = (unsigned char *)g_engine_interface.context_004;
         if ((*(unsigned short *)(void *)(context + 0x5e) & 0x9000) == 0x9000 &&
             (*(unsigned long *)(void *)(context + 0x30) & 0x400000)) {
@@ -206,14 +203,14 @@ void __cdecl eng1_native_code_target_001ae00(void)
     }
     count = (long)g_actor_worklist_71580[0];
     if (count > 1) {
-        for (pass = count; pass > 0; --pass) {
-            item = g_actor_worklist_71580 + 1;
-            for (i = pass - 1; i > 0; --i, ++item) {
-                left = (SceneActor *)item[0];
-                right = (SceneActor *)item[1];
+        for (pass = 0; pass < count; ++pass) {
+            for (i = 0; i < count - pass - 1;) {
+                left = (SceneActor *)g_actor_worklist_71580[i + 1];
+                right = (SceneActor *)g_actor_worklist_71580[i + 2];
+                ++i;
                 if (left->sort_value_10c > right->sort_value_10c) {
-                    item[0] = (unsigned long)right;
-                    item[1] = (unsigned long)left;
+                    g_actor_worklist_71580[i] = (unsigned long)right;
+                    g_actor_worklist_71580[i + 1] = (unsigned long)left;
                 }
             }
         }

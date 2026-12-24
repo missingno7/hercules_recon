@@ -25,7 +25,7 @@ extern char g_host_sfx_warning_begin[],g_host_sfx_warning_detail[];
 extern char g_host_sfx_warning_program[],g_host_sfx_warning_end[];
 short __cdecl host_sfx_program_attributes_be60(short,short,HostSfxProgramAttributes *);
 short __cdecl host_sfx_tone_attributes_bec0(short,short,short,HostSfxToneAttributes *);
-int __cdecl host_sfx_load_1330(unsigned int,unsigned int);
+int __cdecl host_sfx_load_1330(unsigned char,unsigned char);
 #ifdef __cplusplus
 }
 #endif

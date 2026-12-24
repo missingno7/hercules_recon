@@ -101,33 +101,29 @@ extern void vec_diff_fixed_1420(const int *a, const int *b, short *out);
 
 int eng3_01190(int start, PendingActionGroupView *group, int end, int radius)
 {
-    if (end - start > 0) {
-        Actor **other = &group->entries[start + 1];
-        int remaining = end - start;
-        short difference[3];
+    int i;
 
-        do {
-            Actor *a = group->entries[start];
-            Actor *b = *other;
-            int state;
+    for (i = 0; i < end - start; ++i) {
+        short difference[6];
+        Actor *a = group->entries[start];
+        Actor *b = group->entries[start + 1 + i];
+        int state;
 
-            vec_diff_fixed_1420((const int *)a, (const int *)b, difference);
-            a->unknown_e0 = 0;
-            if (difference[2] > -radius && difference[2] < radius &&
-                difference[0] > -radius && difference[0] < radius) {
-                a->unknown_e0 = 0x18;
-                state = *((unsigned char *)a + 0x96);
-                if (state == -1) {
-                    *((unsigned char *)b + 0x96) = 0xff;
-                    *((unsigned char *)a + 0x96) = 0;
-                }
-                if (state == 0) {
-                    *((unsigned char *)b + 0x96) = state;
-                    *((unsigned char *)a + 0x96) = 0xff;
-                }
+        vec_diff_fixed_1420((const int *)a, (const int *)b, difference);
+        a->unknown_e0 = 0;
+        if (difference[2] > -radius && difference[2] < radius &&
+            difference[0] > -radius && difference[0] < radius) {
+            a->unknown_e0 = 0x18;
+            state = *((unsigned char *)a + 0x96);
+            if (state == -1) {
+                *((unsigned char *)b + 0x96) = 0xff;
+                *((unsigned char *)a + 0x96) = 0;
             }
-            ++other;
-        } while (--remaining != 0);
+            if (state == 0) {
+                *((unsigned char *)b + 0x96) = state;
+                *((unsigned char *)a + 0x96) = 0xff;
+            }
+        }
     }
 
     return 0;
@@ -311,7 +307,7 @@ void eng3_01880(void)
  * The native tests use signed WORD deltas and the other actor's signed Z. */
 void eng3_01260(Actor *actor, Actor *other)
 {
-    short delta[3];
+    short delta[6];
     vec_diff_fixed_1420((const int *)actor, (const int *)other, delta);
     if (delta[2] > -128 && delta[2] < 128 &&
         delta[0] > -128 && delta[0] < 850) {
@@ -333,7 +329,7 @@ void eng3_01260(Actor *actor, Actor *other)
 
 void eng3_01300(Actor *actor, Actor *other)
 {
-    short delta[3];
+    short delta[6];
     vec_diff_fixed_1420((const int *)actor, (const int *)other, delta);
     if (delta[2] > -74 && delta[2] < 74 &&
         delta[0] > -128 && delta[0] < 550) {

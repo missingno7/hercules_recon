@@ -23,7 +23,7 @@ void __cdecl host_music_set_bases_10b0(MusicU32,MusicU32);
 void __cdecl host_music_initialize_10e0(void);
 short __cdecl host_music_bank_register_c040(void *,short);
 short __cdecl host_music_bank_preload_c090(void *,short);
-int __cdecl host_music_load_1110(unsigned int,unsigned int);
+int __cdecl host_music_load_1110(unsigned char,unsigned char);
 #ifdef __cplusplus
 }
 #endif

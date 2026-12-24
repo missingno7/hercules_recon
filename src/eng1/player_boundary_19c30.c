@@ -13,52 +13,41 @@ extern short g_camera_flags_70d10;
 extern signed char g_active_category_70cfe;
 extern unsigned char *g_root_group_rows_70d5c[];
 extern short g_rebuilt_row_offsets_70e0c[];
-#define BOUNDARY_ACTOR() ((BoundaryActor *)(*(void * volatile *)(void *)&g_normal_actor_pool))
+#define BOUNDARY_ACTOR() ((BoundaryActor *)g_normal_actor_pool)
 #define BOUNDARY_HEADER() ((BoundaryHeader *)(void *)g_root_group_rows_70d5c[(int)g_active_category_70cfe])
 
 void eng1_19c30(void)
 {
-    BoundaryActor *actor;
     BoundaryDword width;
     long bound;
     if (g_camera_flags_70d10 & 1)
         return;
-    actor = BOUNDARY_ACTOR();
-    if (actor->x < 0x400000) {
-        actor->x = 0x400000;
-        actor = BOUNDARY_ACTOR();
-    }
+    if (BOUNDARY_ACTOR()->x < 0x400000)
+        BOUNDARY_ACTOR()->x = 0x400000;
     width = (BoundaryDword)BOUNDARY_HEADER()->width << 22;
     bound = (long)(width - 0x400000UL);
-    if (actor->x > bound) {
-        actor->x = (long)(width - 0x40UL);
-        actor = BOUNDARY_ACTOR();
-    }
-    if (actor->x > 0xc00000) {
+    if (BOUNDARY_ACTOR()->x > bound)
+        BOUNDARY_ACTOR()->x = (long)(width - 0x40UL);
+    if (BOUNDARY_ACTOR()->x > 0xc00000) {
         width = ((BoundaryDword)BOUNDARY_HEADER()->width - 3UL) << 22;
-        if (actor->x < (long)width) {
+        if (BOUNDARY_ACTOR()->x < (long)width) {
             bound = (long)((BoundaryDword)((long)g_rebuilt_row_offsets_70e0c[16] + 3L) << 22);
-            if (actor->x < bound) {
-                actor->x = bound;
-                actor = BOUNDARY_ACTOR();
-            }
+            if (BOUNDARY_ACTOR()->x < bound)
+                BOUNDARY_ACTOR()->x = bound;
             bound = (long)((BoundaryDword)((long)g_rebuilt_row_offsets_70e0c[0] +
                 (long)g_rebuilt_row_offsets_70e0c[16] - 3L) << 22);
-            if (actor->x > bound)
-                actor->x = bound;
+            if (BOUNDARY_ACTOR()->x > bound)
+                BOUNDARY_ACTOR()->x = bound;
         }
     }
 }
 
 void eng1_19d30(void)
 {
-    BoundaryActor *actor = BOUNDARY_ACTOR();
     long bound;
-    if (actor->y < 0x400000) {
-        actor->y = 0x400000;
-        actor = BOUNDARY_ACTOR();
-    }
+    if (BOUNDARY_ACTOR()->y < 0x400000)
+        BOUNDARY_ACTOR()->y = 0x400000;
     bound = (long)((BoundaryDword)BOUNDARY_HEADER()->height << 22);
-    if (actor->y > bound)
-        actor->y = bound;
+    if (BOUNDARY_ACTOR()->y > bound)
+        BOUNDARY_ACTOR()->y = bound;
 }

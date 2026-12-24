@@ -1,4 +1,7 @@
 #include <stddef.h>
+#include <stdlib.h> /* TU context, as in the matched actor_kind_create.c: VC5 orders the
+                        * table/index operands by symbol identity, which needs the CRT
+                        * declarations ahead of the table pointers. */
 
 /* ENG3 forest record dispatch, called by 0x1c290 and 0x1c430.
  *
@@ -30,7 +33,9 @@ struct Eng3Actor {
     long z;
     unsigned char unknown_00c[0x22 - 0x0c];
     unsigned char kind_category_022;
-    unsigned char unknown_023[0x2e - 0x23];
+    unsigned char unknown_023[0x2a - 0x23];
+    unsigned short state_02a;
+    unsigned char unknown_02c[0x2e - 0x2c];
     unsigned short kind_02e;
     unsigned char unknown_030[0x38 - 0x30];
     unsigned short group_038;
@@ -109,11 +114,11 @@ extern Eng3GameHooks *g_eng3_game_40b8c;
 extern Eng3Hooks8 *g_eng3_middle_actions_40b98;
 extern Eng3Hooks8 *g_eng3_host_40bb4;
 
-extern void *title_08900(int kind);
+extern void *title_08900(unsigned short kind);
 extern void title_08cd0(void *actor);
-extern void *title_08d80(unsigned long kind);
+extern void *title_08d80(unsigned short kind);
 extern void reset_eng3_middle_actor(void *actor);
-extern void *title_091a0(unsigned long kind);
+extern void *title_091a0(unsigned short kind);
 extern void initialize_alternate_actor(void *actor);
 extern void title_04b50(int kind);
 extern void title_04ea0(int kind);
@@ -122,115 +127,85 @@ Eng3Actor *eng3_1c9f0(ForestRecord *record, int group)
 {
     unsigned short kind;
     unsigned long owner;
-    const volatile unsigned short *table_kind = &record->kind;
-    Eng3NormalKind *volatile *table = &g_2bf40;
     Eng3Actor *actor;
-    long coordinate;
-    unsigned char flag_094;
 
     kind = record->kind;
     actor = (Eng3Actor *)title_08900(kind);
-    if (actor == 0)
-        return actor;
+    if (actor != 0) {
+        title_08cd0(actor);
+        record->flags |= 0x8000;
+        actor->kind_02e = kind;
+        actor->copy_x_09c = actor->x = record->x;
+        actor->copy_y_0a0 = actor->y = record->y;
+        actor->copy_z_0a4 = actor->z = record->z;
+        actor->state_02a = record->state;
 
-    title_08cd0(actor);
-    record->flags |= 0x8000;
-    actor->kind_02e = kind;
-    coordinate = record->x;
-    actor->x = coordinate;
-    actor->copy_x_09c = coordinate;
-    coordinate = record->y;
-    actor->y = coordinate;
-    actor->copy_y_0a0 = coordinate;
-    coordinate = record->z;
-    actor->z = coordinate;
-    actor->copy_z_0a4 = coordinate;
-    *(unsigned short *)((unsigned char *)actor + 0x2a) = record->state;
+        actor->flag_094 = (unsigned char)-((record->flags >> 12) & 1);
+        actor->flags_054 |= (actor->flag_095 & 0x20) | (actor->flag_094 & 0x10);
 
-    flag_094 = (record->flags & 0x1000) ? 0xff : 0;
-    actor->flag_094 = flag_094;
-    actor->flags_054 |= (actor->flag_095 & 0x20) | (flag_094 & 0x10);
-
-    /* 0x1ca77..0x1cac6 reload the word for each table access. */
-    actor->kind_category_022 = (*table)[*table_kind].category_0c;
-    actor->table_value_064 = (*table)[*table_kind].value_00;
-    actor->table_value_110 = (*table)[*table_kind].value_04;
-    actor->table_value_118 = (*table)[*table_kind].value_08;
-    owner = (unsigned long)g_kind_info[group].owner;
-    actor->group_038 = (unsigned short)group;
-    actor->record_offset_058 = (unsigned long)record - owner;
-    g_eng3_game_40b8c[kind].create(actor);
+        actor->kind_category_022 = g_2bf40[record->kind].category_0c;
+        actor->table_value_064 = g_2bf40[record->kind].value_00;
+        actor->table_value_110 = g_2bf40[record->kind].value_04;
+        actor->table_value_118 = g_2bf40[record->kind].value_08;
+        owner = (unsigned long)g_kind_info[group].owner;
+        actor->group_038 = (unsigned short)group;
+        actor->record_offset_058 = (unsigned long)record - owner;
+        g_eng3_game_40b8c[kind].create(actor);
+    }
     return actor;
 }
 
 Eng3Actor *eng3_1d050(ForestRecord *record, int group)
 {
     unsigned short kind;
-    unsigned int index;
     unsigned long owner;
-    Eng3ShortKind *volatile *table = &g_2bf48;
     Eng3Actor *actor;
-    long coordinate;
-    unsigned char flag_094;
 
     kind = record->kind;
     actor = (Eng3Actor *)title_08d80(kind);
-    if (actor == 0)
-        return actor;
+    if (actor != 0) {
+        reset_eng3_middle_actor(actor);
+        record->flags |= 0x8000;
+        actor->kind_02e = kind;
+        actor->copy_x_09c = actor->x = record->x;
+        actor->copy_y_0a0 = actor->y = record->y;
+        actor->copy_z_0a4 = actor->z = record->z;
+        actor->flag_094 = (unsigned char)-((record->flags >> 12) & 1);
+        actor->flags_054 |= (actor->flag_095 & 0x20) | (actor->flag_094 & 0x10);
 
-    reset_eng3_middle_actor(actor);
-    record->flags |= 0x8000;
-    actor->kind_02e = kind;
-    coordinate = record->x;
-    actor->x = coordinate;
-    actor->copy_x_09c = coordinate;
-    coordinate = record->y;
-    actor->y = coordinate;
-    actor->copy_y_0a0 = coordinate;
-    coordinate = record->z;
-    actor->z = coordinate;
-    actor->copy_z_0a4 = coordinate;
-    flag_094 = (record->flags & 0x1000) ? 0xff : 0;
-    actor->flag_094 = flag_094;
-    actor->flags_054 |= (actor->flag_095 & 0x20) | (flag_094 & 0x10);
-
-    owner = (unsigned long)g_kind_info[group].owner;
-    actor->group_038 = (unsigned short)group;
-    actor->record_offset_058 = (unsigned long)record - owner;
-    index = kind & 0x0fff;
-    actor->kind_category_022 = (*table)[index].category_06;
-    actor->table_value_064 = (*table)[index].value_00;
-    g_eng3_middle_actions_40b98[index].create(actor);
+        owner = (unsigned long)g_kind_info[group].owner;
+        actor->group_038 = (unsigned short)group;
+        actor->record_offset_058 = (unsigned long)record - owner;
+        actor->kind_category_022 = g_2bf48[kind & 0x0fff].category_06;
+        actor->table_value_064 = g_2bf48[kind & 0x0fff].value_00;
+        g_eng3_middle_actions_40b98[kind & 0x0fff].create(actor);
+    }
     return actor;
 }
 
 Eng3Actor *eng3_1d570(ForestRecord *record, int group)
 {
     unsigned short kind;
-    unsigned int index;
     unsigned long owner;
-    Eng3ShortKind *volatile *table = &g_2bf5c;
     Eng3Actor *actor;
 
     kind = record->kind;
     actor = (Eng3Actor *)title_091a0(kind);
-    if (actor == 0)
-        return actor;
+    if (actor != 0) {
+        initialize_alternate_actor(actor);
+        record->flags |= 0x8000;
+        actor->kind_02e = kind;
+        actor->x = record->x;
+        actor->y = record->y;
+        actor->z = record->z;
+        owner = (unsigned long)g_kind_info[group].owner;
+        actor->group_038 = (unsigned short)group;
+        actor->record_offset_058 = (unsigned long)record - owner;
 
-    initialize_alternate_actor(actor);
-    record->flags |= 0x8000;
-    actor->kind_02e = kind;
-    actor->x = record->x;
-    actor->y = record->y;
-    actor->z = record->z;
-    owner = (unsigned long)g_kind_info[group].owner;
-    actor->group_038 = (unsigned short)group;
-    actor->record_offset_058 = (unsigned long)record - owner;
-
-    index = kind & 0x0fff;
-    actor->kind_category_022 = (*table)[index].category_06;
-    actor->table_value_064 = (*table)[index].value_00;
-    g_eng3_host_40bb4[index].create(actor);
+        actor->kind_category_022 = g_2bf5c[kind & 0x0fff].category_06;
+        actor->table_value_064 = g_2bf5c[kind & 0x0fff].value_00;
+        g_eng3_host_40bb4[kind & 0x0fff].create(actor);
+    }
     return actor;
 }
 

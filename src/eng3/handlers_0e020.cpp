@@ -1,3 +1,6 @@
+/* TU-context hypothesis, not proven original text: a real CRT header sets the declaration count that eng3_0eeb0
+ * needs for its operand order (equal with 11..20 declarations in front; no other row of the unit changes). */
+#include <ctype.h>
 #include "../shared/vc5_compat.h"
 extern "C" {
 /* ENG3.DLL 0xe020..0x10370: level-object handler family (lane y14 candidate), followed in the
@@ -567,8 +570,6 @@ void eng3_0eeb0(Actor *o)
     short d[6];
     Actor *c;
     int i;
-    unsigned int spread, y_offset;
-    long spawn_z;
 
     o->unknown_98 = 1;
     vec_diff_fixed_1420((const int *)o, (const int *)g_focus, d);
@@ -618,11 +619,23 @@ void eng3_0eeb0(Actor *o)
             o->unknown_118 = 0;
             g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
             for (i = 0; i < 8; i++) {
-                spread = random_limit(0x20) << 16;
-                spread -= random_limit(0x20) << 16;
-                spawn_z = o->z + spread;
-                y_offset = random_limit(0x80) << 16;
-                c = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
+                /* ENG3 0xf16e/0xf17d draw Z+ then Z-, 0xf195 draws Y, after the
+                 * constant argument is pushed. VC5 evaluates the accepted expression
+                 * in that order; other compilers need statements. */
+#if HERC_VC5
+                c = create_eng3_middle_actor(o->x, o->y - (random_limit(0x80) << 16),
+                    o->z + ((random_limit(0x20) << 16) - (random_limit(0x20) << 16)), 0x4001);
+#else
+                {
+                    long spread, y_offset, spawn_z;
+
+                    spread = random_limit(0x20) << 16;
+                    spread -= random_limit(0x20) << 16;
+                    spawn_z = o->z + spread;
+                    y_offset = random_limit(0x80) << 16;
+                    c = create_eng3_middle_actor(o->x, o->y - y_offset, spawn_z, 0x4001);
+                }
+#endif
                 g_eng3_middle_actions_40b98[1].init(c);
                 c->category = 3;
                 c->unknown_b8 = c->unknown_bc = (eng3_01010(4) + 0x10) << 16;

@@ -19,19 +19,19 @@ Task branches are temporary and are removed after integration.
 
 | Part | Strict match | Functions | Bytes | Same instructions, strict or not |
 |---|---|---:|---:|---|
-| Host program (HERCULES.EXE) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 10.7% | 135 / 408 | 6,864 / 64,064 | `███████████░░░░` 77.0% |
-| Title and menus (TITLE.DLL) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 11.5% | 197 / 362 | 13,440 / 116,656 | `███████████░░░░` 77.2% |
-| Level engine 1 (ENG1.DLL) | `█████████████░░░░░░░░░░░░░░░░░` 45.7% | 843 / 1,194 | 129,816 / 283,872 | `██████████░░░░░` 70.5% |
-| Level engine 3 (ENG3.DLL) | `███████████████░░░░░░░░░░░░░░░` 52.4% | 458 / 615 | 88,392 / 168,464 | `███████████░░░░` 79.4% |
-| **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `███████████░░░░` 74.8% |
+| Host program (HERCULES.EXE) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 10.7% | 135 / 408 | 6,864 / 64,064 | `████████████░░░` 84.0% |
+| Title and menus (TITLE.DLL) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 11.5% | 197 / 362 | 13,440 / 116,656 | `█████████████░░` 91.4% |
+| Level engine 1 (ENG1.DLL) | `█████████████░░░░░░░░░░░░░░░░░` 45.7% | 843 / 1,194 | 129,816 / 283,872 | `███████████░░░░` 78.8% |
+| Level engine 3 (ENG3.DLL) | `███████████████░░░░░░░░░░░░░░░` 52.4% | 458 / 615 | 88,392 / 168,464 | `████████████░░░` 81.5% |
+| **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `████████████░░░` 82.4% |
 
 | Bytes of game code | Strict | Equal, awaiting reference proof | Reconstructed, code differs | Not recorded |
 |---|---:|---:|---:|---:|
-| Host program (HERCULES.EXE) | 6,864 | 42,480 | 14,672 | 48 |
-| Title and menus (TITLE.DLL) | 13,440 | 76,720 | 26,496 | 0 |
-| Level engine 1 (ENG1.DLL) | 129,816 | 70,592 | 67,328 | 16,136 |
-| Level engine 3 (ENG3.DLL) | 88,392 | 45,479 | 27,328 | 7,265 |
-| **All four modules** | 238,512 | 235,271 | 135,824 | 23,449 |
+| Host program (HERCULES.EXE) | 6,864 | 46,960 | 10,192 | 48 |
+| Title and menus (TITLE.DLL) | 13,440 | 93,248 | 9,968 | 0 |
+| Level engine 1 (ENG1.DLL) | 129,816 | 93,920 | 44,000 | 16,136 |
+| Level engine 3 (ENG3.DLL) | 88,392 | 49,015 | 23,792 | 7,265 |
+| **All four modules** | 238,512 | 283,143 | 87,952 | 23,449 |
 
 - **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
 - **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.

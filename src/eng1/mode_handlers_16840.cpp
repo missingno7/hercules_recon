@@ -13,9 +13,11 @@ extern "C" {
  * held_5c is volatile under the owner ruling for LevelContext +0x5c/+0x5e: 0x16990, 0x16b40,
  * 0x17ba0 and 0x17d00 re-read it from memory for every test (non-volatile CSEs it into one
  * register load).  pressed_5e stays non-volatile (volatile breaks 0x16fa0/0x16fd0 here).
- * g_eng1_setup_word_6ef74/6ef78 are defined here (static): every unsigned-short read of them is
+ * g_eng1_setup_word_6ef74/6ef78 are defined here with external linkage: every unsigned-short read of them is
  * the "mov eax, dword ptr; and eax, 0xffff" form VC5 emits only for objects defined in the
- * translation unit (extern gives xor/mov ax); 0x182c0 and 0x18550 are equal only with it.
+ * translation unit (an extern-only declaration gives xor/mov ax); 0x182c0 and 0x18550 are equal only with it.
+ * External linkage shares these same objects with setup/pair-animation readers;
+ * setup_shared_state.c does not define a second copy.
  * g_camera_flags_70d10 is short here: `|= 8` and `&= ~8` both become byte RMW ops only for a
  * signed 16-bit object (unsigned short gives `and word ptr, 0xfff7`).
  * A <string.h> context probe was also measured for these residues, but is not selected here
@@ -444,8 +446,8 @@ extern SwingRow g_eng1_rows_54c98[];
 extern SwingRow g_eng1_rows_54d60[];
 extern unsigned short g_eng1_dirs_54c78[];
 extern signed char g_eng1_setup_byte_6efb4;
-static unsigned short g_eng1_setup_word_6ef74;
-static unsigned short g_eng1_setup_word_6ef78;
+unsigned short g_eng1_setup_word_6ef74;
+unsigned short g_eng1_setup_word_6ef78;
 extern long g_eng1_setup_dword_6efa4;
 extern short g_eng1_setup_word_72024;
 extern short g_eng1_setup_word_7215a;

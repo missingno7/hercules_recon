@@ -8,12 +8,6 @@ import sys
 
 
 GNU_DECLARATIONS = {
-    "src/eng1/player_modes_remaining.c": (
-        # Both views return one EAX word on Windows x86. Use the existing int
-        # declaration consistently; canonical historical source stays intact.
-        ("extern long __cdecl eng1_2a010(long, long, long, int);",
-         "extern int __cdecl eng1_2a010(long, long, long, int);", 1),
-    ),
     "src/eng1/actor_handlers_high.c": (
         ("extern int eng1_native_code_target_002a710(void *, void *);", "", 1),
         ("extern void remove_counted_value(ActorList *, Actor *);", "extern void remove_counted_value(long *, long);", 1),

@@ -289,16 +289,17 @@ int dispatch_local_2e7a0(MeshVisit *visit)
 void dispatch_local_2ea50(unsigned long *stream, MeshVisit *visit, int count)
 {
     SVec *sv;
-    long w, orbit, a0, r0, x, z, xl;
+    long w, anchor, orbit, a0, r0, x, z;
+    unsigned short xl;
     short ang, d;
 
     sv = (*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
-    w = *stream++;
     orbit = visit->cached_044;
-    a0 = visit->anchor_row_050;
+    anchor = visit->anchor_row_050;
+    w = *stream++;
     if (visit->variant_025 == 1) {
         r0 = 0x28c - visit->layer_y_038;
-        a0 = ((a0 - visit->row_018 - 0x10) << 6) - orbit;
+        a0 = ((anchor - visit->row_018 - 0x10) << 6) - orbit;
         if (visit->winding_024) {
             do {
                 ang = (char)w - a0;
@@ -332,7 +333,7 @@ void dispatch_local_2ea50(unsigned long *stream, MeshVisit *visit, int count)
             } while (--count);
         }
     } else {
-        a0 = ((visit->row_018 - a0 + 0x11) << 6) - orbit;
+        a0 = ((visit->row_018 - anchor + 0x11) << 6) - orbit;
         r0 = -0x28c - visit->layer_y_038;
         if (visit->winding_024 == 0) {
             do {
@@ -371,7 +372,7 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
     unsigned long *shade;
     unsigned long col;
     long w, row, column, layer, top;
-    short c0, c1, c2, c3, x, y;
+    short c[4], x, y, z;
 
     if (prepared) {
         row = visit->row_local_048;
@@ -384,23 +385,24 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
     }
     col = g_header_pointer_70d50[visit->flags_02c >> 4];
     shade = g_mesh_colors_6f4e8[visit->flags_02c & 7];
-    c0 = col & 0xff;
-    c1 = (col >> 8) & 0xff;
-    c2 = (col >> 16) & 0xff;
-    c3 = (col >> 24) & 0xff;
+    c[0] = col & 0xff;
+    c[1] = (col >> 8) & 0xff;
+    c[2] = (col >> 16) & 0xff;
+    c[3] = (col >> 24) & 0xff;
     sv = (*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
     w = *stream++;
     if (visit->winding_024) {
         do {
             x = (char)w;
             y = (short)(w >> 8);
+            z = (short)(w >> 24);
             sv->vx = x + row;
             sv->vy = y + column;
-            sv->vz = (short)((w >> 24) + layer);
+            sv->vz = z + layer;
             title_0c760(sv);
             title_0c7b0();
-            top = c1 + ((x * (c0 - c1)) >> 6);
-            *(unsigned long *)&sv->vz = shade[(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+            top = c[1] + ((x * (c[0] - c[1])) >> 6);
+            *(unsigned long *)&sv->vz = shade[(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
             title_0c810(sv);
             sv++;
             w = *stream++;
@@ -409,13 +411,14 @@ void dispatch_local_2ed10(unsigned long *stream, MeshVisit *visit, int count, in
         do {
             x = (char)w;
             y = (short)(w >> 8);
+            z = (short)(w >> 24);
             sv->vx = row - x + 0x40;
             sv->vy = y + column;
-            sv->vz = (short)((w >> 24) + layer);
+            sv->vz = z + layer;
             title_0c760(sv);
             title_0c7b0();
-            top = c0 + x * (c1 - c0) / 64;
-            *(unsigned long *)&sv->vz = shade[(top + ((c2 + x * (c3 - c2) / 64) - top) * (0x20 - y) / 64) >> 2];
+            top = c[0] + x * (c[1] - c[0]) / 64;
+            *(unsigned long *)&sv->vz = shade[(top + ((c[2] + x * (c[3] - c[2]) / 64) - top) * (0x20 - y) / 64) >> 2];
             title_0c810(sv);
             sv++;
             w = *stream++;
@@ -451,8 +454,8 @@ void dispatch_local_2ef60(MeshVisit *visit)
             tx += g_sine_table_70f34[(orbit - 0x400) & 0xfff] * 652;
             curve = orbit - 0x800;
         }
-        tz += g_sine_table_70f34[curve & 0xfff] * 652;
         m->t[0] = (tx >> 12) << 1;
+        tz += g_sine_table_70f34[curve & 0xfff] * 652;
         m->t[2] = (visit->layer_z_03c + (tz >> 12)) * 2;
         m->t[1] = ((visit->column_01c << 6) - visit->transform_054[1]) * 2;
         ang.vx = (short)visit->transform_054[3];
@@ -473,15 +476,16 @@ void dispatch_local_2f120(unsigned long *stream, MeshVisit *visit, int count)
     SVec *out;
     SVec v;
     long w, a0, r0, cy;
-    short ang, d;
+    short ang, d, z;
 
     out = (*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
+    cy = (visit->column_01c - g_mesh_cached_column_6ffb8) << 5;
     r0 = 0x28c - visit->layer_y_038;
     a0 = ((visit->anchor_row_050 - visit->row_018 - 0x10) << 6) - visit->cached_044;
-    cy = (visit->column_01c - g_mesh_cached_column_6ffb8) << 5;
     w = *stream++;
+    z = w >> 24;
     ang = ((0x40 - (char)w) << 1) - a0;
-    d = (w >> 24) - r0;
+    d = z - r0;
     v.vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
     v.vy = (short)(((w >> 8) + cy) * 2 + 0x20);
     v.vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
@@ -489,10 +493,11 @@ void dispatch_local_2f120(unsigned long *stream, MeshVisit *visit, int count)
     title_0c7b0();
     w = *stream++;
     while (--count) {
+        z = w >> 24;
         title_0c810(out);
         out++;
         ang = ((0x40 - (char)w) << 1) - a0;
-        d = (w >> 24) - r0;
+        d = z - r0;
         v.vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
         v.vy = (short)(((w >> 8) + cy) * 2 + 0x20);
         v.vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
@@ -514,13 +519,13 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
     SVec *sv;
     unsigned long col;
     long w, anchor, a0, r0, top;
-    short c0, c1, c2, c3, x, y, ang, d;
+    short c[4], x, y, z, ang, d;
 
     col = g_header_pointer_70d50[visit->flags_02c >> 4];
-    c0 = col & 0xff;
-    c1 = (col >> 8) & 0xff;
-    c2 = (col >> 16) & 0xff;
-    c3 = col >> 24;
+    c[0] = col & 0xff;
+    c[1] = (col >> 8) & 0xff;
+    c[2] = (col >> 16) & 0xff;
+    c[3] = col >> 24;
     sv = (*(Scratch **)(void *)&g_engine_interface.opaque_010[0])->v;
     w = *stream++;
     anchor = visit->anchor_row_050;
@@ -530,16 +535,17 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
         if (visit->winding_024) {
             do {
                 x = (char)w;
-                ang = x - a0;
-                d = (w >> 24) - r0;
                 y = (short)(w >> 8);
+                z = (short)(w >> 24);
+                ang = x - a0;
+                d = z - r0;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c1 + ((x * (c0 - c1)) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[1] + ((x * (c[0] - c[1])) >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -547,16 +553,17 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
         } else {
             do {
                 x = (char)w;
-                ang = 0x40 - x - a0;
-                d = (w >> 24) - r0;
                 y = (short)(w >> 8);
+                z = (short)(w >> 24);
+                d = z - r0;
+                ang = 0x40 - x - a0;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c0 + ((x * (c1 - c0)) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[0] + ((x * (c[1] - c[0])) >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[2] + ((x * (c[3] - c[2])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -568,16 +575,17 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
         if (visit->winding_024 == 0) {
             do {
                 x = (char)w;
-                ang = x - a0;
-                d = r0 - (w >> 24);
                 y = (short)(w >> 8);
+                ang = x - a0;
+                z = (short)(w >> 24);
+                d = r0 - z;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c0 + ((x * (c1 - c0)) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c2 + ((x * (c3 - c2)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[0] + ((x * (c[1] - c[0])) >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[2] + ((x * (c[3] - c[2])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;
@@ -586,15 +594,16 @@ void dispatch_local_2f340(unsigned long *stream, MeshVisit *visit, int count)
             do {
                 x = (char)w;
                 ang = 0x40 - x - a0;
-                d = r0 - (w >> 24);
+                z = (short)(w >> 24);
                 y = (short)(w >> 8);
+                d = r0 - z;
                 sv->vx = (short)((g_sine_table_70f34[ang & 0xfff] * d) >> 12);
                 sv->vz = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * d) >> 12);
                 sv->vy = y;
                 title_0c760(sv);
                 title_0c7b0();
-                top = c1 + ((x * (c0 - c1)) >> 6);
-                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c3 + ((x * (c2 - c3)) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
+                top = c[1] + ((x * (c[0] - c[1])) >> 6);
+                *(unsigned long *)&sv->vz = g_mesh_colors_6f4e8[0][(top + (((c[3] + ((x * (c[2] - c[3])) >> 6)) - top) * (0x20 - y) >> 6)) >> 2];
                 title_0c810(sv);
                 w = *stream++;
                 sv++;

@@ -221,8 +221,6 @@ void title_1c500(TitleProc *self);
 
 void title_164b0(TitleProc *self)
 {
-    unsigned short rect[4];
-    void *handle;
     int pick;
 
     switch (self->state_04) {
@@ -726,12 +724,16 @@ void title_164b0(TitleProc *self)
         title_0c540(1);
         title_0c370(0x140, 0x100, -4, -4, 0x100);
         title_0cc80(title_0c320);
-        rect[0] = 0x390;
         GS->unknown_128 = 0x14;
-        rect[1] = GS->unknown_138;
-        rect[2] = 0x50;
-        rect[3] = 0xc8;
-        title_0c890(rect, g_2b370);
+        {
+            unsigned short rect[4];
+
+            rect[0] = 0x390;
+            rect[1] = GS->unknown_138;
+            rect[2] = 0x50;
+            rect[3] = 0xc8;
+            title_0c890(rect, g_2b370);
+        }
         title_0c6d0(0);
         title_0c410(0xc, 1);
         title_0c430(0x26, 2);
@@ -849,38 +851,45 @@ void title_164b0(TitleProc *self)
         title_0c540(1);
         title_0c370(0x140, 0x100, -4, -4, 0x100);
         title_0cc80(title_0c320);
-        handle = 0;
         GS->unknown_128 = 0x14;
-        rect[0] = 0x390;
-        rect[1] = GS->unknown_138;
-        rect[2] = 0x50;
-        rect[3] = 0xc8;
-        title_0c890(rect, g_2b370);
-        title_0c6d0(0);
-        title_0c450(&handle, 0x15000, 0);
-        title_0c3f0(g_29128, g_screen_files[11], (char *)handle, 0x14312);
-        title_0c8b0((char *)handle + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
-        title_0c6d0(0);
-        title_0c330(handle);
-        GS->unknown_128 |= 0xa;
-        title_16470();
-        title_05db0(title_07510, 0, 1, 0);
-        s_continue_flag = 0;
-        self->state_04 = 0x28;
-        self->delay_08 = 0;
-        return;
+        {
+            void *handle = 0;
+            unsigned short rect[4];
+
+            rect[0] = 0x390;
+            rect[1] = GS->unknown_138;
+            rect[2] = 0x50;
+            rect[3] = 0xc8;
+            title_0c890(rect, g_2b370);
+            title_0c6d0(0);
+            title_0c450(&handle, 0x15000, 0);
+            title_0c3f0(g_29128, g_screen_files[11], (char *)handle, 0x14312);
+            title_0c8b0((char *)handle + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
+            title_0c6d0(0);
+            title_0c330(handle);
+            GS->unknown_128 |= 0xa;
+            title_16470();
+            title_05db0(title_07510, 0, 1, 0);
+            s_continue_flag = 0;
+            self->state_04 = 0x28;
+            self->delay_08 = 0;
+            return;
+        }
     case 0xf0:
-        handle = 0;
-        title_0c450(&handle, 0x15000, 0);
-        title_0c3f0(g_29128, g_screen_files[11], (char *)handle, 0x14312);
-        title_0c8b0((char *)handle + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
-        title_0c6d0(0);
-        title_0c330(handle);
-        title_05db0(title_07510, 0, 1, 0);
-        s_continue_flag = 0;
-        self->state_04 = 0x28;
-        self->delay_08 = 0;
-        return;
+        {
+            void *handle = 0;
+
+            title_0c450(&handle, 0x15000, 0);
+            title_0c3f0(g_29128, g_screen_files[11], (char *)handle, 0x14312);
+            title_0c8b0((char *)handle + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
+            title_0c6d0(0);
+            title_0c330(handle);
+            title_05db0(title_07510, 0, 1, 0);
+            s_continue_flag = 0;
+            self->state_04 = 0x28;
+            self->delay_08 = 0;
+            return;
+        }
     case 0xfa:
         if (title_09980(0x12, 0x20000) & 8) {
             self->state_04 = 0xf0;

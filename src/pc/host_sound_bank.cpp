@@ -35,8 +35,8 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     IDirectSoundBuffer **slot;
     if(index>=1200)
         return;
-    slot=g_exe_799908+index*4;
-    if(*slot!=0)
+    slot=&g_exe_799908[index*4];
+    if(g_exe_799908[index*4]!=0)
         return;
     sprintf(filename,g_host_sound_filename_format,index&0xffff);
     file=archive_open(filename,g_archive_read_mode);
@@ -49,15 +49,15 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
     pcm.wf.wFormatTag=WAVE_FORMAT_PCM;
     pcm.wf.nChannels=1;
     pcm.wf.nSamplesPerSec=g_host_sound_header_699838.rate_word&0xffff;
-    pcm.wBitsPerSample=(g_host_sound_header_699838.flags&0xff00)?8:16;
+    pcm.wBitsPerSample=g_host_sound_header_699838.eight_bit?8:16;
     pcm.wf.nBlockAlign=pcm.wBitsPerSample>>3;
-    pcm.wf.nAvgBytesPerSec=pcm.wf.nBlockAlign*pcm.wf.nSamplesPerSec;
+    pcm.wf.nAvgBytesPerSec=pcm.wf.nBlockAlign*(g_host_sound_header_699838.rate_word&0xffff);
     DSBUFFERDESC desc;
     memset(&desc,0,sizeof desc);
     desc.dwFlags=(index<1000?DSBCAPS_STATIC:DSBCAPS_LOCSOFTWARE)|
         DSBCAPS_CTRLFREQUENCY|DSBCAPS_CTRLPAN|DSBCAPS_CTRLVOLUME;
     desc.dwSize=sizeof(desc);
-    desc.dwBufferBytes=g_host_sound_header_699838.sample_bytes/((g_host_sound_header_699838.flags&0xff00)?2:1);
+    desc.dwBufferBytes=g_host_sound_header_699838.sample_bytes/(g_host_sound_header_699838.eight_bit?2:1);
     /* Genuine PCM prefix passed through the SDK's extended-format parameter. */
     desc.lpwfxFormat=(WAVEFORMATEX *)&pcm;
     if(g_exe_79e440!=0)
@@ -71,12 +71,12 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
         /* Actual observed offset; no declared scratch capacity is supplied. */
         BYTE *compressed=(BYTE *)g_host_sound_scratch_699848+0xfffff-(g_host_sound_header_699838.sample_bytes>>2);
         archive_read(compressed,g_host_sound_header_699838.sample_bytes>>2,1,file);
-        (*slot)->Lock(0,g_host_sound_header_699838.sample_bytes/((g_host_sound_header_699838.flags&0xff00)?2:1),
+        (*slot)->Lock(0,g_host_sound_header_699838.sample_bytes/(g_host_sound_header_699838.eight_bit?2:1),
                       &block1,&bytes1,&block2,&bytes2,0);
         if(block1!=0 && bytes1!=0) {
             state=0;
             host_sound_decode_2410((const signed char *)compressed,g_host_sound_scratch_699848,(int)g_host_sound_header_699838.sample_bytes,&state);
-            if(g_host_sound_header_699838.flags&0xff00) {
+            if(g_host_sound_header_699838.eight_bit) {
                 for(state=0;state<bytes1;++state)
                     ((BYTE *)block1)[state]=(BYTE)(127-(g_host_sound_scratch_699848[state]>>8));
             } else {
@@ -94,7 +94,7 @@ void __cdecl host_sound_bank_initialize_f3d0(unsigned int index)
         }
     }
     g_host_sound_bank_counters_698ed8[index]=0;
-    g_host_sound_loop_flags_698a18[index]=(BYTE)g_host_sound_header_699838.flags;
+    g_host_sound_loop_flags_698a18[index]=g_host_sound_header_699838.loop_flag;
     archive_close(file);
 }
 }

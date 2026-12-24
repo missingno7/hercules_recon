@@ -244,9 +244,9 @@ def main():
   native=execute(True,b,p,s);source=execute(False,b,p,s);assert native==source,(s,native,source)
   cases.append(dict(scenario=s,equal=True,native=native,source=source))
  text=args.source.resolve().read_text();wrong={
-  'advance_returned_count':text.replace('(void)virtual_file_read(handle, destination, (size_t)byte_delta);','byte_delta = virtual_file_read(handle, destination, (size_t)byte_delta);'),
-  'cached_read_context':text.replace('        context = g_host_engine_interface.context_004;\n        context->destination_cursor_a4 = (unsigned char *)','        context->destination_cursor_a4 = (unsigned char *)'),
-  'unsigned_sector_rounding':text.replace('sector_count = (short)(signed_corrected_count / 2048L);','sector_count = (short)(corrected_count / 2048UL);')}
+  'advance_returned_count':text.replace('(void)virtual_file_read(context->virtual_handle_0b8,','byte_count = virtual_file_read(context->virtual_handle_0b8,'),
+  'cached_read_context':text.replace('g_host_engine_interface.context_004->destination_cursor_a4 += byte_count;','context->destination_cursor_a4 += byte_count;'),
+  'unsigned_sector_rounding':text.replace('(short)((long)(byte_count + 2047UL) / 2048L)','(short)((byte_count + 2047UL) / 2048UL)')}
  start=text.index('int __cdecl host_cancel_load');end=text.index('void __cdecl host_file_progress',start)
  wrong['cancel_returns_one']=text[:start]+text[start:end].replace('return 0;','return 1;')+text[end:]
  names={'advance_returned_count':'progress_1_1','cached_read_context':'progress_read_live',

@@ -203,6 +203,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
     long action;
     int value;
     int collision;
+    long movement_delta;
     Eng1Bounds3D sample;
 
     if (eng1_native_code_target_002a9e0(actor, 0x17c) != 0) {
@@ -258,8 +259,12 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
     } else {
+        if (actor->byte_094)
+            movement_delta = -0x300000L;
+        else
+            movement_delta = 0x300000L;
         collision = ((eng1_u16 *)(unsigned long)g_configuration_dword_713bc)[
-            dispatch_local_2a170((actor->byte_094 ? -0x300000L : 0x300000L) + actor->x_000,
+            dispatch_local_2a170(actor->x_000 + movement_delta,
                 actor->y_004, actor->z_008, actor->word_038)];
         if (((eng1_u16)collision & 0x00c2) != 0) {
             actor->x_000 = actor->origin_x_09c;
@@ -294,6 +299,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
     long action;
     int value;
     int collision;
+    long movement_delta;
     Eng1Bounds3D sample;
 
     if (eng1_native_code_target_002a9e0(actor, 0x17c) != 0) {
@@ -349,8 +355,12 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
     } else {
+        if (actor->byte_094)
+            movement_delta = -0x300000L;
+        else
+            movement_delta = 0x300000L;
         collision = ((eng1_u16 *)(unsigned long)g_configuration_dword_713bc)[
-            dispatch_local_2a170((actor->byte_094 ? -0x300000L : 0x300000L) + actor->x_000,
+            dispatch_local_2a170(actor->x_000 + movement_delta,
                 actor->y_004, actor->z_008, actor->word_038)];
         if (((eng1_u16)collision & 0x00c2) != 0) {
             actor->x_000 = actor->origin_x_09c;
@@ -420,7 +430,10 @@ void __cdecl eng1_native_code_target_0015e0(Eng1CallbackActor *actor)
     Eng1CallbackActor *p;
 
     distance = ((long)actor->x_000 - g_native_pointer_7217c->x_000) >> 16;
-    movement_delta = actor->byte_094 ? 0x300000 : -0x300000;
+    if (actor->byte_094)
+        movement_delta = 0x300000;
+    else
+        movement_delta = -0x300000;
     collision = (unsigned short)((eng1_u16 *)g_configuration_dword_713bc)[
         dispatch_local_2a170(actor->x_000 + movement_delta,
             actor->y_004, actor->z_008, actor->word_038)];

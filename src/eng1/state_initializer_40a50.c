@@ -11,29 +11,23 @@ typedef char eng1_a50_word_is_16[(sizeof(Eng1A50Word) == 2) ? 1 : -1];
 
 void __cdecl eng1_native_code_target_040a50(Actor *actor)
 {
-    volatile Eng1A50Byte *bytes;
-    Eng1A50Dword render_flags;
-    Eng1A50Word control_word;
-    Eng1A50Word step;
-    Eng1A50Dword magnitude;
+    Eng1A50Word step = 0x100;
+    unsigned int control;
+    unsigned long magnitude;
 
-    bytes = (volatile Eng1A50Byte *)(void *)actor;
-    render_flags = *(volatile Eng1A50Dword *)(void *)(bytes + 0x54);
-    *(volatile Eng1A50Dword *)(void *)(bytes + 0x54) =
-        render_flags | 0x10004000UL;
-
-    control_word = *(volatile Eng1A50Word *)(void *)(bytes + 0x2a);
-    magnitude = (Eng1A50Dword)(control_word & 0x001fU);
-    step = (control_word & 0x0800U) != 0U ? 0x0300U : 0x0100U;
-
-    if ((control_word & 0x0100U) != 0U) {
-        *(volatile Eng1A50Word *)(void *)(bytes + 0x74) = step;
-        *(volatile Eng1A50Dword *)(void *)(bytes + 0xd8) = magnitude;
+    *(Eng1A50Dword *)((Eng1A50Byte *)actor + 0x54) |= 0x10004000UL;
+    control = *(Eng1A50Word *)((Eng1A50Byte *)actor + 0x2a);
+    magnitude = control & 0x1f;
+    if (control & 0x800)
+        step = 0x300;
+    if (control & 0x100) {
+        *(Eng1A50Word *)((Eng1A50Byte *)actor + 0x74) = step;
+        *(Eng1A50Dword *)((Eng1A50Byte *)actor + 0xd8) = magnitude;
     }
-    if ((control_word & 0x0200U) != 0U)
-        *(volatile Eng1A50Dword *)(void *)(bytes + 0xdc) = magnitude;
-    if ((control_word & 0x0400U) != 0U) {
-        *(volatile Eng1A50Word *)(void *)(bytes + 0x70) = step;
-        *(volatile Eng1A50Dword *)(void *)(bytes + 0xdc) = magnitude;
+    if (control & 0x200)
+        *(Eng1A50Dword *)((Eng1A50Byte *)actor + 0xdc) = magnitude;
+    if (control & 0x400) {
+        *(Eng1A50Word *)((Eng1A50Byte *)actor + 0x70) = step;
+        *(Eng1A50Dword *)((Eng1A50Byte *)actor + 0xdc) = magnitude;
     }
 }

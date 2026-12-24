@@ -63,8 +63,8 @@ extern short g_sine_table_5a848[];
 void eng1_native_code_target_001eb60(ColorEffect *p, long phase)
 {
     long width;
-    width = (g_sine_table_5a848[((phase >> 2) + 256) & 1023] * 2L) *
-            (long)g_eng1_color_transition_state_6f4a8.previous_target;
+    width = (long)((unsigned long)g_sine_table_5a848[((phase >> 2) + 256) & 1023] << 1);
+    width *= (long)g_eng1_color_transition_state_6f4a8.previous_target;
     eng1_02920(p, width >> 16);
 }
 
@@ -100,10 +100,12 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
     if ((long)g_eng1_color_transition_state_6f4a8.interpolation > 255) {
         g_eng1_color_transition_state_6f4a8.interpolation = 0;
         value = g_level6_effect_descriptors_588e0[selection].count;
-        if (value > p->prims) value = p->prims;
+        if (value < 0) value = 0;
+        else if (value > p->prims) value = p->prims;
         p->count = (color_u16)value;
         value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].scroll;
-        if (value > 8) value = 8;
+        if (value < 0) value = 0;
+        else if (value > 8) value = 8;
         p->scroll = (color_u8)value;
         set_scale_2c20(p, g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].divisor);
         eng1_02b30(p, g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].density);
@@ -118,7 +120,8 @@ void eng1_native_code_target_01ed30(ColorEffect *p)
     g_eng1_color_transition_state_6f4a8.target_value =
         g_eng1_color_transition_pairs_589b8[selection].target;
     value = g_level6_effect_descriptors_588e0[selection].count;
-    if (value > p->prims) value = p->prims;
+    if (value < 0) value = 0;
+    else if (value > p->prims) value = p->prims;
     p->count = (color_u16)value;
     from = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.previous_selection].scroll;
     value = g_level6_effect_descriptors_588e0[g_eng1_color_transition_state_6f4a8.selection].scroll;
@@ -178,8 +181,8 @@ void eng1_native_code_target_001efe0(long x)
     *(short *)(void *)(packet + 10) = 0;
     *(short *)(void *)(packet + 16) = 80;
     *(short *)(void *)(packet + 18) = 204;
+    packet[12] = (unsigned char)(100 - (g_camera_x_70ca0 - x) / 8);
     packet[13] = 0;
-    packet[12] = (unsigned char)(100 - (long)((unsigned long)g_camera_x_70ca0 - x) / 8);
     *(unsigned short *)(void *)(packet + 14) = g_frame_global_73480;
     *(unsigned long *)(void *)(packet + 4) = g_frame_global_70cf4;
     packet[7] = 100;

@@ -103,7 +103,8 @@ PROFILES = {
     'tile-draw': dict(
         sources=['tests/eng1_tile_draw_differential.c',
                  'src/eng1/tile_draw_2ff0.c',
-                 'src/eng1/tile_draw_storage.c'],
+                 'src/eng1/tile_draw_storage.c',
+                 'src/eng1/loader_zero_cells_1.c'],
         fixture_omissions={'src/eng1/tile_draw_2ff0.c': ['eng1_frame_target_002fa0']},
         spans=[(0x2ff0,640)], cases=5,
         scope='Five original/source tile writer comparisons/26 checks: joined runs, signed row clipping, column wrap, four packet kinds/list selection, nonzero packet WORD, head rotation and zero-width divide-error. Only known pointer fields normalized; controlled resource/frame/output buffers, no pixel or arbitrary allocation-capacity claim.'),
@@ -112,6 +113,7 @@ PROFILES = {
                  'src/eng1/frame_palette_42320.c',
                  'src/eng1/tile_draw_2ff0.c',
                  'src/eng1/tile_draw_storage.c',
+                 'src/eng1/loader_zero_cells_1.c',
                  'src/eng1/color.c',
                  'src/eng1/color_storage.c'],
         fixture_omissions={'src/eng1/tile_draw_2ff0.c': ['eng1_frame_target_002fa0']},

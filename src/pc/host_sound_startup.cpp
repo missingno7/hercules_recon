@@ -39,7 +39,6 @@ void __cdecl host_service_fdf0(void)
 {
     int index;
     double volume;
-    DWORD configured;
     DSBUFFERDESC descriptor;
     g_host_sound_paused_79e44c = 0;
     g_host_sound_volume_table_690a18[0] = -10000;
@@ -51,8 +50,8 @@ void __cdecl host_service_fdf0(void)
             volume = 0.0;
         g_host_sound_volume_table_690a18[index] = (SHORT)(volume - 200.0);
     }
-    configured = *(DWORD *)(g_registry_config + 16);
-    audio_native_fdd0((WORD)configured,(WORD)configured);
+    audio_native_fdd0((WORD)*(DWORD *)(g_registry_config + 16),
+                      (WORD)*(DWORD *)(g_registry_config + 16));
     memset(g_exe_799908,0,sizeof(g_exe_799908));
     memset(g_host_sound_bank_counters_698ed8,0,sizeof(g_host_sound_bank_counters_698ed8));
     memset(g_host_audio_channel_ids_799848,-1,sizeof(g_host_audio_channel_ids_799848));

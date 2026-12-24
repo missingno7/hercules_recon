@@ -618,6 +618,23 @@ void title_0d720(void)
     }
 }
 
+/* How an animation sound relates to its object: 0x54f0 tests 0x4000 of the sound number for an effect
+   that follows its owner. Same helper as in u09a40.c; its form is a hypothesis: the switch keeps the number
+   in a variable of its own, which the original register assignment of 0xd910 shows. */
+enum { TITLE_SOUND_PLAIN, TITLE_SOUND_LINKED };
+
+static __inline void play_object_sound(int id, TitleObject *owner, int mode)
+{
+    switch (mode) {
+    case TITLE_SOUND_PLAIN:
+        break;
+    case TITLE_SOUND_LINKED:
+        id |= 0x4000;
+        break;
+    }
+    title_054f0(id, owner);
+}
+
 void title_0d910(TitleObject *obj)
 {
     int s0, s1, s2, s3;
@@ -692,7 +709,7 @@ void title_0d910(TitleObject *obj)
             obj->unknown_034 = g_25968[g_2a3ac] + 0x20;
             g_2a3ac++;
             while (g_25968[g_2a3ac] == 999) {
-                title_054f0(g_25968[g_2a3ac + 1], 0);
+                play_object_sound(g_25968[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
                 g_2a3ac += 2;
             }
             if (g_25968[g_2a3ac] == -1) {
@@ -704,7 +721,7 @@ void title_0d910(TitleObject *obj)
         case 1:
             obj->unknown_034 = g_259b8[g_2a3ac] + 0x20;
             while (g_259b8[++g_2a3ac] == 999) {
-                title_054f0(g_259b8[g_2a3ac + 1], 0);
+                play_object_sound(g_259b8[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
                 g_2a3ac++;
             }
             if (g_259b8[g_2a3ac] == -1) {
@@ -771,7 +788,7 @@ void title_0d910(TitleObject *obj)
             obj->unknown_034 = g_25968[g_2a3ac] + 0x20;
             g_2a3ac++;
             while (g_25968[g_2a3ac] == 999) {
-                title_054f0(g_25968[g_2a3ac + 1], 0);
+                play_object_sound(g_25968[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
                 g_2a3ac += 2;
             }
             if (g_25968[g_2a3ac] == -1) {
@@ -783,7 +800,7 @@ void title_0d910(TitleObject *obj)
         case 1:
             obj->unknown_034 = g_259b8[g_2a3ac] + 0x20;
             while (g_259b8[++g_2a3ac] == 999) {
-                title_054f0(g_259b8[g_2a3ac + 1], 0);
+                play_object_sound(g_259b8[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
                 g_2a3ac++;
             }
             if (g_259b8[g_2a3ac] == -1) {
@@ -906,10 +923,10 @@ void title_0d910(TitleObject *obj)
                     if (g_2a284 & 0x2000) g_2a254 = 8; else g_2a254 = 9;
                 }
                 switch (g_25a28) {
-                case 0: title_054f0(0x4311, g_2a278); break;
-                case 1: title_054f0(0x4311, g_2a27c); break;
-                case 2: title_054f0(0x4311, g_2a280); break;
-                case 3: title_054f0(0x4311, g_2a274); break;
+                case 0: play_object_sound(0x311, g_2a278, TITLE_SOUND_LINKED); break;
+                case 1: play_object_sound(0x311, g_2a27c, TITLE_SOUND_LINKED); break;
+                case 2: play_object_sound(0x311, g_2a280, TITLE_SOUND_LINKED); break;
+                case 3: play_object_sound(0x311, g_2a274, TITLE_SOUND_LINKED); break;
                 }
             }
         }
@@ -978,10 +995,10 @@ void title_0d910(TitleObject *obj)
                     if (g_2a284 & 0x2000) g_2a254 = 8; else g_2a254 = 9;
                 }
                 switch (g_25a28) {
-                case 0: title_054f0(0x4311, g_2a278); break;
-                case 1: title_054f0(0x4311, g_2a27c); break;
-                case 2: title_054f0(0x4311, g_2a280); break;
-                case 3: title_054f0(0x4311, g_2a274); break;
+                case 0: play_object_sound(0x311, g_2a278, TITLE_SOUND_LINKED); break;
+                case 1: play_object_sound(0x311, g_2a27c, TITLE_SOUND_LINKED); break;
+                case 2: play_object_sound(0x311, g_2a280, TITLE_SOUND_LINKED); break;
+                case 3: play_object_sound(0x311, g_2a274, TITLE_SOUND_LINKED); break;
                 }
             }
         }
@@ -1203,7 +1220,7 @@ void title_0d910(TitleObject *obj)
             }
             g_2a25c = 1;
             g_2a390 = 0;
-            title_054f0(0x4316, g_2a278);
+            play_object_sound(0x316, g_2a278, TITLE_SOUND_LINKED);
             break;
         case 1:
             g_2a390++;
@@ -1216,7 +1233,7 @@ void title_0d910(TitleObject *obj)
                 }
                 g_2a25c = 2;
                 g_2a390 = 0;
-                title_054f0(0x4316, g_2a27c);
+                play_object_sound(0x316, g_2a27c, TITLE_SOUND_LINKED);
             }
             break;
         case 2:
@@ -1230,7 +1247,7 @@ void title_0d910(TitleObject *obj)
                 }
                 g_2a25c = 3;
                 g_2a390 = 0;
-                title_054f0(0x4316, g_2a280);
+                play_object_sound(0x316, g_2a280, TITLE_SOUND_LINKED);
             }
             break;
         case 3:
@@ -1244,7 +1261,7 @@ void title_0d910(TitleObject *obj)
                 }
                 g_2a25c = 4;
                 g_2a390 = 0;
-                title_054f0(0x4316, g_2a274);
+                play_object_sound(0x316, g_2a274, TITLE_SOUND_LINKED);
             }
             break;
         case 4:

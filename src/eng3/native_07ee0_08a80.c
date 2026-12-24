@@ -14,8 +14,13 @@ typedef char eng3_sprite_cell_size_is_12[sizeof(Eng3SpriteCell) == 12 ? 1 : -1];
 
 /* Zero-filled ENG3 .data cells: direct whole-pointer access at RVA 0x40584,
  * signed-byte count at 0x4078a, and the index DWORD at 0x3fa34. */
-void *g_eng3_cells_40584;
-signed char g_eng3_cell_count_4078a;
+typedef struct Eng3CellPair {
+    unsigned short first;
+    unsigned short second;
+} Eng3CellPair;
+Eng3CellPair *g_eng3_cells_40584;
+#include "map_hud_storage.h"
+extern Eng3Map g_eng3_map_40650;
 long g_eng3_resource_scan_index_3fa34;
 
 /* The native initializer touches mask_00/w_02 at each 12-byte stride for
@@ -38,33 +43,24 @@ void __cdecl eng3_07ee0(void *owner, int coordinate)
 
     /* Native 0x7ee4..0x7f01 sign-extends the low 13 bits of (arg-0xc00),
      * then divides by 24 with truncation toward zero. */
-    delta = (int)(((unsigned long)coordinate - 0x0c00UL) & 0x1fffUL);
-    if (delta >= 0x1000)
-        delta -= 0x2000;
+    delta = (int)((unsigned int)(coordinate - 0xc00) << 19) >> 19;
     eng3_07d10(owner, delta / 24);
 }
 
 void __cdecl eng3_082d0(void)
 {
-    int count;
     int index;
-    void *volatile *cell_address = &g_eng3_cells_40584;
-    volatile signed char *cell_count = &g_eng3_cell_count_4078a;
-    void *cells = *cell_address;
 
-    if (cells != 0)
-        title_0c330(cells);
+    if (g_eng3_cells_40584 != 0)
+        title_0c330(g_eng3_cells_40584);
 
-    count = *cell_count;
-    if (count != 0) {
-        title_0c450(&g_eng3_cells_40584, (unsigned long)(count * 4), 0);
-        count = *cell_count;
-    }
+    if (g_eng3_map_40650.count_18a != 0)
+        title_0c450((void **)&g_eng3_cells_40584,
+                    (unsigned long)(g_eng3_map_40650.count_18a * 4), 0);
 
-    for (index = 0; index < count; ++index) {
-        ((volatile unsigned short *)*cell_address)[index * 2] = 0;
-        ((volatile unsigned short *)*cell_address)[index * 2 + 1] = 0;
-        count = *cell_count;
+    for (index = 0; index < g_eng3_map_40650.count_18a; ++index) {
+        g_eng3_cells_40584[index].first = 0;
+        g_eng3_cells_40584[index].second = 0;
     }
 }
 
@@ -88,22 +84,16 @@ void __cdecl eng3_08540(void)
         return;
 
     candidate = (int)g_eng3_resource_scan_index_3fa34;
-    probes = 1;
-    for (;;) {
-        ++candidate;
-        if (candidate >= 10)
+    for (probes = 1; probes < 10; ++probes) {
+        if (++candidate >= 10)
             candidate = 1;
-        if (g_eng3_records_39548[candidate].residency_state == 1)
-            break;
-        ++probes;
-        if (probes >= 10) {
+        if (g_eng3_records_39548[candidate].residency_state == 1) {
             g_eng3_resource_scan_index_3fa34 = candidate;
+            eng3_08610(candidate, 1);
             return;
         }
     }
-
     g_eng3_resource_scan_index_3fa34 = candidate;
-    eng3_08610(candidate, 1);
 }
 
 void __cdecl eng3_085a0(void)
@@ -111,7 +101,7 @@ void __cdecl eng3_085a0(void)
     int index;
 
     for (index = 1; index < 10; ++index) {
-        unsigned short state = g_eng3_records_39548[index].residency_state;
+        int state = g_eng3_records_39548[index].residency_state;
         if (state == 4)
             title_04f00(index);
         if (state == 7) {
@@ -121,14 +111,15 @@ void __cdecl eng3_085a0(void)
     }
 }
 
-static int eng3_list_contains(const unsigned char *list, int index)
+static __inline int eng3_list_contains(const unsigned char *list, int index)
 {
-    if (list == 0)
-        return 0;
-    while (*list != 0xff) {
-        if ((int)*list == index)
-            return 1;
-        ++list;
+    unsigned char value;
+
+    if (list != 0) {
+        for (value = *list++; value != 0xff; value = *list++) {
+            if (index == value)
+                return 1;
+        }
     }
     return 0;
 }
@@ -147,24 +138,22 @@ void __cdecl eng3_089e0(const unsigned char *keep_first,
     eng3_085a0();
 }
 
+/* Arithmetic of the PSX getTPage() libgpu macro. */
+#define ENG3_TPAGE(tp, abr, x, y) \
+    ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | \
+     (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
+
 void __cdecl eng3_08a80(void)
 {
     int index;
+    Eng3SpriteCell *cell = g_eng3_sprite_cells_42560;
 
-    for (index = 0; index < 256; ++index) {
+    for (index = 0; index < 256; ++index, ++cell) {
         int band;
-        unsigned short value;
 
-        /* Algebraic form of the positive-index x86 shifts and masks at
-         * 0x8a90..0x8aeb. The source fields left untouched by the original
-         * loop remain untouched here as well. */
-        /* The native CDQ/AND corrections contribute zero because this loop's
-         * index is always nonnegative. */
-        band = ((index >> 3) & 1) + ((index >> 6) & 2);
-        value = (unsigned short)(0x80 | ((band & 1) ? 0x10 : 0) |
-                                ((band < 2) ? 0x0c : 0x0e));
-        g_eng3_sprite_cells_42560[index].mask_00 = 0;
-        g_eng3_sprite_cells_42560[index].w_02 = value;
+        cell->mask_00 = 0;
+        band = ((index / 8) & 1) + ((index / 64) & 2);
+        cell->w_02 = (unsigned short)ENG3_TPAGE(1, 0, (band / 2) * 128 + 768, -(band & 1) & 0x100);
     }
 
     g_eng3_sprite_cells_42560[0].mask_00 = 15;

@@ -27,7 +27,8 @@ extern int title_0c840(void *);
 extern int title_0c890(const void *, const void *);
 extern unsigned char *g_header_pointer_70d38;
 extern signed char g_root_count_70ed1;
-extern signed char g_eng3_cell_count_4078a;
+#include "map_hud_storage.h"
+extern Eng3Map g_eng3_map_40650;
 extern unsigned char *g_e3g_table_40664;
 extern void *g_eng3_cells_40584;
 extern void dispatch_local_2c60(short *, int, int);
@@ -44,12 +45,13 @@ extern unsigned short g_2bf6e, g_2bf58, g_2bf60;
 extern unsigned long g_e3g_40528, g_e3g_4052c;
 extern int g_eng3_42548;
 extern unsigned char *g_frame_resource_list_734e4, *g_frame_owner_list_73490, *g_frame_actor_list_734f8;
-extern unsigned short g_eng3_rect_35110[4];
+typedef struct Eng3Rect { short x, y, w, h; } Eng3Rect;
+extern Eng3Rect g_4d800[2];
 extern void eng1_05370(void *, unsigned int, unsigned int);
 extern void title_189e0(void *);
 extern void title_02dc0(void *);
 extern void eng3_08ca0(void *);
-extern void (__cdecl *g_frame_callbacks_4d6f8[])(void *);
+extern void (__cdecl *g_220d0[])(void *);
 extern ActorResource *g_2d324;
 extern unsigned long g_29d98, g_29d9c;
 extern int g_22148;
@@ -72,29 +74,30 @@ extern void title_04ea0(int);
 
 void eng3_07d10(void *owner, int offset)
 {
-    unsigned char *frame = g_eng3_frame_41448;
     unsigned char *primitive = EP(owner,0x58);
+    unsigned char *frame = g_eng3_frame_41448;
     unsigned char *commands = EP(owner,0x5c);
-    unsigned char *chain = frame + 0x2080;
-    unsigned int count = E16(owner,0x40);
-    short position[2];
+    unsigned char *chain;
+    int count;
+    short screen[4];    /* 8-byte record in the frame; only the pair at +4 is written */
     if (frame == g_eng3_frame_4144c)
-        primitive += (unsigned int)E16(owner,0x44) * 32;
+        primitive += E16(owner,0x44) * 32;
+    count = E16(owner,0x40) + 1;
+    chain = frame + 0x2080;
     title_0c760(commands);
     title_0c7b0();
     commands += 8;
-    while (count-- != 0) {
-        unsigned int x;
+    while (--count != 0) {
+        unsigned short x;
         int depth;
         unsigned char *link;
         title_0c810(primitive + 8);
-        title_0c840(position);
+        title_0c840(screen + 2);
         x = E16(primitive,8);
+        E16(primitive,0x10) = (unsigned short)(x - screen[2] / 2048 + 2);
         E16(primitive,0x18) = (unsigned short)(offset + x);
-        E16(primitive,0x10) = (unsigned short)(x - position[0] / 2048 + 2);
         E16(primitive,0x12) = E16(primitive,0xa);
-        /* 0x7d7b and 0x7daf address the same first WORD across PUSH/cleanup. */
-        depth = position[0] & ~3;
+        depth = screen[2] & ~3;
         if (depth < 0) depth = 0;
         else if (depth > 0x1ff4) depth = 0x1ff4;
         link = chain - depth;
@@ -112,24 +115,23 @@ void eng3_08050(void)
     unsigned char *table = g_header_pointer_70d38;
     int index;
     for (index = 0; index < g_root_count_70ed1; ++index) {
-        unsigned char *stream = table + E32(table,0);
-        unsigned int frames = E16(stream,0);
-        unsigned int period = E16(stream,2);
+        unsigned short *stream = (unsigned short *)(table + E32(table,0));
+        unsigned int frames = *stream++;
+        unsigned int period = *stream++;
         table += 4;
-        stream += 4;
         if (period != 0 && (long)g_engine_interface.context_004->tick_038 % (int)period == 0) {
             short rectangle[4];
             long tick;
             int frame_index;
             unsigned long pixels;
-            rectangle[0] = (short)E16(stream,0);
-            rectangle[1] = (short)E16(stream,2);
-            rectangle[2] = (short)E16(stream,4);
-            rectangle[3] = (short)E16(stream,6);
+            rectangle[0] = (short)*stream++;
+            rectangle[1] = (short)*stream++;
+            rectangle[2] = (short)*stream++;
+            rectangle[3] = (short)*stream++;
             tick = g_engine_interface.context_004->tick_038;
             frame_index = (tick / (int)period) % (int)frames;
             pixels = (unsigned long)frame_index * (long)rectangle[2] * (long)rectangle[3];
-            title_0c890(rectangle,stream + 8 + pixels * 2);
+            title_0c890(rectangle,stream + pixels);
         }
     }
 }
@@ -138,46 +140,46 @@ void eng3_08050(void)
 void eng3_08120(int index, int delta_x, int delta_y)
 {
     unsigned char *entry;
-    unsigned char *stream;
+    unsigned short *stream;
     unsigned int sx, sy, width, height, dx, dy;
     unsigned int x, y;
-    unsigned long cell_offset = (unsigned long)index * 4;
     short rectangle[4];
-    if (index >= g_eng3_cell_count_4078a)
+
+    if (index >= g_eng3_map_40650.count_18a)
         return;
-    entry = g_e3g_table_40664 + (unsigned long)index * 4;
-    stream = entry + E32(entry,0) + 6;
-    sx = E16(stream,0);
-    sy = E16(stream,2);
-    width = E16(stream,4);
-    height = E16(stream,6);
-    dx = E16(stream,8);
-    dy = E16(stream,10);
-    x = ((unsigned long)(long)(short)E16(g_eng3_cells_40584,cell_offset) + (unsigned long)delta_x) % width;
-    y = ((unsigned long)(long)(short)E16(g_eng3_cells_40584,cell_offset+2) + (unsigned long)delta_y) % height;
-    E16(g_eng3_cells_40584,cell_offset) = (unsigned short)x;
-    E16(g_eng3_cells_40584,cell_offset+2) = (unsigned short)y;
-    rectangle[0] = (short)(dx+x);
-    rectangle[1] = (short)(dy+y);
-    rectangle[2] = (short)(width-x);
-    rectangle[3] = (short)(height-y);
-    dispatch_local_2c60(rectangle,sx,sy);
-    rectangle[0] = (short)(dx+x);
+    entry = g_e3g_table_40664 + index * 4;
+    stream = (unsigned short *)(entry + *(unsigned long *)entry + 6);
+    sx = *stream++;
+    sy = *stream++;
+    width = *stream++;
+    height = *stream++;
+    dx = *stream++;
+    dy = *stream++;
+    x = (unsigned int)(((short (*)[2])g_eng3_cells_40584)[index][0] + delta_x) % width;
+    y = (unsigned int)(((short (*)[2])g_eng3_cells_40584)[index][1] + delta_y) % height;
+    ((short (*)[2])g_eng3_cells_40584)[index][0] = (short)x;
+    ((short (*)[2])g_eng3_cells_40584)[index][1] = (short)y;
+    rectangle[0] = (short)(dx + x);
+    rectangle[1] = (short)(dy + y);
+    rectangle[2] = (short)(width - x);
+    rectangle[3] = (short)(height - y);
+    dispatch_local_2c60(rectangle, sx, sy);
+    rectangle[0] = (short)(dx + x);
     rectangle[1] = (short)dy;
-    rectangle[2] = (short)(width-x);
+    rectangle[2] = (short)(width - x);
     rectangle[3] = (short)y;
-    dispatch_local_2c60(rectangle,sx,sy+height-y);
-    sx += width-x;
+    dispatch_local_2c60(rectangle, sx, sy + height - y);
+    sx += width - x;
     rectangle[0] = (short)dx;
-    rectangle[1] = (short)(dy+y);
+    rectangle[1] = (short)(dy + y);
     rectangle[2] = (short)x;
-    rectangle[3] = (short)(height-y);
-    dispatch_local_2c60(rectangle,sx,sy);
+    rectangle[3] = (short)(height - y);
+    dispatch_local_2c60(rectangle, sx, sy);
     rectangle[0] = (short)dx;
     rectangle[1] = (short)dy;
     rectangle[2] = (short)x;
     rectangle[3] = (short)y;
-    dispatch_local_2c60(rectangle,sx,sy+height-y);
+    dispatch_local_2c60(rectangle, sx, sy + height - y);
 }
 
 typedef void (__cdecl *E3gActorIndexCallback)(void *, int);
@@ -293,20 +295,20 @@ void eng3_07b90(void *owner)
         return;
     ++g_e3g_draw_count_3fa28;
     remainder = (int)(0x100UL-E32(owner,0x4c));
+    rectangle[1] = (unsigned short)(E16(owner,0x4c)+0x100);
     rectangle[3] = (unsigned short)remainder;
     rectangle[0] = 0x7f;
-    rectangle[1] = (unsigned short)(E16(owner,0x4c)+0x200);
+    rectangle[1] += 0x100;
     title_0c890(rectangle,EP(owner,0x64));
     rectangle[1] = 0x100;
     rectangle[3] = E16(owner,0x4c);
     rectangle[0] = 0x7f;
-    rectangle[1] = 0x200;
+    rectangle[1] += 0x100;
     title_0c890(rectangle,EP(owner,0x64)+(unsigned long)(remainder/2)*4);
     E32(owner,0x4c) = (E8(owner,0x21)+E32(owner,0x4c)) & 0xff;
     for (i=0;i<4;++i) {
-        long phase = (long)((unsigned long)i + g_engine_interface.context_004->tick_038*8);
-        int frame = phase % (int)E16(owner,0x44);
-        (*(E3gActorIndexCallback *)((unsigned char *)owner+0x110))(owner,frame);
+        (*(E3gActorIndexCallback *)((unsigned char *)owner+0x110))(owner,
+            (long)(g_engine_interface.context_004->tick_038*8 + i) % (int)E16(owner,0x44));
     }
 }
 
@@ -314,6 +316,7 @@ void eng3_07b90(void *owner)
 void eng3_08b20(void)
 {
     unsigned char *node;
+    unsigned char *owners;
     g_e3g_40528 = 0;
     g_e3g_4052c = 0;
     g_eng3_42548 = 1;
@@ -323,11 +326,12 @@ void eng3_08b20(void)
     eng1_05370(g_alternate_actor_pool,g_2bf6e,0x94);
     eng1_05370(g_eng3_middle_actor_pool,g_2bf58,0xec);
     eng1_05370(g_eng3_actor_42540,g_2bf60,0x134);
-    g_eng3_rect_35110[3] = 0xf0;
-    g_eng3_rect_35110[1] = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
+    g_4d800[0].y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
+    g_4d800[0].h = 0xf0;
     g_29d94 = 0;
     g_29d90 = 0;
-    title_189e0(g_frame_owner_list_73490);
+    owners = g_frame_owner_list_73490;
+    title_189e0(owners);
     node = g_frame_actor_list_734f8;
     while (node != (unsigned char *)-1) {
         if (E32(g_engine_interface.context_004,0x40) == 0)
@@ -337,13 +341,13 @@ void eng3_08b20(void)
     node = g_frame_resource_list_734e4;
     while (node != (unsigned char *)-1) {
         unsigned long flags = E32(node,0x54);
-        if (flags & 0x40000000UL) {
+        if ((flags & 0x40000000UL) == 0x40000000UL) {
             E16(node,0xc) = (unsigned short)((long)E32(node,0) >> 16);
             E16(node,0xe) = (unsigned short)((long)E32(node,4) >> 16);
             E16(node,0x10) = 4;
             title_02dc0(node);
         } else if (flags & 0x20000000UL) {
-            g_frame_callbacks_4d6f8[E8(node,0x23)](node);
+            g_220d0[E8(node,0x23)](node);
         } else if (eng3_24a80(node) == -1) {
             E8(node,0x1f) |= 8;
         } else {
@@ -420,8 +424,9 @@ int eng3_08610(int index, int mode)
 
 void eng3_08340(const unsigned char *first, const unsigned char *second)
 {
-    ActorResource *record;
+    int i;
     int index;
+    unsigned short *clear;
     g_29d94 = 0;
     g_29d90 = 0;
     eng3_089e0(first, second);
@@ -430,40 +435,39 @@ void eng3_08340(const unsigned char *first, const unsigned char *second)
     eng3_084b0(first, second);
     if (g_eng3_shape_count_40788 != 0)
         g_eng3_records_39548[0].residency_state = 3;
-    for (record = &g_eng3_records_39548[1];
-         record < &g_eng3_records_39548[10]; ++record) {
-        unsigned short *clear = (unsigned short *)record->references;
+    for (i = 1; i < 10; ++i) {
+        ActorResource *record = &g_eng3_records_39548[i];
+        clear = (unsigned short *)record->references;
         if (clear == 0 || record->residency_state != 3)
             continue;
-        index = 0;
-        do {
+        for (index = 0; index <= record->entry_count; ++index) {
             clear[0] = 0;
             clear[1] = 0;
             clear += 2;
-            ++index;
-        } while (index <= (int)record->entry_count);
-        for (index = 1; index <= (int)record->entry_count; ++index) {
+        }
+        index = 1;
+        if (record->entry_count >= 1) do {
             unsigned char *base = (unsigned char *)record->references +
-                                  (unsigned int)record->entry_count * 4 + 8;
+                                  record->entry_count * 4 + 8;
             long packed = ((long *)base)[index];
             if (packed & 0x40) {
                 const unsigned char *frame = base + (packed >> 8);
-                unsigned int count = *frame++;
+                unsigned char count = *frame++;
                 if (count != 0) {
                     unsigned short *slot =
                         (unsigned short *)record->references + index * 2;
                     const unsigned char *payload;
                     const unsigned long *pair;
                     slot[0] = 0x40;
-                    payload = frame + (int)*(const signed char *)frame * 6 + 7;
+                    payload = frame + *(const signed char *)frame * 6 + 5;
                     pair = (const unsigned long *)(base +
-                        (unsigned int)*(const unsigned short *)base * 4 + 4);
-                    *(unsigned long *)g_engine_interface.opaque_010[0] = pair[0];
+                        *(const unsigned short *)base * 4 + 4);
+                    ((unsigned long *)g_engine_interface.opaque_010[0])[0] = pair[0];
                     ((unsigned long *)g_engine_interface.opaque_010[0])[1] = pair[1];
-                    slot[1] = eng3_9da0(payload, count, 0x40);
+                    slot[1] = eng3_9da0(payload + 2, count, 0x40);
                 }
             }
-        }
+        } while (++index <= record->entry_count);
     }
     title_0c6f0();
     title_041d0();

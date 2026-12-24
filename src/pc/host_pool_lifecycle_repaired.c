@@ -51,10 +51,9 @@ void __cdecl bulk_free(U32 pool_id)
     while (cursor < end) {
         descriptor = cursor->descriptor;
         if ((descriptor & (POOL_FREE | POOL_PINNED)) == 0) {
-            void **owner_slot = cursor[1].owner_slot;
-            void *owner = *owner_slot;
-            if (owner != 0)
-                host_free(owner);
+            void **owner = cursor[1].owner_slot;
+            if (*owner != 0)
+                host_free(*owner);
         }
         cursor += descriptor & POOL_SIZE;
     }
@@ -64,76 +63,61 @@ void __cdecl bulk_free(U32 pool_id)
 
 U32 __cdecl compact_pool(U32 pool_id, U32 byte_limit)
 {
-    U32 remaining = count_used(pool_id) - 1;
     U32 moved_words = 0;
+    int remaining;
+    int used;
+    int ordinal;
+    PoolWord *cursor;
+    PoolWord *end;
+    PoolWord *destination;
+    U32 descriptor;
+    U32 words;
+    U32 bytes;
+    U32 next_words;
+    void **owner_slot;
 
-    if ((S32)remaining < 0)
-        return 1;
-
-    while ((S32)remaining >= 0) {
-        PoolWord *cursor = g_host_pool.starts[pool_id];
-        PoolWord *end = g_host_pool.ends[pool_id];
-        U32 ordinal = 0;
-        U32 descriptor;
-        U32 words;
-        U32 next_descriptor;
-        U32 free_words;
-        U32 bytes;
-        void **owner_slot;
-        PoolWord *destination;
-        void *new_payload;
+    used = count_used(pool_id);
+    for (remaining = used - 1; remaining >= 0; --remaining) {
+        cursor = g_host_pool.starts[pool_id];
+        end = g_host_pool.ends[pool_id];
+        ordinal = 0;
 
         while (cursor < end) {
             descriptor = cursor->descriptor;
-            if ((descriptor & POOL_FREE) == 0) {
-                if (remaining == ordinal)
-                    goto selected_block;
+            if ((descriptor & POOL_FREE) != POOL_FREE) {
+                if (remaining == ordinal) {
+                    words = cursor->descriptor;
+                    if ((words & POOL_PINNED) == 0) {
+                        words &= POOL_SIZE;
+                        bytes = words << 2;
+                        next_words = cursor[words].descriptor;
+                        if ((next_words & POOL_FREE) == POOL_FREE) {
+                            next_words &= POOL_SIZE;
+                            owner_slot = cursor[1].owner_slot;
+                            destination = cursor + next_words;
+                            if (byte_limit != 0 && moved_words + bytes > byte_limit)
+                                return 0;
+
+                            reverse_dword_copy(destination, cursor, bytes);
+                            moved_words += words;
+                            cursor->descriptor = POOL_FREE | next_words;
+                            destination->descriptor = words;
+                            destination[1].owner_slot = owner_slot;
+                            destination += 2;
+                            *owner_slot = destination;
+
+                            coalesce_pool(pool_id);
+                            host_diagnostic(g_fmt_compact, pool_id, destination, (words << 2) - 8);
+                            if (moved_words > 0x8000)
+                                return 0;
+                        }
+                    }
+                    break;
+                }
                 ++ordinal;
             }
             cursor += descriptor & POOL_SIZE;
         }
-
-        --remaining;
-        continue;
-
-selected_block:
-        descriptor = cursor->descriptor;
-        if (descriptor & POOL_PINNED) {
-            --remaining;
-            continue;
-        }
-
-        words = descriptor & POOL_SIZE;
-        next_descriptor = cursor[words].descriptor;
-        if ((next_descriptor & POOL_FREE) == 0) {
-            --remaining;
-            continue;
-        }
-
-        free_words = next_descriptor & POOL_SIZE;
-        bytes = words << 2;
-        owner_slot = cursor[1].owner_slot;
-        destination = cursor + free_words;
-
-        if (byte_limit != 0 && moved_words + bytes > byte_limit)
-            return 0;
-
-        reverse_dword_copy(destination, cursor, bytes);
-        moved_words += words;
-
-        cursor->descriptor = POOL_FREE | free_words;
-        destination->descriptor = words;
-        destination[1].owner_slot = owner_slot;
-        new_payload = (void *)&destination[2];
-        *owner_slot = new_payload;
-
-        coalesce_pool(pool_id);
-        host_diagnostic(g_fmt_compact, pool_id, new_payload, bytes - 8);
-
-        if (moved_words > 0x8000)
-            return 0;
-
-        --remaining;
     }
 
     return 1;

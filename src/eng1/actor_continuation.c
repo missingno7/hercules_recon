@@ -37,9 +37,9 @@ typedef struct ScriptWord { short value,unknown; } ScriptWord;
 typedef struct Callback8 { void (*initialize)(Actor *); long unknown; } Callback8;
 typedef struct Callback12 { void (*initialize)(Actor *); long unknown[2]; } Callback12;
 extern ScriptWord g_frame_script_58d50_prefix[];
-extern unsigned char g_spawn_gate;
-extern long g_countdown,g_effect_speed,g_effect_phase;
-extern Actor *g_focus;
+extern long g_cluster_tick_6fe30;
+extern long g_countdown,g_cluster_camera_shake_6fe1c,g_cluster_effect_6fde0;
+extern Actor *g_normal_actor_pool;
 extern unsigned char *g_collision_context;
 extern Callback8 *g_configuration_dword_7139c;
 extern Callback12 *g_configuration_dword_71370;
@@ -52,8 +52,8 @@ extern void play_sound(int,int);
 extern void finish_actor(Actor *);
 extern void attach_actor(Actor *,int);
 extern int query_collision(void *,Actor *);
-extern void resolve_collision(Actor *,int,int);
-extern void play_actor_sound(int,Actor *,Actor *);
+extern long eng1_native_code_target_00266a0(Actor *,int,int);
+extern void LinkedSoundFxAt_75e3(unsigned short,Actor *,Actor *);
 
 void tick_scripted_actor(Actor *p)
 {
@@ -76,26 +76,27 @@ void eng1_21aa0(Actor *p)
 {
     Actor *child;
     long offset;
-    if(!(g_spawn_gate&3)) {
+    if(!((unsigned char)g_cluster_tick_6fe30&3)) {
         if(!random_limit(8)) {
             child=spawn_normal((long)random_limit(0x1000)<<16,
                 p->y-0x1680000,p->z-((long)random_limit(0x15c)<<16)-0xd80000,0x34);
+            if(child) g_configuration_dword_71370[52].initialize(child);
         } else {
-            if(!(g_focus->velocity_x&0xffff0000)) offset=(long)random_limit(0x40)-0x20;
+            if(!(g_normal_actor_pool->velocity_x&0xffff0000)) offset=(long)random_limit(0x40)-0x20;
             else {
                 offset=random_limit(0x20)+0x78;
-                if(g_focus->direction_x) offset=-offset;
+                if(g_normal_actor_pool->direction_x) offset=-offset;
             }
-            child=spawn_normal(g_focus->x+(offset<<16),g_focus->y-0x1180000,g_focus->z,0x34);
+            child=spawn_normal(g_normal_actor_pool->x+(offset<<16),g_normal_actor_pool->y-0x1180000,g_normal_actor_pool->z,0x34);
+            if(child) g_configuration_dword_71370[52].initialize(child);
         }
-        if(child) g_configuration_dword_71370[52].initialize(child);
     }
     child=spawn_kind((long)random_limit(0x1000)<<16,p->y-0x1680000,
         p->z-((long)random_limit(0x15c)<<16)-0xd80000,0x202a);
     if(child) g_configuration_dword_7139c[42].initialize(child);
-    g_effect_speed=0x40000;
+    g_cluster_camera_shake_6fe1c=0x40000;
     if(g_countdown<0) {
-        g_effect_speed=0;
+        g_cluster_camera_shake_6fe1c=0;
         finish_actor(p);
     }
 }
@@ -123,7 +124,7 @@ void initialize_spinning_particle(Actor *p)
 void tick_spinning_particle(Actor *p)
 {
     Actor *child;
-    unsigned int n=0;
+    unsigned int n;
     int collision;
     p->x+=p->velocity_x<<16;
     p->y+=p->velocity_y<<16;
@@ -134,7 +135,8 @@ void tick_spinning_particle(Actor *p)
     p->angle_z=(p->angle_z+p->spin_z.step)&4095;
     collision=query_collision(g_collision_context+0x88,p);
     if(p->y>=0x2d80000 || collision) {
-        if(collision) resolve_collision(p,0,0);
+        if(collision) eng1_native_code_target_00266a0(p,0,0);
+        n=0;
         random_limit(4);
         do {
             child=spawn_kind(p->x,p->y,p->z,0x202a);
@@ -144,13 +146,19 @@ void tick_spinning_particle(Actor *p)
         child=spawn_kind(p->x,p->y+0x100000,p->z,0x202b);
         if(child) g_configuration_dword_7139c[43].initialize(child);
         if(!random_limit(2)) switch(random_limit(10)) {
-        case 0:case 1:case 2:play_actor_sound(0xd1cf,child,p);break;
-        case 3:case 4:case 5:play_actor_sound(0xd1d0,child,p);break;
-        case 6:case 7:case 8:play_actor_sound(0xd1d2,child,p);break;
-        case 9:play_actor_sound(0xd1d1,child,p);break;
+        case 0:LinkedSoundFxAt_75e3(0xd1cf,child,p);break;
+        case 1:LinkedSoundFxAt_75e3(0xd1cf,child,p);break;
+        case 2:LinkedSoundFxAt_75e3(0xd1cf,child,p);break;
+        case 3:LinkedSoundFxAt_75e3(0xd1d0,child,p);break;
+        case 4:LinkedSoundFxAt_75e3(0xd1d0,child,p);break;
+        case 5:LinkedSoundFxAt_75e3(0xd1d0,child,p);break;
+        case 6:LinkedSoundFxAt_75e3(0xd1d2,child,p);break;
+        case 7:LinkedSoundFxAt_75e3(0xd1d2,child,p);break;
+        case 8:LinkedSoundFxAt_75e3(0xd1d2,child,p);break;
+        case 9:LinkedSoundFxAt_75e3(0xd1d1,child,p);break;
         }
         remove_actor(p);
-        g_effect_phase=3;
+        g_cluster_effect_6fde0=3;
     }
 }
 /* Duplicate retained for proof; canonical provider: src/shared/linked_particle.c. */
