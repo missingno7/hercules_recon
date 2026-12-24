@@ -56,6 +56,17 @@ class Rules(unittest.TestCase):
         out = self.grades()
         self.assertEqual(out['grades'], {'a': 'A', 'b': 'A', 'c': 'B'})
 
+    def test_zero_object_may_span_the_end_of_the_file_backed_data(self):
+        zero = lambda size: dict(size=size, payload=None, refs=[])
+        self.assertIsNone(c.payload_local(self.image, 0x30f0, zero(0x40)))
+        self.assertIn('not zero', c.payload_local(self.image, 0x2ff0, zero(0x200)))   # starts before the data
+        self.assertIn('not zero', c.payload_local(self.image, 0x3ff0, zero(0x40)))    # runs past the section
+        self.image.data[0x30ff] = 1
+        self.assertIn('not zero', c.payload_local(self.image, 0x30f0, zero(0x40)))
+        self.image.data[0x30ff] = 0
+        self.image.fixups = {0x3100}
+        self.assertIn('fixups', c.payload_local(self.image, 0x30f0, zero(0x40)))
+
     def test_identical_bodies_are_one_witness(self):
         self.row('a', [ref('_g', 0x3200)], body='same')
         self.row('b', [ref('_g', 0x3200)], body='same')

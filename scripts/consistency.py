@@ -570,6 +570,10 @@ def payload_local(image, base, definition):
         zone = image.zone(base, size)
         if zone == 'zero' or (zone == 'file' and not any(image.read(base, size))):
             return None
+        # LINK 5 lets .bss start in the last file-backed page of .data, so one object may span both.
+        filed = next((n for n in range(size - 1, 0, -1) if image.zone(base, n) == 'file'), 0) if zone is None else 0
+        if filed and image.zone(base + filed, size - filed) == 'zero' and not any(image.read(base, filed)):
+            return None
         return 'zero definition is not zero in the image'
     if image.zone(base, size) != 'file':
         return 'initialized definition outside file-backed data'
