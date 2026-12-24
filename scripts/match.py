@@ -259,7 +259,7 @@ def compile_inputs(source, flags, toolchain):
             raise ValueError('Unsupported grouped compile input flag: ' + flag)
         index += 1
     include_dirs.append(toolchain / 'include')
-    result = {}
+    result, absent, shipped = {}, [], (toolchain / 'include').resolve()
 
     def visit(path):
         path = path.resolve()
@@ -279,9 +279,19 @@ def compile_inputs(source, flags, toolchain):
             choices = [root / (name[1] or name[2]) for root in roots]
             found = next((p for p in choices if p.is_file()), None)
             if found is None:
+                # A pinned toolchain header may name a file the toolchain never shipped (d3d.h: "d3dcom.h" for
+                # non-Windows). An active one is fatal to CL (C1083), so an accepted object proves it was skipped,
+                # and a file that appears later is refused below or becomes an unexpected input.
+                if path.is_relative_to(shipped) and name[1]:
+                    absent.append((path, name[1]))
+                    continue
                 raise ValueError('Unresolved include in ' + str(path) + ': ' + directive[2])
             visit(found)
     visit(source)
+    # CL also searches the folders of the files that include a header.
+    for path, name in absent:
+        if any((folder / name).is_file() for folder in {p.parent for p in result}):
+            raise ValueError('Unresolved include in ' + str(path) + ': "' + name + '"')
     return result
 
 
@@ -382,6 +392,8 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         raise ValueError('Relocation candidates must be included in verification')
     groups, targets, references, evidence_inputs = {}, {}, {}, {}
     storage_profiles, storage_evidence, alias_records = {}, {}, {}
+    from initialized_owner import PROFILE as INITIALIZED_OWNER
+    initialized_profiles = {}
     member_records = {}
     reference_snapshot = ReferenceSnapshot(original_root, historical_evidence)
     for row in rows:
@@ -410,6 +422,12 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                     storage_evidence[row['id']] = observed
                     file_data_review(record, name, row, rows,
                                      set(pending))
+                if record.get('data_profile') == INITIALIZED_OWNER:
+                    from initialized_owner import owner_profile as initialized_profile
+                    profile = initialized_profile(record, name, ROOT)
+                    storage_profiles[(row['id'], name)] = profile
+                    initialized_profiles[(row['id'], name)] = (profile[0], (*profile[1], '/Z7'))
+                    storage_evidence[row['id']] = observed
                 if record.get('kind') == 'bss':
                     if record.get('owner_storage') == 'complete-owner-member-v1':
                         from member_storage import owner_wrapper, profile as member_profile
@@ -490,6 +508,23 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
         groups.setdefault((source, tuple(row['flags'])), []).append(row)
     contexts = {key: compile_inputs(*key, toolchain) for key in groups}
     owner_contexts = {key: compile_inputs(*key, toolchain) for key in dict.fromkeys(storage_profiles.values())}
+    debug_contexts = {key: owner_contexts[storage_profiles[selection]]
+                      for selection, key in initialized_profiles.items()}
+
+    def compile_context_for(key):
+        source, flags = key
+        # The verifier appends /Z7 solely to read the owner's compiler type records.
+        include_flags = flags[:-1] if key in debug_contexts else flags
+        return compile_inputs(source, include_flags, toolchain)
+
+    if initialized_profiles:
+        from initialized_owner import verify_disjoint
+        by_target = {}
+        for row in rows:
+            bound = references[row['id']][0].get('symbols', {}) if row['id'] in references else {}
+            by_target.setdefault(row['target'], []).extend(bound.items())
+        for records in by_target.values():
+            verify_disjoint(records)
     alias_profiles, alias_wrappers, alias_origins, caller_alias_profiles = {}, {}, {}, {}
     row_by_id = {row['id']: row for row in rows}
     for (row_id, name), (header, names) in alias_records.items():
@@ -535,10 +570,11 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
     for (row_id, name), key in storage_profiles.items():
         if any(storage_evidence[row_id].get(path) != expected for path, expected in owner_contexts[key].items()
                if not ((row_id, name) in member_records and path == key[0])):
-            label = ('File data owner' if references[row_id][0]['symbols'][name].get('data_profile') ==
+            label = ('Initialized data owner' if (row_id, name) in initialized_profiles else
+                     'File data owner' if references[row_id][0]['symbols'][name].get('data_profile') ==
                      'file-data-owner-v1' else 'Loader-zero owner')
             raise ValueError(label + ' source/include context must be independently pinned: ' + name)
-    all_contexts = {**contexts, **owner_contexts, **alias_contexts}
+    all_contexts = {**contexts, **owner_contexts, **alias_contexts, **debug_contexts}
     for key, members in groups.items():
         if any(contexts[key][key[0]] != row['proof']['source_sha256'] for row in members):
             raise ValueError('Source changed while freezing compile inputs')
@@ -569,7 +605,7 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                 raise ValueError('Compile inputs changed during verification: ' + str(path))
         if resolve_includes:
             for key, expected in all_contexts.items():
-                if compile_inputs(*key, toolchain) != expected:
+                if compile_context_for(key) != expected:
                     raise ValueError('Include resolution changed during verification: ' + str(key[0]))
 
     stable()
@@ -584,19 +620,19 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
             return obj, command
         # Re-resolve the active group around its compile. Hash every unique
         # frozen input between groups; do not reparse every other TU N times.
-        if compile_inputs(source, flags, toolchain) != all_contexts[key]:
+        if compile_context_for(key) != all_contexts[key]:
             raise ValueError('Include resolution changed before compilation')
         obj, command = compile_source(source, list(flags), toolchain)
         objects[obj] = digest(obj.read_bytes())
         stable()
-        if compile_inputs(source, flags, toolchain) != all_contexts[key]:
+        if compile_context_for(key) != all_contexts[key]:
             raise ValueError('Include resolution changed during compilation')
         compiled[key] = (obj, command)
         return obj, command
 
     for key in owner_contexts:
         build_profile(key)
-    for key in alias_contexts:
+    for key in (*alias_contexts, *debug_contexts):
         build_profile(key)
     for (source, flags), members in groups.items():
         obj, command = build_profile((source, flags))
@@ -626,11 +662,18 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                                         for record in binding.get('symbols', {}).values()):
                     from local_byte_tables import relocated_compare
                 owners = {name: compiled[key][0] for (row_id, name), key in storage_profiles.items() if row_id == row['id']}
+                debug = {name: compiled[key][0] for (row_id, name), key in initialized_profiles.items()
+                         if row_id == row['id']}
+                if debug:
+                    if any(record.get('owner_storage') == 'complete-owner-member-v1'
+                           for record in binding.get('symbols', {}).values()):
+                        raise ValueError('Initialized data and complete-owner member profiles cannot be combined')
+                    from initialized_owner import relocated_compare
                 aliases = {name: compiled[alias_profiles[(row['id'], name)]][0]
                            for row_id, name in alias_profiles if row_id == row['id']}
                 result = relocated_compare(obj, row['symbol'], (original_root or ROOT) / row['target'],
                                            int(row['rva'], 0), row['size'], binding, storage_owners=owners,
-                                           storage_aliases=aliases)
+                                           storage_aliases=aliases, **({'debug_owners': debug} if debug else {}))
                 if any(isinstance(check, dict) and check.get('profile') == 'file-data-owner-v1'
                        for check in result.get('data_checks', [])):
                     from file_data_owner import review_host_names
@@ -640,6 +683,8 @@ def verify_rows(rows, toolchain=DEFAULT_TOOLCHAIN, original_root=None, relocatio
                         command=compiled[storage_profiles[(row['id'], name)]][1],
                         compile_inputs={str(p): h for p, h in owner_contexts[storage_profiles[(row['id'], name)]].items()})
                         for name, owner in owners.items()}
+                for name, debug_object in debug.items():
+                    result['storage_objects'][name]['codeview_object_sha256'] = objects[debug_object]
                 for name, owner_object in owners.items():
                     record = binding.get('symbols', {}).get(name, {})
                     if record.get('owner_storage') == 'complete-owner-member-v1':
@@ -818,3 +863,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

@@ -70,6 +70,32 @@ class GroupedMatchingTests(unittest.TestCase):
                     match.verify_rows(rows, self.root / 'toolchain')
         self.compiler.assert_not_called()
 
+    def shipped_header(self, text):
+        tool = self.root / 'toolchain'
+        (tool / 'include').mkdir(parents=True)
+        (tool / 'include/shipped.h').write_bytes(text)
+        self.source.write_bytes(b'#include <shipped.h>\nint sample(void) { return 0; }\n')
+        return lambda: match.compile_inputs(self.source, ['/O2'], tool)
+
+    def test_toolchain_header_may_name_a_file_it_never_shipped(self):
+        scan = self.shipped_header(b'#ifdef _WIN32\n#else\n#include "never.h"\n#endif\n')
+        self.assertEqual({p.name for p in scan()}, {'source.c', 'shipped.h'})
+        # CL would find it beside the including source, so its bytes could be active and unpinned.
+        (self.root / 'never.h').write_bytes(b'int hidden;\n')
+        with self.assertRaisesRegex(ValueError, 'Unresolved include'):
+            scan()
+        (self.root / 'never.h').unlink()
+        (self.root / 'toolchain/include/never.h').write_bytes(b'int now_shipped;\n')
+        self.assertIn('never.h', {p.name for p in scan()})
+
+    def test_missing_include_stays_an_error_elsewhere(self):
+        scan = self.shipped_header(b'#include <never.h>\n')
+        with self.assertRaisesRegex(ValueError, 'Unresolved include'):
+            scan()
+        self.source.write_bytes(b'#include "never.h"\n')
+        with self.assertRaisesRegex(ValueError, 'Unresolved include'):
+            scan()
+
     def add_headers(self):
         self.source.write_bytes(b'#include"first.h"\nint sample(void) { return 0; }\n')
         (self.root / 'first.h').write_bytes(b'#include "second.h"\n')
