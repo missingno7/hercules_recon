@@ -220,8 +220,15 @@ class LinkTests(unittest.TestCase):
         with self.assertRaisesRegex(linked.LinkRefused, 'FUNCTION_MATCH'):
             linked.promote('FIX.DLL', [strict_id])
         promote_ids = [r['id'] for r in state['functions'][1:] if r['source'] == 'src/fix/a.c'][:1]
+        # Another module's build of the source under other flags still checks the function: its own masked group.
+        twin = dict(next(r for r in state['functions'] if r['id'] == promote_ids[0]), id='twin', target='oracle/TWIN.DLL',
+                    flags=['/O2', '/DTWIN'])
+        twin['proof'] = dict(twin['proof'], co_defined_functions=['_other'])
+        state['functions'].append(twin)
+        self.f.root.joinpath('recovery.json').write_text(json.dumps(state, indent=2) + '\n')
         linked.promote('FIX.DLL', promote_ids)
         state = json.loads(self.f.root.joinpath('recovery.json').read_text())
+        self.assertEqual(state['functions'].pop(), twin)
         promoted = next(r for r in state['functions'] if r['id'] == promote_ids[0])
         self.assertEqual(promoted['status'], linked.STATUS)
         for key in ('scope', 'link_plan_sha256', 'source_sha256', 'sources_sha256', 'image_sha256',

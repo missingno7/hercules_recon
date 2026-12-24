@@ -481,8 +481,10 @@ def promote(module, ids, **kw):
     for r in masked:
         if r['proof']['source_sha256'] != report['sources'][r['source']]:
             raise LinkRefused(f"{r['id']}: masked proof is stale; restage {r['source']} first")
-    for source, symbols in promoted.items():
-        siblings = [r for r in masked if r['source'] == source]
+    # Each (source, flags) build of the source is one masked group with its own pinned set.
+    for source, flags in sorted({(r['source'], tuple(r.get('flags') or ['/O2'])) for r in masked}):
+        symbols = promoted[source]
+        siblings = [r for r in masked if (r['source'], tuple(r.get('flags') or ['/O2'])) == (source, flags)]
         remaining = {r['symbol'] for r in siblings}
         for r in siblings:
             co = (set(r['proof'].get('co_defined_functions', [])) | symbols) - remaining

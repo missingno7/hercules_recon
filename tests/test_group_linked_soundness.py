@@ -975,7 +975,7 @@ class OriginalNativeWitnessTests(unittest.TestCase):
                 record = binding['symbols'][name]
                 pe = PE(ROOT / row['target'])
                 self.native_verify(pe, record, row)  # real outside-caller positive
-                host = self.rows[member]
+                host = dict(self.rows[member], status='CODEGEN_SIMILAR')  # a pending member, whatever it is by now
                 with self.assertRaisesRegex(ValueError, 'independent|overlaps'):
                     self.native_verify(pe, record, host)
                 module = Path(row['target']).name
