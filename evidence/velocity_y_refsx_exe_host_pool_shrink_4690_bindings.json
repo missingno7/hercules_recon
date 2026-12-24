@@ -1,0 +1,93 @@
+{
+ "evidence_files": {
+  "evidence/bind3_bindings_2026_10_27.json": "71cc5bab6f49ca985cd78f39222c0858ae1f24448a9693fb1a7b8ac86070e6b6",
+  "evidence/velocity_y_refsx_library_closure.json": "2a6e542d3d7e784a4012e89519e5948e0f664680b9452b7e4117b9359fd4580a",
+  "evidence/velocity_y_refsx_review_2.json": "0cf6fad1cd18949cba409b5beee0190f1343793dfa1172038394190e7c2ece79",
+  "src/pc/host_pool_repaired.c": "f12d2f779b4f86fa6dec4fea1da46b5df527e70fd6ab7856173503045a873869",
+  "src/pc/host_pool_shrink.c": "33663d1a078f6255134b018dd092cad71bb27b97e43a935362d0cb6450f149ec",
+  "src/pc/host_pool_shrink_format.c": "642849e32fc0879950f2284d0ad19e0c3f794f7cf3b13872f710e7690ce4661a",
+  "work/discs/pc_install/HERCULES.EXE": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d"
+ },
+ "function_identities": {
+  "exe.host_pool_coalesce_4830": {
+   "ledger_status": "CODEGEN_SIMILAR",
+   "origin": "recovery.json#functions.exe.host_pool_coalesce_4830; the CODEGEN_SIMILAR ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 18480,
+   "size": 96,
+   "source": "src/pc/host_pool_repaired.c",
+   "source_sha256": "f12d2f779b4f86fa6dec4fea1da46b5df527e70fd6ab7856173503045a873869",
+   "symbol": "_coalesce_pool",
+   "target": "work/discs/pc_install/HERCULES.EXE",
+   "target_sha256": "587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d"
+  }
+ },
+ "functions": {
+  "exe.host_pool_shrink_4690": {
+   "symbols": {
+    "_coalesce_pool": {
+     "evidence": [
+      "function_identities:exe.host_pool_coalesce_4830"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 147,
+       "type": 20
+      }
+     ],
+     "rva": 18480,
+     "size": 96
+    },
+    "_g_fmt_remalloc": {
+     "evidence": [
+      "evidence/velocity_y_refsx_review_2.json#symbols.HERCULES.EXE:_g_fmt_remalloc"
+     ],
+     "kind": "data",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 165,
+       "type": 6
+      }
+     ],
+     "rva": 221424,
+     "sha256": "b8fa99b8ce0838a0bbd56b0119bc9b6a8eddfcc1ad33e3b83c9e3324e1f2aad8",
+     "size": 32
+    },
+    "_host_diagnostic": {
+     "evidence": [
+      "recovery.json:exe.host_diagnostic (callee own identity row; independent of the selected callers)"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 170,
+       "type": 20
+      }
+     ],
+     "rva": 25536,
+     "size": 16
+    },
+    "_memmove": {
+     "evidence": [
+      "evidence/velocity_y_refsx_library_closure.json#claims._memmove"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 122,
+       "type": 20
+      }
+     ],
+     "rva": 69552,
+     "size": 821
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for exe.host_pool_shrink_4690: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}
