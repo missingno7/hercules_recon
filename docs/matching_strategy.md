@@ -418,3 +418,16 @@ symbol in an ordinary `.bss` when all of these hold:
 
 Compiler-private names can delimit the inventory, but are never the owner. A re-pin may move an
 accepted COMMON owner to this form with the same address, size, uses and anchor, never back.
+
+## Compiling the sound unit without /Gy in the ENG3 natural link
+
+Owner ruling, 2026-12-24: allowed, only for the sound file and only with evidence. `scripts/match.py` and every
+natural-link object use `/Gy`, which puts each function in its own 16-aligned section. The original ENG3 sound
+functions follow each other without alignment (`0xae00`, `0xaf65`, `0xb059`, ...). Compiled `/Od /DENGINE3` without
+`/Gy`, `src/eng1/sound_od.c` gives one 9,343-byte section that equals original `0xae00..0xd27f` in every byte outside
+its relocation fields, with an original base fixup at exactly each absolute field.
+
+`scripts/sound_section.py` admits that one module, file and flag set through the plan key
+`"code_sections": "one-section-without-gy-v1"` and repeats this evidence on every build; any other request refuses.
+The exception changes no acceptance rule: a function still needs all its linked bytes equal at its original address.
+Another unit needs a new owner decision.

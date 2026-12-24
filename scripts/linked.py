@@ -15,7 +15,7 @@ promote MODULE ID...   rebuild fresh, re-check, record LINKED_MATCH with its pro
 verify [MODULE]        rebuild and re-check every LINKED_MATCH row.
 
 Link plan (config/<module stem>/link_plan.json): module, target, target_sha256, toolchain,
-output_name, objects [{source, flags, role, evidence}] in command-line order, libraries
+output_name, objects [{source, flags, role, evidence, code_sections}] in command-line order, libraries
 [{name, sha256}] from the pinned toolchain lib directory, link_flags (allowlisted).
 Linked equality says nothing about module layout beyond the recorded extent, source identity,
 link order of the original or whole-image equality.
@@ -36,6 +36,7 @@ from evidence_keys import load_json
 from coff import COFF
 from match import DEFAULT_TOOLCHAIN, compile_source, digest, verify_toolchain
 from pe import PE
+import sound_section
 
 STATE = ROOT / 'recovery.json'
 STATUS = 'LINKED_MATCH'
@@ -112,6 +113,10 @@ def validate_plan(plan, root=None):
         for f in o.get('flags', []):
             if not COMPILE_FLAG.match(f):
                 raise LinkRefused(f'Compiler flag not allowed: {src}: {f}')
+        try:
+            sound_section.unit(plan['module'], o)
+        except ValueError as error:
+            raise LinkRefused(str(error)) from error
     for f in plan['link_flags']:
         if f.upper() not in LINK_FLAGS and not EXPORT_FLAG.match(f):
             raise LinkRefused(f'Link flag not allowed: {f}')
@@ -198,6 +203,20 @@ def check_object(obj, source):
     return coff
 
 
+def compile_object(module, item, original):
+    """One plan object: /Gy always, except the reviewed sound unit, whose evidence is checked again here."""
+    source, flags = ROOT / item['source'], list(item.get('flags') or ['/O2'])
+    known = sound_section.unit(module, item)
+    if known is None:
+        return compile_source(source, flags)
+    obj, command = sound_section.compile_unit(source, flags)
+    try:
+        sound_section.check(obj, known, original)
+    except ValueError as error:
+        raise LinkRefused(f"{item['source']}: {error}") from error
+    return obj, command
+
+
 def libraries(plan):
     out = []
     for lib in plan['libraries']:
@@ -270,11 +289,12 @@ def build(module, plan_file=None, out=None, original_root=None, quiet=False):
     if out.exists():
         shutil.rmtree(out)
     (out / 'objects').mkdir(parents=True)
+    original = PE(target) if any('code_sections' in o for o in plan['objects']) else None
     objects, listing = [], []
     for i, o in enumerate(plan['objects']):
         src = ROOT / o['source']
         before = src.read_bytes()
-        obj, command = compile_source(src, list(o.get('flags') or ['/O2']))
+        obj, command = compile_object(plan['module'], o, original)
         if src.read_bytes() != before:
             raise LinkRefused(f'Source changed during compilation: {o["source"]}')
         check_object(obj, o['source'])

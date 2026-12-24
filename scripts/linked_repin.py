@@ -453,7 +453,8 @@ def prepare(state, plan, directory, original_root):
         old_objects = {}
         for index, item in enumerate(link_plan['objects']):
             name = item['source']
-            obj, _ = linked.compile_source(ROOT / name, list(objects[name].get('flags') or ['/O2']))
+            obj, _ = linked.compile_object(link_plan['module'], objects[name],
+                                           linked.PE(target) if 'code_sections' in objects[name] else None)
             linked.check_object(obj, name)
             old_objects[name] = obj.read_bytes()
             (out / (str(index).zfill(2) + '_' + Path(name).name + '.before.obj')).write_bytes(old_objects[name])
