@@ -867,7 +867,7 @@ void eng1_43440(Actor *p)
             /* The original tests state 5 here although both arms are the same. */
             if(p->state==5)eng1_native_code_target_00266a0(p,17,0);
             else eng1_native_code_target_00266a0(p,17,0);
-            g_eng1_actor_control_state_70ed8.words[12]+=2;
+            g_eng1_control_70ef0+=2;
         }else{
             hit=eng1_26de0(p);
             if(hit){
@@ -943,7 +943,7 @@ void eng1_43e20(Actor *p)
     if(p->unknown_a8>0x30000)p->unknown_a8=0x30000;
     if(p->unknown_a8 < -0x30000)p->unknown_a8=-0x30000;
     spawn_at_group_300c0(p->x,p->y,p->z,0x2027,0);
-    eng1_43ff0(p);++g_eng1_actor_control_state_70ed8.words[0x36 / 2];g_actor_pipeline_storage_71440[0xc / 2]=0;
+    eng1_43ff0(p);++g_eng1_control_70f0e;g_actor_pipeline_storage_71440[0xc / 2]=0;
 }
 void eng1_43ea0(Actor *p)
 {
@@ -993,7 +993,6 @@ void eng1_440d0(Actor *p,unsigned short margin)
     if(delta<0)p->y+=delta<<16;
 }
 
-#include "actor_control_state.h"
 /* ENG1 0x410b0..0x41da0, excluding accepted 0x41300.
  * Fragment for actor_handlers_high.c, bracketed by its 0x41300 and 0x41da0.
  * The local field view preserves the existing unit's Actor declaration. */
@@ -1105,7 +1104,7 @@ void eng1_410e0(HighActor *p)
     }
     if (eng1_native_code_target_002a710(((HighActor *)(void *)g_collision_context)->bounds, p)) {
         eng1_native_code_target_00266a0(p, 0x13, 0);
-        ++g_eng1_actor_control_state_70ed8.words[12];
+        ++g_eng1_control_70ef0;
     }
     if (eng1_native_code_target_002a9e0(p, 0x200)) remove_actor(p);
 }
@@ -1238,7 +1237,7 @@ hit:
             if (p->hits <= 0) p->state = 21;
         } else if (eng1_native_code_target_002a710(((HighActor *)(void *)g_collision_context)->bounds, p)) {
             eng1_native_code_target_00266a0(p, 0x13, 0);
-            g_eng1_actor_control_state_70ed8.words[12] += 3;
+            g_eng1_control_70ef0 += 3;
         }
     }
     p->render_flags = (p->direction_x & 0x10) | (p->render_flags & ~0x10UL);
@@ -2162,7 +2161,7 @@ void eng1_native_code_target_040e50(Actor *p)
                 LinkedSoundFx_6da0(0x403e, p);
             eng1_131c0(p->x, p->y, p->z, g_eng1_spawn_kinds_66e88[eng1_native_code_target_0041fd0(p->x)]);
             spawn_at_group_300c0(p->x, p->y + 0x200000, p->z, 0x2027, 0);
-            g_eng1_actor_control_state_70ed8.words[0x32 / 2] = 1;
+            g_eng1_control_70f0a = 1;
         }
         if ((unsigned short)p->state <= 7) {
             hit = eng1_26de0(p);

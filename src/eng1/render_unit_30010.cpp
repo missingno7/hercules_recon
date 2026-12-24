@@ -1737,8 +1737,7 @@ typedef struct TitleMatrix {      /* PSX MATRIX */
 extern unsigned char g_mode_table_value_70d00;
 extern int g_frame_state_70c48;
 extern int g_camera_z_base_70d1c;
-extern int g_70c70;
-extern int g_70c64;
+extern long g_render_transform_70c60[8];
 extern short *g_sine_table_70f34;
 extern TitleMatrix g_5ce70;
 void dispatch_engine_2c710(TitleMatrix *m);
@@ -1762,17 +1761,17 @@ void eng1_32130(TitleObj *o)
         if (!(flags & 0x2000000)) {
             dz -= 0x28c;
         }
-        a = 0x40 - (short)(o->pos_000.x >> 16) - g_70c70;
+        a = 0x40 - (short)(o->pos_000.x >> 16) - g_render_transform_70c60[4];
         b = a - 0x400;
         r = a * 2;
         v[0] = (short)((g_sine_table_70f34[-b & 0xfff] * dz) >> 12);
         v[2] = (short)((g_sine_table_70f34[(-b - 0x400) & 0xfff] * dz) >> 12);
-        v[1] = (short)((o->pos_000.y >> 16) - g_70c64);
+        v[1] = (short)((o->pos_000.y >> 16) - g_render_transform_70c60[1]);
         title_0c760(v);
         if (flags & 0x1000) {
             x = o->w_014;
             z = o->w_018;
-            c = g_70c70;
+            c = g_render_transform_70c60[4];
             s0 = g_sine_table_70f34[(c - 0x400) & 0xfff];
             s1 = g_sine_table_70f34[c & 0xfff];
             int rz = (z * s1 + x * s0) >> 12;
@@ -1820,9 +1819,6 @@ extern long *g_rebuilt_row_pointers_70dcc[16];
 extern TrackRef *g_header_pointer_70d54;
 extern TrackCell *g_header_pointer_70d58;
 extern TrackCell *g_frame_state_70c4c;
-extern int g_render_transform_70c60;
-extern int g_70c68;
-extern int g_70c6c;
 extern TitleMatrix g_5ce90;
 extern long g_mesh_scale_5ceb0[3];
 void title_0ca60(TitleMatrix *m, long *s);
@@ -1874,14 +1870,14 @@ int eng1_32300(TitleObj *o)
     o->w_02c = key >> 16;
     curve = cell->row_00e >> 14;
     base = cell->row_00e & 0x3fff;
-    yaw = g_70c70;
+    yaw = g_render_transform_70c60[4];
     packed = pc->angle_008;
     if (curve == 0) {
         r = -((packed & 0xfff) + yaw);
         if (g_frame_state_70c4c != pc) {
             g_frame_state_70c4c = pc;
-            dx = pc->x - g_render_transform_70c60;
-            dz = pc->z - g_70c68;
+            dx = pc->x - g_render_transform_70c60[0];
+            dz = pc->z - g_render_transform_70c60[2];
             s = g_sine_table_70f34[yaw & 0xfff];
             c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
             dz >>= 6;
@@ -1889,7 +1885,7 @@ int eng1_32300(TitleObj *o)
             g_5ce90.t[0] = ((dx * s - dz * c) >> 18) << 1;
             g_5ce90.t[1] = 0;
             g_5ce90.t[2] = (d - h + ((dz * s + dx * c) >> 18)) * 2;
-            angles[0] = (short)g_70c6c;
+            angles[0] = (short)g_render_transform_70c60[3];
             angles[1] = (short)r;
             angles[2] = 0;
             title_0ca40((unsigned short *)angles, (unsigned char *)&g_5ce90);
@@ -1899,7 +1895,7 @@ int eng1_32300(TitleObj *o)
         dispatch_engine_2c710(&g_5ce90);
         v = (short *)g_engine_interface.data_010;
         v[0] = (short)((o->pos_000.x >> 16) - (base << 6));
-        v[1] = (short)((o->pos_000.y >> 16) - g_70c64);
+        v[1] = (short)((o->pos_000.y >> 16) - g_render_transform_70c60[1]);
         v[2] = h;
         title_0c760(v);
         title_0c7b0();
@@ -1908,8 +1904,8 @@ int eng1_32300(TitleObj *o)
     a = (packed >> 24) + yaw;
     if (g_frame_state_70c48 != (int)pc) {
         g_frame_state_70c48 = (int)pc;
-        dx = (pc->x - g_render_transform_70c60) >> 6;
-        dz = (pc->z - g_70c68) >> 6;
+        dx = (pc->x - g_render_transform_70c60[0]) >> 6;
+        dz = (pc->z - g_render_transform_70c60[2]) >> 6;
         s = g_sine_table_70f34[yaw & 0xfff];
         c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];
         x = (dx * s - dz * c) >> 6;
@@ -1922,7 +1918,7 @@ int eng1_32300(TitleObj *o)
         g_5ce70.t[0] = ((x + g_sine_table_70f34[k & 0xfff] * 0x28c) >> 12) << 1;
         g_5ce70.t[1] = 0;
         g_5ce70.t[2] = (((y + g_sine_table_70f34[(k - 0x400) & 0xfff] * 0x28c) >> 12) << 1) + (d - h) * 2;
-        angles[0] = (short)g_70c6c;
+        angles[0] = (short)g_render_transform_70c60[3];
         angles[1] = 0;
         angles[2] = 0;
         title_0ca40((unsigned short *)angles, (unsigned char *)&g_5ce70);
@@ -1955,7 +1951,7 @@ int eng1_32300(TitleObj *o)
     v = (short *)g_engine_interface.data_010;
     v[0] = (short)((g_sine_table_70f34[-a & 0xfff] * k) >> 12);
     v[2] = (short)((g_sine_table_70f34[(-0x400 - a) & 0xfff] * k) >> 12);
-    v[1] = (short)((o->pos_000.y >> 16) - g_70c64);
+    v[1] = (short)((o->pos_000.y >> 16) - g_render_transform_70c60[1]);
     title_0c760(v);
     title_0c7b0();
     return r * 2;

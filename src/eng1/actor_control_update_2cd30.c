@@ -56,12 +56,6 @@ static volatile call_u32 *eng1_call_2cd30_collision_word(void)
     return (volatile call_u32 *)(void *)context;
 }
 
-static volatile call_u16 *eng1_call_2cd30_word(
-    volatile Eng1ActorControlState70ed8 *state, unsigned int byte_offset)
-{
-    return (volatile call_u16 *)(void *)&state->bytes[byte_offset];
-}
-
 static volatile call_u32 *eng1_call_2cd30_actor_dword(
     Actor *actor, unsigned int byte_offset)
 {
@@ -92,7 +86,6 @@ static volatile call_u8 *eng1_call_2cd30_actor_byte(
 /* Duplicate retained for proof; canonical provider: src/eng1/control_unit_2c030.c. */
 void __cdecl eng1_native_code_target_02cd30(Actor *actor)
 {
-    volatile Eng1ActorControlState70ed8 *state;
     volatile call_u16 *pipeline_word;
     call_u16 timer_f0e;
     call_u16 timer_f04;
@@ -107,37 +100,36 @@ void __cdecl eng1_native_code_target_02cd30(Actor *actor)
     long actor_x;
     unsigned int table_index;
 
-    state = &g_eng1_actor_control_state_70ed8;
     pipeline_word = (volatile call_u16 *)(void *)
         &g_actor_pipeline_storage_71440.word_cells[6];
 
-    timer_f0e = *eng1_call_2cd30_word(state, 0x36U);
+    timer_f0e = g_eng1_control_70f0e;
     if (timer_f0e != 0U) {
-        --*eng1_call_2cd30_word(state, 0x0cU);
-        if (*eng1_call_2cd30_word(state, 0x0cU) == 0U) {
+        --g_eng1_control_70ee4;
+        if (g_eng1_control_70ee4 == 0U) {
             --timer_f0e;
-            *eng1_call_2cd30_word(state, 0x0cU) = 0x32U;
-            *eng1_call_2cd30_word(state, 0x36U) = timer_f0e;
+            g_eng1_control_70ee4 = 0x32U;
+            g_eng1_control_70f0e = timer_f0e;
         }
     }
 
-    timer_f04 = *eng1_call_2cd30_word(state, 0x2cU);
+    timer_f04 = g_eng1_control_70f04;
     if (timer_f04 != 0U) {
-        --*eng1_call_2cd30_word(state, 0x00U);
-        if (*eng1_call_2cd30_word(state, 0x00U) == 0U) {
+        --g_eng1_control_70ed8;
+        if (g_eng1_control_70ed8 == 0U) {
             --timer_f04;
-            *eng1_call_2cd30_word(state, 0x00U) = 0x32U;
-            *eng1_call_2cd30_word(state, 0x2cU) = timer_f04;
+            g_eng1_control_70ed8 = 0x32U;
+            g_eng1_control_70f04 = timer_f04;
         }
     }
 
-    timer_ef0 = *eng1_call_2cd30_word(state, 0x18U);
+    timer_ef0 = g_eng1_control_70ef0;
     if (timer_ef0 != 0U) {
-        --*eng1_call_2cd30_word(state, 0x02U);
-        if (*eng1_call_2cd30_word(state, 0x02U) == 0U) {
+        --g_eng1_control_70eda;
+        if (g_eng1_control_70eda == 0U) {
             --timer_ef0;
-            *eng1_call_2cd30_word(state, 0x02U) = 0x0cU;
-            *eng1_call_2cd30_word(state, 0x18U) = timer_ef0;
+            g_eng1_control_70eda = 0x0cU;
+            g_eng1_control_70ef0 = timer_ef0;
         }
     }
 
@@ -148,61 +140,61 @@ void __cdecl eng1_native_code_target_02cd30(Actor *actor)
         ++*pipeline_word;
     }
 
-    if (*eng1_call_2cd30_word(state, 0x04U) != 0U)
-        --*eng1_call_2cd30_word(state, 0x04U);
-    if (*eng1_call_2cd30_word(state, 0x0aU) != 0U)
-        --*eng1_call_2cd30_word(state, 0x0aU);
+    if (g_eng1_control_70edc != 0U)
+        --g_eng1_control_70edc;
+    if (g_eng1_control_70ee2 != 0U)
+        --g_eng1_control_70ee2;
 
-    delay_ee0 = *eng1_call_2cd30_word(state, 0x08U);
+    delay_ee0 = g_eng1_control_70ee0;
     if (delay_ee0 != 0U) {
         --delay_ee0;
-        *eng1_call_2cd30_word(state, 0x08U) = delay_ee0;
+        g_eng1_control_70ee0 = delay_ee0;
     }
 
-    if (*eng1_call_2cd30_word(state, 0x30U) != 0U) {
-        --*eng1_call_2cd30_word(state, 0x30U);
+    if (g_eng1_control_70f08 != 0U) {
+        --g_eng1_control_70f08;
         goto actor_callback;
     }
     if (eng1_sim_state_72110 != 0UL)
         goto actor_callback;
 
-    parameter_f02 = *eng1_call_2cd30_word(state, 0x2aU) & 3U;
-    parameter_ee8 = *eng1_call_2cd30_word(state, 0x10U) & 3U;
-    *eng1_call_2cd30_word(state, 0x2aU) = parameter_f02;
-    *eng1_call_2cd30_word(state, 0x10U) = parameter_ee8;
+    parameter_f02 = g_eng1_control_70f02 & 3U;
+    parameter_ee8 = g_eng1_control_70ee8 & 3U;
+    g_eng1_control_70f02 = parameter_f02;
+    g_eng1_control_70ee8 = parameter_ee8;
 
-    selector = *eng1_call_2cd30_word(state, 0x34U);
+    selector = g_eng1_control_70f0c;
     if (selector >= 1U && selector <= 12U) {
         selector_class = eng1_call_2cd30_selector_handlers[selector - 1U];
 
         if (selector_class == 0U) {
-            if (*eng1_call_2cd30_word(state, 0x36U) >
+            if (g_eng1_control_70f0e >
                 g_eng1_control_lookup_words_5c3b8[selector]) {
                 title_0c4d0(
                     g_eng1_control_lookup_words_5c3b8[12U + selector]);
-                *eng1_call_2cd30_word(state, 0x36U) = 0U;
-                *eng1_call_2cd30_word(state, 0x30U) = 0x00faU;
+                g_eng1_control_70f0e = 0U;
+                g_eng1_control_70f08 = 0x00faU;
                 goto actor_callback;
             }
-            if (*eng1_call_2cd30_word(state, 0x2cU) > 1U) {
-                if (*eng1_call_2cd30_word(state, 0x04U) != 0U)
+            if (g_eng1_control_70f04 > 1U) {
+                if (g_eng1_control_70edc != 0U)
                     goto actor_callback;
                 title_0c4d0(0x1aU);
-                *eng1_call_2cd30_word(state, 0x04U) = 0x0320U;
-                *eng1_call_2cd30_word(state, 0x30U) = 0x0064U;
-                *eng1_call_2cd30_word(state, 0x2cU) = 0U;
+                g_eng1_control_70edc = 0x0320U;
+                g_eng1_control_70f08 = 0x0064U;
+                g_eng1_control_70f04 = 0U;
                 goto actor_callback;
             }
-            if (*eng1_call_2cd30_word(state, 0x18U) > 0x14U) {
-                if (*eng1_call_2cd30_word(state, 0x0aU) != 0U)
+            if (g_eng1_control_70ef0 > 0x14U) {
+                if (g_eng1_control_70ee2 != 0U)
                     goto actor_callback;
                 table_index = (unsigned int)parameter_f02;
                 title_0c4d0(
                     g_eng1_control_lookup_words_5c3b8[28U + table_index]);
-                ++*eng1_call_2cd30_word(state, 0x2aU);
-                *eng1_call_2cd30_word(state, 0x0aU) = 0x00f0U;
-                *eng1_call_2cd30_word(state, 0x30U) = 0x00a0U;
-                *eng1_call_2cd30_word(state, 0x18U) = 0U;
+                ++g_eng1_control_70f02;
+                g_eng1_control_70ee2 = 0x00f0U;
+                g_eng1_control_70f08 = 0x00a0U;
+                g_eng1_control_70ef0 = 0U;
                 goto actor_callback;
             }
             if (*pipeline_word <= 0x00faU)
@@ -211,16 +203,16 @@ void __cdecl eng1_native_code_target_02cd30(Actor *actor)
         }
 
         if (selector_class == 1U) {
-            if (*eng1_call_2cd30_word(state, 0x18U) > 0x0aU) {
-                if (*eng1_call_2cd30_word(state, 0x0aU) != 0U)
+            if (g_eng1_control_70ef0 > 0x0aU) {
+                if (g_eng1_control_70ee2 != 0U)
                     goto actor_callback;
                 table_index = (unsigned int)parameter_f02;
                 title_0c4d0(
                     g_eng1_control_lookup_words_5c3b8[28U + table_index]);
-                ++*eng1_call_2cd30_word(state, 0x2aU);
-                *eng1_call_2cd30_word(state, 0x0aU) = 0x00f0U;
-                *eng1_call_2cd30_word(state, 0x30U) = 0x00a0U;
-                *eng1_call_2cd30_word(state, 0x18U) = 0U;
+                ++g_eng1_control_70f02;
+                g_eng1_control_70ee2 = 0x00f0U;
+                g_eng1_control_70f08 = 0x00a0U;
+                g_eng1_control_70ef0 = 0U;
                 goto actor_callback;
             }
             if (*pipeline_word <= 0x00faU)
@@ -229,23 +221,23 @@ void __cdecl eng1_native_code_target_02cd30(Actor *actor)
         }
 
         if (selector_class == 2U) {
-            if (*eng1_call_2cd30_word(state, 0x36U) > 6U) {
+            if (g_eng1_control_70f0e > 6U) {
                 title_0c4d0(
                     g_eng1_control_lookup_words_5c3b8[12U + selector]);
-                *eng1_call_2cd30_word(state, 0x30U) = 0x00faU;
-                *eng1_call_2cd30_word(state, 0x36U) = 0U;
+                g_eng1_control_70f08 = 0x00faU;
+                g_eng1_control_70f0e = 0U;
                 goto actor_callback;
             }
-            if (*eng1_call_2cd30_word(state, 0x18U) > 0x0aU) {
-                if (*eng1_call_2cd30_word(state, 0x0aU) != 0U)
+            if (g_eng1_control_70ef0 > 0x0aU) {
+                if (g_eng1_control_70ee2 != 0U)
                     goto actor_callback;
                 table_index = (unsigned int)parameter_f02;
                 title_0c4d0(
                     g_eng1_control_lookup_words_5c3b8[28U + table_index]);
-                ++*eng1_call_2cd30_word(state, 0x2aU);
-                *eng1_call_2cd30_word(state, 0x0aU) = 0x00f0U;
-                *eng1_call_2cd30_word(state, 0x30U) = 0x00a0U;
-                *eng1_call_2cd30_word(state, 0x18U) = 0U;
+                ++g_eng1_control_70f02;
+                g_eng1_control_70ee2 = 0x00f0U;
+                g_eng1_control_70f08 = 0x00a0U;
+                g_eng1_control_70ef0 = 0U;
                 goto actor_callback;
             }
             if (*pipeline_word <= 0x00faU)
@@ -262,9 +254,9 @@ selector12_pipeline_transition:
     table_index = 36U + (unsigned int)parameter_ee8;
     title_0c4d0(
         g_eng1_control_lookup_words_5c3b8[table_index]);
-    ++*eng1_call_2cd30_word(state, 0x10U);
-    *eng1_call_2cd30_word(state, 0x08U) = 0x015eU;
-    *eng1_call_2cd30_word(state, 0x30U) = 0x00a0U;
+    ++g_eng1_control_70ee8;
+    g_eng1_control_70ee0 = 0x015eU;
+    g_eng1_control_70f08 = 0x00a0U;
     *pipeline_word = 0U;
     goto actor_callback;
 
@@ -278,9 +270,9 @@ pipeline_transition:
     }
     title_0c4d0(
         g_eng1_control_lookup_words_5c3b8[table_index]);
-    ++*eng1_call_2cd30_word(state, 0x10U);
-    *eng1_call_2cd30_word(state, 0x08U) = 0x015eU;
-    *eng1_call_2cd30_word(state, 0x30U) = 0x00a0U;
+    ++g_eng1_control_70ee8;
+    g_eng1_control_70ee0 = 0x015eU;
+    g_eng1_control_70f08 = 0x00a0U;
     *pipeline_word = 0U;
 
 actor_callback:
@@ -289,12 +281,12 @@ actor_callback:
 
     classified = eng1_native_code_target_0041fd0(
         *eng1_call_2cd30_collision_word());
-    *eng1_call_2cd30_word(state, 0x34U) = (call_u16)classified;
+    g_eng1_control_70f0c = (call_u16)classified;
 
     actor_x = *eng1_call_2cd30_actor_long(actor, 0x00U);
     classified = eng1_native_code_target_0041fd0((call_u32)actor_x);
-    *eng1_call_2cd30_word(state, 0x24U) = 0U;
-    *eng1_call_2cd30_word(state, 0x1aU) = (call_u16)classified;
+    g_eng1_control_70efc = 0U;
+    g_eng1_control_70ef2 = (call_u16)classified;
 
     actor_x = *eng1_call_2cd30_actor_long(actor, 0x00U);
     if (actor_x < 0x04f80000L) {
@@ -302,9 +294,9 @@ actor_callback:
         *eng1_call_2cd30_actor_long(actor, 0x00U) = actor_x;
     }
 
-    selector = *eng1_call_2cd30_word(state, 0x34U);
-    if (selector != *eng1_call_2cd30_word(state, 0x12U) &&
-        selector != *eng1_call_2cd30_word(state, 0x1aU))
+    selector = g_eng1_control_70f0c;
+    if (selector != g_eng1_control_70eea &&
+        selector != g_eng1_control_70ef2)
         eng1_native_dep_002d3f0(actor, (call_u32)selector);
     eng1_native_dep_002d440(actor);
 
@@ -319,29 +311,29 @@ actor_callback:
     *eng1_call_2cd30_actor_dword(actor, 0x54U) =
         (*eng1_call_2cd30_actor_dword(actor, 0x54U) & 0xffffffefUL) |
         (*eng1_call_2cd30_actor_byte(actor, 0x94U) & 0x10U);
-    *eng1_call_2cd30_word(state, 0x0eU) =
+    g_eng1_control_70ee6 =
         *eng1_call_2cd30_actor_word(actor, 0x4cU);
 
     if (*eng1_call_2cd30_actor_word(actor, 0x2aU) == 7U) {
-        *eng1_call_2cd30_word(state, 0x24U) = 1U;
-        *eng1_call_2cd30_word(state, 0x1cU) =
+        g_eng1_control_70efc = 1U;
+        g_eng1_control_70ef4 =
             *eng1_call_2cd30_actor_word(actor, 0x36U);
-    } else if (*eng1_call_2cd30_word(state, 0x26U) == 2U) {
-        *eng1_call_2cd30_word(state, 0x24U) = 2U;
-        *eng1_call_2cd30_word(state, 0x0eU) = 0x10U;
-        *eng1_call_2cd30_word(state, 0x1cU) = 0x66U;
+    } else if (g_eng1_control_70efe == 2U) {
+        g_eng1_control_70efc = 2U;
+        g_eng1_control_70ee6 = 0x10U;
+        g_eng1_control_70ef4 = 0x66U;
     }
 
     selector = *eng1_call_2cd30_actor_word(actor, 0x2aU);
     if (selector == 2U || selector == 5U) {
-        *eng1_call_2cd30_word(state, 0x28U) =
+        g_eng1_control_70f00 =
             *eng1_call_2cd30_actor_word(actor, 0x36U);
     } else {
-        *eng1_call_2cd30_word(state, 0x28U) = 0U;
+        g_eng1_control_70f00 = 0U;
     }
 
 callback_end:
-    *eng1_call_2cd30_word(state, 0x26U) = 0U;
-    *eng1_call_2cd30_word(state, 0x2eU) = 0U;
-    *eng1_call_2cd30_word(state, 0x06U) = 0U;
+    g_eng1_control_70efe = 0U;
+    g_eng1_control_70f06 = 0U;
+    g_eng1_control_70ede = 0U;
 }

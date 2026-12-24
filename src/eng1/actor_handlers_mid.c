@@ -378,7 +378,7 @@ void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
     int j;
 
     LinkedSoundFx_6da0(0x1c7,0);
-    scroll=g_camera_x_70ca0-g_camera_offset_70cc4;
+    scroll=g_camera_x_70ca0-g_camera_prior_x_70cc4;
     p->state=1;
     group=g_cluster_actor_6fe3c->group;
     cursor=group+2;

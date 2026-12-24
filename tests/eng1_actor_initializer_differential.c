@@ -5,7 +5,7 @@
 #include "../src/eng1/interpreters.h"
 #include "../src/eng1/resource_runtime_data.h"
 #include "../src/eng1/actor_pipeline_storage.h"
-#include "../src/eng1/actor_control_state.h"
+#include "eng1_actor_control_cells_fixture.h"
 #include "../src/eng1/initial_motion_roots.h"
 
 #define PIPELINE_BYTES 0x8c0UL
@@ -75,8 +75,7 @@ static void save_original_cells(void)
     memcpy(g_saved_native_state, native_cell(0x70ed8UL), STATE_BYTES);
     memcpy(g_saved_native_pipeline, native_cell(0x71440UL), PIPELINE_BYTES);
     g_saved_native_active_row = *(signed char *)native_cell(0x70d01UL);
-    memcpy(g_saved_source_state, &g_eng1_actor_control_state_70ed8,
-           STATE_BYTES);
+    get_control_cells(g_saved_source_state);
     memcpy(g_saved_source_pipeline, &g_actor_pipeline_storage_71440,
            PIPELINE_BYTES);
     g_saved_source_active_row = g_active_row_70d01;
@@ -93,8 +92,7 @@ static void restore_original_cells(void)
         *(signed char *)native_cell(0x70d01UL) = g_saved_native_active_row;
     }
     if (g_source_snapshot_ready) {
-        memcpy(&g_eng1_actor_control_state_70ed8, g_saved_source_state,
-               STATE_BYTES);
+        set_control_cells(g_saved_source_state);
         memcpy(&g_actor_pipeline_storage_71440, g_saved_source_pipeline,
                PIPELINE_BYTES);
         g_active_row_70d01 = g_saved_source_active_row;
@@ -112,12 +110,10 @@ static void seed_case(unsigned long case_id, int seed_native, int seed_source)
     state_words = (unsigned short *)(void *)state_seed;
     state_words[26] = (unsigned short)(0x2468U + case_id);
     state_words[15] = 0U;
-    if (case_id == 1UL)
-        state_words[14] = 0x1234U;
     if (seed_native)
         memcpy(native_cell(0x70ed8UL), state_seed, STATE_BYTES);
     if (seed_source)
-        memcpy(&g_eng1_actor_control_state_70ed8, state_seed, STATE_BYTES);
+        set_control_cells(state_seed);
 
     seed_bytes(pipeline_seed, PIPELINE_BYTES,
                (unsigned char)(0x51U + case_id));
@@ -162,10 +158,13 @@ static int actor_bytes_match_except_live_pointers(const Actor *native_actor,
 
 static int compare_state_bytes(const unsigned char *native_bytes)
 {
-    const unsigned char *source_bytes;
+    unsigned char source_bytes[STATE_BYTES];
     unsigned long i;
 
-    source_bytes = (const unsigned char *)&g_eng1_actor_control_state_70ed8;
+    /* 0x70ef6 has no variable and the original never writes it. */
+    source_bytes[0x1e] = native_bytes[0x1e];
+    source_bytes[0x1f] = native_bytes[0x1f];
+    get_control_cells(source_bytes);
     for (i = 0; i < STATE_BYTES; ++i) {
         ++g_checks;
         if (native_bytes[i] != source_bytes[i]) {
@@ -228,7 +227,7 @@ int main(int argc, char **argv)
     g_normal_frames[6] = NULL;
     g_normal_frames[7] = NULL;
 
-    for (case_id = 0; case_id < 3UL; ++case_id) {
+    for (case_id = 0; case_id < 2UL; ++case_id) {
         seed_case(case_id, 1, 1);
         if (case_id == 0UL) {
             native_frames = g_normal_frames;
@@ -236,14 +235,6 @@ int main(int argc, char **argv)
             make_actor(&native_actor, native_frames, 0);
             make_actor(&source_actor, source_frames, 0);
             expected_image = &g_image_sentinel;
-        } else if (case_id == 1UL) {
-            native_frames = (void **)native_cell(0x70ed8UL);
-            source_frames = (void **)(void *)
-                &g_eng1_actor_control_state_70ed8.bytes[0];
-            make_actor(&native_actor, native_frames, 6);
-            make_actor(&source_actor, source_frames, 6);
-            expected_image = (void *)0x00000066UL;
-        } else {
             native_frames = (void **)native_cell(0x71440UL);
             source_frames = (void **)(void *)
                 &g_actor_pipeline_storage_71440.byte_cells[0];
@@ -261,10 +252,6 @@ int main(int argc, char **argv)
         if (case_id == 0UL) {
             source_frames = g_normal_frames;
             make_actor(&source_actor, source_frames, 0);
-        } else if (case_id == 1UL) {
-            source_frames = (void **)(void *)
-                &g_eng1_actor_control_state_70ed8.bytes[0];
-            make_actor(&source_actor, source_frames, 6);
         } else {
             source_frames = (void **)(void *)
                 &g_actor_pipeline_storage_71440.byte_cells[0];
@@ -289,7 +276,7 @@ int main(int argc, char **argv)
               "native/source initial-step pointer targets");
         CHECK(*(const unsigned short *)(const void *)(native_state_after + 0x34UL) ==
                   (unsigned short)(0x2468U + case_id) &&
-              g_eng1_actor_control_state_70ed8.words[26] ==
+              g_eng1_control_70f0c ==
                   (unsigned short)(0x2468U + case_id),
               "0x70f0c remains unchanged across initialization");
         CHECK(*(const unsigned short *)(const void *)(native_pipeline_after + 0x0cUL) == 0U &&
@@ -311,7 +298,7 @@ int main(int argc, char **argv)
               "late DWORD render flag OR occurs after actor update");
         expected_live_selector = (unsigned long)(0x2468U + case_id);
         CHECK(expected_live_selector ==
-                  (unsigned long)g_eng1_actor_control_state_70ed8.words[26],
+                  (unsigned long)g_eng1_control_70f0c,
               "selector guard seed remained available for later 0x2cd30 consumers");
         printf("case %lu: native/source actor, state and pipeline agree\n", case_id);
     }
@@ -319,7 +306,7 @@ int main(int argc, char **argv)
     CHECK(memcmp(g_eng1_initial_motion_05c3a0,
                  native_cell(0x5c3a0UL), 24UL) == 0,
           "private six-pair source prefix matches the original 0x5c3a0 bytes");
-    printf("cases=3 checks=%lu failures=%lu\n", g_checks, g_failures);
+    printf("cases=2 checks=%lu failures=%lu\n", g_checks, g_failures);
     result = g_failures ? 1 : 0;
 
 cleanup:

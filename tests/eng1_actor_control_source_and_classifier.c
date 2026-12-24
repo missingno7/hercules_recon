@@ -2,7 +2,7 @@
 #include <string.h>
 #include <windows.h>
 #include "../src/eng1/actor_control_update.h"
-#include "../src/eng1/actor_control_state.h"
+#include "eng1_actor_control_cells_fixture.h"
 #include "../src/eng1/actor_control_cells.h"
 #include "../src/eng1/actor_pipeline_storage.h"
 #include "../src/eng1/interpreters.h"
@@ -94,14 +94,14 @@ static int require_true(int condition, const char *name, const char *message)
 
 static void reset_case(Actor *actor, unsigned short selector)
 {
+    static const unsigned char no_control[0x38];
     union {
         FixtureHostDispatch callback;
         unsigned long bits;
     } slot;
 
     memset(actor, 0, sizeof(*actor));
-    memset(&g_eng1_actor_control_state_70ed8, 0,
-           sizeof(g_eng1_actor_control_state_70ed8));
+    set_control_cells(no_control);
     memset(&g_actor_pipeline_storage_71440, 0,
            sizeof(g_actor_pipeline_storage_71440));
     memset(g_host_values, 0, sizeof(g_host_values));
@@ -129,8 +129,8 @@ static void reset_case(Actor *actor, unsigned short selector)
     actor->render_flags = 0x80000000UL;
     actor->interpolation_position = 0x1234L;
     actor->unknown_036 = 0x1234;
-    g_eng1_actor_control_state_70ed8.words[26] = selector;
-    g_eng1_actor_control_state_70ed8.words[9] = 0U;  /* 0x70eea */
+    g_eng1_control_70f0c = selector;
+    g_eng1_control_70eea = 0U;
 }
 
 static int check_common_actor_path(const char *name, Actor *actor,
@@ -150,12 +150,12 @@ static int check_common_actor_path(const char *name, Actor *actor,
                         "non-0x0a actor path lost native high-bit mark") &&
            require_true((actor->render_flags & 0x10UL) != 0UL, name,
                         "direction bit 0x10 was not transferred to flags") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[7] ==
+           require_true(g_eng1_control_70ee6 ==
                             (unsigned short)actor->interpolation_position,
                         name, "WORD 0x70ee6 did not receive actor+0x4c") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[19] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[23] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[3] == 0U,
+           require_true(g_eng1_control_70efe == 0U &&
+                            g_eng1_control_70f06 == 0U &&
+                            g_eng1_control_70ede == 0U,
                         name, "common WORD clears at 70efe/70f06/70ede differ");
 }
 
@@ -165,20 +165,20 @@ static int test_selector_one_transition(void)
     const char *name = "selector1-transition";
 
     reset_case(&actor, 1U);
-    g_eng1_actor_control_state_70ed8.words[27] = 5U; /* 70f0e */
-    g_eng1_actor_control_state_70ed8.words[6] = 2U;  /* 70ee4 */
-    g_eng1_actor_control_state_70ed8.words[12] = 0U; /* 70ef0 */
+    g_eng1_control_70f0e = 5U;
+    g_eng1_control_70ee4 = 2U;
+    g_eng1_control_70ef0 = 0U;
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
                         "selector 1 should dispatch exactly once") &&
            require_true(g_host_values[0] == 0x21UL, name,
                         "selector 1 did not read base 0x5c3d0 lane 1") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[27] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xfaU,
+           require_true(g_eng1_control_70f0e == 0U &&
+                            g_eng1_control_70f08 == 0xfaU,
                         name, "selector 1 timer writes differ") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[26] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[13] == 0U,
+           require_true(g_eng1_control_70f0c == 0U &&
+                            g_eng1_control_70ef2 == 0U,
                         name, "classifier WORD stores were not zero-extended") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -189,20 +189,20 @@ static int test_selector_eight_cycle(void)
     const char *name = "selector8-cycle";
 
     reset_case(&actor, 8U);
-    g_eng1_actor_control_state_70ed8.words[21] = 3U;  /* 70f02 */
-    g_eng1_actor_control_state_70ed8.words[12] = 22U; /* 70ef0 */
-    g_eng1_actor_control_state_70ed8.words[5] = 1U;   /* 70ee2 */
-    g_eng1_actor_control_state_70ed8.words[2] = 2U;   /* 70eda */
+    g_eng1_control_70f02 = 3U;
+    g_eng1_control_70ef0 = 22U;
+    g_eng1_control_70ee2 = 1U;
+    g_eng1_control_70edc = 2U;
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
                         "selector 8 should dispatch one cycle event") &&
            require_true(g_host_values[0] == 0x19UL, name,
                         "selector 8 did not index lane 3 from 5c3f0") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[21] == 4U &&
-                            g_eng1_actor_control_state_70ed8.words[5] == 0xf0U &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xa0U &&
-                            g_eng1_actor_control_state_70ed8.words[12] == 0U,
+           require_true(g_eng1_control_70f02 == 4U &&
+                            g_eng1_control_70ee2 == 0xf0U &&
+                            g_eng1_control_70f08 == 0xa0U &&
+                            g_eng1_control_70ef0 == 0U,
                         name, "selector 8 cycle state transition differs") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -213,20 +213,20 @@ static int test_selector_eight_threshold_11(void)
     const char *name = "selector8-threshold-11";
 
     reset_case(&actor, 8U);
-    g_eng1_actor_control_state_70ed8.words[21] = 0U;  /* 70f02 */
-    g_eng1_actor_control_state_70ed8.words[12] = 11U; /* 70ef0 */
-    g_eng1_actor_control_state_70ed8.words[5] = 0U;   /* 70ee2 */
-    g_eng1_actor_control_state_70ed8.words[2] = 2U;   /* 70eda: stays nonzero */
+    g_eng1_control_70f02 = 0U;
+    g_eng1_control_70ef0 = 11U;
+    g_eng1_control_70ee2 = 0U;
+    g_eng1_control_70edc = 2U;   /* stays nonzero */
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
                         "native selector-8 threshold is greater than 0x0a") &&
            require_true(g_host_values[0] == 0x16UL, name,
                         "selector 8 timer 11 did not dispatch 5c3f0 lane 0") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[21] == 1U &&
-                            g_eng1_actor_control_state_70ed8.words[5] == 0xf0U &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xa0U &&
-                            g_eng1_actor_control_state_70ed8.words[12] == 0U,
+           require_true(g_eng1_control_70f02 == 1U &&
+                            g_eng1_control_70ee2 == 0xf0U &&
+                            g_eng1_control_70f08 == 0xa0U &&
+                            g_eng1_control_70ef0 == 0U,
                         name, "selector 8 timer-11 state transition differs") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -237,16 +237,16 @@ static int test_selector_twelve_transition(void)
     const char *name = "selector12-transition";
 
     reset_case(&actor, 12U);
-    g_eng1_actor_control_state_70ed8.words[27] = 8U;
-    g_eng1_actor_control_state_70ed8.words[6] = 2U;
+    g_eng1_control_70f0e = 8U;
+    g_eng1_control_70ee4 = 2U;
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
                         "selector 12 should dispatch exactly once") &&
            require_true(g_host_values[0] == 0x1bUL, name,
                         "selector 12 did not read base 0x5c3d0 lane 12") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[27] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xfaU,
+           require_true(g_eng1_control_70f0e == 0U &&
+                            g_eng1_control_70f08 == 0xfaU,
                         name, "selector 12 timer writes differ") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -258,10 +258,10 @@ static int test_pipeline_table_transition(void)
 
     reset_case(&actor, 8U);
     g_actor_pipeline_storage_71440.word_cells[6] = 251U; /* 0x7144c */
-    g_eng1_actor_control_state_70ed8.words[12] = 10U;   /* 0x70ef0 */
-    g_eng1_actor_control_state_70ed8.words[2] = 2U;     /* 0x70eda */
-    g_eng1_actor_control_state_70ed8.words[4] = 1U;     /* 0x70ee0 */
-    g_eng1_actor_control_state_70ed8.words[8] = 2U;     /* 0x70ee8 */
+    g_eng1_control_70ef0 = 10U;
+    g_eng1_control_70edc = 2U;
+    g_eng1_control_70ee0 = 1U;
+    g_eng1_control_70ee8 = 2U;
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
@@ -269,9 +269,9 @@ static int test_pipeline_table_transition(void)
            require_true(g_host_values[0] == 0x18UL, name,
                         "gate-zero transition did not use 5c3f8 lane 2") &&
            require_true(g_actor_pipeline_storage_71440.word_cells[6] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[8] == 3U &&
-                            g_eng1_actor_control_state_70ed8.words[4] == 0x15eU &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xa0U,
+                            g_eng1_control_70ee8 == 3U &&
+                            g_eng1_control_70ee0 == 0x15eU &&
+                            g_eng1_control_70f08 == 0xa0U,
                         name, "pipeline transition writes differ") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -283,10 +283,10 @@ static int test_pipeline_table_gate_set(void)
 
     reset_case(&actor, 8U);
     g_actor_pipeline_storage_71440.word_cells[6] = 251U;
-    g_eng1_actor_control_state_70ed8.words[12] = 10U;
-    g_eng1_actor_control_state_70ed8.words[2] = 2U;
-    g_eng1_actor_control_state_70ed8.words[4] = 1U;
-    g_eng1_actor_control_state_70ed8.words[8] = 2U;
+    g_eng1_control_70ef0 = 10U;
+    g_eng1_control_70edc = 2U;
+    g_eng1_control_70ee0 = 1U;
+    g_eng1_control_70ee8 = 2U;
     g_eng1_setup_dword_6efa4 = 1UL;
     eng1_native_code_target_02cd30(&actor);
 
@@ -294,8 +294,8 @@ static int test_pipeline_table_gate_set(void)
                         "set 0x6efa4 pipeline gate should dispatch once") &&
            require_true(g_host_values[0] == 0x16UL, name,
                         "set gate should select 0x5c400 lane 2, not 0x5c3f8") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[8] == 3U &&
-                            g_eng1_actor_control_state_70ed8.words[4] == 0x15eU,
+           require_true(g_eng1_control_70ee8 == 3U &&
+                            g_eng1_control_70ee0 == 0x15eU,
                         name, "set-gate transition writes differ") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -307,10 +307,10 @@ static int test_selector_twelve_pipeline_table(void)
 
     reset_case(&actor, 12U);
     g_actor_pipeline_storage_71440.word_cells[6] = 251U;
-    g_eng1_actor_control_state_70ed8.words[12] = 10U; /* 0x70ef0 */
-    g_eng1_actor_control_state_70ed8.words[2] = 2U;   /* 0x70eda */
-    g_eng1_actor_control_state_70ed8.words[4] = 1U;   /* 0x70ee0 */
-    g_eng1_actor_control_state_70ed8.words[8] = 2U;   /* 0x70ee8 */
+    g_eng1_control_70ef0 = 10U;
+    g_eng1_control_70edc = 2U;
+    g_eng1_control_70ee0 = 1U;
+    g_eng1_control_70ee8 = 2U;
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_host_count == 1U, name,
@@ -318,9 +318,9 @@ static int test_selector_twelve_pipeline_table(void)
            require_true(g_host_values[0] == 0x16UL, name,
                         "selector 12 must use 5c400 lane 2 independent of 6efa4") &&
            require_true(g_actor_pipeline_storage_71440.word_cells[6] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[8] == 3U &&
-                            g_eng1_actor_control_state_70ed8.words[4] == 0x15eU &&
-                            g_eng1_actor_control_state_70ed8.words[24] == 0xa0U,
+                            g_eng1_control_70ee8 == 3U &&
+                            g_eng1_control_70ee0 == 0x15eU &&
+                            g_eng1_control_70f08 == 0xa0U,
                         name, "selector 12 pipeline transition writes differ") &&
            check_common_actor_path(name, &actor, "HDIM");
 }
@@ -349,8 +349,8 @@ static int test_invalid_selector_and_signed_sentinel(void)
 
     return require_true(g_host_count == 0U, name,
                         "invalid selector must skip all handler-table reads") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[26] == 0x00ffU &&
-                            g_eng1_actor_control_state_70ed8.words[13] == 0x00ffU,
+           require_true(g_eng1_control_70f0c == 0x00ffU &&
+                            g_eng1_control_70ef2 == 0x00ffU,
                         name, "signed-high-WORD sentinel AL was not zero-extended") &&
            require_true(actor.x == 0x04f80000L, name,
                         "signed JGE clamp did not replace negative x") &&
@@ -365,7 +365,7 @@ static int test_classifier_transition_call_order(void)
     reset_case(&actor, 0xabcdU);
     g_root_value = 0x04f80000UL;       /* classifier row 0 */
     actor.x = 0x05dc0000L;            /* classifier row 1 */
-    g_eng1_actor_control_state_70ed8.words[9] = 2U; /* previous selector */
+    g_eng1_control_70eea = 2U; /* previous selector */
     eng1_native_code_target_02cd30(&actor);
 
     return require_true(g_spatial_count == 1U, name,
@@ -374,8 +374,8 @@ static int test_classifier_transition_call_order(void)
                         name, "0x2d3f0 arguments differ") &&
            require_true(strcmp(g_events, "SDIM") == 0, name,
                         "0x2d3f0/0x2d440/interpreter/motion call order differs") &&
-           require_true(g_eng1_actor_control_state_70ed8.words[26] == 0U &&
-                            g_eng1_actor_control_state_70ed8.words[13] == 1U,
+           require_true(g_eng1_control_70f0c == 0U &&
+                            g_eng1_control_70ef2 == 1U,
                         name, "classifier result bytes were not widened to WORD") &&
            require_true((actor.x >= 0x04f80000L), name,
                         "native x lower-bound store was lost");

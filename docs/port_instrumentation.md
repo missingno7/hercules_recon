@@ -43,6 +43,8 @@ perform the access without a check.
 | `src/eng1/actor_handlers_mid.c` | eng1_native_code_target_021f60, phase test | read | cluster group index outside the measured rows at 0x6fd00 | ENG1.DLL 0x22076 (index sign-extended at 0x2206b) |
 | `src/eng1/actor_handlers_mid.c` | eng1_22440, nine reads of a group's phase, top or bottom | read | the same index range; two of the nine precede a call that only receives the pointer | ENG1.DLL 0x2262e, 0x22656, 0x228da, 0x22955, 0x22a87 |
 | `src/eng1/actor_pipeline_255f0.cpp` | eng1_call_26040, later passes | read | group beyond the one measured kind-info row 0x6fee8, or beyond the pointer allocation 0x70d5c..0x70ed8 | ENG1.DLL 0x261cf, 0x261e3 |
+| `src/eng1/control_unit_2c030.c` | eng1_native_dep_002d440, bounds row | read | z class outside -5..15 of the 128-byte owner 0x70e4c | ENG1.DLL 0x2d520, 0x2d527, 0x2d867, 0x2d86e |
+| `src/eng1/control_unit_2c030.c` | eng1_native_dep_002d440, classifier row | read | row outside the 18 measured rows at 0x65678 | ENG1.DLL 0x2d669, 0x2d69e, 0x2d76a, 0x2d79f |
 | `src/eng1/descriptor_resource_scan.c` | eng1_target_03910, both byte lists | read | byte lists terminated by 0xff whose allocation length is not known | ENG1.DLL 0x392d, 0x394a, 0x395a, 0x3976 |
 | `src/eng1/setup_source.c` | dispatch_local_15090, descriptor | read | level outside the 12 rows at 0x5a690, subindex outside the measured child rows | ENG1.DLL 0x15425 |
 | `src/eng1/setup_source.c` | dispatch_local_15090, category | read | level outside the 12 rows at 0x55278 | ENG1.DLL 0x15544 |

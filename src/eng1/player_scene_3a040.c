@@ -1668,14 +1668,7 @@ extern FrameBuffer *g_dispatch_frame_current_71ec4;
 extern unsigned char *g_frame_global_73484;
 extern unsigned short g_frame_global_73480;
 extern unsigned long g_frame_global_73488;
-extern unsigned short g_eng1_control_70ee6;
 #include "actor_control_state.h"
-#define g_eng1_control_actor_70eec \
-    (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])
-extern unsigned short g_eng1_control_70efc;
-extern unsigned short g_eng1_control_70efe;
-extern unsigned short g_eng1_control_70f0c;
-extern unsigned short g_eng1_control_70f04;
 extern short g_platform_sound_70004;
 
 void dispatch_engine_2c980(void *p, int dfe, int dtd, int tpage, int tw);
@@ -1940,7 +1933,7 @@ void eng1_3cb90(Actor *p)
 
     eng1_native_code_target_002ae50(p);
     if (eng1_3eb30(p, 0x30, 9)) {
-        if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+        if (g_eng1_control_70eea == p->counter_021)
             g_eng1_control_actor_70eec = p;
         g = p->group_120;
         for (i = 0; i < g->count;) {
@@ -1980,7 +1973,7 @@ void eng1_3cb90(Actor *p)
                 if (a)
                     a->unknown_026 = h;
             }
-            if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021 && a->kind == 0x4031)
+            if (g_eng1_control_70eea == p->counter_021 && a->kind == 0x4031)
                 a->unknown_098 = g_eng1_control_70ee6;
         }
         if (g_eng1_control_70ee6) {
@@ -2060,7 +2053,7 @@ void eng1_3cf90(Actor *p)
 
     n = 0;
     if (eng1_3eb30(p, 0x30, 9)) {
-        if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+        if (g_eng1_control_70eea == p->counter_021)
             g_eng1_control_actor_70eec = p;
         g = p->group_120;
         d = p->unknown_0dc * p->unknown_126 / p->unknown_124;
@@ -2129,7 +2122,7 @@ void eng1_3cf90(Actor *p)
                 if (a)
                     a->unknown_026 = h;
             }
-            if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021 && a->kind == 0x4031)
+            if (g_eng1_control_70eea == p->counter_021 && a->kind == 0x4031)
                 a->unknown_098 = g_eng1_control_70ee6;
         }
         if (g_eng1_control_70ee6) {
@@ -2204,7 +2197,7 @@ void eng1_3d440(Actor *p)
     z = p->z;
     eng1_native_code_target_002ae50(p);
     if (eng1_3eb30(p, 0x3a, 9)) {
-        if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+        if (g_eng1_control_70eea == p->counter_021)
             g_eng1_control_actor_70eec = p;
         g = p->group_120;
         for (i = 0; i < g->count;) {
@@ -2259,7 +2252,7 @@ void eng1_3d440(Actor *p)
                     }
                 }
                 angle += 0x100;
-            } else if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021 && a->kind == 0x4031) {
+            } else if (g_eng1_control_70eea == p->counter_021 && a->kind == 0x4031) {
                 a->unknown_098 = g_eng1_control_70ee6;
             }
         }
@@ -2345,7 +2338,7 @@ void eng1_3d930(Actor *p)
     int h;
 
     if (eng1_3eb30(p, 0x2a, 9)) {
-        if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+        if (g_eng1_control_70eea == p->counter_021)
             g_eng1_control_actor_70eec = p;
         g = p->group_120;
         eng1_native_code_target_002ae50(p);
@@ -2386,7 +2379,7 @@ void eng1_3d930(Actor *p)
                 if (a)
                     a->unknown_026 = h;
             }
-            if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021 && a->kind == 0x4031)
+            if (g_eng1_control_70eea == p->counter_021 && a->kind == 0x4031)
                 a->unknown_098 = g_eng1_control_70ee6;
         }
         if (g_eng1_control_70ee6) {
@@ -2490,7 +2483,7 @@ void eng1_3dcd0(Actor *p)
         a->saved_x += p->x - p->saved_z;
     }
     if (eng1_3eb30(p, 0x4d, 9)) {
-        if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+        if (g_eng1_control_70eea == p->counter_021)
             g_eng1_control_actor_70eec = p;
         g = p->group_120;
         for (a = p->next_scene; a; a = a->next_scene) {
@@ -2557,7 +2550,7 @@ void eng1_3dcd0(Actor *p)
             if (a->kind == 0x4031) {
                 if (a->z > 0x1200000)
                     a->unknown_098 = delta;
-                else if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
+                else if (g_eng1_control_70eea == p->counter_021)
                     a->unknown_098 = g_eng1_control_70ee6;
             }
         }
@@ -2601,7 +2594,7 @@ void eng1_3e160(Actor *p)
             p->flags &= ~0x200;
             select_frame(p, 0xb);
             p->state = 9;
-            (g_eng1_actor_control_state_70ed8.words[27])++;
+            g_eng1_control_70f0e++;
         }
     }
 }
@@ -2644,10 +2637,10 @@ void eng1_3e280(Actor *p)
             p->flags &= ~0x200;
             select_frame(p, 0xb);
             p->state = 9;
-            (g_eng1_actor_control_state_70ed8.words[27])++;
+            g_eng1_control_70f0e++;
         } else if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
             eng1_native_code_target_00266a0(p, 1, 0);
-            (g_eng1_actor_control_state_70ed8.words[12])++;
+            g_eng1_control_70ef0++;
         }
     }
 }
@@ -2716,12 +2709,12 @@ void eng1_3e3d0(Actor *p)
             p->flags &= ~0x200;
             select_frame(p, 0xb);
             p->state = 9;
-            (g_eng1_actor_control_state_70ed8.words[27])++;
+            g_eng1_control_70f0e++;
         }
     }
     if (!p->lifetime && eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
         eng1_native_code_target_00266a0(p, 1, 0);
-        (g_eng1_actor_control_state_70ed8.words[12]) += 3;
+        g_eng1_control_70ef0 += 3;
     }
 }
 
@@ -2733,8 +2726,6 @@ extern KindInfo g_kind_info[];
 extern long g_actor_worklist_717c0[];
 extern unsigned short *g_configuration_dword_713bc;
 extern Callback8 *g_configuration_dword_7139c;
-extern unsigned short g_eng1_control_70ede;
-extern Actor *g_eng1_control_actor_70ef8;
 extern unsigned short g_switch_masks_70008[5];
 extern unsigned short g_lane_sprites_66040[];
 extern long g_switch_sound_rows_66ea0[][4];
@@ -2819,12 +2810,12 @@ void eng1_3e5d0(Actor *p)
                     p->flags &= ~0x200;
                     select_frame(p, 0xb);
                     p->state = 9;
-                    (g_eng1_actor_control_state_70ed8.words[27])++;
+                    g_eng1_control_70f0e++;
                 }
             }
             if (!p->lifetime && eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
                 eng1_native_code_target_00266a0(p, 1, 0);
-                (g_eng1_actor_control_state_70ed8.words[12])++;
+                g_eng1_control_70ef0++;
             }
         }
     }
@@ -2893,7 +2884,7 @@ void eng1_3e770(Actor *p)
         p->saved_y -= d;
         if (bounds_overlap(&g_native_pointer_7217c->bounds, &b)) {
             eng1_native_code_target_00266a0(p, 1, 0);
-            (g_eng1_actor_control_state_70ed8.words[12])++;
+            g_eng1_control_70ef0++;
         }
         break;
     case 9:
@@ -2937,8 +2928,8 @@ void eng1_3ea00(Actor *p)
 
 void eng1_3ea40(Actor *p)
 {
-    if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
-        (g_eng1_actor_control_state_70ed8.words[3]) = (p->x >> 16) - 0x1a;
+    if (g_eng1_control_70eea == p->counter_021)
+        g_eng1_control_70ede = (p->x >> 16) - 0x1a;
 }
 
 void eng1_3ea70(Actor *p)
@@ -3032,8 +3023,8 @@ void eng1_3ecb0(Actor *p)
     int i;
     int dy;
 
-    if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
-        (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.bytes[0x20]) = p;
+    if (g_eng1_control_70eea == p->counter_021)
+        g_eng1_control_actor_70ef8 = p;
     g_eng1_classifier_rows_65678[p->counter_021].unknown_0a = p->state;
     if (p->control_025 & 1) {
         eng1_native_code_target_002a290(p);
@@ -3045,7 +3036,7 @@ void eng1_3ecb0(Actor *p)
                 dy = -8;
             } else {
                 p->state = 9;
-                RemoveFxLinks_7ef6((*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.bytes[0x20]));
+                RemoveFxLinks_7ef6(g_eng1_control_actor_70ef8);
             }
         }
         if (p->records_118) {
@@ -3062,7 +3053,7 @@ void eng1_3ecb0(Actor *p)
             }
         }
     }
-    if (eng1_2a9e0(p, 0x200) && p->counter_021 != (g_eng1_actor_control_state_70ed8.words[26]))
+    if (eng1_2a9e0(p, 0x200) && p->counter_021 != g_eng1_control_70f0c)
         remove_actor(p);
 }
 
@@ -3094,8 +3085,8 @@ void eng1_3eec0(Actor *p)
     Actor *a;
     int i;
 
-    if ((g_eng1_actor_control_state_70ed8.words[9]) == p->counter_021)
-        (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.bytes[0x20]) = p;
+    if (g_eng1_control_70eea == p->counter_021)
+        g_eng1_control_actor_70ef8 = p;
     g_eng1_classifier_rows_65678[p->counter_021].unknown_0a = p->state;
     if (p->control_025 & 1) {
         eng1_native_code_target_002a290(p);
@@ -3475,7 +3466,7 @@ void eng1_3f8d0(Actor *p)
                 eng1_41da0(p);
                 p->state = 9;
                 p->hits = 3;
-                (g_eng1_actor_control_state_70ed8.words[27]) += 2;
+                g_eng1_control_70f0e += 2;
             }
         }
     }
@@ -3752,7 +3743,7 @@ void eng1_3ff30(Actor *p)
                 p->direction_x = ~p->direction_x;
                 p->direction_z = ~p->direction_z;
                 p->lifetime = 10;
-                (g_eng1_actor_control_state_70ed8.words[12])++;
+                g_eng1_control_70ef0++;
                 flags = 0;
             }
             left = g_configuration_dword_713bc[dispatch_local_2a170(p->x - 0x180000, p->y - 0x200000,

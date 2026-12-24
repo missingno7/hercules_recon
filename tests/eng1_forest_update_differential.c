@@ -68,7 +68,7 @@ int main(int argc, char **argv)
 
     old_native_input = *native_input;
     old_native_output = *native_output;
-    old_source_input = g_eng1_input_word_70f0c;
+    old_source_input = g_eng1_control_70f0c;
     old_source_output = g_eng1_setup_word_7183c;
     old_native_before = native_bytes[-1];
     old_native_after = native_bytes[2];
@@ -88,7 +88,7 @@ int main(int argc, char **argv)
         target();
         native_result = *native_output;
 
-        g_eng1_input_word_70f0c = (u16)value;
+        g_eng1_control_70f0c = (u16)value;
         g_eng1_setup_word_7183c = 0x1357U;
         eng1_native_code_target_003ca50();
         source_result = g_eng1_setup_word_7183c;
@@ -97,7 +97,7 @@ int main(int argc, char **argv)
         if (native_result != expected || source_result != expected) {
             *native_input = old_native_input;
             *native_output = old_native_output;
-            g_eng1_input_word_70f0c = old_source_input;
+            g_eng1_control_70f0c = old_source_input;
             g_eng1_setup_word_7183c = old_source_output;
             native_bytes[-1]=old_native_before;native_bytes[2]=old_native_after;
             source_bytes[-1]=old_source_before;source_bytes[2]=old_source_after;
@@ -110,7 +110,7 @@ int main(int argc, char **argv)
             printf("FAIL non-WORD write input=%04x\n", (unsigned int)value);
             *native_input = old_native_input;
             *native_output = old_native_output;
-            g_eng1_input_word_70f0c = old_source_input;
+            g_eng1_control_70f0c = old_source_input;
             g_eng1_setup_word_7183c = old_source_output;
             native_bytes[-1]=old_native_before;native_bytes[2]=old_native_after;
             source_bytes[-1]=old_source_before;source_bytes[2]=old_source_after;
@@ -123,7 +123,7 @@ int main(int argc, char **argv)
     *native_output = old_native_output;
     native_bytes[-1] = old_native_before;
     native_bytes[2] = old_native_after;
-    g_eng1_input_word_70f0c = old_source_input;
+    g_eng1_control_70f0c = old_source_input;
     g_eng1_setup_word_7183c = old_source_output;
     source_bytes[-1] = old_source_before;
     source_bytes[2] = old_source_after;

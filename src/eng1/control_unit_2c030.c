@@ -9,9 +9,13 @@
  * interface wrapper unit (TITLE u0c1f0 / ENG3 0x1f830 twin), 0x2cc50.. the actor
  * control unit and 0x2da90.. the mesh traversal unit.
  *
- * Count-only context headers (<stdio.h>, <math.h>) are omitted per owner guidance 2026-10-20 (header effects
- * need independent evidence); with them 0x2cd30 is masked equal and 0x2df20 size-exact. <stdlib.h> declares the abs() intrinsic. */
+ * Measured compiler steering (owner ruling 2026-12-24): the coherent CRT
+ * context <stdlib.h>/<stdio.h> preserves every equal peer and restores 0x2c030
+ * after port diagnostics are excluded. This does not claim original headers.
+ * <stdlib.h> also declares the abs() intrinsic. */
 #include <stdlib.h>
+#include <stdio.h>
+#include "../shared/port_diagnostics.h"
 typedef struct EngineContext {
     signed char level;                  /* 0x00 */
     unsigned char unknown_001[0x38 - 0x01];
@@ -609,10 +613,6 @@ void eng1_native_code_target_02d320(Actor *actor)
     }
 }
 
-#include "actor_control_state.h"
-#define g_eng1_control_actor_70eec \
-    (*(Actor **)(void *)&g_eng1_actor_control_state_70ed8.dwords[5])
-/* Only the following helpers migrate to the canonical owner; no new alias layer. */
 int eng1_native_dep_002d3f0(Actor *actor, int selector)
 {
     ControlRecord *record = (ControlRecord *)actor->initial_steps;
@@ -622,7 +622,7 @@ int eng1_native_dep_002d3f0(Actor *actor, int selector)
     for (;;) {
         opcode = record->opcode;
         if (opcode == 20 && record->y == selector) {
-            (g_eng1_actor_control_state_70ed8.words[9]) = (unsigned short)selector;
+            g_eng1_control_70eea = (unsigned short)selector;
             actor->unknown_11c = index;
             return 1;
         }
@@ -634,8 +634,10 @@ int eng1_native_dep_002d3f0(Actor *actor, int selector)
 }
 
 
-static short *eng1_2d440_bounds_row(long row);
-static unsigned short *eng1_2d440_classifier_row(unsigned long row);
+#if HERC_PORT_DIAGNOSTICS
+static long eng1_2d440_bounds_row(long row);
+static unsigned long eng1_2d440_classifier_row(unsigned long row);
+#endif
 
 void eng1_native_dep_002d440(Actor *actor)
 {
@@ -669,8 +671,8 @@ void eng1_native_dep_002d440(Actor *actor)
                 return;
             }
             if ((actor->unknown_01f & 3) == 1) {
-                long lo = ((long)eng1_2d440_bounds_row(actor->z >> 24)[0] << 22) - 0x400000;
-                long hi = (long)(eng1_2d440_bounds_row(actor->z >> 24)[1] + 1) << 22;
+                long lo = ((long)g_resource_group_state_70e4c.bounds_by_row[HERC_PORT_INDEX(eng1_2d440_bounds_row, actor->z >> 24)][0] << 22) - 0x400000;
+                long hi = (long)(g_resource_group_state_70e4c.bounds_by_row[HERC_PORT_INDEX(eng1_2d440_bounds_row, actor->z >> 24)][1] + 1) << 22;
                 if (x > lo && actor->x < lo)
                     actor->x = lo;
                 if (x < hi && actor->x > hi)
@@ -700,21 +702,19 @@ void eng1_native_dep_002d440(Actor *actor)
         return;
     case 5:
         if (actor->unknown_02a == 0 || actor->unknown_02a == 11) {
-            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[2] < 8) {
+            if (g_eng1_classifier_rows_65678[HERC_PORT_INDEX(eng1_2d440_classifier_row, g_eng1_control_70ef2)][2] < 8) {
                 if (g_eng1_control_70f0a != 0) {
                     select_frame(actor, 0x22);
-                    g_eng1_control_70f0a = 0;
                     actor->direction_x = 0;
+                    g_eng1_control_70f0a = 0;
                 }
                 return;
             }
-            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[5] == 0) {
+            if (g_eng1_classifier_rows_65678[HERC_PORT_INDEX(eng1_2d440_classifier_row, g_eng1_control_70ef2)][5] == 0) {
                 select_frame(actor, 0x22);
-                actor->direction_x = 0;
-                g_eng1_control_70f0a = 0;
-                return;
+            } else {
+                actor->unknown_02a = 4;
             }
-            actor->unknown_02a = 4;
             actor->direction_x = 0;
             g_eng1_control_70f0a = 0;
         } else if (actor->unknown_02a == 5) {
@@ -729,21 +729,19 @@ void eng1_native_dep_002d440(Actor *actor)
         return;
     case 6:
         if (actor->unknown_02a == 0 || actor->unknown_02a == 11) {
-            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[2] < 8) {
+            if (g_eng1_classifier_rows_65678[HERC_PORT_INDEX(eng1_2d440_classifier_row, g_eng1_control_70ef2)][2] < 8) {
                 if (g_eng1_control_70f0a != 0) {
                     select_frame(actor, 0x31);
-                    g_eng1_control_70f0a = 0;
                     actor->direction_x = 0;
+                    g_eng1_control_70f0a = 0;
                 }
                 return;
             }
-            if (eng1_2d440_classifier_row(g_eng1_control_70ef2)[5] == 0) {
+            if (g_eng1_classifier_rows_65678[HERC_PORT_INDEX(eng1_2d440_classifier_row, g_eng1_control_70ef2)][5] == 0) {
                 select_frame(actor, 0x31);
-                actor->direction_x = 0;
-                g_eng1_control_70f0a = 0;
-                return;
+            } else {
+                actor->unknown_02a = 4;
             }
-            actor->unknown_02a = 4;
             actor->direction_x = 0;
             g_eng1_control_70f0a = 0;
         } else if (actor->unknown_02a == 5) {
@@ -787,8 +785,8 @@ void eng1_native_dep_002d440(Actor *actor)
         root = *g_collision_context;
         diff = actor->x - root;
         if ((actor->unknown_01f & 3) == 1) {
-            long lo = (long)(eng1_2d440_bounds_row(actor->z >> 24)[0] - 2) << 22;
-            long hi = (long)(eng1_2d440_bounds_row(actor->z >> 24)[1] + 2) << 22;
+            long lo = (long)(g_resource_group_state_70e4c.bounds_by_row[HERC_PORT_INDEX(eng1_2d440_bounds_row, actor->z >> 24)][0] - 2) << 22;
+            long hi = (long)(g_resource_group_state_70e4c.bounds_by_row[HERC_PORT_INDEX(eng1_2d440_bounds_row, actor->z >> 24)][1] + 2) << 22;
             if (root > lo && actor->x < lo)
                 actor->x = lo;
             if (root < hi && actor->x > hi)
@@ -837,9 +835,9 @@ void eng1_native_dep_002d440(Actor *actor)
 
 void eng1_native_code_target_02d9e0(Actor *actor)
 {
-    if ((g_eng1_actor_control_state_70ed8.words[9]) == actor->unknown_021)
-        (g_eng1_actor_control_state_70ed8.words[23]) = (unsigned short)(actor->x >> 16);
-    actor->active_command = (g_eng1_actor_control_state_70ed8.words[14]);
+    if (g_eng1_control_70eea == actor->unknown_021)
+        g_eng1_control_70f06 = (unsigned short)(actor->x >> 16);
+    actor->active_command = g_eng1_control_70ef4;
 }
 
 void eng1_native_code_target_02da10(Actor *actor)
@@ -852,11 +850,11 @@ void eng1_native_code_target_02da10(Actor *actor)
 
 void eng1_native_code_target_02da40(Actor *actor)
 {
-    if ((g_eng1_actor_control_state_70ed8.words[9]) == actor->unknown_021)
-        (g_eng1_actor_control_state_70ed8.words[3]) = (unsigned short)(actor->x >> 16);
-    if ((g_eng1_actor_control_state_70ed8.words[20]) != 0) {
-        actor->unknown_036 = (g_eng1_actor_control_state_70ed8.words[20]);
-        actor->active_command = (g_eng1_actor_control_state_70ed8.words[20]);
+    if (g_eng1_control_70eea == actor->unknown_021)
+        g_eng1_control_70ede = (unsigned short)(actor->x >> 16);
+    if (g_eng1_control_70f00 != 0) {
+        actor->unknown_036 = g_eng1_control_70f00;
+        actor->active_command = g_eng1_control_70f00;
     } else {
         actor->active_command = actor->unknown_036;
     }
@@ -913,7 +911,7 @@ void dispatch_local_2da90(void)
 {
     MeshVisit visit;
     long remaining, layer, step, distance, starts[2], ends[2];
-    long width, layer_start, layer_count, n, end;
+    long width, layer_start, layer_count, n;
     long side, row, row_seen, column;
     unsigned long *base, *p;
     int i;
@@ -925,11 +923,11 @@ void dispatch_local_2da90(void)
         g_resource_group_state_70e4c.bounds_by_row[i][0] = -127;
     visit.header_004 = g_header_pointer_70d58;
     visit.header_000 = g_header_pointer_70d54;
-    visit.cached_040 = visit.cached_044 = -1;
     visit.tick_034 = g_engine_interface.context_004->tick_038 << 8 >> 8;
+    visit.cached_040 = visit.cached_044 = -1;
     visit.limit_027 = g_frame_config_5df08[g_engine_interface.context_004->level].limit_08;
-    visit.mode_028 = g_mode_table_value_70d00;
     visit.shift_026 = g_frame_config_5df08[g_engine_interface.context_004->level].shift_09;
+    visit.mode_028 = g_mode_table_value_70d00;
     width = g_element_width_70d14;
     if (visit.mode_028 == 0) {
         remaining = 6;
@@ -969,11 +967,9 @@ void dispatch_local_2da90(void)
         layer_start = g_rebuilt_row_offsets_70e0c[layer + 16];
         base = g_rebuilt_row_pointers_70dcc[layer] - layer_start * width;
         for (side = 0; side < 2; side++) {
-            n = starts[side] + side;
-            end = ends[side] + side;
             visit.row_stop_017 = 0;
             visit.side_029 = (unsigned char)side;
-            for (; n < end; n++) {
+            for (n = starts[side] + side; n < ends[side] + side; n++) {
                 row_seen = (signed char)visit.row_stop_017;
                 row = ((side & 1) ? -n : n) + visit.transform_054.t[1];
                 visit.row_018 = row;
@@ -1003,7 +999,8 @@ void dispatch_local_2da90(void)
                 }
                 visit.column_stop_016 = 0;
                 for (visit.column_counter_015 = 1; visit.column_counter_015 < distance; visit.column_counter_015++) {
-                    column = visit.transform_054.t[2] + visit.column_counter_015;
+                    column = visit.column_counter_015;
+                    column += visit.transform_054.t[2];
                     visit.column_01c = column;
                     if ((unsigned long)(column + step) >= (unsigned long)width)
                         break;
@@ -1246,8 +1243,9 @@ int dispatch_local_2df20(MeshVisit *visit, int layer)
     return 0;
 }
 
-/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
- * declared here so the unit's include closure is unchanged. */
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h. Port only:
+ * the original has no such check (docs/port_instrumentation.md). */
+#if HERC_PORT_DIAGNOSTICS
 extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
     unsigned long,const void *,long,unsigned long,unsigned long,const char *);
 
@@ -1256,22 +1254,23 @@ extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
  * bounds_by_row member at +0x20 of the 128-byte 0x70e4c owner; 0x2d440 reads
  * WORDs 0 and 1. Rows -5..15 lie inside that owner (classes -5..-1 alias its
  * earlier cumulative WORDs, as the former 0x2d440 guard recorded). */
-static short *eng1_2d440_bounds_row(long row)
+static long eng1_2d440_bounds_row(long row)
 {
     if (row < -5 || row >= 16)
         eng1_unproven_read(0x70e6cUL, 0x2d440UL, 0x70e4cUL,
             g_resource_group_state_70e4c.bounds_by_row, row, 6UL, 4UL,
             "2d440 z-class bounds row outside the 128-byte 0x70e4c owner");
-    return g_resource_group_state_70e4c.bounds_by_row[row];
+    return row;
 }
 
 /* 0x70ef2 selects a six-WORD classifier row (18 measured rows at 0x65678);
  * 0x2d440 reads WORDs 2 and 5, the eight bytes at 0x6567c + 12 * row. */
-static unsigned short *eng1_2d440_classifier_row(unsigned long row)
+static unsigned long eng1_2d440_classifier_row(unsigned long row)
 {
     if (row >= 18)
         eng1_unproven_read(0x6567cUL, 0x2d440UL, 0x65678UL,
             &g_eng1_classifier_rows_65678[0][2], (long)row, 12UL, 8UL,
             "2d440 classifier row outside the 18 measured rows at 0x65678");
-    return g_eng1_classifier_rows_65678[row];
+    return row;
 }
+#endif

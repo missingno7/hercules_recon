@@ -11,30 +11,28 @@ extern void __cdecl eng1_native_code_target_002a290(Actor *actor);
 
 void __cdecl eng1_native_code_target_02cc50(Actor *actor)
 {
-    Eng1ActorControlState70ed8 *state;
     Actor *view;
 
-    state = &g_eng1_actor_control_state_70ed8;
     view = actor;
-    state->dwords[5] = 0UL;           /* DWORD 0x70eec */
-    state->words[9] = 0U;             /* WORD 0x70eea */
-    state->words[19] = 0U;            /* WORD 0x70efe */
-    state->words[18] = 0U;            /* WORD 0x70efc */
-    state->words[25] = 0U;            /* WORD 0x70f0a */
+    g_eng1_control_actor_70eec = 0;
+    g_eng1_control_70eea = 0U;
+    g_eng1_control_70efe = 0U;
+    g_eng1_control_70efc = 0U;
+    g_eng1_control_70f0a = 0U;
     *(unsigned short *)(void *)
         &g_actor_pipeline_storage_71440.word_cells[6] = 0U; /* WORD 0x7144c */
-    state->words[12] = 0U;            /* WORD 0x70ef0 */
-    state->words[22] = 0U;            /* WORD 0x70f04 */
-    state->words[27] = 0U;            /* WORD 0x70f0e */
-    state->words[1] = 10U;            /* WORD 0x70eda */
-    state->words[0] = 10U;            /* WORD 0x70ed8 */
-    state->words[6] = 10U;            /* WORD 0x70ee4 */
-    state->words[4] = 0U;             /* WORD 0x70ee0 */
-    state->words[5] = 0U;             /* WORD 0x70ee2 */
-    state->words[2] = 0U;             /* WORD 0x70edc */
-    state->words[24] = 0U;            /* WORD 0x70f08 */
-    state->words[14] = 0x66U;         /* WORD 0x70ef4 */
-    state->words[20] = 0x83U;         /* WORD 0x70f00 */
+    g_eng1_control_70ef0 = 0U;
+    g_eng1_control_70f04 = 0U;
+    g_eng1_control_70f0e = 0U;
+    g_eng1_control_70eda = 10U;
+    g_eng1_control_70ed8 = 10U;
+    g_eng1_control_70ee4 = 10U;
+    g_eng1_control_70ee0 = 0U;
+    g_eng1_control_70ee2 = 0U;
+    g_eng1_control_70edc = 0U;
+    g_eng1_control_70f08 = 0U;
+    g_eng1_control_70ef4 = 0x66U;
+    g_eng1_control_70f00 = 0x83U;
 
     view->direction_x = 0U;            /* BYTE actor+0x94 */
     advance_frame(actor);              /* Native direct call: accepted eng1.advance_frame, RVA 0x29270. */

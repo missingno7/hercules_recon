@@ -172,7 +172,6 @@ static void eng1_actor_tail_case_two(Actor *actor,
                                      Eng1ActorControlRecord *record,
                                      actor_tail_u32 requested_x)
 {
-    Eng1ActorControlState70ed8 *state;
     actor_tail_u32 target_x_bits;
     actor_tail_u32 target_y_bits;
     actor_tail_u32 distance;
@@ -182,14 +181,13 @@ static void eng1_actor_tail_case_two(Actor *actor,
     short *bounds;
     actor_tail_u8 orientation;
 
-    state = &g_eng1_actor_control_state_70ed8;
     target_x_bits = requested_x;
     target_y_bits = eng1_actor_tail_fixed16(record->y_or_selector);
 
-    if (record->y_or_selector == 1 && state->words[23] != 0)
-        target_x_bits = (actor_tail_u32)state->words[23] << 16;
-    if (record->y_or_selector == 2 && state->words[3] != 0)
-        target_x_bits = (actor_tail_u32)state->words[3] << 16;
+    if (record->y_or_selector == 1 && g_eng1_control_70f06 != 0)
+        target_x_bits = (actor_tail_u32)g_eng1_control_70f06 << 16;
+    if (record->y_or_selector == 2 && g_eng1_control_70ede != 0)
+        target_x_bits = (actor_tail_u32)g_eng1_control_70ede << 16;
     target_x = eng1_actor_tail_signed_bits(target_x_bits);
 
     if (actor->unknown_02a == 1) {
@@ -244,14 +242,12 @@ static void eng1_actor_tail_case_two(Actor *actor,
 static void eng1_actor_tail_handle_state_zero_or_eleven(Actor *actor,
                                                          int reverse)
 {
-    Eng1ActorControlState70ed8 *state;
     actor_tail_u32 control_index;
     short *row;
     unsigned short fallback;
     int frame;
 
-    state = &g_eng1_actor_control_state_70ed8;
-    control_index = (actor_tail_u32)state->words[13];
+    control_index = (actor_tail_u32)g_eng1_control_70ef2;
         row = eng1_actor_tail_transition_row((long)control_index);
     if (row == 0)
         return;
@@ -259,7 +255,7 @@ static void eng1_actor_tail_handle_state_zero_or_eleven(Actor *actor,
 
     if (!reverse) {
         if (fallback < 8U) {
-            if (state->words[25] == 0)
+            if (g_eng1_control_70f0a == 0)
                 return;
             frame = 0x22;
         } else if ((unsigned short)row[3] == 0) {
@@ -267,12 +263,12 @@ static void eng1_actor_tail_handle_state_zero_or_eleven(Actor *actor,
         } else {
             actor->unknown_02a = 4;
             actor->direction_x = 0;
-            state->words[25] = 0;
+            g_eng1_control_70f0a = 0;
             return;
         }
     } else {
         if (fallback < 8U) {
-            if (state->words[25] == 0)
+            if (g_eng1_control_70f0a == 0)
                 return;
             frame = 0x31;
         } else if ((unsigned short)row[3] == 0) {
@@ -280,29 +276,27 @@ static void eng1_actor_tail_handle_state_zero_or_eleven(Actor *actor,
         } else {
             actor->unknown_02a = 4;
             actor->direction_x = 0;
-            state->words[25] = 0;
+            g_eng1_control_70f0a = 0;
             return;
         }
     }
 
     eng1_guarded_select_frame(actor, frame);
     actor->direction_x = 0;
-    state->words[25] = 0;
+    g_eng1_control_70f0a = 0;
 }
 
 static void eng1_actor_tail_case_five(Actor *actor)
 {
-    Eng1ActorControlState70ed8 *state;
     Actor *shared_actor;
 
-    state = &g_eng1_actor_control_state_70ed8;
     if (actor->unknown_02a == 0 || actor->unknown_02a == 0x0b) {
         eng1_actor_tail_handle_state_zero_or_eleven(actor, 0);
         return;
     }
 
     if (actor->unknown_02a == 5) {
-        shared_actor = (Actor *)(unsigned long)state->dwords[8];
+        shared_actor = g_eng1_control_actor_70ef8;
         if (shared_actor == 0 || shared_actor->unknown_02a != 0)
             return;
         shared_actor->unknown_02a = 3;
@@ -311,7 +305,7 @@ static void eng1_actor_tail_case_five(Actor *actor)
     }
 
     if (actor->unknown_02a == 9) {
-        shared_actor = (Actor *)(unsigned long)state->dwords[8];
+        shared_actor = g_eng1_control_actor_70ef8;
         if (shared_actor->unknown_02a == 9)
             eng1_actor_tail_increment_transition(actor);
     }
@@ -320,17 +314,15 @@ static void eng1_actor_tail_case_five(Actor *actor)
 static void eng1_actor_tail_case_six(Actor *actor,
                                      actor_tail_u32 requested_x)
 {
-    Eng1ActorControlState70ed8 *state;
     Actor *shared_actor;
 
-    state = &g_eng1_actor_control_state_70ed8;
     if (actor->unknown_02a == 0 || actor->unknown_02a == 0x0b) {
         eng1_actor_tail_handle_state_zero_or_eleven(actor, 1);
         return;
     }
 
     if (actor->unknown_02a == 5) {
-        shared_actor = (Actor *)(unsigned long)state->dwords[8];
+        shared_actor = g_eng1_control_actor_70ef8;
         if (shared_actor == 0 || shared_actor->unknown_02a != 0)
             return;
         shared_actor->unknown_02a = 1;
@@ -343,7 +335,7 @@ static void eng1_actor_tail_case_six(Actor *actor,
                 eng1_actor_tail_collision_root()) <=
             eng1_actor_tail_signed_bits(requested_x))
             return;
-        if (state->dwords[8] == 0)
+        if (g_eng1_control_actor_70ef8 == 0)
             return;
         eng1_actor_tail_increment_transition(actor);
     }

@@ -6040,12 +6040,6 @@
         "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
       },
       {
-        "before": "extern int g_70c64;\n",
-        "after": "extern long g_render_transform_70c60[8];\n#define g_70c64 (g_render_transform_70c60[1])\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
         "before": "struct TitleTabEntry *release_actor_token(TitleObject *c);",
         "after": "void release_actor_token(TitleObject *c);",
         "count": 2,
@@ -6402,18 +6396,6 @@
     ],
     "src/eng1/player_scene_3a040.c": [
       {
-        "before": "g_eng1_control_70ee6",
-        "after": "(g_eng1_actor_control_state_70ed8.words[7])",
-        "count": 12,
-        "reason": "Use established native WORD at70ed8+0e; evidence/F1_init_34_platform_control_word.json"
-      },
-      {
-        "before": "extern unsigned short (g_eng1_actor_control_state_70ed8.words[7]);",
-        "after": "extern unsigned short g_eng1_control_70ee6;",
-        "count": 1,
-        "reason": "Preserve declaration context; every live use binds the physical owner."
-      },
-      {
         "before": "extern long g_level_actors_6fe78[];",
         "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
         "count": 1,
@@ -6427,12 +6409,6 @@
       }
     ],
     "src/eng1/render_unit_30010.cpp": [
-      {
-        "before": "/* ENG1.DLL 0x30010..0x32300: actor spawn services and the primitive/renderer unit shared with TITLE\n",
-        "after": "extern \"C\" {\nextern long g_render_transform_70c60[8];\n}\n\n/* ENG1.DLL 0x30010..0x32300: actor spawn services and the primitive/renderer unit shared with TITLE\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
       {
         "before": "extern TitleRecord g_5cee0[];\n",
         "after": "extern TitleRecord g_actor_resources[81];\n#define g_5cee0 g_actor_resources\n",
@@ -6448,90 +6424,6 @@
       {
         "before": "extern short *g_sine_table_70f34;\n",
         "after": "#define g_sine_table_70f34 ((short *)g_engine_interface.data_014)\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        a = 0x40 - (short)(o->pos_000.x >> 16) - g_70c70;\n",
-        "after": "        a = 0x40 - (short)(o->pos_000.x >> 16) - ((int *)(void *)g_render_transform_70c60)[4];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        v[0] = (short)((g_sine_table_70f34[-b & 0xfff] * dz) >> 12);\n        v[2] = (short)((g_sine_table_70f34[(-b - 0x400) & 0xfff] * dz) >> 12);\n        v[1] = (short)((o->pos_000.y >> 16) - g_70c64);\n",
-        "after": "        v[0] = (short)((((short *)g_engine_interface.data_014)[-b & 0xfff] * dz) >> 12);\n        v[2] = (short)((((short *)g_engine_interface.data_014)[(-b - 0x400) & 0xfff] * dz) >> 12);\n        v[1] = (short)((o->pos_000.y >> 16) - ((int *)(void *)g_render_transform_70c60)[1]);\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "            c = g_70c70;\n            s0 = g_sine_table_70f34[(c - 0x400) & 0xfff];\n            s1 = g_sine_table_70f34[c & 0xfff];\n",
-        "after": "            c = ((int *)(void *)g_render_transform_70c60)[4];\n            s0 = ((short *)g_engine_interface.data_014)[(c - 0x400) & 0xfff];\n            s1 = ((short *)g_engine_interface.data_014)[c & 0xfff];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "extern int g_render_transform_70c60;\n",
-        "after": "\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "    yaw = g_70c70;\n",
-        "after": "    yaw = ((int *)(void *)g_render_transform_70c60)[4];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "            dx = pc->x - g_render_transform_70c60;\n            dz = pc->z - g_70c68;\n            s = g_sine_table_70f34[yaw & 0xfff];\n            c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];\n",
-        "after": "            dx = pc->x - (int)g_render_transform_70c60[0];\n            dz = pc->z - ((int *)(void *)g_render_transform_70c60)[2];\n            s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];\n            c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "            angles[0] = (short)g_70c6c;\n",
-        "after": "            angles[0] = (short)((int *)(void *)g_render_transform_70c60)[3];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        v[1] = (short)((o->pos_000.y >> 16) - g_70c64);\n",
-        "after": "        v[1] = (short)((o->pos_000.y >> 16) - ((int *)(void *)g_render_transform_70c60)[1]);\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        dx = (pc->x - g_render_transform_70c60) >> 6;\n        dz = (pc->z - g_70c68) >> 6;\n        s = g_sine_table_70f34[yaw & 0xfff];\n        c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];\n",
-        "after": "        dx = (pc->x - (int)g_render_transform_70c60[0]) >> 6;\n        dz = (pc->z - ((int *)(void *)g_render_transform_70c60)[2]) >> 6;\n        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];\n        c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        g_5ce70.t[0] = ((x + g_sine_table_70f34[k & 0xfff] * 0x28c) >> 12) << 1;\n",
-        "after": "        g_5ce70.t[0] = ((x + ((short *)g_engine_interface.data_014)[k & 0xfff] * 0x28c) >> 12) << 1;\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        g_5ce70.t[2] = (((y + g_sine_table_70f34[(k - 0x400) & 0xfff] * 0x28c) >> 12) << 1) + (d - h) * 2;\n        angles[0] = (short)g_70c6c;\n",
-        "after": "        g_5ce70.t[2] = (((y + ((short *)g_engine_interface.data_014)[(k - 0x400) & 0xfff] * 0x28c) >> 12) << 1) + (d - h) * 2;\n        angles[0] = (short)((int *)(void *)g_render_transform_70c60)[3];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "        s = g_sine_table_70f34[yaw & 0xfff];\n        c = g_sine_table_70f34[(yaw - 0x400) & 0xfff];\n",
-        "after": "        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];\n        c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "    v[0] = (short)((g_sine_table_70f34[-a & 0xfff] * k) >> 12);\n    v[2] = (short)((g_sine_table_70f34[(-0x400 - a) & 0xfff] * k) >> 12);\n    v[1] = (short)((o->pos_000.y >> 16) - g_70c64);\n",
-        "after": "    v[0] = (short)((((short *)g_engine_interface.data_014)[-a & 0xfff] * k) >> 12);\n    v[2] = (short)((((short *)g_engine_interface.data_014)[(-0x400 - a) & 0xfff] * k) >> 12);\n    v[1] = (short)((o->pos_000.y >> 16) - ((int *)(void *)g_render_transform_70c60)[1]);\n",
-        "count": 1,
-        "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
-      },
-      {
-        "before": "            v[0] = (short)((g_sine_table_70f34[ang & 0xfff] * r) >> 12);\n            v[2] = (short)((g_sine_table_70f34[(ang - 0x400) & 0xfff] * r) >> 12);\n",
-        "after": "            v[0] = (short)((((short *)g_engine_interface.data_014)[ang & 0xfff] * r) >> 12);\n            v[2] = (short)((((short *)g_engine_interface.data_014)[(ang - 0x400) & 0xfff] * r) >> 12);\n",
         "count": 1,
         "reason": "Use the evidence-reviewed Follow-up 1 class-1 source view while keeping the canonical source file and its existing matching proof bytes unchanged."
       }
@@ -8405,13 +8297,6 @@
     "g_70d18": {
       "provider": "g_camera_z_offset_70d18",
       "original_rva": "0x70d18",
-      "evidence": "evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "confidence": "native_same_physical_storage_and_consumer_width",
-      "limits": "Data-boundary closure only; original source names and aggregate identities remain unproved."
-    },
-    "g_camera_offset_70cc4": {
-      "provider": "g_camera_prior_x_70cc4",
-      "original_rva": "0x70cc4",
       "evidence": "evidence/F1_round2_initialization_boundaries_2026_12_01.json",
       "confidence": "native_same_physical_storage_and_consumer_width",
       "limits": "Data-boundary closure only; original source names and aggregate identities remain unproved."

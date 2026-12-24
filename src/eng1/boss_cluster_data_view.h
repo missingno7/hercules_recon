@@ -56,7 +56,7 @@ extern long g_cluster_once_6fe14,g_cluster_choice_6fe18,g_cluster_last_6fe54;
 extern long g_cluster_tick_6fe30,g_cluster_sounds_6fe50;
 extern long g_cluster_effect_6fde0,g_cluster_bosses_6fde8,g_cluster_last_6fe58;
 extern unsigned short g_configuration_word_713b4;
-extern long g_camera_x_70ca0,g_camera_offset_70cc4;
+extern long g_camera_x_70ca0,g_camera_prior_x_70cc4;
 extern long g_boss_threshold_72184,g_eng1_setup_dword_72014,g_eng1_setup_dword_72110;
 extern short *g_sine_table_70f34;
 extern long g_cluster_program_58d78[],g_cluster_program_58d88[],g_cluster_program_58d98[];

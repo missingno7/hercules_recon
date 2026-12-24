@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
-#include "../src/eng1/actor_control_state.h"
+#include "eng1_actor_control_cells_fixture.h"
 #include "../src/eng1/actor_control_cells.h"
 #include "../src/eng1/group_layouts.h"
 #include "../src/eng1/interpreters.h"
@@ -69,7 +69,7 @@ static int run_find_case(const char *name, int matching)
     Actor native_actor, source_actor;
     TestRecord records[4];
     void *frames[64];
-    diff_u8 control_seed[0x38], native_control[0x38], source_control[0x38];
+    diff_u8 control_seed[0x38], native_control[0x38], source_control[0x38] = {0};
     NativeFind native_find;
     int native_result, source_result;
 
@@ -97,12 +97,10 @@ static int run_find_case(const char *name, int matching)
     memcpy(oracle_rva(0x70ed8UL), oracle_control_before,
            sizeof(oracle_control_before));
 
-    memcpy(&g_eng1_actor_control_state_70ed8, control_seed,
-           sizeof(control_seed));
+    set_control_cells(control_seed);
     source_result = eng1_native_dep_002d3f0(&source_actor,
                                             matching ? 5UL : 8UL);
-    memcpy(source_control, &g_eng1_actor_control_state_70ed8,
-           sizeof(source_control));
+    get_control_cells(source_control);
 
     return check(native_result == source_result &&
                      memcmp(&native_actor, &source_actor,
@@ -121,7 +119,7 @@ static int run_advance_case(const char *name, short opcode, short x, short y,
     Actor native_actor, source_actor;
     TestRecord records[4];
     void *frames[64];
-    diff_u8 control_seed[0x38], native_control[0x38], source_control[0x38];
+    diff_u8 control_seed[0x38], native_control[0x38], source_control[0x38] = {0};
     diff_u8 *native_control_cell, *native_collision_cell;
     diff_u8 *native_table_cell, *native_group_cell;
     diff_u8 saved_table_word[2], saved_source_table_word[2];
@@ -218,11 +216,9 @@ static int run_advance_case(const char *name, short opcode, short x, short y,
         memcmp(native_group_cell, oracle_group_before,
                sizeof(oracle_group_before)) == 0;
 
-    memcpy(&g_eng1_actor_control_state_70ed8, control_seed,
-           sizeof(control_seed));
+    set_control_cells(control_seed);
     eng1_native_dep_002d440(&source_actor);
-    memcpy(source_control, &g_eng1_actor_control_state_70ed8,
-           sizeof(source_control));
+    get_control_cells(source_control);
     if (table_word >= 0)
         memcpy(source_record_row, saved_source_table_word,
                sizeof(saved_source_table_word));
@@ -296,7 +292,7 @@ int main(int argc, char **argv)
         return 3;
     }
 
-    memcpy(candidate_control_before, &g_eng1_actor_control_state_70ed8, 0x38);
+    get_control_cells(candidate_control_before);
     candidate_collision_before = g_collision_context;
     memcpy(oracle_control_before, oracle_rva(0x70ed8UL),
            sizeof(oracle_control_before));
@@ -361,8 +357,7 @@ int main(int argc, char **argv)
            sizeof(oracle_classifier_before));
     memcpy(oracle_rva(0x70e4cUL), oracle_group_before,
            sizeof(oracle_group_before));
-    memcpy(&g_eng1_actor_control_state_70ed8, candidate_control_before,
-           sizeof(oracle_control_before));
+    set_control_cells(candidate_control_before);
     memcpy(g_eng1_classifier_rows_65678, candidate_classifier_before,
            sizeof(candidate_classifier_before));
     memcpy(&g_resource_group_state_70e4c, candidate_group_before,

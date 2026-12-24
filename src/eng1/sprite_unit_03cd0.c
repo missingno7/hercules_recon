@@ -1509,13 +1509,12 @@ void dispatch_local_058b0(void)
    DR_AREA-style primitive for the object's clip band into the ordering-table entry; 0x59f0 restores the
    area from the second rectangle. */
 /* The shared sprite unit uses the ENG3 view's Y member in that module.
- * ENG1 has a distinct scalar at 70c64. The module selection preserves one
- * canonical provider for the ENG3 aggregate and no overlapping scalar. */
+ * ENG1 uses the second LONG of its render transform (0x70c60, 32 bytes). */
 #ifdef HERCULES_ENG3
 #include "../eng3/view_state_405a0.h"
 extern Eng3View g_eng3_view_405a0;
 #else
-extern int g_70c64;
+extern long g_render_transform_70c60[8];
 #endif
 extern TitleRect g_4d800[2];
 void title_0c650(unsigned long *ot, TitlePrim *prim);
@@ -1535,7 +1534,7 @@ void eng1_058e0(TitleObject *p, unsigned long *ot)
     area->y = (short)(p->unknown_004 >> 16) - p->unknown_026
         - g_eng3_view_405a0.y;
 #else
-    area->y = (short)(p->unknown_004 >> 16) - p->unknown_026 - g_70c64;
+    area->y = (short)(p->unknown_004 >> 16) - p->unknown_026 - g_render_transform_70c60[1];
 #endif
     title_0c760(area);
     title_0c7b0();
