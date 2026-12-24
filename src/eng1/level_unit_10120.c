@@ -135,7 +135,8 @@ struct Actor {
 extern EngineInterfaceView g_engine_interface;
 extern KindInfo g_kind_info[];
 extern Actor *g_native_pointer_7217c;
-extern Actor *g_pipeline_dword_71a18;
+#define g_pipeline_dword_71a18 \
+    (*(Actor **)((char *)&g_actor_pipeline_storage_71440 + 0x5d8))
 #include "actor_pipeline_storage.h"
 /* Native sound pointer cell 0x71714 is pipeline +0x2d4. */
 extern unsigned short *g_configuration_dword_713bc;
@@ -147,7 +148,8 @@ extern unsigned short g_eng1_word_6ffdc;
 extern long g_eng1_setup_dword_72188;
 extern long g_eng1_dword_721b0;
 extern short g_native_word_70832;
-extern signed char g_eng1_byte_719de;
+#define g_eng1_byte_719de \
+    (*(signed char *)((char *)&g_actor_pipeline_storage_71440 + 0x59e))
 /* Native DWORD count/list 0x716c0 is pipeline +0x280. */
 extern short g_pipeline_word_71ca0[];
 extern short g_pipeline_word_71720[];

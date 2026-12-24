@@ -34,7 +34,6 @@ OWNER_DECLARATIONS = {
         ("extern ModeActor *g_frame_owner_72860;", "", 1),
     ),
     "src/eng1/actor_pair_animation.c": (
-        ("extern PairActor *g_native_pointer_7217c;", "", 1),
         ("extern int remove_actor_variant(PairActor *actor);", "", 1),
     ),
     "src/eng1/boss_unit_24090.c": (

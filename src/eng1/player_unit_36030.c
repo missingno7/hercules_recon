@@ -210,12 +210,19 @@ extern short g_eng1_setup_word_6ef90;
 extern long g_eng1_setup_dword_6efac;
 extern long g_resource_transition_ticks_6efb0;
 extern signed char g_eng1_setup_byte_6efb4;
-extern long g_eng1_setup_dword_717b4;
-extern short g_eng1_setup_word_7183c;
-extern short g_eng1_setup_word_71848;
-extern short g_eng1_setup_word_718e0;
-extern short g_eng1_setup_word_71a12;
-extern short g_eng1_setup_word_71a14;
+extern Bounds g_actor_pipeline_storage_71440;
+#define g_eng1_setup_dword_717b4 \
+    (*(long *)((char *)&g_actor_pipeline_storage_71440 + 0x374))
+#define g_eng1_setup_word_7183c \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x3fc))
+#define g_eng1_setup_word_71848 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x408))
+#define g_eng1_setup_word_718e0 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x4a0))
+#define g_eng1_setup_word_71a12 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x5d2))
+#define g_eng1_setup_word_71a14 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x5d4))
 extern unsigned char g_eng1_setup_byte_72011;
 extern long g_eng1_setup_dword_7201c;
 extern long g_eng1_setup_dword_72114;

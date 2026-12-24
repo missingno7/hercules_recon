@@ -873,7 +873,8 @@ typedef struct SpawnRecord {        /* 12-byte child placement */
 typedef struct Callback8 { void (*initialize)(Actor *); void (*update)(Actor *); } Callback8;
 extern Actor *g_frame_global_734f4;
 extern KindInfo g_kind_info[];
-extern long g_pipeline_dword_71680[];
+#define g_pipeline_dword_71680 \
+    ((long *)((char *)&g_actor_pipeline_storage_71440 + 0x240))
 extern long g_camera_focal_70ce4;
 extern short g_sine_table_5a848[];
 extern unsigned short g_native_word_72168;

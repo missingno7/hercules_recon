@@ -465,7 +465,10 @@ typedef char mode_control_mask_6c[(offsetof(ModeControlContext, mask_06c) == 0x6
 
 extern ModeActor *g_frame_owner_72860;
 extern long g_eng1_7210c;
-extern short g_pipeline_word_71bc4, g_pipeline_word_71c5c;
+#define g_pipeline_word_71bc4 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x784))
+#define g_pipeline_word_71c5c \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x81c))
 extern unsigned long g_frame_global_70c54;
 /* Native signed command pairs through first return/restart; no allocation upper bound. */
 Eng1CommandPair g_eng1_image_544c0[38] = {

@@ -5,7 +5,7 @@ ENG1ActorPipelineStorage71440 g_actor_pipeline_storage_71440;
 
 /* Native actor pointer at 0x7200c, separate from the larger worklist span. */
 typedef struct ENG1ActorPipelineActor ENG1ActorPipelineActor;
-ENG1ActorPipelineActor *g_pipeline_actor_7200c = 0;
+ENG1ActorPipelineActor *g_pipeline_actor_7200c;
 
 /* Separately addressed WORD cells used by the measured pipeline. */
 unsigned short g_pipeline_word_6fec0, g_pipeline_word_6fec4;

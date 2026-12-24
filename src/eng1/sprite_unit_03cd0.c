@@ -188,7 +188,7 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count);
 void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
 void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy);
 
-extern int g_72868;
+extern int g_frame_setup_gate_72868;
 extern void (*g_frame_callbacks_4d6f8[8])();
 
 extern int g_camera_focal_70ce4;
@@ -255,21 +255,21 @@ void eng1_03bd0(TitleObject *p)
     if ((flags & 0x8000000) && p->unknown_036 != 0) {
         if (!(flags & 0x4000000)) {
             eng1_03cd0(p);
-            g_72868 = 0;
+            g_frame_setup_gate_72868 = 0;
         }
         saved34 = p->unknown_034;
         saved46 = p->unknown_046;
         p->unknown_034 = p->unknown_036;
         p->unknown_046 = p->unknown_048;
         eng1_03cd0(p);
-        g_72868 = 0;
+        g_frame_setup_gate_72868 = 0;
         p->unknown_048 = p->unknown_046;
         p->unknown_034 = saved34;
         p->unknown_046 = saved46;
         if (flags & 0x4000000) {
             eng1_03cd0(p);
         }
-        g_72868 = 1;
+        g_frame_setup_gate_72868 = 1;
     } else {
         eng1_03cd0(p);
     }

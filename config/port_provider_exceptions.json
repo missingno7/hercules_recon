@@ -161,15 +161,6 @@
     },
     {
       "kind": "adaptation",
-      "rule_sha256": "3250825e64f674847754332d58d02d7eca7310854894450678fec6de775a5554",
-      "ids": [
-        "eng1.native_code_target_0103c0"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/level_unit_10120.c"
-    },
-    {
-      "kind": "adaptation",
       "rule_sha256": "be5eeeecb636bdaad6361c0bcf32e266960f89765b16cde75f39579cc99b1d5f",
       "ids": [
         "eng1.native_code_target_011810"
@@ -197,75 +188,12 @@
     },
     {
       "kind": "adaptation",
-      "rule_sha256": "633b1be62e636316f88f6b5712f18639de5af93c375aa16a75171cfbccaf35cb",
-      "ids": [
-        "eng1.native_code_target_001a410"
-      ],
-      "reason": "Use the existing physical pointer owner at 0x7217c.",
-      "source": "src/eng1/actor_pair_animation.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "5f63c43ec5788162e3af23cf40ebedb0f7292c7bec0a7355eccf1c22008ad7cf",
-      "ids": [
-        "eng1.19cf0"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/player_modes_remaining.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "64c69a81d592307e7d712061dc5792734f01ecc6b39004b200d8f5f289e89409",
-      "ids": [
-        "eng1.19cf0"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/player_modes_remaining.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "3a732126bb9ba53d782e9c1ea51ec45bd3702068fdf0d9e4c08816167203587b",
-      "ids": [
-        "eng1.eng1_343e0"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/status_panel_32b10.c"
-    },
-    {
-      "kind": "adaptation",
       "rule_sha256": "0f7de45472d0cc3cb4cd7a9d607caca875ce92644ccecdcbc6ad03db08d38f56",
       "ids": [
         "eng1.dispatch_local_1f9e0"
       ],
       "reason": "Native588a8+0x1b8 view; one physical allocation.",
       "source": "src/eng1/resource_completion.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "c2b1bfdcceeee6b0ae4eccf6424ec9333eeda2ff37b152bcc2093117ae18e96d",
-      "ids": [
-        "eng1.2ff50"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/mesh_unit_2e3b0.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "7f06cb796693d7f050d4780fb50d8bf9db1920f023b7ca045dd5964cbd9612bf",
-      "ids": [
-        "eng1.2ff50"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/mesh_unit_2e3b0.c"
-    },
-    {
-      "kind": "adaptation",
-      "rule_sha256": "6b89df0d58d35c32040aeb871327fe762d11b27a7c0552aeb5a140a142d594ba",
-      "ids": [
-        "eng1.2ff50"
-      ],
-      "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "source": "src/eng1/mesh_unit_2e3b0.c"
     },
     {
       "kind": "adaptation",
@@ -428,17 +356,6 @@
     },
     {
       "kind": "macro",
-      "header": "src/eng1/player_scene_3a040.c",
-      "header_sha256": "93c075e3366a26de5f1a31f3aaa03381f55cd130763eebf5a6a4ff219534d4d1",
-      "name": "g_eng1_setup_word_7183c",
-      "replacement_sha256": "671ae98b0930020b037d9b8cd23fa060e44b346e4181d512f8dea63c99ec6b9e",
-      "ids": [
-        "eng1.3ca50"
-      ],
-      "reason": "Match the overlay's signed WORD view at RVA 0x71440+0x3fc=0x7183c, using the existing pipeline owner already included in this source. This remains within the measured loader-zero span and adds no owner. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
       "header": "src/eng1/render_unit_30010.cpp",
       "header_sha256": "aa422ab64de37c790d485987b22ba6aa491098fbaf26af8669ff37346fb8a0c7",
       "name": "g_5e128",
@@ -495,72 +412,6 @@
         "eng1.39f20"
       ],
       "reason": "Overlay aliases the 0x6fe78 list view to the existing 70-byte spatial root at 0x6fe60+0x18; retain both existing owner extents and add no storage. Native root extent is recorded in evidence/eng1_initial_spatial_roots.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_dword_717b4",
-      "replacement_sha256": "4c63c44046a5bfa7a64a194b70ac41662f2266f28bf5f22ad18c00280b3955d9",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Declare the already-used Bounds view before the first setup access, then use its existing DWORD view at RVA 0x71440+0x374=0x717b4 in the measured 0x8c0-byte loader-zero owner. The later Bounds declaration remains identical. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_word_718e0",
-      "replacement_sha256": "c88f28ac8be7d03a04013ed49d1d2602289ca0802c3cf6adc53a54b733972967",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Use the existing WORD view at RVA 0x71440+0x4a0=0x718e0 in the measured 0x8c0-byte loader-zero owner; the source already declares this same owner for Bounds accesses. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_word_7183c",
-      "replacement_sha256": "55357b19f156102119019ad64c888b1b515eaa01825658b8f9577071123e551a",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Use the existing WORD view at RVA 0x71440+0x3fc=0x7183c in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_word_71848",
-      "replacement_sha256": "7dd0a74cf8e1c054f7a5cb340e7c979c1426b757106d7e9c39641d25a1b182ab",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Use the existing WORD view at RVA 0x71440+0x408=0x71848 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_word_71a12",
-      "replacement_sha256": "0376ce165c9ae10ee468c4148d6d31104070d11561269ceebbde9ddbcddf0f93",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Use the existing WORD view at RVA 0x71440+0x5d2=0x71a12 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-    },
-    {
-      "kind": "macro",
-      "header": "src/eng1/player_unit_36030.c",
-      "header_sha256": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
-      "name": "g_eng1_setup_word_71a14",
-      "replacement_sha256": "55d1a158162e8b3903b6e04826c984ccb214b61a7578e5c3f5e85a309156594c",
-      "ids": [
-        "eng1.374c0"
-      ],
-      "reason": "Use the existing WORD view at RVA 0x71440+0x5d4=0x71a14 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
     },
     {
       "kind": "macro",

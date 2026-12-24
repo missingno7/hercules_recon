@@ -210,12 +210,18 @@ extern short g_eng1_setup_word_6ef90;
 extern long g_eng1_setup_dword_6efac;
 extern long g_resource_transition_ticks_6efb0;
 extern signed char g_eng1_setup_byte_6efb4;
-extern long g_eng1_setup_dword_717b4;
-extern short g_eng1_setup_word_7183c;
-extern short g_eng1_setup_word_71848;
-extern short g_eng1_setup_word_718e0;
-extern short g_eng1_setup_word_71a12;
-extern short g_eng1_setup_word_71a14;
+#define g_eng1_setup_dword_717b4 \
+    (*(long *)((char *)&g_actor_pipeline_storage_71440 + 0x374))
+#define g_eng1_setup_word_7183c \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x3fc))
+#define g_eng1_setup_word_71848 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x408))
+#define g_eng1_setup_word_718e0 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x4a0))
+#define g_eng1_setup_word_71a12 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x5d2))
+#define g_eng1_setup_word_71a14 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x5d4))
 extern unsigned char g_eng1_setup_byte_72011;
 extern long g_eng1_setup_dword_7201c;
 extern long g_eng1_setup_dword_72114;
@@ -2723,7 +2729,8 @@ void eng1_3e3d0(Actor *p)
 typedef struct KindInfo { unsigned char *owner; long count; } KindInfo;
 
 extern KindInfo g_kind_info[];
-extern long g_actor_worklist_717c0[];
+#define g_actor_worklist_717c0 \
+    ((long *)((char *)&g_actor_pipeline_storage_71440 + 0x380))
 extern unsigned short *g_configuration_dword_713bc;
 extern Callback8 *g_configuration_dword_7139c;
 extern unsigned short g_switch_masks_70008[5];

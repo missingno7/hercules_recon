@@ -49,7 +49,7 @@ typedef struct Scratch {        /* scratchpad view at *(*(Scratch **)(void *)&g_
 
 #include "../shared/engine_interface.h"
 /* Native scratch pointer cell 0x70f30 is interface +0x10. */
-extern short *g_sine_table_70f34;
+#define g_sine_table_70f34 (*(short **)(void *)&g_engine_interface.opaque_010[1])
 extern long g_camera_angle_x_70cd0;
 extern long g_mesh_scale_5ceb0[3];
 extern long g_mesh_cached_column_6ffb8;
@@ -978,9 +978,13 @@ typedef void (*CollisionAction)(int arg);
 extern unsigned short *g_configuration_dword_713bc;
 extern CollisionAction *g_configuration_dword_713c0;
 extern CollisionActor *g_native_pointer_7217c;
-extern short g_pipeline_word_71c5c;
-extern short g_pipeline_word_71bc4;
-extern unsigned long g_pipeline_dword_71840;
+#include "actor_pipeline_storage.h"
+#define g_pipeline_word_71c5c \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x81c))
+#define g_pipeline_word_71bc4 \
+    (*(short *)((char *)&g_actor_pipeline_storage_71440 + 0x784))
+#define g_pipeline_dword_71840 \
+    (*(unsigned long *)((char *)&g_actor_pipeline_storage_71440 + 0x400))
 
 void eng1_2ff50(int index)
 {

@@ -329,7 +329,7 @@ extern unsigned short g_eng1_setup_word_72012, g_native_word_72168;
 extern unsigned char g_cold_start_state_bytes_70820[0x1c];
 typedef struct HighEngineInterfacePrefix { unsigned long signature_000; unsigned char *context_004; } HighEngineInterfacePrefix;
 extern HighEngineInterfacePrefix g_engine_interface;
-extern Actor *g_frame_owner_72860;
+extern Actor *g_normal_actor_pool;
 extern unsigned short *g_configuration_dword_713bc;
 extern HighKindInfo g_kind_info[];
 extern unsigned long eng1_sim_state_72110;
@@ -790,7 +790,7 @@ void eng1_43440(Actor *p)
     unsigned short tile;
     int hit;
     eng1_440d0(p,0x26);
-    dy=p->y-g_frame_owner_72860->y; dx = p->x-g_frame_owner_72860->x;
+    dy=p->y-g_normal_actor_pool->y; dx = p->x-g_normal_actor_pool->x;
     if ((unsigned short)grid_query_20d30(p->x >> 16,p->y >> 16,p->z >> 16,p->profile)==0x1a) dy=0xff0000;
     absolute=dx<0?-dx:dx;
     switch ((unsigned short)p->state) {

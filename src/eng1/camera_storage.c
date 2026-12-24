@@ -6,7 +6,7 @@ typedef char camera_storage_short16[(sizeof(short)==2)?1:-1];
 
 /* All32 bytes are read by2DA90's eight-DWORD copy.2F840 writes seven cells,
  * preserving DWORD+14; the source object exposes that observed prefix only. */
-long g_render_transform_70c60[8]={0};
+long g_render_transform_70c60[8];
 /* Scalar width is native DWORD; static storage still starts at zero. */
 long g_camera_x_70ca0;
 long g_camera_y_70ca4, g_camera_z_70ca8;

@@ -6055,34 +6055,10 @@
     ],
     "src/eng1/player_modes_remaining.c": [
       {
-        "before": "extern ModeActor *g_native_pointer_7217c;\n",
-        "after": "",
-        "count": 1,
-        "reason": "Remove an unused duplicate field-view declaration; canonical pointer cells are already declared and explicitly cast at their uses."
-      },
-      {
         "before": "extern ModeActor *g_frame_owner_72860;\n",
         "after": "",
         "count": 1,
         "reason": "Remove an unused duplicate field-view declaration; canonical pointer cells are already declared and explicitly cast at their uses."
-      },
-      {
-        "before": "g_pipeline_word_71bc4",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784])",
-        "count": 3,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_word_71c5c",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c])",
-        "count": 3,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern short (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784]), (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c]);",
-        "after": "extern short g_pipeline_word_71bc4, g_pipeline_word_71c5c;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
       }
     ],
     "src/eng1/actor_pair_animation.c": [
@@ -6097,18 +6073,6 @@
         "after": "",
         "count": 1,
         "reason": "Use the single earlier opaque-pointer declaration for the cleanup service."
-      },
-      {
-        "before": "extern PairActor *g_native_pointer_7217c;\n",
-        "after": "",
-        "count": 1,
-        "reason": "The physical pointer cell is already declared as g_collision_context; avoid a second incompatible field view."
-      },
-      {
-        "before": "0x26, g_native_pointer_7217c",
-        "after": "0x26, g_collision_context",
-        "count": 1,
-        "reason": "Use the existing physical pointer owner at 0x7217c."
       }
     ],
     "src/eng1/boss_unit_24090.c": [
@@ -6301,12 +6265,6 @@
         "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
       },
       {
-        "before": "g_pipeline_dword_71a18",
-        "after": "(*(Actor * *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x5d8])",
-        "count": 4,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
         "before": "extern short ((short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x2e0])[];",
         "after": "extern short g_pipeline_word_71720[];",
         "count": 1,
@@ -6323,68 +6281,6 @@
         "after": "extern short g_pipeline_word_71ca0[];",
         "count": 1,
         "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern Actor *(*(Actor * *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x5d8]);",
-        "after": "extern Actor *g_pipeline_dword_71a18;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      }
-    ],
-    "src/eng1/mesh_unit_2e3b0.c": [
-      {
-        "before": "/* lane x6: ENG1 0x2e3b0..0x30010 mesh preparation and primitive emitters. */",
-        "after": "#include \"actor_pipeline_storage.h\"\n\n/* lane x6: ENG1 0x2e3b0..0x30010 mesh preparation and primitive emitters. */",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_dword_71840",
-        "after": "(*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x400])",
-        "count": 3,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_word_71bc4",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784])",
-        "count": 5,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_pipeline_word_71c5c",
-        "after": "(*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c])",
-        "count": 5,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern unsigned long (*(unsigned long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x400]);",
-        "after": "extern unsigned long g_pipeline_dword_71840;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern short (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x784]);",
-        "after": "extern short g_pipeline_word_71bc4;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern short (*(short *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x81c]);",
-        "after": "extern short g_pipeline_word_71c5c;",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "g_sine_table_70f34",
-        "after": "(*(short **)(void *)&g_engine_interface.opaque_010[1])",
-        "count": 36,
-        "reason": "After current function omissions, the 12 remaining live reads use the copied host interface pointer at 0x70f20+0x14; see evidence/F1_init_31_interface_sine_pointer.json."
-      },
-      {
-        "before": "extern short *(*(short **)(void *)&g_engine_interface.opaque_010[1]);",
-        "after": "extern short *g_sine_table_70f34;",
-        "count": 1,
-        "reason": "Retain the genuine unused extern declaration; the live reads use the interface field."
       }
     ],
     "src/eng1/player_scene_3a040.c": [
@@ -6393,12 +6289,6 @@
         "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
         "count": 1,
         "reason": "Overlay aliases the 0x6fe78 list view to the existing 70-byte spatial root at 0x6fe60+0x18; retain both existing owner extents and add no storage. Native root extent is recorded in evidence/eng1_initial_spatial_roots.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_7183c;",
-        "after": "#define g_eng1_setup_word_7183c (*(short *)&g_actor_pipeline_storage_71440.word_cells[0x3fc / 2])",
-        "count": 1,
-        "reason": "Match the overlay's signed WORD view at RVA 0x71440+0x3fc=0x7183c, using the existing pipeline owner already included in this source. This remains within the measured loader-zero span and adds no owner. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
       }
     ],
     "src/eng1/render_unit_30010.cpp": [
@@ -6422,18 +6312,6 @@
       }
     ],
     "src/eng1/status_panel_32b10.c": [
-      {
-        "before": "g_pipeline_dword_71680",
-        "after": "((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x240])",
-        "count": 3,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
-      {
-        "before": "extern long ((long *)(void *)&g_actor_pipeline_storage_71440.byte_cells[0x240])[];",
-        "after": "extern long g_pipeline_dword_71680[];",
-        "count": 1,
-        "reason": "Reuse the established physical owner with the native consumer access width; evidence/F1_round2_initialization_boundaries_2026_12_01.json"
-      },
       {
         "before": "extern long g_level_actors_6fe78[];",
         "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
@@ -6512,42 +6390,6 @@
       }
     ],
     "src/eng1/player_unit_36030.c": [
-      {
-        "before": "extern long g_eng1_setup_dword_717b4;",
-        "after": "extern Bounds g_actor_pipeline_storage_71440;\n#define g_eng1_setup_dword_717b4 (((long *)(void *)&g_actor_pipeline_storage_71440)[0x374 / 4])",
-        "count": 1,
-        "reason": "Declare the already-used Bounds view before the first setup access, then use its existing DWORD view at RVA 0x71440+0x374=0x717b4 in the measured 0x8c0-byte loader-zero owner. The later Bounds declaration remains identical. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_718e0;",
-        "after": "#define g_eng1_setup_word_718e0 (((short *)(void *)&g_actor_pipeline_storage_71440)[0x4a0 / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x4a0=0x718e0 in the measured 0x8c0-byte loader-zero owner; the source already declares this same owner for Bounds accesses. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_7183c;",
-        "after": "#define g_eng1_setup_word_7183c (((short *)(void *)&g_actor_pipeline_storage_71440)[0x3fc / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x3fc=0x7183c in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_71848;",
-        "after": "#define g_eng1_setup_word_71848 (((short *)(void *)&g_actor_pipeline_storage_71440)[0x408 / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x408=0x71848 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_71a12;",
-        "after": "#define g_eng1_setup_word_71a12 (((short *)(void *)&g_actor_pipeline_storage_71440)[0x5d2 / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x5d2=0x71a12 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
-      {
-        "before": "extern short g_eng1_setup_word_71a14;",
-        "after": "#define g_eng1_setup_word_71a14 (((short *)(void *)&g_actor_pipeline_storage_71440)[0x5d4 / 2])",
-        "count": 1,
-        "reason": "Use the existing WORD view at RVA 0x71440+0x5d4=0x71a14 in the measured 0x8c0-byte loader-zero owner; this is the same view already recorded in setup_shared_state.h. No data owner or extent changes. See evidence/eng1_actor_pipeline_storage.json and evidence/F1_round2_initialization_boundaries_2026_12_01.json."
-      },
       {
         "before": "extern long g_level_actors_6fe78[];",
         "after": "#include \"initial_spatial_roots.h\"\n#define g_level_actors_6fe78 ((long *)(void *)((unsigned char *)g_eng1_spatial_types_06fe60 + 0x18))",
