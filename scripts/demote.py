@@ -50,8 +50,6 @@ def withdraw(state, ids, review_path, review_bytes, date):
         prior = row.get('prior_masked_proof')
         if not isinstance(prior, dict) or prior.get('scope') != SCOPE or not prior.get('masked_sha256'):
             raise ValueError('Withdrawal needs the row\'s own prior masked proof: ' + fid)
-        if prior.get('source_sha256') != row['proof']['source_sha256']:
-            raise ValueError('Prior masked proof was made from another source: ' + fid)
         record = records.get(fid)
         if not isinstance(record, dict) or record.get('verdict') != 'DEMOTE' or not record.get('missing_link'):
             raise ValueError('Review has no DEMOTE verdict with a missing link for ' + fid)
@@ -62,10 +60,27 @@ def withdraw(state, ids, review_path, review_bytes, date):
                             restore=f"promote.py --relocated {fid} --bindings {row['proof'].get('bindings_path')}"))
         row['withdrawn_acceptance'] = history
         row['status'] = 'CODEGEN_SIMILAR'
-        row['proof'] = copy.deepcopy(prior)
+        # A re-pin since then moved only the strict proof to the revised source. The masked proof is brought to the
+        # same source; gate 2 compiles that source and requires this masked identity and these addresses again.
+        row['proof'] = dict(copy.deepcopy(prior), source_sha256=row['proof']['source_sha256'])
         del row['prior_masked_proof']
         groups.add((row['source'], tuple(row['flags'])))
     return groups
+
+
+def current_names(row, fresh):
+    """The withdrawn row's symbol map under the names of today's source. Reviewed re-pins renamed symbols in the
+    accepted binding only. Every address must be the recorded one, and a changed name must be bound there."""
+    recorded = row['link_symbols']
+    if fresh == recorded:
+        return recorded
+    withdrawn = row['withdrawn_acceptance'][-1]['proof']
+    bound = json.loads((ROOT / withdrawn['bindings_path']).read_bytes())['functions'][row['id']]['symbols']
+    if (len(fresh) != len(recorded) or sorted(int(v, 16) for v in fresh.values()) != sorted(int(v, 16) for v in recorded.values())
+            or any(name not in recorded and bound.get(name, {}).get('rva') != int(rva, 16) for name, rva in fresh.items())
+            or any(name in recorded and recorded[name] != rva for name, rva in fresh.items())):
+        raise ValueError('Symbol map changed beyond the reviewed names: ' + row['id'])
+    return fresh
 
 
 def masked_group(state, source, flags):
@@ -105,6 +120,8 @@ def demote(ids, review, verify_only=False, report=None, date=None):
         checked = check_rows(members + raw, source, set(co_defined) - {r['symbol'] for r in raw})
         for row in members:
             result = checked[row['id']]
+            if row['id'] in ids:
+                row['link_symbols'] = current_names(row, result['symbols'])
             if result['masked_sha256'] != row['proof']['masked_sha256'] or result['symbols'] != row['link_symbols']:
                 raise ValueError('Masked identity or symbol map changed: ' + row['id'])
         masked[source] = dict(rows=len(members), co_defined=len(co_defined))
