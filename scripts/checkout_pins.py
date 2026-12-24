@@ -11,6 +11,7 @@ committed and are checked by the fresh verifier with --original-root instead.
     python scripts/checkout_pins.py [--commit HEAD]
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
 import subprocess
@@ -36,6 +37,13 @@ def check_tree(tree):
     rows = load_json((tree / 'recovery.json').read_bytes())['functions']
     problems, counts = [], dict(rows=0, sources=0, pins=0, snapshots=0)
     verified = set()  # components already confined during this one read-only pass
+    documents, hashes = {}, {}  # one read per path: thousands of rows pin the same few hundred files
+
+    def digest_once(path):
+        if path not in hashes:
+            hashes[path] = digest(path)
+        return hashes[path]
+
     for snapshot in sorted((tree / SNAPSHOTS).glob('*.txt')):
         counts['snapshots'] += 1
         if digest(snapshot) != snapshot.stem:
@@ -50,12 +58,14 @@ def check_tree(tree):
         counts['rows'] += 1
         proof = row['proof']
         counts['sources'] += 1
-        if digest(tree / row['source']) != proof['source_sha256']:
+        if digest_once(tree / row['source']) != proof['source_sha256']:
             problems.append(('source', row['id'], row['source']))
         path = proof.get('bindings_path')
         if not path:
             continue
-        document = load_json((tree / path).read_text(encoding='utf-8'))
+        if path not in documents:
+            documents[path] = load_json((tree / path).read_text(encoding='utf-8'))
+        document = documents[path]
         redirects = proof.get('reference_snapshots', {})
         files = document.get('evidence_files') or {}
         try:
@@ -86,23 +96,25 @@ def check_tree(tree):
                 continue
             if not item.exists():
                 problems.append(('missing pin', row['id'], name))
-            elif digest(item) != expected:
+            elif digest_once(item) != expected:
                 problems.append(('pin hash', row['id'], name))
     return counts, problems
 
 
+def clean_checkout(job):
+    """Clone and check one fresh tree; the two settings share nothing but the object store."""
+    scratch, commit, autocrlf = job
+    tree = Path(scratch) / f'autocrlf_{autocrlf}'
+    subprocess.run(['git', '-c', f'core.autocrlf={autocrlf}', 'clone', '-q', '--shared', '--no-checkout',
+                    str(ROOT), str(tree)], check=True)
+    subprocess.run(['git', '-C', str(tree), 'config', 'core.autocrlf', autocrlf], check=True)
+    subprocess.run(['git', '-C', str(tree), '-c', 'advice.detachedHead=false', 'checkout', '-q', commit], check=True)
+    return check_tree(tree)
+
+
 def clean_checkouts(commit='HEAD', settings=('true', 'false')):
-    results = {}
-    with tempfile.TemporaryDirectory(prefix='checkout_pins_') as scratch:
-        for autocrlf in settings:
-            tree = Path(scratch) / f'autocrlf_{autocrlf}'
-            subprocess.run(['git', '-c', f'core.autocrlf={autocrlf}', 'clone', '-q', '--shared', '--no-checkout',
-                            str(ROOT), str(tree)], check=True)
-            subprocess.run(['git', '-C', str(tree), 'config', 'core.autocrlf', autocrlf], check=True)
-            subprocess.run(['git', '-C', str(tree), '-c', 'advice.detachedHead=false', 'checkout', '-q', commit],
-                           check=True)
-            results[autocrlf] = check_tree(tree)
-    return results
+    with tempfile.TemporaryDirectory(prefix='checkout_pins_') as scratch, ProcessPoolExecutor(len(settings)) as pool:
+        return dict(zip(settings, pool.map(clean_checkout, [(scratch, commit, s) for s in settings])))
 
 
 def main():

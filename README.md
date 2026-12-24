@@ -13,6 +13,27 @@ not depend on those original executable modules.
 matching, renderer evidence and platform work advance that same source tree.
 Task branches are temporary and are removed after integration.
 
+## Progress
+
+<!-- progress:begin -->
+
+| Part | Strict match | Functions | Bytes | Same instructions, strict or not |
+|---|---|---:|---:|---|
+| Host program (HERCULES.EXE) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 10.7% | 135 / 408 | 6,864 / 64,064 | `█████████░░░░░░` 60.5% |
+| Title and menus (TITLE.DLL) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 11.5% | 197 / 362 | 13,440 / 116,656 | `███████████░░░░` 77.2% |
+| Level engine 1 (ENG1.DLL) | `█████████████░░░░░░░░░░░░░░░░░` 45.7% | 843 / 1,194 | 129,816 / 283,872 | `██████████░░░░░` 70.5% |
+| Level engine 3 (ENG3.DLL) | `███████████████░░░░░░░░░░░░░░░` 52.4% | 458 / 615 | 88,392 / 168,464 | `███████████░░░░` 79.4% |
+| **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `██████████░░░░░` 73.1% |
+
+- **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
+- **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.
+- Bars show code bytes of the game itself. The C runtime, MFC and CTL3D libraries inside the modules are excluded.
+- The function column counts functions in `recovery.json`. Another 23,449 bytes have no entry there yet; the bars include them as open.
+
+<!-- progress:end -->
+
+To update the table after recovery.json changes, run `python scripts/readme_progress.py`.
+
 ## Start here
 
 - [Project direction](docs/project_direction.md) explains the target and proof boundaries.
