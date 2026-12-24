@@ -246,6 +246,8 @@ def listing_sizes(text, exact=False):
                 name = None
                 continue
             sizes[name] = 0
+            if not match[3].split(';', 1)[0].strip():
+                continue   # a long name fills the line; VC5 lists the bytes on the next ones
         if name is None or sizes[name] is None:
             continue
         operands = split_items(match[3])

@@ -197,6 +197,13 @@ class Listing(unittest.TestCase):
             'CONST\tENDS'])
         self.assertEqual(c.listing_sizes(text), {'_a': 4, '_b': 16, '$SG1': 8, '_t': 12, '??_C@_03X@abc?$AA@': 4})
 
+    def test_long_name_lists_its_bytes_on_the_next_line(self):
+        name = '??_C@_04X@????$AA@'
+        listing = 'CONST\tSEGMENT\n' + name + ' DB \n%sCONST\tENDS'   # as VC5 lists a name that fills the line
+        self.assertEqual(c.listing_sizes(listing % "\tDB\t'****', 00H\t\t\t; `string'\n")[name], 5)
+        self.assertFalse(c.listing_sizes(listing % '')[name])                    # no bytes: still no size
+        self.assertIsNone(c.listing_sizes(listing % '\tDB\tunknown thing\n')[name])
+
     def test_duplicate_names_are_unknown(self):
         self.assertIsNone(c.listing_sizes('_DATA\tSEGMENT\n_a DD 01H\n_a DD 01H\n_DATA\tENDS')['_a'])
 
