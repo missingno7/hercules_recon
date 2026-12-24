@@ -18,7 +18,8 @@ replaced or re-recorded. This module's rows recorded under other flags are repla
 id (the rows left in the old flag profile are rechecked and repinned like a move). verify compiles one group per
 (source, flags), so the pinned co-defined set is computed over every masked row of that group, and masked rows of
 other modules sharing the flags only follow the group pins (co-defined set, source hash) after their masked
-identity and symbol map re-verify unchanged. A stage that would leave two rows with one id is refused.
+identity and symbol map re-verify unchanged, apart from names the plan declares in "symbol_renames" (one source
+serves both modules, so neither could be staged first otherwise). A stage that would leave two rows with one id is refused.
 "moves": [row ids] re-sources individual masked rows of the plan's module from another provider; each
 must be listed in the plan with its id and RVA. The rows left in the old provider group are rechecked in
 the same transaction, and their pinned co-defined set then includes the moved symbol. A strict row only
@@ -248,7 +249,7 @@ def stage(plan_path):
         results = check_rows(group, source, co_defined)
         # Rows of other modules keep their proofs: masked identity and symbol map must be unchanged,
         # and only the group-level pins (co-defined set, source hash) follow the compilation.
-        _repin_group(other_module, co_defined, results, content)
+        _repin_group(other_module, co_defined, results, content, plan.get('symbol_renames', {}))
         # Rows leaving a profile (explicit moves, restaged ids of other flags) change what that profile
         # leaves co-defined; the rows left behind are rechecked and repinned the same way.
         old_groups = _remaining_groups(state, explicit + reflagged)
@@ -312,18 +313,33 @@ def _require_unique_ids(rows):
         raise ValueError('Staging would duplicate row ids: ' + ', '.join(sorted(duplicated)))
 
 
-def _repin_group(rows, co_defined, results, content):
+def _repin_group(rows, co_defined, results, content, renames=None):
     """Follow the shared (source, flags) compilation for masked rows another module owns.
 
     verify compiles one group per (source, flags) and reads its pins from one row, so these rows must see the
     same co-defined set and source hash. Their flags, evidence, masked identity and symbol map stay as recorded:
     a row whose masked identity or symbol map changed refuses the stage instead of being re-recorded.
+
+    renames ({old symbol: new symbol}, plan "symbol_renames") declares names the shared source itself changed, such as
+    a private static that became an external. A row may then differ from its record by exactly those names: the masked
+    identity and every address stay the same, no two symbols merge, and each declared rename must occur in some row.
     """
+    renames = {} if renames is None else renames
+    if (not isinstance(renames, dict) or any(not isinstance(n, str) or not n for p in renames.items() for n in p) or
+            any(old == new for old, new in renames.items()) or len(set(renames.values())) != len(renames)):
+        raise ValueError('symbol_renames must map distinct old symbols to distinct new ones')
+    used = set()
     for r in rows:
-        res = results[r['id']]
-        if res['masked_sha256'] != r['proof']['masked_sha256'] or res['symbols'] != r['link_symbols']:
+        res, old = results[r['id']], r['link_symbols']
+        expected = {renames.get(name, name): address for name, address in old.items()}
+        if (res['masked_sha256'] != r['proof']['masked_sha256'] or len(expected) != len(old) or
+                res['symbols'] != expected):
             raise ValueError('A row of another module in this source group changed: ' + r['id'])
+        used |= renames.keys() & old.keys()
+    if used != set(renames):
+        raise ValueError('symbol_renames names a symbol no row of another module uses: ' + ', '.join(sorted(set(renames) - used)))
     for r in rows:
+        r['link_symbols'] = dict(results[r['id']]['symbols'])
         r['proof']['source_sha256'] = digest(content)
         if co_defined:
             r['proof']['co_defined_functions'] = list(co_defined)

@@ -160,6 +160,37 @@ class SharedSourceProfileTests(unittest.TestCase):
             self.stage(self.plan('ENG3.DLL', ['_c'], E1_FLAGS, 0x2000))
         self.assertEqual(self.state_path.read_bytes(), before)
 
+    def test_declared_symbol_rename_is_followed_by_the_other_module(self):
+        maps = {'_a': {'_g$S12': '0x10', '_h': '0x20'}}
+        def compare(obj, symbol, target, rva, size):
+            return dict(masked_equal=True, symbols=dict(maps.get(symbol, {})))
+        similar.masked_compare.side_effect = compare
+        before = self.stage(self.e1_plan())
+        maps['_a'] = {'_g': '0x10', '_h': '0x20'}
+        pinned = self.state_path.read_bytes()
+        plan = lambda renames: self.plan('ENG3.DLL', ['_c'], E1_FLAGS, 0x2000, symbol_renames=renames)
+        for renames, message in (({}, 'another module'), ({'_h': '_g'}, 'another module'),
+                                 ({'_g$S12': '_g', '_x': '_y'}, 'no row of another module'),
+                                 ({'_g$S12': '_g', '_h': '_g'}, 'distinct'), ({'_g': '_g'}, 'distinct'),
+                                 (['_g'], 'distinct')):
+            with self.subTest(renames=renames), self.assertRaisesRegex(ValueError, message):
+                self.stage(plan(renames))
+            self.assertEqual(self.state_path.read_bytes(), pinned)
+        maps['_a'] = {'_g': '0x14', '_h': '0x20'}  # a name may change, never the address behind it
+        with self.assertRaisesRegex(ValueError, 'another module'):
+            self.stage(plan({'_g$S12': '_g'}))
+        maps['_a'] = {'_g': '0x10', '_h': '0x20'}
+        self.identity = lambda obj, symbol: 'changed' + symbol if symbol == '_a' else 'id' + symbol
+        with self.assertRaisesRegex(ValueError, 'another module'):
+            self.stage(plan({'_g$S12': '_g'}))
+        self.identity = lambda obj, symbol: 'id' + symbol
+        rows = self.stage(plan({'_g$S12': '_g'}))
+        self.assertEqual(rows['eng1.a']['link_symbols'], {'_g': '0x10', '_h': '0x20'})
+        self.assertEqual(rows['eng1.b']['link_symbols'], before['eng1.b']['link_symbols'])
+        self.assertEqual({k: v for k, v in rows['eng1.a'].items() if k not in ('link_symbols', 'proof')},
+                         {k: v for k, v in before['eng1.a'].items() if k not in ('link_symbols', 'proof')})
+        self.assert_verify_agrees()
+
     def test_duplicate_ids_are_refused(self):
         self.stage(self.e3_plan())
         before = self.state_path.read_bytes()
