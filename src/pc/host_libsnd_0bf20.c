@@ -51,19 +51,17 @@ short __cdecl host_sfx_tone_attributes_bec0(short bank,short program,short ignor
 short __cdecl host_0bf20(short bank, short program, short tone, short note, short fine,
                          short left, short right)
 {
-    MusicU8 *header;
     int volume, l, r, voice;
-    header = (MusicU8 *)g_host_music_bank_headers_rva_68e790[bank];
-    if (header == 0 || program < 0 || program > 127)
+    if (g_host_music_bank_headers_rva_68e790[bank] == 0 || program < 0 || program > 127)
         return -1;
-    volume = (signed char)header[0x144 + program];
+    volume = (signed char)((MusicU8 *)g_host_music_bank_headers_rva_68e790[bank])[0x144 + program];
     l = left * volume;
     l = l * l / 16384;
     l = l * 129 / 128;
     r = right * volume;
     r = r * r / 16384;
     r = r * 129 / 128;
-    voice = host_0f940(*(short *)(header + 0x44 + program * 2));
+    voice = host_0f940(*(short *)(((MusicU8 *)g_host_music_bank_headers_rva_68e790[bank]) + 0x44 + program * 2));
     host_0c160((short)voice, (short)l, (short)r);
     return (short)voice;
 }

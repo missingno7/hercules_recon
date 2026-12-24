@@ -136,11 +136,14 @@ void __cdecl host_0c2e0(void)
             g_right = g_n;
             g_right_end = g_raster_y[g_n];
         }
-        g_n = g_left_end < g_right_end ? g_left_end : g_right_end;
-        g_lines = g_n - g_y;
-        g_y = g_n;
-        if (g_n > g_y_end)
-            g_lines += g_y_end - g_n;
+        {
+            long n = g_left_end < g_right_end ? g_left_end : g_right_end;
+
+            g_lines = n - g_y;
+            g_y = g_n = n;
+            if (n > g_y_end)
+                g_lines += g_y_end - n;
+        }
         while (g_lines > 0) {
             if (g_xr > g_xl) {
                 g_n = g_xl >> 16;
@@ -193,6 +196,13 @@ void __cdecl host_0c2e0(void)
 }
 
 
+/* one past the last column or line of a sprite */
+static __inline long sprite_end(long start, long length)
+{
+    start += length;
+    return start;
+}
+
 /* 0xc700: shaded semi-transparent sprite (g_raster_w x g_raster_h texels at u[0], v[0]) */
 void __cdecl host_0c700(void)
 {
@@ -202,10 +212,10 @@ void __cdecl host_0c700(void)
         return;
     if (g_raster_x[0] >= 0x140 || g_raster_y[0] >= g_raster_clip_y1)
         return;
-    x1 = g_raster_x[0] + g_raster_w;
+    x1 = sprite_end(g_raster_x[0], g_raster_w);
     if (x1 < 0)
         return;
-    y1 = g_raster_y[0] + g_raster_h;
+    y1 = sprite_end(g_raster_y[0], g_raster_h);
     if (y1 < 0)
         return;
     if (g_raster_x[0] < 0) {
@@ -274,10 +284,10 @@ void __cdecl host_0c8f0(void)
         return;
     if (g_raster_x[0] >= 0x140 || g_raster_y[0] >= g_raster_clip_y1)
         return;
-    x1 = g_raster_x[0] + g_raster_w;
+    x1 = sprite_end(g_raster_x[0], g_raster_w);
     if (x1 < 0)
         return;
-    y1 = g_raster_y[0] + g_raster_h;
+    y1 = sprite_end(g_raster_y[0], g_raster_h);
     if (y1 < 0)
         return;
     if (g_raster_x[0] < 0) {
@@ -297,9 +307,9 @@ void __cdecl host_0c8f0(void)
     if (g_raster_w <= 0 || g_raster_h <= 0)
         return;
     g_row_dest = g_exe_ba0210 + g_raster_y[0] * g_exe_ba0214 + g_raster_x[0];
-    g_raster_texture += g_raster_u[0];
     g_blend_table = (unsigned char *)&g_host_graphics_tables_52c490 +
         offsetof(HostGraphicsTableBlock, average) + ((g_tpage_abr & 3) << 16);
+    g_raster_texture += g_raster_u[0];
     v = g_raster_v[0] << 8;
     do {
         __asm {
@@ -340,10 +350,10 @@ void __cdecl host_0cab0(void)
         return;
     if (g_raster_x[0] >= 0x140 || g_raster_y[0] >= g_raster_clip_y1)
         return;
-    x1 = g_raster_x[0] + g_raster_w;
+    x1 = sprite_end(g_raster_x[0], g_raster_w);
     if (x1 < 0)
         return;
-    y1 = g_raster_y[0] + g_raster_h;
+    y1 = sprite_end(g_raster_y[0], g_raster_h);
     if (y1 < 0)
         return;
     if (g_raster_x[0] < 0) {
@@ -391,6 +401,14 @@ void __cdecl host_0cab0(void)
     g_exe_43a590 = 1;
 }
 
+/* bottom clip of the polygon fillers */
+static __inline long min_long(long a, long b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
 /* 0xcc50: CLUT-textured polygon, affine u/v */
 void __cdecl host_0cc50(void)
 {
@@ -416,8 +434,8 @@ void __cdecl host_0cc50(void)
         return;
     if (g_y < g_raster_clip_y0)
         g_y = g_raster_clip_y0;
-    if (g_y_end > g_raster_clip_y1)
-        g_y_end = g_raster_clip_y1;
+    if (g_raster_clip_y1 < g_y_end)
+        g_y_end = min_long(g_y_end, g_raster_clip_y1);
     g_row_dest = g_exe_ba0210 + g_y * g_exe_ba0214;
     g_right = g_left;
     g_left_end = g_right_end = 0;
@@ -497,11 +515,14 @@ void __cdecl host_0cc50(void)
             g_right = g_n;
             g_right_end = g_raster_y[g_n];
         }
-        g_n = g_left_end < g_right_end ? g_left_end : g_right_end;
-        g_lines = g_n - g_y;
-        g_y = g_n;
-        if (g_n > g_y_end)
-            g_lines += g_y_end - g_n;
+        {
+            long n = g_left_end < g_right_end ? g_left_end : g_right_end;
+
+            g_lines = n - g_y;
+            g_y = g_n = n;
+            if (n > g_y_end)
+                g_lines += g_y_end - n;
+        }
         while (g_lines > 0) {
             if (g_xr > g_xl) {
                 g_dy = g_xr >> 16;
@@ -657,8 +678,8 @@ void __cdecl host_0d420(void)
         return;
     if (g_y < g_raster_clip_y0)
         g_y = g_raster_clip_y0;
-    if (g_y_end > g_raster_clip_y1)
-        g_y_end = g_raster_clip_y1;
+    if (g_raster_clip_y1 < g_y_end)
+        g_y_end = min_long(g_y_end, g_raster_clip_y1);
     g_row_dest = g_exe_ba0210 + g_y * g_exe_ba0214;
     g_right = g_left;
     g_left_end = g_right_end = 0;
@@ -738,11 +759,14 @@ void __cdecl host_0d420(void)
             g_right = g_n;
             g_right_end = g_raster_y[g_n];
         }
-        g_n = g_left_end < g_right_end ? g_left_end : g_right_end;
-        g_lines = g_n - g_y;
-        g_y = g_n;
-        if (g_n > g_y_end)
-            g_lines += g_y_end - g_n;
+        {
+            long n = g_left_end < g_right_end ? g_left_end : g_right_end;
+
+            g_lines = n - g_y;
+            g_y = g_n = n;
+            if (n > g_y_end)
+                g_lines += g_y_end - n;
+        }
         while (g_lines > 0) {
             if (g_xr > g_xl) {
                 g_dy = g_xr >> 16;
@@ -880,8 +904,8 @@ void __cdecl host_0dd70(void)
         return;
     if (g_y < g_raster_clip_y0)
         g_y = g_raster_clip_y0;
-    if (g_y_end > g_raster_clip_y1)
-        g_y_end = g_raster_clip_y1;
+    if (g_raster_clip_y1 < g_y_end)
+        g_y_end = min_long(g_y_end, g_raster_clip_y1);
     g_row_dest = g_exe_ba0210 + g_y * g_exe_ba0214;
     g_right = g_left;
     g_left_end = g_right_end = 0;
@@ -961,11 +985,14 @@ void __cdecl host_0dd70(void)
             g_right = g_n;
             g_right_end = g_raster_y[g_n];
         }
-        g_n = g_left_end < g_right_end ? g_left_end : g_right_end;
-        g_lines = g_n - g_y;
-        g_y = g_n;
-        if (g_n > g_y_end)
-            g_lines += g_y_end - g_n;
+        {
+            long n = g_left_end < g_right_end ? g_left_end : g_right_end;
+
+            g_lines = n - g_y;
+            g_y = g_n = n;
+            if (n > g_y_end)
+                g_lines += g_y_end - n;
+        }
         while (g_lines > 0) {
             if (g_xr > g_xl) {
                 g_dy = g_xr >> 16;
@@ -1117,8 +1144,8 @@ void __cdecl host_0e680(void)
         return;
     if (g_y < g_raster_clip_y0)
         g_y = g_raster_clip_y0;
-    if (g_y_end > g_raster_clip_y1)
-        g_y_end = g_raster_clip_y1;
+    if (g_raster_clip_y1 < g_y_end)
+        g_y_end = min_long(g_y_end, g_raster_clip_y1);
     g_row_dest = g_exe_ba0210 + g_y * g_exe_ba0214;
     g_right = g_left;
     g_left_end = g_right_end = 0;
@@ -1198,11 +1225,14 @@ void __cdecl host_0e680(void)
             g_right = g_n;
             g_right_end = g_raster_y[g_n];
         }
-        g_n = g_left_end < g_right_end ? g_left_end : g_right_end;
-        g_lines = g_n - g_y;
-        g_y = g_n;
-        if (g_n > g_y_end)
-            g_lines += g_y_end - g_n;
+        {
+            long n = g_left_end < g_right_end ? g_left_end : g_right_end;
+
+            g_lines = n - g_y;
+            g_y = g_n = n;
+            if (n > g_y_end)
+                g_lines += g_y_end - n;
+        }
         while (g_lines > 0) {
             if (g_xr > g_xl) {
                 g_dy = g_xr >> 16;

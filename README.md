@@ -19,11 +19,11 @@ Task branches are temporary and are removed after integration.
 
 | Part | Strict match | Functions | Bytes | Same instructions, strict or not |
 |---|---|---:|---:|---|
-| Host program (HERCULES.EXE) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 10.7% | 135 / 408 | 6,864 / 64,064 | `█████████░░░░░░` 60.5% |
+| Host program (HERCULES.EXE) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 10.7% | 135 / 408 | 6,864 / 64,064 | `███████████░░░░` 77.0% |
 | Title and menus (TITLE.DLL) | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░` 11.5% | 197 / 362 | 13,440 / 116,656 | `███████████░░░░` 77.2% |
 | Level engine 1 (ENG1.DLL) | `█████████████░░░░░░░░░░░░░░░░░` 45.7% | 843 / 1,194 | 129,816 / 283,872 | `██████████░░░░░` 70.5% |
 | Level engine 3 (ENG3.DLL) | `███████████████░░░░░░░░░░░░░░░` 52.4% | 458 / 615 | 88,392 / 168,464 | `███████████░░░░` 79.4% |
-| **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `██████████░░░░░` 73.1% |
+| **All four modules** | `███████████░░░░░░░░░░░░░░░░░░░` 37.6% | 1,633 / 2,579 | 238,512 / 633,056 | `███████████░░░░` 74.8% |
 
 - **Strict match**: the original compiler (Visual C++ 5.0) produces exactly the original bytes from our source, and every address in them is proven to point to the right place.
 - **Same instructions**: also counts functions whose code is already equal, but for which at least one address is not proven yet.

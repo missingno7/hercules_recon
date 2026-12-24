@@ -5,6 +5,7 @@ import copy
 from contextlib import contextmanager
 import json
 import os
+import time
 from pathlib import Path
 import re
 
@@ -131,7 +132,14 @@ def atomic_bytes(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".promotion-tmp")
     temporary.write_bytes(content)
-    os.replace(temporary, path)
+    # Windows refuses to replace a file while another process reads it; readers of the ledger close it soon.
+    for wait in (.05, .1, .2, .5, 1, 2, 4, None):
+        try:
+            return os.replace(temporary, path)
+        except PermissionError:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 @contextmanager
