@@ -111,29 +111,31 @@ void __cdecl eng3_085a0(void)
     }
 }
 
-static __inline int eng3_list_contains(const unsigned char *list, int index)
-{
-    unsigned char value;
-
-    if (list != 0) {
-        for (value = *list++; value != 0xff; value = *list++) {
-            if (index == value)
-                return 1;
-        }
-    }
-    return 0;
-}
-
+/* Unload every resident actor kind that neither 0xff-terminated list names. */
 void __cdecl eng3_089e0(const unsigned char *keep_first,
                          const unsigned char *keep_second)
 {
     int index;
 
     for (index = 0; index < 10; ++index) {
-        if (g_eng3_records_39548[index].residency_state != 0 &&
-            !eng3_list_contains(keep_first, index) &&
-            !eng3_list_contains(keep_second, index))
-            title_04ea0(index);
+        unsigned char value;
+
+        if (g_eng3_records_39548[index].residency_state == 0)
+            continue;
+        if (keep_first != 0) {
+            const unsigned char *entry = keep_first;
+            for (value = *entry++; value != 0xff; value = *entry++)
+                if (index == value)
+                    goto next_index;
+        }
+        if (keep_second != 0) {
+            const unsigned char *entry = keep_second;
+            for (value = *entry++; value != 0xff; value = *entry++)
+                if (index == value)
+                    goto next_index;
+        }
+        title_04ea0(index);
+    next_index:;
     }
     eng3_085a0();
 }

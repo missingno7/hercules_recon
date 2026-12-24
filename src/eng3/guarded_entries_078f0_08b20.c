@@ -2,6 +2,7 @@
  * These accesses describe effects, not inferred payload capacities. */
 #include "../shared/engine_interface.h"
 #include "../shared/resource_record.h"
+#include <string.h>
 
 extern ActorResource g_eng3_records_39548[10];
 extern int g_29d90, g_29d94;
@@ -182,91 +183,132 @@ void eng3_08120(int index, int delta_x, int delta_y)
     dispatch_local_2c60(rectangle, sx, sy + height - y);
 }
 
+typedef struct E3gPolyFT3 {
+    unsigned long tag;
+    unsigned char r0, g0, b0, code;
+    short x0, y0;
+    unsigned char u0, v0;
+    unsigned short clut;
+    short x1, y1;
+    unsigned char u1, v1;
+    unsigned short tpage;
+    short x2, y2;
+    unsigned char u2, v2;
+    unsigned short pad;
+} E3gPolyFT3;
+
 typedef void (__cdecl *E3gActorIndexCallback)(void *, int);
 
-int eng3_078f0(void *owner, const void *descriptor)
+typedef struct E3gEmitterDescriptor {
+    unsigned short count, unknown_02;
+    unsigned char unknown_04, period, unknown_06, unknown_07;
+    short x, y, z;
+    unsigned char red, green, blue, unknown_11, unknown_12, unknown_13;
+    unsigned long callback, unknown_18, unknown_1c, texture;
+} E3gEmitterDescriptor;
+
+typedef struct E3gEmitter {
+    long x, y, z;
+    unsigned char unknown_00c[0x12];
+    unsigned char clut_row, unknown_01f, unknown_020, unknown_021;
+    unsigned char unknown_022[0x0e];
+    unsigned short unknown_030, red, unknown_034, v_range;
+    unsigned char unknown_038[2];
+    unsigned short unknown_03a;
+    unsigned char unknown_03c[4];
+    unsigned short unknown_040, kind, count, green, blue;
+    unsigned char unknown_04a[2];
+    unsigned long unknown_04c;
+    unsigned char unknown_050[8];
+    unsigned char *prims;
+    E3gPolyFT3 *second_prims;
+    unsigned char unknown_060[4];
+    unsigned char *records;
+    unsigned char unknown_068[4];
+    unsigned long unknown_06c;
+    unsigned char unknown_070[0x8c];
+    unsigned long texture, clut;
+    unsigned char unknown_104[0x0c];
+    E3gActorIndexCallback callback;
+    unsigned char unknown_114[4];
+    unsigned long unknown_118;
+    unsigned char unknown_11c[4];
+    const E3gEmitterDescriptor *descriptor;
+} E3gEmitter;
+
+int eng3_078f0(E3gEmitter *owner, const E3gEmitterDescriptor *descriptor)
 {
-    unsigned char *first, *second;
-    unsigned int count, bytes;
-    int quotient, i;
-    unsigned short page;
-    unsigned char row;
-    E32(owner,0) = (unsigned long)E16(descriptor,8) << 16;
-    E32(owner,4) = (unsigned long)E16(descriptor,10) << 16;
-    E32(owner,8) = (unsigned long)E16(descriptor,12) << 16;
-    E16(owner,0x32) = E8(descriptor,14);
-    E16(owner,0x46) = E8(descriptor,15);
-    E16(owner,0x48) = E8(descriptor,16);
-    E16(owner,0x44) = E16(descriptor,0);
-    E16(owner,0x40) = E16(descriptor,2);
-    E8(owner,0x21) = E8(descriptor,4);
-    count = E16(owner,0x44);
-    E16(owner,0x42) = E8(descriptor,7);
-    E16(owner,0x3a) = 0x240;
-    E32(owner,0x4c) = 0;
-    E16(owner,0x34) = 0;
-    E16(owner,0x30) = 0;
-    E32(owner,0x110) = E32(descriptor,0x14);
-    E32(owner,0x118) = E32(descriptor,0x18);
-    E32(owner,0x6c) = E32(descriptor,0x1c);
-    E32(owner,0xfc) = E32(descriptor,0x20);
-    EP(owner,0x120) = (unsigned char *)descriptor;
-    quotient = 256 / E8(descriptor,5);
-    E16(owner,0x36) = (unsigned short)quotient;
-    bytes = count * 72 + 0x400;
-    if (title_0c450((void **)((unsigned char *)owner+0x58),bytes,0) == 0)
+    E3gPolyFT3 *first, *second;
+    int count, quotient, i, prim_bytes, rec_bytes, page;
+    owner->x = descriptor->x << 16;
+    owner->y = descriptor->y << 16;
+    owner->z = descriptor->z << 16;
+    owner->red = descriptor->red;
+    owner->green = descriptor->green;
+    owner->blue = descriptor->blue;
+    owner->count = descriptor->count;
+    owner->unknown_040 = descriptor->unknown_02;
+    owner->unknown_021 = descriptor->unknown_04;
+    owner->kind = descriptor->unknown_07;
+    owner->unknown_03a = 0x240;
+    owner->unknown_04c = 0;
+    owner->unknown_034 = 0;
+    owner->unknown_030 = 0;
+    owner->callback = (E3gActorIndexCallback)descriptor->callback;
+    owner->unknown_118 = descriptor->unknown_18;
+    owner->unknown_06c = descriptor->unknown_1c;
+    owner->texture = descriptor->texture;
+    owner->descriptor = descriptor;
+    quotient = 256 / descriptor->period;
+    count = owner->count;
+    owner->v_range = (unsigned short)quotient;
+    rec_bytes = count * 8;
+    prim_bytes = count * 2 * sizeof(E3gPolyFT3);
+    if (title_0c450((void **)&owner->prims, rec_bytes + prim_bytes + 0x400, 0) == 0)
         return 0;
-    first = EP(owner,0x58);
-    EP(owner,0x5c) = first + count * 64;
-    EP(owner,0x64) = first + count * 72;
-    /* Native REP STOSD/STOSB 0x79fd..0x7a09 clears exactly this allocation. */
-    {
-        unsigned int j;
-        for (j=0; j<bytes/4; ++j) E32(first,j*4) = 0;
-        for (j=bytes & ~3U; j<bytes; ++j) E8(first,j) = 0;
-    }
-    eng1_02b30(owner,E8(descriptor,6));
-    page = (unsigned short)(((E8(owner,0x42)&3)<<5)|0x195);
-    second = first + count * 32;
-    row = title_04710(EP(owner,0xfc),0x7650,256,0);
-    E8(owner,0x1e) = row;
-    E32(owner,0x100) = (unsigned short)dispatch_engine_2c7c0(0x300,row+0xe0);
-    for (i=0;i<(int)count;++i) {
-        int v;
+    first = (E3gPolyFT3 *)owner->prims;
+    owner->second_prims = (E3gPolyFT3 *)((unsigned char *)owner->prims + prim_bytes);
+    owner->records = (unsigned char *)owner->second_prims + rec_bytes;
+    memset(first, 0, rec_bytes + prim_bytes + 0x400);
+    eng1_02b30(owner, descriptor->unknown_06);
+    page = ((owner->kind & 3) << 5) | 0x195;
+    second = first + count;
+    owner->clut_row = title_04710((void *)owner->texture, 0x7650, 256, 0);
+    owner->clut = (unsigned short)dispatch_engine_2c7c0(0x300, owner->clut_row + 0xe0);
+    for (i = 0; i < count; ++i) {
         unsigned char high;
         dispatch_engine_2ca00(first);
-        E8(first,7) |= 2;
+        first->code |= 2;
         dispatch_engine_2ca00(second);
-        E8(second,7) |= 2;
-        E8(first,4) = E8(owner,0x32);
-        E8(first,5) = E8(owner,0x46);
-        E8(first,6) = E8(owner,0x48);
-        E8(second,4) = E8(owner,0x32);
-        E8(second,5) = E8(owner,0x46);
-        E8(second,6) = E8(owner,0x48);
-        E16(first,0x16) = page;
-        E16(second,0x16) = page;
-        E16(first,0xe) = E16(owner,0x100);
-        E16(second,0xe) = E16(owner,0x100);
-        v = (i*0x44 & ~3) % (256-quotient);
-        E8(first,0xc) = 0xff;
-        E8(first,0x14) = 0xff;
-        E8(first,0x1c) = 0xff;
-        high = (unsigned char)(quotient+v);
-        E8(first,0x1d) = (unsigned char)v;
-        E8(first,0xd) = high;
-        E8(first,0x15) = high;
-        E8(second,0xd) = high;
-        E8(second,0x15) = high;
-        E8(second,0xc) = 0xff;
-        E8(second,0x14) = 0xff;
-        E8(second,0x1c) = 0xff;
-        E8(second,0x1d) = (unsigned char)v;
-        first += 32;
-        second += 32;
+        second->code |= 2;
+        first->r0 = (unsigned char)owner->red;
+        first->g0 = (unsigned char)owner->green;
+        first->b0 = (unsigned char)owner->blue;
+        second->r0 = (unsigned char)owner->red;
+        second->g0 = (unsigned char)owner->green;
+        second->b0 = (unsigned char)owner->blue;
+        first->tpage = (unsigned short)page;
+        second->tpage = (unsigned short)page;
+        first->clut = (unsigned short)owner->clut;
+        second->clut = (unsigned short)owner->clut;
+        high = (unsigned char)(quotient + (((i*0x44) & ~3) % (256 - quotient)));
+        first->u0 = 0xff;
+        first->u1 = 0xff;
+        first->u2 = 0xff;
+        first->v2 = (unsigned char)(((i*0x44) & ~3) % (256 - quotient));
+        first->v0 = high;
+        first->v1 = high;
+        second->v0 = high;
+        second->v1 = high;
+        second->u0 = 0xff;
+        second->u1 = 0xff;
+        second->u2 = 0xff;
+        second->v2 = (unsigned char)(((i*0x44) & ~3) % (256 - quotient));
+        ++second;
+        ++first;
     }
-    for (i=0;i<(int)count;++i)
-        (*(E3gActorIndexCallback *)((unsigned char *)owner+0x110))(owner,i);
+    for (i = 0; i < count; ++i)
+        owner->callback(owner, i);
     return 1;
 }
 
@@ -357,68 +399,66 @@ void eng3_08b20(void)
     }
 }
 
-int eng3_08610(int index, int mode)
+int eng3_08610(int resource_id, int async_mode)
 {
-    ActorResource *record;
-    unsigned long bytes, end, allocation;
+    unsigned long size;
+    unsigned long end;
     unsigned long length;
     unsigned short *clear;
     int i;
-    if (index >= 10) {
-        dbg_printf("Illegal Dbase %d \n", index);
+
+    if (resource_id >= 10) {
+        dbg_printf("Illegal Dbase %d \n", resource_id);
         return 1;
     }
     if (g_engine_interface.context_004->mode_09c == 1)
         return 0;
     if (g_engine_interface.context_004->blocked_0df != 0)
         return 0;
-    if (g_eng3_records_39548[index].residency_state == 3)
+    if (g_eng3_records_39548[resource_id].residency_state == 3)
         return 0;
-    g_2d324 = &g_eng3_records_39548[index];
-    bytes = (unsigned int)g_2d324->entry_count * 4 + 4;
+    g_2d324 = &g_eng3_records_39548[resource_id];
+    size = g_2d324->entry_count * 4 + 4;
     length = g_2d324->file_length;
     if (length == 0) {
-        length = title_0c350(g_2d324->path, "\\ANIMPSX.BIN");
+        length = title_0c350((const char *)g_2d324->path, "\\ANIMPSX.BIN");
         g_2d324->file_length = length;
     }
-    end = length + bytes;
-    allocation = (end & 0xfffff800UL) + 0x1000;
-    clear = title_0c450((void **)&g_eng3_records_39548[index].references, allocation, 0x20);
+    end = length + size;
+    clear = (unsigned short *)title_0c450((void **)&g_eng3_records_39548[resource_id].references,
+                                                (end & ~0x7ff) + 0x1000, 0x20);
     if (clear == 0) {
         eng3_1a8f0(0);
-        clear = title_0c450((void **)&g_eng3_records_39548[index].references, allocation, 0x20);
+        clear = (unsigned short *)title_0c450((void **)&g_eng3_records_39548[resource_id].references,
+                                                    (end & ~0x7ff) + 0x1000, 0x20);
     }
     if (clear != 0) {
-        record = g_2d324;
-        for (i = 0; i < (int)record->entry_count + 1; ++i) {
-            clear[0] = 0;
-            clear[1] = 0;
-            record = g_2d324;
-            clear += 2;
+        for (i = 0; i < g_2d324->entry_count + 1; i++) {
+            clear[i * 2] = 0;
+            clear[i * 2 + 1] = 0;
         }
-        g_eng3_records_39548[index].residency_state = 2;
+        g_eng3_records_39548[resource_id].residency_state = 2;
         g_29d98 = end;
-        g_22148 = index;
-        g_eng3_records_39548[index].unknown_012 = 1;
+        g_22148 = resource_id;
+        g_eng3_records_39548[resource_id].unknown_012 = 1;
         g_29d9c = g_engine_interface.context_004->tick_038;
-        if (mode != 0) {
+        if (async_mode != 0) {
             g_engine_interface.context_004->load_complete = title_04e40;
             g_engine_interface.context_004->load_failed = title_04e60;
-            record = g_2d324;
-            title_0c2a0(record->path, "\\ANIMPSX.BIN", 0,
-                        (unsigned char *)record->references + bytes, length);
+            title_0c2a0((const char *)g_2d324->path, "\\ANIMPSX.BIN", 0,
+                (unsigned char *)g_2d324->references + size, length);
             return -1;
         }
-        if (title_0c3f0(record->path, "\\ANIMPSX.BIN",
-                       (unsigned char *)record->references + bytes, length) != 0) {
+        if (title_0c3f0((const char *)g_2d324->path, "\\ANIMPSX.BIN",
+                (unsigned char *)g_2d324->references + size, length) != 0) {
             title_04e40();
             return 0;
         }
-        title_04ea0(index);
+        title_04ea0(resource_id);
         return 0;
     }
-    if (mode == 0)
-        g_eng3_records_39548[index].residency_state = 0;
+    if (async_mode == 0)
+        g_eng3_records_39548[resource_id].residency_state = 0;
     return 1;
 }
 

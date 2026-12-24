@@ -1,18 +1,21 @@
-/* TU-context hypothesis, not proven original text: a real CRT header sets the declaration count that eng3_12820
- * needs (its body is otherwise equal; no other row of the unit changes). */
+/* Measured compiler steering (owner ruling 2026-12-24): this whole-unit CRT header
+ * context preserves every equal row and closes 0x12820/0x130e0. <stdlib.h> declares
+ * abs, used below. These measurements do not identify the original includes. */
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 #include "../shared/vc5_compat.h"
 
 /* ENG3.DLL 0x12190..0x14190: actor handler family (lane y10 candidate), plain C.
  * Actor offsets are provisional shared names, not recovered original types (view follows
  * handlers_10370.c: Actor.state unsigned short).
  * +0x118/+0x120 hold attached actors in most handlers here; +0x120 is a pending-action
- * group in 0x12500/0x12820 (the same field handlers_10370.c types as PendingActionGroup *).
+ * group in 0x12500/0x12820 and in handlers_10370.c. OV10 NStype calls this slot Aux3Ptr.
  * 0x12190, 0x121b0, 0x121f0 and 0x13840 are already matched in src/eng3/actor_handlers.c and
  * are repeated here only as unit context.
- * 0x12820 (frame slot order) and 0x130e0 (commutative add destination) differ standalone and
- * become equal when this text follows handlers_10370.c in one C unit; no count-only context
- * is included (owner ruling 2026-10-20). */
+ * 0x12820 (frame slot order) and 0x130e0 (commutative add destination) also have a
+ * merged-unit closure hypothesis with handlers_10370.c (lane tunits). The standalone
+ * header context above is measured separately; it does not establish a unit boundary. */
 typedef struct Actor Actor;
 typedef union PendingActionGroup PendingActionGroup;
 
@@ -65,7 +68,7 @@ struct Actor {
     Actor *unknown_118;
     unsigned char unknown_11c[0x11e - 0x11c];
     short unknown_11e;
-    Actor *unknown_120;
+    void *Aux3Ptr;  /* ENG3 122ef/12306 actor, 1258c/1282d pending group. */
     unsigned char unknown_124[0x126 - 0x124];
     short unknown_126;
 };
@@ -189,10 +192,10 @@ void eng3_12250(Actor *o)
             g_eng3_game_40b8c->method_2a0(o->unknown_118);
             o->unknown_118->profile = o->profile;
         }
-        o->unknown_120 = title_08a50(o->x, o->y - 0x12e0000, o->z, 0x41);
-        if (o->unknown_120) {
-            g_eng3_game_40b8c->method_30c(o->unknown_120);
-            o->unknown_120->profile = o->profile;
+        o->Aux3Ptr = title_08a50(o->x, o->y - 0x12e0000, o->z, 0x41);
+        if (o->Aux3Ptr) {
+            g_eng3_game_40b8c->method_30c(o->Aux3Ptr);
+            ((Actor *)o->Aux3Ptr)->profile = o->profile;
         }
         o->state = 2;
     }
@@ -206,7 +209,7 @@ void eng3_12250(Actor *o)
         o->state = 2;
     if (o->unknown_118) {
         o->unknown_118->y = o->y - 0x1360000;
-        o->unknown_120->y = o->y - 0x14a0000;
+        ((Actor *)o->Aux3Ptr)->y = o->y - 0x14a0000;
     }
     o->unknown_116 = ((g_eng3_table_407b4[(o->unknown_126 - 0x400) & 0xfff] * 0x30) >> 12) + 0xc4;
     o->unknown_126 += 0x20;
@@ -231,7 +234,7 @@ void eng3_12250(Actor *o)
     }
     if (eng3_1b920(o, 0x100)) {
         remove_actor(o->unknown_118);
-        remove_actor(o->unknown_120);
+        remove_actor(o->Aux3Ptr);
         remove_actor(o);
     }
 }
@@ -254,7 +257,7 @@ void eng3_12500(Actor *o)
     group = acquire_pending_action_group();
     if (group == 0)
         return;
-    o->unknown_120 = (Actor *)group;
+    o->Aux3Ptr = group;
     c = eng3_1f410(group, o->x, o->y, o->z, 0x402a, o->profile);
     if (c) {
         c->render_flags |= 0x10000040;
@@ -340,7 +343,7 @@ void eng3_12820(Actor *o)
     short d[6];
     Bounds3D b;
 
-    group = (PendingActionGroup *)o->unknown_120;
+    group = o->Aux3Ptr;
     if (group) {
         for (i = 0; i < group->count;) {
             c = group->entries[++i];
@@ -682,10 +685,10 @@ void eng3_133b0(Actor *o)
             o->unknown_118->profile = o->profile;
             o->unknown_118->render_flags |= 0x10;
         }
-        o->unknown_120 = title_08a50(o->x, o->y, o->z + 0x100000, 0x4a);
-        if (o->unknown_120) {
-            g_eng3_game_40b8c->method_378(o->unknown_120);
-            o->unknown_120->profile = o->profile;
+        o->Aux3Ptr = title_08a50(o->x, o->y, o->z + 0x100000, 0x4a);
+        if (o->Aux3Ptr) {
+            g_eng3_game_40b8c->method_378(o->Aux3Ptr);
+            ((Actor *)o->Aux3Ptr)->profile = o->profile;
         }
         o->unknown_98 = 0;
     }
@@ -718,8 +721,8 @@ void eng3_133b0(Actor *o)
     if (o->state & 2) {
         o->state = 4;
         o->unknown_118->unknown_e0 = 1;
-        o->unknown_120->unknown_e0 = 1;
-        o->unknown_120 = 0;
+        ((Actor *)o->Aux3Ptr)->unknown_e0 = 1;
+        o->Aux3Ptr = 0;
         o->unknown_118 = 0;
         g_eng3_host_40bb4->method_b0(create_eng3_kind_actor(o->x - 0x400000, o->y + 0x80000, o->z, 0x2016));
         for (j = 0; j < 8; j++) {
@@ -789,13 +792,13 @@ void eng3_133b0(Actor *o)
         return;
     }
     eng3_1eeb0(o);
-    if (o->unknown_120 && o->unknown_118) {
+    if (o->Aux3Ptr && o->unknown_118) {
         o->unknown_118->x = o->x;
         o->unknown_118->y = o->y;
         o->unknown_118->z = o->z - 0x100000;
-        o->unknown_120->x = o->x;
-        o->unknown_120->y = o->y;
-        o->unknown_120->z = o->z + 0x100000;
+        ((Actor *)o->Aux3Ptr)->x = o->x;
+        ((Actor *)o->Aux3Ptr)->y = o->y;
+        ((Actor *)o->Aux3Ptr)->z = o->z + 0x100000;
     }
     if (eng3_1b920(o, 0x100))
         remove_actor(o);
@@ -1007,11 +1010,11 @@ void eng3_13ea0(Actor *o)
         o->unknown_118 = title_08a50(o->x, o->y, o->z, 0x38);
         g_eng3_game_40b8c->method_2a0(o->unknown_118);
         o->unknown_118->profile = o->profile;
-        o->unknown_120 = title_08a50(o->x, o->y + 0x340000, o->z + 0x80000, 0x41);
-        g_eng3_game_40b8c->method_30c(o->unknown_120);
-        o->unknown_120->profile = o->profile;
-        o->unknown_120->sprite = 0x27c;
-        o->unknown_120->scale -= 0x40;
+        o->Aux3Ptr = title_08a50(o->x, o->y + 0x340000, o->z + 0x80000, 0x41);
+        g_eng3_game_40b8c->method_30c(o->Aux3Ptr);
+        ((Actor *)o->Aux3Ptr)->profile = o->profile;
+        ((Actor *)o->Aux3Ptr)->sprite = 0x27c;
+        ((Actor *)o->Aux3Ptr)->scale -= 0x40;
         play_sound(0x289a, o);
         o->unknown_98 = 0;
     }
@@ -1021,7 +1024,7 @@ void eng3_13ea0(Actor *o)
     o->unknown_118->y = o->y;
     o->unknown_116 = (g_eng3_table_407b4[(o->unknown_126 - 0x400) & 0xfff] * 0x35) >> 12;
     o->unknown_118->unknown_74 = o->unknown_116;
-    o->unknown_120->unknown_74 = o->unknown_116;
+    ((Actor *)o->Aux3Ptr)->unknown_74 = o->unknown_116;
     eng3_1dbc0(o);
     z0 = (home[2] >> 16) - ((g_eng3_table_407b4[(o->unknown_126 - 0x400) & 0xfff] << 6) >> 12);
     zmin = z0 - 0x46;

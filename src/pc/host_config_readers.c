@@ -3,8 +3,8 @@
 
 extern BYTE g_registry_config[72];
 extern char g_registry_key[];
-/* EXE RVA 0x361b0: the read and write paths share these seven native bytes. */
-char g_registry_value_name[] = "Config";
+/* EXE RVA 0x361b0, shared with the write path; defined in registry_literals.c. */
+extern char g_registry_value_name[];
 extern BYTE g_exe_b9e458[];
 extern DWORD __cdecl cleanup_native_4cc0(void);
 extern void __cdecl cleanup_native_4be0(void);

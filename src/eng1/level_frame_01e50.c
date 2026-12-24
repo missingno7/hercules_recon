@@ -11,6 +11,9 @@
  * Local views only cover offsets observed in these bodies. */
 
 #include <string.h>
+/* Search-selected translation-unit context (measured compiler steering, 2026-12-24): <math.h> gives the
+ * relative-offset addition order of 02cb0. The original include list is unknown. */
+#include <math.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;

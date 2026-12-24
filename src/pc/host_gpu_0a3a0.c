@@ -1,7 +1,14 @@
 /* HERCULES.EXE GPU emulation 0xa3a0..0xac60 (lane h2 candidate): PSX libgpu-style
  * primitive setters, texture-page words, VRAM upload/move and the order-table renderer.
  * Names provisional; the recorded packet setters 0xa4a0..0xa610 sit between these entries. */
-#include <string.h>
+/* Measured compiler steering (owner ruling 2026-12-24): one whole-unit header
+ * context controls operand/register order in 0xa3f0, 0xa640 and 0xa8f0 while
+ * preserving equal peers. This measurement does not identify the original includes. */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <mmsystem.h>
+#include <math.h>
+#include <time.h>
 
 typedef struct HostRect { short x, y, w, h; } HostRect;
 
@@ -66,9 +73,8 @@ unsigned short __cdecl host_0a640(unsigned char *pix, int tp, int abr, int x, in
     rect.w = (short)w;
     rect.h = (short)h;
     host_0a710(&rect, (unsigned long *)pix);
-    if (host_zero_callback() == 1 || host_zero_callback() == 2)
-        return (unsigned short)TPAGE_HI(tp, abr, x, y);
-    return (unsigned short)TPAGE_LO(tp, abr, x, y);
+    return (unsigned short)(host_zero_callback() == 1 || host_zero_callback() == 2
+        ? TPAGE_HI(tp, abr, x, y) : TPAGE_LO(tp, abr, x, y));
 }
 
 void __cdecl host_0a710(HostRect *r, unsigned long *p)
@@ -111,11 +117,11 @@ int __cdecl host_0a8f0(HostRect *r, int x, int y)
             srow = VRAM_HIGH_ROW(sy);
             drow = VRAM_HIGH_ROW(y);
             if ((((r->x + r->w - 1) ^ r->x) & ~0x7f) == 0 && (((x + r->w - 1) ^ x) & ~0x7f) == 0) {
-                sxb = r->x * 2;
                 dxb = x * 2;
+                sxb = r->x * 2;
                 memcpy(&g_host_vram[VRAM_COLUMN(dxb) + drow], &g_host_vram[VRAM_COLUMN(sxb) + srow], r->w * 2);
             } else {
-                for (sxb = r->x * 2, dxb = x * 2; sxb < (r->x + r->w) * 2; sxb++, dxb++)
+                for (dxb = x * 2, sxb = r->x * 2; sxb < (r->x + r->w) * 2; sxb++, dxb++)
                     g_host_vram[VRAM_COLUMN(dxb) + drow] = g_host_vram[VRAM_COLUMN(sxb) + srow];
             }
         }
@@ -124,11 +130,11 @@ int __cdecl host_0a8f0(HostRect *r, int x, int y)
             srow = VRAM_LOW_ROW(sy);
             drow = VRAM_LOW_ROW(y);
             if ((((r->x + r->w - 1) ^ r->x) & ~0x7f) == 0 && (((x + r->w - 1) ^ x) & ~0x7f) == 0) {
-                sxb = r->x * 2;
                 dxb = x * 2;
+                sxb = r->x * 2;
                 memcpy(&g_host_vram[VRAM_COLUMN(dxb) + drow], &g_host_vram[VRAM_COLUMN(sxb) + srow], r->w * 2);
             } else {
-                for (sxb = r->x * 2, dxb = x * 2; sxb < (r->x + r->w) * 2; sxb++, dxb++)
+                for (dxb = x * 2, sxb = r->x * 2; sxb < (r->x + r->w) * 2; sxb++, dxb++)
                     g_host_vram[VRAM_COLUMN(dxb) + drow] = g_host_vram[VRAM_COLUMN(sxb) + srow];
             }
         }
