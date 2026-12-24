@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "task_id": "velocity_j/refs3",
+ "profile": "opaque-indirect-call-v1",
+ "scope": "Native review of near indirect CALL sites admitted as opaque-indirect-call-v1: instruction identity only. Every target is explicitly unidentified and no calling convention, argument use or runtime ABI compatibility is claimed. Static bytes only; no original execution.",
+ "targets": {
+  "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+ },
+ "call_sites": {},
+ "symbols": {
+  "ENG3.DLL:_g_eng3_focal_40624": {
+   "kind": "loader-zero owner",
+   "rva": "0x40624",
+   "size": 4,
+   "owner": "src/eng3/loader_zero_cells_4.c",
+   "owner_form": "common",
+   "selected_anchor": "mov ecx, dword ptr [0x10040624] @0x22297",
+   "witnesses": [
+    {
+     "rva": "0x9044",
+     "instruction": "mov esi, dword ptr [0x10040624]",
+     "host": "eng3.shared_09030",
+     "host_name": "_g_eng3_focal_40624"
+    },
+    {
+     "rva": "0x1c7ae",
+     "instruction": "mov dword ptr [0x10040624], eax",
+     "host": "eng3.1c720",
+     "host_name": "_g_eng3_focal_40624"
+    },
+    {
+     "rva": "0x22297",
+     "instruction": "mov ecx, dword ptr [0x10040624]",
+     "host": "eng3.22070",
+     "host_name": null
+    },
+    {
+     "rva": "0x23787",
+     "instruction": "mov eax, dword ptr [0x10040624]",
+     "host": "eng3.eng3_23720",
+     "host_name": null
+    }
+   ],
+   "basis": "Original instructions outside the compared caller address this cell directly; the owner object is compiled fresh and is exactly the reviewed size. The claim is address identity of our owner object, not original capacity."
+  }
+ }
+}
