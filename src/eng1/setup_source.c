@@ -10,6 +10,7 @@ extern long g_hit_result_72008;
 #include "data_layouts.h"
 #include "simulation_data_owners.h"
 #include "incomplete.h"
+#include "../shared/port_diagnostics.h"
 
 typedef unsigned char eng1_setup_u8;
 typedef unsigned short eng1_setup_u16;
@@ -108,56 +109,59 @@ void __cdecl dispatch_local_16790(void)
     ((PlayerActor *)g_normal_actor_pool)->facing_z = 0xff;
 }
 
-static void *eng1_15090_descriptor(int level, int subindex);
-static unsigned char *eng1_15090_category(int level);
+typedef struct Eng1SetupContext {   /* view of g_engine_interface.context_004 */
+    signed char level;
+    signed char sublevel;
+    unsigned char unknown_002[2];
+    unsigned char paused_004;
+    unsigned char unknown_005;
+    unsigned char unknown_006[0x22 - 6];
+    unsigned short value_022;
+    unsigned short value_024;
+    unsigned short pad_026;
+    unsigned short pad_028;
+    unsigned short pad_02a;
+    unsigned short pad_02c;
+    unsigned char unknown_02e[2];
+    unsigned long buttons_030;
+} Eng1SetupContext;
+static __inline Eng1SetupContext *setup_context(void)
+{
+    return (Eng1SetupContext *)g_engine_interface.context_004;
+}
+
+#if HERC_PORT_DIAGNOSTICS
+static void eng1_15090_descriptor(int level, int subindex);
+static int eng1_15090_category(int level);
+#endif
 
 void __cdecl dispatch_local_15090(void)
 {
-    ResourceCallbackContext *context;
     eng1_setup_u8 *actor_at_entry;
     eng1_setup_u8 *actor;
     Eng1SetupDescriptorFields24 *descriptor;
-    unsigned long flags;
     int level;
     int subindex;
     unsigned long slot;
-
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    actor_at_entry = (eng1_setup_u8 *)g_normal_actor_pool;
+    signed char category;
 
 #include "setup_handler_assignments.inc"
 
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x22) = 0;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x24) = 0x80;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x26) =
-        (flags & 0x200UL) ? 0xffU : 0U;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x28) =
-        (flags & 0x400UL) ? 0xffU : 0U;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) =
-        (flags & 0x800UL) ? 0xffU : 0U;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    flags = *(unsigned long *)(void *)((eng1_setup_u8 *)context + 0x30);
-    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2c) =
-        (flags & 0x1000UL) ? 0xffU : 0U;
+    actor_at_entry = (eng1_setup_u8 *)g_normal_actor_pool;
 
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    if (((eng1_setup_u8 *)context)[0] == 9)
-        *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) = 0;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    if (((eng1_setup_u8 *)context)[0] == 6 ||
-        ((eng1_setup_u8 *)context)[0] == 7) {
-        *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x26) = 0;
-        context = (ResourceCallbackContext *)g_engine_interface.context_004;
-        *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x28) = 0;
-        context = (ResourceCallbackContext *)g_engine_interface.context_004;
-        *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)context + 0x2a) = 0;
+    setup_context()->value_022 = 0;
+    setup_context()->value_024 = 0x80;
+    setup_context()->pad_026 = (setup_context()->buttons_030 & 0x200) ? 0xff : 0;
+    setup_context()->pad_028 = (setup_context()->buttons_030 & 0x400) ? 0xff : 0;
+    setup_context()->pad_02a = (setup_context()->buttons_030 & 0x800) ? 0xff : 0;
+    setup_context()->pad_02c = (setup_context()->buttons_030 & 0x1000) ? 0xff : 0;
+
+    if (setup_context()->level == 9)
+        setup_context()->pad_02a = 0;
+    if (setup_context()->level == 7 || setup_context()->level == 6) {
+        setup_context()->pad_026 = 0;
+        setup_context()->pad_028 = 0;
+        setup_context()->pad_02a = 0;
     }
 
     g_eng1_setup_dword_72174 = 0;
@@ -172,20 +176,18 @@ void __cdecl dispatch_local_15090(void)
     initialize_middle_actor(g_eng1_setup_pointer_72018);
     initialize_middle_actor(g_eng1_setup_pointer_72164);
 
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
     eng1_sim_state_72110 = 0;
     g_eng1_setup_dword_72014 = 0;
     eng1_sim_state_6feb4 = 0;
     g_eng1_setup_byte_7215c = 0;
-    if (((eng1_setup_u8 *)context)[0] == 9) {
+    if (setup_context()->level == 9) {
         eng1_native_code_target_00374c0();
         return;
     }
 
     g_eng1_setup_dword_72118 = 0;
     g_eng1_setup_dword_72120 = 0;
-    actor = (eng1_setup_u8 *)g_normal_actor_pool;
-    actor[0xec] = 0;
+    ((PlayerActor *)g_normal_actor_pool)->lifetime = 0;
     g_eng1_setup_word_6ef74 = 0;
     g_eng1_setup_word_6ef78 = 0;
     g_eng1_setup_dword_7211c = 0;
@@ -197,16 +199,13 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_word_6ef90 = 0;
     g_eng1_setup_word_6ef94 = 0;
     g_eng1_setup_dword_6efa0 = 0;
-    actor = (eng1_setup_u8 *)g_normal_actor_pool;
-    *(unsigned long *)(void *)(actor + 0x4c) = 0;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
+    ((PlayerActor *)g_normal_actor_pool)->parameter = 0;
     g_eng1_setup_dword_7216c = 0;
     g_eng1_setup_dword_6efac = 0;
     g_resource_transition_ticks_6efb0 = 0;
     g_eng1_setup_byte_6efb4 = 0;
-    ((eng1_setup_u8 *)context)[5] = 0;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    ((eng1_setup_u8 *)context)[4] = 0;
+    setup_context()->unknown_005 = 0;
+    setup_context()->paused_004 = 0;
     actor = (eng1_setup_u8 *)g_normal_actor_pool;
     g_eng1_setup_word_72158 = 0;
     g_eng1_setup_dword_72114 = 0;
@@ -224,19 +223,17 @@ void __cdecl dispatch_local_15090(void)
     initialize_normal_actor(actor);
     dispatch_local_15670();
 
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    level = (int)(signed char)((eng1_setup_u8 *)context)[0];
-    subindex = (int)(signed char)((eng1_setup_u8 *)context)[1];
-    descriptor = (Eng1SetupDescriptorFields24 *)eng1_15090_descriptor(level, subindex);
+    level = setup_context()->level;
+    subindex = setup_context()->sublevel;
+    HERC_PORT_ONLY(eng1_15090_descriptor(level, subindex);)
+    descriptor = &((Eng1SetupDescriptorFields24 *)
+        eng1_descriptor_rows_5a690[level].pointer_00c)[subindex];
 
-    *(unsigned long *)(void *)(actor_at_entry + 0x00) =
-        ((unsigned long)descriptor->word_000 - 0x20UL) << 16;
-    *(unsigned long *)(void *)(actor_at_entry + 0x04) =
-        ((unsigned long)descriptor->word_002 + 0x40UL) << 16;
-    *(unsigned long *)(void *)(actor_at_entry + 0x08) =
-        (unsigned long)descriptor->byte_004 << 23;
+    ((PlayerActor *)actor_at_entry)->x = (unsigned long)(descriptor->word_000 - 0x20) << 16;
+    ((PlayerActor *)actor_at_entry)->y = (unsigned long)(descriptor->word_002 + 0x40) << 16;
+    ((PlayerActor *)actor_at_entry)->z = (unsigned long)descriptor->byte_004 << 23;
 
-    ((unsigned char *)(void *)&g_camera_flags_70d10)[0] |= 0x40U;
+    g_camera_flags_70d10 |= 0x40;
     g_camera_depth_low_70d0c = 0x20;
     g_camera_depth_high_70d0e = 0xd8;
     g_camera_x_70ca0 = descriptor->word_000;
@@ -252,23 +249,20 @@ void __cdecl dispatch_local_15090(void)
     g_camera_iterations_70cfd = 2;
     g_camera_flags_70d10 = 0x5e;
     g_eng1_setup_word_718e0 = 0;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    if (((eng1_setup_u8 *)context)[0] == 3)
+    if (setup_context()->level == 3)
         g_eng1_setup_word_718e0 = 0x2e1;
 
     actor = (eng1_setup_u8 *)g_collision_context;
     *(eng1_setup_u16 *)(void *)(actor + 0x2e) = 1;
-    actor = (eng1_setup_u8 *)g_normal_actor_pool;
-    actor[0x22] = 1;
+    ((PlayerActor *)g_normal_actor_pool)->category = 1;
     dispatch_local_16790();
 
     actor = (eng1_setup_u8 *)g_normal_actor_pool;
     eng1_sim_state_72108 = 10;
     *(unsigned long *)(void *)(actor + 0x108) = 2;
-    context = (ResourceCallbackContext *)g_engine_interface.context_004;
-    level = (int)(signed char)((eng1_setup_u8 *)context)[0];
+    category = setup_context()->level;
     ((eng1_setup_u8 *)g_collision_context)[0x1c] =
-        eng1_15090_category(level)[0];
+        g_eng1_setup_categories_55278[HERC_PORT_INDEX(eng1_15090_category, category)][0];
 
     slot = (unsigned long)(eng1_sim_state_72108 & 0x7fffU);
     g_eng1_setup_handlers_72040[slot]();
@@ -296,8 +290,9 @@ void __cdecl dispatch_local_15090(void)
     }
 }
 
-/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
- * declared here so the unit's include closure is unchanged. */
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h. Port only:
+ * the original has no such check (docs/port_instrumentation.md). */
+#if HERC_PORT_DIAGNOSTICS
 extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
     unsigned long,const void *,long,unsigned long,unsigned long,const char *);
 
@@ -307,7 +302,7 @@ extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
  * the signed context subindex, without range checks. Measured child-row
  * prefixes per level: evidence/eng1_setup_source.json known_limits (the
  * former guarded 0x15090 body). Reads five bytes of the child row. */
-static void *eng1_15090_descriptor(int level, int subindex)
+static void eng1_15090_descriptor(int level, int subindex)
 {
     unsigned char *root;
     unsigned long rows;
@@ -329,14 +324,14 @@ static void *eng1_15090_descriptor(int level, int subindex)
         eng1_unproven_read(0x5a69cUL, 0x15090UL, 0x5a69cUL + 24UL * (unsigned long)level,
             root, subindex, 24UL, 5UL,
             "15090 signed subindex outside the measured child rows of the selected root");
-    return root + (unsigned long)subindex * 24UL;
 }
 
-static unsigned char *eng1_15090_category(int level)
+static int eng1_15090_category(int level)
 {
     if (level < 0 || level >= 12)
         eng1_unproven_read(0x55278UL, 0x15090UL, 0x55278UL,
             g_eng1_setup_categories_55278, level, 4UL, 1UL,
             "15090 signed level outside the 12 category rows at 0x55278");
-    return g_eng1_setup_categories_55278[level];
+    return level;
 }
+#endif

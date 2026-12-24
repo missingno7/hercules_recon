@@ -1,3 +1,8 @@
+/* Measured compiler steering (owner ruling 2026-12-24): place the unit
+ * CRT context before its declarations. This preserves all equal peers after
+ * read diagnostics are excluded; it does not identify the original headers. */
+#include <stdlib.h>
+#include "../shared/port_diagnostics.h"
 /* ENG1 relocation-free handlers and geometry tests, 0x201b0..0x2c060.
  * Provisional shared Actor/Bounds3D layouts; not a recovered original translation unit. */
 typedef struct Bounds3D {
@@ -319,7 +324,6 @@ Actor *__cdecl eng1_26f20(void *argument)
  * Two indexed extents (22fc0,237b0) are compiler switch tables, not entries. */
 #include "cluster_view.h"
 #include "incomplete.h"
-#include <stdlib.h>
 extern ClusterCallbacks *g_configuration_dword_71370,*g_configuration_dword_7139c;
 extern ClusterActor *spawn_normal(long,long,long,int);
 extern ClusterActor *spawn_kind(long,long,long,int);
@@ -340,7 +344,13 @@ extern int eng1_20030(void *,ClusterActor *);
 extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
     unsigned long,const void *,long,unsigned long,unsigned long,const char *);
 
-/* read_field is the DWORD field of record 0 that the caller reads next, or
+/* Read checks are HERC_PORT_ONLY at their call sites, including the two
+ * legacy null-base checks before calls that only read a group pointer. Keep
+ * null-base gates before group-row stores and actor stores in both builds:
+ * eng1_32130 also writes its actor, so its legacy null-base gate remains.
+ * Past the eight rows those writable targets are unresolved. No gameplay
+ * access is inside the switch.
+ * read_field is the DWORD field of record 0 that the caller reads next, or
  * null before a store. Out-of-record stores always stop. An out-of-record read
  * stops in strict verification; the playable diagnostic host may admit it as
  * an unproven section-image read. eng1_unproven_read reports
@@ -392,7 +402,7 @@ void __cdecl eng1_native_code_target_021f60(ClusterActor *p)
             for(j=0;j<2;++j) {
                 a=cursor[j*3];
                 if(a->x>=q->x-0x200000 && a->x<=q->x+0x200000) {
-                    require_cluster_group_index(q->index,0x21f60UL,&g_cluster_groups_6fd00->phase);
+                    HERC_PORT_ONLY(require_cluster_group_index(q->index,0x21f60UL,&g_cluster_groups_6fd00->phase);)
                     if(g_cluster_groups_6fd00[q->index].phase==6 && g_cluster_count_6fe20==1)
                         g_eng1_setup_dword_72014=1;
                 }
@@ -994,10 +1004,10 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
         }
         if(a->y<0x2400000) {
             s->state=-1;
-            require_cluster_group_index(s->index,0x22440UL,&g_cluster_groups_6fd00->bottom);
+            HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,&g_cluster_groups_6fd00->bottom);)
             if(!g_cluster_groups_6fd00[s->index].bottom) {
                 RemoveFxIdLinks_7f8e(0x1c7,0);
-                require_cluster_group_index(s->index,0x22440UL,&g_cluster_groups_6fd00->top);
+                HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,&g_cluster_groups_6fd00->top);)
                 b=g_cluster_groups_6fd00[s->index].top;
                 RemoveFxLinks_7ef6(b);
                 require_cluster_group_index(s->index,0x22440UL,0);
@@ -1018,14 +1028,14 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 g_cluster_groups_6fd00[s->index].bottom->sprite=4;
                 remove_actor(b);
                 if(!(s->index&1)) {
-                    require_cluster_group_index(s->index,0x22440UL,0);
+                    HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,0);)
                     eng1_131c0(g_cluster_groups_6fd00[s->index].bottom->x,g_cluster_groups_6fd00[s->index].bottom->y,g_frame_owner_72860->z,0x289);
                 }
                 require_cluster_group_index(s->index,0x22440UL,0);
                 eng1_32130(g_cluster_groups_6fd00[s->index].bottom);
                 require_cluster_group_index(s->index,0x22440UL,0);
                 g_cluster_groups_6fd00[s->index].bottom->unknown_68=-1;
-                require_cluster_group_index(s->index,0x22440UL,0);
+                HERC_PORT_ONLY(require_cluster_group_index(s->index,0x22440UL,0);)
                 LinkedSoundFx_6da0(0xd1c0,g_cluster_groups_6fd00[s->index].bottom);
             }
         }
@@ -1040,21 +1050,21 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                 break;
             case 0x30:
                 if(a->z<g_frame_owner_72860->z+0x840000 && a->x>=q[i].x-0x2c0000 && a->x<=q[i].x+0x2c0000) {
-                    require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);
+                    HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);)
                     if(!g_cluster_groups_6fd00[q[i].index].phase) {
                         s->state=1; s->index=q[i].index;
-                        require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);
+                        HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);)
                         LinkedSoundFx_6da0(0x51c9,g_cluster_groups_6fd00[q[i].index].top);
                     }
                 }
                 break;
             case 0x2d:
                 if(a->z<g_frame_owner_72860->z+0xa40000 && a->x>=q[i].x-0x200000 && a->x<=q[i].x+0x200000) {
-                    require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);
+                    HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->phase);)
                     if(g_cluster_groups_6fd00[q[i].index].phase==6) {
                         s->state=2; s->index=q[i].index; s->target=q+i;
                         g_cluster_timer_6fe2c=0x1e;
-                        require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);
+                        HERC_PORT_ONLY(require_cluster_group_index(q[i].index,0x22440UL,&g_cluster_groups_6fd00->top);)
                         RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q[i].index].top);
                         LinkedSoundFx_6da0(0x51ce,q+i);
                         if(g_cluster_once_6fe14) {g_cluster_once_6fe14=0; title_0c4d0(0x26);}
@@ -1081,8 +1091,8 @@ void eng1_22440(ClusterActor *p,int index,ClusterState *s)
                      * 0x6fcf0..0x70d5b. That proven domain maps to record
                      * 0 for the guard; any other value reports. See
                      * evidence/own7_player_cursor_2026_12_06.json. */
-                    require_cluster_group_index(q[i].index*((unsigned long)(q[i].index+1)>150UL),0x22440UL,
-                        &g_cluster_groups_6fd00->top);
+                    HERC_PORT_ONLY(require_cluster_group_index(q[i].index*((unsigned long)(q[i].index+1)>150UL),0x22440UL,
+                        &g_cluster_groups_6fd00->top);)
                     RemoveFxLinks_7ef6(g_cluster_groups_6fd00[q[i].index].top);
                     eng1_native_code_target_00266a0(p,3,0);
                     if(!random_limit(4)) LinkedSoundFx_6da0(0x1c5,0);

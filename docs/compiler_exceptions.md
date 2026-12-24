@@ -1,5 +1,8 @@
 # Compiler exception inventory
 
+This page covers compiler-dependent behaviour only. Checks that exist only in the
+reconstruction are a separate exception: [port instrumentation](port_instrumentation.md).
+
 Each `HERC_VC5` region below preserves its VC5 contribution while the non-VC5
 arm computes the same proved behavior independently of modern compiler choices.
 The sound-row entry documents replacement of unobserved indeterminate words; the other entries

@@ -7,6 +7,7 @@
 extern "C" {
 #include "actor_region.h"
 #include "actor_pipeline_storage.h"
+#include "../shared/port_diagnostics.h"
 /* Explicit typed views preserve each native access width within the established
  * pipeline backing object. The byte offsets identify cells, not list capacities. */
 
@@ -319,6 +320,9 @@ void eng1_call_26040(void)
     if (!g_pipeline_word_713ae) {
         g_pipeline_word_713ae = g_root_count_70ed0;
         for (group = 0; group < g_pipeline_word_713ae; group++) {
+            /* The cold pass writes the kind-info row. Past the one proven
+             * row that storage is unresolved, so this gate stays in both
+             * builds (owner ruling 2026-12-24). */
             eng1_26040_group(group, 1);
             block = g_root_group_rows_70d5c[group];
             g_kind_info[group].owner = 0;
@@ -355,7 +359,7 @@ void eng1_call_26040(void)
         return;
     }
     for (group = 0; group < g_pipeline_word_713ae; group++) {
-        eng1_26040_group(group, 0);
+        HERC_PORT_ONLY(eng1_26040_group(group, 0);)
         if (!g_kind_info[group].owner)
             continue;
         record = (ForestRecord *)(g_kind_info[group].owner + 20);
@@ -531,8 +535,9 @@ void attach_entries(Actor *p, Entry *entries)
     p->entry_count = count;
 }
 
-/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
- * declared here so the unit's include closure is unchanged. */
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h.
+ * The warm read check is port-only. The cold pass is a storage gate in both
+ * builds: the original stores beyond the one currently proven kind-info row. */
 extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
     unsigned long,const void *,long,unsigned long,unsigned long,const char *);
 

@@ -19,6 +19,8 @@
 #include <io.h>
 #endif
 #include <time.h>
+#include <malloc.h>
+#include "../shared/port_diagnostics.h"
 
 
 typedef struct Rect16 {
@@ -151,7 +153,9 @@ void dispatch_local_32b10(void)
     title_0c330(buffer);
 }
 
-static unsigned char *eng1_32bd0_coordinate_row(unsigned long row);
+#if HERC_PORT_DIAGNOSTICS
+static unsigned long eng1_32bd0_coordinate_row(unsigned long row);
+#endif
 
 void dispatch_local_32bd0(void)
 {
@@ -201,14 +205,14 @@ void dispatch_local_32bd0(void)
     rect.h = 0x18;
     if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04) {
         (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_04 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00;
-        rect.x = eng1_32bd0_coordinate_row((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)[0] * 12;
-        rect.y = eng1_32bd0_coordinate_row((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)[1] * 24 + 0x238;
+        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_00)][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0, 0x238);
     }
     if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02 != (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06) {
         (*(PanelState *)(void *)g_cold_start_state_bytes_70820).shown_06 = (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02;
-        rect.x = eng1_32bd0_coordinate_row((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)[0] * 12;
-        rect.y = eng1_32bd0_coordinate_row((*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)[1] * 24 + 0x238;
+        rect.x = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][0] * 12;
+        rect.y = g_frame_coordinate_prefix_5dd80[HERC_PORT_INDEX(eng1_32bd0_coordinate_row, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).value_02)][1] * 24 + 0x238;
         dispatch_local_2c60(&rect, 0xc, 0x238);
     }
     height = g_engine_interface.context_004->value_020 * 146 / 256;
@@ -2008,19 +2012,21 @@ void eng1_35fe0(Actor *p)
     }
 }
 
-/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h;
- * declared here so the unit's include closure is unchanged. */
+/* Diagnostic read policy (owner ruling 2026-12-06), see read_policy.h. Port only:
+ * the original has no such check (docs/port_instrumentation.md). */
+#if HERC_PORT_DIAGNOSTICS
 extern void __cdecl eng1_unproven_read(unsigned long,unsigned long,
     unsigned long,const void *,long,unsigned long,unsigned long,const char *);
 
 /* Native 0x32bd0 indexes the two-byte coordinate pairs at 0x5dd80 by the
  * panel WORDs 0x70820/0x70822 without a range check; 192 pairs (384 bytes)
  * are measured (evidence/eng1_cold_frame_commands.json). */
-static unsigned char *eng1_32bd0_coordinate_row(unsigned long row)
+static unsigned long eng1_32bd0_coordinate_row(unsigned long row)
 {
     if (row >= 192)
         eng1_unproven_read(0x5dd80UL, 0x32bd0UL, 0x5dd80UL,
             g_frame_coordinate_prefix_5dd80, (long)row, 2UL, 2UL,
             "32bd0 coordinate row outside the 192 measured pairs at 0x5dd80");
-    return g_frame_coordinate_prefix_5dd80[row];
+    return row;
 }
+#endif

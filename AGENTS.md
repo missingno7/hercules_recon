@@ -64,6 +64,18 @@ are the evidence oracle; PSX builds are secondary.
   strict matching freshly, add an original-backed behavioural regression test,
   and list it in docs/compiler_exceptions.md. Prefer a single form whenever one
   works; separate matching/behavioural build modes stay forbidden.
+- Port instrumentation exception (owner ruling 2026-12-24): reconstruction-only
+  diagnostics that the original never contained (unproven-read guards and similar
+  checks) and that demonstrably interfere with matching are compiled out of the
+  historical VC5 build and kept in the modern port, through the minimal macros of
+  src/shared/port_diagnostics.h. This is no second gameplay implementation: every
+  original access, arithmetic, branch, evaluation order and side effect is written
+  once, outside the switch. Audit each site, above all checks before stores, null
+  pointers and unsupported paths. Never use the switch to hide missing gameplay
+  logic, unresolved semantics or a wrong storage model; such a check stays in both
+  builds. The port's strict and playable diagnostics stay unchanged, and an
+  unproven access stays documented until it is resolved independently. List each
+  site in docs/port_instrumentation.md, reverify all matches and run the port tests.
 - Protect all accepted raw and relocated matches after canonical source changes. Identify
   compiler and runtime library code instead of casually rewriting it.
 - Keep claims narrower than their evidence. Function equality does not prove

@@ -5,6 +5,7 @@ import unittest
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'recovery.json').is_file())
 HEADER = 'src/shared/vc5_compat.h'
+PORT_SWITCH = 'src/shared/port_diagnostics.h'  # docs/port_instrumentation.md, tests/test_port_instrumentation.py
 SOURCES = ('.c', '.cpp', '.h', '.inc')
 
 
@@ -38,7 +39,7 @@ class CompilerExceptionInventory(unittest.TestCase):
 
     def test_no_raw_vc5_version_checks(self):
         raw = [rel for rel, text in source_files()
-               if rel != HEADER and re.search(r'_MSC_VER\s*[!=]=\s*1100\b', text)]
+               if rel not in (HEADER, PORT_SWITCH) and re.search(r'_MSC_VER\s*[!=]=\s*1100\b', text)]
         self.assertEqual(raw, [], 'use HERC_VC5 from src/shared/vc5_compat.h instead')
 
 
