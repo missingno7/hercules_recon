@@ -34,7 +34,7 @@ extern void (*g_eng3_after_draw_4064c)(void);
 extern void eng3_16c40(void),eng3_071a0(void);
 extern int32_t g_eng3_unknown_3fb8c;
 extern uint16_t g_sprite_clut_cache[32][2];
-extern int32_t g_2cbe0[3];
+extern int32_t g_eng3_center_x_4061c,g_eng3_center_y_40620,g_eng3_focal_40624;
 extern unsigned char *g_2df44,*g_eng3_42550;
 extern uint16_t g_22108[32];
 typedef char scene_native_x86[sizeof(void *)==4 && sizeof(long)==4 ? 1 : -1];
@@ -72,7 +72,9 @@ static int __cdecl read_eng3(SceneEngineView *v)
         uint16_t key=g_sprite_clut_cache[i][1];v->palette_cache.keys[i]=key;
         if(key!=65535)v->palette_cache.assigned_mask|=1u<<i;
     }}
-    memcpy(&v->sprite_projection,g_2cbe0,sizeof(v->sprite_projection));
+    v->sprite_projection.center_x=g_eng3_center_x_4061c;
+    v->sprite_projection.center_y=g_eng3_center_y_40620;
+    v->sprite_projection.focal=g_eng3_focal_40624;
     /* 3FC7C/40634 remain unowned guarded diagnostic data in the selected
      * ENG3 projection. Do not touch those cells or invent their values. */
     v->effect_flags=0;

@@ -1,3 +1,10 @@
+/* <windows.h> and <stdio.h> are measured compiler context: VC5 orders the
+ * operands of `x_000 + movement_delta` by a declaration-count tie-break, and
+ * this pair reproduces it. Not a claim about the original include list. */
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+#include <stdio.h>
 #include <stdlib.h>
 #include "spatial_read_guard.h"
 /*
@@ -95,12 +102,12 @@ extern Eng1CallbackActor *__cdecl find_tag(eng1_u32);
 extern unsigned int __cdecl random_limit(int);
 extern void __cdecl eng1_native_code_target_002a290(Eng1CallbackActor *);
 extern eng1_u32 __cdecl eng1_native_code_target_002a9e0(Eng1CallbackActor *, eng1_u32);
-extern void __cdecl eng1_native_code_target_00283e0(Eng1CallbackActor *);
-extern eng1_u32 __cdecl eng1_native_code_target_0026de0(Eng1CallbackActor *);
-extern eng1_u32 __cdecl eng1_native_code_target_0019b40(eng1_u32);
+extern void __cdecl eng1_interpret_signed_pairs(Eng1CallbackActor *);
+extern eng1_u32 __cdecl eng1_26de0(Eng1CallbackActor *);
+extern eng1_u32 __cdecl eng1_19b40(eng1_u32);
 extern void __cdecl eng1_1ab50(void);
-extern void __cdecl eng1_native_code_target_0030290(eng1_u32, eng1_u32);
-extern int __cdecl eng1_native_code_target_0029c20(Eng1CallbackActor *);
+extern void __cdecl eng1_30290(eng1_u32, eng1_u32);
+extern int __cdecl eng1_29c20(Eng1CallbackActor *);
 extern eng1_u32 __cdecl dispatch_local_2a170(long, long, long, int);
 extern int __cdecl eng1_native_code_target_002a710(void *, Eng1CallbackActor *);
 extern int __cdecl eng1_native_code_target_002a880(Eng1CallbackActor *, Eng1Bounds3D *,
@@ -216,16 +223,16 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
         goto continue_update;
     }
 
-    eng1_native_code_target_00283e0(actor);
+    eng1_interpret_signed_pairs(actor);
     if (actor->state_02a > 8)
         return;
 
     apply_frame_motion_2d(actor);
     if (actor->byte_0ec == 0) {
-        action = eng1_native_code_target_0026de0(actor);
+        action = eng1_26de0(actor);
         if (action != 0) {
             if (action == 0x80) {
-                value = eng1_native_code_target_0019b40(
+                value = eng1_19b40(
                     ((eng1_u32)(eng1_u16)g_native_word_72168 ^ 0xffffffffUL) &
                     0x5f);
                 if (value != 0) {
@@ -238,7 +245,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
                     }
                 }
             } else if (actor->state_02a < 8) {
-                eng1_native_code_target_0030290(action, 0);
+                eng1_30290(action, 0);
                 actor->progress_0ee -= 100;
                 select_frame(actor, 0x0f);
             }
@@ -254,7 +261,7 @@ void __cdecl eng1_native_code_target_0010f0(Eng1CallbackActor *actor)
         return;
     }
 
-    if (!eng1_native_code_target_0029c20(actor)) {
+    if (!eng1_29c20(actor)) {
         actor->x_000 = actor->origin_x_09c;
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
@@ -289,8 +296,7 @@ continue_update:
         }
     }
 
-    collision = actor->byte_094 & 0x10;
-    actor->render_flags_054 = (actor->render_flags_054 & ~0x10UL) | collision;
+    actor->render_flags_054 = (actor->render_flags_054 & ~0x10UL) | (actor->byte_094 & 0x10);
 }
 
 /* RVA 0x13c0: related actor update, with its own transition/action constant. */
@@ -312,16 +318,16 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
         goto continue_update;
     }
 
-    eng1_native_code_target_00283e0(actor);
+    eng1_interpret_signed_pairs(actor);
     if (actor->state_02a > 8)
         return;
 
     apply_frame_motion_2d(actor);
     if (actor->byte_0ec == 0) {
-        action = eng1_native_code_target_0026de0(actor);
+        action = eng1_26de0(actor);
         if (action != 0) {
             if (action == 0x80) {
-                value = eng1_native_code_target_0019b40(
+                value = eng1_19b40(
                     ((eng1_u32)(eng1_u16)g_native_word_72168 ^ 0xffffffffUL) &
                     0x5f);
                 if (value != 0) {
@@ -334,7 +340,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
                     }
                 }
             } else if (actor->state_02a < 8) {
-                eng1_native_code_target_0030290(action, 0);
+                eng1_30290(action, 0);
                 actor->progress_0ee -= 100;
                 select_frame(actor, 0x0f);
             }
@@ -350,7 +356,7 @@ void __cdecl eng1_native_code_target_0013c0(Eng1CallbackActor *actor)
         return;
     }
 
-    if (!eng1_native_code_target_0029c20(actor)) {
+    if (!eng1_29c20(actor)) {
         actor->x_000 = actor->origin_x_09c;
         actor->y_004 = actor->origin_y_0a0;
         select_frame(actor, 1);
@@ -381,8 +387,7 @@ continue_update:
             eng1_native_code_target_00266a0(actor, 3, 0);
     }
 
-    collision = actor->byte_094 & 0x10;
-    actor->render_flags_054 = (actor->render_flags_054 & ~0x10UL) | collision;
+    actor->render_flags_054 = (actor->render_flags_054 & ~0x10UL) | (actor->byte_094 & 0x10);
 }
 
 /* RVA 0x1d80: test the actor against the selected frame area and set flags. */

@@ -12,6 +12,7 @@
 #include "title_screen.h"
 #include "title_slots.h"
 #include "title_gpu.h"
+#include "title_sprite_view.h"
 
 /* Object passed as the second argument of 0x3420/0x3740/0x39b0/0x3d10. */
 /* 40-byte primitive record taken from the pool at g_2df40. */
@@ -46,8 +47,12 @@ void title_039b0(unsigned char *stream, TitleObject *obj, unsigned char count, i
 int g_display_draw_flag;
 extern void (*g_220d0[8])();
 
-extern int g_2cbe0[3];  /* screen centre x, y, height */
-#define g_2cbe8 (g_2cbe0[2])
+#if defined(HERCULES_ENGINE3)
+extern int g_eng3_focal_40624;
+#define SPRITE_FOCAL g_eng3_focal_40624
+#else
+#define SPRITE_FOCAL g_sprite_view.focal_08
+#endif
 void title_04470(TitleObject *p, int count, int stride);
 int title_189e0(int a);
 int title_195f0(TitleObject *p);
@@ -347,7 +352,7 @@ void title_03050(int a1, TitleObject *p, int a3)
     d = p->unknown_010;
     if (d <= 0)
         return;
-    half = g_2cbe8 >> 1;
+    half = SPRITE_FOCAL >> 1;
     v1 = v2 = (long)p->unknown_03a * half / d;
     if (p->unknown_054 & 0x80)
         v2 = (long)p->unknown_03c * half / d;
@@ -1369,7 +1374,6 @@ void title_04870(void)
    descriptor word (in the descriptor array that follows the index, d = table + (count + 2) * 4)
    has bit 0x40 and a nonzero part count gets index flag 0x40 and the result of 0x3da0 over its
    part list, after the slot's 8-byte header entry (d + d[0].w * 4 + 4) is copied to *g_2bb50. */
-extern signed char g_sprite_frame_limit;
 int title_0c310(int a);
 void title_04f40(const unsigned char *a, const unsigned char *b);
 void title_04a10(const unsigned char *a, const unsigned char *b);
@@ -1397,7 +1401,7 @@ void title_048a0(const unsigned char *a, const unsigned char *b)
     title_0c310(0);
     title_04fe0();
     title_04a10(a, b);
-    if (g_sprite_frame_limit)
+    if (g_sprite_view.shape_count_22)
         g_26110[0].state_10 = 3;
     for (j = 1; j < 18; j++) {
         p = (unsigned short *)g_26110[j].table_0c;

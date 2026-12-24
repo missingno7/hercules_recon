@@ -42,6 +42,7 @@ int *g_2bb28;
 /* Password actor e8cd stores a full DWORD at 2bb38; input boot166e6 reads
  * its low byte. Keep four-byte storage despite the narrower consumer. */
 #include "../title_menu_result.h"
+#include "../title_sprite_view.h"
 TitleMenuResult g_menu_result;
 
 unsigned short g_sprite_next_high_normal;
@@ -82,14 +83,7 @@ unsigned char g_actor_slot_states[18];
  * 41 dwords is a provisional maximum prefix, not established full capacity. */
 long g_obj_deferred_updates[41];
 
-/* One three-int view; consumer scalar names must be rebound to [1]/[2]. */
-int g_2cbe0[3];
-/* These each have a separate four-byte load in 18bf0 and begin outside
- * both the center prefix and the existing g_sprite_sequences pointer. */
-unsigned int *g_2cbec;
-char *g_sprite_sequences;
-unsigned char *g_sprite_uv_coords;
-signed char g_sprite_frame_limit, g_special_frame_index;
+struct TitleSpriteView g_sprite_view;
 int g_previous_callback, g_2cc60, g_2cc64, g_2cc68;
 int g_fx_pan_delta, g_fx_left_gain, g_sound_pan_right, g_pan_depth, g_fx_depth_gain, g_effect_scaled_left, g_fx_right_level_squared;
 /* 0x5080 visits 24 records; 0x4fe0 initializes 256 twelve-byte cells. */

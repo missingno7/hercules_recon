@@ -30,8 +30,6 @@ extern unsigned char *g_header_pointer_70d38;
 extern signed char g_root_count_70ed1;
 #include "map_hud_storage.h"
 extern Eng3Map g_eng3_map_40650;
-extern unsigned char *g_e3g_table_40664;
-extern void *g_eng3_cells_40584;
 extern void dispatch_local_2c60(short *, int, int);
 extern unsigned char g_eng3_4254c;
 extern long g_effect_level_6ee64;
@@ -138,13 +136,19 @@ void eng3_08050(void)
 }
 
 
+/* Scroll offsets of the wrapped tiles, read as signed WORDs here (8190, 81a3).
+ * Declared next to its user: with the declaration in the block above, VC5
+ * forms the address as index+base instead of the original base+index. */
+typedef struct Eng3CellPair { short first, second; } Eng3CellPair;
+extern Eng3CellPair *g_eng3_cells_40584;
+
 void eng3_08120(int index, int delta_x, int delta_y)
 {
     unsigned char *entry;
-    unsigned short *stream;
+    unsigned short *stream; /* Six WORDs: source x, y, tile width, height, target x, y. */
     unsigned int sx;
     unsigned int sy;
-    unsigned short width; /* Stream WORD, promoted for the unsigned wrap below. */
+    unsigned int width;
     unsigned int height;
     unsigned int dx;
     unsigned int dy;
@@ -153,7 +157,8 @@ void eng3_08120(int index, int delta_x, int delta_y)
 
     if (index >= g_eng3_map_40650.count_18a)
         return;
-    entry = g_e3g_table_40664 + index * 4;
+    entry = (unsigned char *)g_eng3_map_40650.table_64;
+    entry += index * 4;
     stream = (unsigned short *)(entry + *(unsigned long *)entry + 6);
     sx = *stream++;
     sy = *stream++;
@@ -161,10 +166,12 @@ void eng3_08120(int index, int delta_x, int delta_y)
     height = *stream++;
     dx = *stream++;
     dy = *stream++;
-    x = (unsigned int)(((short (*)[2])g_eng3_cells_40584)[index][0] + delta_x) % width;
-    y = (unsigned int)(((short (*)[2])g_eng3_cells_40584)[index][1] + delta_y) % height;
-    ((short (*)[2])g_eng3_cells_40584)[index][0] = (short)x;
-    ((short (*)[2])g_eng3_cells_40584)[index][1] = (short)y;
+    delta_x += g_eng3_cells_40584[index].first;
+    delta_y += g_eng3_cells_40584[index].second;
+    x = (unsigned int)delta_x % width;
+    y = (unsigned int)delta_y % height;
+    g_eng3_cells_40584[index].first = (short)x;
+    g_eng3_cells_40584[index].second = (short)y;
     rectangle[0] = (short)(dx + x);
     rectangle[1] = (short)(dy + y);
     rectangle[2] = (short)(width - x);
@@ -175,17 +182,16 @@ void eng3_08120(int index, int delta_x, int delta_y)
     rectangle[2] = (short)(width - x);
     rectangle[3] = (short)y;
     dispatch_local_2c60(rectangle, sx, sy + height - y);
-    sx += width - x;
     rectangle[0] = (short)dx;
     rectangle[1] = (short)(dy + y);
     rectangle[2] = (short)x;
     rectangle[3] = (short)(height - y);
-    dispatch_local_2c60(rectangle, sx, sy);
+    dispatch_local_2c60(rectangle, sx + width - x, sy);
     rectangle[0] = (short)dx;
     rectangle[1] = (short)dy;
     rectangle[2] = (short)x;
     rectangle[3] = (short)y;
-    dispatch_local_2c60(rectangle, sx, sy + height - y);
+    dispatch_local_2c60(rectangle, sx + width - x, sy + height - y);
 }
 
 typedef struct E3gPolyFT3 {

@@ -3697,7 +3697,8 @@ typedef struct ForestRecord {
 extern SpatialType *g_actor_spatial_types;
 extern long g_eng3_40610;
 extern long g_eng3_40648;
-extern int g_2cbe0[3];
+extern long g_eng3_center_x_4061c;
+extern long g_eng3_focal_40624;
 extern unsigned char g_eng3_iterations_y_40636;
 extern unsigned char g_eng3_iterations_z_40637;
 extern short g_eng3_adjust_y_40642;
@@ -3925,18 +3926,18 @@ void eng3_1c720(void)
     g_eng3_layer_40638 = pos->layer;
     g_focus->profile = pos->layer;
     g_eng3_height_40640 = 0x140;
-    g_2cbe0[2] = 0x140;
+    g_eng3_focal_40624 = 0x140;
     g_eng3_adjust_y_40642 = -0x40;
-    g_2cbe0[0] = 0xa0;
-    g_2cbe0[1] = -0x100;
+    g_eng3_center_x_4061c = 0xa0;
+    g_eng3_center_y_40620 = -0x100;
     g_eng3_iterations_x_40635 = 2;
     g_eng3_iterations_y_40636 = 2;
     g_eng3_iterations_z_40637 = 1;
     g_eng3_view_angle_40614 = 0;
     if (g_engine_interface.context_004->level != 2)
-        g_2cbe0[1] = 0xe8;
+        g_eng3_center_y_40620 = 0xe8;
     if (g_engine_interface.context_004->level == 10) {
-        g_2cbe0[1] = 0xc4;
+        g_eng3_center_y_40620 = 0xc4;
         g_eng3_spread_4063b = 0xe;
         g_eng3_iterations_y_40636 = 1;
         g_eng3_water_level_410e0 = 0x258;

@@ -8,6 +8,7 @@ extern "C" {
 #include "title_screen.h"
 #include "title_files.h"
 #include "title_slots.h"
+#include "title_sprite_view.h"
 
 
 /* ---- shared record types ---- */
@@ -325,7 +326,6 @@ short g_242b8[24] = {
     0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7,
     8, 8, 9, 9, 10, 10, -1, 0,
 };
-extern signed char g_special_frame_index;
 extern char *g_title_frame_main_pool;
 extern char *g_2df4c;
 extern unsigned short g_object_normal_capacity;
@@ -1436,7 +1436,7 @@ int title_08ae0(TitleObj *p)
     if (flags & 0x100) {
         if (p->b1c != 0xff)
             p->w2a |= (unsigned short)(p->b1c << 8);
-        if ((short)index == (short)g_special_frame_index) {
+        if ((short)index == (short)g_sprite_view.layer_23) {
             *(unsigned short *)(frame + 0xe) = p->w2a;
             *(unsigned long *)(frame + 0) = p->x_00;
             *(unsigned long *)(frame + 4) = p->y_04;
@@ -1446,7 +1446,7 @@ int title_08ae0(TitleObj *p)
     if (*(unsigned char *)(frame + 0xc) & 0x80) {
         if (p->b1c != 0xff)
             p->w2a |= (unsigned short)(p->b1c << 8);
-        if ((short)p->w38 == (short)g_special_frame_index)
+        if ((short)p->w38 == (short)g_sprite_view.layer_23)
             *(unsigned short *)(frame + 0xe) = p->w2a;
     }
     clear_command_high_bit(p);
@@ -1620,7 +1620,7 @@ int title_08f50(TitleObj *p)
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {
-            if ((short)ax == (short)g_special_frame_index) {
+            if ((short)ax == (short)g_sprite_view.layer_23) {
                 *(unsigned long *)(edi + 0) = p->x_00;
                 *(unsigned long *)(edi + 4) = p->y_04;
                 *(unsigned long *)(edi + 8) = p->dw08;
@@ -1628,7 +1628,7 @@ int title_08f50(TitleObj *p)
             }
         }
         if (*(unsigned char *)&cx & 0x80) {
-            if ((short)p->w38 == (short)g_special_frame_index) {
+            if ((short)p->w38 == (short)g_sprite_view.layer_23) {
                 cx = p->w2a;
                 *(unsigned short *)(edi + 0xe) = cx;
             }
@@ -1810,7 +1810,7 @@ int title_09350(TitleObj *p)
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {
-            if ((short)ax == (short)g_special_frame_index) {
+            if ((short)ax == (short)g_sprite_view.layer_23) {
                 *(unsigned long *)(edi + 0) = p->x_00;
                 *(unsigned long *)(edi + 4) = p->y_04;
                 *(unsigned long *)(edi + 8) = p->dw08;
@@ -1818,7 +1818,7 @@ int title_09350(TitleObj *p)
             }
         }
         if (*(unsigned char *)&cx & 0x80) {
-            if ((short)p->w38 == (short)g_special_frame_index) {
+            if ((short)p->w38 == (short)g_sprite_view.layer_23) {
                 cx = p->w2a;
                 *(unsigned short *)(edi + 0xe) = cx;
             }

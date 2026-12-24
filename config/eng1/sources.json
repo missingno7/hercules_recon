@@ -1620,13 +1620,6 @@
       "evidence": "evidence/eng1_color_list_producer.json"
     },
     {
-      "source": "src/eng1/mode_handler_bindings.c",
-      "flags": [
-        "/O2"
-      ],
-      "evidence": "evidence/eng1_setup_source.json"
-    },
-    {
       "source": "src/eng1/player_modes_remaining.c",
       "flags": [
         "/O2"
@@ -5864,45 +5857,45 @@
     },
     {
       "rva": "0x31330",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_eng1_31330",
       "ledger_id": "eng1.shared_31330",
-      "evidence": "recovery.json eng1.shared_31330; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_31330; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x31a20",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_title_190d0",
       "ledger_id": "eng1.shared_31a20",
-      "evidence": "recovery.json eng1.shared_31a20; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_31a20; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x31a70",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_title_19120",
       "ledger_id": "eng1.shared_31a70",
-      "evidence": "recovery.json eng1.shared_31a70; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_31a70; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x31bc0",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_title_19270",
       "ledger_id": "eng1.shared_31bc0",
-      "evidence": "recovery.json eng1.shared_31bc0; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_31bc0; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x32050",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_title_19570",
       "ledger_id": "eng1.shared_32050",
-      "evidence": "recovery.json eng1.shared_32050; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_32050; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x31470",
-      "source": "src/title/u17cb0.cpp",
+      "source": "src/eng1/render_unit_30010.cpp",
       "symbol": "_eng1_31470",
       "ledger_id": "eng1.shared_31470",
-      "evidence": "recovery.json eng1.shared_31470; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance."
+      "evidence": "recovery.json eng1.shared_31470; the row and its provider are in the ENG1 address unit, whose names bind the ENG1 cells. This metadata selects a runtime provider and grants no matching acceptance."
     },
     {
       "rva": "0x31000",
@@ -6518,14 +6511,6 @@
         "reason": "Use the real shared pattern/palette/descriptor owner; evidence/F1_round10_hydra.json"
       }
     ],
-    "src/eng1/setup_source.c": [
-      {
-        "before": "extern void __cdecl eng1_native_code_target_00374c0(void);",
-        "after": "extern void __cdecl eng1_374c0(void);\n#define eng1_native_code_target_00374c0 eng1_374c0",
-        "count": 1,
-        "reason": "Runtime-only binding to the existing CODEGEN_SIMILAR provider for ENG1 RVA 0x374c0, matching the fa diagnostic candidate's linker alias. The recovery row eng1.374c0 remains CODEGEN_SIMILAR and no acceptance is claimed. See evidence/ov1_fa_native_candidate_checks.json."
-      }
-    ],
     "src/eng1/player_unit_36030.c": [
       {
         "before": "extern long g_eng1_setup_dword_717b4;",
@@ -7119,13 +7104,6 @@
       "confidence": "same_native_pointer_cell",
       "limits": "No separate pointer owner or pointee extent claim."
     },
-    "eng1_native_code_target_00283e0": {
-      "provider": "eng1_interpret_signed_pairs",
-      "original_rva": "0x283e0",
-      "evidence": "config/eng1/sources.json",
-      "confidence": "same_PC_entry",
-      "limits": "Reuses source without new exact or gameplay acceptance."
-    },
     "eng1_native_code_target_0028820": {
       "provider": "eng1_interpret_word_stream",
       "original_rva": "0x28820",
@@ -7348,13 +7326,6 @@
       "evidence": "evidence/eng1_query_20990.json",
       "confidence": "Observed native cdecl stack protocol",
       "limits": "Finite source/native proof; dynamic allocation capacities remain unverified."
-    },
-    "eng1_native_code_target_0027d40": {
-      "provider": "action_spawn_27d40",
-      "original_rva": "0x27d40",
-      "evidence": "evidence/eng1_action_spawn_27d40.json",
-      "confidence": "Observed twoDWORDcdecl inputs andpointerreturn",
-      "limits": "Finite fixture states, actualstartupA007 fitsmeasuredtableprefix; broaderdata/cleanupunverified."
     },
     "eng1_native_dep_0300c0": {
       "provider": "spawn_at_group_300c0",
@@ -8210,30 +8181,9 @@
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Compile-time spelling alias for address-labelled consumer imports; does not claim original source name."
     },
-    "eng1_native_code_target_0029c20": {
-      "provider": "eng1_29c20",
-      "original_rva": "0x29c20",
-      "evidence": "evidence/eng1_callback_provider_reuse_2026_10_25.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Provider row remains CODEGEN_SIMILAR; this is only an existing-entry name closure, not matching acceptance, source-spelling proof, or a semantic-completeness claim."
-    },
-    "eng1_native_code_target_0030290": {
-      "provider": "eng1_30290",
-      "original_rva": "0x30290",
-      "evidence": "evidence/eng1_callback_provider_reuse_2026_10_25.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Provider row remains CODEGEN_SIMILAR; pointer/integer source types are physical 32-bit slots here. This is only a name closure, not matching acceptance or a semantic-completeness claim."
-    },
     "eng1_native_code_target_002a7a0": {
       "provider": "bounds_overlap",
       "original_rva": "0x2a7a0",
-      "evidence": "evidence/eng1_spatial_query_recovery_2026_10_25.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Native cdecl entry and 32-bit argument/result view only; source name/TU are unproved."
-    },
-    "eng1_native_code_target_0026de0": {
-      "provider": "eng1_26de0",
-      "original_rva": "0x26de0",
       "evidence": "evidence/eng1_spatial_query_recovery_2026_10_25.json",
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Native cdecl entry and 32-bit argument/result view only; source name/TU are unproved."
@@ -8304,13 +8254,6 @@
     "g_6ee70": {
       "provider": "g_resource_start_tick",
       "original_rva": "0x6ee70",
-      "evidence": "evidence/F1_round2_initialization_boundaries_2026_12_01.json",
-      "confidence": "native_same_physical_storage_and_consumer_width",
-      "limits": "Data-boundary closure only; original source names and aggregate identities remain unproved."
-    },
-    "g_72168": {
-      "provider": "g_native_word_72168",
-      "original_rva": "0x72168",
       "evidence": "evidence/F1_round2_initialization_boundaries_2026_12_01.json",
       "confidence": "native_same_physical_storage_and_consumer_width",
       "limits": "Data-boundary closure only; original source names and aggregate identities remain unproved."
@@ -8405,13 +8348,6 @@
       "evidence": "evidence/d1_spelling_frame_callbacks_05_2026_12_01.json",
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Same original ENG1 function entry at RVA 0x3a420. This is name closure only; it does not claim original source spelling, source file/TU, semantic completeness, or any acceptance promotion."
-    },
-    "eng1_native_code_target_00374c0": {
-      "provider": "eng1_374c0",
-      "original_rva": "0x374c0",
-      "evidence": "evidence/ov1_fa_native_candidate_checks.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Same original ENG1 function entry at RVA 0x374c0. This is name closure only; it does not claim original source spelling, source file/TU, semantic completeness, or any acceptance promotion."
     },
     "g_panel_70820": {
       "provider": "g_cold_start_state_bytes_70820",
@@ -8594,13 +8530,6 @@
       "evidence": "evidence/fx2_eng1_spelling_alias_review_2026_12_03.json",
       "confidence": "verified_same_PC_entry_identity",
       "limits": "Native direct call at 0x43abf resolves to exact ENG1 RVA 0xef10; original source spelling and TU remain unproved."
-    },
-    "eng1_native_code_target_0019b40": {
-      "provider": "eng1_19b40",
-      "original_rva": "0x19b40",
-      "evidence": "evidence/fx2_eng1_spelling_alias_review_2026_12_03.json",
-      "confidence": "verified_same_PC_entry_identity",
-      "limits": "Native direct calls at 0x117b and 0x144b resolve to exact ENG1 RVA 0x19b40; original source spelling and TU remain unproved."
     },
     "eng1_target_027a0": {
       "provider": "eng1_027a0",
@@ -9373,42 +9302,6 @@
           "omit_function": "title_194e0"
         },
         {
-          "id": "eng1.shared_31330",
-          "provider": "eng1_31330",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "eng1_31330"
-        },
-        {
-          "id": "eng1.shared_31a20",
-          "provider": "title_190d0",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "title_190d0"
-        },
-        {
-          "id": "eng1.shared_31a70",
-          "provider": "title_19120",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "title_19120"
-        },
-        {
-          "id": "eng1.shared_31bc0",
-          "provider": "title_19270",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "title_19270"
-        },
-        {
-          "id": "eng1.shared_32050",
-          "provider": "title_19570",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "title_19570"
-        },
-        {
-          "id": "eng1.shared_31470",
-          "provider": "eng1_31470",
-          "omit_source": "src/eng1/render_unit_30010.cpp",
-          "omit_function": "eng1_31470"
-        },
-        {
           "id": "eng1.shared_31000",
           "provider": "eng1_31000",
           "omit_source": "src/eng1/render_unit_30010.cpp",
@@ -9439,34 +9332,6 @@
         "title_0c850": {
           "provider": "title_0c850",
           "rva": "0x2c7b0"
-        },
-        "title_18a90": {
-          "provider": "eng1_313e0",
-          "rva": "0x313e0"
-        },
-        "title_18b20": {
-          "provider": "eng1_31470",
-          "rva": "0x31470"
-        },
-        "title_19680": {
-          "provider": "eng1_32130",
-          "rva": "0x32130"
-        },
-        "title_18f80": {
-          "provider": "title_18f80",
-          "rva": "0x318d0"
-        },
-        "make_colour": {
-          "provider": "eng1_311a0",
-          "rva": "0x311a0"
-        },
-        "title_18bf0": {
-          "provider": "eng1_31540",
-          "rva": "0x31540"
-        },
-        "title_196f0": {
-          "provider": "eng1_32810",
-          "rva": "0x32810"
         },
         "title_18680": {
           "provider": "resource_metadata_pointer",

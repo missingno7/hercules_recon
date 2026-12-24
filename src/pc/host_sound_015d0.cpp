@@ -15,12 +15,13 @@ extern void __cdecl host_music_initialize_10e0(void);
 extern int __cdecl host_music_load_1110(unsigned char, unsigned char);
 extern int __cdecl host_sfx_load_1330(unsigned char, unsigned char);
 
-/* Empty PSX sound-library stubs; LINK folded the identical bodies into the
- * single RET at 0xbe30.  Per-call prototypes are observed argument shapes. */
+/* One empty function at 0xbe30 (interface_callbacks.c) receives every one of these
+ * calls. The casts are the observed argument shapes, as in host_music.c. Whether the
+ * original had several empty sound-library functions that LINK folded is unknown. */
 extern void __cdecl empty_host_callback(void);
-extern void __cdecl host_sound_stub_2(short, short);
-extern void __cdecl host_sound_stub_3(short, short, short);
-extern void __cdecl host_sound_stub_attr(void *, short, short);
+typedef void (__cdecl *EmptyTwoShorts)(short, short);
+typedef void (__cdecl *EmptyThreeShorts)(short, short, short);
+typedef void (__cdecl *EmptyAttributes)(void *, short, short);
 
 /* Sound-library replacements in 0xbfe0..0xc2d0 (unrecorded). */
 extern void __cdecl host_0bfe0(short);
@@ -94,11 +95,11 @@ int __cdecl host_016b0(unsigned char *list)
     host_music_apply_1000();
     if (*list == 0xfe) {
         list++;
-        host_sound_stub_2(*list, *list);
+        ((EmptyTwoShorts)empty_host_callback)(*list, *list);
         list++;
         host_01f40();
     } else {
-        host_sound_stub_2(0, 0);
+        ((EmptyTwoShorts)empty_host_callback)(0, 0);
     }
     host_diagnostic("\n LoadLevelSonix setting Music %d Sfx %d", SONIX_DWORD(0x1b04), SONIX_DWORD(0x1b08));
     host_music_load_1110(*list, 1);
@@ -131,7 +132,7 @@ void __cdecl host_017d0(unsigned char slot, unsigned char song)
         host_015d0();
         SONIX_SHORT(0x1af0 + slot * 2) = host_0c250(SONIX_POINTER(0x24c + (song * 5 + slot) * 4), vab);
         host_diagnostic("\n StartMusic 0x%x 0x%x 0x%x", SONIX_DWORD(0x1b04), SONIX_DWORD(0x1b0c), SONIX_DWORD(0x1b14));
-        host_sound_stub_3(SONIX_SHORT(0x1af0 + slot * 2), SONIX_SHORT(0x1b14), SONIX_SHORT(0x1b14));
+        ((EmptyThreeShorts)empty_host_callback)(SONIX_SHORT(0x1af0 + slot * 2), SONIX_SHORT(0x1b14), SONIX_SHORT(0x1b14));
         host_0c280(SONIX_SHORT(0x1af0 + slot * 2), 1, 0);
         SONIX_DWORD(0x1afc) = SONIX_SHORT(0x1af0 + slot * 2);
         host_diagnostic("StartMusic %d %d\n", slot, song);
@@ -153,7 +154,7 @@ void __cdecl host_018f0(unsigned char slot, unsigned char song)
     host_015d0();
     SONIX_SHORT(0x1af0 + slot * 2) = host_0c250(SONIX_POINTER(0x24c + (song * 5 + slot) * 4), vab);
     host_diagnostic("\n StartMusic 0x%x 0x%x 0x%x", SONIX_DWORD(0x1b04), SONIX_DWORD(0x1b0c), SONIX_DWORD(0x1b14));
-    host_sound_stub_3(SONIX_SHORT(0x1af0 + slot * 2), SONIX_SHORT(0x1b14), SONIX_SHORT(0x1b14));
+    ((EmptyThreeShorts)empty_host_callback)(SONIX_SHORT(0x1af0 + slot * 2), SONIX_SHORT(0x1b14), SONIX_SHORT(0x1b14));
     host_0c280(SONIX_SHORT(0x1af0 + slot * 2), 1, 0);
     SONIX_DWORD(0x1afc) = SONIX_SHORT(0x1af0 + slot * 2);
     host_diagnostic("StartMusic %d %d\n", slot, song);
@@ -169,10 +170,10 @@ void __cdecl host_01a00(int mode)
     }
     host_0c100();
     host_0c220(0x1000);
-    host_sound_stub_attr(SONIX_CONTEXT + 0x1a0, 1, 1);
+    ((EmptyAttributes)empty_host_callback)(SONIX_CONTEXT + 0x1a0, 1, 1);
     host_zero_callback(1);
     return_false(4);
-    host_sound_stub_2(0, 0);
+    ((EmptyTwoShorts)empty_host_callback)(0, 0);
     empty_host_callback();
     SONIX_DWORD(0x1b20) = host_0c2d0(mode);
     if (mode == 0)

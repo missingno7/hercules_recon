@@ -169,6 +169,7 @@ void dispatch_local_32bd0(void)
     int q, r, k;
     int start;
     unsigned char c;
+    int x;
 
     if (g_engine_interface.context_004->mode_006 == 3) {
         n = (g_context_sequence_index + 30) / 60;
@@ -254,18 +255,17 @@ void dispatch_local_32bd0(void)
     dispatch_local_33620(i * 24 + 0x52, 0x1d, 0, 0x28, r, 6, 1);
     k = height / 24 - q;
     if (k == 0) {
-        height -= level;
-        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, height, 6, 1);
+        dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, height - level, 6, 1);
     } else {
         dispatch_local_33620(level + 0x52, 0x1d, r, 0x30, 0x18 - r, 6, 1);
-    }
-    start = (q + 1) * 24;
-    for (i = 0; i < k - 1; i++) {
-        dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, 0x18, 6, 1);
-    }
-    w = height - start - i * 24;
-    if (w > 0) {
-        dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, w, 6, 1);
+        start = (q + 1) * 24;
+        for (i = 0; i < k - 1; i++) {
+            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, 0x18, 6, 1);
+        }
+        w = height - start - i * 24;
+        if (w > 0) {
+            dispatch_local_33620(start + i * 24 + 0x52, 0x1d, 0, 0x30, w, 6, 1);
+        }
     }
     if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 != 0) {
         if ((*(PanelState *)(void *)g_cold_start_state_bytes_70820).mode_14 == 2) {
@@ -297,15 +297,20 @@ void dispatch_local_32bd0(void)
             dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, 0x18, 6, 1);
         }
         dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x28, r, 6, 1);
-        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, r, 0x30, 0x18 - r, 6, 1);
-        start = (q + 1) * 24;
-        k = (0x40 - t - (0x18 - r)) / 24;
+        w = 0x18 - r;
+        n = 0x40 - t;
+        dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, r, 0x30, w, 6, 1);
+        t = (q + 1) * 24;
+        n -= w;
+        k = n / 24;
+        x = t;
         for (i = 0; i < k; i++) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + start + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, 0x18, 6, 1);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + x, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, 0x18, 6, 1);
+            x += 24;
         }
-        w = 0x40 - start - i * 24;
+        w = 0x40 - t - i * 24;
         if (w > 0) {
-            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + start + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, w, 6, 1);
+            dispatch_local_33420((*(PanelState *)(void *)g_cold_start_state_bytes_70820).x_18 + t + i * 24, (*(PanelState *)(void *)g_cold_start_state_bytes_70820).y_1a + 6, 0, 0x30, w, 6, 1);
         }
     }
     dispatch_local_1f40();

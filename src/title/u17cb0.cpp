@@ -148,8 +148,6 @@ TitleRecord g_26110[18] = {
 int title_04d80(int index, int key);
 extern TitlePair8 g_2b720[];
 extern TitlePair8 *g_render_pair_cursor;
-extern signed char g_sprite_frame_limit;
-extern char *g_sprite_sequences;
 int title_18a90(TitleObj *o);
 void title_18b20(TitleObj *o);
 void title_19680(TitleRec *rec);
@@ -161,13 +159,9 @@ void title_0c7e0(void *p);
 unsigned long make_colour(void *p);
 int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c);
 int title_19570(TitleShape *obj, int k);
-extern int g_2cbe0[3];  /* screen centre x, y, height */
-#define g_2cbe8 (g_2cbe0[2])
-#define g_2cbe4 (g_2cbe0[1])
-extern int g_2b1e8[];
-extern int g_2aea8[];
-extern int g_2ad00[];
-extern int g_2adc8[];
+/* Included here, not at the top: the place of these declarations is measured compiler steering
+   (0x195f0 needs them after the record types). */
+#include "title_sprite_view.h"
 extern int g_2b1d0;
 extern TitleSlot *g_2b240[];
 void title_09350(void *p);
@@ -340,8 +334,6 @@ typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 extern TitleCell g_render_cells[];
 extern signed char g_264f8[];
 extern int g_display_draw_flag;
-extern unsigned int *g_2cbec;
-extern unsigned char *g_sprite_uv_coords;
 extern int g_2acf4;
 extern int *g_2bb28;
 void title_0c7d0(void *p);
@@ -614,7 +606,7 @@ int title_184c0(TitleObj *o, TitleFrameBox *box, int pass)
     w = box->ext_02;
     bottom = (signed char)w;
     top = (signed char)(w >> 8);
-    scale = (o->w_03a * (g_2cbe8 >> 1)) / o->w_10;
+    scale = (o->w_03a * (g_sprite_view.focal_08 >> 1)) / o->w_10;
     sx = scale;
     if (pass == 1) {
         sx = scale * 2;
@@ -868,12 +860,12 @@ int title_18a90(TitleObj *o)
     if ((unsigned int)(o->w_10 - 1) > 0x47e) {
         return 0;
     }
-    if ((unsigned int)o->w_034 > (unsigned int)g_sprite_frame_limit) {
+    if ((unsigned int)o->w_034 > (unsigned int)g_sprite_view.shape_count_22) {
         return 0;
     }
     o->b_022 = 0;
     idx = o->w_034;
-    q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
+    q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + idx * 4));
     q += idx * 4;
     if (o->w_0c > 0x140 || o->w_0e > 0xf0) {
         if (title_19570((TitleShape *)o, q[3]) != 0) {
@@ -901,7 +893,7 @@ void title_18b20(TitleObj *o)
         return;
     }
     idx = o->w_034;
-    q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
+    q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + idx * 4));
     q += idx * 4 + 2;
     q += *q * 8 + 8;
     n = *(short *)q;
@@ -914,7 +906,7 @@ void title_18b20(TitleObj *o)
     while (count--) {
         p = (TitleObj *)*list++;
         idx = p->w_034;
-        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
+        q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + idx * 4));
         q += idx * 4;
         title_196f0(p, p->rot_070.pad);
         title_18bf0(p, q, c);
@@ -964,7 +956,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else if (lvl > 0x1d) {
         lvl = 0x1d;
     }
-    rec = (size_t)(g_2cbec + *(short *)q);
+    rec = (size_t)(g_sprite_view.table_0c + *(short *)q);
     q += 2;
     k = *q;
     q += 2;
@@ -976,7 +968,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else {
         title_0c7e0(o->trans_078);
     }
-    uvt = g_sprite_uv_coords;
+    uvt = g_sprite_view.uvs_14;
     o->flags_01f |= 2;
     h = o->byte_023;
     dbl = o->flags_054 & 0x40;
@@ -1189,7 +1181,7 @@ void title_19120(TitleObj *o, int *vals, int count)
     if (g_2bb28 != 0) {
         src = g_2bb28;
     } else {
-        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + o->w_036 * 4));
+        q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
         src = (int *)(q + *q * 8 + 0xa);
     }
@@ -1231,7 +1223,7 @@ void title_19270(TitleObj *o, int *vals, int count)
     if (g_2bb28 != 0) {
         src = g_2bb28;
     } else {
-        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + o->w_036 * 4));
+        q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
         src = (int *)(q + *q * 8 + 0xa);
     }
@@ -1324,7 +1316,7 @@ int title_194e0(char *obj, int *vec, int k)
 
 int title_19570(TitleShape *obj, int k)
 {
-    int h = g_2cbe8 >> 1;
+    int h = g_sprite_view.focal_08 >> 1;
     int q1 = (obj->unknown_03a * h) / obj->unknown_010;
     int q = q1;
     int m1, m, b;
@@ -1340,8 +1332,6 @@ int title_19570(TitleShape *obj, int k)
     b = obj->unknown_00e + m;
     return (unsigned int)(m * 2 + 0xf0) < (unsigned int)b;
 }
-
-/* Screen-centre members are provided by g_2cbe0[3]. */
 
 typedef struct TitleBox {
     int unknown_000;
@@ -1361,9 +1351,9 @@ int title_195f0(TitleObj *o)
 
     title_0c810(&box->unknown_00c);
     title_0c850(&box->unknown_010);
-    box->unknown_00c = (short)(((box->unknown_000 >> 16) * d >> 10) + g_2cbe0[0]);
-    box->unknown_00e = (short)(((box->unknown_004 >> 16) * d >> 10) + g_2cbe4);
-    box->unknown_010 = (short)((box->unknown_008 >> 16) + (g_2cbe8 >> 1));
+    box->unknown_00c = (short)(((box->unknown_000 >> 16) * d >> 10) + g_sprite_view.center_x_00);
+    box->unknown_00e = (short)(((box->unknown_004 >> 16) * d >> 10) + g_sprite_view.center_y_04);
+    box->unknown_010 = (short)((box->unknown_008 >> 16) + (g_sprite_view.focal_08 >> 1));
     return r;
 }
 

@@ -1,6 +1,7 @@
 /* TITLE region from 0x1d380 (0x1d380, 0x1d4e0, 0x1d590, 0x1d770, 0x1d790): display and pool setup. */
 #include "title_engine.h"
 #include "title_gpu.h"
+#include "title_sprite_view.h"
 
 typedef struct TitleObject TitleObject;
 
@@ -22,7 +23,6 @@ extern unsigned char g_title_palette_dirty;
 int g_2b370 = 0;
 /* Loading-screen data file; the first initialized data of this unit (.data 0x2674c, literal after it). */
 char *g_2674c = "M:\\LANGUAGE\\SRCLANG\\LOADING.DAT";
-extern int g_2cbe0[3];
 extern char g_29128[];
 
 void title_09350(void *block);
@@ -117,9 +117,9 @@ void title_1d590(void)
     g_engine_interface.context_004->unknown_064 = 0;
     g_engine_interface.context_004->unknown_062 = 0;
     g_engine_interface.context_004->tick_038 = 0;
-    g_2cbe0[0] = 0xa0;
-    g_2cbe0[1] = 0x78;
-    g_2cbe0[2] = 0x100;
+    g_sprite_view.center_x_00 = 0xa0;
+    g_sprite_view.center_y_04 = 0x78;
+    g_sprite_view.focal_08 = 0x100;
     g_title_draw_buffer = g_draw_buffers;
     g_normal_pool_start = g_title_frame_main_pool;
     title_048a0(0, 0);
@@ -144,8 +144,8 @@ void title_1d590(void)
     g_draw_buffers[1].draw.isbg = 0;
     g_title_palette_dirty = 1;
     title_04870();
-    title_0cb10(g_2cbe0[0], g_2cbe0[1]);
-    title_0cb30(g_2cbe0[2]);
+    title_0cb10(g_sprite_view.center_x_00, g_sprite_view.center_y_04);
+    title_0cb30(g_sprite_view.focal_08);
     title_0c5b0(g_title_draw_buffer);
     title_0c5b0(g_title_draw_buffer);
     title_041d0();

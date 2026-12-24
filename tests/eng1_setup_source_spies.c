@@ -118,7 +118,7 @@ void __cdecl eng1_native_code_target_002a290(void *actor)
         "typed unresolved native target 0x2a290");
 }
 
-void *__cdecl eng1_native_code_target_0027d40(void *actor,
+void *__cdecl action_spawn_27d40(void *actor,
                                                unsigned long action)
 {
     ++action_lookup_calls;
@@ -133,24 +133,24 @@ void *__cdecl eng1_native_code_target_0027d40(void *actor,
 
 /* Test-only missing code endpoints; production uses centralized fatal entries. */
 #define SETUP_MISSING_SPY(name, rva) void __cdecl name(void) { eng1_incomplete_behavior(rva, "unrecovered fixture endpoint"); }
-SETUP_MISSING_SPY(eng1_native_code_target_0016840, 0x0016840UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0016b40, 0x0016b40UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0016da0, 0x0016da0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0016f40, 0x0016f40UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00171b0, 0x00171b0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017400, 0x0017400UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00177a0, 0x00177a0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00178f0, 0x00178f0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017a90, 0x0017a90UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017c30, 0x0017c30UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017c70, 0x0017c70UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017cd0, 0x0017cd0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0017eb0, 0x0017eb0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0018240, 0x0018240UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00182c0, 0x00182c0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0018550, 0x0018550UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0018770, 0x0018770UL)
-SETUP_MISSING_SPY(eng1_native_code_target_0018830, 0x0018830UL)
+SETUP_MISSING_SPY(eng1_16840, 0x0016840UL)
+SETUP_MISSING_SPY(eng1_16b40, 0x0016b40UL)
+SETUP_MISSING_SPY(eng1_16da0, 0x0016da0UL)
+SETUP_MISSING_SPY(eng1_16f40, 0x0016f40UL)
+SETUP_MISSING_SPY(eng1_171b0, 0x00171b0UL)
+SETUP_MISSING_SPY(eng1_17400, 0x0017400UL)
+SETUP_MISSING_SPY(eng1_177a0, 0x00177a0UL)
+SETUP_MISSING_SPY(eng1_178f0, 0x00178f0UL)
+SETUP_MISSING_SPY(eng1_17a90, 0x0017a90UL)
+SETUP_MISSING_SPY(eng1_17c30, 0x0017c30UL)
+SETUP_MISSING_SPY(eng1_17c70, 0x0017c70UL)
+SETUP_MISSING_SPY(eng1_17cd0, 0x0017cd0UL)
+SETUP_MISSING_SPY(eng1_17eb0, 0x0017eb0UL)
+SETUP_MISSING_SPY(eng1_18240, 0x0018240UL)
+SETUP_MISSING_SPY(eng1_182c0, 0x00182c0UL)
+SETUP_MISSING_SPY(eng1_18550, 0x0018550UL)
+SETUP_MISSING_SPY(eng1_18770, 0x0018770UL)
+SETUP_MISSING_SPY(eng1_18830, 0x0018830UL)
 SETUP_MISSING_SPY(eng1_native_code_target_0018a10, 0x0018a10UL)
 SETUP_MISSING_SPY(eng1_native_code_target_0018ba0, 0x0018ba0UL)
 SETUP_MISSING_SPY(eng1_native_code_target_0018c30, 0x0018c30UL)
@@ -162,8 +162,8 @@ SETUP_MISSING_SPY(eng1_native_code_target_0019290, 0x0019290UL)
 SETUP_MISSING_SPY(eng1_native_code_target_00193f0, 0x00193f0UL)
 SETUP_MISSING_SPY(eng1_native_code_target_0019480, 0x0019480UL)
 SETUP_MISSING_SPY(eng1_native_code_target_0019c20, 0x0019c20UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00379e0, 0x00379e0UL)
-SETUP_MISSING_SPY(eng1_native_code_target_00374c0, 0x374c0UL)
+SETUP_MISSING_SPY(eng1_379e0, 0x00379e0UL)
+SETUP_MISSING_SPY(eng1_374c0, 0x374c0UL)
 #undef SETUP_MISSING_SPY
 
 void __cdecl initialize_middle_actor(void *actor)

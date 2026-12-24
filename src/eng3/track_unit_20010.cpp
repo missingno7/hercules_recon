@@ -315,7 +315,7 @@ extern long g_eng3_offset_y_405fc;
 extern long g_eng3_offset_z_40600;
 extern long g_eng3_prior_x_40604;
 extern long g_eng3_prior_y_40608;
-extern int g_2cbe0[3];
+extern long g_eng3_center_x_4061c;
 extern long g_eng3_center_y_40620;
 extern long g_eng3_focal_40624;
 extern signed char g_eng3_iterations_x_40635;
@@ -1422,7 +1422,7 @@ void eng3_22070(void)
     g_eng3_view_405a0.unknown_14 = 0;
     g_eng3_view_405a0.unknown_1c = grid_y;
     g_eng3_view_405a0.column = ((g_eng3_camera_z_405e8 + 0x40) >> 7) + 6;
-    eng3_slot_2b8(g_2cbe0[0], g_eng3_center_y_40620 - 0x8a);
+    eng3_slot_2b8(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
     dispatch_engine_2c9f0(g_eng3_focal_40624);
 }
 
@@ -1455,7 +1455,7 @@ void eng3_222c0(void)
     }
     for (count = g_eng3_iterations_x_40635; count > 0; count--) {
         if (g_eng3_camera_flags_4063a & 2) {
-            distance = ((short)(g_eng3_actor_431d4->x >> 16) - g_eng3_camera_x_405e0 + g_2cbe0[0]) * 2 - 0x140;
+            distance = ((short)(g_eng3_actor_431d4->x >> 16) - g_eng3_camera_x_405e0 + g_eng3_center_x_4061c) * 2 - 0x140;
             if (g_eng3_camera_flags_4063a & 1)
                 distance = distance << 19 >> 19;
             distance -= half_width(g_eng3_height_40640);

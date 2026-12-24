@@ -40,11 +40,11 @@ extern unsigned long __cdecl eng1_native_code_target_0015d00(void);
 extern void __cdecl eng1_18f60(void);
 extern void __cdecl eng1_19160(void);
 extern void __cdecl eng1_native_code_target_002a290(void *actor);
-extern void *__cdecl eng1_native_code_target_0027d40(
+extern void *__cdecl action_spawn_27d40(
     void *actor, unsigned long action);
 
 /* Separate native dependency: no substitute implementation in this unit. */
-extern void __cdecl eng1_native_code_target_00374c0(void);
+extern void __cdecl eng1_374c0(void);
 
 /* Physical no-argument handler installed at table cell 10.  DWORD decrement
  * wraps as native x86 arithmetic; the default setup writes actor+0x108=2, so
@@ -140,8 +140,6 @@ void __cdecl dispatch_local_15090(void)
     eng1_setup_u8 *actor_at_entry;
     eng1_setup_u8 *actor;
     Eng1SetupDescriptorFields24 *descriptor;
-    int level;
-    int subindex;
     unsigned long slot;
     signed char category;
 
@@ -181,7 +179,7 @@ void __cdecl dispatch_local_15090(void)
     eng1_sim_state_6feb4 = 0;
     g_eng1_setup_byte_7215c = 0;
     if (setup_context()->level == 9) {
-        eng1_native_code_target_00374c0();
+        eng1_374c0();
         return;
     }
 
@@ -223,11 +221,10 @@ void __cdecl dispatch_local_15090(void)
     initialize_normal_actor(actor);
     dispatch_local_15670();
 
-    level = setup_context()->level;
-    subindex = setup_context()->sublevel;
-    HERC_PORT_ONLY(eng1_15090_descriptor(level, subindex);)
-    descriptor = &((Eng1SetupDescriptorFields24 *)
-        eng1_descriptor_rows_5a690[level].pointer_00c)[subindex];
+    HERC_PORT_ONLY(eng1_15090_descriptor(setup_context()->level, setup_context()->sublevel);)
+    descriptor = (Eng1SetupDescriptorFields24 *)
+        eng1_descriptor_rows_5a690[setup_context()->level].pointer_00c;
+    descriptor += setup_context()->sublevel;
 
     ((PlayerActor *)actor_at_entry)->x = (unsigned long)(descriptor->word_000 - 0x20) << 16;
     ((PlayerActor *)actor_at_entry)->y = (unsigned long)(descriptor->word_002 + 0x40) << 16;
@@ -252,14 +249,12 @@ void __cdecl dispatch_local_15090(void)
     if (setup_context()->level == 3)
         g_eng1_setup_word_718e0 = 0x2e1;
 
-    actor = (eng1_setup_u8 *)g_collision_context;
-    *(eng1_setup_u16 *)(void *)(actor + 0x2e) = 1;
+    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)g_collision_context + 0x2e) = 1;
     ((PlayerActor *)g_normal_actor_pool)->category = 1;
     dispatch_local_16790();
 
-    actor = (eng1_setup_u8 *)g_normal_actor_pool;
     eng1_sim_state_72108 = 10;
-    *(unsigned long *)(void *)(actor + 0x108) = 2;
+    *(unsigned long *)(void *)((eng1_setup_u8 *)g_normal_actor_pool + 0x108) = 2;
     category = setup_context()->level;
     ((eng1_setup_u8 *)g_collision_context)[0x1c] =
         g_eng1_setup_categories_55278[HERC_PORT_INDEX(eng1_15090_category, category)][0];
@@ -267,11 +262,9 @@ void __cdecl dispatch_local_15090(void)
     slot = (unsigned long)(eng1_sim_state_72108 & 0x7fffU);
     g_eng1_setup_handlers_72040[slot]();
 
-    actor = (eng1_setup_u8 *)g_collision_context;
-    g_eng1_setup_dword_72180 = *(unsigned long *)(void *)(actor + 0xac);
-    *(unsigned long *)(void *)(actor + 0x54) |= 0x00000600UL;
-    actor = (eng1_setup_u8 *)g_collision_context;
-    *(eng1_setup_u16 *)(void *)(actor + 0x4a) = 0xe0;
+    g_eng1_setup_dword_72180 = *(unsigned long *)(void *)((eng1_setup_u8 *)g_collision_context + 0xac);
+    *(unsigned long *)(void *)((eng1_setup_u8 *)g_collision_context + 0x54) |= 0x00000600UL;
+    *(eng1_setup_u16 *)(void *)((eng1_setup_u8 *)g_collision_context + 0x4a) = 0xe0;
     g_eng1_setup_word_7183c = 0;
     g_eng1_setup_word_71a12 = 0;
     g_eng1_setup_word_71a14 = 0;
@@ -279,14 +272,13 @@ void __cdecl dispatch_local_15090(void)
     g_eng1_setup_word_7216a = 1;
     (void)attach_actor(g_collision_context, 0x2024);
 
-    actor = (eng1_setup_u8 *)eng1_native_code_target_0027d40(
+    actor = (eng1_setup_u8 *)action_spawn_27d40(
         g_collision_context, 0xa007UL);
     if (actor != 0) {
         *(unsigned long *)(void *)(actor + 0x54) |= 0x04000605UL;
         *(eng1_setup_u16 *)(void *)(actor + 0x4a) = 0x80;
         *(eng1_setup_u16 *)(void *)(actor + 0x34) = 1;
-        actor = (eng1_setup_u8 *)g_collision_context;
-        *(unsigned long *)(void *)(actor + 0x54) &= 0xff7fffffUL;
+        *(unsigned long *)(void *)((eng1_setup_u8 *)g_collision_context + 0x54) &= 0xff7fffffUL;
     }
 }
 

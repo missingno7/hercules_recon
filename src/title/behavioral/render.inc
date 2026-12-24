@@ -59,8 +59,6 @@ typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 extern TitleCell g_render_cells[];
 extern signed char g_264f8[];
 extern int g_display_draw_flag;
-extern unsigned int *g_2cbec;
-extern unsigned char *g_sprite_uv_coords;
 extern int g_2acf4;
 
 void title_0c770(void *a, void *b, void *c);
@@ -323,7 +321,7 @@ int title_184c0(TitleShape *o, TitleFrameBox *f, int mode)
     e = f->ext_02;
     b = (signed char)e;
     t = (signed char)(e >> 8);
-    scale = (o->unknown_03a * (g_2cbe0[2] >> 1)) / o->unknown_010;
+    scale = (o->unknown_03a * (g_sprite_view.focal_08 >> 1)) / o->unknown_010;
     if (mode == 1) {
         y += (o->unknown_028 * scale) >> 8;
     }
@@ -461,7 +459,7 @@ void title_18b20(TitleObj *o)
     title_0c7e0(o->trans_078);
     if (o->w_034 != 0) {
         idx = o->w_034;
-        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
+        q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + idx * 4));
         q += idx * 4 + 2;
         q += *q * 8 + 8;
         ((TitleHandler)g_260f0[o->byte_023])(o, q + 2, *(short *)q);
@@ -474,7 +472,7 @@ void title_18b20(TitleObj *o)
             do {
                 e = (TitleObj *)*list++;
                 idx = e->w_034 * 4;
-                q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx)) + idx;
+                q = (unsigned char *)(g_sprite_view.shape_table_10 + *(int *)(g_sprite_view.shape_table_10 + idx)) + idx;
                 title_196f0(e, e->rot_070.pad);
                 title_18bf0(e, q, c);
             } while (--k);
@@ -523,7 +521,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else if (lvl > 0x1d) {
         lvl = 0x1d;
     }
-    rec = (TitlePair8 *)(g_2cbec + *(short *)q);
+    rec = (TitlePair8 *)(g_sprite_view.table_0c + *(short *)q);
     q += 2;
     k = *q;
     q += 2;
@@ -535,7 +533,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else {
         title_0c7e0(o->trans_078);
     }
-    uvt = g_sprite_uv_coords;
+    uvt = g_sprite_view.uvs_14;
     o->flags_01f |= 2;
     h = o->byte_023;
     dbl = o->flags_054 & 0x40;

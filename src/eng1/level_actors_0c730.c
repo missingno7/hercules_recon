@@ -1,3 +1,11 @@
+/* <windows.h> and <ddraw.h> are measured compiler context: VC5 orders the
+ * base and index of the first loop in eng1_0e8d0 by a declaration-count
+ * tie-break, and this pair reproduces it. Not a claim about the original
+ * include list. */
+#if defined(_WIN32)
+#include <windows.h>
+#include <ddraw.h>
+#endif
 /* solZ2: canonical owner names replace loader-zero aliases; storage unchanged. */
 /* ENG1.DLL 0xc730..0xe170: level actor handlers continuing calibration/eng1/level_actors_083e0.cpp
    (music trigger, rubble and debris, placement/scroll helpers, two walker enemies).  Lane x13

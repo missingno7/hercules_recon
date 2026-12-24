@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "functions": {
+    "title.1d790": {
+      "symbols": {
+        "_g_draw_buffers": {
+          "kind": "bss",
+          "rva": 183304,
+          "size": 4,
+          "owner": {
+            "source": "src/title/title_buffer_cells.c",
+            "symbol": "_g_draw_buffers",
+            "flags": [
+              "/O2"
+            ]
+          },
+          "identity": {
+            "rva": 7668,
+            "size": 5,
+            "operand": 1,
+            "sha256": "6e8812ea0963f5861019779d24783005a98d9f2cefdc0b91485fdedd59c105e6"
+          },
+          "evidence": [
+            "evidence/solOZ_title_1d790_bindings_2026_11_01.json#native_owner_review._g_2cc08"
+          ],
+          "references": [
+            {
+              "offset": 2,
+              "type": 6,
+              "addend": 0
+            },
+            {
+              "offset": 15,
+              "type": 6,
+              "addend": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "function_identities": {},
+  "evidence_files": {
+    "assets/pc/HERCULES/TITLE.DLL": "b17a37fb1bd5002c54cedb6dba1509bc1ca2d8483fa9724d8e4ade04fe79188b",
+    "src/title/r1c430.c": "98ce85e7a4be444bdcd98f499c0ee4448e9f0ffe0334c7972c417aeb3834b670",
+    "src/title/title_buffer_cells.c": "b866a053353abb6cc0be369c6d2b3c8d9c200c9e03112394bf1b60135b80ca0d",
+    "src/title/title_gpu.h": "b60c30477e54c49bb6f0c48ec8bad9e21cc218fbff0f4368f05948bd931699a4",
+    "evidence/solOZ_title_1d790_bindings_2026_11_01.json": "abb245bb83ed025aeb37fd96b247f201e6002526b700ca59d7be81fde8fd658f",
+    "evidence/y_b7_label_review_2026_12_24.json": "76b8316140d23ac0e5ee0f9ebd997b94f0dc9ad87ce4169b36c88bd2740a3d06",
+    "src/title/title_proc.h": "e47311fdfe6e88084912c8515ce6331498b63b76c8ecdb085bd4a97a391cb3fc",
+    "evidence/rename_abb245bb83ed_76b8316140d2.json": "afb8ff8966d96e62d9f3f8f06b13dbd526dbde2eda20ff8b95411b54fb6ebdda",
+    "evidence/y_b9_label_review_2026_12_24.json": "4588b464dbf037f032c99dc33c97e3dafc46197d246984ffeddf390bee26d846",
+    "src/title/title_sprite_view.h": "3371854dd7460462afc85f94bce5b0a708180ebbb2bb5f2e89d19a3ad6f6f5cf"
+  },
+  "native_owner_review": {
+    "_g_2cc08": {
+      "anchor": {
+        "identity": {
+          "rva": 7668,
+          "size": 5,
+          "operand": 1,
+          "sha256": "6e8812ea0963f5861019779d24783005a98d9f2cefdc0b91485fdedd59c105e6"
+        },
+        "addend": 0,
+        "width": 4,
+        "asm": "mov eax, dword ptr [0x1002cc08]",
+        "bytes": "a108cc0210",
+        "hosts": [
+          {
+            "id": "title.01de0",
+            "status": "CODEGEN_SIMILAR",
+            "source": "src/title/u01de0.c"
+          }
+        ],
+        "highlow": 3,
+        "legacy": {
+          "section": ".data",
+          "zero_start": 168448,
+          "zero_end": 192760,
+          "identity_rva": 7668
+        },
+        "cmp-test-absolute-v1": "Unsupported loader-zero identity instruction",
+        "file_anchor_candidate": true
+      },
+      "minimum_extent": 4,
+      "scope": "Only compiled owner extent and native zero storage address identity. No native capacity/end or original type claim."
+    }
+  },
+  "native_payload_review": {},
+  "native_indirect_review": [],
+  "unresolved_symbols": [],
+  "access_errors": [],
+  "scope": "Original-backed per-row diagnostic binding; candidates must be integrated and anchors scheduled independently. Complete same-unit initialized data identity comes from a unique full payload, not a caller displacement or zero-byte similarity. No acceptance claim.",
+  "binding_rename_review": "evidence/y_b9_label_review_2026_12_24.json"
+}

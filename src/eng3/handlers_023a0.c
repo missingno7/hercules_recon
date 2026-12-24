@@ -197,7 +197,6 @@ extern long g_eng3_431dc;
 extern short g_eng3_table_34ff8[][2];
 extern int g_eng3_unknown_40580;
 extern long g_camera_y_70ca4, g_eng3_camera_z_405e8;
-extern int g_2cbe0[3];
 extern long g_eng3_center_y_40620;
 /* Measured compiler steering: this declaration order keeps the two
  * scroll shifts in 071a0 in native order. */
