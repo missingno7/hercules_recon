@@ -191,6 +191,38 @@ class SharedSourceProfileTests(unittest.TestCase):
                          {k: v for k, v in before['eng1.a'].items() if k not in ('link_symbols', 'proof')})
         self.assert_verify_agrees()
 
+    def test_cells_that_became_members_of_one_object_are_followed(self):
+        maps = {'_a': {'_g_10': '0x10', '_g_14': '0x14', '_h': '0x20'}}
+        def compare(obj, symbol, target, rva, size):
+            return dict(masked_equal=True, symbols=dict(maps.get(symbol, {})))
+        similar.masked_compare.side_effect = compare
+        before = self.stage(self.e1_plan())
+        pinned = self.state_path.read_bytes()
+        plan = lambda members, **more: self.plan('ENG3.DLL', ['_c'], E1_FLAGS, 0x2000, symbol_members=members, **more)
+        good = {'_g_10': ['_o', 0], '_g_14': ['_o', 4]}
+        maps['_a'] = {'_o': '0x10', '_h': '0x20'}
+        for members, message in (({}, 'another module'), ({'_g_10': ['_o', 0]}, 'another module'),
+                                 ({'_g_10': ['_o', 0], '_g_14': ['_o', 8]}, 'another module'),   # wrong place in the object
+                                 ({'_g_10': ['_o', 0], '_g_14': ['_o', 0]}, 'distinct offset'),
+                                 ({'_g_10': ['_o', 0], '_g_14': ['_o', -4]}, 'distinct offset'),
+                                 ({'_g_10': '_o'}, 'distinct offset'), ({**good, '_h': ['_o', 16]}, 'another module'),
+                                 ({**good, '_x': ['_o', 12]}, 'no row of another module')):
+            with self.subTest(members=members), self.assertRaisesRegex(ValueError, message):
+                self.stage(plan(members))
+            self.assertEqual(self.state_path.read_bytes(), pinned)
+        with self.assertRaisesRegex(ValueError, 'distinct offset'):   # one name cannot be both renamed and a member
+            self.stage(plan(good, symbol_renames={'_h': '_o'}))
+        for moved in ({'_o': '0x14', '_h': '0x20'}, {'_o': '0x10', '_h': '0x24'}, {'_o': '0x10'}):
+            maps['_a'] = moved
+            with self.subTest(moved=moved), self.assertRaisesRegex(ValueError, 'another module'):
+                self.stage(plan(good))
+        maps['_a'] = {'_o': '0x10', '_h': '0x20'}
+        rows = self.stage(plan(good))
+        self.assertEqual(rows['eng1.a']['link_symbols'], maps['_a'])
+        self.assertEqual({k: v for k, v in rows['eng1.a'].items() if k not in ('link_symbols', 'proof')},
+                         {k: v for k, v in before['eng1.a'].items() if k not in ('link_symbols', 'proof')})
+        self.assert_verify_agrees()
+
     def test_duplicate_ids_are_refused(self):
         self.stage(self.e3_plan())
         before = self.state_path.read_bytes()

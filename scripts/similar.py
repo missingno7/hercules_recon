@@ -249,7 +249,7 @@ def stage(plan_path):
         results = check_rows(group, source, co_defined)
         # Rows of other modules keep their proofs: masked identity and symbol map must be unchanged,
         # and only the group-level pins (co-defined set, source hash) follow the compilation.
-        _repin_group(other_module, co_defined, results, content, plan.get('symbol_renames', {}))
+        _repin_group(other_module, co_defined, results, content, plan.get('symbol_renames', {}), plan.get('symbol_members', {}))
         # Rows leaving a profile (explicit moves, restaged ids of other flags) change what that profile
         # leaves co-defined; the rows left behind are rechecked and repinned the same way.
         old_groups = _remaining_groups(state, explicit + reflagged)
@@ -313,7 +313,7 @@ def _require_unique_ids(rows):
         raise ValueError('Staging would duplicate row ids: ' + ', '.join(sorted(duplicated)))
 
 
-def _repin_group(rows, co_defined, results, content, renames=None):
+def _repin_group(rows, co_defined, results, content, renames=None, members=None):
     """Follow the shared (source, flags) compilation for masked rows another module owns.
 
     verify compiles one group per (source, flags) and reads its pins from one row, so these rows must see the
@@ -323,21 +323,42 @@ def _repin_group(rows, co_defined, results, content, renames=None):
     renames ({old symbol: new symbol}, plan "symbol_renames") declares names the shared source itself changed, such as
     a private static that became an external. A row may then differ from its record by exactly those names: the masked
     identity and every address stay the same, no two symbols merge, and each declared rename must occur in some row.
+
+    members ({old symbol: [object, offset]}, plan "symbol_members") declares separate cells the source now defines as
+    members of one object. The object's address must then be exactly the old cell's address less the offset, for
+    every member a row names, and the offsets of one object are distinct.
     """
     renames = {} if renames is None else renames
+    members = {} if members is None else members
     if (not isinstance(renames, dict) or any(not isinstance(n, str) or not n for p in renames.items() for n in p) or
             any(old == new for old, new in renames.items()) or len(set(renames.values())) != len(renames)):
         raise ValueError('symbol_renames must map distinct old symbols to distinct new ones')
+    if (not isinstance(members, dict) or any(not isinstance(old, str) or not old or not isinstance(v, list) or len(v) != 2 or
+                                             not isinstance(v[0], str) or not v[0] or type(v[1]) is not int or v[1] < 0
+                                             for old, v in members.items()) or
+            len({tuple(v) for v in members.values()}) != len(members) or
+            members.keys() & renames.keys() or {v[0] for v in members.values()} & set(renames.values())):
+        raise ValueError('symbol_members must map distinct old symbols to [object, distinct offset]')
     used = set()
     for r in rows:
         res, old = results[r['id']], r['link_symbols']
-        expected = {renames.get(name, name): address for name, address in old.items()}
-        if (res['masked_sha256'] != r['proof']['masked_sha256'] or len(expected) != len(old) or
-                res['symbols'] != expected):
+        expected, merged = {}, {}
+        for name, address in old.items():
+            if name in members:
+                new, offset = members[name]
+                merged.setdefault(new, set()).add(int(address, 16) - offset)
+            else:
+                expected[renames.get(name, name)] = address
+        plain = len(old) - len(members.keys() & old.keys())
+        found = {name: int(address, 16) for name, address in res['symbols'].items() if name in merged}
+        if (res['masked_sha256'] != r['proof']['masked_sha256'] or len(expected) != plain or expected.keys() & merged.keys() or
+                {name: address for name, address in res['symbols'].items() if name not in merged} != expected or
+                {name: {address} for name, address in found.items()} != merged):
             raise ValueError('A row of another module in this source group changed: ' + r['id'])
-        used |= renames.keys() & old.keys()
-    if used != set(renames):
-        raise ValueError('symbol_renames names a symbol no row of another module uses: ' + ', '.join(sorted(set(renames) - used)))
+        used |= (renames.keys() | members.keys()) & old.keys()
+    if used != renames.keys() | members.keys():
+        raise ValueError('symbol_renames names a symbol no row of another module uses: ' +
+                         ', '.join(sorted((renames.keys() | members.keys()) - used)))
     for r in rows:
         r['link_symbols'] = dict(results[r['id']]['symbols'])
         r['proof']['source_sha256'] = digest(content)
