@@ -12,12 +12,15 @@ from cv4_sizes import data_sizes
 from pe import PE
 
 PROFILE = 'complete-initialized-owner-v1'
+POINTER_PAYLOAD = 'literal-child-pointer-payload-v1'
 MIN_SIZE, MAX_SIZE = 8, 65536
 KEYS = {'kind', 'data_profile', 'owner', 'rva', 'size', 'sha256', 'evidence', 'references'}
 
 
 def validate_record(record, name):
-    if (set(record) != KEYS or record['kind'] != 'data' or record['data_profile'] != PROFILE or
+    pointer = 'pointer_payload' in record
+    if (set(record) != (KEYS | {'pointer_payload'} if pointer else KEYS) or
+            record['kind'] != 'data' or record['data_profile'] != PROFILE or
             type(record['rva']) is not int or record['rva'] < 0 or
             type(record['size']) is not int or not MIN_SIZE <= record['size'] <= MAX_SIZE or
             not isinstance(record['sha256'], str) or not re.fullmatch('[0-9a-f]{64}', record['sha256'])):
@@ -33,6 +36,8 @@ def validate_record(record, name):
             any(type(v) is not int for v in u.values()) or u['offset'] < 0 or u['type'] != 6 or
             not 0 <= u['addend'] < record['size'] for u in uses):
         raise ValueError('Complete initialized owner requires bounded DIR32 uses')
+    if pointer:
+        pointer_claims(record, name)
     return owner
 
 
@@ -51,7 +56,7 @@ def unique_symbol(coff, name):
     return hits[0]
 
 
-def owner_bytes(coff, debug, name, extent):
+def owner_extent(coff, debug, name, extent):
     symbol = unique_symbol(coff, name)
     number, start = symbol['section'], symbol['value']
     if not 1 <= number <= len(coff.sections):
@@ -69,15 +74,25 @@ def owner_bytes(coff, debug, name, extent):
         if (start <= other['value'] < end or
                 other['value'] < start < other['value'] + (sizes.get(other['name']) or 0)):
             raise ValueError('Initialized owner overlaps another COFF symbol')
-    if any(rel['offset'] < end and start < rel['offset'] + 4 for rel in section['relocations']):
+    return section, start
+
+
+def owner_bytes(coff, debug, name, extent):
+    section, start = owner_extent(coff, debug, name, extent)
+    if payload_relocations(section, start, extent):
         raise ValueError('Initialized owner contains a relocation')
-    payload = section['data'][start:end]
+    payload = section['data'][start:start + extent]
     if len(set(payload)) < 3:
         raise ValueError('Initialized owner has insufficient literal variation')
     return payload
 
 
-def native_placement(pe, payload):
+def payload_relocations(section, start, extent):
+    return [rel for rel in section['relocations']
+            if rel['offset'] < start + extent and start < rel['offset'] + 4]
+
+
+def native_placement(pe, payload, pointer_offsets=(), fixups=None):
     """Search before consuming the claimed address, including ineligible duplicate locations."""
     from file_data_owner import verify_native_storage, _fixups
 
@@ -104,7 +119,10 @@ def native_placement(pe, payload):
     if sum(s['virtual_address'] < end and base < s['virtual_address'] + max(s['virtual_size'], s['raw_size'])
            for s in pe.sections) != 1:
         raise ValueError('Initialized owner overlaps PE sections')
-    if any(base - 3 <= at < end for at, _ in _fixups(pe)):
+    if fixups is None:
+        fixups = _fixups(pe)
+    actual_fixups = sorted((at - base, kind) for at, kind in fixups if base - 3 <= at < end)
+    if actual_fixups != [(at, 3) for at in sorted(pointer_offsets)]:
         raise ValueError('Initialized owner overlaps a native base relocation')
     if any(slot.address - pe.image_base < end and base < slot.address - pe.image_base + 4
            for item in getattr(pe.pe, 'DIRECTORY_ENTRY_IMPORT', []) for slot in item.imports):
@@ -112,15 +130,98 @@ def native_placement(pe, payload):
     return base
 
 
+def pointer_claims(record, name):
+    survey = record['pointer_payload']
+    if (not isinstance(survey, dict) or set(survey) != {'profile', 'children'} or
+            survey['profile'] != POINTER_PAYLOAD or not isinstance(survey['children'], dict) or
+            not survey['children'] or name in survey['children']):
+        raise ValueError('Invalid initialized pointer payload proof')
+    for child in survey['children'].values():
+        if (not isinstance(child, dict) or set(child) != {'rva', 'size', 'sha256'} or
+                type(child['rva']) is not int or child['rva'] < 0 or
+                type(child['size']) is not int or not MIN_SIZE <= child['size'] <= MAX_SIZE or
+                not isinstance(child['sha256'], str) or not re.fullmatch('[0-9a-f]{64}', child['sha256'])):
+            raise ValueError('Invalid initialized pointer payload child')
+    return survey['children']
+
+
+def pointer_fixups(pe):
+    """Read the exact loader inventory. The PE adapter may discard duplicate entries."""
+    directory = pe.pe.OPTIONAL_HEADER.DATA_DIRECTORY[5]
+    data = pe.read_rva(directory.VirtualAddress, directory.Size)
+    offset, fixups = 0, []
+    while offset < len(data):
+        if offset + 8 > len(data):
+            raise ValueError('Truncated initialized pointer payload relocation block')
+        page, size = struct.unpack_from('<II', data, offset)
+        if page & 0xfff or size < 8 or size % 4 or offset + size > len(data):
+            raise ValueError('Invalid initialized pointer payload relocation block')
+        for (entry,) in struct.iter_unpack('<H', data[offset + 8:offset + size]):
+            kind = entry >> 12
+            if kind == 3:
+                fixups.append((page + (entry & 0xfff), kind))
+            elif kind:
+                raise ValueError('Unsupported initialized pointer payload relocation type')
+        offset += size
+    return fixups
+
+
+def resolve_pointer_payload(pe, ordinary, debug, name, extent):
+    """Reify complete pointer bytes from independently placed, literal same-TU children."""
+    section, start = owner_extent(ordinary, debug, name, extent)
+    sizes = data_sizes(debug, ordinary)
+    payload = bytearray(section['data'][start:start + extent])
+    children, fields = {}, set()
+    fixups = pointer_fixups(pe)
+    rels = payload_relocations(section, start, extent)
+    if len(rels) < 2:
+        raise ValueError('Initialized pointer payload requires at least two pointer fields')
+    for rel in rels:
+        off, child = rel['offset'] - start, rel['symbol']
+        cell = set(range(off, off + 4))
+        if (rel['type'] != 6 or off < 0 or off + 4 > extent or fields & cell or child == name):
+            raise ValueError('Invalid, overlapping or recursive initialized pointer field')
+        addend = struct.unpack_from('<i', payload, off)[0]
+        if child not in children:
+            size = sizes.get(child)
+            if size is None or not MIN_SIZE <= size <= MAX_SIZE:
+                raise ValueError('Pointer child lacks a bounded CodeView literal extent')
+            literal = owner_bytes(ordinary, debug, child, size)
+            children[child] = dict(rva=native_placement(pe, literal, fixups=fixups), size=size,
+                                   sha256=hashlib.sha256(literal).hexdigest())
+        bound = children[child]
+        if not 0 <= addend < bound['size'] or pe.image_base + bound['rva'] + addend >= 2**32:
+            raise ValueError('Initialized pointer child addend exceeds its supported extent')
+        struct.pack_into('<I', payload, off, pe.image_base + bound['rva'] + addend)
+        fields.update(cell)
+    rva = native_placement(pe, payload, [rel['offset'] - start for rel in rels], fixups)
+    prior = [(rva, extent)]
+    for bound in children.values():
+        at, size = bound['rva'], bound['size']
+        if any(other < at + size and at < other + length for other, length in prior):
+            raise ValueError('Initialized pointer payload overlaps a literal owner')
+        prior.append((at, size))
+    return bytes(payload), rva, children
+
+
 def verify_identity(pe, ordinary, debug, name, record):
     validate_record(record, name)
-    payload = owner_bytes(ordinary, debug, name, record['size'])
+    if 'pointer_payload' in record:
+        payload, base, children = resolve_pointer_payload(pe, ordinary, debug, name, record['size'])
+        if children != pointer_claims(record, name):
+            raise ValueError('Independent initializer child inventory differs from the pointer proof')
+    else:
+        payload = owner_bytes(ordinary, debug, name, record['size'])
     if hashlib.sha256(payload).hexdigest() != record['sha256']:
         raise ValueError('Initialized owner payload pin is stale')
-    base = native_placement(pe, payload)
+    if 'pointer_payload' not in record:
+        base = native_placement(pe, payload)
     if base != record['rva']:
         raise ValueError('Independent initializer placement differs from the binding')
-    return dict(profile=PROFILE, symbol=name, rva=base, bytes=len(payload), sha256=record['sha256'])
+    receipt = dict(profile=PROFILE, symbol=name, rva=base, bytes=len(payload), sha256=record['sha256'])
+    if 'pointer_payload' in record:
+        receipt['pointer_payload'] = record['pointer_payload']
+    return receipt
 
 
 def verify_use_fields(section, pe, rva, size, name, record):
@@ -140,7 +241,7 @@ def verify_use_fields(section, pe, rva, size, name, record):
             if op.type == capstone.x86.X86_OP_IMM and ins.imm_size == 4:
                 fields[ins.address - rva + ins.imm_offset] = (ins, op)
     from file_data_owner import _fixups
-    fixups = _fixups(pe)
+    fixups = pointer_fixups(pe) if 'pointer_payload' in record else _fixups(pe)
     for use in record['references']:
         off, addend = use['offset'], use['addend']
         actual = [rel for rel in section['relocations'] if rel['offset'] == off]
@@ -165,10 +266,13 @@ def verify_use_fields(section, pe, rva, size, name, record):
 def verify_disjoint(records):
     """Track physical claims for all supplied rows of one module."""
     storage = {(name, rec['rva'], rec['size']) for name, rec in records if rec.get('kind') in ('data', 'bss', 'import')}
+    claims = [(name, rec['rva'], rec['size']) for name, rec in records if rec.get('data_profile') == PROFILE]
     for name, rec in records:
-        if rec.get('data_profile') != PROFILE:
-            continue
-        start, extent = rec['rva'], rec['size']
+        if rec.get('data_profile') == PROFILE and 'pointer_payload' in rec:
+            claims.extend((child, bound['rva'], bound['size'])
+                          for child, bound in pointer_claims(rec, name).items())
+    storage.update(claims)
+    for name, start, extent in claims:
         if any((other, at, span) != (name, start, extent) and
                (other == name or at < start + extent and start < at + span)
                for other, at, span in storage):
@@ -178,6 +282,7 @@ def verify_disjoint(records):
 def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners, storage_aliases, debug_owners):
     """Opt-in extension; preserve the pinned strict comparator's exact comparison."""
     from fixed_disp32 import relocated_compare as compare
+    from match import reference_digest
     if bindings.get('tables'):
         raise ValueError('Complete initialized owners with inline tables need separate verification')
     caller, pe = COFF(obj), PE(target)
@@ -196,8 +301,10 @@ def relocated_compare(obj, symbol, target, rva, size, bindings, storage_owners, 
         check = verify_identity(pe, COFF(storage_owners[name]), COFF(debug_owners[name]), name, record)
         verify_use_fields(section, pe, rva, size, name, record)
         checks.append(check)
-        stripped[name] = {k: v for k, v in record.items() if k not in ('data_profile', 'owner')}
+        stripped[name] = {k: v for k, v in record.items() if k not in ('data_profile', 'owner', 'pointer_payload')}
     result = compare(obj, symbol, target, rva, size, dict(bindings, symbols=stripped),
                      storage_owners=storage_owners, storage_aliases=storage_aliases)
+    # Publication pins the reviewed document, including the owner proof checked above.
+    result['bindings_sha256'] = reference_digest(bindings)
     result.setdefault('data_checks', []).extend(checks)
     return result

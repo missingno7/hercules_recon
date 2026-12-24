@@ -4,6 +4,7 @@ import base64
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from env import ROOT
@@ -131,6 +132,39 @@ def context_additions(item, revised=None):
     return dict(declared)
 
 
+def context_removals(item):
+    """Reviewed, explicitly declared includes one changed source no longer reaches: {absolute path: pinned sha256}.
+
+    The mirror of context_additions, with the same admissible files. A removal must take exactly a pin the
+    accepted row holds (without_context); the after gate then recomputes the real closure, so a header that is
+    still included, or one that vanished undeclared, fails, and every accepted contribution, relocation and
+    reference is verified again in the new context.
+    """
+    from match import DEFAULT_TOOLCHAIN
+    declared = item.get('context_removals', {})
+    if not isinstance(declared, dict):
+        raise ValueError('context_removals must map paths to sha256')
+    toolchain, canonical = DEFAULT_TOOLCHAIN.resolve(), (ROOT / 'src').resolve()
+    for name, expected in declared.items():
+        path = Path(name)
+        inside = path.is_relative_to(toolchain) or (path.is_relative_to(canonical) and path.suffix == '.h')
+        if not path.is_absolute() or path.resolve() != path or not inside or not path.is_file():
+            raise ValueError('Context removals must be existing toolchain files or canonical src/ headers: ' + name)
+        if not isinstance(expected, str) or not re.fullmatch('[0-9a-f]{64}', expected):
+            raise ValueError('Invalid context removal hash: ' + name)
+    if set(declared) & set(item.get('context_additions', {})):
+        raise ValueError('A context file is either added or removed')
+    return dict(declared)
+
+
+def without_context(context, removed, row_id):
+    """One accepted row's pinned context without the declared removals; each must be pinned at the declared hash."""
+    for name, expected in removed.items():
+        if context.get(name) != expected:
+            raise ValueError('Declared context removal is not pinned by the accepted row: %s %s' % (row_id, name))
+    return {name: value for name, value in context.items() if name not in removed}
+
+
 def declared_additions(item):
     """Reviewed new function definitions of one changed source.
 
@@ -231,7 +265,7 @@ def owner_context(inputs):
     return context, sorted(wrappers)
 
 
-def check_owner_contexts(old_results, new_results, renames, candidates, documents):
+def check_owner_contexts(old_results, new_results, renames, candidates, documents, removals=None):
     """Every compiled owner of a reviewed owner revision keeps its identity; its context changes exactly as reviewed.
 
     For each accepted row with owner objects (and always for the listed owner users): the fresh owner context
@@ -271,6 +305,9 @@ def check_owner_contexts(old_results, new_results, renames, candidates, document
                     if added in expected and expected[added] != digest:
                         raise ValueError('Preservation failed: conflicting owner context addition: ' + header)
                     expected[added] = digest
+                for header, digest in (removals or {}).get(revised[path], {}).items():
+                    if expected.pop(Path(header).resolve(), None) != digest:
+                        raise ValueError('Preservation failed: owner context never held a declared removal: ' + header)
             if new_context != expected:
                 extra = sorted(str(p) for p in set(new_context) - set(expected))
                 missing = sorted(str(p) for p in set(expected) - set(new_context))
@@ -520,7 +557,7 @@ def apply(plan_path, before_path, original_root, directory):
         changed = set(plan['sources'])
         added_functions = {name: declared_additions(item) for name, item in plan['sources'].items()}
         check_refresh_additions(plan, inventory_refresh)
-        source_before, candidates, additions = {}, {}, {}
+        source_before, candidates, additions, removals = {}, {}, {}, {}
         for name, item in plan['sources'].items():
             path = canonical_change(name)
             source_before[name] = path.read_bytes()
@@ -534,6 +571,7 @@ def apply(plan_path, before_path, original_root, directory):
         revised = {path: sha(data) for path, data in candidates.items()}
         for name, item in plan['sources'].items():
             additions[name] = context_additions(item, revised)
+            removals[name] = context_removals(item)
         from linked_repin import prepare as prepare_linked_repin
         linked_gate = prepare_linked_repin(state, plan, directory, original_root)
         docs = documents()
@@ -607,6 +645,10 @@ def apply(plan_path, before_path, original_root, directory):
             if row['source'] in changed:
                 proof['source_sha256'] = sha(candidates[ROOT/row['source']])
             if isinstance(proof.get('context_sha256'), dict):
+                for name in changed & set(proof['context_sha256']):
+                    if removals.get(name):
+                        proof['context_sha256'] = without_context(
+                            proof['context_sha256'], addition_keys({name: removals[name]})[name], row['id'])
                 for name in changed & set(proof['context_sha256']):
                     proof['context_sha256'][name] = sha(candidates[ROOT/name])
                 # A reviewed context change only ADDS declared toolchain headers; the after
@@ -743,7 +785,7 @@ def apply(plan_path, before_path, original_root, directory):
                 preserved.append(dict(id=old['id'], **new_part))
             owner_contexts = check_owner_contexts(
                 old_results, by_id, renames, candidates,
-                lambda path: renames.binding_document(path) or load_json((ROOT / path).read_bytes()))
+                lambda path: renames.binding_document(path) or load_json((ROOT / path).read_bytes()), removals)
             assert_verified_inputs(rows, results, original_root)
             linked_gate.assert_after(candidates)
             for path, data in candidates.items():

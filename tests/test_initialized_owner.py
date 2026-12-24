@@ -60,6 +60,12 @@ class InitializedOwnerTests(unittest.TestCase):
         self.assertEqual(result['data_checks'][0]['rva'], DATA_RVA)
         self.assertEqual(result['data_checks'][0]['bytes'], 8)
 
+    def test_publication_digest_covers_full_reviewed_binding(self):
+        from match import reference_digest
+
+        binding = dict(symbols={'_table': self.binding})
+        self.assertEqual(self.compare()['bindings_sha256'], reference_digest(binding))
+
     def test_swapped_symbol_is_refused_even_when_payload_pin_is_updated(self):
         swapped = deepcopy(self.binding)
         swapped['owner']['symbol'] = '_second'

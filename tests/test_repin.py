@@ -263,6 +263,24 @@ class ContextAdditionTests(unittest.TestCase):
             with self.subTest(declared=declared[:4]), self.assertRaisesRegex(ValueError, 'hash mismatch'):
                 repin.context_additions(dict(context_additions={str(header): declared}), revised)
 
+    def test_removals_name_admissible_files_and_exactly_a_pin_the_row_holds(self):
+        good = repin.sha(self.header.read_bytes())
+        declared = {str(self.header): good}
+        self.assertEqual(repin.context_removals(dict(context_removals=declared)), declared)
+        self.assertEqual(repin.context_removals({}), {})
+        for item in (dict(context_removals={str(self.outside): good}), dict(context_removals={str(self.header): 'x'}),
+                     dict(context_removals={'include/windows.h': good}), dict(context_removals=['no']),
+                     dict(context_removals={str(self.toolchain / 'include' / 'missing.h'): good}),
+                     dict(context_removals=declared, context_additions=declared)):
+            with self.subTest(item=item), self.assertRaises(ValueError):
+                repin.context_removals(item)
+        pinned = {'src/a.c': 'a' * 64, 'src/a.h': 'b' * 64}
+        self.assertEqual(repin.without_context(pinned, {'src/a.h': 'b' * 64}, 'm.r'), {'src/a.c': 'a' * 64})
+        self.assertEqual(pinned, {'src/a.c': 'a' * 64, 'src/a.h': 'b' * 64})
+        for removed in ({'src/a.h': 'c' * 64}, {'src/b.h': 'b' * 64}):
+            with self.assertRaisesRegex(ValueError, 'not pinned by the accepted row'):
+                repin.without_context(pinned, removed, 'm.r')
+
     def test_outside_toolchain_wrong_hash_missing_or_malformed_refuses(self):
         good = repin.sha(self.header.read_bytes())
         for declared in ({str(self.outside): repin.sha(self.outside.read_bytes())},

@@ -1761,6 +1761,23 @@ class ContextAdditionApplyTests(unittest.TestCase):
         self.refused('Independent reference evidence changed|independently pinned', self.fx.plan(self.fx.review()),
                      after_gate=late_edit)
 
+    def dropping(self, removals, after=b'#include "view.h"\nENG1Pipe g_pipe;\n'):
+        """A plan whose owner unit swaps mid.h for view.h, declaring these removals."""
+        plan = self.fx.plan(self.fx.review(after=after), after=after)
+        plan['sources']['src/pipe.c']['context_removals'] = {
+            str((self.root / name).resolve()): digest for name, digest in removals.items()}
+        return plan
+
+    def test_a_declared_removal_leaves_the_owner_context_and_nothing_else_may(self):
+        gone = {'src/mid.h': sha(ContextFixture.MID)}
+        self.refused('owner context changed beyond the reviewed revision', self.dropping({}))
+        self.refused('never held a declared removal', self.dropping({'src/mid.h': '0' * 64}))
+        self.refused('owner context changed beyond the reviewed revision',
+                     self.dropping(gone, ContextFixture.PIPE_AFTER))       # declared, but still included
+        self.refused('either added or removed', self.dropping({'src/view.h': sha(ContextFixture.VIEW)}))
+        receipt = self.run_apply(self.dropping(gone))
+        self.assertEqual(len(receipt['preserved']), 4)
+
     def test_a_changed_owner_identity_is_refused(self):
         self.fx.owner_objects[sha(ContextFixture.PIPE_AFTER)] = write_common(self.root / 'objects/wide.obj', '_pipe', 0x80)
         self.refused('owner identity m.p1', self.fx.plan(self.fx.review()))
