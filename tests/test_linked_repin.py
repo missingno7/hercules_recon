@@ -71,7 +71,9 @@ class LinkedRepinTests(unittest.TestCase):
         sources=linked.source_hashes(linked.snapshot(plan,self.root),self.root)
         return dict(link_plan_sha256=linked.digest(linked.plan_path(module).read_bytes()),toolchain='fixture',libraries=[],
                     sources=sources,sources_sha256=linked.jdigest(sources),objects=listing,
-                    rows=[dict(id=r['id'],equal=not self.bad_equal,function_bytes_sha256='bad' if self.bad_hash else 'native bytes')
+                    plan=linked.plan_path(module).relative_to(self.root).as_posix(),image_sha256='fresh image',
+                    image_normalized_sha256='fresh normalized image',
+                    rows=[dict(id=r['id'],source=r['source'],equal=not self.bad_equal,function_bytes_sha256='bad' if self.bad_hash else 'native bytes')
                           for r in linked.module_rows(self.state,module)])
 
     def prepare(self):
@@ -100,6 +102,38 @@ class LinkedRepinTests(unittest.TestCase):
             self.delta=(index,self.object_bytes[index]^1)
             with self.subTest(index=index),self.assertRaisesRegex(ValueError,'complete object bytes'):
                 self.finish(gate)
+
+    def relink(self):
+        self.plan['linked_relinked']=self.plan.pop('linked_object_unchanged')
+
+    def test_relinked_source_may_change_its_object_and_every_linked_proof_is_written_anew(self):
+        self.relink();old=copy.deepcopy(self.state);gate=self.prepare()
+        self.delta=(len(self.object_bytes)-1,self.object_bytes[-1]^1)
+        receipt=self.finish(gate)[0]
+        self.assertEqual((receipt['identity'],receipt['relinked'],receipt['objects_changed']),
+                         (linked_repin.RELINKED,[self.source],[self.source]))
+        for a,b in zip(old['functions'],self.state['functions']):
+            self.assertEqual(b['proof']['image_sha256'],'fresh image')
+            self.assertEqual(b['proof']['source_sha256'],linked.digest((self.root/b['source']).read_bytes()))
+            self.assertEqual(b['proof']['function_bytes_sha256'],a['proof']['function_bytes_sha256'])
+        self.assertEqual(receipt['proofs_before'],{r['id']:r['proof'] for r in old['functions']})
+
+    def test_relinked_source_does_not_excuse_an_object_that_never_reads_it(self):
+        self.relink();gate=self.prepare();self.delta_source=self.other
+        self.delta=(len(self.object_bytes)-1,self.object_bytes[-1]^1)
+        with self.assertRaisesRegex(ValueError,'complete object bytes'):self.finish(gate)
+
+    def test_relinked_source_still_needs_every_linked_function_to_hold(self):
+        for name in ('bad_equal','bad_hash'):
+            with self.subTest(failure=name):
+                self.relink() if 'linked_object_unchanged' in self.plan else None
+                (self.root/self.source).write_bytes(b'int unit;\n');gate=self.prepare();setattr(self,name,True)
+                with self.assertRaisesRegex(ValueError,'fresh linked equality|function proof'):self.finish(gate)
+                setattr(self,name,False)
+
+    def test_a_source_cannot_be_declared_both_unchanged_and_relinked(self):
+        self.plan['linked_relinked']=copy.deepcopy(self.plan['linked_object_unchanged'])
+        with self.assertRaisesRegex(ValueError,'either'):self.prepare()
 
     def test_timestamp_only_difference_passes_for_each_timestamp_byte(self):
         for index in range(4,8):

@@ -1,5 +1,6 @@
 """Run the diagnostic twice and record the demonstrated ENG1 prefix."""
 
+import concurrent.futures
 import argparse
 from collections import Counter
 import hashlib
@@ -642,7 +643,7 @@ def smoke_run(probe, assets, ticks, level, windowed, profile, *, password=False,
 def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1=None, reference_eng3=None,
                *, input_tape=None, sheets_dir=None, idle_baseline=GAME_SMOKE_IDLE_BASELINE,
                read_policy="playable", unproven_baseline=GAME_SMOKE_UNPROVEN_BASELINE,
-               write_unproven_baseline_path=None):
+               write_unproven_baseline_path=None, jobs=6):
     if read_policy not in READ_POLICIES:
         raise ValueError("unsupported ENG1 read policy")
     if not 1 <= ticks <= 9600:
@@ -664,13 +665,38 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
             raise ValueError("unsupported game smoke idle baseline schema")
     rows = []
     checkpoint_failures = []
-    for level, password in [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 100, 101, 102, 103)]:
+    order = [(1, False)] + [(n, True) for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 100, 101, 102, 103)]
+
+    def folder(level, password):
+        return output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
+
+    # Every run is a process of its own with its own profile. Headless runs go side by side; they start in the order in
+    # which the loop below reads them, so only a few results wait in memory. Windowed runs stay one at a time.
+    pool = concurrent.futures.ThreadPoolExecutor(1 if windowed else jobs)
+    planned = {}
+    for level, password in order:
+        names = ["profile_idle"] + ([f"profile_{input_tape}_1", f"profile_{input_tape}_2"] if input_tape else ["profile2"])
+        for name in names:
+            planned[level, password, name] = pool.submit(
+                smoke_run, probe, assets, ticks, level, windowed, folder(level, password) / name, password=password,
+                input_tape=input_tape if name.startswith(f"profile_{input_tape}_") else None, read_policy=read_policy)
+
+    try:
+        return _game_smoke_routes(order, folder, planned, rows, checkpoint_failures, baseline, input_tape_digest, output, ticks,
+                                  reference_eng1, reference_eng3, input_tape, sheets_dir, idle_baseline, read_policy,
+                                  unproven_baseline, write_unproven_baseline_path)
+    finally:
+        pool.shutdown(cancel_futures=True)
+
+
+def _game_smoke_routes(order, folder, planned, rows, checkpoint_failures, baseline, input_tape_digest, output, ticks,
+                       reference_eng1, reference_eng3, input_tape, sheets_dir, idle_baseline, read_policy,
+                       unproven_baseline, write_unproven_baseline_path):
+    for level, password in order:
         route = "training" if level == 1 and not password else f"password{level}"
-        directory = output.parent / ("password1" if level == 1 and password else "training" if level == 1 else f"level{level}")
+        directory = folder(level, password)
         directory.mkdir(parents=True, exist_ok=True)
-        idle_summary, idle_state_tape, idle_frames = smoke_run(
-            probe, assets, ticks, level, windowed, directory / "profile_idle", password=password,
-            read_policy=read_policy)
+        idle_summary, idle_state_tape, idle_frames = planned.pop((level, password, "profile_idle")).result()
         idle_digest = hashlib.sha256(json.dumps(idle_state_tape, separators=(",", ":")).encode()).hexdigest()
         if input_tape:
             (directory / "run_idle.json").write_text(json.dumps(idle_summary, indent=2) + "\n", encoding="utf-8")
@@ -697,10 +723,7 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
             if password or route == "training":
                 mixed_runs = []
                 for repeat in (1, 2):
-                    result = smoke_run(probe, assets, ticks, level, windowed,
-                                       directory / f"profile_{input_tape}_{repeat}",
-                                       password=password, input_tape=input_tape,
-                                       read_policy=read_policy)
+                    result = planned.pop((level, password, f"profile_{input_tape}_{repeat}")).result()
                     run_summary, state_tape, frames = result
                     (directory / f"run_{input_tape}{repeat}.json").write_text(
                         json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
@@ -745,9 +768,7 @@ def game_smoke(probe, assets, output, ticks=3000, windowed=False, reference_eng1
                 if repeat == 1:
                     result = idle_summary, idle_state_tape, idle_frames
                 else:
-                    result = smoke_run(probe, assets, ticks, level, windowed,
-                                       directory / f"profile{repeat}", password=password,
-                                       read_policy=read_policy)
+                    result = planned.pop((level, password, f"profile{repeat}")).result()
                 run_summary, state_tape, frames = result
                 (directory / f"run{repeat}.json").write_text(json.dumps(run_summary, indent=2) + "\n", encoding="utf-8")
                 (directory / f"tick_hashes{repeat}.json").write_text(json.dumps(state_tape, indent=2) + "\n", encoding="ascii")

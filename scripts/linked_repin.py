@@ -2,6 +2,10 @@
 
 Only IMAGE_FILE_HEADER.TimeDateStamp (bytes [4:8]) is zeroed on both sides.
 Every other byte, including metadata, directives and auxiliary records, must agree.
+A plan may instead name a source under linked_relinked: objects compiled from that source may
+change, every other object must still be identical, and each accepted linked function must hold
+again in the fresh natural link, at its original RVA with the bytes its proof records. Its proof
+is then written anew from that link.
 The fresh natural link is the normal linked.verify acceptance check, plus unchanged
 plan/toolchain/libraries and unchanged sources outside the reviewed replacements.
 """
@@ -20,6 +24,7 @@ import linked
 from env import ROOT
 
 OBJECT_IDENTITY = 'coff-complete-bytes-zero-timestamp-v1'
+RELINKED = 'coff-dependents-of-relinked-sources-may-change-v1'
 
 
 def normalized_object(data):
@@ -306,12 +311,21 @@ class Gate:
             objects = {o['source']: o for o in report['objects']}
             unique_paths([o['source'] for o in report['objects']], 'fresh linked objects')
             equal(set(objects), set(before['objects']), 'complete link-plan object inventory')
-            checked = []
+            # Only an object that really reads a relinked source, before or after the change, may differ.
+            relinked = {str((ROOT / n).resolve()) for n in before['relinked']}
+            may_change = {o['source'] for o, *records in zip(before['plan']['objects'], before['dependencies'],
+                                                             dependencies_after)
+                          if any(relinked & set(r['compile_inputs']) for r in records)}
+            checked, differs = [], []
             for name, old in before['objects'].items():
                 obj = before['out'] / 'after' / 'objects' / objects[name]['object']
                 data = obj.read_bytes()
                 normalized_before, normalized_after = normalized_object(old), normalized_object(data)
-                equal(normalized_after, normalized_before, 'complete object bytes except timestamp ' + module + ':' + name)
+                if normalized_after != normalized_before and name in may_change:
+                    differs.append(name)
+                else:
+                    equal(normalized_after, normalized_before,
+                          'complete object bytes except timestamp ' + module + ':' + name)
                 checked.append(dict(source=name, flags=objects[name]['flags'], size=len(data),
                                     before_sha256=linked.digest(old), after_sha256=linked.digest(data),
                                     before_normalized_sha256=linked.digest(normalized_before),
@@ -326,9 +340,13 @@ class Gate:
                 equal(proof, before['proofs'][rid], 'linked proof changed before gate ' + rid)
                 equal(result['equal'], True, 'fresh linked equality ' + rid)
                 equal(result['function_bytes_sha256'], proof['function_bytes_sha256'], 'function proof ' + rid)
-                proof['source_sha256'] = sources[row['source']]
-                proof['sources_sha256'] = report['sources_sha256']
-            receipts.append(dict(module=module, identity=OBJECT_IDENTITY,
+                if before['relinked']:
+                    row['proof'] = linked.proof(result, report)
+                else:
+                    proof['source_sha256'] = sources[row['source']]
+                    proof['sources_sha256'] = report['sources_sha256']
+            receipts.append(dict(module=module, identity=RELINKED if before['relinked'] else OBJECT_IDENTITY,
+                                 relinked=before['relinked'], objects_changed=differs,
                                  objects=checked, sources_before=before['sources'], sources_after=sources,
                                  opaque_includes=before['opaque'],
                                  dependencies_before=before['dependencies'], dependencies_after=dependencies_after,
@@ -348,13 +366,19 @@ def prepare(state, plan, directory, original_root):
     unique_paths(plan['sources'], 'plan sources')
     for name in changed:
         equal((ROOT / name).resolve().relative_to(ROOT).as_posix(), name, 'canonical changed source path')
-    declared = plan.get('linked_object_unchanged', {})
-    if not isinstance(declared, dict):
-        raise ValueError('linked_object_unchanged must map changed sources to module lists')
-    for name, modules in declared.items():
-        if (name not in changed or not isinstance(modules, list) or not modules or
-                any(not isinstance(m, str) for m in modules) or len(set(modules)) != len(modules)):
-            raise ValueError('linked_object_unchanged must name changed sources and distinct modules')
+    declared = {}
+    for key in ('linked_object_unchanged', 'linked_relinked'):
+        entries = plan.get(key, {})
+        if not isinstance(entries, dict):
+            raise ValueError(key + ' must map changed sources to module lists')
+        for name, modules in entries.items():
+            if (name not in changed or not isinstance(modules, list) or not modules or
+                    any(not isinstance(m, str) for m in modules) or len(set(modules)) != len(modules)):
+                raise ValueError(key + ' must name changed sources and distinct modules')
+            if name in declared:
+                raise ValueError('A source is either linked_object_unchanged or linked_relinked: ' + name)
+            declared[name] = modules
+    relinked = set(plan.get('linked_relinked', {}))
     required, discovered = {}, {}
     modules = sorted({Path(r['target']).name.upper() for r in state['functions'] if r['status'] == linked.STATUS})
     if modules:
@@ -431,7 +455,8 @@ def prepare(state, plan, directory, original_root):
             (out / (str(index).zfill(2) + '_' + Path(name).name + '.before.obj')).write_bytes(old_objects[name])
         linked.assert_unchanged(files, 'linked re-pin before compilation')
         gate.modules[module] = dict(plan=link_plan, plan_sha256=linked.digest(raw), sources=sources,
-                                    changed=touched, objects=old_objects, proofs=proofs, out=out,
+                                    changed=touched, relinked=sorted(relinked & touched),
+                                    objects=old_objects, proofs=proofs, out=out,
                                     toolchain=link_plan['toolchain'], libraries=lib_hashes, opaque=opaque,
                                     dependencies=dependencies)
     gate.assert_after({})
