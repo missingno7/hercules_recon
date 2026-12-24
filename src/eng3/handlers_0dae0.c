@@ -61,42 +61,16 @@ typedef struct Eng3InterfaceView {
     short *sine_table_014;
 } Eng3InterfaceView;
 extern Eng3InterfaceView g_engine_interface;
-int eng3_0dae0(Actor *o, Actor *c)
-{
-    long base[3];
-    long offsets[4][4];
-    int angle;
-    long dz, dy;
 
-    base[0] = o->z;
-    base[1] = o->y;
-    offsets[0][0] = 0;
-    offsets[0][1] = 0;
-    offsets[0][2] = 0;
-    offsets[1][0] = 0;
-    offsets[1][1] = 0x40;
-    offsets[1][2] = 0;
-    offsets[2][0] = 0;
-    offsets[2][1] = 0x80;
-    offsets[2][2] = 0;
-    offsets[3][0] = 0;
-    offsets[3][1] = 0xc0;
-    offsets[3][2] = 0;
-    base[2] = o->x;
-    angle = o->unknown_116;
-    c->unknown_74 = angle >> 2;
-    dz = (offsets[o->ticks][0] * g_engine_interface.sine_table_014[angle & 0xfff] - offsets[o->ticks][1] * g_engine_interface.sine_table_014[(angle - 0x400) & 0xfff]) >> 12;
-    dy = (offsets[o->ticks][0] * g_engine_interface.sine_table_014[(angle - 0x400) & 0xfff] + offsets[o->ticks][1] * g_engine_interface.sine_table_014[angle & 0xfff]) >> 12;
-    c->z = (dz << 16) + base[0];
-    c->x = base[2];
-    c->y = (dy << 16) + base[1];
-    o->ticks = (o->ticks + 1) & 3;
-    if (o->unknown_e0 == 0 && o->unknown_116 >= 0xc00)
-        return 1;
-    if (o->unknown_e0 == 1 && o->unknown_116 <= 0x400)
-        return 1;
-    return 0;
-}
+/* This unit's functions in address order (0xd280..0xdc20). The definitions below follow the
+ * original order; eng3_0dae0 used to stand first. These prototypes are measured compiler steering:
+ * with fewer than four or more than nineteen declarations here VC5 exchanges the operands of the
+ * subtraction in eng3_0d3d0 (period 32). They do not claim the original declarations. */
+void eng3_0d280(Actor *o);
+void eng3_0d3d0(int count);
+void eng3_0d410(Actor *o);
+void eng3_0d7d0(Actor *o);
+int eng3_0dae0(Actor *o, Actor *c);
 
 /* 0x0d280..0x0dae0: bracketed after the packed sound unit and before
  * eng3_0dae0, which rotates the four children created by 0d7d0. */
@@ -376,4 +350,41 @@ void eng3_0d7d0(Actor *o)
         c->unknown_95 = 0;
         attach_actor(c, 0x2002);
     }
+}
+
+int eng3_0dae0(Actor *o, Actor *c)
+{
+    long base[3];
+    long offsets[4][4];
+    int angle;
+    long dz, dy;
+
+    base[0] = o->z;
+    base[1] = o->y;
+    offsets[0][0] = 0;
+    offsets[0][1] = 0;
+    offsets[0][2] = 0;
+    offsets[1][0] = 0;
+    offsets[1][1] = 0x40;
+    offsets[1][2] = 0;
+    offsets[2][0] = 0;
+    offsets[2][1] = 0x80;
+    offsets[2][2] = 0;
+    offsets[3][0] = 0;
+    offsets[3][1] = 0xc0;
+    offsets[3][2] = 0;
+    base[2] = o->x;
+    angle = o->unknown_116;
+    c->unknown_74 = angle >> 2;
+    dz = (offsets[o->ticks][0] * g_engine_interface.sine_table_014[angle & 0xfff] - offsets[o->ticks][1] * g_engine_interface.sine_table_014[(angle - 0x400) & 0xfff]) >> 12;
+    dy = (offsets[o->ticks][0] * g_engine_interface.sine_table_014[(angle - 0x400) & 0xfff] + offsets[o->ticks][1] * g_engine_interface.sine_table_014[angle & 0xfff]) >> 12;
+    c->z = (dz << 16) + base[0];
+    c->x = base[2];
+    c->y = (dy << 16) + base[1];
+    o->ticks = (o->ticks + 1) & 3;
+    if (o->unknown_e0 == 0 && o->unknown_116 >= 0xc00)
+        return 1;
+    if (o->unknown_e0 == 1 && o->unknown_116 <= 0x400)
+        return 1;
+    return 0;
 }

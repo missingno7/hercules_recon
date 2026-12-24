@@ -7,7 +7,7 @@
 #include <memory.h>
 /* TITLE unit 0x197f0..0x1d380 (one C object; 0x1c500, the tally screen, is its last function and owns
    the literal that ends its .data). Its functions share one private .bss
-   block (scripts/unit_bounds.py). Declarations unified from six region files; title_0c4a0 is
+   block (scripts/unit_bounds.py). Declarations unified from six region files; random_limit is
    unsigned here because callers compare its result unsigned. */
 #include "title_engine.h"
 #include "title_screen.h"
@@ -137,7 +137,7 @@ extern signed char g_23270[];
 extern signed char g_23290[];
 
 void title_09350(void *p);
-unsigned int title_0c4a0(int a);
+unsigned int random_limit(int a);
 int title_0c4d0(int a);
 void title_054f0(int a, int b);
 void title_05ad0(int a, void *b);
@@ -253,7 +253,7 @@ void title_19870(int limit)
                 }
                 g_2b240[i]->unknown_000 += tab[(g_2b240[i]->unknown_004 >> 16) & 0xf] << 16;
                 g_2b240[i]->unknown_004 += g_2adc8[i];
-                g_2b240[i]->unknown_074 += title_0c4a0(7);
+                g_2b240[i]->unknown_074 += random_limit(7);
                 g_2ad00[i] -= g_2ad00[i] >> 2;
                 if (g_2b240[i]->unknown_004 > 0x1000000) {
                     if (g_2b240[i] != 0) {
@@ -284,7 +284,7 @@ void title_199b0(int limit)
                 if ((int)g_2b240[i]->unknown_034 > limit) {
                     g_2b240[i]->unknown_034--;
                 }
-                g_2b240[i]->unknown_074 += title_0c4a0(0x2f);
+                g_2b240[i]->unknown_074 += random_limit(0x2f);
             } else {
                 if (g_2b240[i] != 0) {
                     title_09350(g_2b240[i]);
@@ -316,7 +316,7 @@ void title_19a40(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
             g_2b240[i]->unknown_04a = (unsigned short)a7;
             g_2b240[i]->unknown_023 = 6;
             g_2b240[i]->unknown_03e = 0xa;
-            g_2b240[i]->unknown_074 += title_0c4a0(0x1000);
+            g_2b240[i]->unknown_074 += random_limit(0x1000);
             g_2b240[i]->unknown_054 |= 5;
             g_2ad00[i] = 0;
             g_2adc8[i] = 0x10000;
@@ -374,26 +374,26 @@ void title_19c90(void)
         switch (g_2b1e8[i]) {
         case 0:
             g_2af70[i] = title_17ad0(0, 0, 0, 0x2012, 0);
-            g_2af70[i]->unknown_034 = title_0c4a0(8) + 0x24d;
+            g_2af70[i]->unknown_034 = random_limit(8) + 0x24d;
             g_2af70[i]->unknown_000 = 0x500000;
             g_2af70[i]->unknown_004 = 0x3c0000;
             g_2af70[i]->unknown_023 = 6;
             g_2af70[i]->unknown_03e = 20;
             g_2b180[i] = -0xa0000;
-            g_2b098[i] = (title_0c4a0(8) - 5) << 16;
+            g_2b098[i] = (random_limit(8) - 5) << 16;
             g_2b1e8[i] = 1;
             break;
         case 1:
             g_2af70[i]->unknown_000 += g_2b098[i];
             g_2b098[i] -= g_2b098[i] >> 4;
             g_2af70[i]->unknown_004 += g_2b180[i];
-            if (title_0c4a0(100) < 50) {
+            if (random_limit(100) < 50) {
                 /* Native TITLE+0x19dad/+0x19db9/+0x19dd5 is frame/Y/X; sequence that order on modern compilers. */
 #if HERC_VC5
                 title_19a40(0x23f, 0x2012,
-                            ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_000,
-                            ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_004,
-                            0, title_0c4a0(3), g_2afe4);
+                            ((random_limit(16) - 8) << 16) + g_2af70[i]->unknown_000,
+                            ((random_limit(16) - 8) << 16) + g_2af70[i]->unknown_004,
+                            0, random_limit(3), g_2afe4);
 #else
                 int palette;
                 unsigned int frame;
@@ -403,10 +403,10 @@ void title_19c90(void)
                 int x;
 
                 palette = g_2afe4;
-                frame = title_0c4a0(3);
-                dy = title_0c4a0(16);
+                frame = random_limit(3);
+                dy = random_limit(16);
                 y = ((dy - 8) << 16) + g_2af70[i]->unknown_004;
-                dx = title_0c4a0(16);
+                dx = random_limit(16);
                 x = ((dx - 8) << 16) + g_2af70[i]->unknown_000;
                 title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
 #endif
@@ -424,8 +424,8 @@ void title_19c90(void)
                 }
                 g_2b1e8[i] = 2;
                 title_19a40(0x23f, 0x2012,
-                            ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_000,
-                            ((title_0c4a0(16) - 8) << 16) + g_2af70[i]->unknown_004,
+                            ((random_limit(16) - 8) << 16) + g_2af70[i]->unknown_000,
+                            ((random_limit(16) - 8) << 16) + g_2af70[i]->unknown_004,
                             0, 9, g_2afe4);
             }
             g_2b180[i] += 0x8000;
@@ -527,7 +527,7 @@ void title_1a180(void)
         g_2b010 = 1;
         break;
     case 1:
-        if (title_0c4a0(100) <= 10) {
+        if (random_limit(100) <= 10) {
             g_2b010 = 2;
         }
         break;
@@ -536,7 +536,7 @@ void title_1a180(void)
         if (g_2b31c->unknown_034 == 0x1f7) {
             g_2b31c->unknown_034 = 0x1eb;
             g_2b010 = 1;
-            if (title_0c4a0(100) < 25 && g_2b0ec == 0) {
+            if (random_limit(100) < 25 && g_2b0ec == 0) {
                 title_054f0(0x4320, (int)g_2b31c);
             }
         }
@@ -811,7 +811,7 @@ void title_1a7c0(void)
         break;
     case 3:
         if (g_2b360 != 0) {
-            if (title_0c4a0(0x64) < 0x32) {
+            if (random_limit(0x64) < 0x32) {
                 g_2b238->unknown_034++;
             }
             if (g_2b238->unknown_034 == 0x31c) {
@@ -863,9 +863,9 @@ void title_1ac10(int which)
     }
     for (n = 5; n != 0; n--) {
         title_19a40(0x23f, 0x2012,
-            ((title_0c4a0(0x20) - 0x10) << 16) + g_2b1d8[which]->unknown_000,
-            ((title_0c4a0(0x20) - 0x30) << 16) + g_2b1d8[which]->unknown_004,
-            0, title_0c4a0(3), g_2afe4);
+            ((random_limit(0x20) - 0x10) << 16) + g_2b1d8[which]->unknown_000,
+            ((random_limit(0x20) - 0x30) << 16) + g_2b1d8[which]->unknown_004,
+            0, random_limit(3), g_2afe4);
     }
 }
 
@@ -975,13 +975,13 @@ void title_1ac90(void)
                 g_2b1d8[i]->unknown_04a -= 4;
             else
                 g_2aff8[i] = 6;
-            if (g_2b1d0 != 4 && title_0c4a0(0x14) == 0) {
+            if (g_2b1d0 != 4 && random_limit(0x14) == 0) {
                 /* Native TITLE+0x1b08e/+0x1b09a/+0x1b0b7 is frame/Y/X; sequence that order on modern compilers. */
 #if HERC_VC5
                 title_19a40(0x23f, 0x2012,
-                            ((title_0c4a0(0x20) - 0x10) << 16) + g_2b1d8[i]->unknown_000,
-                            ((title_0c4a0(4) - 8) << 16) + g_2b1d8[i]->unknown_004,
-                            0, title_0c4a0(3), g_2afe4);
+                            ((random_limit(0x20) - 0x10) << 16) + g_2b1d8[i]->unknown_000,
+                            ((random_limit(4) - 8) << 16) + g_2b1d8[i]->unknown_004,
+                            0, random_limit(3), g_2afe4);
 #else
                 int palette;
                 unsigned int frame;
@@ -991,10 +991,10 @@ void title_1ac90(void)
                 int x;
 
                 palette = g_2afe4;
-                frame = title_0c4a0(3);
-                dy = title_0c4a0(4);
+                frame = random_limit(3);
+                dy = random_limit(4);
                 y = ((dy - 8) << 16) + g_2b1d8[i]->unknown_004;
-                dx = title_0c4a0(0x20);
+                dx = random_limit(0x20);
                 x = ((dx - 0x10) << 16) + g_2b1d8[i]->unknown_000;
                 title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
 #endif
@@ -1026,8 +1026,8 @@ void title_1b150(void)
             g_2b330[i]->unknown_034 = (unsigned short)g_265d8[i];
             g_2b330[i]->unknown_023 = 6;
             g_2b330[i]->unknown_03e = 0x1e;
-            g_2b330[i]->unknown_000 = (title_0c4a0(0x140) - 0xa0) << 16;
-            g_2b330[i]->unknown_004 = (title_0c4a0(0x100) - 0x80) << 16;
+            g_2b330[i]->unknown_000 = (random_limit(0x140) - 0xa0) << 16;
+            g_2b330[i]->unknown_004 = (random_limit(0x100) - 0x80) << 16;
             g_2b330[i]->unknown_008 = g_2b320;
             g_2b330[i]->unknown_054 &= 0x7fffffff;
             g_2b068[i] = 0;
@@ -1056,7 +1056,7 @@ void title_1b150(void)
                         if (((TitleTallyContext *)g_engine_interface.context_004)->unknown_1c == 0xff) {
                             if (g_2b0ec == 0)
                                 title_054f0(0x325, 0);
-                            switch (title_0c4a0(2)) {
+                            switch (random_limit(2)) {
                             case 0:
                                 title_0c4d0(0x5f);
                                 break;
@@ -1136,14 +1136,14 @@ void title_1b150(void)
             break;
         }
         if (g_2ae88[i] != 12) {
-            if (!(g_2b330[i]->unknown_054 & 5) && g_2ae88[i] != 3 && title_0c4a0(0x64) < 3) {
+            if (!(g_2b330[i]->unknown_054 & 5) && g_2ae88[i] != 3 && random_limit(0x64) < 3) {
                 /* Native TITLE+0x1b5d4/+0x1b5ea/+0x1b604 is frame/Y/X; sequence modern draws and keep Z before Y. */
 #if HERC_VC5
                 title_19a40(0x23f, 0x2012,
-                            ((title_0c4a0(0x10) - 8) << 16) + g_2b330[i]->unknown_000,
-                            g_2b330[i]->unknown_004 - (int)(title_0c4a0(0x18) << 16),
+                            ((random_limit(0x10) - 8) << 16) + g_2b330[i]->unknown_000,
+                            g_2b330[i]->unknown_004 - (int)(random_limit(0x18) << 16),
                             g_2b330[i]->unknown_008,
-                            title_0c4a0(3),
+                            random_limit(3),
                             g_2afe4);
 #else
                 {
@@ -1156,11 +1156,11 @@ void title_1b150(void)
                     int x;
 
                     palette = g_2afe4;
-                    frame = title_0c4a0(3);
+                    frame = random_limit(3);
                     z = g_2b330[i]->unknown_008;
-                    dy = title_0c4a0(0x18);
+                    dy = random_limit(0x18);
                     y = g_2b330[i]->unknown_004 - (int)(dy << 16);
-                    dx = title_0c4a0(0x10);
+                    dx = random_limit(0x10);
                     x = ((dx - 8) << 16) + g_2b330[i]->unknown_000;
                     title_19a40(0x23f, 0x2012, x, y, z, frame, palette);
                 }
@@ -1421,9 +1421,9 @@ void title_1beb0(void)
         /* TITLE+0x1bf97/+0x1bfa4/+0x1bfc3 is frame(1)/Y/X; preserve the consuming frame draw and native order. */
         #if HERC_VC5
         title_19a40(0x23f, 0x2012,
-                    ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
-                    ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
-                    0, title_0c4a0(1), g_2afe4);
+                    ((random_limit(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
+                    ((random_limit(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
+                    0, random_limit(1), g_2afe4);
         #else
         {
             int palette;
@@ -1434,10 +1434,10 @@ void title_1beb0(void)
             int x;
 
             palette = g_2afe4;
-            frame = title_0c4a0(1);
-            dy = title_0c4a0(0x10);
+            frame = random_limit(1);
+            dy = random_limit(0x10);
             y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
-            dx = title_0c4a0(0x10);
+            dx = random_limit(0x10);
             x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
             title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
         }
@@ -1453,9 +1453,9 @@ void title_1beb0(void)
         /* TITLE+0x1c051/+0x1c05e/+0x1c080 is frame(1)/Y/X; preserve the consuming frame draw and native order. */
         #if HERC_VC5
         title_19a40(0x23f, 0x2012,
-                    ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
-                    ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
-                    0, title_0c4a0(1), g_2afe4);
+                    ((random_limit(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
+                    ((random_limit(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
+                    0, random_limit(1), g_2afe4);
         #else
         {
             int palette;
@@ -1466,10 +1466,10 @@ void title_1beb0(void)
             int x;
 
             palette = g_2afe4;
-            frame = title_0c4a0(1);
-            dy = title_0c4a0(0x10);
+            frame = random_limit(1);
+            dy = random_limit(0x10);
             y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
-            dx = title_0c4a0(0x10);
+            dx = random_limit(0x10);
             x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
             title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
         }
@@ -1497,9 +1497,9 @@ void title_1beb0(void)
             /* TITLE+0x1c1ad/+0x1c1ba/+0x1c1dc is frame(1)/Y/X; preserve the consuming frame draw and native order. */
             #if HERC_VC5
             title_19a40(0x23f, 0x2012,
-                        ((title_0c4a0(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
-                        ((title_0c4a0(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
-                        0, title_0c4a0(1), g_2afe4);
+                        ((random_limit(0x10) + pos.x - 8) << 16) + g_2afd0->unknown_000,
+                        ((random_limit(0x10) + pos.y - 8) << 16) + g_2afd0->unknown_004,
+                        0, random_limit(1), g_2afe4);
             #else
             {
                 int palette;
@@ -1510,10 +1510,10 @@ void title_1beb0(void)
                 int x;
 
                 palette = g_2afe4;
-                frame = title_0c4a0(1);
-                dy = title_0c4a0(0x10);
+                frame = random_limit(1);
+                dy = random_limit(0x10);
                 y = ((dy + pos.y - 8) << 16) + g_2afd0->unknown_004;
-                dx = title_0c4a0(0x10);
+                dx = random_limit(0x10);
                 x = ((dx + pos.x - 8) << 16) + g_2afd0->unknown_000;
                 title_19a40(0x23f, 0x2012, x, y, 0, frame, palette);
             }

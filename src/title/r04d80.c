@@ -252,13 +252,13 @@ int title_05080(int id)
 /* ---- f_50b0 ---- */
 
 int title_0c490(void);
-int title_0cb70(unsigned char *playing);
-int title_0cb80(int channel, unsigned long *info);
-int title_0cba0(void);
-int title_0cbb0(short left, short right);
-int title_0cbd0(void);
-int title_0cbe0(int channel, short *left, short *right);
-int title_0cc40(int channel, short left, short right);
+int dispatch_engine_2ca60(unsigned char *playing);
+int dispatch_engine_2ca70(int channel, unsigned long *info);
+int dispatch_engine_2caa0(void);
+int dispatch_engine_2cab0(short left, short right);
+int dispatch_engine_2caf0(void);
+int dispatch_engine_2cb00(int channel, short *left, short *right);
+int dispatch_engine_2cbb0(int channel, short left, short right);
 
 static __inline void title_fx_pan(TitleRec64 *rec)
 {
@@ -339,11 +339,11 @@ void title_050b0(void)
     if (s_fx_tick_parity != 0) {
         title_0c490();
     }
-    title_0cbd0();
-    title_0cb70(playing);
+    dispatch_engine_2caf0();
+    dispatch_engine_2ca60(playing);
     for (i = 0; i < 24; i++) {
         if (playing[i] != 0) {
-            title_0cb80(i, &info);
+            dispatch_engine_2ca70(i, &info);
             g_2cca0[i].active_3c = 1;
             if (g_2cca0[i].owner_30 != 0) {
                 if (g_2cca0[i].flags_34 & 0x800) {
@@ -352,34 +352,34 @@ void title_050b0(void)
                             if (g_2cca0[i].owner_30->unknown_010 != 0) {
                                 title_fx_pan(&g_2cca0[i]);
                                 if (g_engine_interface.context_004->unknown_1b24 == 0) {
-                                    title_0cc40(i,
+                                    dispatch_engine_2cbb0(i,
                                                 (short)((g_2cca0[i].unknown_18 + g_2cca0[i].unknown_1c) * g_engine_interface.context_004->unknown_1b18 >> 8),
                                                 (short)((g_2cca0[i].unknown_18 + g_2cca0[i].unknown_1c) * g_engine_interface.context_004->unknown_1b18 >> 8));
                                 } else {
-                                    title_0cc40(i,
+                                    dispatch_engine_2cbb0(i,
                                                 (short)(g_2cca0[i].unknown_18 * g_engine_interface.context_004->unknown_1b18 >> 7),
                                                 (short)(g_2cca0[i].unknown_1c * g_engine_interface.context_004->unknown_1b18 >> 7));
                                 }
                             } else if (g_engine_interface.context_004->unknown_000[4] != 0) {
-                                title_0cc40(i, 0, 0);
+                                dispatch_engine_2cbb0(i, 0, 0);
                             }
                         }
                     } else {
                         g_2cca0[i].unknown_0a++;
                     }
                 } else if (g_engine_interface.context_004->unknown_000[4] != 0) {
-                    title_0cc40(i, 0, 0);
+                    dispatch_engine_2cbb0(i, 0, 0);
                 }
             } else if (g_engine_interface.context_004->unknown_000[4] != 0) {
                 if (fx_was_muted == 0) {
-                    title_0cc40(i, 0, 0);
+                    dispatch_engine_2cbb0(i, 0, 0);
                 }
                 s_restore_volume = 1;
             } else {
                 if (s_restore_volume == 1) {
-                    title_0cc40(i, (short)g_2cca0[i].unknown_18, (short)g_2cca0[i].unknown_1c);
+                    dispatch_engine_2cbb0(i, (short)g_2cca0[i].unknown_18, (short)g_2cca0[i].unknown_1c);
                 }
-                title_0cbe0(i, &left, &right);
+                dispatch_engine_2cb00(i, &left, &right);
                 g_2cca0[i].unknown_18 = left;
                 g_2cca0[i].unknown_1c = right;
             }
@@ -393,7 +393,7 @@ void title_050b0(void)
         fx_was_muted = 0;
         s_restore_volume = 0;
     }
-    title_0cba0();
+    dispatch_engine_2caa0();
     if (g_engine_interface.context_004->unknown_1b28 != g_engine_interface.context_004->unknown_1b2c) {
         for (j = 0; j < g_engine_interface.context_004->unknown_1b30; j++) {
             if (g_engine_interface.context_004->unknown_1b28 != g_engine_interface.context_004->unknown_1b2c) {
@@ -404,7 +404,7 @@ void title_050b0(void)
                 }
             }
         }
-        title_0cbb0((short)g_engine_interface.context_004->unknown_1b28, (short)g_engine_interface.context_004->unknown_1b28);
+        dispatch_engine_2cab0((short)g_engine_interface.context_004->unknown_1b28, (short)g_engine_interface.context_004->unknown_1b28);
     }
 }
 
@@ -413,7 +413,7 @@ void title_050b0(void)
 void title_0c6f0(void);
 void title_0c700(void);
 int title_016e0(const char *fmt, ...);
-short title_0cc10(short a, short b, short c, short d, short e, short f, short g);
+short dispatch_engine_2cb80(short a, short b, short c, short d, short e, short f, short g);
 int title_05080(int id);
 
 void title_054f0(unsigned short id, TitleObject *owner)
@@ -451,12 +451,12 @@ void title_054f0(unsigned short id, TitleObject *owner)
         fx_pending_voice.flags_34 = id;
         title_fx_pan(&fx_pending_voice);
         if (g_engine_interface.context_004->unknown_1b24 == 0) {
-            voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
+            voice_index = dispatch_engine_2cb80((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
                                   (short)((fx_pending_voice.unknown_10 + fx_pending_voice.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8),
                                   (short)((fx_pending_voice.unknown_10 + fx_pending_voice.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8));
         } else {
             vol = g_engine_interface.context_004->unknown_1b18;
-            voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
+            voice_index = dispatch_engine_2cb80((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
                                   (short)(fx_pending_voice.unknown_10 * vol >> 7),
                                   (short)(fx_pending_voice.unknown_14 * vol >> 7));
         }
@@ -470,14 +470,14 @@ void title_054f0(unsigned short id, TitleObject *owner)
         }
         id &= ~0x4000;
     } else if (id & 0x800) {
-        voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, 0, 0);
+        voice_index = dispatch_engine_2cb80((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, 0, 0);
         if (voice_index >= 0) {
             g_2cca0[voice_index].unknown_14 = 0;
             g_2cca0[voice_index].unknown_10 = 0;
         }
     } else {
         vol = g_engine_interface.context_004->unknown_1b18 * 127 >> 7;
-        voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, (short)vol, (short)vol);
+        voice_index = dispatch_engine_2cb80((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, (short)vol, (short)vol);
         if (voice_index >= 0) {
             g_2cca0[voice_index].unknown_14 = vol;
             g_2cca0[voice_index].unknown_10 = vol;
@@ -504,7 +504,7 @@ done:
 
 void title_0c6f0(void);
 void title_0c700(void);
-void title_0cc00(int a);
+void dispatch_engine_2cb70(int a);
 int title_016e0(const char *fmt, ...);
 
 void title_05a70(int arg)
@@ -521,7 +521,7 @@ void title_05a70(int arg)
     for (i = 0; i < 24; i++) {
         if (g_2cca0[i].owner_30 == (TitleObject *)arg) {
             if ((g_2cca0[i].flags_34 & mask) == 0) {
-                title_0cc00(i);
+                dispatch_engine_2cb70(i);
             }
             g_2cca0[i].owner_30 = 0;
         }
@@ -542,7 +542,7 @@ void title_05ad0(unsigned short id, TitleObject *owner)
     if (owner == 0) {
         for (i = 0; i < 24; i++) {
             if (bank == g_2cca0[i].word_0c && sample == g_2cca0[i].unknown_0e) {
-                title_0cc00(i);
+                dispatch_engine_2cb70(i);
                 if (g_2cca0[i].owner_30 != 0) {
                     g_2cca0[i].owner_30->unknown_06c = 0;
                     g_2cca0[i].owner_30 = 0;
@@ -552,7 +552,7 @@ void title_05ad0(unsigned short id, TitleObject *owner)
     } else {
         for (i = 0; i < 24; i++) {
             if (owner == g_2cca0[i].owner_30 && bank == g_2cca0[i].word_0c && sample == g_2cca0[i].unknown_0e) {
-                title_0cc00(i);
+                dispatch_engine_2cb70(i);
                 if (g_2cca0[i].owner_30 != 0) {
                     g_2cca0[i].owner_30->unknown_06c = 0;
                     g_2cca0[i].owner_30 = 0;
@@ -579,7 +579,7 @@ void title_05bc0(unsigned short id)
     title_016e0("\n ClearAllSoundFx_Excpt(%d)", id & ~0xf800u);
     for (i = 0; i < 24; i++) {
         if (bank != g_2cca0[i].word_0c || sample != g_2cca0[i].unknown_0e) {
-            title_0cc00(i);
+            dispatch_engine_2cb70(i);
             g_2cca0[i].word_0c = 0xff;
             g_2cca0[i].unknown_0e = 0;
             g_2cca0[i].owner_30 = 0;

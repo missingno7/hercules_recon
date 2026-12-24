@@ -80,7 +80,7 @@ void title_0c6d0(int a);
 void title_0c890(unsigned short *rect, int value);
 void title_0c8b0(char *a0, int a1, int a2, int a3, int a4, int a5, int a6);
 void title_0c990(int a, int b);
-void title_0cc80(void (*callback)(void));
+void dispatch_engine_2cc40(void (*callback)(void));
 void title_16300(void);
 void title_16470(void);
 

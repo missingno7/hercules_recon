@@ -69,25 +69,24 @@ def main(root, output, probe_overlay=None):
 int g_257e8 = 1;
 TitleEngineInterface g_engine_interface;
 void eng3_1abb0(void);
-void __cdecl title_0c390(void *, unsigned long);
+int title_0c390(int a, int b);
 void title_0ca00(void);
 #define title_0c1f0 PC_DLLEngineMain
 #define title_05fb0 eng3_1abb0
 """
     build_entry = output / "eng3_entry.c"
     output.mkdir(parents=True, exist_ok=True)
-    entry_body = source[begin:end]
-    old_save = "title_0c390((int)g_engine_interface.arena_008, (int)g_engine_interface.arena_bytes_00c);"
-    if entry_body.count(old_save) != 1:
-        raise ValueError("review the changed shared save-arena call")
-    body = header + entry_body.replace(old_save,
-        "title_0c390(g_engine_interface.arena_008, g_engine_interface.arena_bytes_00c);")
+    body = header + source[begin:end]
+    # The slot wrappers of the same shared unit that ENG3 contains; its other functions belong to TITLE.
+    sys.path.insert(0, str(root / "scripts"))
+    from refinery_forms import function_text, replace_function
+
+    for row in sorted(ledger, key=lambda row: int(row["rva"], 16)):
+        if row["target"] == entry["target"] and row["source"] == entry["source"] and row is not entry:
+            body += "\n" + function_text(source, row["symbol"].lstrip("_")) + "\n"
     write_changed(build_entry, body)
     # These four providers are accepted in handlers_121c0.c. The older
     # copies in actor_handlers.c have no separate native entry.
-    sys.path.insert(0, str(root / "scripts"))
-    from refinery_forms import replace_function
-
     actor_path = "src/eng3/actor_handlers.c"
     actor_unit = replacements.get(actor_path, root / actor_path)
     actor_source = actor_unit.read_text(encoding="utf-8")

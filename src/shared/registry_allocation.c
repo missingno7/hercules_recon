@@ -14,7 +14,7 @@ extern PendingActionGroup *pending_action_group_table[];
 extern unsigned short pending_action_group_limit;
 extern HostAllocationCallback host_allocation_callback;
 
-/* Duplicate retained for proof; canonical providers: src/eng1/engine_file_bridge.c, src/eng3/interface_wrappers.c. */
+/* Duplicate retained for proof; canonical providers: src/eng1/engine_file_bridge.c, src/title/u0c1f0.c. */
 void *title_0c450(void **slot, unsigned int bytes,
                               unsigned int flags)
 {

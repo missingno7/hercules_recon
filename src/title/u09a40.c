@@ -120,7 +120,7 @@ void title_0ca30(void);
 void title_1d770(void);
 void title_0c9c0(int a, int b);
 int title_0c9e0(int a, int b);
-unsigned int title_0c4a0(unsigned int a);
+unsigned int random_limit(unsigned int a);
 void title_09a40(void);
 void title_09c90(void);
 void title_0a020(void);
@@ -412,21 +412,21 @@ void title_0a300(void)
 {
     switch (g_2a208) {
     case 0:
-        if (title_0c4a0(0x12c) < 2) {
+        if (random_limit(0x12c) < 2) {
             if (g_2a1e8 == 0 || g_2a1e8 == 8)
                 g_2a1e8 = 1;
         }
-        if (title_0c4a0(0x12c) < 2) {
+        if (random_limit(0x12c) < 2) {
             if (g_2a1e0 == 0 || g_2a1e0 == 5)
                 g_2a1e0 = 1;
         }
         break;
     case 1:
-        if (title_0c4a0(0x12c) < 2) {
+        if (random_limit(0x12c) < 2) {
             if (g_2a1e8 == 0 || g_2a1e8 == 8)
                 g_2a1e8 = 1;
         }
-        if (title_0c4a0(0xc8) < 2) {
+        if (random_limit(0xc8) < 2) {
             if (g_2a1c4 == 0 || g_2a1c4 == 3)
                 g_2a1c4 = 4;
         }
@@ -434,11 +434,11 @@ void title_0a300(void)
             g_2a1e0 = 3;
         break;
     case 2:
-        if (title_0c4a0(0x12c) < 2) {
+        if (random_limit(0x12c) < 2) {
             if (g_2a1e0 == 0 || g_2a1e0 == 5)
                 g_2a1e0 = 1;
         }
-        if (title_0c4a0(0x12c) < 2) {
+        if (random_limit(0x12c) < 2) {
             if (g_2a1c4 == 0 || g_2a1c4 == 3)
                 g_2a1c4 = 4;
         }

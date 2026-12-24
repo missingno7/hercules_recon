@@ -82,7 +82,7 @@ void title_0c450(void *out, int size, int flags);
 void title_0cb50(TitlePolyGT4 *p);
 void title_0c6c0(TitlePolyGT4 *p);
 void title_0c6d0(int a);
-void title_0cc70(int a);
+void dispatch_engine_2cc30(int a);
 void title_0c670(void *p, int a, int b, int c);
 int title_0c860(int tp, int abr, int x, int y);
 void title_0caf0(TitleTPage *p, int dfe, int dtd, int tpage);
@@ -394,7 +394,7 @@ void title_02a20(void)
     rc[2] = 0x140;
     rc[3] = 0x200;
     title_0c6d0(0);
-    title_0cc70(0);
+    dispatch_engine_2cc30(0);
     title_0c670(rc, 0, 0, 0);
     title_0c6d0(0);
 }

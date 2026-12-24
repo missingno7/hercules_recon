@@ -127,7 +127,7 @@ static int pw_code_102;
 static int s_pw_code104_seen;
 
 TitleObject *title_17ad0(int a, int b, int c, int d, int e);
-int title_0c4a0(int a);
+int random_limit(int a);
 int title_0c4c0(void);
 int title_0cce0(void);
 int title_0cd30(void);
@@ -348,7 +348,7 @@ void title_0d250(TitleObject *s) {
     s->unknown_03e = 0x14;
     s->unknown_054 |= 5;
     s->unknown_023 = 6;
-    s->unknown_034 = title_0c4a0(3) + 0xb6;
+    s->unknown_034 = random_limit(3) + 0xb6;
     s->unknown_074 += rand(0x400);
 }
 
@@ -397,7 +397,7 @@ int title_0d380(int a, int b)
         if (s_password_sprite_list[idx] != 0) {
             s_password_sprite_list[idx]->unknown_000 = a;
             s_password_sprite_list[idx]->unknown_004 = b;
-            s_password_sprite_list[idx]->unknown_04a = title_0c4a0(0x80);
+            s_password_sprite_list[idx]->unknown_04a = random_limit(0x80);
             return (unsigned int)s_password_sprite_list[idx]->unknown_04a >> 1;
         }
     }
@@ -1100,7 +1100,7 @@ void title_0d910(TitleObject *obj)
         break;
     case 20:
         ((TitleCtxView *)g_engine_interface.context_004)->byte_012 = 0xff;
-        switch (title_0c4a0(5)) {
+        switch (random_limit(5)) {
         case 0: s_pass_speech_ticks = title_0c4d0(7); break;
         case 1: s_pass_speech_ticks = title_0c4d0(0x14); break;
         case 2: s_pass_speech_ticks = title_0c4d0(6); break;
@@ -1148,28 +1148,28 @@ void title_0d910(TitleObject *obj)
             title_0c4e0();
             s_pass_speech_ticks = 0;
         }
-        title_0c4a0(0xdebd7);
+        random_limit(0xdebd7);
         switch (pw_step) {
         case 4:
         case 5:
         case 6:
-            s_fourth_dial->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + s_fourth_dial->unknown_000,
-                                                s_fourth_dial->unknown_004 - (title_0c4a0(0xc) << 16));
+            s_fourth_dial->unknown_04a += title_0d380(((random_limit(0x18) - 0xc) << 16) + s_fourth_dial->unknown_000,
+                                                s_fourth_dial->unknown_004 - (random_limit(0xc) << 16));
             s_fourth_dial->unknown_034++;
             if (s_fourth_dial->unknown_034 >= 0x11c) s_fourth_dial->unknown_034 = 0xc4;
         case 3:
-            pass_dial_3->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_3->unknown_000,
-                                                pass_dial_3->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_3->unknown_04a += title_0d380(((random_limit(0x18) - 0xc) << 16) + pass_dial_3->unknown_000,
+                                                pass_dial_3->unknown_004 - (random_limit(0xc) << 16));
             pass_dial_3->unknown_034++;
             if (pass_dial_3->unknown_034 >= 0x1de) pass_dial_3->unknown_034 = 0x186;
         case 2:
-            pass_dial_2->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_2->unknown_000,
-                                                pass_dial_2->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_2->unknown_04a += title_0d380(((random_limit(0x18) - 0xc) << 16) + pass_dial_2->unknown_000,
+                                                pass_dial_2->unknown_004 - (random_limit(0xc) << 16));
             pass_dial_2->unknown_034++;
             if (pass_dial_2->unknown_034 >= 0x17d) pass_dial_2->unknown_034 = 0x125;
         case 1:
-            pass_dial_1->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_1->unknown_000,
-                                                pass_dial_1->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_1->unknown_04a += title_0d380(((random_limit(0x18) - 0xc) << 16) + pass_dial_1->unknown_000,
+                                                pass_dial_1->unknown_004 - (random_limit(0xc) << 16));
             pass_dial_1->unknown_034++;
             if (pass_dial_1->unknown_034 >= 0x23f) pass_dial_1->unknown_034 = 0x1e7;
             pass_dial_1->unknown_04a += (0x80 - pass_dial_1->unknown_04a) >> 1;

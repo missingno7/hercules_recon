@@ -373,6 +373,14 @@ void eng3_0e700(Actor *o)
     o->y += 0x100000;
 }
 
+/* 0xe790, in address order (ledger row of init_defaults_e790). */
+void init_defaults_e790(Actor *o)
+{
+    o->flags = 0x202;
+    o->sprite = 0;
+    o->state = 8;
+}
+
 void eng3_0e7b0(Actor *o)
 {
     short d[6];

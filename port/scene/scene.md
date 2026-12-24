@@ -180,7 +180,7 @@ colour, hidden state, the actual palette/LUTs, and the host shade scalar.
 The only direct host invocation outside the slot is FF (remap, no scalar write).
 No surface remap is replayed by extraction. Read
 `src/pc/host_graphics_06440.cpp::host_070c0`, ENG3 `handlers_16240.cpp` and
-`handlers_279a0.c`, and renderer-contract composition/writer inventories next.
+`handlers_26b40.c`, and renderer-contract composition/writer inventories next.
 ENG1 and TITLE have no L2 reader yet. Their diagnostic runs test that enabling
 the boundary leaves their existing output unchanged; they do not prove ENG1
 scene coverage.

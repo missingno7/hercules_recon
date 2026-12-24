@@ -76,7 +76,7 @@ static u32 measured_script_prefix_length(const u8 *script)
     return 0UL;
 }
 
-/* Duplicate retained for proof; canonical providers: src/eng1/control_unit_2c030.c, src/eng3/actor_services_1e000.c. */
+/* Duplicate retained for proof; canonical providers: src/eng1/control_unit_2c030.c, src/title/u0c1f0.c. */
 void __cdecl dispatch_local_2c9b0(void *record, const void *rectangle,
                                   u32 mode, u32 key)
 {

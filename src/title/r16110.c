@@ -45,14 +45,14 @@ void title_016e0(char *text);
 void title_0c410(int a, int b);
 void title_0c430(int a, int b);
 void title_0c890(unsigned short *rect, int value);
-void title_0cc70(int a);
+void dispatch_engine_2cc30(int a);
 void title_0c2f0(void);
 void title_0c480(void);
 void title_0c5c0(void);
 void title_1d4e0(void);
 void title_0c8e0(unsigned short *rect, int a, int b);
 void title_0c370(int a, int b, int c, int d, int e);
-void title_0cc80(void (*callback)(void));
+void dispatch_engine_2cc40(void (*callback)(void));
 void title_0c320(void);
 void title_0c270(void);
 void title_0c3d0(char *text, char *name);
@@ -78,12 +78,12 @@ void title_16300(void)
     title_0c890(&box[4], g_2b370);
 
     if (g_engine_interface.context_004->unknown_0e4 != 0) {
-        title_0cc70(0);
+        dispatch_engine_2cc30(0);
         title_0c2f0();
         title_0c480();
         while (g_engine_interface.context_004->suppress_auto_close_0e0 != 0 &&
                g_engine_interface.context_004->unknown_0e4 != 0) {
-            title_0cc70(0);
+            dispatch_engine_2cc30(0);
             title_0c2f0();
             title_0c480();
         }
@@ -102,7 +102,7 @@ void title_16300(void)
 
     g_engine_interface.context_004->unknown_128 = 0x18;
     title_0c370(0x140, 0, 2, 2, 0);
-    title_0cc80(title_0c320);
+    dispatch_engine_2cc40(title_0c320);
 
     if (g_engine_interface.context_004->unknown_0e4 != 0) {
         title_0c270();
@@ -721,7 +721,7 @@ void title_164b0(TitleProc *self)
     case 0xd2:
         title_0c540(1);
         title_0c370(0x140, 0x100, -4, -4, 0x100);
-        title_0cc80(title_0c320);
+        dispatch_engine_2cc40(title_0c320);
         GS->unknown_128 = 0x14;
         {
             unsigned short rect[4];
@@ -848,7 +848,7 @@ void title_164b0(TitleProc *self)
         }
         title_0c540(1);
         title_0c370(0x140, 0x100, -4, -4, 0x100);
-        title_0cc80(title_0c320);
+        dispatch_engine_2cc40(title_0c320);
         GS->unknown_128 = 0x14;
         {
             void *handle = 0;

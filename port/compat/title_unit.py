@@ -11,7 +11,7 @@ DECLARATIONS = {
          "void title_047d0(unsigned short *src, int row, int n);"),
         ("\nvoid title_03100();\n", "\n"),
     ),
-    "u0c1f0.c": (("unsigned int title_0c4a0(unsigned int a);\n", ""),),
+    "u0c1f0.c": (("unsigned int random_limit(unsigned int a);\n", ""),),
     "r16110.c": (("extern unsigned short g_25f50[];", "extern short g_25f50[];"),),
 }
 
@@ -26,7 +26,7 @@ DISPLAY_CALLS = (
      b"title_0c370(0x140, 0x100, -4, -4, 0x100);", b"",
      b"hercules_title_display_environment(0x140, 0x100, 0x04, 0x140, 0x100);"),
     (b"", b"title_0c370(0x140, 0x100, -4, -4, 0x100);",
-     b"\n        title_0cc80(title_0c320);\n        GS->unknown_128 = 0x14;\n        {\n            void *handle = 0;",
+     b"\n        dispatch_engine_2cc40(title_0c320);\n        GS->unknown_128 = 0x14;\n        {\n            void *handle = 0;",
      b"hercules_title_display_environment(0x140, 0x100, 0xac, 0x140, 0x100);"),
 )
 

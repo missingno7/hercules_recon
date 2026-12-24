@@ -489,6 +489,11 @@ done:
     }
 }
 
+/* 0x2390: empty entry in address order (ledger row eng3.empty_2390). */
+void eng3_empty_2390(void)
+{
+}
+
 void eng3_023a0(Actor *o)
 {
     if (o->state == 0)
@@ -1844,6 +1849,19 @@ void eng3_05070(Actor *o)
         if (eng3_1b920(o, 0x100))
             remove_actor(o);
     }
+}
+
+/* 0x53a0, in address order (ledger row of reset_state_53a0). */
+void reset_state_53a0(Actor *s)
+{
+    s->state = 2;
+    s->unknown_11e = 8;
+    s->unknown_dc = 0x18;
+    s->unknown_126 = 0;
+    s->unknown_98 = 0;
+    s->unknown_d8 = 0;
+    s->unknown_e0 = 0;
+    s->unknown_116 = 0;
 }
 
 void eng3_053f0(Actor *o)

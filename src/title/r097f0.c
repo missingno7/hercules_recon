@@ -85,7 +85,7 @@ void title_0ca30(void);
 void title_1d770(void);
 void title_0c9c0(int a, int b);
 int title_0c9e0(int a, int b);
-unsigned int title_0c4a0(unsigned int a);
+unsigned int random_limit(unsigned int a);
 void title_09a40(void);
 void title_09c90(void);
 void title_0a020(void);
@@ -169,7 +169,7 @@ void title_09920(void)
     rc[2] = 0x1e0;
     rc[3] = 0x200;
     title_0c6d0(0);
-    title_0cc70(0);
+    dispatch_engine_2cc30(0);
     title_0cae0(0);
     title_0c670(rc, 0, 0, 0);
     title_0c6d0(0);

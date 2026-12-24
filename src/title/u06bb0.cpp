@@ -182,8 +182,9 @@ static unsigned char g_unused_2a090[0x10] = {0};
 #endif
 /* Shared indexed pairs (0x8ae0, 0x8f50, 0x9350). The next independent
    cells in ENG1 (6fee8..6ff88) and ENG3 (3fbd0..3fc70) bound the same
-   0xa0-byte span. Twenty rows is a capacity hypothesis. */
-TitleTab g_2a0a0[20] = {0};
+   0xa0-byte span. Twenty rows is a capacity hypothesis. One name in every module:
+   the engines index the same table as g_kind_info (it was g_2a0a0 here). */
+TitleTab g_kind_info[20] = {0};
 
 extern int g_2cc64;
 extern int g_2cc60;
@@ -352,7 +353,7 @@ extern unsigned short g_title_alternate_low_start;
 /* ---- callees ---- */
 
 void title_054f0(int a, int b);
-unsigned int title_0c4a0(int a);
+unsigned int random_limit(int a);
 TitleRec *title_08900(int flags);
 void *title_08d80(unsigned long flags);
 void *title_091a0(unsigned long flags);
@@ -792,9 +793,9 @@ void title_07510(TitleProc *self)
             title_08320();
             title_08140();
             title_199b0(0xf8);
-            if (title_0c4a0(100) < 7) {
-                pick = title_0c4a0(0x18) * 2;
-                kind = title_0c4a0(3);
+            if (random_limit(100) < 7) {
+                pick = random_limit(0x18) * 2;
+                kind = random_limit(3);
                 title_19a40(0xf8, 0x2002,
                             (g_242e8[pick] + g_2a044 - 0x98) << 16,
                             (g_242e8[pick + 1] + g_2a03c - 0x84) << 16,
@@ -1203,7 +1204,7 @@ void title_08320(void)
         g_2a014 = 0;
     }
     if (g_29e08->frame_34 < 0x2e) {
-        g_2a03c = -title_0c4a0(0x10);
+        g_2a03c = -random_limit(0x10);
     } else {
         g_2a03c = 0;
         g_2a07c = 2;
@@ -1429,8 +1430,8 @@ int title_08ae0(TitleObj *p)
         return 1;
     }
     index = p->w38;
-    flags = *(unsigned short *)(frame + g_2a0a0[index].a + 0xc);
-    frame += g_2a0a0[index].a;
+    flags = *(unsigned short *)(frame + g_kind_info[index].a + 0xc);
+    frame += g_kind_info[index].a;
     if (flags & 0x2000)
         return 0;
     if (flags & 0x100) {
@@ -1615,8 +1616,8 @@ int title_08f50(TitleObj *p)
             return 1;
         }
         ax = p->w38;
-        cx = *(unsigned short *)(edi + g_2a0a0[ax].a + 0xc);
-        edi += g_2a0a0[ax].a;
+        cx = *(unsigned short *)(edi + g_kind_info[ax].a + 0xc);
+        edi += g_kind_info[ax].a;
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {
@@ -1805,8 +1806,8 @@ int title_09350(TitleObj *p)
             return 1;
         }
         ax = p->w38;
-        cx = *(unsigned short *)(edi + g_2a0a0[ax].a + 0xc);
-        edi += g_2a0a0[ax].a;
+        cx = *(unsigned short *)(edi + g_kind_info[ax].a + 0xc);
+        edi += g_kind_info[ax].a;
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {

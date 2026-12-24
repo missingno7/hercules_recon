@@ -999,7 +999,7 @@ static void initialize_title_host(void)
     host_table.slot_060 = reset_display_context;
     host_table.slot_064 = request_title_engine;
     host_table.slot_068 = load_title_resource;
-    bind_opaque_slot(&host_table.unused_06c, (TitleSlot)host_016b0); /* EXE 0x16b0, host_sound_015d0.cpp */
+    host_table.slot_06c = (TitleSlot)host_016b0; /* EXE 0x16b0, host_sound_015d0.cpp */
     host_table.slot_070 = host_music_load_1110; /* EXE 0x1110, host_music.c */
     host_table.slot_074 = host_sfx_load_1330; /* EXE 0x1330, host_sfx.c */
     host_table.slot_078 = allocate_title_block;
@@ -1008,15 +1008,15 @@ static void initialize_title_host(void)
     host_table.slot_084 = (TitleSlot)host_041a0;
     host_table.slot_088 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_08c = (TitleSlot)host_01d80; /* EXE 0x01d80, host_psx_shim_01bd0.c */
-    bind_opaque_slot(&host_table.unused_090, (TitleSlot)host_music_signal_1090); /* EXE 0x1090, host_music.c */
+    host_table.slot_090 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, host_music.c */
     host_table.slot_094 = (TitleSlot)host_04260;
-    bind_opaque_slot(&host_table.unused_098, (TitleSlot)host_04280); /* EXE 0x4280, host_psx_shim_041a0.c */
+    host_table.slot_098 = (TitleSlot)host_04280; /* EXE 0x4280, host_psx_shim_041a0.c */
     bind_opaque_slot(&host_table.unused_09c, (TitleSlot)host_sector_read); /* EXE 0x3d00, host_sector_io.c */
 #ifdef HERCULES_TRACE_BOOT
     if (resource_trace)
         bind_opaque_slot(&host_table.unused_09c, (TitleSlot)trace_sector_read);
 #endif
-    bind_opaque_slot(&host_table.unused_0a0, (TitleSlot)shrink_relocate); /* EXE 0x4690, host_pool_shrink.c */
+    host_table.slot_0a0 = (TitleSlot)shrink_relocate; /* EXE 0x4690, host_pool_shrink.c */
     host_table.slot_0a4 = reinitialize_title_pool;
     host_table.slot_0ac = host_01ee0; /* EXE 0x01ee0, host_psx_shim_01bd0.c */
     host_table.slot_0b0 = (TitleSlot)host_01dd0; /* EXE 0x01dd0, host_psx_shim_01bd0.c */
@@ -1032,7 +1032,7 @@ static void initialize_title_host(void)
     /* EXE 0x4300, 0xa4a0: host_frame_adapters.c. */
     host_table.slot_0c8 = (TitleSlot)host_pair_frame_initialize;
     host_table.slot_280 = (TitleSlot)host_frame_header_copy;
-    bind_opaque_slot(&host_table.unused_2ac, (TitleSlot)host_mode_packet_adapter); /* EXE 0xa540, host_mode_packet.c */
+    host_table.slot_2ac = (TitleSlot)host_mode_packet_adapter; /* EXE 0xa540, host_mode_packet.c */
     host_table.slot_0cc = (TitleSlot)host_callback_42e0; /* EXE 0x42e0 */
     host_table.slot_0d0 = (TitleSlot)host_01a00; /* EXE 0x1a00, host_sound_015d0.cpp */
     host_table.slot_0d4 = (TitleSlot)host_017d0; /* EXE 0x17d0, host_sound_015d0.cpp */
@@ -1040,7 +1040,7 @@ static void initialize_title_host(void)
     host_table.slot_0dc = (TitleSlot)host_015d0; /* EXE 0x15d0, host_sound_015d0.cpp */
     host_table.slot_0e0 = (TitleSlot)host_04240;
     host_table.slot_0e4 = (TitleSlot)host_01610; /* EXE 0x1610, host_sound_015d0.cpp */
-    bind_opaque_slot(&host_table.unused_0e8, (TitleSlot)host_music_signal_1090); /* EXE 0x1090, host_music.c */
+    host_table.slot_0e8 = (TitleSlot)host_music_signal_1090; /* EXE 0x1090, host_music.c */
     host_table.slot_0ec = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_0f0 = (TitleSlot)host_01f50; /* EXE 0x01f50, host_psx_shim_01bd0.c */
     host_table.slot_0f4 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
@@ -1067,22 +1067,22 @@ static void initialize_title_host(void)
     host_table.slot_198 = (TitleSlot)host_0b430;
     host_table.slot_19c = (TitleSlot)host_0b840;
     host_table.slot_1a0 = (TitleSlot)host_0b4b0;
-    bind_opaque_slot(&host_table.unused_1a4, (TitleSlot)host_0b740); /* EXE B740, host_gte_0b2f0.c */
+    host_table.slot_1a4 = (TitleSlot)host_0b740; /* EXE B740, host_gte_0b2f0.c */
     host_table.slot_1a8 = (TitleSlot)host_0b920;
     host_table.slot_1ac = (TitleSlot)host_0b320;
     host_table.slot_1b0 = (TitleSlot)host_0b880;
-    bind_opaque_slot(&host_table.unused_1b4, (TitleSlot)host_0b8f0); /* EXE 0xb8f0, host_gte_0b2f0.c */
+    host_table.slot_1b4 = (TitleSlot)host_0b8f0; /* EXE 0xb8f0, host_gte_0b2f0.c */
     host_table.slot_1b8 = (TitleSlot)host_0b8c0;
     host_table.slot_1bc = (TitleSlot)host_0b2f0;
     host_table.slot_1c0 = (TitleSlot)host_0b4a0;
-    bind_opaque_slot(&host_table.unused_1c4, (TitleSlot)host_0b810); /* EXE B810, geometry.md */
+    host_table.slot_1c4 = (TitleSlot)host_0b810; /* EXE B810, geometry.md */
     host_table.slot_1c8 = (TitleSlot)host_0b720;
     host_table.slot_1d4 = (TitleSlot)host_0b5c0;
     host_table.slot_1d8 = (TitleSlot)host_0b570;
-    bind_opaque_slot(&host_table.unused_1dc, (TitleSlot)host_0b660); /* EXE B660, module_packets.md */
+    host_table.slot_1dc = (TitleSlot)host_0b660; /* EXE B660, module_packets.md */
     host_table.slot_1e0 = (TitleSlot)host_0b310;
     host_table.slot_1e4 = (TitleSlot)host_0b870;
-    bind_opaque_slot(&host_table.unused_1e8, (TitleSlot)host_0a3a0); /* EXE 0xa3a0, host_gpu_0a3a0.c */
+    host_table.slot_1e8 = (TitleSlot)host_0a3a0; /* EXE 0xa3a0, host_gpu_0a3a0.c */
     host_table.slot_1f4 = pack_projection_page;
     host_table.slot_1f8 = original_empty_callback;
     host_table.slot_204 = upload_title_rect;
@@ -1109,24 +1109,24 @@ static void initialize_title_host(void)
     host_table.slot_298 = host_zero_callback;
     host_table.slot_29c = host_zero_callback;
     host_table.slot_2a0 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
-    bind_opaque_slot(&host_table.unused_2a4, (TitleSlot)host_packet_fields_0a5f0); /* EXE 0xa5f0, packet_field_neighbors.c, F3 clipping packet */
-    bind_opaque_slot(&host_table.unused_2b0, (TitleSlot)host_packet_fields_0a610); /* EXE 0xa610, packet_field_neighbors.c, command 01 VRAM move */
+    host_table.slot_2a4 = (TitleSlot)host_packet_fields_0a5f0; /* EXE 0xa5f0, packet_field_neighbors.c, F3 clipping packet */
+    host_table.slot_2b0 = (TitleSlot)host_packet_fields_0a610; /* EXE 0xa610, packet_field_neighbors.c, command 01 VRAM move */
     host_table.slot_2b4 = (TitleSlot)host_0a4c0; /* EXE 0xa4c0, host_gpu_0a3a0.c */
     host_table.slot_2b8 = (TitleSlot)host_0b970; /* EXE 0xb970, host_gte_0b2f0.c */
     host_table.slot_2bc = (TitleSlot)host_0b990; /* EXE 0xb990, host_gte_0b2f0.c */
     host_table.slot_2c8 = (TitleSlot)host_packet_command_0a570; /* EXE 0xa570, packet_command_setters.c */
-    bind_opaque_slot(&host_table.unused_2cc, (TitleSlot)host_packet_command_0a580); /* EXE 0xa580, packet_command_setters.c */
+    host_table.slot_2cc = (TitleSlot)host_packet_command_0a580; /* EXE 0xa580, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2d0, (TitleSlot)host_packet_command_0a590); /* EXE 0xa590, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2d4, (TitleSlot)host_packet_command_0a5a0); /* EXE 0xa5a0, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2d8, (TitleSlot)host_packet_command_0a5b0); /* EXE 0xa5b0, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2dc, (TitleSlot)host_packet_command_0a5c0); /* EXE 0xa5c0, packet_command_setters.c */
     bind_opaque_slot(&host_table.unused_2e8, (TitleSlot)host_0a480); /* EXE 0xa480, host_gpu_0a3a0.c */
     host_table.slot_2e0 = (TitleSlot)host_packet_command_0a5d0; /* EXE 0xa5d0, packet_command_setters.c */
-    bind_opaque_slot(&host_table.unused_2f0, (TitleSlot)host_packet_command_0a5e0); /* e3up/153, EXE 0xa5e0 */
+    host_table.slot_2f0 = (TitleSlot)host_packet_command_0a5e0; /* e3up/153, EXE 0xa5e0 */
     host_table.slot_2ec = host_zero_callback;
     host_table.slot_300 = host_0c0f0; /* EXE 0xc0f0, host_libsnd_0bf20.c */
     host_table.slot_310 = (TitleSlot)host_0c0e0; /* EXE 0xc0e0, host_libsnd_0bf20.c */
-    bind_opaque_slot(&host_table.unused_324, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
+    host_table.slot_324 = (TitleSlot)empty_host_callback; /* EXE 0xbe30, interface_callbacks.c */
     bind_opaque_slot(&host_table.unused_328, (TitleSlot)host_0c100); /* EXE 0xc100, host_libsnd_0bf20.c */
     host_table.slot_330 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     bind_opaque_slot(&host_table.unused_338, (TitleSlot)host_0c250); /* EXE 0xc250, host_libsnd_0bf20.c */
@@ -1134,8 +1134,8 @@ static void initialize_title_host(void)
     bind_opaque_slot(&host_table.unused_354, (TitleSlot)host_0c2b0); /* EXE 0xc2b0, host_libsnd_0bf20.c */
     host_table.slot_35c = (TitleSlot)host_0c200; /* EXE 0xc200, host_libsnd_0bf20.c */
     bind_opaque_slot(&host_table.unused_364, (TitleSlot)host_0c2d0); /* EXE 0xc2d0, host_libsnd_0bf20.c */
-    bind_opaque_slot(&host_table.unused_368, (TitleSlot)host_0c220); /* EXE 0xc220, host_libsnd_0bf20.c */
-    bind_opaque_slot(&host_table.unused_36c, (TitleSlot)empty_host_callback); /* EXE 0xbe30, interface_callbacks.c */
+    host_table.slot_368 = (TitleSlot)host_0c220; /* EXE 0xc220, host_libsnd_0bf20.c */
+    host_table.slot_36c = (TitleSlot)empty_host_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_370 = original_empty_callback; /* EXE 0xbe30, interface_callbacks.c */
     host_table.slot_374 = (TitleSlot)host_0c1c0; /* EXE 0xc1c0, host_libsnd_0bf20.c */
     bind_opaque_slot(&host_table.unused_378, (TitleSlot)host_sfx_program_attributes_be60); /* EXE 0xbe60, host_sfx.c */

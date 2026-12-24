@@ -136,25 +136,6 @@ void vec_diff_fixed_1420(const int *a, const int *b, short *out)
     out[2] = (short)((a[2] - b[2]) >> 16);
 }
 
-void reset_state_53a0(Actor *s)
-{
-    s->state = 2;
-    s->unknown_11e = 8;
-    s->unknown_dc = 0x18;
-    s->unknown_126 = 0;
-    s->unknown_98 = 0;
-    s->unknown_d8 = 0;
-    s->unknown_e0 = 0;
-    s->unknown_116 = 0;
-}
-
-void init_defaults_e790(Actor *o)
-{
-    o->flags = 0x202;
-    o->sprite = 0;
-    o->state = 8;
-}
-
 /* Duplicate retained for proof; canonical provider: src/eng3/handlers_121c0.c. */
 void init_flags_12190(Actor *o)
 {
@@ -179,46 +160,6 @@ void init_defaults_13840(Actor *o)
 {
     o->flags = 0x202;
     o->state = 8;
-}
-
-void setup_flags_145a0(Actor *o)
-{
-    o->flags = 0x10000;
-    o->render_flags |= 0x84;
-    o->mode = 5;
-    o->unknown_4a = 0;
-    o->sprite = 0;
-    o->category = 0;
-}
-
-void setup_flags_14820(Actor *o)
-{
-    o->flags = 0x10000;
-    o->render_flags |= 0x684;
-    o->mode = 5;
-    o->unknown_4a = 0;
-}
-
-void copy_vec_adjust_15410(Actor *o)
-{
-    const long *s = o->unknown_12c;
-    o->x = s[0];
-    o->y = s[1] - 0x40000;
-    o->z = s[2];
-}
-
-void init_state_27130(Actor *o)
-{
-    o->flags = 0x40202;
-    o->render_flags |= 0x10000000;
-    o->state = 2;
-    o->unknown_dc = 0x400000;
-    o->step = 0x200;
-    o->scale = 0x300;
-    o->ticks = 0;
-    o->unknown_4a = 0xfe;
-    o->unknown_126 = 0;
-    o->unknown_116 = 1;
 }
 
 typedef struct AnimationRecord AnimationRecord;

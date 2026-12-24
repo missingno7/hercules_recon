@@ -1,14 +1,14 @@
-#include <string.h>
+#include <stdlib.h>
 #include <stddef.h>
+#include <ctype.h>
 /* Measured compiler steering (owner ruling 2026-12-24): this whole-unit CRT
  * context closes 0x20190 and preserves all equal peers. 0x222c0 is equal only
  * with an x/y camera structure that the accepted scalar users do not share.
  * This selection does not identify the original includes. */
 /* solZ2: canonical owner names replace loader-zero aliases; storage unchanged. */
-/* ENG3.DLL 0x20010..0x22e40 (lane y6m merge of lane y6 and its sub-lanes, 2026-10-20).
- * Contents in address order: the tail of the engine-interface wrapper run 0x20010..0x20190 (its head,
- * 0x1f830.., is recorded in calibration/eng3/interface_wrappers.c, actor_services_1e000.c and the TITLE
- * u0c1f0 twin), the track renderer/camera code 0x20190..0x22b30, and the tile/spawn services
+/* ENG3.DLL 0x20190..0x22e40 (lane y6m merge of lane y6 and its sub-lanes, 2026-10-20; the interface
+ * wrappers 0x1f830..0x20190 are in src/title/u0c1f0.c, the unit the three modules share).
+ * Contents in address order: the track renderer/camera code 0x20190..0x22b30, and the tile/spawn services
  * 0x22b30..0x22e40 (ENG1 0x30010.. / TITLE r17ad0.c family).  One C++ unit (VC5 /TP base/index order),
  * functions in extern "C". Period toolchain headers may provide measured compiler
  * steering under the superseding owner ruling 2026-12-24; count-only declarations stay forbidden.
@@ -332,6 +332,7 @@ extern int eng3_1b650(short *bounds, int id, int mode, long x);
 
 /* track rebuild: layer count byte, allocator wrappers */
 extern signed char g_eng3_layer_count_40786;
+extern void title_0cb30(unsigned long a);
 extern void title_0c330(void *block);
 extern void *title_0c450(void **block, unsigned long size, unsigned long flags);
 
@@ -340,99 +341,6 @@ extern void title_02dc0(Actor *actor);
 extern void title_04410(Actor *actor);
 extern int eng3_24a80(Actor *actor);
 
-
-void dispatch_engine_2c9f0(unsigned long a)
-{
-    g_engine_interface.slot_2bc(a);
-}
-
-void dispatch_engine_2ca00(void *a)
-{
-    g_engine_interface.slot_2cc(a);
-}
-
-void dispatch_engine_2ca40(void *a)
-{
-    g_engine_interface.slot_2ec(a);
-}
-
-void eng1_2ca50(void *a)
-{
-    g_engine_interface.slot_2f0(a);
-}
-
-void dispatch_engine_2ca60(void *a)
-{
-    g_engine_interface.slot_300(a);
-}
-
-void dispatch_engine_2ca70(void *a, void *b)
-{
-    g_engine_interface.slot_310(a, b);
-}
-
-void dispatch_local_2ca90(void)
-{
-    g_engine_interface.slot_324();
-}
-
-void dispatch_engine_2caa0(void)
-{
-    g_engine_interface.slot_330();
-}
-
-void dispatch_engine_2cab0(void *a, void *b)
-{
-    g_engine_interface.slot_35c(a, b);
-}
-
-void dispatch_local_2cad0(void *a)
-{
-    g_engine_interface.slot_368(a);
-}
-
-void dispatch_local_2cae0(void)
-{
-    g_engine_interface.slot_36c();
-}
-
-void dispatch_engine_2caf0(void)
-{
-    g_engine_interface.slot_370();
-}
-
-void dispatch_engine_2cb00(void *a, void *b, void *c)
-{
-    g_engine_interface.slot_374(a, b, c);
-}
-
-void dispatch_engine_2cb70(void *a)
-{
-    g_engine_interface.slot_384(a);
-}
-
-/* 0x20120: interface slot 0x388 (recorded twin TITLE 0xc8b0; ENG3 link name _dispatch_engine_2cb80 in the
- * /Od sound unit calibration/eng1/sound_od.c). */
-/* Duplicate retained for proof; canonical provider: src/eng1/audio_host.c. */
-int dispatch_engine_2cb80(int a, int b, int c, int d, int e, int f, int g)
-{
-    return g_engine_interface.slot_388(a, b, c, d, e, f, g);
-}
-
-void dispatch_engine_2cbb0(void *a, void *b, void *c)
-{
-    g_engine_interface.slot_390(a, b, c);
-}
-
-void dispatch_engine_2cc30(unsigned long a)
-{
-    g_engine_interface.slot_3e0(a);
-}
-
-void dispatch_engine_2cc40(void *a)
-{
-    g_engine_interface.slot_3e4(a);
-}
 
 static __inline unsigned char *relative_list(short *field)
 {
@@ -1423,7 +1331,7 @@ void eng3_22070(void)
     g_eng3_view_405a0.unknown_1c = grid_y;
     g_eng3_view_405a0.column = ((g_eng3_camera_z_405e8 + 0x40) >> 7) + 6;
     eng3_slot_2b8(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
-    dispatch_engine_2c9f0(g_eng3_focal_40624);
+    title_0cb30(g_eng3_focal_40624);
 }
 
 static __inline long half_width(short width)

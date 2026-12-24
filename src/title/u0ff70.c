@@ -97,7 +97,7 @@ static int g_2ab10 = 0;
 static int g_2ab14 = 0;
 static int g_2ab18 = 0;
 int title_0cce0(void);
-int title_0c4a0(int a);
+int random_limit(int a);
 int title_0cd30(void);
 void title_0c4e0(void);
 void title_054f0(int a, int b);

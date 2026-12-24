@@ -316,6 +316,17 @@ void eng3_142b0(Actor *o)
         o->scale = 0;
 }
 
+/* 0x145a0, in address order (ledger row of setup_flags_145a0). */
+void setup_flags_145a0(Actor *o)
+{
+    o->flags = 0x10000;
+    o->render_flags |= 0x84;
+    o->mode = 5;
+    o->unknown_4a = 0;
+    o->sprite = 0;
+    o->category = 0;
+}
+
 void eng3_145d0(Actor *o)
 {
     Actor *p = o->attachment;
@@ -385,6 +396,15 @@ void eng3_14760(Actor *o)
     o->y = g_eng3_trail_41d60[0].y;
     o->z = g_eng3_trail_41d60[0].z;
     o->profile = g_eng3_trail_41d60[o->unknown_116].profile;
+}
+
+/* 0x14820, in address order (ledger row of setup_flags_14820). */
+void setup_flags_14820(Actor *o)
+{
+    o->flags = 0x10000;
+    o->render_flags |= 0x684;
+    o->mode = 5;
+    o->unknown_4a = 0;
 }
 
 void eng3_14850(Actor *o)
@@ -717,6 +737,15 @@ void eng3_153b0(Actor *o)
     g_eng3_effect_37b68.y = o->unknown_12c[1] >> 16;
     g_eng3_effect_37b68.z = o->unknown_12c[2] >> 16;
     eng3_078f0(o, o->image);
+}
+
+/* 0x15410, in address order (ledger row of copy_vec_adjust_15410). */
+void copy_vec_adjust_15410(Actor *o)
+{
+    const long *s = o->unknown_12c;
+    o->x = s[0];
+    o->y = s[1] - 0x40000;
+    o->z = s[2];
 }
 
 void eng3_15440(Actor *o)

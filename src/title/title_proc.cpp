@@ -191,7 +191,7 @@ void title_1d590(void);
 int title_0c540(int a);
 void title_04b70(int a, int b);
 int title_17ad0(int a, int b, int c, int d, int e);
-int title_0cb60(int a);
+int dispatch_engine_2ca40(int a);
 void title_0c470(void);
 void title_04660(void);
 void title_0c2f0(void);
@@ -202,8 +202,8 @@ void title_04aa0(void);
 void title_028c0(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k);
 void title_02b70(void);
 int title_0c6d0(int a);
-int title_0cc80(int a);
-int title_0cc70(int a);
+int dispatch_engine_2cc40(int a);
+int dispatch_engine_2cc30(int a);
 void title_0c4c0(void);
 void title_041d0(void);
 void title_04870(void);
@@ -259,7 +259,7 @@ void title_05fb0(void)
     default:
         return;
     }
-    CTX->unknown_034 = title_0cb60((int)g_engine_interface.data_010 + 0x400);
+    CTX->unknown_034 = dispatch_engine_2ca40((int)g_engine_interface.data_010 + 0x400);
     title_0c470();
     title_04660();
     title_0c2f0();
@@ -267,7 +267,7 @@ void title_05fb0(void)
     title_04b00();
     title_08770();
     title_04aa0();
-    title_0cb60(CTX->unknown_034);
+    dispatch_engine_2ca40(CTX->unknown_034);
     if (*(unsigned short *)&CTX->unknown_058[0x60 - 0x58] != 0) {
         if ((CTX->unknown_128 & 0x0a) == 0) {
             g_29fb0 += 1;
@@ -285,21 +285,21 @@ void title_05fb0(void)
     if (g_29fb0 > 2) {
         title_028c0(0x26, 0x64, 0xe6, 0x5c, 0x80, 0x80, 0x80, 0x40, 2, 3, 0x4fc);
     }
-    CTX->unknown_034 = title_0cb60((int)g_engine_interface.data_010 + 0x400);
+    CTX->unknown_034 = dispatch_engine_2ca40((int)g_engine_interface.data_010 + 0x400);
     title_02b70();
-    title_0cb60(CTX->unknown_034);
+    dispatch_engine_2ca40(CTX->unknown_034);
     title_0c6d0(0);
     g_29fa4 = 1;
-    g_previous_callback = title_0cc80((int)title_05d60);
-    title_0cc70(0);
-    title_0cc80(g_previous_callback);
+    g_previous_callback = dispatch_engine_2cc40((int)title_05d60);
+    dispatch_engine_2cc30(0);
+    dispatch_engine_2cc40(g_previous_callback);
     title_0c4c0();
     CTX->unknown_03c = g_2a244;
-    CTX->unknown_054 = title_0cc70(1);
-    CTX->unknown_034 = title_0cb60((int)g_engine_interface.data_010 + 0x400);
+    CTX->unknown_054 = dispatch_engine_2cc30(1);
+    CTX->unknown_034 = dispatch_engine_2ca40((int)g_engine_interface.data_010 + 0x400);
     title_041d0();
     title_04870();
-    title_0cb60(CTX->unknown_034);
+    dispatch_engine_2ca40(CTX->unknown_034);
     title_0c960(0x80);
     title_0c6b0(g_title_draw_buffer->ot);
     t = g_draw_buffers;
