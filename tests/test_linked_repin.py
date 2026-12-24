@@ -131,6 +131,22 @@ class LinkedRepinTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'fresh linked equality|function proof'):self.finish(gate)
                 setattr(self,name,False)
 
+    def test_only_a_declared_include_at_its_reviewed_hash_may_join_the_inventory(self):
+        header=self.root/'src/joined.h';header.write_bytes(b'/* already in the repository */\n')
+        reviewed=linked.digest(header.read_bytes());candidate=b'#include "joined.h"\nint unit;\n'
+        self.relink()
+        cases=[({},False),({'src/joined.h':'0'*64},False),({'src/unrelated.h':reviewed},False),({'src/joined.h':reviewed},True)]
+        for declared,accepted in cases:
+            with self.subTest(declared=declared):
+                (self.root/self.source).write_bytes(b'int unit;\n')
+                self.plan['sources'][self.source]={'context_additions':declared} if declared else {}
+                gate=self.prepare();(self.root/self.source).write_bytes(candidate)
+                finish=lambda:gate.finish(copy.deepcopy(self.state),{self.root/self.source:candidate},self.root)
+                if accepted:
+                    self.assertEqual(finish()[0]['sources_after']['src/joined.h'],reviewed)
+                else:
+                    with self.assertRaisesRegex(ValueError,'only declared sources changed'):finish()
+
     def test_a_source_cannot_be_declared_both_unchanged_and_relinked(self):
         self.plan['linked_relinked']=copy.deepcopy(self.plan['linked_object_unchanged'])
         with self.assertRaisesRegex(ValueError,'either'):self.prepare()

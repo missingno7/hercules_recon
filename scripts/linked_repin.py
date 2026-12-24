@@ -307,6 +307,10 @@ class Gate:
             for name in before['changed']:
                 if name in expected:
                     expected[name] = linked.digest(candidates[ROOT / name])
+            # The inventory may gain exactly the headers that a changed source declares, at their reviewed hash.
+            for name, reviewed in before['additions'].items():
+                if name in sources:
+                    expected.setdefault(name, reviewed)
             equal(sources, expected, 'only declared sources changed')
             objects = {o['source']: o for o in report['objects']}
             unique_paths([o['source'] for o in report['objects']], 'fresh linked objects')
@@ -459,6 +463,9 @@ def prepare(state, plan, directory, original_root):
                                     objects=old_objects, proofs=proofs, out=out,
                                     toolchain=link_plan['toolchain'], libraries=lib_hashes, opaque=opaque,
                                     dependencies=dependencies)
+        gate.modules[module]['additions'] = {
+            header: reviewed for name in sorted(touched)
+            for header, reviewed in plan['sources'][name].get('context_additions', {}).items()}
     gate.assert_after({})
     gate.guard = {p: h for p, h in gate.inputs.items() if p not in {ROOT / n for n in changed}}
     return gate
