@@ -258,3 +258,7 @@ void title_16230(void)
     g_engine_interface.context_004->unknown_1b30 = 4;
     s9_anim_state = 1;
 }
+
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2acdc = 0;

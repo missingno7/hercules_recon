@@ -52,14 +52,31 @@ TitleRec16 g_251e0[28] = {
     {"\\MV\\M26.;1", 320, 240, 1, 927, 0xcfff, 0},
 };
 int g_253a0 = 1;
-static int g_2a178;
-static int g_2a17c;
-static int g_2a180;
-static int g_2a184;
-static int g_2a190;
-static int g_2a194;
-static int g_2a19c;
-static int g_2a1a0;
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a140[0x38] = {0};
+#endif
+static int g_2a178 = 0;
+static int g_2a17c = 0;
+static int g_2a180 = 0;
+static int g_2a184 = 0;
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a188[0x8] = {0};
+#endif
+static int g_2a190 = 0;
+static int g_2a194 = 0;
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2a198 = 0;
+#endif
+static int g_2a19c = 0;
+static int g_2a1a0 = 0;
 
 void title_05a70(TitleObject *p);
 void title_09350(TitleObject *p);

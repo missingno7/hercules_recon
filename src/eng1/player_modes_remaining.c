@@ -353,73 +353,7 @@ void __cdecl eng1_native_code_target_00193f0(void)
     }
 }
 
-void __cdecl eng1_native_code_target_0019480(void)
-{
-    ModeContext *context = MODE_CONTEXT();
-    ModeActor *actor;
-    if ((short)g_eng1_setup_word_72158 < 0) {
-        if (context->pressed & 0x300) {
-            eng1_17340();
-            return;
-        }
-    } else if ((short)g_eng1_setup_word_72158 > 5) {
-        if (!(context->held & 0x300)) {
-            actor = MODE_COLLISION();
-            if (grid_scan_20b50((long)actor->x >> 16, (long)actor->y >> 16,
-                    (long)actor->z >> 16, actor->profile) & 0xffffUL)
-                eng1_17340();
-            else
-                dispatch_local_16790();
-            return;
-        }
-    } else {
-        if ((short)g_eng1_setup_word_72158++ < 6) {
-            if (!(context->held & 0x300))
-                g_eng1_setup_word_72158 = 0xfff8;
-        } else {
-            g_eng1_setup_word_72158 = 6;
-        }
-    }
-    if (context->held & 0x10) {
-        actor = MODE_ACTOR();
-        if (actor->direction_y == 0)
-            actor->velocity_y = 0;
-        eng1_19aa0();
-        MODE_ACTOR()->direction_y = 1;
-    } else if (context->held & 0x40) {
-        actor = MODE_ACTOR();
-        if (actor->direction_y != 0)
-            actor->velocity_y = 0;
-        eng1_19aa0();
-        MODE_ACTOR()->direction_y = 0;
-    } else {
-        MODE_ACTOR()->velocity_y = 0;
-    }
-    context = MODE_CONTEXT();
-    if (context->held & 0x80) {
-        actor = MODE_ACTOR();
-        if (actor->direction_x == 0)
-            actor->velocity_x = 0;
-        eng1_19a10();
-        MODE_ACTOR()->direction_x = 0xff;
-        actor = MODE_COLLISION();
-        actor->render_flags = (actor->render_flags & ~0x10UL) | (actor->direction_x & 0x10UL);
-    } else if (context->held & 0x20) {
-        actor = MODE_ACTOR();
-        if ((actor->direction_x & 0x10) == 0x10)
-            actor->velocity_x = 0;
-        eng1_19a10();
-        MODE_ACTOR()->direction_x = 0;
-        actor = MODE_COLLISION();
-        actor->render_flags = (actor->render_flags & ~0x10UL) | (actor->direction_x & 0x10UL);
-    } else {
-        MODE_ACTOR()->velocity_x = 0;
-    }
-    if (MODE_CONTEXT()->held & 0x1000)
-        MODE_COLLISION()->z += 0x40000UL;
-    if (MODE_CONTEXT()->held & 0x4000)
-        MODE_COLLISION()->z -= 0x40000UL;
-}
+
 
 void __cdecl eng1_native_code_target_0019c20(void)
 {
@@ -1179,4 +1113,74 @@ unsigned short __cdecl eng1_18c50(void)
             ((ModeActor *)g_normal_actor_pool)->velocity_x = 0;
     }
     return *(unsigned short *)((unsigned char *)g_engine_interface.context_004 + 0x24);
+}
+
+/* Measured VC5 declaration context: this unchanged implementation follows the
+ * player query/hit family so both facing masks keep native operand order. */
+void __cdecl eng1_native_code_target_0019480(void)
+{
+    ModeContext *context = MODE_CONTEXT();
+    ModeActor *actor;
+    if ((short)g_eng1_setup_word_72158 < 0) {
+        if (context->pressed & 0x300) {
+            eng1_17340();
+            return;
+        }
+    } else if ((short)g_eng1_setup_word_72158 > 5) {
+        if (!(context->held & 0x300)) {
+            actor = MODE_COLLISION();
+            if (grid_scan_20b50((long)actor->x >> 16, (long)actor->y >> 16,
+                    (long)actor->z >> 16, actor->profile) & 0xffffUL)
+                eng1_17340();
+            else
+                dispatch_local_16790();
+            return;
+        }
+    } else {
+        if ((short)g_eng1_setup_word_72158++ < 6) {
+            if (!(context->held & 0x300))
+                g_eng1_setup_word_72158 = 0xfff8;
+        } else {
+            g_eng1_setup_word_72158 = 6;
+        }
+    }
+    if (context->held & 0x10) {
+        actor = MODE_ACTOR();
+        if (actor->direction_y == 0)
+            actor->velocity_y = 0;
+        eng1_19aa0();
+        MODE_ACTOR()->direction_y = 1;
+    } else if (context->held & 0x40) {
+        actor = MODE_ACTOR();
+        if (actor->direction_y != 0)
+            actor->velocity_y = 0;
+        eng1_19aa0();
+        MODE_ACTOR()->direction_y = 0;
+    } else {
+        MODE_ACTOR()->velocity_y = 0;
+    }
+    context = MODE_CONTEXT();
+    if (context->held & 0x80) {
+        actor = MODE_ACTOR();
+        if (actor->direction_x == 0)
+            actor->velocity_x = 0;
+        eng1_19a10();
+        MODE_ACTOR()->direction_x = 0xff;
+        actor = MODE_COLLISION();
+        actor->render_flags = (actor->render_flags & ~0x10UL) | (actor->direction_x & 0x10UL);
+    } else if (context->held & 0x20) {
+        actor = MODE_ACTOR();
+        if ((actor->direction_x & 0x10) == 0x10)
+            actor->velocity_x = 0;
+        eng1_19a10();
+        MODE_ACTOR()->direction_x = 0;
+        actor = MODE_COLLISION();
+        actor->render_flags = (actor->render_flags & ~0x10UL) | (actor->direction_x & 0x10UL);
+    } else {
+        MODE_ACTOR()->velocity_x = 0;
+    }
+    if (MODE_CONTEXT()->held & 0x1000)
+        MODE_COLLISION()->z += 0x40000UL;
+    if (MODE_CONTEXT()->held & 0x4000)
+        MODE_COLLISION()->z -= 0x40000UL;
 }

@@ -10,7 +10,9 @@
 #include "title_files.h"
 
 
-static int g_29fc0;
+/* Layout-chosen names for the two private card cells. VC5 emits the directory
+   count at relative offset 0 and the gate tested by 0x6350 at +4 (29fbc, 29fc0). */
+static int card_enabled;
 /* Memory-card communals of this unit (.bss 0x2c144..0x2cbcf), defined here: the software and hardware
    card events tested by 0x6480/0x6530 (IOE, error, timeout, new card), the card directory (15 entries of
    40 bytes, walked by 0x65e0), and the load and save card images (0x400 bytes each, written whole by
@@ -29,7 +31,7 @@ TitleDirEntry card_dir[15];
 int load_image[0x100];
 int save_image[0x100];
 int ev10, ev11, ev12, ev13;
-static int g_29fbc;
+static int s_card_file_count;
 int title_0c610(int a);
 int title_0c600(int a);
 int title_06480(void);
@@ -95,7 +97,7 @@ int title_06350(int a)
 {
     int r;
 
-    if (g_29fc0 == 0) return -1;
+    if (card_enabled == 0) return -1;
     while (title_0c610(a) == 0) ;
     r = title_06480();
     if (r == 0) return 1;
@@ -209,7 +211,7 @@ int title_06670(void)
     switch (title_06430(0)) {
     case 0:
         title_0c5f0();
-        g_29fbc = title_065e0((int)card_dir);
+        s_card_file_count = title_065e0((int)card_dir);
         return 0;
     case 1:
         return -1;
@@ -224,7 +226,7 @@ int title_06670(void)
 
 void title_066c0(void)
 {
-    g_29fbc = title_065e0((int)card_dir);
+    s_card_file_count = title_065e0((int)card_dir);
 }
 
 void title_066e0(void)

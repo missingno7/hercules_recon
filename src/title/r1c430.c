@@ -4,19 +4,19 @@
 
 typedef struct TitleObject TitleObject;
 
-extern unsigned short g_2bf6c;
-extern unsigned short g_2bff2;
-extern unsigned short g_2bf72;
-extern void *g_2d320;
+extern unsigned short g_object_normal_capacity;
+extern unsigned short g_actor_middle_capacity;
+extern unsigned short g_pool_config_alternate_capacity;
+extern void *g_title_frame_main_pool;
 extern void *g_2df4c;
 extern void *g_2dfa0;
 extern void *g_2df44;
-extern void *g_2d32c;
-extern void *g_2dfa8;
+extern void *g_sprite_upload_staging;
+extern void *g_sprite_buffer_2dfa8;
 extern char *g_2bb24;
-extern char *g_2dfb0;
+extern char *g_normal_pool_start;
 extern char *g_2df40;
-extern unsigned char g_2df50;
+extern unsigned char g_title_palette_dirty;
 /* Actual loading allocation cell. Explicit zero gives ordinary object .bss;
    full native placement and historical ownership remain unproved. */
 int g_2b370 = 0;
@@ -58,14 +58,14 @@ void title_1d380(void)
 {
     unsigned short rect[4];
 
-    title_0c450(&g_2d320, 0x134 * g_2bf6c, 0x10);
-    title_0c450(&g_2df4c, 0x134 + 0xec * g_2bff2, 0x10);
-    title_0c450(&g_2dfa0, 0x134 + 0x94 * g_2bf72, 0x10);
+    title_0c450(&g_title_frame_main_pool, 0x134 * g_object_normal_capacity, 0x10);
+    title_0c450(&g_2df4c, 0x134 + 0xec * g_actor_middle_capacity, 0x10);
+    title_0c450(&g_2dfa0, 0x134 + 0x94 * g_pool_config_alternate_capacity, 0x10);
     title_0c880();
-    title_0c450(&g_2cc08, 0x28f0, 0);
+    title_0c450(&g_draw_buffers, 0x28f0, 0);
     title_0c450(&g_2df44, 0x4000, 0);
-    title_0c450(&g_2d32c, 0x8000, 0);
-    title_0c450(&g_2dfa8, 0x300, 0);
+    title_0c450(&g_sprite_upload_staging, 0x8000, 0);
+    title_0c450(&g_sprite_buffer_2dfa8, 0x300, 0);
     title_0c450(&g_2bb24, 0x23000, 0);
     rect[0] = 0x390;
     rect[1] = 0;
@@ -95,8 +95,8 @@ void title_1d4e0(void)
     } else if (g_engine_interface.context_004->mode_09c) {
         title_0c300();
     }
-    if (g_2d320) {
-        title_0c330(g_2d320);
+    if (g_title_frame_main_pool) {
+        title_0c330(g_title_frame_main_pool);
     }
     if (g_2df4c) {
         title_0c330(g_2df4c);
@@ -120,41 +120,41 @@ void title_1d590(void)
     g_2cbe0[0] = 0xa0;
     g_2cbe0[1] = 0x78;
     g_2cbe0[2] = 0x100;
-    g_2cc04 = g_2cc08;
-    g_2dfb0 = g_2d320;
+    g_title_draw_buffer = g_draw_buffers;
+    g_normal_pool_start = g_title_frame_main_pool;
     title_048a0(0, 0);
     title_01dd0();
-    title_0c690(g_2cc08[0].ot, 0x500);
-    title_0c690(g_2cc08[1].ot, 0x500);
-    if (g_2cc04 == g_2cc08) {
+    title_0c690(g_draw_buffers[0].ot, 0x500);
+    title_0c690(g_draw_buffers[1].ot, 0x500);
+    if (g_title_draw_buffer == g_draw_buffers) {
         g_2df40 = g_2bb24 + 0x11800;
     } else {
         g_2df40 = g_2bb24;
     }
-    title_0c520(&g_2cc08[0], &g_2cc08[1]);
-    g_2cc08[0].draw.r0 = 0;
-    g_2cc08[0].draw.g0 = 0;
-    g_2cc08[0].draw.b0 = 0;
-    g_2cc08[1].draw.r0 = 0;
-    g_2cc08[1].draw.g0 = 0;
-    g_2cc08[1].draw.b0 = 0;
-    g_2cc08[0].draw.dtd = 1;
-    g_2cc08[1].draw.dtd = 1;
-    g_2cc08[0].draw.isbg = 0;
-    g_2cc08[1].draw.isbg = 0;
-    g_2df50 = 1;
+    title_0c520(&g_draw_buffers[0], &g_draw_buffers[1]);
+    g_draw_buffers[0].draw.r0 = 0;
+    g_draw_buffers[0].draw.g0 = 0;
+    g_draw_buffers[0].draw.b0 = 0;
+    g_draw_buffers[1].draw.r0 = 0;
+    g_draw_buffers[1].draw.g0 = 0;
+    g_draw_buffers[1].draw.b0 = 0;
+    g_draw_buffers[0].draw.dtd = 1;
+    g_draw_buffers[1].draw.dtd = 1;
+    g_draw_buffers[0].draw.isbg = 0;
+    g_draw_buffers[1].draw.isbg = 0;
+    g_title_palette_dirty = 1;
     title_04870();
     title_0cb10(g_2cbe0[0], g_2cbe0[1]);
     title_0cb30(g_2cbe0[2]);
-    title_0c5b0(g_2cc04);
-    title_0c5b0(g_2cc04);
+    title_0c5b0(g_title_draw_buffer);
+    title_0c5b0(g_title_draw_buffer);
     title_041d0();
-    title_0ca20(&g_2cc04->draw);
-    title_0ca10(&g_2cc04->disp);
-    if (g_2cc04 == g_2cc08) {
-        g_2cc04 = &g_2cc08[1];
+    title_0ca20(&g_title_draw_buffer->draw);
+    title_0ca10(&g_title_draw_buffer->disp);
+    if (g_title_draw_buffer == g_draw_buffers) {
+        g_title_draw_buffer = &g_draw_buffers[1];
     } else {
-        g_2cc04 = g_2cc08;
+        g_title_draw_buffer = g_draw_buffers;
     }
 }
 
@@ -168,6 +168,6 @@ void title_1d770(void)
 
 void title_1d790(int value)
 {
-    g_2cc08[0].draw.isbg = value;
-    g_2cc08[1].draw.isbg = value;
+    g_draw_buffers[0].draw.isbg = value;
+    g_draw_buffers[1].draw.isbg = value;
 }

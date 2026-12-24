@@ -36,23 +36,27 @@ typedef struct TitleRec64 {
     unsigned long active_3c;
 } TitleRec64;
 
+/* Layout-chosen FX names. VC5 hash order places the eight private cells
+   (including 0x54f0's pending effect) at the relative offsets of 29da8..29e07.
+   The seven pan temporaries precede the 24 voices in the separate communal
+   group at 2cc6c..2d29f. Both gaps before the arrays are natural alignment. */
 TitleRec64 g_2cca0[24];
 
-int g_2cc6c;
-int g_2cc70;
-int g_2cc74;
-int g_2cc78;
-int g_2cc7c;
-int g_2cc80;
-int g_2cc84;
+int g_fx_pan_delta;
+int g_fx_left_gain;
+int g_sound_pan_right;
+int g_pan_depth;
+int g_fx_depth_gain;
+int g_effect_scaled_left;
+int g_fx_right_level_squared;
 
-static unsigned long g_29dac;
-static unsigned long g_29db8;
-static unsigned long g_29e04;
+static unsigned long s_restore_volume;
+static unsigned long fx_was_muted;
+static unsigned long s_fx_tick_parity;
 static unsigned long g_29da8;
-static unsigned long g_29db0;
-static unsigned long g_29db4;
-static long g_29e00;
+static unsigned long fx_sound_bank;
+static unsigned long sample_index;
+static long voice_index;
 
 /* ---- f_4d80 ---- */
 
@@ -204,7 +208,7 @@ typedef struct TitleCell {
     unsigned short next_04[4];
 } TitleCell;
 
-extern TitleCell g_2d340[256];
+extern TitleCell g_render_cells[256];
 
 #define getTPage(tp, abr, x, y) \
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
@@ -215,17 +219,17 @@ void title_04fe0(void)
     int c;
     TitleCell *p;
 
-    p = g_2d340;
+    p = g_render_cells;
     for (i = 0; i < 256; i++) {
         p->mask_00 = 0;
         c = ((i / 64) & 2) + ((i / 8) & 1);
         p->w_02 = getTPage(1, 0, (c / 2) * 128 + 768, (c & 1) * 256);
         p++;
     }
-    g_2d340[0].mask_00 = 15;
-    g_2d340[16].mask_00 = 15;
-    g_2d340[4].mask_00 = 15;
-    g_2d340[1].mask_00 = 15;
+    g_render_cells[0].mask_00 = 15;
+    g_render_cells[16].mask_00 = 15;
+    g_render_cells[4].mask_00 = 15;
+    g_render_cells[1].mask_00 = 15;
 }
 
 /* ---- f_5080 ---- */
@@ -258,66 +262,66 @@ int title_0cc40(int channel, short left, short right);
 
 static __inline void title_fx_pan(TitleRec64 *rec)
 {
-    g_2cc6c = rec->owner_30->unknown_00c - 160;
-    if (g_2cc6c > -20 && g_2cc6c < 20) {
-        g_2cc74 = g_2cc70 = 0;
+    g_fx_pan_delta = rec->owner_30->unknown_00c - 160;
+    if (g_fx_pan_delta > -20 && g_fx_pan_delta < 20) {
+        g_sound_pan_right = g_fx_left_gain = 0;
     } else {
-        if (g_2cc6c > -20)
-            g_2cc70 = g_2cc6c * 2 - 40;
+        if (g_fx_pan_delta > -20)
+            g_fx_left_gain = g_fx_pan_delta * 2 - 40;
         else
-            g_2cc70 = 0 - (g_2cc6c + 20);
-        if (g_2cc6c > 20)
-            g_2cc74 = g_2cc6c - 20;
+            g_fx_left_gain = 0 - (g_fx_pan_delta + 20);
+        if (g_fx_pan_delta > 20)
+            g_sound_pan_right = g_fx_pan_delta - 20;
         else
-            g_2cc74 = (0 - (g_2cc6c + 20)) * 2;
+            g_sound_pan_right = (0 - (g_fx_pan_delta + 20)) * 2;
     }
-    if (g_2cc70 < -640)
-        g_2cc70 = -640;
-    else if (g_2cc70 > 640)
-        g_2cc70 = 640;
-    if (g_2cc74 < -640)
-        g_2cc74 = -640;
-    else if (g_2cc74 > 640)
-        g_2cc74 = 640;
-    g_2cc70 = 127 - g_2cc70 / 5;
-    g_2cc74 = 127 - g_2cc74 / 5;
-    if (g_2cc70 < 0)
-        g_2cc70 = 0;
-    if (g_2cc70 > 127)
-        g_2cc70 = 127;
-    if (g_2cc74 < 0)
-        g_2cc74 = 0;
-    if (g_2cc74 > 127)
-        g_2cc74 = 127;
-    g_2cc78 = rec->owner_30->unknown_010 * 2 - 320;
+    if (g_fx_left_gain < -640)
+        g_fx_left_gain = -640;
+    else if (g_fx_left_gain > 640)
+        g_fx_left_gain = 640;
+    if (g_sound_pan_right < -640)
+        g_sound_pan_right = -640;
+    else if (g_sound_pan_right > 640)
+        g_sound_pan_right = 640;
+    g_fx_left_gain = 127 - g_fx_left_gain / 5;
+    g_sound_pan_right = 127 - g_sound_pan_right / 5;
+    if (g_fx_left_gain < 0)
+        g_fx_left_gain = 0;
+    if (g_fx_left_gain > 127)
+        g_fx_left_gain = 127;
+    if (g_sound_pan_right < 0)
+        g_sound_pan_right = 0;
+    if (g_sound_pan_right > 127)
+        g_sound_pan_right = 127;
+    g_pan_depth = rec->owner_30->unknown_010 * 2 - 320;
     if (rec->flags_34 & 0x1000)
-        g_2cc78 <<= 1;
+        g_pan_depth <<= 1;
     if (rec->flags_34 & 0x2000)
-        g_2cc78 >>= 1;
-    g_2cc7c = 0x800 - g_2cc78;
-    if (g_2cc7c < 0)
-        g_2cc7c = 0;
-    if (g_2cc7c > 0x800)
-        g_2cc7c = 0x800;
-    g_2cc70 = (g_2cc70 * g_2cc7c) >> 11;
-    g_2cc74 = (g_2cc74 * g_2cc7c) >> 11;
+        g_pan_depth >>= 1;
+    g_fx_depth_gain = 0x800 - g_pan_depth;
+    if (g_fx_depth_gain < 0)
+        g_fx_depth_gain = 0;
+    if (g_fx_depth_gain > 0x800)
+        g_fx_depth_gain = 0x800;
+    g_fx_left_gain = (g_fx_left_gain * g_fx_depth_gain) >> 11;
+    g_sound_pan_right = (g_sound_pan_right * g_fx_depth_gain) >> 11;
     if (rec->flags_34 & 0x4000) {
-        rec->unknown_10 = g_2cc70;
-        rec->unknown_14 = g_2cc74;
+        rec->unknown_10 = g_fx_left_gain;
+        rec->unknown_14 = g_sound_pan_right;
     } else {
-        rec->unknown_10 += (g_2cc70 - rec->unknown_10) >> 1;
-        rec->unknown_14 += (g_2cc74 - rec->unknown_14) >> 1;
+        rec->unknown_10 += (g_fx_left_gain - rec->unknown_10) >> 1;
+        rec->unknown_14 += (g_sound_pan_right - rec->unknown_14) >> 1;
     }
     if (g_engine_interface.context_004->unknown_000[4]) {
         rec->unknown_10 = 0;
         rec->unknown_14 = 0;
     }
-    g_2cc80 = rec->unknown_38 * rec->unknown_10;
-    g_2cc84 = rec->unknown_38 * rec->unknown_14;
-    g_2cc80 *= g_2cc80;
-    g_2cc84 *= g_2cc84;
-    rec->unknown_18 = g_2cc80 / 0x4000;
-    rec->unknown_1c = g_2cc84 / 0x4000;
+    g_effect_scaled_left = rec->unknown_38 * rec->unknown_10;
+    g_fx_right_level_squared = rec->unknown_38 * rec->unknown_14;
+    g_effect_scaled_left *= g_effect_scaled_left;
+    g_fx_right_level_squared *= g_fx_right_level_squared;
+    rec->unknown_18 = g_effect_scaled_left / 0x4000;
+    rec->unknown_1c = g_fx_right_level_squared / 0x4000;
     rec->unknown_18 = rec->unknown_18 * 129 / 128;
     rec->unknown_1c = rec->unknown_1c * 129 / 128;
 }
@@ -331,8 +335,8 @@ void title_050b0(void)
     int i;
     unsigned int j;
 
-    g_29e04 = (g_29e04 - 1) & 1;
-    if (g_29e04 != 0) {
+    s_fx_tick_parity = (s_fx_tick_parity - 1) & 1;
+    if (s_fx_tick_parity != 0) {
         title_0c490();
     }
     title_0cbd0();
@@ -367,12 +371,12 @@ void title_050b0(void)
                     title_0cc40(i, 0, 0);
                 }
             } else if (g_engine_interface.context_004->unknown_000[4] != 0) {
-                if (g_29db8 == 0) {
+                if (fx_was_muted == 0) {
                     title_0cc40(i, 0, 0);
                 }
-                g_29dac = 1;
+                s_restore_volume = 1;
             } else {
-                if (g_29dac == 1) {
+                if (s_restore_volume == 1) {
                     title_0cc40(i, (short)g_2cca0[i].unknown_18, (short)g_2cca0[i].unknown_1c);
                 }
                 title_0cbe0(i, &left, &right);
@@ -384,10 +388,10 @@ void title_050b0(void)
         }
     }
     if (g_engine_interface.context_004->unknown_000[4] != 0) {
-        g_29db8 = 1;
+        fx_was_muted = 1;
     } else {
-        g_29db8 = 0;
-        g_29dac = 0;
+        fx_was_muted = 0;
+        s_restore_volume = 0;
     }
     title_0cba0();
     if (g_engine_interface.context_004->unknown_1b28 != g_engine_interface.context_004->unknown_1b2c) {
@@ -415,18 +419,18 @@ int title_05080(int id);
 void title_054f0(unsigned short id, TitleObject *owner)
 {
     unsigned long vol;
-    static TitleRec64 g_29dc0;  /* pending linked effect, used by this function only */
+    static TitleRec64 fx_pending_voice;  /* pending linked effect, used by this function only */
 
     title_0c6f0();
     g_29da8 = id & ~0xf800;
-    g_29db0 = g_engine_interface.context_004->sound_2f0[g_29da8][0];
-    g_29db4 = g_engine_interface.context_004->sound_2f0[g_29da8][1];
-    title_016e0("\n LinkedSoundFx %d :: %d %d", g_29da8, g_29db0, g_29db4);
+    fx_sound_bank = g_engine_interface.context_004->sound_2f0[g_29da8][0];
+    sample_index = g_engine_interface.context_004->sound_2f0[g_29da8][1];
+    title_016e0("\n LinkedSoundFx %d :: %d %d", g_29da8, fx_sound_bank, sample_index);
     title_016e0("\n 0x%x 0x%x 0x%x \n",
-                g_engine_interface.context_004->unknown_150[g_29db0],
-                g_engine_interface.context_004->unknown_178[g_29db0],
-                g_engine_interface.context_004->unknown_18c[g_29db0]);
-    if (g_29db0 == 0xff || g_29db4 == 0xff)
+                g_engine_interface.context_004->unknown_150[fx_sound_bank],
+                g_engine_interface.context_004->unknown_178[fx_sound_bank],
+                g_engine_interface.context_004->unknown_18c[fx_sound_bank]);
+    if (fx_sound_bank == 0xff || sample_index == 0xff)
         goto done;
     if (owner == 0 && (id & 0xf800))
         goto done;
@@ -440,55 +444,55 @@ void title_054f0(unsigned short id, TitleObject *owner)
     if (title_05080(g_29da8) > 5)
         goto done;
     if (id & 0x4000) {
-        g_29dc0.word_0c = (short)g_29db0;
-        g_29dc0.unknown_0e = (short)g_29db4;
-        g_29dc0.unknown_38 = g_engine_interface.context_004->sound_2f0[g_29da8][2];
-        g_29dc0.owner_30 = owner;
-        g_29dc0.flags_34 = id;
-        title_fx_pan(&g_29dc0);
+        fx_pending_voice.word_0c = (short)fx_sound_bank;
+        fx_pending_voice.unknown_0e = (short)sample_index;
+        fx_pending_voice.unknown_38 = g_engine_interface.context_004->sound_2f0[g_29da8][2];
+        fx_pending_voice.owner_30 = owner;
+        fx_pending_voice.flags_34 = id;
+        title_fx_pan(&fx_pending_voice);
         if (g_engine_interface.context_004->unknown_1b24 == 0) {
-            g_29e00 = title_0cc10((short)g_29db0, (short)g_29db4, 0, 0x3c, 0,
-                                  (short)((g_29dc0.unknown_10 + g_29dc0.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8),
-                                  (short)((g_29dc0.unknown_10 + g_29dc0.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8));
+            voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
+                                  (short)((fx_pending_voice.unknown_10 + fx_pending_voice.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8),
+                                  (short)((fx_pending_voice.unknown_10 + fx_pending_voice.unknown_14) * g_engine_interface.context_004->unknown_1b18 >> 8));
         } else {
             vol = g_engine_interface.context_004->unknown_1b18;
-            g_29e00 = title_0cc10((short)g_29db0, (short)g_29db4, 0, 0x3c, 0,
-                                  (short)(g_29dc0.unknown_10 * vol >> 7),
-                                  (short)(g_29dc0.unknown_14 * vol >> 7));
+            voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0,
+                                  (short)(fx_pending_voice.unknown_10 * vol >> 7),
+                                  (short)(fx_pending_voice.unknown_14 * vol >> 7));
         }
-        if (g_29e00 >= 0) {
-            g_2cca0[g_29e00].unknown_00 = g_29dc0.unknown_00;
-            g_2cca0[g_29e00].unknown_04 = g_29dc0.unknown_04;
-            g_2cca0[g_29e00].unknown_10 = g_29dc0.unknown_10;
-            g_2cca0[g_29e00].unknown_14 = g_29dc0.unknown_14;
-            g_2cca0[g_29e00].unknown_18 = g_29dc0.unknown_18;
-            g_2cca0[g_29e00].unknown_1c = g_29dc0.unknown_1c;
+        if (voice_index >= 0) {
+            g_2cca0[voice_index].unknown_00 = fx_pending_voice.unknown_00;
+            g_2cca0[voice_index].unknown_04 = fx_pending_voice.unknown_04;
+            g_2cca0[voice_index].unknown_10 = fx_pending_voice.unknown_10;
+            g_2cca0[voice_index].unknown_14 = fx_pending_voice.unknown_14;
+            g_2cca0[voice_index].unknown_18 = fx_pending_voice.unknown_18;
+            g_2cca0[voice_index].unknown_1c = fx_pending_voice.unknown_1c;
         }
         id &= ~0x4000;
     } else if (id & 0x800) {
-        g_29e00 = title_0cc10((short)g_29db0, (short)g_29db4, 0, 0x3c, 0, 0, 0);
-        if (g_29e00 >= 0) {
-            g_2cca0[g_29e00].unknown_14 = 0;
-            g_2cca0[g_29e00].unknown_10 = 0;
+        voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, 0, 0);
+        if (voice_index >= 0) {
+            g_2cca0[voice_index].unknown_14 = 0;
+            g_2cca0[voice_index].unknown_10 = 0;
         }
     } else {
         vol = g_engine_interface.context_004->unknown_1b18 * 127 >> 7;
-        g_29e00 = title_0cc10((short)g_29db0, (short)g_29db4, 0, 0x3c, 0, (short)vol, (short)vol);
-        if (g_29e00 >= 0) {
-            g_2cca0[g_29e00].unknown_14 = vol;
-            g_2cca0[g_29e00].unknown_10 = vol;
+        voice_index = title_0cc10((short)fx_sound_bank, (short)sample_index, 0, 0x3c, 0, (short)vol, (short)vol);
+        if (voice_index >= 0) {
+            g_2cca0[voice_index].unknown_14 = vol;
+            g_2cca0[voice_index].unknown_10 = vol;
         }
     }
-    if (g_29e00 >= 0) {
-        g_2cca0[g_29e00].unknown_20 = g_2cca0[g_29e00].unknown_10;
-        g_2cca0[g_29e00].unknown_24 = g_2cca0[g_29e00].unknown_14;
-        g_2cca0[g_29e00].word_0c = (short)g_29db0;
-        g_2cca0[g_29e00].unknown_0e = (short)g_29db4;
-        g_2cca0[g_29e00].owner_30 = owner;
-        g_2cca0[g_29e00].id_08 = (short)g_29da8;
-        g_2cca0[g_29e00].flags_34 = id;
-        g_2cca0[g_29e00].unknown_0a = 0;
-        g_2cca0[g_29e00].unknown_38 = g_engine_interface.context_004->sound_2f0[g_29da8][2];
+    if (voice_index >= 0) {
+        g_2cca0[voice_index].unknown_20 = g_2cca0[voice_index].unknown_10;
+        g_2cca0[voice_index].unknown_24 = g_2cca0[voice_index].unknown_14;
+        g_2cca0[voice_index].word_0c = (short)fx_sound_bank;
+        g_2cca0[voice_index].unknown_0e = (short)sample_index;
+        g_2cca0[voice_index].owner_30 = owner;
+        g_2cca0[voice_index].id_08 = (short)g_29da8;
+        g_2cca0[voice_index].flags_34 = id;
+        g_2cca0[voice_index].unknown_0a = 0;
+        g_2cca0[voice_index].unknown_38 = g_engine_interface.context_004->sound_2f0[g_29da8][2];
         if (owner != 0)
             owner->unknown_06c = (void *)1;
     }
@@ -595,8 +599,8 @@ void title_05c60(int a)
     int i;
 
     title_0c5e0();
-    g_29dac = 0;
-    g_29db8 = 0;
+    s_restore_volume = 0;
+    fx_was_muted = 0;
     if (a == 0) {
         title_0c550((int)title_050b0);
     } else {

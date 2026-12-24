@@ -11,20 +11,33 @@ extern "C" {
 #include "title_screen.h"
 #include "title_gpu.h"
 
-/* .bss of this unit (only variables used by reconstructed code; layout order is not reproduced). */
-struct TitleObject *g_29e08;    /* current object, read across the DLL */
-unsigned long g_29e10;          /* callback of the process being run */
-TitleProc g_29e18[16];          /* process pool */
-int g_29f98;                    /* read across the DLL */
-unsigned long g_29f9c;          /* scheduler ticks */
-int g_29fa4;
+/* .bss of this unit (two unused words inferred from the native gaps). */
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+struct TitleObject *g_29e08 = 0;    /* current object, read across the DLL */
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_29e0c = 0;
+unsigned long g_29e10 = 0;          /* callback of the process being run */
+TitleProc g_29e18[16] = {0};          /* process pool */
+int g_29f98 = 0;                    /* read across the DLL */
+unsigned long g_29f9c = 0;          /* scheduler ticks */
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_29fa0 = 0;
+int g_29fa4 = 0;
+static int g_29fa8 = 0;
+static int g_29fac = 0;
+static int g_29fb0 = 0;
+static int g_29fb4 = 0;
+static int g_29fb8 = 0;
 
 /* Initialized data of this unit (TITLE.DLL .data 0x23270..0x232eb), in address order: frame/delay
    tables read by 0x1a7c0 and 0x8320 (terminated by -1). Each array takes its extent to the next one. */
 signed char g_23270[32] = {0, 6, 1, 3, 2, 3, 3, 3, 4, 3, 5, 3, 6, 3, 7, 14, 6, 3, 5, 3, 4, 3, 3, 3, 2, 3, 1, 3, 0, 6, -1, 0};
 signed char g_23290[32] = {0, 0, 1, 0, 8, 1, 9, 1, 10, 1, 11, 1, 12, 1, 13, 1, 2, 1, 3, 1, 4, 1, 5, 1, 6, 1, 7, 1, -1, 0, 0, 0};
 short g_232b0[30] = {11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, -1, 0, 0, 0, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, -1, 0};
-TitleProc *g_2cc20[16] = {0};
+extern TitleProc *g_2cc20[16];
 extern int g_2cc60;
 extern int g_2cc68;
 
@@ -59,7 +72,7 @@ int title_05cc0(int base, signed char *table, int restart, int dx, int dy)
 void title_05d60(void)
 {
     if (g_29fa4 == 1) {
-        title_0c5b0(g_2cc04);
+        title_0c5b0(g_title_draw_buffer);
         g_29fa4 = 0;
     }
 }
@@ -164,12 +177,7 @@ void title_05f10(TitleProc *target)
     }
 }
 
-static int g_29fa8;
-static int g_29fac;
-static int g_29fb0;
-static int g_29fb4;
-static int g_29fb8;
-extern int g_2cc0c;
+extern int g_previous_callback;
 extern volatile int g_2a244;   /* volatile: owner-approved codegen hypothesis (0x5fb0) */
 
 void title_164b0(TitleProc *p);
@@ -282,9 +290,9 @@ void title_05fb0(void)
     title_0cb60(CTX->unknown_034);
     title_0c6d0(0);
     g_29fa4 = 1;
-    g_2cc0c = title_0cc80((int)title_05d60);
+    g_previous_callback = title_0cc80((int)title_05d60);
     title_0cc70(0);
-    title_0cc80(g_2cc0c);
+    title_0cc80(g_previous_callback);
     title_0c4c0();
     CTX->unknown_03c = g_2a244;
     CTX->unknown_054 = title_0cc70(1);
@@ -293,12 +301,12 @@ void title_05fb0(void)
     title_04870();
     title_0cb60(CTX->unknown_034);
     title_0c960(0x80);
-    title_0c6b0(g_2cc04->ot);
-    t = g_2cc08;
-    if (g_2cc04 == t) {
+    title_0c6b0(g_title_draw_buffer->ot);
+    t = g_draw_buffers;
+    if (g_title_draw_buffer == t) {
         t++;
     }
-    g_2cc04 = t;
+    g_title_draw_buffer = t;
     CTX->tick_038 += 1;
 }
 

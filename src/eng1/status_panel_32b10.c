@@ -983,6 +983,127 @@ void eng1_34000(Actor *p)
     }
 }
 
+/* Measured compiler steering: grouping these handlers here retains the native
+ * saved-X addition order. This does not establish original source placement. */
+void eng1_35c60(Actor *p)
+{
+    advance_frame(p);
+    select_frame(p, 1);
+    restart_steps(p);
+    p->render_flags |= 8;
+    p->clut_01c = (g_status_palette_block_602a8 + 0xc)[random_limit(4)];
+    p->unknown_0f4 = random_limit(0xe) + 1;
+    p->y = 0x4e00000;
+    p->direction_z = 0xff;
+    p->flags |= 0x800;
+    p->saved_x = p->x;
+    p->state = 2;
+    p->mode = 8;
+    attach_actor(p, 0x202e);
+}
+
+void eng1_35cf0(Actor *p)
+{
+    advance_frame(p);
+    restart_steps(p);
+    p->render_flags |= 8;
+    p->clut_01c = (g_status_palette_block_602a8 + 0xc)[random_limit(4)];
+    p->unknown_0f4 = random_limit(0xe) + 1;
+    p->y = 0x4e00000;
+    p->direction_z = 0;
+    p->flags |= 0x800;
+    p->saved_x = p->x;
+    p->state = 1;
+    p->mode = 8;
+    attach_actor(p, 0x202e);
+}
+
+void eng1_35d70(Actor *p)
+{
+    long z;
+    int a;
+
+    if (p->sound_06c == 0 && (p->status_01f & 2)) {
+        if (p->unknown_0f4 > 6) {
+            play_sound(0x5949, p);
+        } else {
+            play_sound(0x594a, p);
+        }
+    }
+    eng1_interpret_signed_pairs(p);
+    if (p->state != 0) {
+        apply_frame_motion_3d(p);
+    }
+    z = p->z >> 16;
+    if (z < -0x30) {
+        p->render_flags |= 0x105;
+        a = z * 2 + 0xe0;
+        if (a < 0) {
+            a = 0;
+        }
+        p->unknown_04a = a;
+    } else {
+        p->unknown_04a = 0x80;
+        p->render_flags &= ~0x107;
+    }
+    if (g_level_toggle_70802 == 0 && p->state == 0) {
+        p->state = 1;
+        if (p->unknown_114 > 1) {
+            select_frame(p, p->unknown_114 - 2);
+        }
+    }
+    if (p->direction_z != 0) {
+        if (z > 0x180) {
+            p->x = p->saved_x - (z << 16) + 0x1800000;
+        }
+        if (z > 0x240) {
+            p->z = -0x800000;
+            p->x = p->saved_x;
+            p->unknown_0f4 = random_limit(0xe) + 1;
+            p->sprite = 0;
+            if (p->unknown_0f4 > 4) {
+                p->state = 3;
+            }
+            if (p->unknown_0f4 > 8) {
+                p->state = 2;
+            }
+            RemoveFxLinks_7ef6(p);
+            p->sound_06c = 0;
+        }
+        if (p->unknown_0f4 > 10 && z < -0x20 && z > -0x40 && g_level_toggle_70802 == 1) {
+            p->state = 0;
+        }
+    } else {
+        if (z > 0x180) {
+            p->x = ((z - 0x180) << 16) + p->saved_x;
+        }
+        if (z < -0x6c) {
+            p->z = 0x2400000;
+            p->x = p->saved_x;
+            p->unknown_0f4 = random_limit(0xe) + 1;
+            p->sprite = 0;
+            p->state = 1;
+            if (p->unknown_0f4 > 4) {
+                p->state = 2;
+            }
+            if (p->unknown_0f4 > 8) {
+                p->state = 3;
+            }
+            RemoveFxLinks_7ef6(p);
+            p->sound_06c = 0;
+        }
+        if (p->unknown_0f4 > 10 && z > 0x50 && z < 0x80 && g_level_toggle_70802 == 1) {
+            p->state = 0;
+        }
+    }
+    if (p->state == 0 && p->unknown_114 < 2) {
+        select_frame(p, p->unknown_114 + 2);
+    }
+    if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
+        eng1_native_code_target_00266a0(p, 2, 0);
+    }
+}
+
 void eng1_341a0(Actor *p)
 {
     p->direction_x = -random_limit(2);
@@ -1859,125 +1980,6 @@ void eng1_35b20(Actor *p)
     }
     if (eng1_native_code_target_002aa30(p, 0x40, 0x40) || p->z < -0x800000) {
         remove_actor_variant(p);
-    }
-}
-
-void eng1_35c60(Actor *p)
-{
-    advance_frame(p);
-    select_frame(p, 1);
-    restart_steps(p);
-    p->render_flags |= 8;
-    p->clut_01c = (g_status_palette_block_602a8 + 0xc)[random_limit(4)];
-    p->unknown_0f4 = random_limit(0xe) + 1;
-    p->y = 0x4e00000;
-    p->direction_z = 0xff;
-    p->flags |= 0x800;
-    p->saved_x = p->x;
-    p->state = 2;
-    p->mode = 8;
-    attach_actor(p, 0x202e);
-}
-
-void eng1_35cf0(Actor *p)
-{
-    advance_frame(p);
-    restart_steps(p);
-    p->render_flags |= 8;
-    p->clut_01c = (g_status_palette_block_602a8 + 0xc)[random_limit(4)];
-    p->unknown_0f4 = random_limit(0xe) + 1;
-    p->y = 0x4e00000;
-    p->direction_z = 0;
-    p->flags |= 0x800;
-    p->saved_x = p->x;
-    p->state = 1;
-    p->mode = 8;
-    attach_actor(p, 0x202e);
-}
-
-void eng1_35d70(Actor *p)
-{
-    long z;
-    int a;
-
-    if (p->sound_06c == 0 && (p->status_01f & 2)) {
-        if (p->unknown_0f4 > 6) {
-            play_sound(0x5949, p);
-        } else {
-            play_sound(0x594a, p);
-        }
-    }
-    eng1_interpret_signed_pairs(p);
-    if (p->state != 0) {
-        apply_frame_motion_3d(p);
-    }
-    z = p->z >> 16;
-    if (z < -0x30) {
-        p->render_flags |= 0x105;
-        a = z * 2 + 0xe0;
-        if (a < 0) {
-            a = 0;
-        }
-        p->unknown_04a = a;
-    } else {
-        p->unknown_04a = 0x80;
-        p->render_flags &= ~0x107;
-    }
-    if (g_level_toggle_70802 == 0 && p->state == 0) {
-        p->state = 1;
-        if (p->unknown_114 > 1) {
-            select_frame(p, p->unknown_114 - 2);
-        }
-    }
-    if (p->direction_z != 0) {
-        if (z > 0x180) {
-            p->x = p->saved_x - (z << 16) + 0x1800000;
-        }
-        if (z > 0x240) {
-            p->z = -0x800000;
-            p->x = p->saved_x;
-            p->unknown_0f4 = random_limit(0xe) + 1;
-            p->sprite = 0;
-            if (p->unknown_0f4 > 4) {
-                p->state = 3;
-            }
-            if (p->unknown_0f4 > 8) {
-                p->state = 2;
-            }
-            RemoveFxLinks_7ef6(p);
-            p->sound_06c = 0;
-        }
-        if (p->unknown_0f4 > 10 && z < -0x20 && z > -0x40 && g_level_toggle_70802 == 1) {
-            p->state = 0;
-        }
-    } else {
-        if (z > 0x180) {
-            p->x = ((z - 0x180) << 16) + p->saved_x;
-        }
-        if (z < -0x6c) {
-            p->z = 0x2400000;
-            p->x = p->saved_x;
-            p->unknown_0f4 = random_limit(0xe) + 1;
-            p->sprite = 0;
-            p->state = 1;
-            if (p->unknown_0f4 > 4) {
-                p->state = 2;
-            }
-            if (p->unknown_0f4 > 8) {
-                p->state = 3;
-            }
-            RemoveFxLinks_7ef6(p);
-            p->sound_06c = 0;
-        }
-        if (p->unknown_0f4 > 10 && z > 0x50 && z < 0x80 && g_level_toggle_70802 == 1) {
-            p->state = 0;
-        }
-    }
-    if (p->state == 0 && p->unknown_114 < 2) {
-        select_frame(p, p->unknown_114 + 2);
-    }
-    if (eng1_2a710(&g_native_pointer_7217c->bounds, p)) {
-        eng1_native_code_target_00266a0(p, 2, 0);
     }
 }
 

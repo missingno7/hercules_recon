@@ -42,81 +42,100 @@ struct DigitSprite {
     unsigned long flags;
 };
 
-static int g_2aea8[48];
-static int g_2ad00[48];
-static int g_2adc8[48];
-static int g_2b1e8[20];
-static TitleObject *g_2b240[48];
-static int g_2b1d0;
-static int g_2adc4;
-static int g_2afd4;
-static int g_2afdc;
-static int g_2afe0;
-static int g_2afe4;
-static int g_2afe8;
-static int g_2aff0;
-static int g_2b008;
-static int g_2b00c;
-static int g_2b090;
-static int g_2b08c;
-static int g_2b0ec;
-static int g_2b318;
-static int g_2b324;
-static int g_2b328;
-static int g_2b350;
-static int g_2b354;
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+static int g_2acf8 = 0;
+static int g_2acfc = 0;
+static int g_2ad00[48] = {0};
+static TitleObject *g_2adc0 = 0;
+static int g_2adc4 = 0;
+static int g_2adc8[48] = {0};
+static int g_2ae88[8] = {0};
+static int g_2aea8[48] = {0};
+static int g_2af68 = 0;
+static TitleObject *g_2af70[20] = {0};
+static int g_2afc0 = 0;
+static int g_2afc4 = 0;
+static TitleObject *g_2afc8 = 0;
+static int g_2afcc = 0;
+static TitleObject *g_2afd0 = 0;
+static int g_2afd4 = 0;
+static int g_2afd8 = 0;
+static int g_2afdc = 0;
+static int g_2afe0 = 0;
+static int g_2afe4 = 0;
+static int g_2afe8 = 0;
+static int g_2afec = 0;
+static int g_2aff0 = 0;
+static int g_2aff4 = 0;
+static int g_2aff8[4] = {0};
+static int g_2b008 = 0;
+static int g_2b00c = 0;
+static int g_2b010 = 0;
+static TitleObject *g_2b014 = 0;
+static int g_2b018[8] = {0};
+static int g_2b038[8] = {0};
+static TitleObject *g_2b058[2] = {0};
+static TitleObject *g_2b060 = 0;
+static int g_2b068[8] = {0};
+static int g_2b088 = 0;
+static int g_2b08c = 0;
+static int g_2b090 = 0;
+static int g_2b098[20] = {0};
+static TitleObject *g_2b0e8 = 0;
+static int g_2b0ec = 0;
+static int g_2b0f0[4] = {0};
+static int g_2b100 = 0;
+/* Constant slots at 2b104 and 2b108. VC5 requires eight-byte alignment
+   for a two-pointer array, incompatible with the first cell's address. */
+static TitleObject *g_2b104 = 0;
+static TitleObject *g_2b108 = 0;
+static TitleObject *g_2b10c = 0;
+static TitleObject *g_2b110 = 0;
+static TitleObject *g_2b118[7] = {0};
+static TitleObject *g_2b134 = 0;
+static int g_2b138[8] = {0};
+static int g_2b158[8] = {0};
+static unsigned int g_2b178 = 0;
+static int g_2b180[20] = {0};
+static int g_2b1d0 = 0;
+static int g_2b1d4 = 0;
+static TitleObject *g_2b1d8[4] = {0};
+static int g_2b1e8[20] = {0};
+static TitleObject *g_2b238 = 0;
+static TitleObject *g_2b240[48] = {0};
+static TitleObject *g_2b300 = 0;
+static TitleObject *g_2b304 = 0;
+static int g_2b308 = 0;
+static TitleObject *g_2b30c = 0;
+static int g_2b310 = 0;
+static int g_2b314 = 0;
+static int g_2b318 = 0;
+static TitleObject *g_2b31c = 0;
+static int g_2b320 = 0;
+static int g_2b324 = 0;
+static int g_2b328 = 0;
+static TitleObject *g_2b330[8] = {0};
+static int g_2b350 = 0;
+static int g_2b354 = 0;
+static int g_2b358 = 0;
+static int g_2b35c = 0;
+static int g_2b360 = 0;
+/* A single eight-byte array starts at 2b368 under VC5. */
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2b364 = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2b368 = 0;
+static int g_2b36c = 0;
 extern int g_2cc64;
-static int g_2b098[20];
-static int g_2b180[20];
-static TitleObject *g_2af70[20];
-static TitleObject *g_2afc8;
-static TitleObject *g_2b014;
-static TitleObject *g_2b0e8;
-static TitleObject *g_2b110;
-static TitleObject *g_2b118[7];
 extern TitleObject *g_29e08;
-static TitleObject *g_2b060;
-static TitleObject *g_2b238;
-static TitleObject *g_2b134;
-static TitleObject *g_2b300;
-static TitleObject *g_2b10c;
-static TitleObject *g_2b304;
-static TitleObject *g_2b1d8[4];
-static int g_2b0f0[4];
-static int g_2afc4;
-static int g_2afec;
-static int g_2acf8;
-static int g_2acfc;
-static int g_2b308;
-static int g_2b35c;
-static int g_2b360;
 extern int g_2cc60;
 extern int g_2cc68;
 extern signed char g_23270[];
 extern signed char g_23290[];
-static int g_2aff8[4];
-static unsigned int g_2b178;
-static TitleObject *g_2b30c;
-static TitleObject *g_2adc0;
-static int g_2b100;
-static TitleObject *g_2b104[2];
-static TitleObject *g_2b058[2];
-static int g_2af68;
-static int g_2aff4;
-static TitleObject *g_2afd0;
-static TitleObject *g_2b330[8];
-static int g_2ae88[8];
-static int g_2b018[8];
-static int g_2b038[8];
-static int g_2b068[8];
-static int g_2b138[8];
-static int g_2b158[8];
-static int g_2b320;
-static TitleObject *g_2b31c;
-static int g_2afcc;
 
-static int g_2b010;
-static int g_2b358;
 void title_09350(void *p);
 unsigned int title_0c4a0(int a);
 int title_0c4d0(int a);
@@ -1266,11 +1285,11 @@ void title_1bab0(void)
 
     if (g_2b100 == 0) {
         value = 6;
-        g_2b104[0] = title_17ad0(0, 0, 0, 0x2012, 0);
-        g_2b104[0]->unknown_034 = 0x57;
-        g_2b104[0]->unknown_023 = value;
-        g_2b104[0]->unknown_03e = 0x14;
-        g_2b104[0]->unknown_04a = 0x80;
+        g_2b104 = title_17ad0(0, 0, 0, 0x2012, 0);
+        g_2b104->unknown_034 = 0x57;
+        g_2b104->unknown_023 = value;
+        g_2b104->unknown_03e = 0x14;
+        g_2b104->unknown_04a = 0x80;
         g_2b058[0] = title_17ad0(0, 0, 0, 0x2012, 0);
         g_2b058[0]->unknown_034 = 0x57;
         g_2b058[0]->unknown_023 = value;
@@ -1279,10 +1298,10 @@ void title_1bab0(void)
         g_2b058[0]->unknown_054 |= value;
         g_2b058[0]->unknown_000 = 0x20000;
         g_2b058[0]->unknown_004 = 0x20000;
-        g_2b104[1] = title_17ad0(0, 0, 0, 0x2012, 0);
-        g_2b104[1]->unknown_023 = value;
-        g_2b104[1]->unknown_03e = 0x14;
-        g_2b104[1]->unknown_04a = 0x80;
+        g_2b108 = title_17ad0(0, 0, 0, 0x2012, 0);
+        g_2b108->unknown_023 = value;
+        g_2b108->unknown_03e = 0x14;
+        g_2b108->unknown_04a = 0x80;
         g_2b058[1] = title_17ad0(0, 0, 0, 0x2012, 0);
         g_2b058[1]->unknown_023 = value;
         g_2b058[1]->unknown_03e = 0x1e;
@@ -1290,13 +1309,13 @@ void title_1bab0(void)
         g_2b058[1]->unknown_054 |= value;
         g_2b058[1]->unknown_000 = 0x20000;
         g_2b058[1]->unknown_004 = 0x20000;
-        g_2b104[1]->unknown_034 = 0x59;
+        g_2b108->unknown_034 = 0x59;
         g_2b058[1]->unknown_034 = 0x59;
         g_2b100 = 1;
     }
-    g_2b104[0]->unknown_04a = (unsigned short)g_2afe4;
+    g_2b104->unknown_04a = (unsigned short)g_2afe4;
     g_2b058[0]->unknown_04a = (unsigned short)(g_2afe4 * 2);
-    g_2b104[1]->unknown_04a = (unsigned short)g_2afe4;
+    g_2b108->unknown_04a = (unsigned short)g_2afe4;
     g_2b058[1]->unknown_04a = (unsigned short)(g_2afe4 * 2);
 }
 
@@ -1593,17 +1612,17 @@ void title_1c240(void)
 
 void title_1c430(void)
 {
-    if (g_2b104[0]) {
-        title_09350(g_2b104[0]);
-        g_2b104[0] = 0;
+    if (g_2b104) {
+        title_09350(g_2b104);
+        g_2b104 = 0;
     }
     if (g_2b058[0]) {
         title_09350(g_2b058[0]);
         g_2b058[0] = 0;
     }
-    if (g_2b104[1]) {
-        title_09350(g_2b104[1]);
-        g_2b104[1] = 0;
+    if (g_2b108) {
+        title_09350(g_2b108);
+        g_2b108 = 0;
     }
     if (g_2b058[1]) {
         title_09350(g_2b058[1]);
@@ -1628,13 +1647,6 @@ void title_1c430(void)
     title_19820();
 }
 
-static int g_2afc0;
-static int g_2b1d4;
-static int g_2b088;
-static int g_2b310;
-static int g_2afd8;
-static int g_2b314;
-static int g_2b36c;
 extern int g_25a30[];
 extern char g_29128[];
 extern char *g_sequence_files[];
@@ -1871,7 +1883,7 @@ void title_1c500(TitleProc *self)
         title_19870(0x23f);
         title_1ac90();
         title_1bab0();
-        g_2b104[1]->unknown_034 = 0x59;
+        g_2b108->unknown_034 = 0x59;
         g_2b058[1]->unknown_034 = 0x59;
         if ((g_2b1d0 == 1 || g_2b1d0 == 2 || g_2b1d0 == 3) && (buttons & 8)) {
             g_2b0ec = 0;

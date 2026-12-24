@@ -40,7 +40,7 @@ typedef struct TitleBuffer {          /* one display buffer, 0x1478 bytes */
     unsigned char unknown_1470[8];    /* 0x1470 */
 } TitleBuffer;
 
-extern TitleBuffer *g_2cc04;          /* buffer being drawn */
-extern TitleBuffer *g_2cc08;          /* both buffers (allocated together) */
+extern TitleBuffer *g_title_draw_buffer;          /* buffer being drawn */
+extern TitleBuffer *g_draw_buffers;          /* both buffers (allocated together) */
 
 #endif

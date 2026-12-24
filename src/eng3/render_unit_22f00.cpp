@@ -159,7 +159,7 @@ extern void *g_eng3_handlers_39528[8];         /* handler table */
 extern TitleRecord g_eng3_records_39548[];
 int title_04d80(int index, int key);
 extern TitlePair8 g_2b720[];
-extern TitlePair8 *g_2bb20;
+extern TitlePair8 *g_render_pair_cursor;
 extern signed char g_eng3_shape_count_40788;
 extern char *g_eng3_shape_table_40654;
 int eng3_23d90(TitleObj *o);
@@ -889,7 +889,7 @@ void title_189e0(TitleObj *arg)
         } while (arg != (TitleObj *)-1);
     }
     o = first;
-    g_2bb20 = g_2b720;
+    g_render_pair_cursor = g_2b720;
     if (first != (TitleObj *)-1) {
         do {
             if (o->flags_054 & 0x20000000) {
@@ -897,7 +897,7 @@ void title_189e0(TitleObj *arg)
             } else {
                 o->flags_01f |= 8;
                 if (o->flags_01f) {
-                    o->byte_020 = (unsigned char)(g_2bb20 - g_2b720);
+                    o->byte_020 = (unsigned char)(g_render_pair_cursor - g_2b720);
                     eng3_23d90(o);
                 }
             }
@@ -1125,9 +1125,9 @@ int eng3_23ef0(TitleObj *o, unsigned char *q, unsigned long c)
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
             d = (TitleVertex *)(vtx + (*(unsigned char *)rec & 0x3f) * 8);
-            g_2bb20->a_00 = d->xy;
-            g_2bb20->b_04 = d->z;
-            g_2bb20++;
+            g_render_pair_cursor->a_00 = d->xy;
+            g_render_pair_cursor->b_04 = d->z;
+            g_render_pair_cursor++;
             rec++;
         }
         rec = (rec + 3) & ~(size_t)3;

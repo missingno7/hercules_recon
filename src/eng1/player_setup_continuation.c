@@ -97,12 +97,14 @@ unsigned long __cdecl dispatch_local_15d00(void)
             break;
         case -2:
             actor->program = program + index + 1;
+        case -1:
             ((PlayerActor *)g_normal_actor_pool)->phase = -1;
             break;
         case -27:
-            if (((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_6c)
-                ((PlayerActor *)g_normal_actor_pool)->ticks = -1;
-            else actor->program = program + index + 1;
+            /* Native15d9a..15dbe /161f3: a held key only restarts phase.
+             * It must not also reset the tick counter here. */
+            if (!(((PlayerContext *)g_engine_interface.context_004)->held & ((PlayerContext *)g_engine_interface.context_004)->key_6c))
+                actor->program = program + index + 1;
             ((PlayerActor *)g_normal_actor_pool)->phase = -1;
             break;
         case -39:
@@ -341,7 +343,6 @@ unsigned long __cdecl dispatch_local_15d00(void)
         case -9: ((PlayerContext *)g_engine_interface.context_004)->action = 0x31; break;
         case -51: ((PlayerContext *)g_engine_interface.context_004)->action = 2; break;
         case -3: return 1;
-        case -1: ((PlayerActor *)g_normal_actor_pool)->phase = -1; break;
         }
     } while (command < 0);
     ((PlayerActor *)g_normal_actor_pool)->sprite = command;

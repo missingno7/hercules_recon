@@ -42,7 +42,7 @@ extern int eng3_24a80(void *);
 extern void title_0c790(void);
 extern void eng3_24f50(void *, unsigned long);
 extern unsigned char *g_alternate_actor_pool, *g_eng3_middle_actor_pool, *g_eng3_actor_42540;
-extern unsigned short g_2bf6e, g_2bf58, g_2bf60;
+extern unsigned short g_title_object_alternate_high_start, g_pool_middle_high_base, g_object_normal_split;
 extern unsigned long g_e3g_40528, g_e3g_4052c;
 extern int g_eng3_42548;
 extern unsigned char *g_frame_resource_list_734e4, *g_frame_owner_list_73490, *g_frame_actor_list_734f8;
@@ -53,7 +53,7 @@ extern void title_189e0(void *);
 extern void title_02dc0(void *);
 extern void eng3_08ca0(void *);
 extern void (__cdecl *g_220d0[])(void *);
-extern ActorResource *g_2d324;
+extern ActorResource *g_title_frame_loading_slot;
 extern unsigned long g_29d98, g_6ee70;
 extern int g_22148;
 extern void dbg_printf(const char *, ...);
@@ -142,7 +142,12 @@ void eng3_08120(int index, int delta_x, int delta_y)
 {
     unsigned char *entry;
     unsigned short *stream;
-    unsigned int sx, sy, width, height, dx, dy;
+    unsigned int sx;
+    unsigned int sy;
+    unsigned short width; /* Stream WORD, promoted for the unsigned wrap below. */
+    unsigned int height;
+    unsigned int dx;
+    unsigned int dy;
     unsigned int x, y;
     short rectangle[4];
 
@@ -365,9 +370,9 @@ void eng3_08b20(void)
     g_frame_resource_list_734e4 = (unsigned char *)-1;
     g_frame_owner_list_73490 = (unsigned char *)-1;
     g_frame_actor_list_734f8 = (unsigned char *)-1;
-    eng1_05370(g_alternate_actor_pool,g_2bf6e,0x94);
-    eng1_05370(g_eng3_middle_actor_pool,g_2bf58,0xec);
-    eng1_05370(g_eng3_actor_42540,g_2bf60,0x134);
+    eng1_05370(g_alternate_actor_pool,g_title_object_alternate_high_start,0x94);
+    eng1_05370(g_eng3_middle_actor_pool,g_pool_middle_high_base,0xec);
+    eng1_05370(g_eng3_actor_42540,g_object_normal_split,0x134);
     g_4d800[0].y = (g_eng3_frame_41448 != g_eng3_frame_4144c) * 0x100;
     g_4d800[0].h = 0xf0;
     g_29d94 = 0;
@@ -417,12 +422,12 @@ int title_04b70(int resource_id, int async_mode)
         return 0;
     if (g_eng3_records_39548[resource_id].residency_state == 3)
         return 0;
-    g_2d324 = &g_eng3_records_39548[resource_id];
-    size = g_2d324->entry_count * 4 + 4;
-    length = g_2d324->file_length;
+    g_title_frame_loading_slot = &g_eng3_records_39548[resource_id];
+    size = g_title_frame_loading_slot->entry_count * 4 + 4;
+    length = g_title_frame_loading_slot->file_length;
     if (length == 0) {
-        length = title_0c350((const char *)g_2d324->path, "\\ANIMPSX.BIN");
-        g_2d324->file_length = length;
+        length = title_0c350((const char *)g_title_frame_loading_slot->path, "\\ANIMPSX.BIN");
+        g_title_frame_loading_slot->file_length = length;
     }
     end = length + size;
     clear = (unsigned short *)title_0c450((void **)&g_eng3_records_39548[resource_id].references,
@@ -433,7 +438,7 @@ int title_04b70(int resource_id, int async_mode)
                                                     (end & ~0x7ff) + 0x1000, 0x20);
     }
     if (clear != 0) {
-        for (i = 0; i < g_2d324->entry_count + 1; i++) {
+        for (i = 0; i < g_title_frame_loading_slot->entry_count + 1; i++) {
             clear[i * 2] = 0;
             clear[i * 2 + 1] = 0;
         }
@@ -445,12 +450,12 @@ int title_04b70(int resource_id, int async_mode)
         if (async_mode != 0) {
             g_engine_interface.context_004->load_complete = title_04e40;
             g_engine_interface.context_004->load_failed = title_04e60;
-            title_0c2a0((const char *)g_2d324->path, "\\ANIMPSX.BIN", 0,
-                (unsigned char *)g_2d324->references + size, length);
+            title_0c2a0((const char *)g_title_frame_loading_slot->path, "\\ANIMPSX.BIN", 0,
+                (unsigned char *)g_title_frame_loading_slot->references + size, length);
             return -1;
         }
-        if (title_0c3f0((const char *)g_2d324->path, "\\ANIMPSX.BIN",
-                (unsigned char *)g_2d324->references + size, length) != 0) {
+        if (title_0c3f0((const char *)g_title_frame_loading_slot->path, "\\ANIMPSX.BIN",
+                (unsigned char *)g_title_frame_loading_slot->references + size, length) != 0) {
             title_04e40();
             return 0;
         }
@@ -464,7 +469,7 @@ int title_04b70(int resource_id, int async_mode)
 
 void eng3_08340(const unsigned char *first, const unsigned char *second)
 {
-    int i;
+    ActorResource *record;
     int index;
     unsigned short *clear;
     g_29d94 = 0;
@@ -475,8 +480,10 @@ void eng3_08340(const unsigned char *first, const unsigned char *second)
     eng3_084b0(first, second);
     if (g_eng3_shape_count_40788 != 0)
         g_eng3_records_39548[0].residency_state = 3;
-    for (i = 1; i < 10; ++i) {
-        ActorResource *record = &g_eng3_records_39548[i];
+    /* Native 0x847b..0x8485 uses a signed address comparison. ptrdiff_t keeps
+     * the address width on the modern host as well as the original Win32 ABI. */
+    for (record = g_eng3_records_39548 + 1;
+         (ptrdiff_t)record < (ptrdiff_t)(g_eng3_records_39548 + 10); ++record) {
         clear = (unsigned short *)record->references;
         if (clear == 0 || record->residency_state != 3)
             continue;

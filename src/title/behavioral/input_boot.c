@@ -49,9 +49,7 @@ typedef struct TitleGameState {
 static int g_2ace0, g_2ace4, g_2ace8, g_2acec;
 
 
-extern int g_2bb30;
-extern int g_2bb34;
-extern int g_2bb38;
+#include "../title_menu_result.h"
 extern int g_2b370;
 extern char g_29128[];
 extern int g_26068[14];

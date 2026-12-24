@@ -1,6 +1,6 @@
 /* TITLE object-system unit (C++), 0x6bb0..0x97ef: menu objects (0x6bb0, 0x6fb0, 0x71e0), the main menu
  * process (0x7510) and the object pools (0x8140..0x97ef). One object: it defines the per-object .bss
- * block 0x29fec..0x2a0b0, whose 0x2a088 is used only by 0x71e0; its .data 0x23668..0x243af follows the
+ * block including 0x29fec..0x2a13f, whose 0x2a088 is used only by 0x71e0; its .data 0x23668..0x243af follows the
  * level table; code is contiguous. C++ by 0x8a50/0x8ed0 (masked equal only as C++). */
 
 extern "C" {
@@ -122,38 +122,76 @@ typedef struct TitleRec {
 
 /* ---- globals ---- */
 
-int g_2a008;
-int g_2a010;
-int g_2a024;
-int g_2a02c;
-int g_2a034;
-int g_2a080;
-int g_2a084;
-TitleRec *g_2a048;
-TitleRec *g_2a04c;
-TitleRec *g_2a050;
-TitleRec *g_2a054;
-TitleRec *g_2a058;
-TitleRec *g_2a05c;
-TitleRec *g_2a060;
-TitleRec *g_2a064;
-TitleRec *g_2a06c;
-TitleRec *g_2a070;
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_29fc8[0x24] = {0};
+#endif
+unsigned long g_29fec = 0;     /* buttons (cursor_5e) */
+int g_29ff0 = 0;               /* chosen menu entry */
+TitleRec *g_29ff4 = 0;
+int g_29ff8 = 0;
+TitleRec *g_29ffc = 0;
+TitleRec *g_2a000 = 0;
+TitleRec *g_2a004 = 0;
+int g_2a008 = 0;
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2a00c = 0;
+#endif
+int g_2a010 = 0;
+int g_2a014 = 0;
+int g_2a018 = 0;
+int g_2a01c = 0;               /* fade level */
+int g_2a020 = 0;
+int g_2a024 = 0;
+unsigned long g_2a028 = 0;     /* directions (cursor_5c) */
+int g_2a02c = 0;
+unsigned int g_2a030 = 0;      /* highlighted entry */
+int g_2a034 = 0;
+int g_2a038 = 0;               /* idle ticks */
+int g_2a03c = 0;
+int g_2a040 = 0;               /* key repeat delay */
+int g_2a044 = 0;
+TitleRec *g_2a048 = 0;
+TitleRec *g_2a04c = 0;
+TitleRec *g_2a050 = 0;
+TitleRec *g_2a054 = 0;
+TitleRec *g_2a058 = 0;
+TitleRec *g_2a05c = 0;
+TitleRec *g_2a060 = 0;
+TitleRec *g_2a064 = 0;
+int g_2a068 = 0;
+TitleRec *g_2a06c = 0;
+TitleRec *g_2a070 = 0;
+unsigned int g_2a074 = 0;      /* last entry */
+int g_2a078 = 0;
+int g_2a07c = 0;
+int g_2a080 = 0;
+int g_2a084 = 0;
+int g_2a088 = 0;
+int g_2a08c = 0;               /* menu already shown */
+#ifndef HERCULES_ENGINE3
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a090[0x10] = {0};
+#endif
+/* Shared indexed pairs (0x8ae0, 0x8f50, 0x9350). The next independent
+   cells in ENG1 (6fee8..6ff88) and ENG3 (3fbd0..3fc70) bound the same
+   0xa0-byte span. Twenty rows is a capacity hypothesis. */
+TitleTab g_2a0a0[20] = {0};
 
 extern int g_2cc64;
 extern int g_2cc60;
-int g_2a044;
-int g_2a03c;
-int g_2a020;
-int g_2a014;
-int g_2a07c;
 extern TitleObj *g_29e08;
 extern short g_232b0[];
 
-extern int g_2bffc;
-extern int g_2bf7c;
-extern TitleCfg *g_2bf40;
-TitleTab g_2a0a0[2];
+extern int g_state_2bffc;
+extern int g_sprite_state_2bf7c;
+extern TitleCfg *g_actor_pool_normal_kinds;
 
 /* Initialized tables of this object (TITLE.DLL .data 0x23668..0x242e7), in address order: five
    0xffff-terminated frame tables and offset tables. Arrays of 8+ bytes are 8-aligned in .data, so
@@ -287,37 +325,29 @@ short g_242b8[24] = {
     0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7,
     8, 8, 9, 9, 10, 10, -1, 0,
 };
-/* Also in this object's .bss block (0x29fec..0x2a0b0), used by the C unit at 0x6bb0. */
-TitleRec *g_29ff4;
-TitleRec *g_29ffc;
-TitleRec *g_2a000;
-TitleRec *g_2a004;
-int g_2a018;
-int g_2a078;
-int g_2a088;
-extern signed char g_2cc03;
-extern char *g_2d320;
+extern signed char g_special_frame_index;
+extern char *g_title_frame_main_pool;
 extern char *g_2df4c;
-extern unsigned short g_2bf6c;
-extern unsigned short g_2bff2;
-extern unsigned short g_2bf38;
-extern long *g_2bfa0[];
-extern Rec8 *g_2bf48;
-extern Rec8 *g_2bf5c;
+extern unsigned short g_object_normal_capacity;
+extern unsigned short g_actor_middle_capacity;
+extern unsigned short g_obj_action_group_count;
+extern long *g_sprite_action_groups[];
+extern Rec8 *g_actor_pool_middle_types;
+extern Rec8 *g_object_alternate_kinds;
 extern TitleCell94 *g_2dfa0;
-extern unsigned short g_2bf72;
-extern unsigned short g_2bf28;
-extern unsigned short g_2bf60;
-extern unsigned short g_2bf80;
-extern unsigned short g_2bf32;
-extern unsigned short g_2bf64;
-extern unsigned short g_2bf58;
-extern unsigned short g_2bf70;
-extern unsigned short g_2bf62;
-extern unsigned short g_2bf30;
-extern unsigned short g_2bf6e;
-extern unsigned short g_2bff0;
-extern unsigned short g_2bf44;
+extern unsigned short g_pool_config_alternate_capacity;
+extern unsigned short g_sprite_next_high_normal;
+extern unsigned short g_object_normal_split;
+extern unsigned short g_actor_normal_low_cursor;
+extern unsigned short g_low_normal_start;
+extern unsigned short g_actor_high_middle_cursor;
+extern unsigned short g_pool_middle_high_base;
+extern unsigned short g_title_actor_middle_low_cursor;
+extern unsigned short g_middle_low_base;
+extern unsigned short g_pool_high_alt_cursor;
+extern unsigned short g_title_object_alternate_high_start;
+extern unsigned short g_pool_alternate_low_cursor;
+extern unsigned short g_title_alternate_low_start;
 
 /* ---- callees ---- */
 
@@ -376,21 +406,9 @@ int g_242e8[60] = {
     234, 78,
 };
 
-unsigned long g_29fec;     /* buttons (cursor_5e) */
-int g_29ff0;               /* chosen menu entry */
-int g_29ff8;
-int g_2a01c;               /* fade level */
-unsigned long g_2a028;     /* directions (cursor_5c) */
-unsigned int g_2a030;      /* highlighted entry */
-int g_2a038;               /* idle ticks */
-int g_2a040;               /* key repeat delay */
-int g_2a068;
-unsigned int g_2a074;      /* last entry */
-int g_2a08c;               /* menu already shown */
 
 extern int g_29f98;
-extern int g_2bb30;
-extern int g_2bb34;
+#include "title_menu_result.h"
 extern char g_29128[];
 
 void title_0c990(int a, int b);
@@ -445,13 +463,13 @@ typedef struct TitleDisp12 {
     void (*fn_08)(void *p);
 } TitleDisp12;
 
-extern TitleDisp12 *g_2bf2c;
-extern TitleDisp8 *g_2bf34;
-extern TitleDisp8 *g_2bf54;
-extern long g_2c0a0[];
-extern unsigned char g_2c080[];
-extern int g_2bff4;
-extern int g_2bff8;
+extern TitleDisp12 *g_title_object_normal_callbacks;
+extern TitleDisp8 *g_middle_dispatch;
+extern TitleDisp8 *g_pool_alternate_dispatch;
+extern long g_obj_deferred_updates[];
+extern unsigned char g_actor_slot_states[];
+extern int g_state_2bff4;
+extern int g_title_unknown_2bff8;
 
 /*@FUNCS@*/
 
@@ -701,7 +719,7 @@ void title_07510(TitleProc *self)
         title_0c9c0(0, 0x4000);
         title_197f0();
         g_2a080 = 0;
-        if (g_2bb34 != 0) {
+        if (g_menu_result.use_password != 0) {
             self->state_04 = 0xfffe;
             self->delay_08 = 1;
             return;
@@ -807,7 +825,7 @@ void title_07510(TitleProc *self)
             g_2a068 = 0;
             if (g_2a038 == 900) {
                 g_29ff0 = 5;
-                g_2bb30 = 1;
+                g_menu_result.demo = 1;
                 self->state_04 = 4;
                 self->delay_08 = 1;
                 return;
@@ -1071,8 +1089,8 @@ void title_07510(TitleProc *self)
         g_2a040 = 0;
         g_2a038 = 0;
         title_1d790(1);
-        g_2bb30 = 0;
-        g_2bb34 = 0;
+        g_menu_result.demo = 0;
+        g_menu_result.use_password = 0;
         g_29ff8 = 0;
         self->state_04 = 1;
         self->delay_08 = 1;
@@ -1196,8 +1214,8 @@ void title_08320(void)
 /*@BEGIN_FUNC 0x85b0 _title_085b0*/
 void title_085b0(void)
 {
-    g_2bffc = 0;
-    g_2bf7c = 0;
+    g_state_2bffc = 0;
+    g_sprite_state_2bf7c = 0;
     title_08c90();
     title_09090();
     title_09480();
@@ -1205,8 +1223,8 @@ void title_085b0(void)
 /*@END_FUNC*/
 
 /*@BEGIN_FUNC 0x85d0 _title_085d0*/
-/* TITLE.DLL 0x85d0: per-frame update pass. Clears g_2bff4/g_2bff8, snapshots the load state of
-   the 18 resource slots into g_2c080, then walks the low slot ranges of the 0x94, 0xec and 0x134
+/* TITLE.DLL 0x85d0: per-frame update pass. Clears g_state_2bff4/g_title_unknown_2bff8, snapshots the load state of
+   the 18 resource slots into g_actor_slot_states, then walks the low slot ranges of the 0x94, 0xec and 0x134
    pools: a live record whose resource slot (+0x22) is in state 4 is released (0x9350, 0x8f50,
    0x8ae0); otherwise flag 1 at +0x50 calls its type handler fn_04. */
 void title_085d0(void)
@@ -1217,38 +1235,38 @@ void title_085d0(void)
     TitleRecEC *recb;
     TitleCell94 *reca;
 
-    g_2bff4 = 0;
-    g_2bff8 = 0;
+    g_state_2bff4 = 0;
+    g_title_unknown_2bff8 = 0;
     for (i = 0; i < 18; i++)
-        g_2c080[i] = (unsigned char)g_26110[i].state_10;
-    for (i = g_2bf44; i < g_2bf6e; i++) {
+        g_actor_slot_states[i] = (unsigned char)g_26110[i].state_10;
+    for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
         reca = &g_2dfa0[i];
         t = reca->w2e;
         if (t != 0) {
-            if (g_2c080[reca->b22] == 4)
+            if (g_actor_slot_states[reca->b22] == 4)
                 title_09350((TitleObj *)reca);
             else if (reca->d50 & 1)
-                g_2bf54[t & 0xfff].fn_04(reca);
+                g_pool_alternate_dispatch[t & 0xfff].fn_04(reca);
         }
     }
-    for (i = g_2bf62; i < g_2bf58; i++) {
+    for (i = g_middle_low_base; i < g_pool_middle_high_base; i++) {
         recb = &((TitleRecEC *)g_2df4c)[i];
         t = recb->w2e;
         if (t != 0) {
-            if (g_2c080[recb->b22] == 4)
+            if (g_actor_slot_states[recb->b22] == 4)
                 title_08f50((TitleObj *)recb);
             else if (recb->d50 & 1)
-                g_2bf34[t & 0xfff].fn_04(recb);
+                g_middle_dispatch[t & 0xfff].fn_04(recb);
         }
     }
-    for (i = g_2bf32; i < g_2bf60; i++) {
-        recc = &((TitleRec *)g_2d320)[i];
+    for (i = g_low_normal_start; i < g_object_normal_split; i++) {
+        recc = &((TitleRec *)g_title_frame_main_pool)[i];
         t = recc->w2e;
         if (t != 0) {
-            if (g_2c080[recc->b22] == 4)
+            if (g_actor_slot_states[recc->b22] == 4)
                 title_08ae0((TitleObj *)recc);
             else if (recc->d50 & 1)
-                g_2bf2c[t].fn_04(recc);
+                g_title_object_normal_callbacks[t].fn_04(recc);
         }
     }
 }
@@ -1256,9 +1274,9 @@ void title_085d0(void)
 
 /*@BEGIN_FUNC 0x8770 _title_08770*/
 /* TITLE.DLL 0x8770: second per-frame pass over the low (non-0x8000) slot ranges of the three
-   pools. Records with flag 2 at +0x50 get their type handler (0x134: g_2bf2c[t].fn_08,
-   0xec/0x94: fn_04); 0x94 records with flag 0x10000 are queued in g_2c0a0 (count in [0]) and
-   replayed after the pools. Lever: the replay loop increments k before reading g_2c0a0[k]. */
+   pools. Records with flag 2 at +0x50 get their type handler (0x134: g_title_object_normal_callbacks[t].fn_08,
+   0xec/0x94: fn_04); 0x94 records with flag 0x10000 are queued in g_obj_deferred_updates (count in [0]) and
+   replayed after the pools. Lever: the replay loop increments k before reading g_obj_deferred_updates[k]. */
 void title_08770(void)
 {
     int i;
@@ -1268,39 +1286,39 @@ void title_08770(void)
     TitleRecEC *recb;
     TitleCell94 *reca;
 
-    g_2c0a0[0] = 0;
-    for (i = g_2bf32; i < g_2bf60; i++) {
-        recc = &((TitleRec *)g_2d320)[i];
+    g_obj_deferred_updates[0] = 0;
+    for (i = g_low_normal_start; i < g_object_normal_split; i++) {
+        recc = &((TitleRec *)g_title_frame_main_pool)[i];
         t = recc->w2e;
         if (t != 0) {
             if (recc->d50 & 2)
-                g_2bf2c[t].fn_08(recc);
+                g_title_object_normal_callbacks[t].fn_08(recc);
         }
     }
-    for (i = g_2bf62; i < g_2bf58; i++) {
+    for (i = g_middle_low_base; i < g_pool_middle_high_base; i++) {
         recb = &((TitleRecEC *)g_2df4c)[i];
         t = recb->w2e;
         if (t != 0) {
             if (recb->d50 & 2)
-                g_2bf34[t & 0xfff].fn_04(recb);
+                g_middle_dispatch[t & 0xfff].fn_04(recb);
         }
     }
-    for (i = g_2bf44; i < g_2bf6e; i++) {
+    for (i = g_title_alternate_low_start; i < g_title_object_alternate_high_start; i++) {
         reca = &g_2dfa0[i];
         t = reca->w2e;
         if (t != 0) {
             if (reca->d50 & 0x10000) {
-                g_2c0a0[0]++;
-                g_2c0a0[g_2c0a0[0]] = (long)reca;
+                g_obj_deferred_updates[0]++;
+                g_obj_deferred_updates[g_obj_deferred_updates[0]] = (long)reca;
             }
             if (reca->d50 & 2)
-                g_2bf54[t & 0xfff].fn_04(reca);
+                g_pool_alternate_dispatch[t & 0xfff].fn_04(reca);
         }
     }
-    for (k = 0; k < g_2c0a0[0]; ) {
+    for (k = 0; k < g_obj_deferred_updates[0]; ) {
         k++;
-        reca = (TitleCell94 *)g_2c0a0[k];
-        g_2bf54[reca->w2e & 0xfff].fn_04(reca);
+        reca = (TitleCell94 *)g_obj_deferred_updates[k];
+        g_pool_alternate_dispatch[reca->w2e & 0xfff].fn_04(reca);
     }
 }
 /*@END_FUNC*/
@@ -1311,39 +1329,39 @@ TitleRec *title_08900(int flags)
     int i;
 
     if (flags & 0x8000) {
-        for (i = g_2bf28; i < g_2bf6c; i++) {
-            if (((TitleRec *)g_2d320)[i].w2e == 0)
+        for (i = g_sprite_next_high_normal; i < g_object_normal_capacity; i++) {
+            if (((TitleRec *)g_title_frame_main_pool)[i].w2e == 0)
                 break;
         }
-        if (i < g_2bf6c) {
-            g_2bf28 = i;
-            return &((TitleRec *)g_2d320)[i];
+        if (i < g_object_normal_capacity) {
+            g_sprite_next_high_normal = i;
+            return &((TitleRec *)g_title_frame_main_pool)[i];
         }
-        for (i = g_2bf60; i < g_2bf28; i++) {
-            if (((TitleRec *)g_2d320)[i].w2e == 0)
+        for (i = g_object_normal_split; i < g_sprite_next_high_normal; i++) {
+            if (((TitleRec *)g_title_frame_main_pool)[i].w2e == 0)
                 break;
         }
-        if (i < g_2bf28) {
-            g_2bf28 = i;
-            return &((TitleRec *)g_2d320)[i];
+        if (i < g_sprite_next_high_normal) {
+            g_sprite_next_high_normal = i;
+            return &((TitleRec *)g_title_frame_main_pool)[i];
         }
         return 0;
     }
-    for (i = g_2bf80; i < g_2bf60; i++) {
-        if (((TitleRec *)g_2d320)[i].w2e == 0)
+    for (i = g_actor_normal_low_cursor; i < g_object_normal_split; i++) {
+        if (((TitleRec *)g_title_frame_main_pool)[i].w2e == 0)
             break;
     }
-    if (i < g_2bf60) {
-        g_2bf80 = i;
-        return &((TitleRec *)g_2d320)[i];
+    if (i < g_object_normal_split) {
+        g_actor_normal_low_cursor = i;
+        return &((TitleRec *)g_title_frame_main_pool)[i];
     }
-    for (i = g_2bf32; i < g_2bf80; i++) {
-        if (((TitleRec *)g_2d320)[i].w2e == 0)
+    for (i = g_low_normal_start; i < g_actor_normal_low_cursor; i++) {
+        if (((TitleRec *)g_title_frame_main_pool)[i].w2e == 0)
             break;
     }
-    if (i < g_2bf80) {
-        g_2bf80 = i;
-        return &((TitleRec *)g_2d320)[i];
+    if (i < g_actor_normal_low_cursor) {
+        g_actor_normal_low_cursor = i;
+        return &((TitleRec *)g_title_frame_main_pool)[i];
     }
     return 0;
 }
@@ -1364,10 +1382,10 @@ TitleRec *title_08a50(int a1, int a2, int a3, int a4)
         rec->da0 = a2;
         rec->d08 = a3;
         rec->da4 = a3;
-        rec->b22 = g_2bf40[a4 & 0xffff].d_0c;
-        rec->d64 = g_2bf40[a4 & 0xffff].a_00;
-        rec->d110 = g_2bf40[a4 & 0xffff].b_04;
-        rec->d118 = g_2bf40[a4 & 0xffff].c_08;
+        rec->b22 = g_actor_pool_normal_kinds[a4 & 0xffff].d_0c;
+        rec->d64 = g_actor_pool_normal_kinds[a4 & 0xffff].a_00;
+        rec->d110 = g_actor_pool_normal_kinds[a4 & 0xffff].b_04;
+        rec->d118 = g_actor_pool_normal_kinds[a4 & 0xffff].c_08;
     }
     return rec;
 }
@@ -1418,7 +1436,7 @@ int title_08ae0(TitleObj *p)
     if (flags & 0x100) {
         if (p->b1c != 0xff)
             p->w2a |= (unsigned short)(p->b1c << 8);
-        if ((short)index == (short)g_2cc03) {
+        if ((short)index == (short)g_special_frame_index) {
             *(unsigned short *)(frame + 0xe) = p->w2a;
             *(unsigned long *)(frame + 0) = p->x_00;
             *(unsigned long *)(frame + 4) = p->y_04;
@@ -1428,7 +1446,7 @@ int title_08ae0(TitleObj *p)
     if (*(unsigned char *)(frame + 0xc) & 0x80) {
         if (p->b1c != 0xff)
             p->w2a |= (unsigned short)(p->b1c << 8);
-        if ((short)p->w38 == (short)g_2cc03)
+        if ((short)p->w38 == (short)g_special_frame_index)
             *(unsigned short *)(frame + 0xe) = p->w2a;
     }
     clear_command_high_bit(p);
@@ -1451,15 +1469,15 @@ void title_08c90(void)
     char *base;
 
     i = 0;
-    if (g_2bf6c > i) {
+    if (g_object_normal_capacity > i) {
         int off;
         int n;
 
         off = 0;
         do {
-            base = g_2d320;
+            base = g_title_frame_main_pool;
             title_08cd0(base + off);
-            n = g_2bf6c;
+            n = g_object_normal_capacity;
             i++;
             off += 0x134;
         } while (i < n);
@@ -1511,38 +1529,38 @@ void *title_08d80(unsigned long flags)
     int i;
 
     if (flags & 0x8000) {
-        for (i = g_2bf64; i < g_2bff2; i++) {
+        for (i = g_actor_high_middle_cursor; i < g_actor_middle_capacity; i++) {
             if (((TitleRecEC *)g_2df4c)[i].w2e == 0)
                 break;
         }
-        if (i < g_2bff2) {
-            g_2bf64 = i;
+        if (i < g_actor_middle_capacity) {
+            g_actor_high_middle_cursor = i;
             return &((TitleRecEC *)g_2df4c)[i];
         }
-        for (i = g_2bf58; i < g_2bf64; i++) {
+        for (i = g_pool_middle_high_base; i < g_actor_high_middle_cursor; i++) {
             if (((TitleRecEC *)g_2df4c)[i].w2e == 0)
                 break;
         }
-        if (i < g_2bf64) {
-            g_2bf64 = i;
+        if (i < g_actor_high_middle_cursor) {
+            g_actor_high_middle_cursor = i;
             return &((TitleRecEC *)g_2df4c)[i];
         }
         return 0;
     }
-    for (i = g_2bf70; i < g_2bf58; i++) {
+    for (i = g_title_actor_middle_low_cursor; i < g_pool_middle_high_base; i++) {
         if (((TitleRecEC *)g_2df4c)[i].w2e == 0)
             break;
     }
-    if (i < g_2bf58) {
-        g_2bf70 = i;
+    if (i < g_pool_middle_high_base) {
+        g_title_actor_middle_low_cursor = i;
         return &((TitleRecEC *)g_2df4c)[i];
     }
-    for (i = g_2bf62; i < g_2bf70; i++) {
+    for (i = g_middle_low_base; i < g_title_actor_middle_low_cursor; i++) {
         if (((TitleRecEC *)g_2df4c)[i].w2e == 0)
             break;
     }
-    if (i < g_2bf70) {
-        g_2bf70 = i;
+    if (i < g_title_actor_middle_low_cursor) {
+        g_title_actor_middle_low_cursor = i;
         return &((TitleRecEC *)g_2df4c)[i];
     }
     return 0;
@@ -1563,8 +1581,8 @@ TitleRec *title_08ed0(unsigned long a1, unsigned long a2, unsigned long a3, unsi
         p->da0 = a2;
         p->d08 = a3;
         p->da4 = a3;
-        p->b22 = g_2bf48[a4 & 0xfff].b6;
-        p->d64 = g_2bf48[a4 & 0xfff].d0;
+        p->b22 = g_actor_pool_middle_types[a4 & 0xfff].b6;
+        p->d64 = g_actor_pool_middle_types[a4 & 0xfff].d0;
     }
     return p;
 }
@@ -1602,7 +1620,7 @@ int title_08f50(TitleObj *p)
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {
-            if ((short)ax == (short)g_2cc03) {
+            if ((short)ax == (short)g_special_frame_index) {
                 *(unsigned long *)(edi + 0) = p->x_00;
                 *(unsigned long *)(edi + 4) = p->y_04;
                 *(unsigned long *)(edi + 8) = p->dw08;
@@ -1610,7 +1628,7 @@ int title_08f50(TitleObj *p)
             }
         }
         if (*(unsigned char *)&cx & 0x80) {
-            if ((short)p->w38 == (short)g_2cc03) {
+            if ((short)p->w38 == (short)g_special_frame_index) {
                 cx = p->w2a;
                 *(unsigned short *)(edi + 0xe) = cx;
             }
@@ -1635,7 +1653,7 @@ void title_09090(void)
     int i;
 
     i = 0;
-    if (g_2bff2 > i) {
+    if (g_actor_middle_capacity > i) {
         int off;
         int n;
 
@@ -1643,17 +1661,17 @@ void title_09090(void)
         do {
             base = g_2df4c;
             title_090f0(base + off);
-            n = g_2bff2;
+            n = g_actor_middle_capacity;
             i++;
             off += 0xec;
         } while (i < n);
     }
     i = 0;
-    if (g_2bf38 > i) {
+    if (g_obj_action_group_count > i) {
         do {
-            *g_2bfa0[i] = -1;
+            *g_sprite_action_groups[i] = -1;
             i++;
-        } while (i < g_2bf38);
+        } while (i < g_obj_action_group_count);
     }
 }
 /*@END_FUNC*/
@@ -1704,38 +1722,38 @@ void *title_091a0(unsigned long flags)
     int i;
 
     if (flags & 0x8000) {
-        for (i = g_2bf30; i < g_2bf72; i++) {
+        for (i = g_pool_high_alt_cursor; i < g_pool_config_alternate_capacity; i++) {
             if (g_2dfa0[i].w2e == 0)
                 break;
         }
-        if (i < g_2bf72) {
-            g_2bf30 = i;
+        if (i < g_pool_config_alternate_capacity) {
+            g_pool_high_alt_cursor = i;
             return &g_2dfa0[i];
         }
-        for (i = g_2bf6e; i < g_2bf30; i++) {
+        for (i = g_title_object_alternate_high_start; i < g_pool_high_alt_cursor; i++) {
             if (g_2dfa0[i].w2e == 0)
                 break;
         }
-        if (i < g_2bf30) {
-            g_2bf30 = i;
+        if (i < g_pool_high_alt_cursor) {
+            g_pool_high_alt_cursor = i;
             return &g_2dfa0[i];
         }
         return 0;
     }
-    for (i = g_2bff0; i < g_2bf6e; i++) {
+    for (i = g_pool_alternate_low_cursor; i < g_title_object_alternate_high_start; i++) {
         if (g_2dfa0[i].w2e == 0)
             break;
     }
-    if (i < g_2bf6e) {
-        g_2bff0 = i;
+    if (i < g_title_object_alternate_high_start) {
+        g_pool_alternate_low_cursor = i;
         return &g_2dfa0[i];
     }
-    for (i = g_2bf44; i < g_2bff0; i++) {
+    for (i = g_title_alternate_low_start; i < g_pool_alternate_low_cursor; i++) {
         if (g_2dfa0[i].w2e == 0)
             break;
     }
-    if (i < g_2bff0) {
-        g_2bff0 = i;
+    if (i < g_pool_alternate_low_cursor) {
+        g_pool_alternate_low_cursor = i;
         return &g_2dfa0[i];
     }
     return 0;
@@ -1753,8 +1771,8 @@ TitleRec *title_092e0(unsigned long a1, unsigned long a2, unsigned long a3, unsi
         p->d00 = a1;
         p->d04 = a2;
         p->d08 = a3;
-        p->b22 = g_2bf5c[a4 & 0xfff].b6;
-        p->d64 = g_2bf5c[a4 & 0xfff].d0;
+        p->b22 = g_object_alternate_kinds[a4 & 0xfff].b6;
+        p->d64 = g_object_alternate_kinds[a4 & 0xfff].d0;
     }
     return p;
 }
@@ -1792,7 +1810,7 @@ int title_09350(TitleObj *p)
         if (cx & 0x2000)
             return 0;
         if (cx & 0x100) {
-            if ((short)ax == (short)g_2cc03) {
+            if ((short)ax == (short)g_special_frame_index) {
                 *(unsigned long *)(edi + 0) = p->x_00;
                 *(unsigned long *)(edi + 4) = p->y_04;
                 *(unsigned long *)(edi + 8) = p->dw08;
@@ -1800,7 +1818,7 @@ int title_09350(TitleObj *p)
             }
         }
         if (*(unsigned char *)&cx & 0x80) {
-            if ((short)p->w38 == (short)g_2cc03) {
+            if ((short)p->w38 == (short)g_special_frame_index) {
                 cx = p->w2a;
                 *(unsigned short *)(edi + 0xe) = cx;
             }
@@ -1821,7 +1839,7 @@ int title_09350(TitleObj *p)
 void title_09480(void)
 {
     int i;
-    for (i = 0; i < g_2bf72; i++)
+    for (i = 0; i < g_pool_config_alternate_capacity; i++)
         title_094c0(&g_2dfa0[i]);
 }
 /*@END_FUNC*/
@@ -1972,13 +1990,13 @@ typedef struct TitleObjCfg {
 } TitleObjCfg;
 
 extern TitleObjCfg g_26980[];
-extern unsigned char g_2c000;
-extern unsigned short g_2bf4c;
-extern unsigned long g_2bf68;
-extern void (**g_2bf3c)(void *p);
-extern unsigned long g_2bf78;
-extern unsigned long g_2bf50;
-extern unsigned long g_2bf74;
+extern unsigned char g_obj_buffer_2c000[0x80];
+extern unsigned short g_object_pool_value_14;
+extern unsigned long g_object_config_value_30;
+extern void (**g_config_fn_34)(void *p);
+extern unsigned long g_sprite_pool_value_38;
+extern unsigned long g_actor_spatial_types;
+extern unsigned long g_actor_config_44;
 
 /* 0x95d0: select the object-pool configuration row for the current level (999 ends the table) and
    publish it; per pool low/high/size, then the cursors, then the tables in row order (lane tC;
@@ -1988,39 +2006,39 @@ void title_095d0(void)
 {
     int k;
 
-    g_2c000 = 0;
+    g_obj_buffer_2c000[0] = 0;
     for (k = 0; g_26980[k].id_00 != 999; k++) {
         if (g_26980[k].id_00 == (signed char)((TitleMenuState *)g_engine_interface.context_004)->level_000)
             break;
     }
-    g_2bf32 = g_26980[k].low134_08;
-    g_2bf60 = g_26980[k].high134_0e;
-    g_2bf6c = g_26980[k].size134_02;
-    g_2bf62 = g_26980[k].lowec_0a;
-    g_2bf58 = g_26980[k].highec_10;
-    g_2bff2 = g_26980[k].sizeec_04;
-    g_2bf44 = g_26980[k].low94_0c;
-    g_2bf6e = g_26980[k].high94_12;
-    g_2bf72 = g_26980[k].size94_06;
-    g_2bf4c = g_26980[k].w14;
-    g_2bf38 = g_26980[k].count_16;
-    g_2bf28 = g_2bf60;
-    g_2bf64 = g_2bf58;
-    g_2bf80 = g_2bf32;
-    g_2bf30 = g_2bf6e;
-    g_2bf70 = g_2bf62;
-    g_2bff0 = g_2bf44;
-    g_2bf40 = g_26980[k].cfg134_18;
-    g_2bf2c = g_26980[k].disp134_1c;
-    g_2bf48 = g_26980[k].cfgec_20;
-    g_2bf34 = g_26980[k].dispec_24;
-    g_2bf5c = g_26980[k].cfg94_28;
-    g_2bf54 = g_26980[k].disp94_2c;
-    g_2bf68 = g_26980[k].d30;
-    g_2bf3c = g_26980[k].fn_34;
-    g_2bf78 = g_26980[k].d38;
-    g_2bf50 = g_26980[k].d40;
-    g_2bf74 = g_26980[k].d44;
+    g_low_normal_start = g_26980[k].low134_08;
+    g_object_normal_split = g_26980[k].high134_0e;
+    g_object_normal_capacity = g_26980[k].size134_02;
+    g_middle_low_base = g_26980[k].lowec_0a;
+    g_pool_middle_high_base = g_26980[k].highec_10;
+    g_actor_middle_capacity = g_26980[k].sizeec_04;
+    g_title_alternate_low_start = g_26980[k].low94_0c;
+    g_title_object_alternate_high_start = g_26980[k].high94_12;
+    g_pool_config_alternate_capacity = g_26980[k].size94_06;
+    g_object_pool_value_14 = g_26980[k].w14;
+    g_obj_action_group_count = g_26980[k].count_16;
+    g_sprite_next_high_normal = g_object_normal_split;
+    g_actor_high_middle_cursor = g_pool_middle_high_base;
+    g_actor_normal_low_cursor = g_low_normal_start;
+    g_pool_high_alt_cursor = g_title_object_alternate_high_start;
+    g_title_actor_middle_low_cursor = g_middle_low_base;
+    g_pool_alternate_low_cursor = g_title_alternate_low_start;
+    g_actor_pool_normal_kinds = g_26980[k].cfg134_18;
+    g_title_object_normal_callbacks = g_26980[k].disp134_1c;
+    g_actor_pool_middle_types = g_26980[k].cfgec_20;
+    g_middle_dispatch = g_26980[k].dispec_24;
+    g_object_alternate_kinds = g_26980[k].cfg94_28;
+    g_pool_alternate_dispatch = g_26980[k].disp94_2c;
+    g_object_config_value_30 = g_26980[k].d30;
+    g_config_fn_34 = g_26980[k].fn_34;
+    g_sprite_pool_value_38 = g_26980[k].d38;
+    g_actor_spatial_types = g_26980[k].d40;
+    g_actor_config_44 = g_26980[k].d44;
 }
 /*@END_FUNC*/
 

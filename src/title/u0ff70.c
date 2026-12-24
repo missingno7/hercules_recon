@@ -49,17 +49,53 @@ typedef struct TitleObj {
     unsigned char field_3a;
     unsigned char field_3b;
 } TitleObj;
-static TitleObj g_2aa50[3];
-static TitleObject *g_2aa14;
-static TitleObject *g_2aa2c;
-static TitleObject *g_2a9c8;
-static TitleObject *g_2a9cc;
-static TitleObject *g_2a9d0;
-static TitleObject *g_2a9f4;
-static TitleObject *g_2aa48;
-static TitleObject *g_2aa0c;
-static TitleObject *g_2aa08;
-static unsigned int g_2a9f0;
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+static TitleObject *g_2a9c8 = 0;
+static TitleObject *g_2a9cc = 0;
+static TitleObject *g_2a9d0 = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2a9d4 = 0;
+static int g_2a9d8 = 0;
+static int g_2a9dc = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2a9e0 = 0;
+static int g_2a9e4 = 0;
+static int g_2a9e8 = 0;
+static int g_2a9ec = 0;
+static unsigned int g_2a9f0 = 0;
+static TitleObject *g_2a9f4 = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a9f8[0xc] = {0};
+static int g_2aa04 = 0;
+static TitleObject *g_2aa08 = 0;
+static TitleObject *g_2aa0c = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static int g_unused_2aa10 = 0;
+static TitleObject *g_2aa14 = 0;
+static int g_2aa18 = 0;
+static unsigned int g_2aa1c = 0;
+static int g_2aa20 = 0;
+static int g_2aa24 = 0;
+static int g_2aa28 = 0;
+static TitleObject *g_2aa2c = 0;
+static int g_2aa30 = 0;
+static int g_2aa34 = 0;
+static int g_2aa38[3] = {0};
+static int g_2aa44 = 0;
+static TitleObject *g_2aa48 = 0;
+static int g_2aa4c = 0;
+static TitleObj g_2aa50[3] = {0};
+static int g_2ab04 = 0;
+static int g_2ab08 = 0;
+static int g_2ab0c = 0;
+static int g_2ab10 = 0;
+static int g_2ab14 = 0;
+static int g_2ab18 = 0;
 int title_0cce0(void);
 int title_0c4a0(int a);
 int title_0cd30(void);
@@ -68,12 +104,6 @@ void title_054f0(int a, int b);
 int title_0c4d0(int a);
 void title_09350(TitleObject *p);
 void title_04ea0(int a);
-static int g_2a9d8;
-static int g_2a9dc;
-static int g_2a9e4;
-static int g_2aa28;
-static int g_2aa44;
-static int g_2ab08;
 int title_06670(void);
 void title_0c4f0(int a);
 void title_0c2e0(void);
@@ -171,13 +201,6 @@ void title_10200(void)
     g_2a9d0->unknown_054 &= 0x7fffffff;
 }
 
-static int g_2aa04;
-static int g_2aa24;
-static int g_2aa30;
-static int g_2aa4c;
-static int g_2a9ec;
-static int g_2ab04;
-static int g_2ab14;
 extern char g_29128[];
 void title_016e0(const char *format, ...);
 void title_01de0(int a, int b, int c, int d, int e);
@@ -196,9 +219,6 @@ void title_10fa0(void);
 void title_10fe0(int a);
 void title_1d790(int a);
 
-static int g_2ab10;
-static int g_2a9e8;
-static int g_2aa20;
 void title_1c500();
 
 void title_102f0(TitleProc *out)
@@ -419,9 +439,6 @@ void title_10670(TitleProc *out)
     out->delay_08 = 1;
 }
 
-static int g_2ab18;
-static int g_2aa18;
-static unsigned int g_2aa1c;
 void title_164b0();
 
 void title_109f0(TitleProc *out)
@@ -587,9 +604,6 @@ void title_10fa0(void)
 }
 
 
-static int g_2aa34;
-static int g_2aa38[3];
-static int g_2ab0c;
 unsigned int title_06350(int a);
 int title_063c0(int a);
 void title_066c0(void);

@@ -3,9 +3,9 @@
  * Private behavioral source for the ENG1 resource/frame startup helpers.
  *
  * The function bodies follow the native call order and physical widths. Names
- * are RVA-backed labels, not historical source names. The small stack-spin in
- * 0x1f750 is retained because the native routine waits for the host-updated
- * context dwords. Direct local dependencies without a current provider remain
+ * are RVA-backed labels, not historical source names. At 0x1f750 the native
+ * routine samples both context dwords once; a mismatch spins forever. Direct
+ * local dependencies without a current provider remain
  * explicitly named by RVA.
  */
 #include <windows.h>
@@ -85,24 +85,16 @@ void __cdecl dispatch_local_1f6f0(void)
 
 unsigned long __cdecl dispatch_local_1f750(void)
 {
-    ResourceCallbackContext *context;
-    volatile ResourceCallbackContext *wait_context;
-    const char *prefix;
-    const char *suffix;
     u32 file_header[2];
     unsigned long file_bytes;
     unsigned long rounded_bytes;
     unsigned long loaded_bytes;
-    int level;
 
     title_0c6d0(0UL);
     title_0c310(0);
 
-    context = g_engine_interface.context_004;
-    level = (int)(s8)context->unknown_000[0];
-    prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
-    suffix = g_eng1_hydra_static_data_588a8.fields.map_filename;
-    title_0c3f0(prefix, suffix, file_header, 8UL);
+    title_0c3f0((const char *)eng1_descriptor_rows_5a690[(s8)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+        g_eng1_hydra_static_data_588a8.fields.map_filename, file_header, 8UL);
 
     file_bytes = file_header[1];
     g_frame_file_size_70d20 = file_bytes;
@@ -111,21 +103,15 @@ unsigned long __cdecl dispatch_local_1f750(void)
                              rounded_bytes, 0UL) == 0)
         return 0xffffffffUL;
 
-    context = g_engine_interface.context_004;
-    context->unknown_128 |= 2;
+    g_engine_interface.context_004->unknown_128 |= 2;
 
-    level = (int)(s8)context->unknown_000[0];
-    prefix = (const char *)eng1_descriptor_rows_5a690[level].pointer_000;
-    title_0c3f0(prefix, suffix, g_resource_root, file_bytes);
+    title_0c3f0((const char *)eng1_descriptor_rows_5a690[(s8)g_engine_interface.context_004->unknown_000[0]].pointer_000,
+        g_eng1_hydra_static_data_588a8.fields.map_filename, g_resource_root, file_bytes);
 
-    context = g_engine_interface.context_004;
-    *(u32 *)((u8 *)context + 0x90) = *(u32 *)g_resource_root;
-    for (;;) {
-        wait_context = *(ResourceCallbackContext * volatile *)&g_engine_interface.context_004;
-        if (*(volatile u32 *)((volatile u8 *)wait_context + 0x90) ==
-            wait_context->unknown_08c)
-            break;
-    }
+    *(u32 *)((u8 *)g_engine_interface.context_004 + 0x90) = *(u32 *)g_resource_root;
+    /* Native 1f813..1f828 samples both words once; a mismatch spins forever. */
+    if (*(u32 *)((u8 *)g_engine_interface.context_004 + 0x90) != g_engine_interface.context_004->unknown_08c)
+        for (;;) {}
 
     title_0c5d0(2UL);
     loaded_bytes = eng1_target_01fc90(file_bytes);

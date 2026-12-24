@@ -15,14 +15,17 @@ typedef struct TitleCtxView {
     unsigned long dword_030;
 } TitleCtxView;
 
-static TitleObject *g_2a38c;
-static TitleObject *g_2a3a4;
-static TitleObject *g_2a264;
-static TitleObject *g_2a278;
-static TitleObject *g_2a27c;
-static TitleObject *g_2a280;
-static TitleObject *g_2a274;
-static int g_2a254;
+/* Layout-chosen names for the 33 private password cells at 2a250..2a9c3.
+   VC5 orders these by identifier hash. The four stop tables are indexed by
+   sprite frame minus the corresponding dial's base frame in 0xd910. */
+static TitleObject *pw_main_sprite;
+static TitleObject *password_offset_sprite;
+static TitleObject *s_pw_actor;
+static TitleObject *pass_dial_1;
+static TitleObject *pass_dial_2;
+static TitleObject *pass_dial_3;
+static TitleObject *s_fourth_dial;
+static int s_password_state;
 /* Signed frame sequences consumed by the 0xd910 state handler.
    Each sequence ends at its consumed -1 sentinel. The 999/776 pair is
    an audio marker/argument pair consumed together by the reader. */
@@ -53,8 +56,8 @@ short g_259e8[] = {
 };
 
 volatile unsigned int g_25a28 = 1;  /* volatile: owner-approved codegen hypothesis (0xd720) */
-static TitleObject *g_2a288[64];
-static int g_2a9b8;
+static TitleObject *s_password_sprite_list[64];
+static int s_smoothed_value;
 /* Password/level records: four sprite codes, result code, difficulty.
    The PC data has 42 six-int rows at 0x25a30..0x25e1f, followed by the
    0xd910 trace literal at 0x25e20. title_0cd30 intentionally retains its
@@ -111,16 +114,17 @@ int g_25a30[] = {
 char g_25e20[] = " Meg_Speech_Time %d";
 extern int g_29f98;
 static int g_2a250;
-int g_2bb3c;
-static int g_2a270;
-static int g_2a3ac;
-static int g_2a3a0;
-static int g_2a39c;
-static int g_2a9bc;
-static int g_2a9c0;
-static int g_2a388;
-static int g_2a268;
-static int g_2a260;
+#include "title_menu_result.h"
+TitleMenuResult g_menu_result;
+static int s_pass_speech_ticks;
+static int pw_anim_index;
+static int pw_resume_state;
+static int s_pass_at_stop;
+static int pass_speech_cycle;
+static int s_password_animation_tick;
+static int s_code_100;
+static int pw_code_102;
+static int s_pw_code104_seen;
 
 TitleObject *title_17ad0(int a, int b, int c, int d, int e);
 int title_0c4a0(int a);
@@ -132,22 +136,20 @@ void title_054f0(int a, TitleObject *b);
 int title_0c4d0(int a);
 int rand();
 
-static int g_2a284;
-static int g_2a258;
-static int g_2a26c;
-static int g_2a394;
-static int g_2a398;
-static int g_2a3a8;
-static int g_2a3b0;
-static int g_2a3b8[96];
-static int g_2a538[96];
-static int g_2a6b8[96];
-static int g_2a838[96];
-static int g_2a25c;
-static int g_2a390;
+static int s_held;
+static int password_grid_shade;
+static int s_pw_brightness;
+static int pw_stage;
+static int s_pw_input_delay;
+static int password_unknown_2a3a8;
+static int s_pw_image;
+static int pw_stops1[96];
+static int pw_stops2[96];
+static int pw_stops3[96];
+static int pw_stops4[96];
+static int pw_step;
+static int s_pw_ticks;
 extern int g_257e8[];
-int g_2bb34;
-int g_2bb38;
 extern char g_29128[];
 int sentinel_count(short *p);
 void title_016e0();
@@ -181,18 +183,18 @@ void title_1d790(int a);
 
 int title_0cc90(void) {
     int d = title_0c4c0();
-    g_2a9b8 = g_2a9b8 + ((d - g_2a9b8) >> 1);
-    if (g_2a9b8 > 30) return 5;
-    if (g_2a9b8 > 24) return 4;
-    if (g_2a9b8 > 18) return 2;
-    if (g_2a9b8 > 6) return 3;
+    s_smoothed_value = s_smoothed_value + ((d - s_smoothed_value) >> 1);
+    if (s_smoothed_value > 30) return 5;
+    if (s_smoothed_value > 24) return 4;
+    if (s_smoothed_value > 18) return 2;
+    if (s_smoothed_value > 6) return 3;
     return 1;
 }
 
 int title_0cce0(void) {
     int i = 0;
-    int p = (int)g_2a288;
-    while (p < (int)(g_2a288 + 64)) {
+    int p = (int)s_password_sprite_list;
+    while (p < (int)(s_password_sprite_list + 64)) {
         if (*(int *)p == 0) return i;
         p += 4;
         i++;
@@ -201,8 +203,8 @@ int title_0cce0(void) {
 }
 
 int title_0cd00(int v) {
-    int p = (int)g_2a288;
-    while (p < (int)(g_2a288 + 64)) {
+    int p = (int)s_password_sprite_list;
+    while (p < (int)(s_password_sprite_list + 64)) {
         if (*(int *)p == v) *(int *)p = 0;
         p += 4;
     }
@@ -214,37 +216,37 @@ int title_0cd30(void)
     int k;
 
     for (k = 0; k < 43; k++) {
-        if (g_25a30[k * 6 + 0] == g_2a278->unknown_034 - 0x1e3 &&
-            g_25a30[k * 6 + 1] == g_2a27c->unknown_034 - 0x121 &&
-            g_25a30[k * 6 + 2] == g_2a280->unknown_034 - 0x182 &&
-            g_25a30[k * 6 + 3] == g_2a274->unknown_034 - 0xc0)
+        if (g_25a30[k * 6 + 0] == pass_dial_1->unknown_034 - 0x1e3 &&
+            g_25a30[k * 6 + 1] == pass_dial_2->unknown_034 - 0x121 &&
+            g_25a30[k * 6 + 2] == pass_dial_3->unknown_034 - 0x182 &&
+            g_25a30[k * 6 + 3] == s_fourth_dial->unknown_034 - 0xc0)
             goto found;
     }
     return -1;
 found:
     if (g_25a30[k * 6 + 4] == 0x64) {
-        g_2a388 = 1;
+        s_code_100 = 1;
         return g_25a30[k * 6 + 4];
     }
-    if (g_25a30[k * 6 + 4] == 0x65 && g_2a388 == 1) {
+    if (g_25a30[k * 6 + 4] == 0x65 && s_code_100 == 1) {
         ((TitleCtxView *)g_engine_interface.context_004)->dword_030 |= 0x80000000;
         ((TitleCtxView *)g_engine_interface.context_004)->word_02e = 0;
         return g_25a30[k * 6 + 4];
     }
     if (g_25a30[k * 6 + 4] == 0x66) {
-        g_2a268 = 1;
+        pw_code_102 = 1;
         return g_25a30[k * 6 + 4];
     }
-    if (g_25a30[k * 6 + 4] == 0x67 && g_2a268 == 1) {
+    if (g_25a30[k * 6 + 4] == 0x67 && pw_code_102 == 1) {
         ((TitleCtxView *)g_engine_interface.context_004)->dword_030 |= 0x80000000;
         ((TitleCtxView *)g_engine_interface.context_004)->word_02e = 1;
         return g_25a30[k * 6 + 4];
     }
     if (g_25a30[k * 6 + 4] == 0x68) {
-        g_2a260 = 1;
+        s_pw_code104_seen = 1;
         return g_25a30[k * 6 + 4];
     }
-    if (g_25a30[k * 6 + 4] == 0x69 && g_2a260 == 1) {
+    if (g_25a30[k * 6 + 4] == 0x69 && s_pw_code104_seen == 1) {
         ((TitleCtxView *)g_engine_interface.context_004)->dword_030 |= 0x80000008;
         ((TitleCtxView *)g_engine_interface.context_004)->byte_006 = 3;
         return 1;
@@ -263,82 +265,82 @@ int sentinel_count(short *p)
 }
 
 void title_0cf00(void) {
-    g_2a38c = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a38c->unknown_034 = 1;
-    g_2a38c->unknown_000 = 0x100000;
-    g_2a38c->unknown_004 = 0x6c0000;
-    g_2a38c->unknown_04a = 0;
-    g_2a38c->unknown_054 |= 5;
-    g_2a38c->unknown_03e = 0;
-    g_2a38c->unknown_023 = 6;
+    pw_main_sprite = title_17ad0(0, 0, 0, 0x2006, 0);
+    pw_main_sprite->unknown_034 = 1;
+    pw_main_sprite->unknown_000 = 0x100000;
+    pw_main_sprite->unknown_004 = 0x6c0000;
+    pw_main_sprite->unknown_04a = 0;
+    pw_main_sprite->unknown_054 |= 5;
+    pw_main_sprite->unknown_03e = 0;
+    pw_main_sprite->unknown_023 = 6;
 
-    g_2a3a4 = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a3a4->unknown_034 = 1;
-    g_2a3a4->unknown_000 = 0x110000;
-    g_2a3a4->unknown_004 = 0x6d0000;
-    g_2a3a4->unknown_04a = 0;
-    g_2a3a4->unknown_054 |= 6;
-    g_2a3a4->unknown_03e = 0xa;
-    g_2a3a4->unknown_023 = 6;
+    password_offset_sprite = title_17ad0(0, 0, 0, 0x2006, 0);
+    password_offset_sprite->unknown_034 = 1;
+    password_offset_sprite->unknown_000 = 0x110000;
+    password_offset_sprite->unknown_004 = 0x6d0000;
+    password_offset_sprite->unknown_04a = 0;
+    password_offset_sprite->unknown_054 |= 6;
+    password_offset_sprite->unknown_03e = 0xa;
+    password_offset_sprite->unknown_023 = 6;
 
-    g_2a264 = title_17ad0(0, 0, 0, 0x2005, 0);
-    g_2a264->unknown_034 = 2;
-    g_2a264->unknown_04a = 0;
-    g_2a264->unknown_000 = 0xff440000;
-    g_2a264->unknown_004 = 0x5d0000;
-    g_2a264->unknown_054 |= 0x2000;
-    g_2a264->unknown_03e = 0xf;
-    g_2a264->unknown_023 = 6;
-    g_2a254 = 0;
+    s_pw_actor = title_17ad0(0, 0, 0, 0x2005, 0);
+    s_pw_actor->unknown_034 = 2;
+    s_pw_actor->unknown_04a = 0;
+    s_pw_actor->unknown_000 = 0xff440000;
+    s_pw_actor->unknown_004 = 0x5d0000;
+    s_pw_actor->unknown_054 |= 0x2000;
+    s_pw_actor->unknown_03e = 0xf;
+    s_pw_actor->unknown_023 = 6;
+    s_password_state = 0;
     g_25a28 = 1;
 
-    g_2a278 = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a278->unknown_034 = 0x1fb;
-    g_2a278->unknown_000 = 0xffab0000;
-    g_2a278->unknown_004 = 0xfffe0000;
-    g_2a278->unknown_04a = 0;
-    g_2a278->unknown_054 |= 0x2000;
-    g_2a278->unknown_03e = 0x1e;
-    g_2a278->unknown_023 = 6;
+    pass_dial_1 = title_17ad0(0, 0, 0, 0x2006, 0);
+    pass_dial_1->unknown_034 = 0x1fb;
+    pass_dial_1->unknown_000 = 0xffab0000;
+    pass_dial_1->unknown_004 = 0xfffe0000;
+    pass_dial_1->unknown_04a = 0;
+    pass_dial_1->unknown_054 |= 0x2000;
+    pass_dial_1->unknown_03e = 0x1e;
+    pass_dial_1->unknown_023 = 6;
 
-    g_2a27c = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a27c->unknown_034 = 0x139;
-    g_2a27c->unknown_000 = 0xffee0000;
-    g_2a27c->unknown_004 = 0xfffe0000;
-    g_2a27c->unknown_04a = 0;
-    g_2a27c->unknown_054 |= 0x2000;
-    g_2a27c->unknown_03e = 0x1e;
-    g_2a27c->unknown_023 = 6;
+    pass_dial_2 = title_17ad0(0, 0, 0, 0x2006, 0);
+    pass_dial_2->unknown_034 = 0x139;
+    pass_dial_2->unknown_000 = 0xffee0000;
+    pass_dial_2->unknown_004 = 0xfffe0000;
+    pass_dial_2->unknown_04a = 0;
+    pass_dial_2->unknown_054 |= 0x2000;
+    pass_dial_2->unknown_03e = 0x1e;
+    pass_dial_2->unknown_023 = 6;
 
-    g_2a280 = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a280->unknown_034 = 0x19a;
-    g_2a280->unknown_000 = 0x2d0000;
-    g_2a280->unknown_004 = 0xfffe0000;
-    g_2a280->unknown_04a = 0;
-    g_2a280->unknown_054 |= 0x2000;
-    g_2a280->unknown_03e = 0x1e;
-    g_2a280->unknown_023 = 6;
+    pass_dial_3 = title_17ad0(0, 0, 0, 0x2006, 0);
+    pass_dial_3->unknown_034 = 0x19a;
+    pass_dial_3->unknown_000 = 0x2d0000;
+    pass_dial_3->unknown_004 = 0xfffe0000;
+    pass_dial_3->unknown_04a = 0;
+    pass_dial_3->unknown_054 |= 0x2000;
+    pass_dial_3->unknown_03e = 0x1e;
+    pass_dial_3->unknown_023 = 6;
 
-    g_2a274 = title_17ad0(0, 0, 0, 0x2006, 0);
-    g_2a274->unknown_034 = 0xd8;
-    g_2a274->unknown_000 = 0x6d0000;
-    g_2a274->unknown_004 = 0xfffe0000;
-    g_2a274->unknown_04a = 0;
-    g_2a274->unknown_054 |= 0x2000;
-    g_2a274->unknown_03e = 0x1e;
-    g_2a274->unknown_023 = 6;
+    s_fourth_dial = title_17ad0(0, 0, 0, 0x2006, 0);
+    s_fourth_dial->unknown_034 = 0xd8;
+    s_fourth_dial->unknown_000 = 0x6d0000;
+    s_fourth_dial->unknown_004 = 0xfffe0000;
+    s_fourth_dial->unknown_04a = 0;
+    s_fourth_dial->unknown_054 |= 0x2000;
+    s_fourth_dial->unknown_03e = 0x1e;
+    s_fourth_dial->unknown_023 = 6;
 
     {
         int idx;
         if (((TitleCtxView *)g_engine_interface.context_004)->byte_012 == 0xff) return;
         idx = (signed char)((TitleCtxView *)g_engine_interface.context_004)->byte_012;
-        g_2a278->unknown_034 = g_25a30[idx * 6 + 0] + 0x1e3;
+        pass_dial_1->unknown_034 = g_25a30[idx * 6 + 0] + 0x1e3;
         idx = (signed char)((TitleCtxView *)g_engine_interface.context_004)->byte_012;
-        g_2a27c->unknown_034 = g_25a30[idx * 6 + 1] + 0x121;
+        pass_dial_2->unknown_034 = g_25a30[idx * 6 + 1] + 0x121;
         idx = (signed char)((TitleCtxView *)g_engine_interface.context_004)->byte_012;
-        g_2a280->unknown_034 = g_25a30[idx * 6 + 2] + 0x182;
+        pass_dial_3->unknown_034 = g_25a30[idx * 6 + 2] + 0x182;
         idx = (signed char)((TitleCtxView *)g_engine_interface.context_004)->byte_012;
-        g_2a274->unknown_034 = g_25a30[idx * 6 + 3] + 0xc0;
+        s_fourth_dial->unknown_034 = g_25a30[idx * 6 + 3] + 0xc0;
     }
 }
 
@@ -385,18 +387,18 @@ int title_0d380(int a, int b)
 {
     int idx;
 
-    if (++g_2a9c0 < 8) {
-        return ++g_2a9c0;
+    if (++s_password_animation_tick < 8) {
+        return ++s_password_animation_tick;
     }
-    g_2a9c0 = 0;
+    s_password_animation_tick = 0;
     idx = title_0cce0();
     if (idx != -1) {
-        g_2a288[idx] = title_17ad0(0, 0, 0, 0x2007, 0);
-        if (g_2a288[idx] != 0) {
-            g_2a288[idx]->unknown_000 = a;
-            g_2a288[idx]->unknown_004 = b;
-            g_2a288[idx]->unknown_04a = title_0c4a0(0x80);
-            return (unsigned int)g_2a288[idx]->unknown_04a >> 1;
+        s_password_sprite_list[idx] = title_17ad0(0, 0, 0, 0x2007, 0);
+        if (s_password_sprite_list[idx] != 0) {
+            s_password_sprite_list[idx]->unknown_000 = a;
+            s_password_sprite_list[idx]->unknown_004 = b;
+            s_password_sprite_list[idx]->unknown_04a = title_0c4a0(0x80);
+            return (unsigned int)s_password_sprite_list[idx]->unknown_04a >> 1;
         }
     }
     return 0;
@@ -464,157 +466,157 @@ void title_0d440(TitleObject *p)
 void title_0d4b0(void)
 {
     if ((g_2a250 & 0x8) || (g_2a250 & 0x4000)) {
-        g_2bb3c = title_0cd30();
-        if (g_2bb3c != -1) {
-            if (g_2bb3c < 0x64) {
-                g_2a254 = 0x18;
+        g_menu_result.decoded = title_0cd30();
+        if (g_menu_result.decoded != -1) {
+            if (g_menu_result.decoded < 0x64) {
+                s_password_state = 0x18;
             } else {
                 title_054f0(0x302, 0);
             }
         } else {
-            g_2a254 = 0x14;
+            s_password_state = 0x14;
         }
     }
     if (g_2a250 & 0x80) {
         if (g_25a28 > 0) {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a254 = 0xa;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            s_password_state = 0xa;
         } else {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a3a0 = 5;
-            g_2a254 = 0x1a;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            pw_resume_state = 5;
+            s_password_state = 0x1a;
         }
         title_054f0(0x301, 0);
     }
     if (g_2a250 & 0x20) {
         if (g_25a28 < 3) {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a254 = 0xc;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            s_password_state = 0xc;
         } else {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a3a0 = 5;
-            g_2a254 = 0x1b;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            pw_resume_state = 5;
+            s_password_state = 0x1b;
         }
         title_054f0(0x300, 0);
     }
     if (g_2a250 & 0x40) {
-        g_2a3a0 = 5;
-        g_2a3ac = 0;
-        g_2a254 = 8;
-        g_2a39c = 0;
+        pw_resume_state = 5;
+        pw_anim_index = 0;
+        s_password_state = 8;
+        s_pass_at_stop = 0;
         switch (g_25a28) {
-        case 0: title_054f0(0x4311, g_2a278); break;
-        case 1: title_054f0(0x4311, g_2a27c); break;
-        case 2: title_054f0(0x4311, g_2a280); break;
-        case 3: title_054f0(0x4311, g_2a274); break;
+        case 0: title_054f0(0x4311, pass_dial_1); break;
+        case 1: title_054f0(0x4311, pass_dial_2); break;
+        case 2: title_054f0(0x4311, pass_dial_3); break;
+        case 3: title_054f0(0x4311, s_fourth_dial); break;
         }
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
     }
     if (g_2a250 & 0x10) {
-        g_2a3a0 = 5;
-        g_2a3ac = 0;
-        g_2a254 = 9;
-        g_2a39c = 0;
+        pw_resume_state = 5;
+        pw_anim_index = 0;
+        s_password_state = 9;
+        s_pass_at_stop = 0;
         switch (g_25a28) {
-        case 0: title_054f0(0x4311, g_2a278); break;
-        case 1: title_054f0(0x4311, g_2a27c); break;
-        case 2: title_054f0(0x4311, g_2a280); break;
-        case 3: title_054f0(0x4311, g_2a274); break;
+        case 0: title_054f0(0x4311, pass_dial_1); break;
+        case 1: title_054f0(0x4311, pass_dial_2); break;
+        case 2: title_054f0(0x4311, pass_dial_3); break;
+        case 3: title_054f0(0x4311, s_fourth_dial); break;
         }
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
     }
 }
 
 void title_0d6c0(void)
 {
-    switch (g_2a9bc) {
-    case 0: g_2a270 = title_0c4d0(1); break;
-    case 1: g_2a270 = title_0c4d0(2); break;
-    case 2: g_2a270 = title_0c4d0(3); break;
-    case 3: g_2a270 = title_0c4d0(4); break;
-    case 4: g_2a270 = title_0c4d0(5); break;
+    switch (pass_speech_cycle) {
+    case 0: s_pass_speech_ticks = title_0c4d0(1); break;
+    case 1: s_pass_speech_ticks = title_0c4d0(2); break;
+    case 2: s_pass_speech_ticks = title_0c4d0(3); break;
+    case 3: s_pass_speech_ticks = title_0c4d0(4); break;
+    case 4: s_pass_speech_ticks = title_0c4d0(5); break;
     }
-    g_2a9bc++;
-    if (g_2a9bc == 5) {
-        g_2a9bc = 0;
+    pass_speech_cycle++;
+    if (pass_speech_cycle == 5) {
+        pass_speech_cycle = 0;
     }
 }
 
 void title_0d720(void)
 {
     if ((g_2a250 & 0x8) || (g_2a250 & 0x4000)) {
-        g_2bb3c = title_0cd30();
-        if (g_2bb3c != -1) {
-            if (g_2bb3c < 0x64) {
-                g_2a254 = 0x18;
+        g_menu_result.decoded = title_0cd30();
+        if (g_menu_result.decoded != -1) {
+            if (g_menu_result.decoded < 0x64) {
+                s_password_state = 0x18;
             } else {
                 title_054f0(0x302, 0);
             }
         } else {
-            g_2a254 = 0x14;
+            s_password_state = 0x14;
         }
     }
     if (g_2a250 & 0x80) {
         if (g_25a28 > 0) {
-            g_2a3ac = 0;
-            g_2a254 = 0xf;
+            pw_anim_index = 0;
+            s_password_state = 0xf;
             title_0c4e0();
-            g_2a270 = 0;
+            s_pass_speech_ticks = 0;
             title_054f0(0x301, 0);
         }
     }
     if (g_2a250 & 0x20) {
         if (g_25a28 < 3) {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a254 = 0x12;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            s_password_state = 0x12;
         } else {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = 0;
-            g_2a3a0 = 4;
-            g_2a254 = 0x1b;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = 0;
+            pw_resume_state = 4;
+            s_password_state = 0x1b;
         }
         title_054f0(0x300, 0);
     }
     if (g_2a250 & 0x10) {
-        g_2a3a0 = 4;
-        g_2a3ac = 0;
-        g_2a254 = 9;
-        g_2a39c = 0;
+        pw_resume_state = 4;
+        pw_anim_index = 0;
+        s_password_state = 9;
+        s_pass_at_stop = 0;
         switch (g_25a28) {
-        case 0: title_054f0(0x4311, g_2a278); break;
-        case 1: title_054f0(0x4311, g_2a27c); break;
-        case 2: title_054f0(0x4311, g_2a280); break;
-        case 3: title_054f0(0x4311, g_2a274); break;
+        case 0: title_054f0(0x4311, pass_dial_1); break;
+        case 1: title_054f0(0x4311, pass_dial_2); break;
+        case 2: title_054f0(0x4311, pass_dial_3); break;
+        case 3: title_054f0(0x4311, s_fourth_dial); break;
         }
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
     }
     if (g_2a250 & 0x40) {
-        g_2a3a0 = 4;
-        g_2a3ac = 0;
-        g_2a254 = 8;
-        g_2a39c = 0;
+        pw_resume_state = 4;
+        pw_anim_index = 0;
+        s_password_state = 8;
+        s_pass_at_stop = 0;
         switch (g_25a28) {
-        case 0: title_054f0(0x4311, g_2a278); break;
-        case 1: title_054f0(0x4311, g_2a27c); break;
-        case 2: title_054f0(0x4311, g_2a280); break;
-        case 3: title_054f0(0x4311, g_2a274); break;
+        case 0: title_054f0(0x4311, pass_dial_1); break;
+        case 1: title_054f0(0x4311, pass_dial_2); break;
+        case 2: title_054f0(0x4311, pass_dial_3); break;
+        case 3: title_054f0(0x4311, s_fourth_dial); break;
         }
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
     }
 }
 
@@ -641,19 +643,19 @@ void title_0d910(TitleObject *obj)
     int idx;
 
     if (g_29f98 != 0) {
-        if (g_2a270 != 0) {
+        if (s_pass_speech_ticks != 0) {
             title_0c4e0();
-            g_2a270 = 0;
+            s_pass_speech_ticks = 0;
         }
         return;
     }
-    switch (g_2a254) {
+    switch (s_password_state) {
     case 0:
         obj->unknown_000 += g_257e8[obj->unknown_034];
         obj->unknown_034++;
         if (obj->unknown_034 == 0x16) {
             obj->unknown_034 = 9;
-            g_2a254 = 1;
+            s_password_state = 1;
         }
         break;
     case 1:
@@ -661,26 +663,26 @@ void title_0d910(TitleObject *obj)
         obj->unknown_034++;
         if (obj->unknown_034 == 0x1d) {
             obj->unknown_034 = 0xa7;
-            g_2a254 = 2;
+            s_password_state = 2;
         }
         break;
     case 2:
         obj->unknown_034++;
         if (obj->unknown_034 == 0xab) {
-            g_2a270 = title_0c4d0(0);
-            g_2a254 = 3;
+            s_pass_speech_ticks = title_0c4d0(0);
+            s_password_state = 3;
         }
         break;
     case 3:
         obj->unknown_034 = title_0cc90() + 0x2d;
-        if (g_2a270 <= 0) {
+        if (s_pass_speech_ticks <= 0) {
             title_0c4e0();
-            g_2a270 = 0;
-            g_2a3ac = sentinel_count(g_25890);
-            g_2a390 = 0;
-            g_2a254 = 4;
+            s_pass_speech_ticks = 0;
+            pw_anim_index = sentinel_count(g_25890);
+            s_pw_ticks = 0;
+            s_password_state = 4;
         }
-        g_2a270--;
+        s_pass_speech_ticks--;
         break;
     case 4:
         switch (g_25a28) {
@@ -689,74 +691,74 @@ void title_0d910(TitleObject *obj)
         case 3: obj->unknown_000 = 0x350000; break;
         }
         obj->unknown_054 &= ~0x10;
-        if (g_25890[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25890[g_2a3ac] + 0xa6;
-            g_2a3ac++;
-            g_2a390 = 0;
+        if (g_25890[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25890[pw_anim_index] + 0xa6;
+            pw_anim_index++;
+            s_pw_ticks = 0;
         }
-        g_2a390++;
-        if (g_2a390 == 0x3c) {
+        s_pw_ticks++;
+        if (s_pw_ticks == 0x3c) {
             obj->unknown_034 = 0x21;
-            g_2a254 = 6;
-            g_2a25c = 0;
-            g_2a3ac = 0;
+            s_password_state = 6;
+            pw_step = 0;
+            pw_anim_index = 0;
         }
         title_0d720();
         break;
     case 6:
-        switch (g_2a25c) {
+        switch (pw_step) {
         case 0:
-            obj->unknown_034 = g_25968[g_2a3ac] + 0x20;
-            g_2a3ac++;
-            while (g_25968[g_2a3ac] == 999) {
-                play_object_sound(g_25968[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
-                g_2a3ac += 2;
+            obj->unknown_034 = g_25968[pw_anim_index] + 0x20;
+            pw_anim_index++;
+            while (g_25968[pw_anim_index] == 999) {
+                play_object_sound(g_25968[pw_anim_index + 1], 0, TITLE_SOUND_PLAIN);
+                pw_anim_index += 2;
             }
-            if (g_25968[g_2a3ac] == -1) {
-                g_2a25c = 1;
-                g_2a3ac = 0;
-                g_2a390 = 0;
+            if (g_25968[pw_anim_index] == -1) {
+                pw_step = 1;
+                pw_anim_index = 0;
+                s_pw_ticks = 0;
             }
             break;
         case 1:
-            obj->unknown_034 = g_259b8[g_2a3ac] + 0x20;
-            while (g_259b8[++g_2a3ac] == 999) {
-                play_object_sound(g_259b8[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
-                g_2a3ac++;
+            obj->unknown_034 = g_259b8[pw_anim_index] + 0x20;
+            while (g_259b8[++pw_anim_index] == 999) {
+                play_object_sound(g_259b8[pw_anim_index + 1], 0, TITLE_SOUND_PLAIN);
+                pw_anim_index++;
             }
-            if (g_259b8[g_2a3ac] == -1) {
-                g_2a25c = 1;
-                g_2a3ac = 1;
+            if (g_259b8[pw_anim_index] == -1) {
+                pw_step = 1;
+                pw_anim_index = 1;
             }
-            g_2a390++;
-            if (g_2a390 >= 0x3c) {
-                g_2a25c = 4;
-                g_2a3ac = 0;
+            s_pw_ticks++;
+            if (s_pw_ticks >= 0x3c) {
+                pw_step = 4;
+                pw_anim_index = 0;
             }
             break;
         case 4:
-            obj->unknown_034 = g_259d0[g_2a3ac] + 0x20;
-            g_2a3ac++;
-            while (g_259d0[g_2a3ac] == -1) {
-                g_2a25c = 2;
-                g_2a3ac = 0;
+            obj->unknown_034 = g_259d0[pw_anim_index] + 0x20;
+            pw_anim_index++;
+            while (g_259d0[pw_anim_index] == -1) {
+                pw_step = 2;
+                pw_anim_index = 0;
             }
             break;
         case 2:
             title_0d6c0();
-            g_2a25c = 3;
-            g_2a3ac = 0;
+            pw_step = 3;
+            pw_anim_index = 0;
             break;
         case 3:
             obj->unknown_034 = title_0cc90() + 0x2d;
-            if (g_2a270 <= 0) {
+            if (s_pass_speech_ticks <= 0) {
                 title_0c4e0();
-                g_2a270 = 0;
-                g_2a25c = 0;
-                g_2a390 = 0;
-                g_2a3ac = 0;
+                s_pass_speech_ticks = 0;
+                pw_step = 0;
+                s_pw_ticks = 0;
+                pw_anim_index = 0;
             }
-            g_2a270--;
+            s_pass_speech_ticks--;
             break;
         }
         title_0d720();
@@ -768,247 +770,247 @@ void title_0d910(TitleObject *obj)
         case 2: obj->unknown_000 = 0x630000; break;
         }
         obj->unknown_054 |= 0x10;
-        if (g_25890[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25890[g_2a3ac] + 0xa6;
-            g_2a3ac++;
-            g_2a390 = 0;
+        if (g_25890[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25890[pw_anim_index] + 0xa6;
+            pw_anim_index++;
+            s_pw_ticks = 0;
         }
-        g_2a390++;
-        if (g_2a390 == 10) {
+        s_pw_ticks++;
+        if (s_pw_ticks == 10) {
             obj->unknown_034 = 0x21;
-            g_2a254 = 7;
-            g_2a25c = 0;
-            g_2a3ac = 0;
+            s_password_state = 7;
+            pw_step = 0;
+            pw_anim_index = 0;
         }
         title_0d4b0();
         break;
     case 7:
-        switch (g_2a25c) {
+        switch (pw_step) {
         case 0:
-            obj->unknown_034 = g_25968[g_2a3ac] + 0x20;
-            g_2a3ac++;
-            while (g_25968[g_2a3ac] == 999) {
-                play_object_sound(g_25968[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
-                g_2a3ac += 2;
+            obj->unknown_034 = g_25968[pw_anim_index] + 0x20;
+            pw_anim_index++;
+            while (g_25968[pw_anim_index] == 999) {
+                play_object_sound(g_25968[pw_anim_index + 1], 0, TITLE_SOUND_PLAIN);
+                pw_anim_index += 2;
             }
-            if (g_25968[g_2a3ac] == -1) {
-                g_2a25c = 1;
-                g_2a3ac = 0;
-                g_2a390 = 0;
+            if (g_25968[pw_anim_index] == -1) {
+                pw_step = 1;
+                pw_anim_index = 0;
+                s_pw_ticks = 0;
             }
             break;
         case 1:
-            obj->unknown_034 = g_259b8[g_2a3ac] + 0x20;
-            while (g_259b8[++g_2a3ac] == 999) {
-                play_object_sound(g_259b8[g_2a3ac + 1], 0, TITLE_SOUND_PLAIN);
-                g_2a3ac++;
+            obj->unknown_034 = g_259b8[pw_anim_index] + 0x20;
+            while (g_259b8[++pw_anim_index] == 999) {
+                play_object_sound(g_259b8[pw_anim_index + 1], 0, TITLE_SOUND_PLAIN);
+                pw_anim_index++;
             }
-            if (g_259b8[g_2a3ac] == -1) {
-                g_2a25c = 1;
-                g_2a3ac = 1;
+            if (g_259b8[pw_anim_index] == -1) {
+                pw_step = 1;
+                pw_anim_index = 1;
             }
-            g_2a390++;
-            if (g_2a390 >= 0x3c) {
+            s_pw_ticks++;
+            if (s_pw_ticks >= 0x3c) {
                 title_0d6c0();
-                g_2a25c = 4;
-                g_2a3ac = 0;
+                pw_step = 4;
+                pw_anim_index = 0;
             }
             break;
         case 4:
-            obj->unknown_034 = g_259d0[g_2a3ac] + 0x20;
-            g_2a3ac++;
-            while (g_259d0[g_2a3ac] == -1) {
-                g_2a25c = 2;
-                g_2a3ac = 0;
+            obj->unknown_034 = g_259d0[pw_anim_index] + 0x20;
+            pw_anim_index++;
+            while (g_259d0[pw_anim_index] == -1) {
+                pw_step = 2;
+                pw_anim_index = 0;
             }
             break;
         case 2:
             obj->unknown_034 = title_0cc90() + 0x2d;
-            if (g_2a270 <= 0) {
+            if (s_pass_speech_ticks <= 0) {
                 title_0c4e0();
-                g_2a270 = 0;
-                g_2a25c = 0;
-                g_2a390 = 0;
-                g_2a3ac = 0;
+                s_pass_speech_ticks = 0;
+                pw_step = 0;
+                s_pw_ticks = 0;
+                pw_anim_index = 0;
             }
-            g_2a270--;
-            g_2a3ac++;
+            s_pass_speech_ticks--;
+            pw_anim_index++;
             break;
         }
         title_0d4b0();
         break;
     case 26:
-        obj->unknown_034 = g_259e8[g_2a3ac] + 0x20;
-        if (g_259e8[g_2a3ac] != 9 || !(g_2a284 & 0x80)) {
-            g_2a3ac++;
+        obj->unknown_034 = g_259e8[pw_anim_index] + 0x20;
+        if (g_259e8[pw_anim_index] != 9 || !(s_held & 0x80)) {
+            pw_anim_index++;
         }
-        if (g_259e8[g_2a3ac] == -1) {
-            g_2a3ac = sentinel_count(g_25890);
-            g_2a254 = g_2a3a0;
-            g_2a390 = 0;
+        if (g_259e8[pw_anim_index] == -1) {
+            pw_anim_index = sentinel_count(g_25890);
+            s_password_state = pw_resume_state;
+            s_pw_ticks = 0;
         }
         break;
     case 27:
-        obj->unknown_034 = g_259e8[g_2a3ac] + 0x20;
-        if (g_259e8[g_2a3ac] != 9 || !(g_2a284 & 0x20)) {
-            g_2a3ac++;
+        obj->unknown_034 = g_259e8[pw_anim_index] + 0x20;
+        if (g_259e8[pw_anim_index] != 9 || !(s_held & 0x20)) {
+            pw_anim_index++;
         }
-        if (g_259e8[g_2a3ac] == -1) {
-            g_2a3ac = sentinel_count(g_25890);
-            g_2a254 = g_2a3a0;
-            g_2a390 = 0;
+        if (g_259e8[pw_anim_index] == -1) {
+            pw_anim_index = sentinel_count(g_25890);
+            s_password_state = pw_resume_state;
+            s_pw_ticks = 0;
         }
         break;
     case 8:
-        if (g_25900[g_2a3ac] != -1 && g_2a39c != 1) {
-            obj->unknown_034 = g_25900[g_2a3ac] + 0xa6;
-            g_2a3ac++;
-            if ((g_2a3ac & 1) == 0) {
+        if (g_25900[pw_anim_index] != -1 && s_pass_at_stop != 1) {
+            obj->unknown_034 = g_25900[pw_anim_index] + 0xa6;
+            pw_anim_index++;
+            if ((pw_anim_index & 1) == 0) {
                 if (obj->unknown_054 & 0x10) {
                     switch (g_25a28) {
                     case 0:
-                        g_2a278->unknown_034++;
-                        if (g_2a278->unknown_034 >= 0x23f) g_2a278->unknown_034 = 0x1e7;
+                        pass_dial_1->unknown_034++;
+                        if (pass_dial_1->unknown_034 >= 0x23f) pass_dial_1->unknown_034 = 0x1e7;
                         break;
                     case 1:
-                        g_2a27c->unknown_034++;
-                        if (g_2a27c->unknown_034 >= 0x17d) g_2a27c->unknown_034 = 0x125;
+                        pass_dial_2->unknown_034++;
+                        if (pass_dial_2->unknown_034 >= 0x17d) pass_dial_2->unknown_034 = 0x125;
                         break;
                     case 2:
-                        g_2a280->unknown_034++;
-                        if (g_2a280->unknown_034 >= 0x1de) g_2a280->unknown_034 = 0x186;
+                        pass_dial_3->unknown_034++;
+                        if (pass_dial_3->unknown_034 >= 0x1de) pass_dial_3->unknown_034 = 0x186;
                         break;
                     case 3:
-                        g_2a274->unknown_034++;
-                        if (g_2a274->unknown_034 >= 0x11c) g_2a274->unknown_034 = 0xc4;
+                        s_fourth_dial->unknown_034++;
+                        if (s_fourth_dial->unknown_034 >= 0x11c) s_fourth_dial->unknown_034 = 0xc4;
                         break;
                     }
                 } else {
                     switch (g_25a28) {
                     case 0:
-                        g_2a278->unknown_034--;
-                        if (g_2a278->unknown_034 <= 0x1e7) g_2a278->unknown_034 = 0x23f;
+                        pass_dial_1->unknown_034--;
+                        if (pass_dial_1->unknown_034 <= 0x1e7) pass_dial_1->unknown_034 = 0x23f;
                         break;
                     case 1:
-                        g_2a27c->unknown_034--;
-                        if (g_2a27c->unknown_034 <= 0x125) g_2a27c->unknown_034 = 0x17d;
+                        pass_dial_2->unknown_034--;
+                        if (pass_dial_2->unknown_034 <= 0x125) pass_dial_2->unknown_034 = 0x17d;
                         break;
                     case 2:
-                        g_2a280->unknown_034--;
-                        if (g_2a280->unknown_034 <= 0x186) g_2a280->unknown_034 = 0x1de;
+                        pass_dial_3->unknown_034--;
+                        if (pass_dial_3->unknown_034 <= 0x186) pass_dial_3->unknown_034 = 0x1de;
                         break;
                     case 3:
-                        g_2a274->unknown_034--;
-                        if (g_2a274->unknown_034 <= 0xc4) g_2a274->unknown_034 = 0x11c;
+                        s_fourth_dial->unknown_034--;
+                        if (s_fourth_dial->unknown_034 <= 0xc4) s_fourth_dial->unknown_034 = 0x11c;
                         break;
                     }
                 }
                 switch (g_25a28) {
-                case 0: g_2a39c = g_2a3b8[g_2a278->unknown_034 - 0x1e3]; break;
-                case 1: g_2a39c = g_2a538[g_2a27c->unknown_034 - 0x121]; break;
-                case 2: g_2a39c = g_2a6b8[g_2a280->unknown_034 - 0x182]; break;
-                case 3: g_2a39c = g_2a838[g_2a274->unknown_034 - 0xc0]; break;
+                case 0: s_pass_at_stop = pw_stops1[pass_dial_1->unknown_034 - 0x1e3]; break;
+                case 1: s_pass_at_stop = pw_stops2[pass_dial_2->unknown_034 - 0x121]; break;
+                case 2: s_pass_at_stop = pw_stops3[pass_dial_3->unknown_034 - 0x182]; break;
+                case 3: s_pass_at_stop = pw_stops4[s_fourth_dial->unknown_034 - 0xc0]; break;
                 }
             }
         } else {
-            g_2a3ac = sentinel_count(g_25890);
-            g_2a254 = g_2a3a0;
-            g_2a390 = 0;
-            g_2a39c = 0;
-            if ((g_2a284 & 0x2000) || (g_2a284 & 0x8000)) {
-                g_2a3ac = 0;
+            pw_anim_index = sentinel_count(g_25890);
+            s_password_state = pw_resume_state;
+            s_pw_ticks = 0;
+            s_pass_at_stop = 0;
+            if ((s_held & 0x2000) || (s_held & 0x8000)) {
+                pw_anim_index = 0;
                 if (!(obj->unknown_054 & 0x10)) {
-                    if (g_2a284 & 0x2000) g_2a254 = 9; else g_2a254 = 8;
+                    if (s_held & 0x2000) s_password_state = 9; else s_password_state = 8;
                 } else {
-                    if (g_2a284 & 0x2000) g_2a254 = 8; else g_2a254 = 9;
+                    if (s_held & 0x2000) s_password_state = 8; else s_password_state = 9;
                 }
                 switch (g_25a28) {
-                case 0: play_object_sound(0x311, g_2a278, TITLE_SOUND_LINKED); break;
-                case 1: play_object_sound(0x311, g_2a27c, TITLE_SOUND_LINKED); break;
-                case 2: play_object_sound(0x311, g_2a280, TITLE_SOUND_LINKED); break;
-                case 3: play_object_sound(0x311, g_2a274, TITLE_SOUND_LINKED); break;
+                case 0: play_object_sound(0x311, pass_dial_1, TITLE_SOUND_LINKED); break;
+                case 1: play_object_sound(0x311, pass_dial_2, TITLE_SOUND_LINKED); break;
+                case 2: play_object_sound(0x311, pass_dial_3, TITLE_SOUND_LINKED); break;
+                case 3: play_object_sound(0x311, s_fourth_dial, TITLE_SOUND_LINKED); break;
                 }
             }
         }
         break;
     case 9:
-        if (g_258b0[g_2a3ac] != -1 && g_2a39c != 1) {
-            obj->unknown_034 = g_258b0[g_2a3ac] + 0xa6;
-            g_2a3ac++;
-            if ((g_2a3ac & 1) == 0) {
+        if (g_258b0[pw_anim_index] != -1 && s_pass_at_stop != 1) {
+            obj->unknown_034 = g_258b0[pw_anim_index] + 0xa6;
+            pw_anim_index++;
+            if ((pw_anim_index & 1) == 0) {
                 if (!(obj->unknown_054 & 0x10)) {
                     switch (g_25a28) {
                     case 0:
-                        g_2a278->unknown_034++;
-                        if (g_2a278->unknown_034 >= 0x23f) g_2a278->unknown_034 = 0x1e7;
+                        pass_dial_1->unknown_034++;
+                        if (pass_dial_1->unknown_034 >= 0x23f) pass_dial_1->unknown_034 = 0x1e7;
                         break;
                     case 1:
-                        g_2a27c->unknown_034++;
-                        if (g_2a27c->unknown_034 >= 0x17d) g_2a27c->unknown_034 = 0x125;
+                        pass_dial_2->unknown_034++;
+                        if (pass_dial_2->unknown_034 >= 0x17d) pass_dial_2->unknown_034 = 0x125;
                         break;
                     case 2:
-                        g_2a280->unknown_034++;
-                        if (g_2a280->unknown_034 >= 0x1de) g_2a280->unknown_034 = 0x186;
+                        pass_dial_3->unknown_034++;
+                        if (pass_dial_3->unknown_034 >= 0x1de) pass_dial_3->unknown_034 = 0x186;
                         break;
                     case 3:
-                        g_2a274->unknown_034++;
-                        if (g_2a274->unknown_034 >= 0x11c) g_2a274->unknown_034 = 0xc4;
+                        s_fourth_dial->unknown_034++;
+                        if (s_fourth_dial->unknown_034 >= 0x11c) s_fourth_dial->unknown_034 = 0xc4;
                         break;
                     }
                 } else {
                     switch (g_25a28) {
                     case 0:
-                        g_2a278->unknown_034--;
-                        if (g_2a278->unknown_034 <= 0x1e7) g_2a278->unknown_034 = 0x23f;
+                        pass_dial_1->unknown_034--;
+                        if (pass_dial_1->unknown_034 <= 0x1e7) pass_dial_1->unknown_034 = 0x23f;
                         break;
                     case 1:
-                        g_2a27c->unknown_034--;
-                        if (g_2a27c->unknown_034 <= 0x125) g_2a27c->unknown_034 = 0x17d;
+                        pass_dial_2->unknown_034--;
+                        if (pass_dial_2->unknown_034 <= 0x125) pass_dial_2->unknown_034 = 0x17d;
                         break;
                     case 2:
-                        g_2a280->unknown_034--;
-                        if (g_2a280->unknown_034 <= 0x186) g_2a280->unknown_034 = 0x1de;
+                        pass_dial_3->unknown_034--;
+                        if (pass_dial_3->unknown_034 <= 0x186) pass_dial_3->unknown_034 = 0x1de;
                         break;
                     case 3:
-                        g_2a274->unknown_034--;
-                        if (g_2a274->unknown_034 <= 0xc4) g_2a274->unknown_034 = 0x11c;
+                        s_fourth_dial->unknown_034--;
+                        if (s_fourth_dial->unknown_034 <= 0xc4) s_fourth_dial->unknown_034 = 0x11c;
                         break;
                     }
                 }
                 switch (g_25a28) {
-                case 0: g_2a39c = g_2a3b8[g_2a278->unknown_034 - 0x1e3]; break;
-                case 1: g_2a39c = g_2a538[g_2a27c->unknown_034 - 0x121]; break;
-                case 2: g_2a39c = g_2a6b8[g_2a280->unknown_034 - 0x182]; break;
-                case 3: g_2a39c = g_2a838[g_2a274->unknown_034 - 0xc0]; break;
+                case 0: s_pass_at_stop = pw_stops1[pass_dial_1->unknown_034 - 0x1e3]; break;
+                case 1: s_pass_at_stop = pw_stops2[pass_dial_2->unknown_034 - 0x121]; break;
+                case 2: s_pass_at_stop = pw_stops3[pass_dial_3->unknown_034 - 0x182]; break;
+                case 3: s_pass_at_stop = pw_stops4[s_fourth_dial->unknown_034 - 0xc0]; break;
                 }
             }
         } else {
-            g_2a3ac = sentinel_count(g_25890);
-            g_2a254 = g_2a3a0;
-            g_2a390 = 0;
-            if ((g_2a284 & 0x2000) || (g_2a284 & 0x8000)) {
-                g_2a3ac = 0;
-                g_2a39c = 0;
+            pw_anim_index = sentinel_count(g_25890);
+            s_password_state = pw_resume_state;
+            s_pw_ticks = 0;
+            if ((s_held & 0x2000) || (s_held & 0x8000)) {
+                pw_anim_index = 0;
+                s_pass_at_stop = 0;
                 if (!(obj->unknown_054 & 0x10)) {
-                    if (g_2a284 & 0x2000) g_2a254 = 9; else g_2a254 = 8;
+                    if (s_held & 0x2000) s_password_state = 9; else s_password_state = 8;
                 } else {
-                    if (g_2a284 & 0x2000) g_2a254 = 8; else g_2a254 = 9;
+                    if (s_held & 0x2000) s_password_state = 8; else s_password_state = 9;
                 }
                 switch (g_25a28) {
-                case 0: play_object_sound(0x311, g_2a278, TITLE_SOUND_LINKED); break;
-                case 1: play_object_sound(0x311, g_2a27c, TITLE_SOUND_LINKED); break;
-                case 2: play_object_sound(0x311, g_2a280, TITLE_SOUND_LINKED); break;
-                case 3: play_object_sound(0x311, g_2a274, TITLE_SOUND_LINKED); break;
+                case 0: play_object_sound(0x311, pass_dial_1, TITLE_SOUND_LINKED); break;
+                case 1: play_object_sound(0x311, pass_dial_2, TITLE_SOUND_LINKED); break;
+                case 2: play_object_sound(0x311, pass_dial_3, TITLE_SOUND_LINKED); break;
+                case 3: play_object_sound(0x311, s_fourth_dial, TITLE_SOUND_LINKED); break;
                 }
             }
         }
         break;
     case 18:
-        if (g_25950[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25950[g_2a3ac] + 0xa6;
-            g_2a3ac++;
+        if (g_25950[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25950[pw_anim_index] + 0xa6;
+            pw_anim_index++;
         } else {
-            g_2a254 = 0x13;
+            s_password_state = 0x13;
             obj->unknown_034 = 2;
         }
         break;
@@ -1017,17 +1019,17 @@ void title_0d910(TitleObject *obj)
         obj->unknown_000 += g_257e8[obj->unknown_034];
         if (obj->unknown_034 == 0x1a) g_25a28++;
         if (obj->unknown_034 == 0x1d) {
-            g_2a3ac = 0;
-            g_2a254 = 4;
-            g_2a390 = 0;
+            pw_anim_index = 0;
+            s_password_state = 4;
+            s_pw_ticks = 0;
         }
         break;
     case 10:
-        if (g_25950[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25950[g_2a3ac] + 0xa6;
-            g_2a3ac++;
+        if (g_25950[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25950[pw_anim_index] + 0xa6;
+            pw_anim_index++;
         } else {
-            g_2a254 = 0xb;
+            s_password_state = 0xb;
             obj->unknown_034 = 2;
         }
         break;
@@ -1036,17 +1038,17 @@ void title_0d910(TitleObject *obj)
         obj->unknown_000 -= g_257e8[obj->unknown_034];
         if (obj->unknown_034 == 0x1a) g_25a28--;
         if (obj->unknown_034 == 0x1d) {
-            g_2a3ac = 0;
-            g_2a254 = 5;
-            g_2a390 = 0;
+            pw_anim_index = 0;
+            s_password_state = 5;
+            s_pw_ticks = 0;
         }
         break;
     case 15:
-        if (g_25950[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25950[g_2a3ac] + 0xa6;
-            g_2a3ac++;
+        if (g_25950[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25950[pw_anim_index] + 0xa6;
+            pw_anim_index++;
         } else {
-            g_2a254 = 0x10;
+            s_password_state = 0x10;
             obj->unknown_034 = 0xc;
         }
         break;
@@ -1054,26 +1056,26 @@ void title_0d910(TitleObject *obj)
         obj->unknown_034++;
         obj->unknown_000 += g_257e8[obj->unknown_034];
         if (obj->unknown_034 == 0x1d) {
-            g_2a3ac = 0;
-            g_2a254 = 0x11;
+            pw_anim_index = 0;
+            s_password_state = 0x11;
         }
         break;
     case 17:
-        if (g_25860[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25860[g_2a3ac] + 0x1c;
-            g_2a3ac++;
+        if (g_25860[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25860[pw_anim_index] + 0x1c;
+            pw_anim_index++;
         } else {
-            g_2a254 = 5;
-            g_2a3ac = 0;
+            s_password_state = 5;
+            pw_anim_index = 0;
             g_25a28--;
         }
         break;
     case 12:
-        if (g_25950[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25950[g_2a3ac] + 0xa6;
-            g_2a3ac++;
+        if (g_25950[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25950[pw_anim_index] + 0xa6;
+            pw_anim_index++;
         } else {
-            g_2a254 = 0xd;
+            s_password_state = 0xd;
             obj->unknown_034 = 0xc;
         }
         break;
@@ -1081,221 +1083,221 @@ void title_0d910(TitleObject *obj)
         obj->unknown_034++;
         obj->unknown_000 -= g_257e8[obj->unknown_034];
         if (obj->unknown_034 == 0x1d) {
-            g_2a3ac = 0;
-            g_2a254 = 0xe;
+            pw_anim_index = 0;
+            s_password_state = 0xe;
         }
         break;
     case 14:
         obj->unknown_054 &= ~0x10;
-        if (g_25878[g_2a3ac] != -1) {
-            obj->unknown_034 = g_25878[g_2a3ac] + 0x1c;
-            g_2a3ac++;
+        if (g_25878[pw_anim_index] != -1) {
+            obj->unknown_034 = g_25878[pw_anim_index] + 0x1c;
+            pw_anim_index++;
         } else {
-            g_2a254 = 4;
-            g_2a3ac = 0;
+            s_password_state = 4;
+            pw_anim_index = 0;
             g_25a28++;
         }
         break;
     case 20:
         ((TitleCtxView *)g_engine_interface.context_004)->byte_012 = 0xff;
         switch (title_0c4a0(5)) {
-        case 0: g_2a270 = title_0c4d0(7); break;
-        case 1: g_2a270 = title_0c4d0(0x14); break;
-        case 2: g_2a270 = title_0c4d0(6); break;
-        case 3: g_2a270 = title_0c4d0(0x15); break;
-        case 4: g_2a270 = title_0c4d0(0x13); break;
+        case 0: s_pass_speech_ticks = title_0c4d0(7); break;
+        case 1: s_pass_speech_ticks = title_0c4d0(0x14); break;
+        case 2: s_pass_speech_ticks = title_0c4d0(6); break;
+        case 3: s_pass_speech_ticks = title_0c4d0(0x15); break;
+        case 4: s_pass_speech_ticks = title_0c4d0(0x13); break;
         }
-        g_2a254 = 0x16;
+        s_password_state = 0x16;
         break;
     case 22:
-        g_2a254 = 0x17;
+        s_password_state = 0x17;
         break;
     case 23:
         obj->unknown_034 = title_0cc90() + 0x2d;
-        g_2a270--;
-        if (g_2a270 <= 0 && g_2a394 != 5) {
+        s_pass_speech_ticks--;
+        if (s_pass_speech_ticks <= 0 && pw_stage != 5) {
             title_0c4f0(1);
-            g_2a394 = 5;
+            pw_stage = 5;
         }
         break;
     case 24:
-        g_2bb34 = 1;
-        g_2bb38 = g_2bb3c;
-        switch (g_2bb3c) {
-        case 1: g_2a270 = title_0c4d0(9); break;
-        case 2: g_2a270 = title_0c4d0(0xa); break;
-        case 3: g_2a270 = title_0c4d0(0xc); break;
-        case 5: g_2a270 = title_0c4d0(0x12); break;
-        case 7: g_2a270 = title_0c4d0(8); break;
-        case 6: g_2a270 = title_0c4d0(0xe); break;
-        case 8: g_2a270 = title_0c4d0(0xf); break;
-        case 9: g_2a270 = title_0c4d0(0x10); break;
-        case 10: g_2a270 = title_0c4d0(9); break;
-        case 11: g_2a270 = title_0c4d0(9); break;
-        case 12: g_2a270 = title_0c4d0(0x11); break;
+        g_menu_result.use_password = 1;
+        g_menu_result.level = g_menu_result.decoded;
+        switch (g_menu_result.decoded) {
+        case 1: s_pass_speech_ticks = title_0c4d0(9); break;
+        case 2: s_pass_speech_ticks = title_0c4d0(0xa); break;
+        case 3: s_pass_speech_ticks = title_0c4d0(0xc); break;
+        case 5: s_pass_speech_ticks = title_0c4d0(0x12); break;
+        case 7: s_pass_speech_ticks = title_0c4d0(8); break;
+        case 6: s_pass_speech_ticks = title_0c4d0(0xe); break;
+        case 8: s_pass_speech_ticks = title_0c4d0(0xf); break;
+        case 9: s_pass_speech_ticks = title_0c4d0(0x10); break;
+        case 10: s_pass_speech_ticks = title_0c4d0(9); break;
+        case 11: s_pass_speech_ticks = title_0c4d0(9); break;
+        case 12: s_pass_speech_ticks = title_0c4d0(0x11); break;
         }
-        title_016e0(g_25e20, g_2a270);
-        g_2a25c = 0;
-        g_2a254 = 0x19;
+        title_016e0(g_25e20, s_pass_speech_ticks);
+        pw_step = 0;
+        s_password_state = 0x19;
         obj->unknown_034 = 0x33;
     case 25:
-        if (g_2a270 > 0) {
-            g_2a270--;
+        if (s_pass_speech_ticks > 0) {
+            s_pass_speech_ticks--;
             obj->unknown_034 = title_0cc90() + 0x3c;
         } else {
             title_0c4e0();
-            g_2a270 = 0;
+            s_pass_speech_ticks = 0;
         }
         title_0c4a0(0xdebd7);
-        switch (g_2a25c) {
+        switch (pw_step) {
         case 4:
         case 5:
         case 6:
-            g_2a274->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + g_2a274->unknown_000,
-                                                g_2a274->unknown_004 - (title_0c4a0(0xc) << 16));
-            g_2a274->unknown_034++;
-            if (g_2a274->unknown_034 >= 0x11c) g_2a274->unknown_034 = 0xc4;
+            s_fourth_dial->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + s_fourth_dial->unknown_000,
+                                                s_fourth_dial->unknown_004 - (title_0c4a0(0xc) << 16));
+            s_fourth_dial->unknown_034++;
+            if (s_fourth_dial->unknown_034 >= 0x11c) s_fourth_dial->unknown_034 = 0xc4;
         case 3:
-            g_2a280->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + g_2a280->unknown_000,
-                                                g_2a280->unknown_004 - (title_0c4a0(0xc) << 16));
-            g_2a280->unknown_034++;
-            if (g_2a280->unknown_034 >= 0x1de) g_2a280->unknown_034 = 0x186;
+            pass_dial_3->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_3->unknown_000,
+                                                pass_dial_3->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_3->unknown_034++;
+            if (pass_dial_3->unknown_034 >= 0x1de) pass_dial_3->unknown_034 = 0x186;
         case 2:
-            g_2a27c->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + g_2a27c->unknown_000,
-                                                g_2a27c->unknown_004 - (title_0c4a0(0xc) << 16));
-            g_2a27c->unknown_034++;
-            if (g_2a27c->unknown_034 >= 0x17d) g_2a27c->unknown_034 = 0x125;
+            pass_dial_2->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_2->unknown_000,
+                                                pass_dial_2->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_2->unknown_034++;
+            if (pass_dial_2->unknown_034 >= 0x17d) pass_dial_2->unknown_034 = 0x125;
         case 1:
-            g_2a278->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + g_2a278->unknown_000,
-                                                g_2a278->unknown_004 - (title_0c4a0(0xc) << 16));
-            g_2a278->unknown_034++;
-            if (g_2a278->unknown_034 >= 0x23f) g_2a278->unknown_034 = 0x1e7;
-            g_2a278->unknown_04a += (0x80 - g_2a278->unknown_04a) >> 1;
-            g_2a27c->unknown_04a += (0x80 - g_2a27c->unknown_04a) >> 1;
-            g_2a280->unknown_04a += (0x80 - g_2a280->unknown_04a) >> 1;
-            g_2a274->unknown_04a += (0x80 - g_2a274->unknown_04a) >> 1;
+            pass_dial_1->unknown_04a += title_0d380(((title_0c4a0(0x18) - 0xc) << 16) + pass_dial_1->unknown_000,
+                                                pass_dial_1->unknown_004 - (title_0c4a0(0xc) << 16));
+            pass_dial_1->unknown_034++;
+            if (pass_dial_1->unknown_034 >= 0x23f) pass_dial_1->unknown_034 = 0x1e7;
+            pass_dial_1->unknown_04a += (0x80 - pass_dial_1->unknown_04a) >> 1;
+            pass_dial_2->unknown_04a += (0x80 - pass_dial_2->unknown_04a) >> 1;
+            pass_dial_3->unknown_04a += (0x80 - pass_dial_3->unknown_04a) >> 1;
+            s_fourth_dial->unknown_04a += (0x80 - s_fourth_dial->unknown_04a) >> 1;
         }
-        s3 = ((short *)g_engine_interface.data_014)[((g_2a390 - 4) * 256) & 0xfff] << 3;
-        s2 = ((short *)g_engine_interface.data_014)[((g_2a390 - 8) * 256) & 0xfff] << 3;
-        s1 = ((short *)g_engine_interface.data_014)[((g_2a390 + 4) * 256) & 0xfff] << 3;
-        s0 = ((short *)g_engine_interface.data_014)[(g_2a390 * 256) & 0xfff] << 3;
-        switch (g_2a25c) {
+        s3 = ((short *)g_engine_interface.data_014)[((s_pw_ticks - 4) * 256) & 0xfff] << 3;
+        s2 = ((short *)g_engine_interface.data_014)[((s_pw_ticks - 8) * 256) & 0xfff] << 3;
+        s1 = ((short *)g_engine_interface.data_014)[((s_pw_ticks + 4) * 256) & 0xfff] << 3;
+        s0 = ((short *)g_engine_interface.data_014)[(s_pw_ticks * 256) & 0xfff] << 3;
+        switch (pw_step) {
         case 5:
         case 6:
-            g_2a274->unknown_004 -= s3;
-            g_2a280->unknown_004 -= s2;
-            g_2a27c->unknown_004 -= s1;
-            g_2a278->unknown_004 -= s0;
+            s_fourth_dial->unknown_004 -= s3;
+            pass_dial_3->unknown_004 -= s2;
+            pass_dial_2->unknown_004 -= s1;
+            pass_dial_1->unknown_004 -= s0;
             break;
         case 4:
-            g_2a280->unknown_004 -= s2;
-            g_2a27c->unknown_004 -= s1;
-            g_2a278->unknown_004 -= s0;
-            if (g_2a390 < 0x10) g_2a274->unknown_004 -= g_2a390 << 12;
-            else g_2a274->unknown_004 -= s3;
+            pass_dial_3->unknown_004 -= s2;
+            pass_dial_2->unknown_004 -= s1;
+            pass_dial_1->unknown_004 -= s0;
+            if (s_pw_ticks < 0x10) s_fourth_dial->unknown_004 -= s_pw_ticks << 12;
+            else s_fourth_dial->unknown_004 -= s3;
             break;
         case 3:
-            g_2a27c->unknown_004 -= s1;
-            g_2a278->unknown_004 -= s0;
-            if (g_2a390 < 0x10) g_2a280->unknown_004 -= g_2a390 << 12;
-            else g_2a280->unknown_004 -= s2;
+            pass_dial_2->unknown_004 -= s1;
+            pass_dial_1->unknown_004 -= s0;
+            if (s_pw_ticks < 0x10) pass_dial_3->unknown_004 -= s_pw_ticks << 12;
+            else pass_dial_3->unknown_004 -= s2;
             break;
         case 2:
-            g_2a278->unknown_004 -= s0;
-            if (g_2a390 < 0x10) g_2a27c->unknown_004 -= g_2a390 << 12;
-            else g_2a27c->unknown_004 -= s1;
+            pass_dial_1->unknown_004 -= s0;
+            if (s_pw_ticks < 0x10) pass_dial_2->unknown_004 -= s_pw_ticks << 12;
+            else pass_dial_2->unknown_004 -= s1;
             break;
         case 1:
-            if (g_2a390 < 0x10) g_2a278->unknown_004 -= g_2a390 << 12;
-            else g_2a278->unknown_004 -= s0;
+            if (s_pw_ticks < 0x10) pass_dial_1->unknown_004 -= s_pw_ticks << 12;
+            else pass_dial_1->unknown_004 -= s0;
             break;
         }
-        switch (g_2a25c) {
+        switch (pw_step) {
         case 0:
             idx = title_0cce0();
             if (idx != -1) {
-                g_2a288[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
-                g_2a288[idx]->unknown_000 = g_2a278->unknown_000;
-                g_2a288[idx]->unknown_004 = g_2a278->unknown_004 - 0x100000;
+                s_password_sprite_list[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
+                s_password_sprite_list[idx]->unknown_000 = pass_dial_1->unknown_000;
+                s_password_sprite_list[idx]->unknown_004 = pass_dial_1->unknown_004 - 0x100000;
             }
-            g_2a25c = 1;
-            g_2a390 = 0;
-            play_object_sound(0x316, g_2a278, TITLE_SOUND_LINKED);
+            pw_step = 1;
+            s_pw_ticks = 0;
+            play_object_sound(0x316, pass_dial_1, TITLE_SOUND_LINKED);
             break;
         case 1:
-            g_2a390++;
-            if (g_2a390 > 0x20) {
+            s_pw_ticks++;
+            if (s_pw_ticks > 0x20) {
                 idx = title_0cce0();
                 if (idx != -1) {
-                    g_2a288[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
-                    g_2a288[idx]->unknown_000 = g_2a27c->unknown_000;
-                    g_2a288[idx]->unknown_004 = g_2a27c->unknown_004 - 0x100000;
+                    s_password_sprite_list[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
+                    s_password_sprite_list[idx]->unknown_000 = pass_dial_2->unknown_000;
+                    s_password_sprite_list[idx]->unknown_004 = pass_dial_2->unknown_004 - 0x100000;
                 }
-                g_2a25c = 2;
-                g_2a390 = 0;
-                play_object_sound(0x316, g_2a27c, TITLE_SOUND_LINKED);
+                pw_step = 2;
+                s_pw_ticks = 0;
+                play_object_sound(0x316, pass_dial_2, TITLE_SOUND_LINKED);
             }
             break;
         case 2:
-            g_2a390++;
-            if (g_2a390 > 0x20) {
+            s_pw_ticks++;
+            if (s_pw_ticks > 0x20) {
                 idx = title_0cce0();
                 if (idx != -1) {
-                    g_2a288[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
-                    g_2a288[idx]->unknown_000 = g_2a280->unknown_000;
-                    g_2a288[idx]->unknown_004 = g_2a280->unknown_004 - 0x100000;
+                    s_password_sprite_list[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
+                    s_password_sprite_list[idx]->unknown_000 = pass_dial_3->unknown_000;
+                    s_password_sprite_list[idx]->unknown_004 = pass_dial_3->unknown_004 - 0x100000;
                 }
-                g_2a25c = 3;
-                g_2a390 = 0;
-                play_object_sound(0x316, g_2a280, TITLE_SOUND_LINKED);
+                pw_step = 3;
+                s_pw_ticks = 0;
+                play_object_sound(0x316, pass_dial_3, TITLE_SOUND_LINKED);
             }
             break;
         case 3:
-            g_2a390++;
-            if (g_2a390 > 0x20) {
+            s_pw_ticks++;
+            if (s_pw_ticks > 0x20) {
                 idx = title_0cce0();
                 if (idx != -1) {
-                    g_2a288[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
-                    g_2a288[idx]->unknown_000 = g_2a274->unknown_000;
-                    g_2a288[idx]->unknown_004 = g_2a274->unknown_004 - 0x100000;
+                    s_password_sprite_list[idx] = title_17ad0(0, 0, 0, 0x2008, 0);
+                    s_password_sprite_list[idx]->unknown_000 = s_fourth_dial->unknown_000;
+                    s_password_sprite_list[idx]->unknown_004 = s_fourth_dial->unknown_004 - 0x100000;
                 }
-                g_2a25c = 4;
-                g_2a390 = 0;
-                play_object_sound(0x316, g_2a274, TITLE_SOUND_LINKED);
+                pw_step = 4;
+                s_pw_ticks = 0;
+                play_object_sound(0x316, s_fourth_dial, TITLE_SOUND_LINKED);
             }
             break;
         case 4:
-            g_2a390++;
-            if (g_2a270 <= 0 && g_2a390 >= 0x30) {
+            s_pw_ticks++;
+            if (s_pass_speech_ticks <= 0 && s_pw_ticks >= 0x30) {
                 title_0c4e0();
-                g_2a270 = 0;
-                g_2a25c = 5;
-                g_2a390 = 0;
+                s_pass_speech_ticks = 0;
+                pw_step = 5;
+                s_pw_ticks = 0;
             }
             break;
         case 5:
-            g_2a390++;
-            g_2a3b0 = 0;
-            title_0c450(&g_2a3b0, 0x15000, 0);
-            switch (g_2bb3c) {
-            case 1: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV1], 0, g_2a3b0, 0x14312); break;
-            case 2: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV2], 0, g_2a3b0, 0x14312); break;
-            case 3: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV3], 0, g_2a3b0, 0x14312); break;
-            case 5: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV4], 0, g_2a3b0, 0x14312); break;
-            case 6: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV6], 0, g_2a3b0, 0x14312); break;
-            case 7: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV7], 0, g_2a3b0, 0x14312); break;
-            case 8: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV8], 0, g_2a3b0, 0x14312); break;
-            case 9: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV9], 0, g_2a3b0, 0x14312); break;
-            case 10: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV10], 0, g_2a3b0, 0x14312); break;
-            case 11: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV11], 0, g_2a3b0, 0x14312); break;
-            case 12: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV12], 0, g_2a3b0, 0x14312); break;
+            s_pw_ticks++;
+            s_pw_image = 0;
+            title_0c450(&s_pw_image, 0x15000, 0);
+            switch (g_menu_result.decoded) {
+            case 1: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV1], 0, s_pw_image, 0x14312); break;
+            case 2: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV2], 0, s_pw_image, 0x14312); break;
+            case 3: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV3], 0, s_pw_image, 0x14312); break;
+            case 5: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV4], 0, s_pw_image, 0x14312); break;
+            case 6: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV6], 0, s_pw_image, 0x14312); break;
+            case 7: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV7], 0, s_pw_image, 0x14312); break;
+            case 8: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV8], 0, s_pw_image, 0x14312); break;
+            case 9: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV9], 0, s_pw_image, 0x14312); break;
+            case 10: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV10], 0, s_pw_image, 0x14312); break;
+            case 11: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV11], 0, s_pw_image, 0x14312); break;
+            case 12: title_0c2a0(g_29128, g_sequence_files[TITLE_SEQ_PSWD_LEV12], 0, s_pw_image, 0x14312); break;
             }
-            g_2a25c = 6;
+            pw_step = 6;
             break;
         case 6:
-            g_2a390++;
+            s_pw_ticks++;
             if (g_engine_interface.context_004->mode_09c == 0) {
-                switch (g_2bb3c) {
+                switch (g_menu_result.decoded) {
                 case 1: title_0c990(0, (int)g_sequence_files[TITLE_SEQ_PSWD_LEV1]); break;
                 case 2: title_0c990(0, (int)g_sequence_files[TITLE_SEQ_PSWD_LEV2]); break;
                 case 3: title_0c990(0, (int)g_sequence_files[TITLE_SEQ_PSWD_LEV3]); break;
@@ -1308,26 +1310,26 @@ void title_0d910(TitleObject *obj)
                 case 11: title_0c990(0, (int)g_sequence_files[TITLE_SEQ_PSWD_LEV11]); break;
                 case 12: title_0c990(0, (int)g_sequence_files[TITLE_SEQ_PSWD_LEV12]); break;
                 }
-                title_01dd0(g_2a3b0);
-                title_0c8b0(g_2a3b0 + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
+                title_01dd0(s_pw_image);
+                title_0c8b0(s_pw_image + 0x312, 2, 0, 0x140, 0x100, 0xa0, 0x100);
                 title_0c6d0(0);
-                title_0c330(g_2a3b0);
-                g_2a278->unknown_04a = 0xff;
-                g_2a278->unknown_054 |= 5;
-                g_2a27c->unknown_04a = 0xff;
-                g_2a27c->unknown_054 |= 5;
-                g_2a280->unknown_04a = 0xff;
-                g_2a280->unknown_054 |= 5;
-                g_2a274->unknown_04a = 0xff;
-                g_2a274->unknown_054 |= 5;
-                g_2a394 = 2;
-                g_2a25c = 7;
-                g_2a390 = 0;
+                title_0c330(s_pw_image);
+                pass_dial_1->unknown_04a = 0xff;
+                pass_dial_1->unknown_054 |= 5;
+                pass_dial_2->unknown_04a = 0xff;
+                pass_dial_2->unknown_054 |= 5;
+                pass_dial_3->unknown_04a = 0xff;
+                pass_dial_3->unknown_054 |= 5;
+                s_fourth_dial->unknown_04a = 0xff;
+                s_fourth_dial->unknown_054 |= 5;
+                pw_stage = 2;
+                pw_step = 7;
+                s_pw_ticks = 0;
             }
             break;
         case 7:
-            g_2a390++;
-            if (g_2a390 > 0x3c) g_2a394 = 4;
+            s_pw_ticks++;
+            if (s_pw_ticks > 0x3c) pw_stage = 4;
             break;
         }
         break;
@@ -1336,29 +1338,29 @@ void title_0d910(TitleObject *obj)
 
 void title_0f460(TitleProc *out)
 {
-    g_2a284 = (unsigned short)((ScreenContext *)g_engine_interface.context_004)->cursor_5c;
+    s_held = (unsigned short)((ScreenContext *)g_engine_interface.context_004)->cursor_5c;
     g_2a250 = (unsigned short)((ScreenContext *)g_engine_interface.context_004)->cursor_5e;
 
     switch (out->state_04) {
     case 1:
-        switch (g_2a394) {
+        switch (pw_stage) {
         case 0:
-            title_01de0(0x140, 0, g_2a26c, 0, 0);
-            title_01de0(0x140, 0x100, g_2a26c - (g_2a26c >> 1), 1, 0x4fe);
+            title_01de0(0x140, 0, s_pw_brightness, 0, 0);
+            title_01de0(0x140, 0x100, s_pw_brightness - (s_pw_brightness >> 1), 1, 0x4fe);
             if (g_29f98 == 0) {
-                if (g_2a26c < 0x80) {
-                    g_2a26c = g_2a26c + 0x10;
+                if (s_pw_brightness < 0x80) {
+                    s_pw_brightness = s_pw_brightness + 0x10;
                 } else {
-                    g_2a26c = 0x80;
-                    g_2a394 = 1;
+                    s_pw_brightness = 0x80;
+                    pw_stage = 1;
                 }
-                g_2a274->unknown_04a = g_2a26c;
-                g_2a280->unknown_04a = g_2a26c;
-                g_2a27c->unknown_04a = g_2a26c;
-                g_2a278->unknown_04a = g_2a26c;
-                g_2a3a4->unknown_04a = g_2a26c;
-                g_2a38c->unknown_04a = g_2a26c;
-                g_2a264->unknown_04a = g_2a26c;
+                s_fourth_dial->unknown_04a = s_pw_brightness;
+                pass_dial_3->unknown_04a = s_pw_brightness;
+                pass_dial_2->unknown_04a = s_pw_brightness;
+                pass_dial_1->unknown_04a = s_pw_brightness;
+                password_offset_sprite->unknown_04a = s_pw_brightness;
+                pw_main_sprite->unknown_04a = s_pw_brightness;
+                s_pw_actor->unknown_04a = s_pw_brightness;
             }
             break;
         case 1:
@@ -1366,49 +1368,49 @@ void title_0f460(TitleProc *out)
             title_01de0(0x140, 0x100, 0x40, 1, 0x4fe);
             break;
         case 2:
-            title_01de0(0x140, 0, g_2a26c, 0, 0);
-            title_01de0(0x140, 0x100, g_2a26c - (g_2a26c >> 1), 1, 0x4fe);
-            g_2a394 = 3;
-            g_2a258 = 0;
-            g_2a26c = 0x80;
+            title_01de0(0x140, 0, s_pw_brightness, 0, 0);
+            title_01de0(0x140, 0x100, s_pw_brightness - (s_pw_brightness >> 1), 1, 0x4fe);
+            pw_stage = 3;
+            password_grid_shade = 0;
+            s_pw_brightness = 0x80;
             break;
         case 3:
-            title_01de0(0x140, 0, g_2a26c, 0, 0);
-            title_01de0(0x140, 0x100, g_2a26c - (g_2a26c >> 1), 1, 0x4fe);
-            title_025c0(g_2a258, 1);
+            title_01de0(0x140, 0, s_pw_brightness, 0, 0);
+            title_01de0(0x140, 0x100, s_pw_brightness - (s_pw_brightness >> 1), 1, 0x4fe);
+            title_025c0(password_grid_shade, 1);
             title_02860();
             if (g_29f98 == 0) {
-                g_2a264->unknown_054 |= 5;
-                g_2a274->unknown_04a = g_2a26c;
-                g_2a280->unknown_04a = g_2a26c;
-                g_2a27c->unknown_04a = g_2a26c;
-                g_2a278->unknown_04a = g_2a26c;
-                g_2a264->unknown_04a = g_2a26c;
-                g_2a38c->unknown_04a = g_2a26c;
-                g_2a3a4->unknown_04a = g_2a26c;
-                if (g_2a26c > 0) {
-                    g_2a26c = g_2a26c - 0x10;
+                s_pw_actor->unknown_054 |= 5;
+                s_fourth_dial->unknown_04a = s_pw_brightness;
+                pass_dial_3->unknown_04a = s_pw_brightness;
+                pass_dial_2->unknown_04a = s_pw_brightness;
+                pass_dial_1->unknown_04a = s_pw_brightness;
+                s_pw_actor->unknown_04a = s_pw_brightness;
+                pw_main_sprite->unknown_04a = s_pw_brightness;
+                password_offset_sprite->unknown_04a = s_pw_brightness;
+                if (s_pw_brightness > 0) {
+                    s_pw_brightness = s_pw_brightness - 0x10;
                 }
-                if (g_2a258 < 0x80) {
-                    g_2a258 = g_2a258 + 0x10;
+                if (password_grid_shade < 0x80) {
+                    password_grid_shade = password_grid_shade + 0x10;
                 } else {
-                    g_2a38c->unknown_054 &= 0x7fffffff;
-                    g_2a3a4->unknown_054 &= 0x7fffffff;
-                    g_2a264->unknown_054 &= 0x7fffffff;
-                    g_2a278->unknown_054 &= 0x7fffffff;
-                    g_2a27c->unknown_054 &= 0x7fffffff;
-                    g_2a280->unknown_054 &= 0x7fffffff;
-                    g_2a274->unknown_054 &= 0x7fffffff;
+                    pw_main_sprite->unknown_054 &= 0x7fffffff;
+                    password_offset_sprite->unknown_054 &= 0x7fffffff;
+                    s_pw_actor->unknown_054 &= 0x7fffffff;
+                    pass_dial_1->unknown_054 &= 0x7fffffff;
+                    pass_dial_2->unknown_054 &= 0x7fffffff;
+                    pass_dial_3->unknown_054 &= 0x7fffffff;
+                    s_fourth_dial->unknown_054 &= 0x7fffffff;
                 }
             }
             break;
         case 4:
             title_0c4f0(1);
-            title_025c0(g_2a258, 1);
+            title_025c0(password_grid_shade, 1);
             title_02860();
             if (g_29f98 == 0) {
-                if (g_2a258 > 0) {
-                    g_2a258 = g_2a258 - 4;
+                if (password_grid_shade > 0) {
+                    password_grid_shade = password_grid_shade - 4;
                 } else {
                     out->state_04 = 10;
                     out->delay_08 = 1;
@@ -1417,20 +1419,20 @@ void title_0f460(TitleProc *out)
             }
             break;
         case 5:
-            title_01de0(0x140, 0, g_2a26c, 0, 0);
-            title_01de0(0x140, 0x100, g_2a26c - (g_2a26c >> 1), 1, 0x4fe);
+            title_01de0(0x140, 0, s_pw_brightness, 0, 0);
+            title_01de0(0x140, 0x100, s_pw_brightness - (s_pw_brightness >> 1), 1, 0x4fe);
             if (g_29f98 == 0) {
-                if (g_2a26c > 0) {
-                    g_2a26c = g_2a26c - 8;
-                    g_2a274->unknown_04a = g_2a26c;
-                    g_2a280->unknown_04a = g_2a26c;
-                    g_2a27c->unknown_04a = g_2a26c;
-                    g_2a278->unknown_04a = g_2a26c;
-                    g_2a3a4->unknown_04a = g_2a26c;
-                    g_2a38c->unknown_04a = g_2a26c;
-                    g_2a264->unknown_04a = g_2a26c;
+                if (s_pw_brightness > 0) {
+                    s_pw_brightness = s_pw_brightness - 8;
+                    s_fourth_dial->unknown_04a = s_pw_brightness;
+                    pass_dial_3->unknown_04a = s_pw_brightness;
+                    pass_dial_2->unknown_04a = s_pw_brightness;
+                    pass_dial_1->unknown_04a = s_pw_brightness;
+                    password_offset_sprite->unknown_04a = s_pw_brightness;
+                    pw_main_sprite->unknown_04a = s_pw_brightness;
+                    s_pw_actor->unknown_04a = s_pw_brightness;
                 } else {
-                    g_2a26c = 0;
+                    s_pw_brightness = 0;
                     out->state_04 = 10;
                     out->delay_08 = 1;
                     return;
@@ -1438,19 +1440,19 @@ void title_0f460(TitleProc *out)
             }
             break;
         }
-        if (g_2a284 == 0) {
-            g_2a398 = 0;
+        if (s_held == 0) {
+            s_pw_input_delay = 0;
         }
-        if (g_2a398 == 0) {
-            if ((g_2a284 & 0x1000) && g_2a394 != 5) {
+        if (s_pw_input_delay == 0) {
+            if ((s_held & 0x1000) && pw_stage != 5) {
                 title_054f0(0x303, 0);
                 title_0c4e0();
-                g_2a270 = 0;
+                s_pass_speech_ticks = 0;
                 title_0c4f0(1);
-                g_2a394 = 5;
+                pw_stage = 5;
             }
         } else {
-            g_2a398 = g_2a398 - 1;
+            s_pw_input_delay = s_pw_input_delay - 1;
         }
         out->state_04 = 1;
         out->delay_08 = 1;
@@ -1458,44 +1460,44 @@ void title_0f460(TitleProc *out)
     case 10:
         title_0c5a0();
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
         title_05bc0(0x303);
         {
             int i;
             for (i = 0; i < 64; i++) {
-                if (g_2a288[i] != 0) {
-                    title_09350(g_2a288[i]);
-                    g_2a288[i] = 0;
+                if (s_password_sprite_list[i] != 0) {
+                    title_09350(s_password_sprite_list[i]);
+                    s_password_sprite_list[i] = 0;
                 }
             }
         }
-        if (g_2a38c != 0) {
-            title_09350(g_2a38c);
-            g_2a38c = 0;
+        if (pw_main_sprite != 0) {
+            title_09350(pw_main_sprite);
+            pw_main_sprite = 0;
         }
-        if (g_2a3a4 != 0) {
-            title_09350(g_2a3a4);
-            g_2a3a4 = 0;
+        if (password_offset_sprite != 0) {
+            title_09350(password_offset_sprite);
+            password_offset_sprite = 0;
         }
-        if (g_2a278 != 0) {
-            title_09350(g_2a278);
-            g_2a278 = 0;
+        if (pass_dial_1 != 0) {
+            title_09350(pass_dial_1);
+            pass_dial_1 = 0;
         }
-        if (g_2a27c != 0) {
-            title_09350(g_2a27c);
-            g_2a27c = 0;
+        if (pass_dial_2 != 0) {
+            title_09350(pass_dial_2);
+            pass_dial_2 = 0;
         }
-        if (g_2a280 != 0) {
-            title_09350(g_2a280);
-            g_2a280 = 0;
+        if (pass_dial_3 != 0) {
+            title_09350(pass_dial_3);
+            pass_dial_3 = 0;
         }
-        if (g_2a274 != 0) {
-            title_09350(g_2a274);
-            g_2a274 = 0;
+        if (s_fourth_dial != 0) {
+            title_09350(s_fourth_dial);
+            s_fourth_dial = 0;
         }
-        if (g_2a264 != 0) {
-            title_09350(g_2a264);
-            g_2a264 = 0;
+        if (s_pw_actor != 0) {
+            title_09350(s_pw_actor);
+            s_pw_actor = 0;
         }
         title_02350();
         title_04ea0(3);
@@ -1526,77 +1528,77 @@ void title_0f460(TitleProc *out)
         title_0c920(0x3f9);
         title_0c9c0(0x1000, 0x4000);
         title_0c990(-5, 0);
-        g_2a3b8[8] = 1;
-        g_2a3b8[16] = 1;
-        g_2a3b8[24] = 1;
-        g_2a3b8[32] = 1;
-        g_2a3b8[40] = 1;
-        g_2a3b8[48] = 1;
-        g_2a3b8[56] = 1;
-        g_2a3b8[64] = 1;
-        g_2a3b8[72] = 1;
-        g_2a3b8[80] = 1;
-        g_2a3b8[89] = 1;
-        g_2a538[8] = 1;
-        g_2a538[16] = 1;
-        g_2a538[24] = 1;
-        g_2a538[32] = 1;
-        g_2a538[40] = 1;
-        g_2a538[48] = 1;
-        g_2a538[56] = 1;
-        g_2a538[65] = 1;
-        g_2a538[73] = 1;
-        g_2a538[81] = 1;
-        g_2a538[89] = 1;
-        g_2a6b8[8] = 1;
-        g_2a6b8[16] = 1;
-        g_2a6b8[24] = 1;
-        g_2a6b8[32] = 1;
-        g_2a6b8[40] = 1;
-        g_2a6b8[48] = 1;
-        g_2a6b8[56] = 1;
-        g_2a6b8[64] = 1;
-        g_2a6b8[72] = 1;
-        g_2a6b8[81] = 1;
-        g_2a6b8[89] = 1;
-        g_2a838[8] = 1;
-        g_2a838[16] = 1;
-        g_2a838[24] = 1;
-        g_2a838[32] = 1;
-        g_2a838[40] = 1;
-        g_2a838[48] = 1;
-        g_2a838[56] = 1;
-        g_2a838[64] = 1;
-        g_2a838[72] = 1;
-        g_2a838[80] = 1;
-        g_2a838[89] = 1;
-        g_2a388 = 0;
-        g_2a268 = 0;
-        g_2a260 = 0;
+        pw_stops1[8] = 1;
+        pw_stops1[16] = 1;
+        pw_stops1[24] = 1;
+        pw_stops1[32] = 1;
+        pw_stops1[40] = 1;
+        pw_stops1[48] = 1;
+        pw_stops1[56] = 1;
+        pw_stops1[64] = 1;
+        pw_stops1[72] = 1;
+        pw_stops1[80] = 1;
+        pw_stops1[89] = 1;
+        pw_stops2[8] = 1;
+        pw_stops2[16] = 1;
+        pw_stops2[24] = 1;
+        pw_stops2[32] = 1;
+        pw_stops2[40] = 1;
+        pw_stops2[48] = 1;
+        pw_stops2[56] = 1;
+        pw_stops2[65] = 1;
+        pw_stops2[73] = 1;
+        pw_stops2[81] = 1;
+        pw_stops2[89] = 1;
+        pw_stops3[8] = 1;
+        pw_stops3[16] = 1;
+        pw_stops3[24] = 1;
+        pw_stops3[32] = 1;
+        pw_stops3[40] = 1;
+        pw_stops3[48] = 1;
+        pw_stops3[56] = 1;
+        pw_stops3[64] = 1;
+        pw_stops3[72] = 1;
+        pw_stops3[81] = 1;
+        pw_stops3[89] = 1;
+        pw_stops4[8] = 1;
+        pw_stops4[16] = 1;
+        pw_stops4[24] = 1;
+        pw_stops4[32] = 1;
+        pw_stops4[40] = 1;
+        pw_stops4[48] = 1;
+        pw_stops4[56] = 1;
+        pw_stops4[64] = 1;
+        pw_stops4[72] = 1;
+        pw_stops4[80] = 1;
+        pw_stops4[89] = 1;
+        s_code_100 = 0;
+        pw_code_102 = 0;
+        s_pw_code104_seen = 0;
         g_engine_interface.context_004->unknown_048 = 0x13546547;
         g_engine_interface.context_004->unknown_04c = 0xecab9ab8;
-        memset(g_2a288, 0, sizeof(g_2a288));
-        g_2a3a8 = 0;
-        g_2a398 = 0xf;
+        memset(s_password_sprite_list, 0, sizeof(s_password_sprite_list));
+        password_unknown_2a3a8 = 0;
+        s_pw_input_delay = 0xf;
         title_0c560(0, 1);
         title_1d790(1);
-        g_2a3b0 = 0;
-        title_0c450(&g_2a3b0, 0x29000, 0);
-        title_0c3f0(g_29128, g_sequence_files[TITLE_SEQ_PSWD], g_2a3b0, 0x14312);
-        memset((void *)(g_2a3b0 + 0x14312), 0, 0x14312);
-        title_01dd0(g_2a3b0);
-        title_0c8b0(g_2a3b0 + 0x312, 2, 0, 0x140, 0, 0xa0, 0x100);
+        s_pw_image = 0;
+        title_0c450(&s_pw_image, 0x29000, 0);
+        title_0c3f0(g_29128, g_sequence_files[TITLE_SEQ_PSWD], s_pw_image, 0x14312);
+        memset((void *)(s_pw_image + 0x14312), 0, 0x14312);
+        title_01dd0(s_pw_image);
+        title_0c8b0(s_pw_image + 0x312, 2, 0, 0x140, 0, 0xa0, 0x100);
         title_0c6d0(0);
-        title_01dd0(g_2a3b0 + 0x14312);
-        title_0c8b0(g_2a3b0 + 0x14624, 2, 0, 0x140, 0x100, 0xa0, 0x100);
+        title_01dd0(s_pw_image + 0x14312);
+        title_0c8b0(s_pw_image + 0x14624, 2, 0, 0x140, 0x100, 0xa0, 0x100);
         title_0c6d0(0);
-        title_0c330(g_2a3b0);
+        title_0c330(s_pw_image);
         title_04b70(3, 0);
         title_0cf00();
         title_023c0(0x140, 0x100);
-        g_2a394 = 0;
-        g_2a26c = 0;
-        g_2a258 = 0;
+        pw_stage = 0;
+        s_pw_brightness = 0;
+        password_grid_shade = 0;
         break;
     case 0xfffe:
         title_0c930(0x3e9);
@@ -1622,7 +1624,7 @@ void title_0f460(TitleProc *out)
         title_0c930(0x3f9);
         title_0c9c0(0, 0);
         title_0c4e0();
-        g_2a270 = 0;
+        s_pass_speech_ticks = 0;
         title_05e90(title_07510, 0);
         title_05f10(out);
         return;

@@ -65,12 +65,54 @@ short g_25790[30] = {  /* read by 0xa020 */
     999, 783, 21, 21, 22, 22, 23, 23, 24, 24, 999, 775,
     25, 25, 26, 26, -1, 0,
 };
-static int g_2a1b8;
-static int g_2a1c4;
-static int g_2a1e0;
-static int g_2a1e8;
-static int g_2a208;
-static int g_2a220;
+/* Layout-chosen definition order. VC5 emits explicit zeros in this
+   order within the unit, preserving the original TITLE storage offsets. */
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a1a8[0xc] = {0};
+static int g_2a1b4 = 0;
+static int g_2a1b8 = 0;
+static int g_2a1bc = 0;
+static int g_2a1c0 = 0;
+static int g_2a1c4 = 0;
+static TitleObject *g_2a1c8 = 0;
+static TitleObject *g_2a1cc = 0;
+static TitleObject *g_2a1d0 = 0;
+static TitleObject *g_2a1d4 = 0;
+static int g_2a1d8 = 0;
+static TitleObject *g_2a1dc = 0;
+static int g_2a1e0 = 0;
+static int g_2a1e4 = 0;
+static int g_2a1e8 = 0;
+static int g_2a1ec = 0;
+static int g_2a1f0 = 0;
+static TitleObject *g_2a1f4 = 0;
+static TitleObject *g_2a1f8 = 0;
+static TitleObject *g_2a1fc = 0;
+static TitleObject *g_2a200 = 0;
+static TitleObject *g_2a204 = 0;
+static int g_2a208 = 0;
+static int g_2a20c = 0;
+static int g_2a210 = 0;
+static int g_2a214 = 0;
+static int g_2a218 = 0;
+static TitleObject *g_2a21c = 0;
+static int g_2a220 = 0;
+static int g_2a224 = 0;
+static TitleObject *g_2a228 = 0;
+static TitleObject *g_2a22c = 0;
+static TitleObject *g_2a230 = 0;
+static TitleObject *g_2a234 = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a238[0x8] = {0};
+static int g_2a240 = 0;
+/* Shared with 0x5fb0. The native cell follows the last screen cell
+   at 2a240. Explicit zero here is an ownership hypothesis. */
+volatile int g_2a244 = 0;
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_2a248[0x8] = {0};
 void title_05a70(TitleObject *p);
 void title_09350(TitleObject *p);
 void unlink_12c(TitleObject *p);
@@ -115,34 +157,6 @@ extern int g_29f98;
 extern char g_29128[];
 extern char *g_screen_files[];
 
-static int g_2a1b4;
-static int g_2a1bc;
-static int g_2a1c0;
-static TitleObject *g_2a1c8;
-static TitleObject *g_2a1cc;
-static TitleObject *g_2a1d0;
-static TitleObject *g_2a1d4;
-static int g_2a1d8;
-static TitleObject *g_2a1dc;
-static int g_2a1e4;
-static int g_2a1ec;
-static int g_2a1f0;
-static TitleObject *g_2a1f4;
-static TitleObject *g_2a1f8;
-static TitleObject *g_2a1fc;
-static TitleObject *g_2a200;
-static TitleObject *g_2a204;
-static int g_2a20c;
-static int g_2a210;
-static int g_2a214;
-static int g_2a218;
-static TitleObject *g_2a21c;
-static int g_2a224;
-static TitleObject *g_2a228;
-static TitleObject *g_2a22c;
-static TitleObject *g_2a230;
-static TitleObject *g_2a234;
-static int g_2a240;
 
 TitleObject *title_17ad0(int a0, int a1, int a2, int size, int a4);
 int title_04d80(int idx, int arg2);

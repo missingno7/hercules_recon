@@ -10,7 +10,7 @@ typedef struct KindInfo {
 } KindInfo;
 typedef struct ProfileOffset { long dx, dy; } ProfileOffset;
 typedef struct Eng3Layer Eng3Layer;
-extern SpatialType *g_2bf50;
+extern SpatialType *g_actor_spatial_types;
 extern KindInfo g_kind_info[];
 extern ProfileOffset g_eng3_offsets_40c40[];
 extern unsigned short g_eng3_40bc6;
@@ -24,7 +24,7 @@ extern void *title_0c450(void **, unsigned long, unsigned long);
 
 void eng3_1c010(void)
 {
-    SpatialType *types = g_2bf50;
+    SpatialType *types = g_actor_spatial_types;
     unsigned char *block, *place, *record, *allocated;
     SpatialType *type;
     int group, i, count2, count4;

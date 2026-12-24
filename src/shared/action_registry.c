@@ -7,12 +7,12 @@ union PendingActionGroup {
 };
 
 #if defined(HERCULES_ENGINE3)
-extern unsigned short g_2bf38;
+extern unsigned short g_obj_action_group_count;
 #else
 extern unsigned short g_configuration_word_71380;
 #endif
 #if defined(HERCULES_ENGINE3)
-extern PendingActionGroup *g_2bfa0[];
+extern PendingActionGroup *g_sprite_action_groups[];
 #else
 extern PendingActionGroup *pending_action_group_table[];
 #endif
@@ -22,24 +22,24 @@ PendingActionGroup *acquire_pending_action_group(void)
 {
     unsigned short index;
 #if defined(HERCULES_ENGINE3)
-    unsigned short count = g_2bf38;
+    unsigned short count = g_obj_action_group_count;
 #else
     unsigned short count = g_configuration_word_71380;
 #endif
 
     for (index = 0; index < count; ++index) {
 #if defined(HERCULES_ENGINE3)
-        if (g_2bfa0[index]->count == -1) {
+        if (g_sprite_action_groups[index]->count == -1) {
 #else
         if (pending_action_group_table[index]->count == -1) {
 #endif
 #if defined(HERCULES_ENGINE3)
-            g_2bfa0[index]->count = 0;
+            g_sprite_action_groups[index]->count = 0;
 #else
             pending_action_group_table[index]->count = 0;
 #endif
 #if defined(HERCULES_ENGINE3)
-            return g_2bfa0[index];
+            return g_sprite_action_groups[index];
 #else
             return pending_action_group_table[index];
 #endif
@@ -53,12 +53,12 @@ void release_pending_action(PendingActionGroup *group)
     unsigned short group_index;
 
 #if defined(HERCULES_ENGINE3)
-    for (group_index = 0; group_index < g_2bf38; ++group_index) {
+    for (group_index = 0; group_index < g_obj_action_group_count; ++group_index) {
 #else
     for (group_index = 0; group_index < g_configuration_word_71380; ++group_index) {
 #endif
 #if defined(HERCULES_ENGINE3)
-        PendingActionGroup **slot = &g_2bfa0[group_index];
+        PendingActionGroup **slot = &g_sprite_action_groups[group_index];
 #else
         PendingActionGroup **slot = &pending_action_group_table[group_index];
 #endif

@@ -147,9 +147,9 @@ TitleRecord g_26110[18] = {
 };
 int title_04d80(int index, int key);
 extern TitlePair8 g_2b720[];
-extern TitlePair8 *g_2bb20;
-extern signed char g_2cc02;
-extern char *g_2cbf0;
+extern TitlePair8 *g_render_pair_cursor;
+extern signed char g_sprite_frame_limit;
+extern char *g_sprite_sequences;
 int title_18a90(TitleObj *o);
 void title_18b20(TitleObj *o);
 void title_19680(TitleRec *rec);
@@ -242,7 +242,7 @@ void title_17cb0(TitleObj *obj)
         g_2dfa0->rot_070.vx = g_2dfa0->rot_070.vy = g_2dfa0->rot_070.vz = 0;
     }
     z = obj->rot_070.vz;
-    ot = &g_2cc04->ot[TITLE_OT_SIZE - 2 - obj->w_10];
+    ot = &g_title_draw_buffer->ot[TITLE_OT_SIZE - 2 - obj->w_10];
     while (count--) {
         span++;
         if (span->flags_00e & 0x8000) {
@@ -337,11 +337,11 @@ typedef struct TitleVertex {
 } TitleVertex;
 typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 
-extern TitleCell g_2d340[];
+extern TitleCell g_render_cells[];
 extern signed char g_264f8[];
-extern int g_2d328;
+extern int g_display_draw_flag;
 extern unsigned int *g_2cbec;
-extern unsigned char *g_2cbf4;
+extern unsigned char *g_sprite_uv_coords;
 extern int g_2acf4;
 extern int *g_2bb28;
 void title_0c7d0(void *p);
@@ -400,7 +400,7 @@ void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
     flags = obj->flags_054;
     code = *stream++;
     w = obj->w_046;
-    ot = &g_2cc04->ot[TITLE_OT_SIZE - 2 - obj->w_10];
+    ot = &g_title_draw_buffer->ot[TITLE_OT_SIZE - 2 - obj->w_10];
     p = (TitlePrim *)g_2df40;
     more = code & 0x80;
     flip = flags & 0x10;
@@ -441,7 +441,7 @@ void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_2d340 + off))->w_02;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_render_cells + off))->w_02;
         p->tex_004 = 0x2e000000;
         title_0c820(p);
         v0.x = v1.x;
@@ -454,7 +454,7 @@ void title_17f50(unsigned char *stream, TitleObj *obj, unsigned char count)
         more = code & 0x80;
         stream++;
         if (!more) {
-            w = ((TitleCell *)((char *)g_2d340 + off))->next_04[g_264f8[w & 15]];
+            w = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;
@@ -499,12 +499,12 @@ void title_181e0(unsigned char *stream, TitleObj *obj, unsigned char count)
     if (flags & 0x2000) {
         obj->w_10 = obj->w_03e;
     }
-    ot = &g_2cc04->ot[TITLE_OT_SIZE - 2 - obj->w_10];
+    ot = &g_title_draw_buffer->ot[TITLE_OT_SIZE - 2 - obj->w_10];
     sel = flags & 0x10000;
     if (sel) {
         title_01dd0(obj, ot);
     }
-    if (g_2d328 != 0) {
+    if (g_display_draw_flag != 0) {
         title_196f0(obj, 0);
         title_0c790();
     }
@@ -561,7 +561,7 @@ void title_181e0(unsigned char *stream, TitleObj *obj, unsigned char count)
         title_0c770(&v2, &v1, &v0);
         title_0c7c0();
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_2d340 + off))->w_02 | blend;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_render_cells + off))->w_02 | blend;
         p->tex_004 = colour;
         title_0c820(p);
         v0.x = v1.x;
@@ -575,7 +575,7 @@ void title_181e0(unsigned char *stream, TitleObj *obj, unsigned char count)
         more &= 0x80;
         stream++;
         if (!more) {
-            w = ((TitleCell *)((char *)g_2d340 + off))->next_04[g_264f8[w & 15]];
+            w = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[w & 15]];
         }
         title_0c810(&p->xy_020);
         p++;
@@ -737,7 +737,7 @@ void title_186e0(unsigned char *stream, TitleObj *obj, unsigned char count)
     clut = ((obj->b_01e + 0xe0) << 6) | 0x30;
     more &= 0x80;
     stream++;
-    ot = &g_2cc04->ot[TITLE_OT_SIZE - 2 - obj->w_10];
+    ot = &g_title_draw_buffer->ot[TITLE_OT_SIZE - 2 - obj->w_10];
     p = (TitlePrim *)g_2df40;
     flip = flags & 0x10;
 
@@ -777,7 +777,7 @@ void title_186e0(unsigned char *stream, TitleObj *obj, unsigned char count)
             p->xy_020 = (unsigned short)(dw + sx + x0) + ((sy + h) << 16);
         }
         off = row * sizeof(TitleCell);
-        p->uv_014.words.tpage = ((TitleCell *)((char *)g_2d340 + off))->w_02 | blend;
+        p->uv_014.words.tpage = ((TitleCell *)((char *)g_render_cells + off))->w_02 | blend;
         p->tex_004 = colour;
         p->uv_00c.words.clut = clut;
         p->next_000 = (TitlePrim *)*ot;
@@ -787,7 +787,7 @@ void title_186e0(unsigned char *stream, TitleObj *obj, unsigned char count)
         more = code & 0x80;
         stream++;
         if (!more) {
-            w = ((TitleCell *)((char *)g_2d340 + off))->next_04[g_264f8[w & 15]];
+            w = ((TitleCell *)((char *)g_render_cells + off))->next_04[g_264f8[w & 15]];
         }
     } while (--count);
     g_2df40 = (TitleTile *)p;
@@ -842,7 +842,7 @@ void title_189e0(TitleObj *arg)
         } while (arg != (TitleObj *)-1);
     }
     o = first;
-    g_2bb20 = g_2b720;
+    g_render_pair_cursor = g_2b720;
     if (first != (TitleObj *)-1) {
         do {
             if (o->flags_054 & 0x20000000) {
@@ -850,7 +850,7 @@ void title_189e0(TitleObj *arg)
             } else {
                 o->flags_01f |= 8;
                 if (o->flags_01f) {
-                    o->byte_020 = (unsigned char)(g_2bb20 - g_2b720);
+                    o->byte_020 = (unsigned char)(g_render_pair_cursor - g_2b720);
                     title_18a90(o);
                 }
             }
@@ -868,12 +868,12 @@ int title_18a90(TitleObj *o)
     if ((unsigned int)(o->w_10 - 1) > 0x47e) {
         return 0;
     }
-    if ((unsigned int)o->w_034 > (unsigned int)g_2cc02) {
+    if ((unsigned int)o->w_034 > (unsigned int)g_sprite_frame_limit) {
         return 0;
     }
     o->b_022 = 0;
     idx = o->w_034;
-    q = (unsigned char *)(g_2cbf0 + *(int *)(g_2cbf0 + idx * 4));
+    q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
     q += idx * 4;
     if (o->w_0c > 0x140 || o->w_0e > 0xf0) {
         if (title_19570((TitleShape *)o, q[3]) != 0) {
@@ -901,7 +901,7 @@ void title_18b20(TitleObj *o)
         return;
     }
     idx = o->w_034;
-    q = (unsigned char *)(g_2cbf0 + *(int *)(g_2cbf0 + idx * 4));
+    q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
     q += idx * 4 + 2;
     q += *q * 8 + 8;
     n = *(short *)q;
@@ -914,7 +914,7 @@ void title_18b20(TitleObj *o)
     while (count--) {
         p = (TitleObj *)*list++;
         idx = p->w_034;
-        q = (unsigned char *)(g_2cbf0 + *(int *)(g_2cbf0 + idx * 4));
+        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + idx * 4));
         q += idx * 4;
         title_196f0(p, p->rot_070.pad);
         title_18bf0(p, q, c);
@@ -957,7 +957,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     int cnt;
 
     g_2bb28 = 0;
-    ot = (TitlePrim **)&g_2cc04->ot[TITLE_OT_SIZE - 2];
+    ot = (TitlePrim **)&g_title_draw_buffer->ot[TITLE_OT_SIZE - 2];
     lvl = o->w_10 >> 5;
     if (lvl < 1) {
         lvl = 1;
@@ -976,7 +976,7 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
     } else {
         title_0c7e0(o->trans_078);
     }
-    uvt = g_2cbf4;
+    uvt = g_sprite_uv_coords;
     o->flags_01f |= 2;
     h = o->byte_023;
     dbl = o->flags_054 & 0x40;
@@ -1079,9 +1079,9 @@ int title_18bf0(TitleObj *o, unsigned char *q, unsigned long c)
         m = (unsigned short)more >> 8;
         for (i = 0; i != m; i++) {
             d = (TitleVertex *)(vtx + (*(unsigned char *)rec & 0x3f) * 8);
-            g_2bb20->a_00 = d->xy;
-            g_2bb20->b_04 = d->z;
-            g_2bb20++;
+            g_render_pair_cursor->a_00 = d->xy;
+            g_render_pair_cursor->b_04 = d->z;
+            g_render_pair_cursor++;
             rec++;
         }
         rec = (rec + 3) & ~(size_t)3;
@@ -1189,7 +1189,7 @@ void title_19120(TitleObj *o, int *vals, int count)
     if (g_2bb28 != 0) {
         src = g_2bb28;
     } else {
-        q = (unsigned char *)(g_2cbf0 + *(int *)(g_2cbf0 + o->w_036 * 4));
+        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
         src = (int *)(q + *q * 8 + 0xa);
     }
@@ -1231,7 +1231,7 @@ void title_19270(TitleObj *o, int *vals, int count)
     if (g_2bb28 != 0) {
         src = g_2bb28;
     } else {
-        q = (unsigned char *)(g_2cbf0 + *(int *)(g_2cbf0 + o->w_036 * 4));
+        q = (unsigned char *)(g_sprite_sequences + *(int *)(g_sprite_sequences + o->w_036 * 4));
         q += o->w_036 * 4 + 2;
         src = (int *)(q + *q * 8 + 0xa);
     }

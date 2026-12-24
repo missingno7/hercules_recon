@@ -1,3 +1,12 @@
+/* Measured compiler steering (owner ruling 2026-12-24): one Windows/assert
+ * context fixes 0x1110 address operand order. The sample-table loop in 0xc090
+ * uses program indices, preserving its original byte induction and all equal
+ * peers. This does not identify the original translation-unit includes. */
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+#include <assert.h>
 /* Original PC music/control source hypothesis; original declarations/TU unproved. */
 #include "host_music.h"
 #include "host_file_callbacks.h"
@@ -5,7 +14,7 @@ extern void __cdecl host_diagnostic(const char *,...);
 /* Historical C callsite views; common original ignored-argument declarations unproved. */
 extern void __cdecl empty_host_callback();
 typedef void (__cdecl *HostThreeWordCallback)(unsigned short, unsigned short, unsigned short);
-extern int __cdecl host_zero_callback();
+extern int __cdecl host_zero_callback(short);
 extern short __cdecl return_true(int);
 extern void *__cdecl host_allocate(void **,MusicU32,MusicU32);
 extern void *__cdecl shrink_relocate(void *,MusicU32,MusicU32,MusicU32);
@@ -60,55 +69,55 @@ short __cdecl host_music_bank_register_c040(void *header,short slot)
 }
 short __cdecl host_music_bank_preload_c090(void *ignored,short slot)
 {
-    int offset;
+    int program;
     if (g_host_music_bank_headers_rva_68e790[slot]!=0) {
-        for (offset=0x44;offset<0x144;offset+=2) {
-            short sample=*(short *)((MusicU8 *)g_host_music_bank_headers_rva_68e790[slot]+offset);
+        for (program=0;program<128;++program) {
+            short sample=((short *)g_host_music_bank_headers_rva_68e790[slot])[program+0x22];
             if (sample!=0)
                 host_sound_bank_initialize_f3d0((unsigned int)(int)sample);
         }
     }
     return slot;
 }
-int __cdecl host_music_load_1110(unsigned int bank,unsigned int slot)
+int __cdecl host_music_load_1110(unsigned char bank,unsigned char slot)
 {
-    MusicU32 bytes,aligned,slot_offset,header_offset;
+    MusicU32 bytes,aligned;
     MusicU8 *base;
+    MusicU32 *cursor;
     long delta_words;
-    bank &= 0xff;
-    slot &= 0xff;
-    host_diagnostic(g_host_music_load_text,bank,slot);
-    MUSIC_WORD(0x2b0+slot*2)=(unsigned short)bank;
-    bytes=resource_file_length(g_host_music_paths_rva_35178[bank].path,g_host_music_filename);
+    int bank_index = bank;
+    int slot_index = slot;
+    host_diagnostic(g_host_music_load_text,bank_index,slot_index);
+    MUSIC_WORD(0x2b0+slot_index*2)=(unsigned short)bank;
+    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,g_host_music_filename);
     aligned=bytes&0xfffff800UL;
-    slot_offset=0x13c+slot*4;
-    if (host_allocate((void **)(MUSIC_CONTEXT+slot_offset),aligned+0x1000UL,0x10)==0)
+    if (host_allocate((void **)(MUSIC_CONTEXT+(0x13c+slot_index*4)),aligned+0x1000UL,0x10)==0)
         return -1;
-    host_file_sync(g_host_music_paths_rva_35178[bank].path,g_host_music_filename,
-                   MUSIC_POINTER(slot_offset),bytes);
-    base=MUSIC_POINTER(slot_offset);
-    header_offset=0x150+slot*4;
-    MUSIC_POINTER(0x164+slot*4)=base+((MusicU32 *)base)[0];
-    MUSIC_POINTER(header_offset)=base+((MusicU32 *)base)[1];
-    MUSIC_POINTER(0x24c+slot*4)=base+((MusicU32 *)base)[2];
-    MUSIC_POINTER(0x260+slot*4)=base+((MusicU32 *)base)[3];
-    MUSIC_POINTER(0x274+slot*4)=base+((MusicU32 *)base)[4];
-    MUSIC_POINTER(0x288+slot*4)=base+((MusicU32 *)base)[5];
-    MUSIC_POINTER(0x29c+slot*4)=base+((MusicU32 *)base)[6];
+    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,g_host_music_filename,
+                   MUSIC_POINTER((0x13c+slot_index*4)),bytes);
+    cursor=(MusicU32 *)MUSIC_POINTER((0x13c+slot_index*4));
+    base=(MusicU8 *)cursor;
+    MUSIC_POINTER(0x164+slot_index*4)=base+*cursor++;
+    MUSIC_POINTER((0x150+slot_index*4))=base+*cursor++;
+    MUSIC_POINTER(0x24c+slot_index*4)=base+*cursor++;
+    MUSIC_POINTER(0x260+slot_index*4)=base+*cursor++;
+    MUSIC_POINTER(0x274+slot_index*4)=base+*cursor++;
+    MUSIC_POINTER(0x288+slot_index*4)=base+cursor[0];
+    MUSIC_POINTER(0x29c+slot_index*4)=base+cursor[1];
     empty_host_callback();
-    if (host_music_bank_register_c040(MUSIC_POINTER(header_offset),(short)slot)<0) {
+    if (host_music_bank_register_c040(MUSIC_POINTER((0x150+slot_index*4)),(short)slot)<0) {
         host_diagnostic(g_host_music_open_error);
         return -1;
     }
-    if (host_music_bank_preload_c090(MUSIC_POINTER(0x164+slot*4),(short)slot)<0) {
+    if (host_music_bank_preload_c090(MUSIC_POINTER(0x164+slot_index*4),(short)slot)<0) {
         host_diagnostic(g_host_music_download_error);
         return -1;
     }
     (void)return_true(1);
-    MUSIC_DWORD(0x178+slot*4)=(MusicU32)host_zero_callback((unsigned short)slot);
-    delta_words=((long)((MusicU32)MUSIC_POINTER(header_offset)-(MusicU32)MUSIC_POINTER(0x164+slot*4)))>>2;
-    MUSIC_POINTER(0x18c+slot*4)=(MusicU8 *)(MUSIC_DWORD(0x178+slot*4)+((MusicU32)delta_words<<2));
-    (void)shrink_relocate(MUSIC_POINTER(slot_offset),
-        (MusicU32)base-(MusicU32)MUSIC_POINTER(header_offset)+aligned+0x1000UL,0,1);
+    MUSIC_DWORD(0x178+slot_index*4)=(MusicU32)host_zero_callback((short)slot);
+    delta_words=((long)((MusicU32)MUSIC_POINTER((0x150+slot_index*4))-(MusicU32)MUSIC_POINTER(0x164+slot_index*4)))>>2;
+    MUSIC_POINTER(0x18c+slot_index*4)=(MusicU8 *)(MUSIC_DWORD(0x178+slot_index*4)+((MusicU32)delta_words<<2));
+    (void)shrink_relocate(MUSIC_POINTER((0x13c+slot_index*4)),
+        (MusicU32)base-(MusicU32)MUSIC_POINTER((0x150+slot_index*4))+aligned+0x1000UL,0,1);
     return 0;
 }

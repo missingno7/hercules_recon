@@ -92,13 +92,13 @@ void title_16300(void)
     title_1d4e0();
     title_0c5c0();
 
-    flag = (g_2cc04 == g_2cc08) << 8;
+    flag = (g_title_draw_buffer == g_draw_buffers) << 8;
     box[0] = 0;
     box[2] = 0x140;
     box[3] = 0x100;
     box[1] = flag;
     title_0c8e0(box, 0x140, 0);
-    title_0c8e0(box, 0, (g_2cc04 != g_2cc08) << 8);
+    title_0c8e0(box, 0, (g_title_draw_buffer != g_draw_buffers) << 8);
 
     g_engine_interface.context_004->unknown_128 = 0x18;
     title_0c370(0x140, 0, 2, 2, 0);
@@ -176,9 +176,7 @@ static int s_intro_variant;   /* 0x2ace8: start-mode 0x11 intro variant */
 static int s_continue_flag;   /* 0x2acec: continue/retry chosen */
 
 
-extern int g_2bb30;
-extern int g_2bb34;
-extern int g_2bb38;
+#include "title_menu_result.h"
 extern char *g_screen_files[];
 extern TitlePadMap g_254e8[4];
 
@@ -311,13 +309,13 @@ void title_164b0(TitleProc *self)
         self->delay_08 = 2;
         return;
     case 0x28:
-        if (g_2bb30 != 0) {
+        if (g_menu_result.demo != 0) {
             self->state_04 = 0xdc;
             self->delay_08 = 2;
             return;
         }
-        if (g_2bb34 != 0) {
-            GS->level_000 = g_2bb38 - 1;
+        if (g_menu_result.use_password != 0) {
+            GS->level_000 = g_menu_result.level - 1;
         } else if (GS->level_000 != 0) {
             GS->level_000--;
             s_continue_flag = 0;
@@ -1043,3 +1041,7 @@ void title_164b0(TitleProc *self)
         return;
     }
 }
+
+/* The renderer at 18d83 reads the DWORD immediately after g_2acf0.
+   The owner is inferred from this position, before the tally block. */
+int g_2acf4 = 0;

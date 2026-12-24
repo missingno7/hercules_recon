@@ -4,7 +4,7 @@ typedef struct TitleCellInit {
     unsigned short w_02;
     unsigned short next_04[4];
 } TitleCellInit;
-extern TitleCellInit g_2d340[256];
+extern TitleCellInit g_render_cells[256];
 
 #define TITLE_GET_TPAGE(tp, abr, x, y) \
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | \

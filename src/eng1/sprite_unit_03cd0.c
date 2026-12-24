@@ -4,9 +4,13 @@
    at +0x88, objects linked at ot[0x4bf - depth]), the level-dependent primitive pool start (0x5600), the 0x5370
    streaming branch, the 0x5820 palette row and the 0x58e0/0x59f0 drawing-area bracket (TITLE's single 0x1dd0).
    Context declarations are the ENG1 analogues of the TITLE unit's (0x3a50 = TITLE 0x2b70, 0x3bd0 = 0x2cc0,
-   0x3540 = 0x4b70, 0x38d0 = 0x4f00). Globals are named by ENG1 RVA. The unit is C with <windows.h> first, as
-   decided for the TITLE unit; the colour group may be a separate TU (its rows match here). */
+   0x3540 = 0x4b70, 0x38d0 = 0x4f00). Globals are named by ENG1 RVA.
+   Measured VC5 compiler steering: lean Windows headers keep the 0x4010
+   register allocation, and <math.h> keeps the 0x4650 cell shift ahead
+   of the low-bit mask. Original include choices are unknown. */
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <math.h>
 #if defined(HERCULES_SCENE_NOTIFICATIONS) && (!defined(_MSC_VER) || _MSC_VER > 1100)
 #include "../shared/scene_notify.h"
 #endif
@@ -429,9 +433,9 @@ typedef struct ActorResourceLinkRow {
     unsigned short unknown_002;
     unsigned short next[4];
 } TitleCell;
-extern TitleCell g_actor_link_rows[256];
-extern signed char g_5e128[];
-extern short g_actor_stage_table_5a848[];
+extern TitleCell g_render_cells[256];
+extern signed char g_264f8[];
+extern short g_sine_table_5a848[];
 
 /* 0x4010 (TITLE 0x3100): emit the object's sprite parts (unrotated, unscaled) as textured quads into the
    ordering table. stream: dx, dy, header byte, then per part size byte, x, y and the next
@@ -449,17 +453,15 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
     unsigned long mode;
     unsigned short clut;
     unsigned long *ot;
-    unsigned short flip;
     TitlePrim *prim;
-    signed char *quad;
     unsigned char u;
     unsigned char v;
     int w;
     int h;
     int x;
-    int y;
+    int left;
+    unsigned long y;
     int xa;
-    int xb;
     unsigned int off;
 
     tex = eng1_311a0(obj);
@@ -469,8 +471,7 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
         d = -d;
     cell = obj->unknown_046;
     x0 = obj->unknown_00c + d;
-    d = *(signed char *)stream++;
-    y0 = obj->unknown_00e + d;
+    y0 = obj->unknown_00e + *(signed char *)stream++;
     flag = *stream;
     hb = flag;
     mode = (flags & 3) << 5;
@@ -479,11 +480,9 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
     stream++;
     ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
     prim = g_frame_global_73484;
-    flip = flags & 0x10;
     do {
-        quad = &g_5e128[cell & 15];
-        v = ((cell >> 4) * 2 + (*quad >> 1)) << 4;
-        u = ((cell >> 8) * 2 + (*quad & 1)) << 4;
+        v = ((cell >> 4) * 2u + (g_264f8[cell & 15] >> 1)) << 4;
+        u = ((cell >> 8) * 2 + (g_264f8[cell & 15] & 1)) << 4;
         if (flag) {
             u += (hb & 15) << 3;
             v += (hb >> 1) & 0x38;
@@ -494,14 +493,16 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
         x = *(signed char *)stream++ * 2;
         y = *(signed char *)stream++ * 2;
         y += y0;
-        if (flip) {
+        /* Measured VC5 steering: the word test lets C2 hoist the flip bit
+           while keeping the original flags register across setup. */
+        if ((unsigned short)(flags & 0x10)) {
             xa = (x0 - x) & 0xffff;
             prim->xy_008 = (y << 16) + xa;
-            xb = (x0 - w - x) & 0xffff;
-            prim->xy_010 = (y << 16) + xb;
+            left = (x0 - w - x) & 0xffff;
+            prim->xy_010 = (y << 16) + left;
             y = (y + h) << 16;
             prim->xy_018 = xa + y;
-            prim->xy_020 = y + xb;
+            prim->xy_020 = y + left;
             if (u == 0) {
                 u = 1;
                 w--;
@@ -510,27 +511,28 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
                 h--;
             prim->w_00c = (unsigned char)(u - 1) + (v << 8);
             prim->w_014 = (unsigned char)(u + w - 1) + (v << 8);
-            prim->w_01c = (unsigned char)(u - 1) + ((v + h) << 8);
-            prim->w_024 = (unsigned char)(u + w - 1) + ((v + h) << 8);
+            prim->w_01c = (unsigned char)(u - 1) + ((v + (unsigned int)h) << 8);
+            prim->w_024 = (unsigned char)(u + w - 1) + ((v + (unsigned int)h) << 8);
         } else {
+            int right;
             xa = (x + x0) & 0xffff;
             prim->xy_008 = (y << 16) + xa;
-            xb = (x + w + x0) & 0xffff;
-            prim->xy_010 = (y << 16) + xb;
+            right = (x + w + x0) & 0xffff;
+            prim->xy_010 = (y << 16) + right;
             y = (y + h) << 16;
             prim->xy_018 = xa + y;
-            prim->xy_020 = xb + y;
+            prim->xy_020 = right + y;
             if (u + w == 0x100)
                 w--;
             if (v + h == 0x100)
                 h--;
-            prim->w_014 = (unsigned char)(u + w) + (v << 8);
             prim->w_00c = u + (v << 8);
-            prim->w_01c = u + ((v + h) << 8);
-            prim->w_024 = (unsigned char)(u + w) + ((v + h) << 8);
+            prim->w_014 = (unsigned char)(u + w) + (v << 8);
+            prim->w_01c = u + ((v + (unsigned int)h) << 8);
+            prim->w_024 = (unsigned char)(u + w) + ((v + (unsigned int)h) << 8);
         }
         off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | mode;
+        prim->w_016 = ((TitleCell *)((char *)g_render_cells + off))->unknown_002 | mode;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*ot;
@@ -541,13 +543,13 @@ void eng1_04010(unsigned char *stream, TitleObject *obj, unsigned char count)
         flag &= 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*quad];
+            cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count != 0);
     g_frame_global_73484 = prim;
 }
 
 /* 0x4330 (TITLE 0x3420): as 0x4010 with the part corners rotated by the object angle (+0x74, 1024 steps; sine table
-   g_actor_stage_table_5a848, cos = entry + 0x100), 16.16 products. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c). */
+   g_sine_table_5a848, cos = entry + 0x100), 16.16 products. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c). */
 void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
 {
     unsigned long tex;
@@ -563,79 +565,93 @@ void eng1_04330(unsigned char *stream, TitleObject *obj, unsigned char count)
     unsigned long *bucket;
     unsigned short flip;
     TitlePrim *prim;
-    unsigned int u;
-    unsigned int v;
-    signed char *q;
+    unsigned int k;
     int g;
-    int a;
+    /* Measured VC5 steering: declare dimensions before the corners,
+       then the size byte. This keeps the original ya + h and product order. */
     int w;
     int h;
-    int A;
-    int Vn;
-    int B;
-    int W;
+    int xa;
+    int ya;
+    int xb;
+    int yb;
+    int size;
+    unsigned int u;
+    unsigned int v;
     int sin2;
     int cos2;
+    unsigned long y;
+    int x;
     unsigned int off;
 
     tex = eng1_311a0(obj);
     flags = obj->unknown_054;
     dx = (signed char)*stream++;
-    if (flags & 0x10)
-        dx = -dx;
-    x0 = obj->unknown_00c + dx;
-    y0 = obj->unknown_00e + (signed char)*stream++;
+    x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
     cell = obj->unknown_046;
+    y0 = obj->unknown_00e + (signed char)*stream++;
+    flag = *stream;
+    hb = flag;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
-    hb = *stream++;
-    flag = hb & 0x80;
-    sin2 = g_actor_stage_table_5a848[(short)obj->unknown_074 & 0x3ff] * 2;
-    cos2 = g_actor_stage_table_5a848[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
+    stream++;
+    flag &= 0x80;
+    sin2 = g_sine_table_5a848[(short)obj->unknown_074 & 0x3ff] * 2;
+    cos2 = g_sine_table_5a848[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
     attr = (flags & 3) << 5;
     bucket = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
     prim = g_frame_global_73484;
     flip = (unsigned short)(flags & 0x10);
     do {
-        q = &g_5e128[cell & 0xf];
-        g = *q;
-        u = ((cell >> 4) * 2 + (g >> 1)) << 4;
-        v = ((cell >> 8) * 2 + (g & 1)) << 4;
+        g = g_264f8[cell & 15];
+        k = cell >> 4;
+        v = (k * 2 + (g >> 1)) << 4;
+        u = ((cell >> 8) * 2 + ((unsigned char)g & 1)) << 4;
         if (flag) {
-            v += (hb & 0xf) * 8;
-            u += (hb >> 1) & 0x38;
+            u += (hb & 15) * 8;
+            v += (hb >> 1) & 0x38;
         }
-        a = (signed char)*stream++;
-        w = (a & 0xf) << 3;
-        h = (a >> 1) & ~7;
-        prim->w_00c = (unsigned char)v + (u << 8);
-        prim->w_014 = (unsigned char)(v + w - 1) + (u << 8);
-        prim->w_01c = (unsigned char)v + ((u + h + 0xff) << 8);
-        prim->w_024 = (unsigned char)(v + w - 1) + ((u + h + 0xff) << 8);
+        size = *(signed char *)stream;
+        w = (size & 15) << 3;
+        h = (size >> 1) & ~7;
+        stream++;
+        prim->w_00c = (unsigned char)u + (v << 8);
+        prim->w_014 = (unsigned char)(u + w - 1) + (v << 8);
+        prim->w_01c = (unsigned char)u + ((v + h - 1) << 8);
+        prim->w_024 = (unsigned char)(u + w - 1) + ((v + h - 1) << 8);
         if (flip) {
-            A = -(signed char)*stream++ * 2;
-            Vn = A - w;
+            xa = -(signed char)*stream++ * 2;
+            xb = xa - w;
         } else {
-            A = (signed char)*stream++ * 2;
-            Vn = A + w;
+            xa = (signed char)*stream++ * 2;
+            xb = xa + w;
         }
-        B = (signed char)*stream++ * 2;
-        W = B + h;
-        prim->xy_008 = (unsigned short)(x0 + ((cos2 * A - sin2 * B) >> 16)) + ((y0 + ((sin2 * A + cos2 * B) >> 16)) << 16);
-        prim->xy_010 = (unsigned short)(x0 + ((cos2 * Vn - sin2 * B) >> 16)) + ((y0 + ((sin2 * Vn + cos2 * B) >> 16)) << 16);
-        prim->xy_018 = (unsigned short)(x0 + ((cos2 * A - sin2 * W) >> 16)) + ((y0 + ((sin2 * A + cos2 * W) >> 16)) << 16);
-        prim->xy_020 = (unsigned short)(x0 + ((cos2 * Vn - sin2 * W) >> 16)) + ((y0 + ((sin2 * Vn + cos2 * W) >> 16)) << 16);
-        off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | attr;
+        ya = (signed char)*stream++ * 2;
+        yb = ya + h;
+        y = ((sin2 * xa + cos2 * ya) >> 16) + y0;
+        x = ((cos2 * xa - sin2 * ya) >> 16) + x0;
+        prim->xy_008 = (y << 16) + (x & 0xffff);
+        y = ((sin2 * xb + cos2 * ya) >> 16) + y0;
+        x = ((cos2 * xb - sin2 * ya) >> 16) + x0;
+        prim->xy_010 = (y << 16) + (x & 0xffff);
+        y = ((sin2 * xa + cos2 * yb) >> 16) + y0;
+        x = ((cos2 * xa - sin2 * yb) >> 16) + x0;
+        prim->xy_018 = (y << 16) + (x & 0xffff);
+        y = ((sin2 * xb + cos2 * yb) >> 16) + y0;
+        x = ((cos2 * xb - sin2 * yb) >> 16) + x0;
+        prim->xy_020 = (y << 16) + (x & 0xffff);
+        off = k * sizeof(TitleCell);
+        prim->w_016 = ((TitleCell *)((char *)g_render_cells + off))->unknown_002 | attr;
         prim->tex_004 = tex;
         prim->next_000 = (TitlePrim *)*bucket;
         *bucket = (unsigned long)prim;
         prim->w_00e = clut;
-        hb = *stream;
+        flag = *stream;
+        hb = flag;
         prim++;
         flag = hb & 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*q];
+            cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count);
     g_frame_global_73484 = prim;
 }
@@ -656,52 +672,58 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
     unsigned long *ot;
     unsigned short flip;
     TitlePrim *prim;
-    signed char *quad;
-    unsigned int k;
-    int g;
-    int u;
-    int v;
+    int size;
     int w;
     int h;
+    unsigned int u;
+    unsigned int v;
     int xa;
     int xb;
     int y;
-    unsigned short x1;
-    unsigned short x2;
-    int y1;
     int y2;
-    int y3;
+    /* Measured VC5 steering: mask X and shift unsigned Y in corner order.
+       This keeps U in EDX across the header test and preserves both lower stores. */
+    int x1;
+    unsigned long y1;
+    int x2;
+    unsigned long y3;
     unsigned int off;
 
     tex = eng1_311a0(obj);
     flags = obj->unknown_054;
     d = sx * *(signed char *)stream++ >> 8;
-    if (flags & 0x10)
-        d = -d;
-    cell = obj->unknown_046;
-    x0 = obj->unknown_00c + d;
+    x0 = obj->unknown_00c + ((flags & 0x10) ? -d : d);
     y0 = obj->unknown_00e + (sy * *(signed char *)stream++ >> 8);
-    flag = *stream;
-    hb = flag;
+    cell = obj->unknown_046;
+    hb = *stream;
     prim = g_frame_global_73484;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
-    flag &= 0x80;
     stream++;
+    flag = hb & 0x80;
     mode = (flags & 3) << 5;
     ot = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
     flip = flags & 0x10;
     do {
-        quad = &g_5e128[cell & 15];
-        g = *quad;
-        k = cell >> 4;
+        /* VC5 steering: widen the cell once here so its high-byte shift
+           precedes the quadrant mask. */
+        unsigned int c;
+        unsigned int k;
+        int g;
+
+        /* Sign-extend the quadrant for V. The byte cast on the U bit
+           constrains VC5 to a byte-addressable register. */
+        c = cell;
+        g = g_264f8[c & 15];
+        k = c >> 4;
         v = (k * 2 + (g >> 1)) << 4;
-        u = ((cell >> 8) * 2 + (g & 1)) << 4;
+        u = ((c >> 8) * 2 + ((unsigned char)g & 1)) << 4;
         if (flag) {
             u += (hb & 15) * 8;
             v += (hb >> 1) & 0x38;
         }
-        w = (*(signed char *)stream & 15) << 3;
-        h = (*(signed char *)stream >> 1) & ~7;
+        size = *(signed char *)stream;
+        w = (size & 15) << 3;
+        h = (size >> 1) & ~7;
         stream++;
         prim->w_00c = (unsigned char)u + (v << 8);
         prim->w_014 = (unsigned char)(u + w - 1) + (v << 8);
@@ -719,16 +741,18 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
         xb *= sx;
         y2 = (y + h) * sy;
         y *= sy;
-        x1 = (xa >> 8) + x0;
+        x1 = ((xa >> 8) + x0) & 0xffff;
         y1 = (y >> 8) + y0;
-        prim->xy_008 = (y1 << 16) + x1;
-        x2 = (xb >> 8) + x0;
-        prim->xy_010 = (y1 << 16) + x2;
+        y1 <<= 16;
+        prim->xy_008 = y1 + x1;
+        x2 = ((xb >> 8) + x0) & 0xffff;
+        prim->xy_010 = y1 + x2;
         y3 = (y2 >> 8) + y0;
-        prim->xy_018 = (y3 << 16) + x1;
-        prim->xy_020 = (y3 << 16) + x2;
+        y3 <<= 16;
+        prim->xy_018 = y3 + x1;
+        prim->xy_020 = y3 + x2;
         off = k * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | mode;
+        prim->w_016 = ((TitleCell *)((char *)g_render_cells + off))->unknown_002 | mode;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*ot;
@@ -739,14 +763,35 @@ void eng1_04650(unsigned char *stream, TitleObject *obj, unsigned char count, in
         flag &= 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*quad];
+            cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[c & 15]];
     } while (--count != 0);
     g_frame_global_73484 = prim;
 }
 
-/* 0x48b0 (TITLE 0x39b0): as 0x4330 with the corners first scaled by sx/sy (8.8); the -sin products are negated once and
-   reused. Origin: 2026-10-10 draft (src/title/behavioral/emitters.c) plus the quadrant pointer q (the
-   original spills &g_5e128[cell & 15] and rereads it for the next link). */
+/* Measured VC5 compiler steering. These inline operations keep sx and sy
+   as memory operands for the origin. Original helper boundaries are unknown. */
+static __inline int sprite_scale(int delta, int scale)
+{
+    return (delta * scale) >> 8;
+}
+
+static __inline int sprite_sin2(int angle)
+{
+    return g_sine_table_5a848[angle & 0x3ff] * 2;
+}
+
+static __inline unsigned short sprite_uv(unsigned int u, unsigned int v)
+{
+    return (unsigned char)u + (v << 8);
+}
+
+static __inline unsigned long sprite_xy(int x, int y)
+{
+    return (unsigned short)x + ((unsigned long)y << 16);
+}
+
+/* 0x48b0 scales both corners in 8.8 before rotation. Keep the two
+   negated sine products for reuse. The quadrant is read again after linking. */
 void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, int sx, int sy)
 {
     unsigned long tex;
@@ -762,19 +807,19 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
     unsigned long *bucket;
     unsigned short flip;
     TitlePrim *prim;
-    unsigned int u;
-    unsigned int v;
-    signed char *q;
+    unsigned int k;
     int g;
-    int a;
     int w;
     int h;
-    int A;
-    int Vn;
-    int B;
-    int W;
-    int sin2;
+    int xa;
+    int ya;
+    int xb;
+    int yb;
+    int size;
+    unsigned int u;
+    unsigned int v;
     int cos2;
+    int sin2;
     int sa;
     int ca;
     int sb;
@@ -788,78 +833,74 @@ void eng1_048b0(unsigned char *stream, TitleObject *obj, unsigned char count, in
     tex = eng1_311a0(obj);
     flags = obj->unknown_054;
     dx = (sx * (signed char)*stream++) >> 8;
-    if (flags & 0x10)
-        dx = -dx;
-    x0 = obj->unknown_00c + dx;
-    y0 = ((sy * (signed char)*stream) >> 8) + obj->unknown_00e;
-    hb = stream[1];
-    cos2 = g_actor_stage_table_5a848[((short)obj->unknown_074 + 0x100) & 0x3ff] * 2;
+    x0 = obj->unknown_00c + ((flags & 0x10) ? -dx : dx);
+    cell = obj->unknown_046;
+    y0 = ((sy * (signed char)*stream++) >> 8) + obj->unknown_00e;
+    hb = *stream;
     clut = ((obj->unknown_01e + 0xe0) << 6) | 0x30;
+    stream++;
+    flag = hb & 0x80;
+    sin2 = sprite_sin2((short)obj->unknown_074);
+    cos2 = sprite_sin2((short)obj->unknown_074 + 0x100);
     attr = (flags & 3) << 5;
     bucket = &g_dispatch_frame_current_71ec4->ot[ENG1_OT_SIZE - 0x41 - obj->unknown_010];
-    stream += 2;
-    sin2 = g_actor_stage_table_5a848[(short)obj->unknown_074 & 0x3ff] * 2;
-    flag = hb & 0x80;
-    flip = (unsigned short)(flags & 0x10);
     prim = g_frame_global_73484;
-    cell = obj->unknown_046;
+    flip = (unsigned short)(flags & 0x10);
     do {
-        q = &g_5e128[cell & 0xf];
-        g = *q;
-        v = ((cell >> 8) * 2 + (g & 1)) << 4;
-        u = ((cell >> 4) * 2 + (g >> 1)) << 4;
+        g = g_264f8[cell & 15];
+        k = cell >> 4;
+        v = (k * 2 + (g >> 1)) << 4;
+        u = ((cell >> 8) * 2 + (g & 1)) << 4;
         if (flag) {
-            v += (hb & 0xf) * 8;
-            u += (hb >> 1) & 0x38;
+            u += (hb & 15) * 8;
+            v += (hb >> 1) & 0x38;
         }
-        a = (signed char)*stream++;
-        w = (a & 0xf) << 3;
-        h = (a >> 1) & ~7;
-        prim->w_00c = (unsigned char)v + (u << 8);
-        prim->w_014 = (unsigned char)(v + w - 1) + (u << 8);
-        prim->w_01c = (unsigned char)v + ((u + h + 0xff) << 8);
-        prim->w_024 = (unsigned char)(v + w - 1) + ((u + h + 0xff) << 8);
+        size = *(signed char *)stream;
+        w = (size & 15) << 3;
+        h = (size >> 1) & ~7;
+        stream++;
+        prim->w_00c = sprite_uv(u, v);
+        prim->w_014 = sprite_uv(u + w - 1, v);
+        prim->w_01c = sprite_uv(u, v + h - 1);
+        prim->w_024 = sprite_uv(u + w - 1, v + h - 1);
         if (flip) {
-            A = -(signed char)*stream++ * 2;
-            Vn = A - w;
+            xa = -(signed char)*stream++ * 2;
+            xb = xa - w;
         } else {
-            A = (signed char)*stream++ * 2;
-            Vn = A + w;
+            xa = (signed char)*stream++ * 2;
+            xb = xa + w;
         }
-        A *= sx;
-        Vn *= sx;
-        A >>= 8;
-        sa = sin2 * A;
-        ca = cos2 * A;
-        B = (signed char)*stream++ * 2;
-        W = h + B;
-        B *= sy;
-        W *= sy;
-        B >>= 8;
-        sb = -(sin2 * B);
-        cb = cos2 * B;
-        Vn >>= 8;
-        sv = sin2 * Vn;
-        cv = cos2 * Vn;
-        W >>= 8;
-        sw = -(sin2 * W);
-        cw = cos2 * W;
-        prim->xy_008 = (unsigned short)(((sb + ca) >> 16) + x0) + ((((cb + sa) >> 16) + y0) << 16);
-        prim->xy_010 = (unsigned short)(((cv + sb) >> 16) + x0) + ((((sv + cb) >> 16) + y0) << 16);
-        prim->xy_018 = (unsigned short)(((sw + ca) >> 16) + x0) + ((((sa + cw) >> 16) + y0) << 16);
-        prim->xy_020 = (unsigned short)(((sw + cv) >> 16) + x0) + ((((sv + cw) >> 16) + y0) << 16);
-        off = (cell >> 4) * sizeof(TitleCell);
-        prim->w_016 = ((TitleCell *)((char *)g_actor_link_rows + off))->unknown_002 | attr;
+        ya = (signed char)*stream++ * 2;
+        yb = h + ya;
+        /* Scaling ya between the two xa products keeps xa in EBP in VC5. */
+        xa = sprite_scale(xa, sx);
+        sa = sin2 * xa;
+        ya = sprite_scale(ya, sy);
+        ca = cos2 * xa;
+        sb = -(sin2 * ya);
+        cb = cos2 * ya;
+        xb = sprite_scale(xb, sx);
+        sv = sin2 * xb;
+        cv = cos2 * xb;
+        yb = sprite_scale(yb, sy);
+        sw = -(sin2 * yb);
+        cw = cos2 * yb;
+        prim->xy_008 = sprite_xy(((sb + ca) >> 16) + x0, ((cb + sa) >> 16) + y0);
+        prim->xy_010 = sprite_xy(((cv + sb) >> 16) + x0, ((sv + cb) >> 16) + y0);
+        prim->xy_018 = sprite_xy(((sw + ca) >> 16) + x0, ((sa + cw) >> 16) + y0);
+        prim->xy_020 = sprite_xy(((sw + cv) >> 16) + x0, ((sv + cw) >> 16) + y0);
+        off = k * sizeof(TitleCell);
+        prim->w_016 = ((TitleCell *)((char *)g_render_cells + off))->unknown_002 | attr;
         prim->tex_004 = tex;
         prim->w_00e = clut;
         prim->next_000 = (TitlePrim *)*bucket;
         *bucket = (unsigned long)prim;
-        hb = *stream;
         prim++;
+        hb = *stream;
         flag = hb & 0x80;
         stream++;
         if (!flag)
-            cell = ((TitleCell *)((char *)g_actor_link_rows + off))->next[*q];
+            cell = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[cell & 15]];
     } while (--count);
     g_frame_global_73484 = prim;
 }
@@ -940,7 +981,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                 next:
                     pos = i;
                     k = g_frame_upload_coordinates_734a0[i];
-                    mask = g_actor_link_rows[k].live_mask;
+                    mask = g_render_cells[k].live_mask;
                     if (mask != 15) {
                         if (quad == 0)
                             goto hit0;
@@ -976,27 +1017,27 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
                         }
                     }
                 }
-                g_actor_link_rows[k].live_mask |= bits;
+                g_render_cells[k].live_mask |= bits;
                 goto found;
             hit3:
                 bits = 3;
                 slot = 0;
-                g_actor_link_rows[k].live_mask |= bits;
+                g_render_cells[k].live_mask |= bits;
                 goto found;
             hit12:
                 bits = 12;
                 slot = 2;
-                g_actor_link_rows[k].live_mask |= bits;
+                g_render_cells[k].live_mask |= bits;
                 goto found;
             hit5:
                 bits = 5;
                 slot = 0;
-                g_actor_link_rows[k].live_mask |= bits;
+                g_render_cells[k].live_mask |= bits;
                 goto found;
             hit9:
                 bits = 9;
                 slot = 1;
-                g_actor_link_rows[k].live_mask |= bits;
+                g_render_cells[k].live_mask |= bits;
                 goto found;
             miss:
                 slot = 0;
@@ -1004,7 +1045,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
             bits = g_5e120[quad];
             if (m & 0x40) {
                 for (i = 0x6f; i > 0x54; i--) {
-                    if (g_actor_link_rows[g_actor_group_sequence_5e138[i]].live_mask == 0) {
+                    if (g_render_cells[g_actor_group_sequence_5e138[i]].live_mask == 0) {
                         cur = i;
                         goto got;
                     }
@@ -1013,7 +1054,7 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
             for (t = 0; t < 0x54; t++) {
                 if (++cur > 0x53)
                     cur = 0;
-                if (g_actor_link_rows[g_actor_group_sequence_5e138[cur]].live_mask == 0)
+                if (g_render_cells[g_actor_group_sequence_5e138[cur]].live_mask == 0)
                     goto got;
             }
             g_6ee78 = cur;
@@ -1021,8 +1062,8 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
             k = first;
             while ((unsigned short)k != 0xffff) {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_render_cells + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[k & 15]];
             }
             return 0xffff;
         got:
@@ -1036,13 +1077,13 @@ unsigned short title_03da0(unsigned char *q, int n, int m)
             k = g_actor_group_sequence_5e138[cur];
             g_frame_upload_coordinates_734a0[cnt] = g_actor_group_sequence_5e138[cur];
             pos = cnt++;
-            g_actor_link_rows[k].live_mask = bits;
+            g_render_cells[k].live_mask = bits;
         found:
             if (link)
                 *link = (k << 4) + bits;
             else
                 first = (k << 4) + bits;
-            link = &g_actor_link_rows[k].next[slot];
+            link = &g_render_cells[k].next[slot];
             *link = 0xffff;
             c = (char)*q;
             w = (c & 3) * 2 + 2;
@@ -1127,9 +1168,9 @@ void title_041d0(void)
 
 /* 0x51d0 (TITLE 0x42d0): release a context's two cell chains in the 0x2d340 cell table (12-byte cells:
    bit mask, word, four next links). A link k names cell k >> 4 and one quadrant bit k & 15;
-   g_5e128 maps the bit to its link slot. The cell is addressed through a byte offset: only
+   g_264f8 maps the bit to its link slot. The cell is addressed through a byte offset: only
    that spelling gives the explicit row*12 base register + table displacement the original
-   uses here (and at the 0x33a7/0x36c9/0x392f/0x3c92/0x18145 loads); indexing g_actor_link_rows[k >> 4] directly
+   uses here (and at the 0x33a7/0x36c9/0x392f/0x3c92/0x18145 loads); indexing g_render_cells[k >> 4] directly
    makes VC5 refactor the address as ((row*6 + j)*2) or fold the table into an lea. */
 
 /* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u02b70.c. */
@@ -1158,8 +1199,8 @@ void release_actor_resource_state(TitleObject *p)
         if (last) {
             do {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_render_cells + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[k & 15]];
             } while (k != 0xffff);
         }
         p->unknown_046 = 0xffff;
@@ -1178,8 +1219,8 @@ void release_actor_resource_state(TitleObject *p)
         if (last) {
             do {
                 off = (k >> 4) * sizeof(TitleCell);
-                ((TitleCell *)((char *)g_actor_link_rows + off))->live_mask &= 15 - (k & 15);
-                k = ((TitleCell *)((char *)g_actor_link_rows + off))->next[g_5e128[k & 15]];
+                ((TitleCell *)((char *)g_render_cells + off))->live_mask &= 15 - (k & 15);
+                k = ((TitleCell *)((char *)g_render_cells + off))->next[g_264f8[k & 15]];
             } while (k != 0xffff);
         }
         p->unknown_048 = 0xffff;
@@ -1546,7 +1587,11 @@ extern signed char g_dispatch_key_7286c;
 typedef struct Eng1Rgb {
     unsigned char r, g, b, cd;
 } Eng1Rgb;
+/* 0x5a60 reads red with a masked dword load. Keep this existing packed
+   view for its first byte. Green and blue have separate byte symbols. */
 extern Eng1Rgb g_packed_byte_70cf0;
+extern unsigned char g_packed_byte_70cf1;
+extern unsigned char g_packed_byte_70cf2;
 extern unsigned long g_frame_global_70cf4;
 extern unsigned long g_frame_global_70cf8;
 extern unsigned char g_frame_global_70cfc;
@@ -1574,29 +1619,31 @@ void eng1_color_grid_update_5a60(int r0, int g0, int b0, int rr, int rg, int rb)
     unsigned long c;
     int i;
 
-    rr = (rr << 1) * g_frame_word_6ee84;
-    rg = (rg << 1) * g_frame_word_6ee84;
-    rb = (rb << 1) * g_frame_word_6ee84;
-    g_frame_global_70cf8 = (rr >> 8) + ((rg >> 8) << 8) + ((rb >> 8) << 16);
+    rr = ((unsigned int)rr << 1) * g_frame_word_6ee84;
+    rg = ((unsigned int)rg << 1) * g_frame_word_6ee84;
+    rb = ((unsigned int)rb << 1) * g_frame_word_6ee84;
+    /* The original masks the two higher rates before packing. Work in
+       unsigned bits for the shifts, including when a rate is negative. */
+    g_frame_global_70cf8 = (rr >> 8) + (rg & ~0xffu) + ((rb & ~0xffu) << 8);
     r = ((rr * g_packed_byte_70cf0.r) >> 15) + r0;
     if (r > 0xff)
         r = 0xff;
-    g = ((rg * g_packed_byte_70cf0.g) >> 15) + g0;
+    g = ((rg * g_packed_byte_70cf1) >> 15) + g0;
     if (g > 0xff)
         g = 0xff;
-    b = ((rb * g_packed_byte_70cf0.b) >> 15) + b0;
+    b = ((rb * g_packed_byte_70cf2) >> 15) + b0;
     if (b > 0xff)
         b = 0xff;
     g_frame_global_70cfc = (r + g + b) / 3;
-    g <<= 8;
-    b <<= 16;
+    g = (unsigned int)g << 8;
+    b = (unsigned int)b << 16;
     c = r + g + b;
     if (c == g_frame_global_70cf4)
         return;
     g_frame_global_70cf4 = c;
-    ar = 0;
-    ag = 0;
     ab = 0;
+    ag = 0;
+    ar = 0;
     for (i = 0; i < 64; i++) {
         tr = (ar >> 13) + r0;
         if (tr > 0xff)
@@ -1604,11 +1651,11 @@ void eng1_color_grid_update_5a60(int r0, int g0, int b0, int rr, int rg, int rb)
         tg = (ag >> 13) + g0;
         if (tg > 0xff)
             tg = 0xff;
+        tg = (unsigned int)tg << 8;
         tb = (ab >> 13) + b0;
         if (tb > 0xff)
             tb = 0xff;
-        tg <<= 8;
-        tb <<= 16;
+        tb = (unsigned int)tb << 16;
         g_mesh_colors_6f4e8[0][i] = r + g + b;
         g_mesh_colors_6f4e8[1][i] = tr + g + b;
         g_mesh_colors_6f4e8[2][i] = r + tg + b;

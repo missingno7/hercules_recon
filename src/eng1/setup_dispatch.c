@@ -1,3 +1,6 @@
+/* Measured VC5 compiler steering: one period CRT header preserves every equal
+ * peer and selects native operand order in 20030; original includes unknown. */
+#include <string.h>
 /* Native1fdf0 reads a signed level byte and tail-dispatches four cases.
  * Jump table1fe1c..1fe40 is native instruction-section data, not a second
  * function or an initialized source data owner. */

@@ -2626,7 +2626,7 @@ extern unsigned char *g_2df44;
 extern long *g_eng3_42550;
 extern long *g_eng3_431c8;
 extern unsigned char *g_eng3_map_40790;
-extern unsigned short g_2bf32, g_2bf44, g_2bf62;
+extern unsigned short g_low_normal_start, g_title_alternate_low_start, g_middle_low_base;
 extern unsigned short g_normal_limit_primary, g_alternate_limit_primary, g_eng3_middle_limit_primary;
 extern unsigned short g_eng3_40bc6;
 extern int g_eng3_41048;
@@ -2639,7 +2639,7 @@ extern short g_eng3_3fba4, g_eng3_3fba8;
 extern long g_eng3_3fb94, g_eng3_3fb98;
 extern long g_eng3_camera_x_405e0;
 extern unsigned long g_eng3_431d0;
-extern unsigned char g_2df50;
+extern unsigned char g_title_palette_dirty;
 extern long g_eng3_colour_40630;
 extern signed char g_eng3_spread_4063b;
 extern signed char g_eng3_spread_4063c;
@@ -2976,7 +2976,7 @@ void eng3_1a560(void)
     dispatch_engine_2c980(g_eng3_frame_4144c[1].prim_70, 1, dtd, title_0c860(1, 0, 0x300, 0x100), 0);
     dispatch_engine_2c980(g_eng3_frame_4144c[0].prim_7c, 1, dtd, title_0c860(1, 0, 0x380, 0x100), 0);
     dispatch_engine_2c980(g_eng3_frame_4144c[1].prim_7c, 1, dtd, title_0c860(1, 0, 0x380, 0x100), 0);
-    g_2df50 = 1;
+    g_title_palette_dirty = 1;
     eng1_color_fade_step_5d50();
     title_0c6f0();
     title_04870();
@@ -3559,7 +3559,7 @@ void eng3_1b9f0(void)
     g_eng3_411c0[0] = 0;
     g_eng3_41200[0] = 0;
     g_eng3_40e40[0] = 0;
-    for (i = g_2bf44; i < g_alternate_limit_primary; i++) {
+    for (i = g_title_alternate_low_start; i < g_alternate_limit_primary; i++) {
         h = &g_alternate_actor_pool[i];
         kind = h->kind;
         if (kind) {
@@ -3569,7 +3569,7 @@ void eng3_1b9f0(void)
                 g_eng3_host_40bb4[kind & 0xfff].update(h);
         }
     }
-    for (i = g_2bf62; i < g_eng3_middle_limit_primary; i++) {
+    for (i = g_middle_low_base; i < g_eng3_middle_limit_primary; i++) {
         m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
         kind = m->kind;
         if (kind) {
@@ -3588,7 +3588,7 @@ void eng3_1b9f0(void)
                 g_eng3_40e40[++g_eng3_40e40[0]] = (long)m;
         }
     }
-    for (i = g_2bf32; i < g_normal_limit_primary; i++) {
+    for (i = g_low_normal_start; i < g_normal_limit_primary; i++) {
         Actor *base = g_eng3_actor_42540;
         a = base + i;
         if (a->kind) {
@@ -3636,7 +3636,7 @@ void eng3_1bd40(void)
     g_eng3_3fba4 = 0;
     if (g_eng3_40b92)
         g_eng3_40b92--;
-    for (i = g_2bf44; i < g_alternate_limit_primary; i++) {
+    for (i = g_title_alternate_low_start; i < g_alternate_limit_primary; i++) {
         h = &g_alternate_actor_pool[i];
         kind = h->kind;
         if (kind) {
@@ -3646,13 +3646,13 @@ void eng3_1bd40(void)
                 g_eng3_host_40bb4[kind & 0xfff].update(h);
         }
     }
-    for (i = g_2bf62; i < g_eng3_middle_limit_primary; i++) {
+    for (i = g_middle_low_base; i < g_eng3_middle_limit_primary; i++) {
         m = &((Eng3Middle *)g_eng3_middle_actor_pool)[i];
         kind = m->kind;
         if (kind && (m->flags & 2))
             g_eng3_middle_actions_40b98[kind & 0xfff].update(m);
     }
-    for (i = g_2bf32; i < g_normal_limit_primary; i++) {
+    for (i = g_low_normal_start; i < g_normal_limit_primary; i++) {
         a = &g_eng3_actor_42540[i];
         kind = a->kind;
         if (kind && (a->flags & 2))
@@ -3694,7 +3694,7 @@ typedef struct ForestRecord {
     long x, y, z;
     unsigned short flags, state, kind, unused;
 } ForestRecord;
-extern SpatialType *g_2bf50;
+extern SpatialType *g_actor_spatial_types;
 extern long g_eng3_40610;
 extern long g_eng3_40648;
 extern int g_2cbe0[3];
@@ -3716,7 +3716,7 @@ extern void eng3_1db50(unsigned int);
 /* Duplicate retained for proof; canonical provider: src/eng3/placements_1c010.c. */
 void eng3_1c010(void)
 {
-    SpatialType *types = g_2bf50;
+    SpatialType *types = g_actor_spatial_types;
     int group, i;
     int count2, count4;
     unsigned char *block;

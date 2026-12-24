@@ -161,52 +161,52 @@ typedef struct TitleObjCfg {
 } TitleObjCfg;
 
 extern TitleObjCfg g_26980[];
-extern unsigned char g_2c000;
-extern unsigned short g_2bf4c;
-extern unsigned long g_2bf68;
-extern void (**g_2bf3c)(void *p);
-extern unsigned long g_2bf78;
-extern unsigned long g_2bf50;
-extern unsigned long g_2bf74;
+extern unsigned char g_obj_buffer_2c000[0x80];
+extern unsigned short g_object_pool_value_14;
+extern unsigned long g_object_config_value_30;
+extern void (**g_config_fn_34)(void *p);
+extern unsigned long g_sprite_pool_value_38;
+extern unsigned long g_actor_spatial_types;
+extern unsigned long g_actor_config_44;
 
 
 void title_095d0(void)
 {
     int k;
 
-    g_2c000 = 0;
+    g_obj_buffer_2c000[0] = 0;
     for (k = 0; g_26980[k].id_00 != 999; k++) {
         if (g_26980[k].id_00 == (signed char)((TitleMenuState *)g_engine_interface.context_004)->level_000)
             break;
     }
-    g_2bf62 = g_26980[k].lowec_0a;
-    g_2bf60 = g_26980[k].high134_0e;
-    g_2bf4c = g_26980[k].w14;
-    g_2bf6e = g_26980[k].high94_12;
-    g_2bf58 = g_26980[k].highec_10;
-    g_2bf38 = g_26980[k].count_16;
-    g_2bf6c = g_26980[k].size134_02;
-    g_2bf40 = g_26980[k].cfg134_18;
-    g_2bf72 = g_26980[k].size94_06;
-    g_2bff2 = g_26980[k].sizeec_04;
-    g_2bf44 = g_26980[k].low94_0c;
-    g_2bf32 = g_26980[k].low134_08;
-    g_2bf34 = g_26980[k].dispec_24;
-    g_2bf70 = g_2bf62;
-    g_2bf64 = g_2bf58;
-    g_2bf28 = g_2bf60;
-    g_2bf30 = g_2bf6e;
-    g_2bf68 = g_26980[k].d30;
-    g_2bf48 = g_26980[k].cfgec_20;
-    g_2bf78 = g_26980[k].d38;
-    g_2bf5c = g_26980[k].cfg94_28;
-    g_2bf50 = g_26980[k].d40;
-    g_2bf2c = g_26980[k].disp134_1c;
-    g_2bf80 = g_2bf32;
-    g_2bff0 = g_2bf44;
-    g_2bf3c = g_26980[k].fn_34;
-    g_2bf54 = g_26980[k].disp94_2c;
-    g_2bf74 = g_26980[k].d44;
+    g_middle_low_base = g_26980[k].lowec_0a;
+    g_object_normal_split = g_26980[k].high134_0e;
+    g_object_pool_value_14 = g_26980[k].w14;
+    g_title_object_alternate_high_start = g_26980[k].high94_12;
+    g_pool_middle_high_base = g_26980[k].highec_10;
+    g_obj_action_group_count = g_26980[k].count_16;
+    g_object_normal_capacity = g_26980[k].size134_02;
+    g_actor_pool_normal_kinds = g_26980[k].cfg134_18;
+    g_pool_config_alternate_capacity = g_26980[k].size94_06;
+    g_actor_middle_capacity = g_26980[k].sizeec_04;
+    g_title_alternate_low_start = g_26980[k].low94_0c;
+    g_low_normal_start = g_26980[k].low134_08;
+    g_middle_dispatch = g_26980[k].dispec_24;
+    g_title_actor_middle_low_cursor = g_middle_low_base;
+    g_actor_high_middle_cursor = g_pool_middle_high_base;
+    g_sprite_next_high_normal = g_object_normal_split;
+    g_pool_high_alt_cursor = g_title_object_alternate_high_start;
+    g_object_config_value_30 = g_26980[k].d30;
+    g_actor_pool_middle_types = g_26980[k].cfgec_20;
+    g_sprite_pool_value_38 = g_26980[k].d38;
+    g_object_alternate_kinds = g_26980[k].cfg94_28;
+    g_actor_spatial_types = g_26980[k].d40;
+    g_title_object_normal_callbacks = g_26980[k].disp134_1c;
+    g_actor_normal_low_cursor = g_low_normal_start;
+    g_pool_alternate_low_cursor = g_title_alternate_low_start;
+    g_config_fn_34 = g_26980[k].fn_34;
+    g_pool_alternate_dispatch = g_26980[k].disp94_2c;
+    g_actor_config_44 = g_26980[k].d44;
 }
 
 }

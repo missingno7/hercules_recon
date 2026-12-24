@@ -1,6 +1,10 @@
+#include <math.h>
 #include <windows.h>
+/* Measured compiler steering (owner ruling 2026-12-24): math.h and the view
+ * declaration beside the camera globals keep 071a0's operand order while
+ * preserving every equal peer, including 06ca0. This does not identify the
+ * original translation-unit includes or declaration order. */
 #include "view_state_405a0.h"
-extern Eng3View g_eng3_view_405a0;
 #include "../shared/vc5_compat.h"
 #include "../shared/resource_record.h"   /* TU context: VC5 operand order in 06ca0 */
 /* ENG3.DLL 0x23a0..0x6150: level actor handler family (lane y15 candidate).
@@ -198,6 +202,7 @@ extern long g_eng3_center_y_40620;
 /* Measured compiler steering: this declaration order keeps the two
  * scroll shifts in 071a0 in native order. */
 
+extern Eng3View g_eng3_view_405a0;
 typedef struct Eng3Primitive {
     struct Eng3Primitive *next;
     unsigned char r, g, b, code;

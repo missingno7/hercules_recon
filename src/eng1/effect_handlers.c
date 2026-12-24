@@ -1,3 +1,6 @@
+/* Measured compiler steering: one period CRT header preserves the native
+ * interpolation operand order; this is not evidence of original includes. */
+#include <stdio.h>
 #include "placement_record.h"
 /* ENG1 effect handlers reached through the data tables at 0x58108..0x58750.
  * Uses the provisional shared Effect layout of src/shared/effect_state.c,
@@ -434,13 +437,23 @@ void eng1_native_code_target_001c720(NStype *p)
   x=p->Xpos;
   switch(p->NAStatus){
   case 0:
-   t=p->Aux3Index;lo=g_57ab8[i];hi=g_57ae8[i];
-   if(t<lo)radius=0;else if(t>hi)radius=g_578b8[index][i];else radius=g_578b8[index][i]*(t-lo)/(hi-lo);
+   t=p->Aux3Index;lo=g_57ab8[i];
+   if(t<lo)radius=0;
+   else{
+    hi=g_57ae8[i];
+    if(t>hi)radius=g_578b8[index][i];
+    else radius=g_578b8[index][i]*(t-lo)/(hi-lo);
+   }
    if(i==1&&t<24){if(index==1)radius+=(24-t)*110/24;if(index==3)radius+=(24-t)*40/24;if(index==5)radius+=(24-t)*114/24;}
    x+=g_5a848[(p->Zmove+i*102)&1023]*i*6;break;
   case 1:
-   t=p->Aux3Index;lo=g_57ab8[i];hi=g_57ae8[i];
-   if(t<lo)radius=0;else if(t>hi)radius=g_578b8[index][i];else{changed=1;radius=g_578b8[index][i]*(t-lo)/(hi-lo);}
+   t=p->Aux3Index;lo=g_57ab8[i];
+   if(t<lo)radius=0;
+   else{
+    hi=g_57ae8[i];
+    if(t>hi)radius=g_578b8[index][i];
+    else{changed=1;radius=g_578b8[index][i]*(t-lo)/(hi-lo);}
+   }
    x+=(g_5a848[(p->Zmove+i*102)&1023]*i)<<6;break;
   case 2:radius=0;break;
   case 3:radius=g_578b8[index][i];x+=g_5a848[(p->Zmove+i*102)&1023]*i*6;break;

@@ -155,7 +155,9 @@ void __cdecl eng3_08a80(void)
 
         cell->mask_00 = 0;
         band = ((index / 8) & 1) + ((index / 64) & 2);
-        cell->w_02 = (unsigned short)ENG3_TPAGE(1, 0, (band / 2) * 128 + 768, -(band & 1) & 0x100);
+        /* Native 0x8abd..0x8ac2 keeps the row sign at the 0x100 place. */
+        cell->w_02 = (unsigned short)ENG3_TPAGE(1, 0, (band / 2) * 128 + 768,
+                                             -((band & 1) << 8) & 0x100);
     }
 
     g_eng3_sprite_cells_42560[0].mask_00 = 15;

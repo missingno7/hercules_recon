@@ -1,1 +1,1 @@
-/* The renderer replay cursor is title_common.c's g_2bb28. */
+/* The renderer replay cursor is r17ad0.c's g_2bb28. */

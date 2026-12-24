@@ -1,10 +1,18 @@
+/* Measured compiler steering (owner ruling 2026-12-24): the Windows/stdio
+ * translation-unit context fixes address operand order in 0x1330 while keeping
+ * both attribute readers instruction/reference unchanged. Original includes
+ * are not identified by this experiment. */
+#ifdef _WIN32
+#include <windows.h>
+#endif
+#include <stdio.h>
 /* Original PC SFX loading source hypothesis; source names/TU unproved. */
 #include <string.h>
 #include "host_sfx.h"
 #include "host_file_callbacks.h"
 extern void __cdecl host_diagnostic(const char *,...);
 extern void __cdecl empty_host_callback();
-extern int __cdecl host_zero_callback();
+extern int __cdecl host_zero_callback(short);
 extern short __cdecl return_true(int);
 extern void *__cdecl host_allocate(void **,MusicU32,MusicU32);
 extern void *__cdecl shrink_relocate(void *,MusicU32,MusicU32,MusicU32);
@@ -34,44 +42,44 @@ short __cdecl host_sfx_tone_attributes_bec0(short bank,short program,short ignor
     return -1;
 }
 
-int __cdecl host_sfx_load_1330(unsigned int bank,unsigned int slot)
+int __cdecl host_sfx_load_1330(unsigned char bank,unsigned char slot)
 {
-    MusicU32 bytes,aligned,slot_offset,header_offset;
+    MusicU32 bytes,aligned;
     MusicU8 *base;
+    MusicU32 *cursor;
     long delta_words;
     int program;
     HostSfxProgramAttributes attributes;
     HostSfxToneAttributes tone;
-    bank &= 0xff;
-    slot &= 0xff;
-    host_diagnostic(g_host_sfx_load_text,bank,slot);
-    SFX_WORD(0x2b0+slot*2)=(unsigned short)bank;
-    bytes=resource_file_length(g_host_music_paths_rva_35178[bank].path,g_host_sfx_filename);
+    int bank_index = bank;
+    int slot_index = slot;
+    host_diagnostic(g_host_sfx_load_text,bank_index,slot_index);
+    SFX_WORD(0x2b0+slot_index*2)=(unsigned short)bank;
+    bytes=resource_file_length(g_host_music_paths_rva_35178[bank_index].path,g_host_sfx_filename);
     aligned=bytes&0xfffff800UL;
-    slot_offset=0x13c+slot*4;
-    if (host_allocate((void **)(SFX_CONTEXT+slot_offset),aligned+0x1000UL,0x10)==0)
+    if (host_allocate((void **)(SFX_CONTEXT+(0x13c+slot_index*4)),aligned+0x1000UL,0x10)==0)
         return -1;
-    host_file_sync(g_host_music_paths_rva_35178[bank].path,g_host_sfx_filename,
-                   SFX_POINTER(slot_offset),bytes);
-    base=SFX_POINTER(slot_offset);
-    header_offset=0x150+slot*4;
-    SFX_POINTER(0x164+slot*4)=base+((MusicU32 *)base)[0];
-    SFX_POINTER(header_offset)=base+((MusicU32 *)base)[1];
+    host_file_sync(g_host_music_paths_rva_35178[bank_index].path,g_host_sfx_filename,
+                   SFX_POINTER((0x13c+slot_index*4)),bytes);
+    cursor=(MusicU32 *)SFX_POINTER((0x13c+slot_index*4));
+    base=(MusicU8 *)cursor;
+    SFX_POINTER(0x164+slot_index*4)=base+cursor[0];
+    SFX_POINTER((0x150+slot_index*4))=base+cursor[1];
     empty_host_callback();
-    if (host_music_bank_register_c040(SFX_POINTER(header_offset),(short)slot)<0) {
+    if (host_music_bank_register_c040(SFX_POINTER((0x150+slot_index*4)),(short)slot)<0) {
         host_diagnostic(g_host_music_open_error);
         return -1;
     }
-    if (host_music_bank_preload_c090(SFX_POINTER(0x164+slot*4),(short)slot)<0) {
+    if (host_music_bank_preload_c090(SFX_POINTER(0x164+slot_index*4),(short)slot)<0) {
         host_diagnostic(g_host_music_download_error);
         return -1;
     }
     (void)return_true(1);
-    SFX_DWORD(0x178+slot*4)=(MusicU32)host_zero_callback((unsigned short)slot);
-    delta_words=((long)((MusicU32)SFX_POINTER(header_offset)-(MusicU32)SFX_POINTER(0x164+slot*4)))>>2;
-    SFX_POINTER(0x18c+slot*4)=(MusicU8 *)(SFX_DWORD(0x178+slot*4)+((MusicU32)delta_words<<2));
-    (void)shrink_relocate(SFX_POINTER(slot_offset),
-        (MusicU32)base-(MusicU32)SFX_POINTER(header_offset)+aligned+0x1000UL,0,1);
+    SFX_DWORD(0x178+slot_index*4)=(MusicU32)host_zero_callback((short)slot);
+    delta_words=((long)((MusicU32)SFX_POINTER((0x150+slot_index*4))-(MusicU32)SFX_POINTER(0x164+slot_index*4)))>>2;
+    SFX_POINTER(0x18c+slot_index*4)=(MusicU8 *)(SFX_DWORD(0x178+slot_index*4)+((MusicU32)delta_words<<2));
+    (void)shrink_relocate(SFX_POINTER((0x13c+slot_index*4)),
+        (MusicU32)base-(MusicU32)SFX_POINTER((0x150+slot_index*4))+aligned+0x1000UL,0,1);
     for (program=0;program<127;++program) {
         (void)host_sfx_program_attributes_be60((short)slot,(short)program,&attributes);
         if (attributes.sample_006!=0) {

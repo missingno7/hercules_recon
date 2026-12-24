@@ -11,4 +11,4 @@ unsigned short g_frame_setup_word_4d806 = 0xf0;
 
 /* ENG1 0x70c40: Native renderer initializes this cursor from70840 and advances by eight after writing two DWORDs through it. The pointee buffer extent is not inferred.
  * Exact 4-byte loader-zero cell; no adjacent capacity claimed. */
-/* Renderer cursor g_2bb20 is owned by title_common.c. */
+/* Renderer cursor g_render_pair_cursor is defined in r17ad0.c. */

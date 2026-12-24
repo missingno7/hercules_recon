@@ -15,8 +15,8 @@ extern signed char g_264f0[4];
 extern signed char g_264f8[];
 extern unsigned char g_26508[0x70];
 extern unsigned char g_29590[0x400];
-extern unsigned short g_2df60[0x20];
-extern int g_2d32c;
+extern unsigned short g_cell_uploads[0x20];
+extern int g_sprite_upload_staging;
 extern void title_0c6d0(int);
 extern void title_041d0(void);
 
@@ -61,7 +61,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
                 if (i < cnt) {
                 next:
                     pos = i;
-                    k = g_2df60[i];
+                    k = g_cell_uploads[i];
                     mask = g_eng3_sprite_cells_42560[k].mask_00;
                     if (mask != 15) {
                         if (quad == 0)
@@ -156,7 +156,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
                 cnt = 0;
             }
             k = g_26508[cur];
-            g_2df60[cnt] = g_26508[cur];
+            g_cell_uploads[cnt] = g_26508[cur];
             pos = cnt++;
             g_eng3_sprite_cells_42560[k].mask_00 = bits;
         found:
@@ -169,7 +169,7 @@ unsigned short title_03da0(const unsigned char *q, unsigned int n, int m)
             c = (char)*q;
             w = (c & 3) * 2 + 2;
             rows = (c & 12) * 2 + 8;
-            dst = (unsigned short *)(g_2d32c + ((((slot & 2) + pos * 4) << 4) + (slot & 1) << 4));
+            dst = (unsigned short *)(g_sprite_upload_staging + ((((slot & 2) + pos * 4) << 4) + (slot & 1) << 4));
             buf = g_29590;
             s = src;
             for (;;) {

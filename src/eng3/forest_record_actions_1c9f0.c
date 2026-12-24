@@ -107,9 +107,9 @@ typedef char game_hooks_size[(sizeof(Eng3GameHooks) == 12) ? 1 : -1];
 typedef char hooks8_size[(sizeof(Eng3Hooks8) == 8) ? 1 : -1];
 
 extern KindInfo g_kind_info[];
-extern Eng3NormalKind *g_2bf40;
-extern Eng3ShortKind *g_2bf48;
-extern Eng3ShortKind *g_2bf5c;
+extern Eng3NormalKind *g_actor_pool_normal_kinds;
+extern Eng3ShortKind *g_actor_pool_middle_types;
+extern Eng3ShortKind *g_object_alternate_kinds;
 extern Eng3GameHooks *g_eng3_game_40b8c;
 extern Eng3Hooks8 *g_eng3_middle_actions_40b98;
 extern Eng3Hooks8 *g_eng3_host_40bb4;
@@ -143,10 +143,10 @@ Eng3Actor *eng3_1c9f0(ForestRecord *record, int group)
         actor->flag_094 = (unsigned char)-((record->flags >> 12) & 1);
         actor->flags_054 |= (actor->flag_095 & 0x20) | (actor->flag_094 & 0x10);
 
-        actor->kind_category_022 = g_2bf40[record->kind].category_0c;
-        actor->table_value_064 = g_2bf40[record->kind].value_00;
-        actor->table_value_110 = g_2bf40[record->kind].value_04;
-        actor->table_value_118 = g_2bf40[record->kind].value_08;
+        actor->kind_category_022 = g_actor_pool_normal_kinds[record->kind].category_0c;
+        actor->table_value_064 = g_actor_pool_normal_kinds[record->kind].value_00;
+        actor->table_value_110 = g_actor_pool_normal_kinds[record->kind].value_04;
+        actor->table_value_118 = g_actor_pool_normal_kinds[record->kind].value_08;
         owner = (unsigned long)g_kind_info[group].owner;
         actor->group_038 = (unsigned short)group;
         actor->record_offset_058 = (unsigned long)record - owner;
@@ -176,8 +176,8 @@ Eng3Actor *eng3_1d050(ForestRecord *record, int group)
         owner = (unsigned long)g_kind_info[group].owner;
         actor->group_038 = (unsigned short)group;
         actor->record_offset_058 = (unsigned long)record - owner;
-        actor->kind_category_022 = g_2bf48[kind & 0x0fff].category_06;
-        actor->table_value_064 = g_2bf48[kind & 0x0fff].value_00;
+        actor->kind_category_022 = g_actor_pool_middle_types[kind & 0x0fff].category_06;
+        actor->table_value_064 = g_actor_pool_middle_types[kind & 0x0fff].value_00;
         g_eng3_middle_actions_40b98[kind & 0x0fff].create(actor);
     }
     return actor;
@@ -202,8 +202,8 @@ Eng3Actor *eng3_1d570(ForestRecord *record, int group)
         actor->group_038 = (unsigned short)group;
         actor->record_offset_058 = (unsigned long)record - owner;
 
-        actor->kind_category_022 = g_2bf5c[kind & 0x0fff].category_06;
-        actor->table_value_064 = g_2bf5c[kind & 0x0fff].value_00;
+        actor->kind_category_022 = g_object_alternate_kinds[kind & 0x0fff].category_06;
+        actor->table_value_064 = g_object_alternate_kinds[kind & 0x0fff].value_00;
         g_eng3_host_40bb4[kind & 0x0fff].create(actor);
     }
     return actor;

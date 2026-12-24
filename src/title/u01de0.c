@@ -52,7 +52,7 @@ typedef struct TitlePolyGT4 {         /* PSX POLY_GT4, 0x34 bytes */
 } TitlePolyGT4;
 
 /* Private .bss of the unit (extents from the next known address; layout order not reproduced).
-   Each table is indexed by slot + display buffer (g_2cc04 == second buffer). */
+   Each table is indexed by slot + display buffer (g_title_draw_buffer == second buffer). */
 /* Static names below are layout-chosen (owner policy 2026-10-09): VC5 orders this block by identifier hash, and
    these role-derived names reproduce the original .bss order 0x29148..0x29588 (17/17); they are not recovered names. */
 static TitleTPage s_overlay_tpages[4];         /* 0x1de0 texture page, first sprite */
@@ -96,7 +96,7 @@ void title_01de0(int x, int y, unsigned int shade, int unused, int depth)
     i = 0;
     if (shade > 0xff)
         shade = 0;
-    if (g_2cc04 == g_2cc08 + 1)
+    if (g_title_draw_buffer == g_draw_buffers + 1)
         i = 1;
     if (depth)
         i += 2;
@@ -122,8 +122,8 @@ void title_01de0(int x, int y, unsigned int shade, int unused, int depth)
         overlay_sprt1[i].w = 0x100;
         overlay_sprt1[i].h = 0x100;
     }
-    title_0c650(&g_2cc04->ot[depth], &overlay_sprt1[i]);
-    title_0c650(&g_2cc04->ot[depth], &s_overlay_tpages[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &overlay_sprt1[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_overlay_tpages[i]);
 
     title_0caf0(&overlay_tpage2s[i], 0, 0, (unsigned short)title_0c860(2, 0, x + 0x100, y));
     s_big_sprt2[i].code = 0x64;
@@ -147,8 +147,8 @@ void title_01de0(int x, int y, unsigned int shade, int unused, int depth)
         s_big_sprt2[i].x0 = 0x100;
     }
     s_big_sprt2[i].y0 = 0;
-    title_0c650(&g_2cc04->ot[depth], &s_big_sprt2[i]);
-    title_0c650(&g_2cc04->ot[depth], &overlay_tpage2s[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_big_sprt2[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &overlay_tpage2s[i]);
 }
 
 void title_02090(int x, int y, unsigned int shade, int unused, int sx, int sy, int slot, int depth)
@@ -158,7 +158,7 @@ void title_02090(int x, int y, unsigned int shade, int unused, int sx, int sy, i
     i = 0;
     if (shade > 0xff)
         shade = 0;
-    if (g_2cc04 == g_2cc08 + 1)
+    if (g_title_draw_buffer == g_draw_buffers + 1)
         i = 1;
     i += slot * 2;
 
@@ -180,8 +180,8 @@ void title_02090(int x, int y, unsigned int shade, int unused, int sx, int sy, i
         s_pair_sprt1[i].w = 0x80;
         s_pair_sprt1[i].h = 0x100;
     }
-    title_0c650(&g_2cc04->ot[depth], &s_pair_sprt1[i]);
-    title_0c650(&g_2cc04->ot[depth], &s_slot_tpage1[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_pair_sprt1[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_slot_tpage1[i]);
 
     title_0caf0(&s_slot_tpage2s[i], 0, 0, (unsigned short)title_0c860(2, 0, x + 0x100, y));
     s_slot_sprt2_buf[i].code = 0x64;
@@ -204,8 +204,8 @@ void title_02090(int x, int y, unsigned int shade, int unused, int sx, int sy, i
     } else {
         title_0caf0(&s_slot_tpage2s[i], 0, 0, (unsigned short)title_0c860(2, 0, x + 0x80, y));
     }
-    title_0c650(&g_2cc04->ot[depth], &s_slot_sprt2_buf[i]);
-    title_0c650(&g_2cc04->ot[depth], &s_slot_tpage2s[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_slot_sprt2_buf[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_slot_tpage2s[i]);
 }
 
 void title_02350(void)
@@ -359,7 +359,7 @@ void title_028c0(int x, int y, int w, int h, unsigned int r, unsigned int g, uns
     i = slot;
     if (abr > 0xff)
         abr = 0;
-    if (g_2cc04 == g_2cc08 + 1)
+    if (g_title_draw_buffer == g_draw_buffers + 1)
         i += 4;
     r = r * scale >> 7;
     g = g * scale >> 7;
@@ -381,8 +381,8 @@ void title_028c0(int x, int y, int w, int h, unsigned int r, unsigned int g, uns
         s_flat_quad[i].code &= 0xfd;
     else
         s_flat_quad[i].code |= 2;
-    title_0c650(&g_2cc04->ot[depth], &s_flat_quad[i]);
-    title_0c650(&g_2cc04->ot[depth], &s_abr_tpage[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_flat_quad[i]);
+    title_0c650(&g_title_draw_buffer->ot[depth], &s_abr_tpage[i]);
 }
 
 void title_02a20(void)
@@ -399,3 +399,6 @@ void title_02a20(void)
     title_0c6d0(0);
 }
 
+/* Unreferenced original storage, size from the original layout.
+   Hypothesis, not recovered source. */
+static unsigned char g_unused_29588[0x8] = {0};

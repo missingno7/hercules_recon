@@ -42,12 +42,12 @@ extern int g_2acd8;
 extern unsigned short g_25f50[];
 static int g_2acf0;
 extern int g_2b370;
-extern int g_2cc04;
-extern int g_2cc08;
+extern int g_title_draw_buffer;
+extern int g_draw_buffers;
 extern char g_29128[];
-extern TitleVtable8 *g_2bf34;
-extern TitleVtable8 *g_2bf54;
-extern TitleVtable12 *g_2bf2c;
+extern TitleVtable8 *g_middle_dispatch;
+extern TitleVtable8 *g_pool_alternate_dispatch;
+extern TitleVtable12 *g_title_object_normal_callbacks;
 int title_0c4f0(int a);
 void title_016e0(char *text);
 void title_0c410(int a, int b);
@@ -84,18 +84,18 @@ TitleObject *title_17ad0(int a0, int a1, int a2, int size, int a4)
         if (size & 0x4000) {
             obj = title_08ed0(a0, a1, a2, size);
             if (obj != 0) {
-                g_2bf34[size & 0xfff].fn(obj);
+                g_middle_dispatch[size & 0xfff].fn(obj);
             }
         } else {
             obj = title_092e0(a0, a1, a2, size);
             if (obj != 0) {
-                g_2bf54[size & 0xfff].fn(obj);
+                g_pool_alternate_dispatch[size & 0xfff].fn(obj);
             }
         }
     } else {
         obj = title_08a50(a0, a1, a2, size);
         if (obj != 0) {
-            g_2bf2c[size & 0xfff].fn(obj);
+            g_title_object_normal_callbacks[size & 0xfff].fn(obj);
         }
     }
     return obj;
@@ -155,3 +155,15 @@ void title_17bf0(TitleObject *obj)
         }
     }
 }
+
+/* Renderer communals, 2b720..2bb2b. This C unit immediately precedes
+   their C++ users in u17cb0. The defining unit is inferred. The cursor
+   name is layout-chosen so VC5 emits it between the pairs and arena. */
+typedef struct TitlePair8 { unsigned int a_00, b_04; } TitlePair8;
+/* Pair prefix to the next independently used pointer at 0x2bb20.
+ * 128 is provisional capacity; the native writer itself has no bounds check. */
+TitlePair8 g_2b720[128];
+TitlePair8 *g_render_pair_cursor;
+char *g_2bb24;
+int *g_2bb28;
+typedef char pair_size[(sizeof(TitlePair8)==8)?1:-1];
