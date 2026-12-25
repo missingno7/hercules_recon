@@ -1165,6 +1165,26 @@ def defined_functions(unit):
             if s['storage'] == EXTERNAL and s['section'] > 0 and s['type'] & 0x20}
 
 
+def refuted_cache_pad(unit, name, declared, listed):
+    """True when this object itself refutes the listed extent and proves the declared one.
+
+    VC5's /Fa listing can print N+20H for a zero array of N bytes if N is a multiple of 2000H; the object has no such
+    pad. Only the case where the next definition's size is a multiple of 2000H too is recognized. The declared (CodeView) extent stands only if every part of that
+    form holds and the next definition starts in the object exactly where the declared extent ends.
+    """
+    found = unit.unique(name)
+    if not declared or listed != declared + 0x20 or declared % 0x2000 or found is None or found['section'] <= 0:
+        return False
+    if not unit.coff.sections[found['section'] - 1]['flags'] & CNT_UNINITIALIZED:
+        return False
+    end = found['value'] + declared
+    after = [s for s in unit.coff.symbols.values() if s['section'] == found['section'] and s['value'] > found['value']]
+    if not after or min(s['value'] for s in after) != end:
+        return False
+    sizes = [unit.sizes.get(s['name']) for s in after if s['value'] == end]
+    return len(sizes) == 1 and bool(sizes[0]) and sizes[0] % 0x2000 == 0
+
+
 def compile_unit(source, flags):
     """Build the comparison object and a separate CodeView type sidecar."""
     obj, _ = compile_source(ROOT / source, [*flags, '/Falisting.asm'])
@@ -1179,8 +1199,10 @@ def compile_unit(source, flags):
         sizes = data_sizes(COFF(debug), ordinary)
     except (KeyError, OSError, RuntimeError, ValueError, struct.error) as error:
         return Unit(ordinary, debug_error=str(error).splitlines()[0])
+    declared = Unit(ordinary, dict(sizes))
     for name in listed.keys() & sizes.keys():
-        if listed[name] is not None and listed[name] != sizes[name]:
+        if (listed[name] is not None and listed[name] != sizes[name]
+                and not refuted_cache_pad(declared, name, sizes[name], listed[name])):
             sizes[name] = None
     return Unit(ordinary, listed | sizes)
 

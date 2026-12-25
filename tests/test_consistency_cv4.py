@@ -186,6 +186,36 @@ _DATA ENDS"""
         self.assertEqual([extent(name) for name in ('_cv', '_str', '_padded', '_bad', '_unresolved')],
                          [4, 4, None, None, None])
 
+    def cache_pad(self, listed='02020H', next_at=0x2000, next_size=0x2000, flags=0x80, size=0x2000, extra=()):
+        """Extent of _a: `size` bytes in CodeView, `listed` in the listing, _b next to it in the object."""
+        types = array(0x20, size) + array(0x20, next_size)
+        symbols = [sym('_a', 1), sym('_b', 1, next_at), *extra]
+        original = coff(bytes(0x10000), *symbols, flags=flags)
+        sidecar = add_debug(coff(bytes(0x10000), *symbols, flags=flags), types)
+        bind(sidecar, '_a', 0x1000)
+        bind(sidecar, '_b', 0x1001)
+        listing = '_BSS SEGMENT\n_a DB %s DUP (?)\n_b DB 0%xH DUP (?)\n_BSS ENDS' % (listed, next_size)
+        with (patch.object(c, 'compile_source', side_effect=[(Path('ordinary.obj'), []), (Path('debug.obj'), [])]),
+              patch.object(c, 'COFF', side_effect=[original, sidecar]),
+              patch.object(c.Path, 'read_text', return_value=listing)):
+            compiled = c.compile_unit('a.c', ())
+        return compiled.extent(compiled.unique('_a'))
+
+    def test_listing_cache_pad_is_refuted_only_by_the_adjacent_definition(self):
+        self.assertEqual(self.cache_pad(listed='02020H'), 0x2000)
+        self.assertEqual(self.cache_pad(listed='02000H'), 0x2000)
+        refused = dict(another_difference=dict(listed='02010H'), smaller=dict(listed='01fe0H'),
+                       pad_exists_in_the_object=dict(listed='02020H', next_at=0x2020),
+                       overlap=dict(listed='02020H', next_at=0x1000),
+                       next_size_is_no_multiple=dict(listed='02020H', next_size=0x1ff0),
+                       own_size_is_no_multiple=dict(listed='01020H', size=0x1000, next_at=0x1000),
+                       initialized_data=dict(listed='02020H', flags=0x40),
+                       two_names_at_the_end=dict(listed='02020H', extra=[sym('_alias', 1, 0x2000)]),
+                       undeclared_cell_inside=dict(listed='02020H', extra=[sym('_inside', 1, 0x1800)]))
+        for reason, case in refused.items():
+            with self.subTest(reason):
+                self.assertIsNone(self.cache_pad(**case))
+
     def test_failed_debug_build_keeps_comparison_object_and_fails_definition(self):
         original = coff(bytes(4), sym('_g', 1))
         with (patch.object(c, 'compile_source', side_effect=[(Path('ordinary.obj'), []), RuntimeError('VC5')]),

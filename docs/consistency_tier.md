@@ -116,6 +116,11 @@ For each module separately, a CONSISTENT row satisfies all of the following.
      invalid data record leaves its definition unsupported. If a data record's relocations
      cannot identify any symbol, the profile's sidecar cannot establish which symbols lack a
      record, so no definition in that profile falls back to the listing.
+   - One disagreement is refuted by the object itself. For a zero array of N bytes the `/Fa` listing can print
+     `N+20H` when N is a multiple of 2000H; the object has no such pad. Only the case where the next definition's
+     size is a multiple of 2000H too is recognized.
+     The CodeView size stands only if the difference is exactly 20H and the next definition starts exactly at
+     the end of the declared extent (`refuted_cache_pad`). Every other disagreement leaves the definition unsupported.
    - For a symbol without a data record, the ordinary profile's `/Fa` listing may prove the
      extent if all operands are recognized, a listing boundary closes the object, and it ends
      without a trailing `ORG`. Blank lines, comments and visibility directives preserve the
