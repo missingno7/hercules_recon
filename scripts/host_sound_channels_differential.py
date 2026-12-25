@@ -25,6 +25,7 @@ from coff import COFF
 import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 
 ORACLE = args.native_exe.resolve()
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -65,7 +66,7 @@ def build():
     files = [source, storage, *[ROOT/p for p in [
         'src/pc/host_warm_delivery.cpp', 'src/pc/host_warm_delivery_storage.cpp',
         'src/pc/host_callback_storage.c', 'src/pc/sound_bank_storage.cpp',
-        'src/shared/registry_storage.c', 'src/pc/audio_bank_release.cpp',
+        part('src/shared/registry_storage.c'), 'src/pc/audio_bank_release.cpp',
         'src/pc/audio_small_helpers.c', 'src/pc/audio_gain_storage.c']]]
     watched = [*files, ORACLE, Path(__file__), ROOT/'src/pc/host_warm_delivery.h',
                ROOT/'src/pc/host_callback_protocol_externs.h',

@@ -10,6 +10,7 @@ args=parser.parse_args();lane=args.output.resolve();assert lane.is_relative_to(r
 from match import compile_source,compare,DEFAULT_TOOLCHAIN,verify_toolchain
 from masked import masked_compare
 from title_behavioral import context_files
+from unit_parts import part
 verify_toolchain(DEFAULT_TOOLCHAIN)
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 assert hashlib.sha256(ORACLE.read_bytes()).hexdigest()=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
@@ -23,14 +24,14 @@ profile={
 'frame.cpp':('src/pc/host_frame_remaining.cpp',[(name,'?OnRva_'+sym+'@CMainFrame@@'+tail,rva,n)for name,sym,tail,rva,n in [
 ('open','000096C0','QAEXXZ',0x96c0,112),('close','000097F0','QAEXXZ',0x97f0,48),('toggle','00009990','QAEXXZ',0x9990,16),('keys','00009B40','QAEXIII@Z',0x9b40,128)]]),
 'ddx.cpp':('src/pc/host_restart_dialog_ddx.cpp',[("ddx","?DoDataExchange@CHostRestartDialog@@MAEXPAVCDataExchange@@@Z",0xefa0,16)]),
-'selector.c':('src/pc/host_restart_selector.c',[('selector','_cleanup_native_4b50',0x4b50,112)])}
+'selector.c':(part('src/pc/host_restart_selector.c'),[('selector','_cleanup_native_4b50',0x4b50,112)])}
 for i,rva in enumerate([0xefc0,0xefe0,0xf000,0xf020,0xf040,0xf060,0xf080,0xf0a0,0xf0c0,0xf0e0]):profile['restart.cpp'][1].append(('level_'+str(i),'?OnRva_%08X@CHostRestartDialog@@QAEXXZ'%rva,rva,32))
 watched={Path(__file__),ORACLE,root/'toolchains/manifest.json'}
 for source,rows in profile.values():watched.update(context_files(root/source))
 pins={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in watched}
 m=dict(compiles=[],functions=[])
 for short,(source,rows)in profile.items():
- flags=['/O2']if source.endswith('.c')else['/O2','/MT','/GX','/I'+str(DEFAULT_TOOLCHAIN/'mfc/include')]
+ flags=['/O2']if str(source).endswith('.c')else['/O2','/MT','/GX','/I'+str(DEFAULT_TOOLCHAIN/'mfc/include')]
  obj,cmd=compile_source(root/source,flags);m['compiles'].append(dict(source=str(root/source),short=short,sha256=hashlib.sha256((root/source).read_bytes()).hexdigest(),object=str(obj),object_sha256=hashlib.sha256(obj.read_bytes()).hexdigest(),command=cmd))
  for role,sym,rva,n in rows:
   raw=compare(obj,sym,ORACLE,rva,n);diag=masked_compare(obj,sym,ORACLE,rva,n)

@@ -158,7 +158,7 @@ class RowMoveTests(unittest.TestCase):
         manifest = json.loads((self.root / caller['proof']['bindings_path']).read_bytes())
         self.assertEqual(manifest['functions']['m.caller']['symbols']['_new_callee'], base.function_record(0x1000, [1]))
         self.assertEqual(receipt['row_moves']['removed'], {'src/caller.c': sha(caller_source)})
-        self.assertEqual(receipt['row_moves']['selections']['ENG1.DLL']['rows'], 2)
+        self.assertEqual(receipt['row_moves']['selections'][Path(base.T).name.upper()]['rows'], 2)
 
     def test_moves_into_a_created_unit(self):
         text = self.fx.object(b'int caller(void) { old_callee(); return cell; }  /* new unit */\n',
@@ -381,6 +381,83 @@ class RowMoveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Concurrent edit'):
             repin.recover_transaction(seen[0])
         self.assertEqual((self.root / 'src/home.c').read_bytes(), b'/* edited by someone */\n')
+
+
+EXE = 'work/discs/pc_install/HERCULES.EXE'
+EXE_CONFIG = 'config/pc/sources.json'
+
+
+def selected(*sources, **extra):
+    """A reviewed, partial list of host objects as config/pc/sources.json holds it."""
+    return dict(schema=1, module='HERCULES.EXE', objects=[dict(source=s, flags=['/O2'], role='host') for s in sources],
+                functions=[], **extra)
+
+
+class ExeRowMoveTests(RowMoveTests):
+    """Every case above again for rows of HERCULES.EXE, whose selection is config/pc/sources.json: a partial list of
+    objects, completed by the units of the module's rows. The moves refused above must stay refused there."""
+
+    def setUp(self):
+        self.outer = [base.patch.object(base, 'T', EXE), base.patch.dict(globals(), CONFIG=EXE_CONFIG)]
+        for p in self.outer:
+            p.start()
+        real = MoveFixture.move_plan
+
+        def move_plan(fx, config=None, **options):
+            if config and 'objects' not in config:      # the omission lists of another kind of selection
+                config = dict(selected('src/home.c'), **config)
+            return real(fx, config=config or selected('src/home.c', 'src/callee.c', notes='after'), **options)
+        (Path(__file__).resolve().parents[1] / 'work').mkdir(exist_ok=True)
+        self.outer.append(base.patch.object(MoveFixture, 'move_plan', move_plan))
+        self.outer[-1].start()
+        init = MoveFixture.__init__
+
+        def with_folder(fx, root):
+            (root / 'config/pc').mkdir(parents=True)
+            init(fx, root)
+        self.outer.append(base.patch.object(MoveFixture, '__init__', with_folder))
+        self.outer[-1].start()
+        super().setUp()
+
+    def tearDown(self):
+        super().tearDown()
+        for p in reversed(self.outer):
+            p.stop()
+
+    def test_the_receipt_covers_the_exe_selection(self):
+        receipt = self.run_apply(self.fx.move_plan())
+        selection = receipt['row_moves']['selections']['HERCULES.EXE']
+        self.assertEqual(selection, dict(rows=2, config_sha256=sha((self.root / EXE_CONFIG).read_bytes())))
+        self.assertEqual({r['target'] for r in self.rows().values()}, {EXE})
+
+    def test_a_raw_row_whose_bytes_change_is_refused(self):
+        """A raw proof is made again in the new unit: complete equality there, not a carried-over result."""
+        text = HOME_AFTER + b'/* other callee */\n'
+        self.fx.object(text, [('_home', RET, []), ('_new_callee', b'\x90\xc3' + b'\x90' * 14, []), CALLER], [('_cell', 0)])
+        self.refuse('Preservation failed.*m.callee', home=text)
+
+    def test_a_raw_row_that_gains_a_reference_is_refused(self):
+        text = HOME_AFTER + b'/* callee with a call */\n'
+        self.fx.object(text, [('_home', RET, []), ('_new_callee', b'\xe8\0\0\0\0\xc3' + b'\x90' * 10, [(1, '_home', 20)]), CALLER],
+                       [('_cell', 0)])
+        self.refuse('m.callee', home=text)
+
+    def test_an_object_of_the_list_that_no_row_names_is_a_provider_too(self):
+        text = b'void new_callee(void) {}\n'
+        self.fx.object(text, [('_new_callee', RET, [])], [])
+        self.fx.write('src/cells.c', text)
+        self.refuse('must have one provider', config=selected('src/home.c', 'src/callee.c', 'src/cells.c'))
+
+    def test_a_row_unit_missing_from_the_list_is_a_provider_too(self):
+        """The list is partial: it may omit the new unit, but not hide a second provider."""
+        self.run_apply(self.fx.move_plan(config=selected('src/callee.c')))
+        self.assertEqual(self.rows()['m.callee']['source'], 'src/home.c')
+
+    def test_a_list_that_still_names_a_removed_file(self):
+        self.refuse('names a missing file: src/caller.c', config=selected('src/home.c', 'src/callee.c', 'src/caller.c'))
+
+    def test_a_list_with_one_object_twice(self):
+        self.refuse('names one object twice', config=selected('src/home.c', 'src/home.c', 'src/callee.c'))
 
 
 if __name__ == '__main__':

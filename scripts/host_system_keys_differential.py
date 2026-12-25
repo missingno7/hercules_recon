@@ -17,6 +17,7 @@ import re
 import struct
 import subprocess
 import sys
+from unit_parts import part
 
 for _dependency_path in (Path(r"C:\tools\hercules\renderer-oracle-python"),
                          Path(r"C:\tools\hercules\python")):
@@ -120,11 +121,11 @@ def source_inventory(root: Path, toolchain: Path) -> tuple[list[Path], list[Path
     source_dir = root / "src/pc"
     sources = [
         source_dir / "host_system_keys.cpp",
-        source_dir / "host_system_key_storage.c",
+        part("src/pc/host_system_key_storage.c"),
         source_dir / "display_mode_setter.c",
-        source_dir / "graphics_storage.cpp",
-        source_dir / "fatal_storage.c",
-        source_dir / "host_startup_storage.c",
+        part("src/pc/graphics_storage.cpp"),
+        part("src/pc/fatal_storage.c"),
+        part("src/pc/host_startup_storage.c"),
     ]
     headers = [
         source_dir / "host_system_keys.h",
@@ -235,7 +236,7 @@ def compile_link(root: Path, output: Path, oracle: Path) -> dict:
     if verify_toolchain(TOOLCHAIN) != "msvc5_rtm":
         raise RuntimeError("unexpected historical compiler identity")
     sources, headers = source_inventory(root, TOOLCHAIN)
-    source_storage = root / 'src/pc/host_system_key_storage.c'
+    source_storage = part('src/pc/host_system_key_storage.c', root)
     storage_declarations = declaration_check(source_storage)
     native_pe = pefile.PE(str(oracle), fast_load=False)
     native_mapped = native_pe.get_memory_mapped_image()

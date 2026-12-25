@@ -25,6 +25,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 
 ORACLE=args.native_exe.resolve()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -101,14 +102,14 @@ def build(source=None,out=None):
             'src/pc/audio_bank_release.cpp','src/pc/host_sound_channel_storage.cpp',
             'src/pc/sound_bank_storage.cpp','src/pc/archive_storage.c',
             'src/pc/host_warm_delivery.cpp','src/pc/host_warm_delivery_storage.cpp',
-            'src/pc/host_callback_storage.c','src/shared/registry_storage.c',
+            'src/pc/host_callback_storage.c',part('src/shared/registry_storage.c'),
             'src/pc/audio_small_helpers.c','src/pc/audio_gain_storage.c',
             'src/pc/host_cd_resume.c','src/pc/mci_pause.c','src/pc/mci_readiness.cpp',
             'src/pc/mci_storage.c','src/pc/display_mode_setter.c',
-            'src/pc/graphics_storage.cpp','src/pc/host_system_key_storage.c',
-            'src/pc/host_startup_storage.c','src/pc/audio_suspend.cpp',
+            part('src/pc/graphics_storage.cpp'),part('src/pc/host_system_key_storage.c'),
+            part('src/pc/host_startup_storage.c'),'src/pc/audio_suspend.cpp',
             'src/pc/audio_priority.cpp','src/pc/audio_storage.cpp',
-            'src/pc/fatal_storage.c']]]
+            part('src/pc/fatal_storage.c')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib','winmm.lib']]
     watched={ORACLE,ROOT/'recovery.json',Path(__file__),ROOT/'toolchains/manifest.json',*libraries}
     for source in files:watched.update(context_files(source))

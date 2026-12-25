@@ -14,6 +14,7 @@ from pe import PE
 from eng1_data_evidence import native_bytes
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import *
+from unit_parts import part
 
 ORACLE = ROOT / 'work/discs/pc_install/HERCULES.EXE'
 SRC = ROOT / 'src/pc/host_warm_delivery.cpp'
@@ -68,7 +69,7 @@ def put(uc, addr, value):
 
 def compile_inputs():
     from title_behavioral import context_files
-    source_paths = [SRC, ROOT / 'src/pc/host_callback_protocol.c', ROOT / 'src/pc/host_warm_delivery_storage.cpp', ROOT / 'src/pc/sound_bank_storage.cpp', ROOT / 'src/shared/registry_storage.c']
+    source_paths = [SRC, ROOT / 'src/pc/host_callback_protocol.c', ROOT / 'src/pc/host_warm_delivery_storage.cpp', ROOT / 'src/pc/sound_bank_storage.cpp', part('src/shared/registry_storage.c')]
     paths = {p for source in source_paths for p in context_files(source)} | {ORACLE, Path(__file__).resolve(), ROOT / 'toolchains/manifest.json', ROOT / 'scripts/eng1_data_evidence.py'}
     before = {p: digest(p.read_bytes()) for p in sorted(paths)}
     assert before[ORACLE] == '587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'

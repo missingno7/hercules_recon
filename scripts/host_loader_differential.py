@@ -46,6 +46,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP,
     UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
+from unit_parts import part
 
 IMAGE_BASE = 0x400000
 SELECT_VA = IMAGE_BASE + 0x5CD0
@@ -588,7 +589,7 @@ def validate_case(name, scenario, observed):
 
 
 def dependency_contract(primary, source_dir):
-    archive_fatal = source_dir / "archive_fatal.c"
+    archive_fatal = part("src/pc/archive_fatal.c")
     library_map = primary / "work/library_map/library_map.json"
     archive = TOOLCHAIN / "lib/libcmt.lib"
     result = {

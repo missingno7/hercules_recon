@@ -417,7 +417,10 @@ symbol in an ordinary `.bss` when all of these hold:
   record of the module overlaps the object.
 
 Compiler-private names can delimit the inventory, but are never the owner. A re-pin may move an
-accepted COMMON owner to this form with the same address, size, uses and anchor, never back.
+accepted COMMON owner to this form with the same address, size, uses and anchor, never back. When a
+unit reconstruction (scripts/row_moves.py) collects cells in one unit, or takes cells out of a
+provider file, an accepted zero-section owner may likewise move to its place in the new `.bss`; both
+layouts are proved complete, and the new unit may be created by the same re-pin.
 
 ## Compiling the sound unit without /Gy in the ENG3 natural link
 

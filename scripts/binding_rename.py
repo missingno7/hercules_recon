@@ -30,6 +30,10 @@ hash-pinned review in evidence/, everything that may differ, and nothing else:
                the same size. The inverse fixes the RVA, extent, uses and native evidence, and
                the after gate rechecks both the new object and the original native anchor.
                An existing section member can be renamed while preserving its COFF identity.
+               A unit reconstruction (scripts/row_moves.py) collects cells of several provider files in the .bss
+               of one unit: the same declaration also takes a zero-section-v1 or zero-section-member-v1 owner to
+               its place in the new layout, or to its new place in a provider that lost other cells. Both layouts
+               are then proved complete, each by its own profile. The new owner unit may be one the plan creates.
                No transition back to COMMON is permitted.
       storage_splits
                {old: [{"symbol": new, "offset": n, "size": n, "owner_source": source,
@@ -317,6 +321,7 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                 plan.callee_names.get(row['target'], {}).values()):
             raise ValueError('Definition rename collides with an existing symbol: ' + new)
     targets = {}
+    created = {name for name, (before, _) in (source_hashes or {}).items() if before is None}
     for row_id, item in sorted(bindings.items()):
         row = rows.get(row_id)
         forms = ('renames', 'rebinds', 'members', 'storage_renames', 'storage_splits')
@@ -353,7 +358,7 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
             renamed[new] = copy.deepcopy(record)
             changes[old] = (new, 0)
         for old, spec in item.get('storage_renames', {}).items():
-            record = _renamed_storage(symbols.get(old), old, spec, changed_sources)
+            record = _renamed_storage(symbols.get(old), old, spec, changed_sources, created)
             new = spec['symbol']
             if new in symbols and new != old:
                 raise ValueError('A reviewed storage name collides with another bound symbol in ' + row_id)
@@ -444,6 +449,8 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
                     if (record.pop('owner_storage', None) != ZERO_MEMBER
                             or record.pop('section_member', None) != reviewed_owner['section_member']):
                         raise ValueError('Storage transition differs from its reviewed member layout: ' + old)
+                    record.update({k: copy.deepcopy(symbols[old][k]) for k in ('owner_storage', 'section_member')
+                                   if k in symbols[old]})
             elif old in item.get('members', {}):
                 # The member constructor above changed only these exact fields;
                 # all native identities, uses, widths and access profiles remain verbatim.
@@ -476,8 +483,10 @@ def derive(state, review, documents, review_path, review_sha, changed_sources, s
 HEX = re.compile(r'[0-9a-f]{64}')
 
 
-def _canonical_owner_source(name):
-    """A revised source is an existing canonical C/C++ unit or header under src/, spelled exactly as it is pinned."""
+def _canonical_owner_source(name, created=()):
+    """A revised source is an existing canonical C/C++ unit or header under src/, spelled exactly as it is pinned.
+
+    created: units the same plan creates; a new storage owner may be one of them, still absent on disk."""
     if not isinstance(name, str) or not name:
         raise ValueError('Owner revisions name repository sources')
     try:
@@ -486,12 +495,13 @@ def _canonical_owner_source(name):
         path = None
     if (path is None or not path.is_relative_to((ROOT / 'src').resolve()) or
             path.suffix not in ('.c', '.cpp', *OWNER_INCLUDE_SUFFIXES) or
-            not path.is_file() or path.relative_to(ROOT.resolve()).as_posix() != name):
+            (path.exists() if name in created else not path.is_file()) or
+            path.relative_to(ROOT.resolve()).as_posix() != name):
         raise ValueError('Only canonical src/ C/C++ owner sources and headers may be revised: ' + name)
     return path
 
 
-def _renamed_storage(original, old, spec, changed_sources):
+def _renamed_storage(original, old, spec, changed_sources, created=()):
     from zero_section_member import PROFILE as ZERO_MEMBER, owner_profile as member_profile
     if (not isinstance(original, dict) or original.get('kind') != 'bss' or
             original.get('owner_storage') not in (None, 'zero-section-v1', ZERO_MEMBER) or
@@ -506,10 +516,9 @@ def _renamed_storage(original, old, spec, changed_sources):
     old_member = original.get('owner_storage') == ZERO_MEMBER
     (member_profile if old_member else owner_profile)(original, old, ROOT)
     transition = 'section_member' in spec
-    if transition and ('owner_storage' in original or 'section_member' in original):
-        raise ValueError('A reviewed storage transition must begin with COMMON: ' + old)
     before, after = owner['source'], spec['owner_source']
-    if any(_canonical_owner_source(source).suffix not in ('.c', '.cpp') for source in (before, after)):
+    if any(_canonical_owner_source(source, new).suffix not in ('.c', '.cpp')
+           for source, new in ((before, ()), (after, created))):
         raise ValueError('Storage renames require canonical C/C++ owner units: ' + old)
     if before not in changed_sources or after not in changed_sources:
         raise ValueError('Both storage owner units must be named by the re-pin: ' + old)
@@ -520,6 +529,8 @@ def _renamed_storage(original, old, spec, changed_sources):
     record = copy.deepcopy(original)
     record['owner'] = dict(source=after, symbol=spec['symbol'], flags=spec.get('owner_flags', owner['flags']))
     if transition:
+        if spec['section_member'] == original.get('section_member') and before == after:
+            raise ValueError('A reviewed storage transition must change the owner layout: ' + old)
         record.update(owner_storage=ZERO_MEMBER, section_member=copy.deepcopy(spec['section_member']))
     (member_profile if old_member or transition else owner_profile)(record, spec['symbol'], ROOT)
     return record
@@ -637,8 +648,9 @@ def _storage_inventory(plan, rows, bindings, documents):
         for old, spec in item.get('storage_renames', {}).items():
             rva = parent['symbols'][old]['rva']
             names = inventory.setdefault(target, {})
-            if names.setdefault(old, (spec['symbol'], rva)) != (spec['symbol'], rva):
-                raise ValueError('Accepted storage name identifies multiple addresses: ' + old)
+            new = spec['symbol'], rva, spec['owner_source'] if 'section_member' in spec else None
+            if names.setdefault(old, new) != new:
+                raise ValueError('Accepted storage name identifies multiple addresses, names or owner units: ' + old)
             names = destinations.setdefault(target, {})
             if names.setdefault(spec['symbol'], (old, rva)) != (old, rva):
                 raise ValueError('Reviewed storage renames collide at ' + spec['symbol'])

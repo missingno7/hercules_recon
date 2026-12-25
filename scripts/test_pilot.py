@@ -11,12 +11,13 @@ from env import ROOT
 from match import DEFAULT_TOOLCHAIN, compile_source, digest, verify_toolchain
 from coff import COFF
 from refinery_forms import function_text, replace_function
+from unit_parts import part
 
 
 SUITES = {
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
-    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
+    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", part("src/pc/host_setup.c"), "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c", "src/pc/host_callback_protocol_externs.h", "src/shared/resource_context.h", "src/shared/engine_interface.h"],
     "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/shared/frame_configuration_row.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
     "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/actor_pipeline_storage.h", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/shared/frame_lifecycle_bridges.h", "src/shared/frame_configuration_row.h", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c", "src/shared/engine_dispatch_externs.h", "src/shared/engine_interface.h", "src/shared/resource_context.h"],
@@ -85,7 +86,7 @@ EXTRA_UNITS = {
     "archive_names": ["src/pc/exe_helpers.c"],
     "host_frame_adapters": ["src/pc/host_frame_adapters.c", "src/pc/host_mode_packet.c", "src/pc/host_zero_callback.c"],
     "host_mode_packet": ["src/pc/host_mode_packet.c"],
-    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", "src/pc/host_setup.c", "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c"],
+    "host_frame_protocol": ["src/pc/host_file_prepare.c", "src/pc/host_file_open_close.c", part("src/pc/host_setup.c"), "src/pc/virtual_file.c", "src/pc/host_callback_protocol.c"],
     "frame_configuration": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c"],
     "frame_lifecycle_bridges": ["src/eng1/frame_lifecycle_bridges.c"],
     "frame_bootstrap_family": ["src/shared/frame_configuration.c", "src/eng1/context_defaults.c", "src/eng1/engine_file_bridge.c", "src/eng1/frame_bootstrap_family.c", "src/eng1/frame_lifecycle_bridges.c", "src/eng1/dispatcher_bridges.c", "src/eng1/frame_chain_bridge.c", "src/pc/frame_chain_write.c"],
@@ -328,7 +329,7 @@ def run(toolchain, suite="pilot"):
                                 projection_sha256=digest(projected.read_bytes()),
                                 projection='g_resource_root declaration bound to the 70d5c aggregate member'))
     if suite == 'host_frame_protocol':
-        owner = ROOT / 'src/pc/host_setup.c'
+        owner = part('src/pc/host_setup.c')
         projected, proof = notification_fixture(owner, output, toolchain)
         units[units.index(owner)] = projected
         projections.append(proof)
@@ -351,7 +352,7 @@ def run(toolchain, suite="pilot"):
     report = {"toolchain": identity, "command": command, "exit_code": result.returncode,
               "stdout": result.stdout.strip(), "stderr": result.stderr.strip(),
               "harness_sha256": digest(source.read_bytes()),
-              "source_sha256": {s: digest((ROOT / s).read_bytes()) for s in SUITES[suite]},
+              "source_sha256": {str(s): digest((ROOT / s).read_bytes()) for s in SUITES[suite]},
               "fixture_projections": projections,
               "executable_sha256": digest(executable.read_bytes()),
               "output_directory": str(output.relative_to(ROOT)),

@@ -29,6 +29,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 
 ORACLE=args.native_exe.resolve()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -116,21 +117,21 @@ def build(source=None,out=None,frame_source=None):
     assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     verify_toolchain(DEFAULT_TOOLCHAIN)
     files=[source,ROOT/'src/pc/host_platform_state_storage.c',
-           frame_source or ROOT/'src/pc/host_frame_messages.cpp',ROOT/'src/pc/host_frame_state_storage.c',
+           frame_source or ROOT/'src/pc/host_frame_messages.cpp',part('src/pc/host_frame_state_storage.c'),
            *[ROOT/p for p in ['src/pc/host_sound_channels.cpp','src/pc/host_sound_bank.cpp',
             'src/pc/host_sound_decoder.c','src/pc/host_sound_decoder_tables.c',
             'src/pc/host_sound_bank_storage.c','src/pc/host_sound_scratch_storage.c',
             'src/pc/audio_bank_release.cpp','src/pc/host_sound_channel_storage.cpp',
             'src/pc/sound_bank_storage.cpp','src/pc/archive_storage.c',
             'src/pc/host_warm_delivery.cpp','src/pc/host_warm_delivery_storage.cpp',
-            'src/pc/host_callback_storage.c','src/shared/registry_storage.c',
+            'src/pc/host_callback_storage.c',part('src/shared/registry_storage.c'),
             'src/pc/audio_small_helpers.c','src/pc/audio_gain_storage.c',
             'src/pc/host_cd_resume.c','src/pc/mci_pause.c','src/pc/mci_readiness.cpp',
             'src/pc/mci_storage.c','src/pc/display_mode_setter.c',
-            'src/pc/graphics_storage.cpp','src/pc/host_system_key_storage.c',
-            'src/pc/host_startup_storage.c','src/pc/audio_suspend.cpp',
+            part('src/pc/graphics_storage.cpp'),part('src/pc/host_system_key_storage.c'),
+            part('src/pc/host_startup_storage.c'),'src/pc/audio_suspend.cpp',
             'src/pc/audio_priority.cpp','src/pc/audio_storage.cpp',
-            'src/pc/fatal_storage.c']]]
+            part('src/pc/fatal_storage.c')]]]
     # Existing pinned historical inputs, in natural MFC-first order.
     library_inputs=[
         ('mfc/lib/nafxcw.lib', '5d9c3585552412a9b94a9a0b7c3a4208061a76d48a6c3283518bfe9f674c9e22'),

@@ -10,6 +10,7 @@ import re
 import struct
 import subprocess
 import sys
+from unit_parts import part
 
 
 def repository_root(script: Path) -> Path:
@@ -37,9 +38,9 @@ NATIVE_SPAN_RECEIPT_SHA256 = "1c8cf238a44f443e69d0b5db779d33c9ee1a53734a3c6b070d
 SOURCE = ROOT / "src" / "pc" / "host_frame_command_ui.cpp"
 CANONICAL_HEADER = ROOT / 'src/pc/host_system_keys.h'
 STARTUP_HEADER = ROOT / 'src/pc/host_startup_storage.h'
-SYSTEM_KEY_OWNER = ROOT / 'src/pc/host_system_key_storage.c'
-STARTUP_OWNER = ROOT / 'src/pc/host_startup_storage.c'
-GRAPHICS_OWNER = ROOT / 'src/pc/graphics_storage.cpp'
+SYSTEM_KEY_OWNER = part('src/pc/host_system_key_storage.c')
+STARTUP_OWNER = part('src/pc/host_startup_storage.c')
+GRAPHICS_OWNER = part('src/pc/graphics_storage.cpp')
 TOOLCHAIN = Path(r"C:\tools\hercules\msvc500-8abf95ce980161ad87b0b02402269cce76988953")
 TOOLCHAIN_MANIFEST = ROOT / "toolchains" / "manifest.json"
 SDK_HEADERS = [

@@ -19,6 +19,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/options_sound_gameplay_replay')
@@ -75,7 +76,7 @@ def build(source=None,out=None):
  ]
  libraries=[dict(path=str(DEFAULT_TOOLCHAIN/path),sha256=expected)for path,expected in inputs]
  assert all(sha(x['path'])==x['sha256']for x in libraries)
- files=[source,ROOT/'src/shared/registry_storage.c',ROOT/'src/pc/host_startup_storage.c']
+ files=[source,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c')]
  watched={ORACLE,HEADER,Path(__file__),ROOT/'recovery.json',ROOT/'toolchains/manifest.json',
   *[Path(x['path'])for x in libraries]}
  for p in files:watched.update(context_files(p))

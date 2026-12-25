@@ -10,11 +10,12 @@ from pe import PE
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_cd_startup_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
 args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_cd_startup.c';ORACLE=args.native_exe.resolve()
+SOURCE=part('src/pc/host_cd_startup.c');ORACLE=args.native_exe.resolve()
 ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 PROFILE={'startup':('_host_service_a0b0',0xa0b0,112),'validate':('_host_cd_validate_10520',0x10520,368),'readiness':('_cleanup_native_9c30',0x9c30,160)}
@@ -40,8 +41,8 @@ def members(data):
         yield index,payload;position=start+size+(size&1);index+=1
 def build():
     assert sha(ORACLE)==ORACLE_SHA;tool=verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/mci_storage.c','src/pc/mci_readiness.cpp','src/pc/host_startup_storage.c','src/pc/fatal_storage.c']]]
-    libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','winmm.lib','kernel32.lib','user32.lib']]
+    files=[SOURCE,*[ROOT/p for p in ['src/pc/mci_storage.c','src/pc/mci_readiness.cpp',part('src/pc/host_startup_storage.c'),part('src/pc/fatal_storage.c')]]]
+    libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','winmm.lib','kernel32.lib','user32.lib','oldnames.lib']]
     map_path=Path('D:/Prog/hercules_recon/work/library_map/library_map.json')
     watched=[*files,*libraries,ORACLE,map_path,Path(__file__),*[ROOT/p for p in ['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']],DEFAULT_TOOLCHAIN/'include/mmsystem.h',ROOT/'src/pc/host_startup_storage.h']
     pins={str(p):sha(p)for p in watched}

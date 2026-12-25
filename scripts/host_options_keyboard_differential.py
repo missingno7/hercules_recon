@@ -11,6 +11,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--source',type=Path,default=ROOT/'src/pc/host_options_keyboard.cpp')
@@ -49,7 +50,7 @@ def build(source,state,out,accept=True):
  assert all(sha(x['path'])==x['sha256']for x in libs)
  runtime=Path('C:/tools/hercules/renderer-oracle-python/unicorn/lib/unicorn.dll')
  assert sha(runtime)=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
- files=[source,state,ROOT/'src/shared/registry_storage.c',ROOT/'src/pc/host_startup_storage.c']
+ files=[source,state,part('src/shared/registry_storage.c'),part('src/pc/host_startup_storage.c')]
  watched={Path(__file__),graph,HEADER,ORACLE,runtime,ROOT/'toolchains/manifest.json',*[Path(x['path'])for x in libs]}
  for p in files:watched.update(context_files(p))
  watched.update(ROOT/'scripts'/p for p in ['match.py','coff.py','masked.py','pe.py','env.py','title_behavioral.py'])

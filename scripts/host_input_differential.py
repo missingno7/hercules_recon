@@ -6,6 +6,7 @@ sys.path.insert(0, r'C:\tools\hercules\renderer-oracle-python')
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
  UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EIP,UC_X86_REG_EFLAGS)
+from unit_parts import part
 
 DEFAULT_ORACLE=Path(r'D:\Prog\hercules_recon\work\discs\pc_install\HERCULES.EXE')
 EXPECTED='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
@@ -283,8 +284,8 @@ def main():
  output=output.resolve()
  try:output.relative_to((root/'work').resolve())
  except ValueError:raise SystemExit('--output must remain under source-root/work')
- source=root/'src/pc/host_input.c'
- providers=[root/'src/pc/host_startup_storage.c',root/'src/shared/registry_storage.c']
+ source=part('src/pc/host_input.c', root)
+ providers=[part('src/pc/host_startup_storage.c', root),part('src/shared/registry_storage.c', root)]
  fixture=build/'runner_fixture.c'
  fixture_text='''#include <windows.h>
 #include <mmsystem.h>

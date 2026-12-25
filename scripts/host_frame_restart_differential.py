@@ -10,6 +10,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to(ROOT/'work');OUT.mkdir(parents=True,exist_ok=True)
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
@@ -31,7 +32,7 @@ def build():
  assert sha(next(p for p in watched if p.name=='unicorn.dll'))=='010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1'
  compiles=[];game_boundaries=[]
  for path in paths:
-  p=ROOT/path;watched.update(context_files(p));flags=next((x['flags']for x in g['sources']if x['source']==path),['/O2'])
+  p=part(path);watched.update(context_files(p));flags=next((x['flags']for x in g['sources']if x['source']==path),['/O2'])
   obj,cmd=compile_source(p,flags);compiles.append(dict(source=path,source_sha256=sha(p),object=str(obj),object_sha256=sha(obj),command=cmd))
  for p,h in a['inputs'].items():assert sha(p)==h;watched.add(Path(p))
  recovery=json.loads((ROOT/'recovery.json').read_text())['functions'];watched.add(ROOT/'recovery.json')
@@ -245,7 +246,7 @@ def main():
    (OUT/'difference.json').write_bytes((json.dumps(dict(scenario=s,native=native,source=source),indent=2)+'\n').encode());raise AssertionError(('scenario',s['name'],[k for k in native if native[k]!=source[k]]))
   cases.append(dict(scenario=s,equal=True,projection=native))
   if i and i%100==0:print('Verified',i,'frame/restart scenarios',flush=True)
- sources={'frame.cpp':ROOT/'src/pc/host_frame_remaining.cpp','restart.cpp':ROOT/'src/pc/host_restart_dialog.cpp','selector.c':ROOT/'src/pc/host_restart_selector.c'}
+ sources={'frame.cpp':ROOT/'src/pc/host_frame_remaining.cpp','restart.cpp':ROOT/'src/pc/host_restart_dialog.cpp','selector.c':part('src/pc/host_restart_selector.c')}
  specs=[('unguarded_F3','frame.cpp','case VK_F3: if (g_startup_apply_guard_rva_51c450 != 0)','case VK_F3: if (TRUE)','key_0_72_0_1'),('lost_mode_restore','frame.cpp','cleanup_native_6ec0(previous);','cleanup_native_6ec0(0);','key_options_restore'),('unsigned_level_bound','selector.c','level > g_registry_config','(DWORD)level > g_registry_config','select_fffffffd_b'),('cached_progress','restart.cpp','#define ENABLE_LEVEL(id,level) GetDlgItem(id)->EnableWindow(g_registry_config[4+(*(DWORD*)(g_registry_config+12)&0xff)] >= level);','BYTE unlocked=g_registry_config[4+(*(DWORD*)(g_registry_config+12)&0xff)];\n#define ENABLE_LEVEL(id,level) GetDlgItem(id)->EnableWindow(unlocked >= level);','live_progress_enable')]
  negatives=[]
  for name,short,old,new,case in specs:

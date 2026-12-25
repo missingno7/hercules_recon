@@ -11,6 +11,7 @@ import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from legacy_replay import add_compiler_arguments, dispatch_both, ReplayToolchain
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_cd_play_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
@@ -46,7 +47,7 @@ def members(data):
         yield index,payload;position=start+size+(size&1);index+=1
 def build():
     assert sha(ORACLE)==ORACLE_SHA;tool=verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_cd_timer.c','src/pc/mci_storage.c','src/pc/audio_cleanup_dependencies.c','src/pc/mci_readiness.cpp','src/shared/registry_storage.c','src/pc/graphics_storage.cpp','src/pc/sound_bank_storage.cpp']]]
+    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_cd_timer.c','src/pc/mci_storage.c','src/pc/audio_cleanup_dependencies.c','src/pc/mci_readiness.cpp',part('src/shared/registry_storage.c'),part('src/pc/graphics_storage.cpp'),'src/pc/sound_bank_storage.cpp']]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','winmm.lib','kernel32.lib','user32.lib']]
     map_path=Path('D:/Prog/hercules_recon/work/library_map/library_map.json')
     watched=[*files,*libraries,ORACLE,map_path,Path(__file__),*[ROOT/p for p in ['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']],DEFAULT_TOOLCHAIN/'include/mmsystem.h']

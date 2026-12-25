@@ -10,6 +10,7 @@ from pe import PE
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_graphics_startup_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
@@ -42,7 +43,7 @@ def members(data):
         yield index,payload;position=start+size+(size&1);index+=1
 def build():
     assert sha(ORACLE)==ORACLE_SHA;tool=verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_graphics_startup_storage.c','src/pc/graphics_storage.cpp','src/pc/graphics_lock.cpp','src/pc/graphics_lock_storage.c','src/pc/host_system_key_storage.c','src/pc/fatal_storage.c']]]
+    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_graphics_startup_storage.c',part('src/pc/graphics_storage.cpp'),'src/pc/graphics_lock.cpp',part('src/pc/graphics_lock_storage.c'),part('src/pc/host_system_key_storage.c'),part('src/pc/fatal_storage.c')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib','gdi32.lib','ddraw.lib']]
     map_path=Path('D:/Prog/hercules_recon/work/library_map/library_map.json')
     watched=[*files,*libraries,ORACLE,map_path,Path(__file__),*[ROOT/p for p in ['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']],DEFAULT_TOOLCHAIN/'include/ddraw.h',DEFAULT_TOOLCHAIN/'include/wingdi.h']

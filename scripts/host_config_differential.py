@@ -13,6 +13,7 @@ import re
 import struct
 import subprocess
 import sys
+from unit_parts import part
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -54,14 +55,14 @@ for row in toolchain["files"]:
         raise ValueError(f"Pinned toolchain identity changed: {path}")
 
 source_units = [
-    ("reader", "host_registry_readers", source_root / "src/pc/host_config_readers.c"),
-    ("cluster", "host_config_helpers", source_root / "src/pc/host_config_helpers.c"),
+    ("reader", "host_registry_readers", part("src/pc/host_config_readers.c", source_root)),
+    ("cluster", "host_config_helpers", part("src/pc/host_config_helpers.c", source_root)),
     ("context", "host_config_context_setters", source_root / "src/pc/host_config_context_setters.c"),
-    ("cleanup", "cleanup_registry", source_root / "src/pc/cleanup_registry.c"),
+    ("cleanup", "cleanup_registry", part("src/pc/cleanup_registry.c", source_root)),
     ("audio", "audio_small_helpers", source_root / "src/pc/audio_small_helpers.c"),
-    ("registry_storage", "registry_storage", source_root / "src/shared/registry_storage.c"),
+    ("registry_storage", "registry_storage", part("src/shared/registry_storage.c", source_root)),
     ("audio_storage", "audio_gain_storage", source_root / "src/pc/audio_gain_storage.c"),
-    ("startup_storage", "host_startup_storage", source_root / "src/pc/host_startup_storage.c"),
+    ("startup_storage", "host_startup_storage", part("src/pc/host_startup_storage.c", source_root)),
 ]
 for _, _, source in source_units:
     if not source.is_file():
@@ -336,7 +337,9 @@ def map_candidate_objects(uc):
             if section["name"] in (".drectve",) or section["name"].startswith(".debug"):
                 continue
             if section["size"]:
-                address = CAND_BASE + obj_index * 0x40000 + section_index * 0x1000
+                address = max([CAND_BASE + obj_index * 0x40000 + section_index * 0x1000] +
+                              [at + coff.sections[number - 1]["size"] + 0xfff & ~0xfff
+                               for (owner, number), at in section_addresses.items() if owner == obj_index])
                 if address + section["size"] > CAND_BASE + CAND_SIZE:
                     raise RuntimeError(f"Candidate section exceeds mapped workspace: {object_name}:{section['name']}")
                 section_addresses[(obj_index, section_index)] = address

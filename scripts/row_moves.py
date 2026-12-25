@@ -46,6 +46,8 @@ SOURCE_SUFFIXES = ('.c', '.cpp', '.h', '.inc')
 UNIT_SUFFIXES = ('.c', '.cpp')
 COMPANION_ROOTS = ('config', 'port', 'tests')
 SYMBOL = re.compile(r'[_?@$A-Za-z][\w@?$]*')
+SELECTIONS = {'HERCULES.EXE': 'pc'}      # config/<directory>/sources.json; other modules use their lower-case stem
+PARTIAL = {'HERCULES.EXE'}               # selections that do not list every unit of the module yet
 KEYS = ('from_source', 'to_source', 'from_symbol', 'to_symbol')
 
 
@@ -396,10 +398,16 @@ def expected_moved(result, after_object):
 
 
 def selected_units(module, state, config):
-    """[(source, flags)] that provide code for one module: the reviewed objects, else its rows and extra units."""
-    if 'objects' in config:
-        return [(u['source'], tuple(u['flags'])) for u in config['objects']]
-    units = dict.fromkeys((r['source'], tuple(r['flags'])) for r in state['functions'] if module_of(r) == module)
+    """[(source, flags)] that provide code for one module: the reviewed objects, else its rows and extra units.
+
+    A partial list of reviewed objects is completed by the units of the module's rows.
+    """
+    units = {(u['source'], tuple(u['flags'])): None for u in config.get('objects', [])}
+    if len(units) != len(config.get('objects', [])):
+        raise ValueError('The source selection names one object twice: ' + module)
+    if units and module not in PARTIAL:
+        return list(units)
+    units.update(dict.fromkeys((r['source'], tuple(r['flags'])) for r in state['functions'] if module_of(r) == module))
     for unit in config.get('additional_sources', []):
         if isinstance(unit, dict) and (ROOT / unit['source']).suffix in UNIT_SUFFIXES:
             units.setdefault((unit['source'], tuple(unit.get('flags') or ['/O2'])))
@@ -411,14 +419,18 @@ def check_selection(module, state, moves):
 
     A selection with explicit objects (ENG3) is projected exactly as eng3_behavioral.py projects it, and every ledger
     row of the module is checked. Another selection is its ledger units and additional sources less the functions it
-    omits; there the moved rows are checked.
+    omits; there the moved rows are checked, as they are in a partial list of objects (the EXE), whose every entry
+    must still exist.
     """
     from eng3_behavioral import project
-    path = ROOT / 'config' / Path(module).stem.lower() / 'sources.json'
+    path = ROOT / 'config' / SELECTIONS.get(module, Path(module).stem.lower()) / 'sources.json'
     if not path.is_file():
         return None
     config = load_json(path.read_bytes())
-    complete = 'objects' in config
+    complete = 'objects' in config and module not in PARTIAL
+    missing = [u['source'] for u in config.get('objects', []) if not (ROOT / u['source']).is_file()]
+    if missing:
+        raise ValueError('The source selection of %s names a missing file: %s' % (module, missing[0]))
     if complete:
         link_plan = path.with_name('link_plan.json')
         if link_plan.is_file() and load_json(link_plan.read_bytes())['objects'] != config['objects']:

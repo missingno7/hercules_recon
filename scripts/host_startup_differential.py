@@ -18,6 +18,7 @@ from pe import PE
 from host_dispatch_differential import archive_members
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 EXPECTED='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
@@ -181,7 +182,7 @@ def invoke(mode,case,layout,pe):
 
 def main():
     assert digest(ORACLE.read_bytes())==EXPECTED
-    paths=[ROOT/'src/pc'/n for n,_,_,_ in FUNCTIONS]+[ROOT/'src/pc'/n for n in ('fatal_cleanup_chain.c','display_mode_setter.c','fatal_storage.c','host_startup_storage.c','graphics_storage.cpp')]
+    paths=[part('src/pc/'+n) for n,_,_,_ in FUNCTIONS]+[part('src/pc/'+n) for n in ('fatal_cleanup_chain.c','display_mode_setter.c','fatal_storage.c','host_startup_storage.c','graphics_storage.cpp')]
     headers=[ROOT/'src/pc/host_startup_storage.h',DEFAULT_TOOLCHAIN/'include/windows.h',DEFAULT_TOOLCHAIN/'include/mmsystem.h',DEFAULT_TOOLCHAIN/'include/stdlib.h']
     snapshot={str(p):digest(p.read_bytes()) for p in paths+headers+[ORACLE,Path(__file__),ROOT/'scripts/host_dispatch_differential.py',ROOT/'toolchains/manifest.json']}
     units=[]

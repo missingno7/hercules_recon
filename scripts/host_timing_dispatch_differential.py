@@ -20,6 +20,7 @@ import struct
 import sys
 import tempfile
 import traceback
+from unit_parts import part
 
 SCRIPT = Path(__file__).resolve()
 if SCRIPT.parent.name == "scripts":
@@ -33,8 +34,8 @@ else:
 LANE = REPO / "work/host_engine_loader_recovery"
 CANONICAL_SOURCE = REPO / "src/pc/host_timing_dispatch_5f20.c"
 POINTER_SOURCE = REPO / "src/pc/host_source_table_pointer_cell_365a0.c"
-FLAG_SOURCE = REPO / "src/pc/host_dispatch_flag_cell_7a01fc.c"
-RESET_CELL_SOURCE = REPO / "src/pc/graphics_storage.cpp"
+FLAG_SOURCE = part("src/pc/host_dispatch_flag_cell_7a01fc.c", REPO)
+RESET_CELL_SOURCE = part("src/pc/graphics_storage.cpp", REPO)
 ACCUMULATOR_CELL_SOURCE = REPO / "src/pc/host_timing_cell_91c470.c"
 PREVIOUS_TICK_CELL_SOURCE = REPO / "src/pc/host_timing_cell_91c474.c"
 RESET_CELL_MEASUREMENT = REPO / "evidence/host_timing_dispatch_recovery.json"

@@ -30,6 +30,7 @@ from title_behavioral import context_files
 import pefile
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 compiler=ReplayToolchain(args.compiler,OUT/'compiler');compile_source=compiler.compile_source
 
 ORACLE=args.native_exe.resolve()
@@ -70,8 +71,8 @@ def build():
     source=ROOT/'src/pc/host_sound_startup.cpp'
     files=[source,ROOT/'src/pc/host_sound_startup_storage.c',*[ROOT/p for p in [
         'src/pc/sound_bank_storage.cpp','src/pc/host_sound_channel_storage.cpp',
-        'src/pc/host_warm_delivery_storage.cpp','src/shared/registry_storage.c',
-        'src/pc/fatal_storage.c','src/pc/host_sound_bank_storage.c',
+        'src/pc/host_warm_delivery_storage.cpp',part('src/shared/registry_storage.c'),
+        part('src/pc/fatal_storage.c'),'src/pc/host_sound_bank_storage.c',
         'src/pc/host_sound_scratch_storage.c','src/pc/audio_small_helpers.c',
         'src/pc/audio_gain_storage.c']]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib','dsound.lib']]
