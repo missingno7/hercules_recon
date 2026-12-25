@@ -210,7 +210,7 @@ FIXTURES = ROOT / 'work/velocity_i/byteAlias/fixtures'  # diagnostic objects; sk
 
 
 def real_record(module):
-    owner = {'ENG1': '_g_special_frame_index', 'ENG3': '_g_special_frame_index'}[module]
+    owner = {'ENG1': '_g_active_category_70cfe', 'ENG3': '_g_eng3_layer_40638'}[module]
     return dict(kind='bss', size=1, alias_profile=sab.PROFILE, owner=dict(source='x.c', flags=['/O2'], symbol=owner),
                 source_alias=dict(kind='compile-renaming', header='src/x.h', renames={'g_special_kind': owner[1:]}))
 
@@ -242,10 +242,10 @@ class RealObjectTests(unittest.TestCase):
 
     def test_real_owner_is_exact_one_byte_common(self):
         from zero_storage import verify_common
-        verify_common(FIXTURES / 'eng1_owner_special.obj', '_g_special_frame_index', 1)
-        verify_common(FIXTURES / 'eng3_owner_special.obj', '_g_special_frame_index', 1)
+        verify_common(FIXTURES / 'eng1_owner_special.obj', '_g_active_category_70cfe', 1)
+        verify_common(FIXTURES / 'eng3_owner_special.obj', '_g_eng3_layer_40638', 1)
         with self.assertRaises(ValueError):
-            verify_common(FIXTURES / 'eng1_owner_special.obj', '_g_special_frame_index', 2)
+            verify_common(FIXTURES / 'eng1_owner_special.obj', '_g_active_category_70cfe', 2)
 
 
 class PinnedModulesUnchanged(unittest.TestCase):
