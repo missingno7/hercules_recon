@@ -122,7 +122,7 @@ def source_inventory(root: Path, toolchain: Path) -> tuple[list[Path], list[Path
     sources = [
         source_dir / "host_system_keys.cpp",
         part("src/pc/host_system_key_storage.c"),
-        source_dir / "display_mode_setter.c",
+        part("src/pc/display_mode_setter.c"),
         part("src/pc/graphics_storage.cpp"),
         part("src/pc/fatal_storage.c"),
         part("src/pc/host_startup_storage.c"),

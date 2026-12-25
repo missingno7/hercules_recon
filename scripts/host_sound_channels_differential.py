@@ -61,13 +61,13 @@ SLOTS = {'Release': (8, 0), 'GetCurrentPosition': (0x10, 8),
 def build():
     assert sha(ORACLE) == '587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     verify_toolchain(DEFAULT_TOOLCHAIN)
-    source = ROOT/'src/pc/host_sound_channels.cpp'
-    storage = ROOT/'src/pc/host_sound_channel_storage.cpp'
+    source = part('src/pc/host_sound_channels.cpp')
+    storage = part('src/pc/host_sound_channel_storage.cpp')
     files = [source, storage, *[ROOT/p for p in [
-        'src/pc/host_warm_delivery.cpp', 'src/pc/host_warm_delivery_storage.cpp',
-        'src/pc/host_callback_storage.c', 'src/pc/sound_bank_storage.cpp',
-        part('src/shared/registry_storage.c'), 'src/pc/audio_bank_release.cpp',
-        'src/pc/audio_small_helpers.c', 'src/pc/audio_gain_storage.c']]]
+        part('src/pc/host_warm_delivery.cpp'), part('src/pc/host_warm_delivery_storage.cpp'),
+        'src/pc/host_callback_storage.c', part('src/pc/sound_bank_storage.cpp'),
+        part('src/shared/registry_storage.c'), part('src/pc/audio_bank_release.cpp'),
+        part('src/pc/audio_small_helpers.c'), part('src/pc/audio_gain_storage.c')]]]
     watched = [*files, ORACLE, Path(__file__), ROOT/'src/pc/host_warm_delivery.h',
                ROOT/'src/pc/host_callback_protocol_externs.h',
                ROOT/'src/pc/host_sound_channel_storage.h', ROOT/'src/pc/host_sound_bank.h',

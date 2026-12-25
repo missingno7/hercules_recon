@@ -11,9 +11,12 @@ from unit_parts import part
 BASE=ap.BASE;STACK=ap.STACK;ESP=ap.ESP;STOP=ap.STOP
 DEVICE=0x66000000;DVT=DEVICE+0x1000;BVT=DEVICE+0x2000;BUFFERS=DEVICE+0x3000;PCM=0x67000020;PCM_MAP=0x67000000;SECOND=0x67100020
 HEADER=BASE+0x699838;SCRATCH=BASE+0x699848;BANK=BASE+0x799908;COUNTERS=BASE+0x698ed8;LOOPS=BASE+0x698a18;DEVICE_CELL=BASE+0x79e440;RELEASE_FLAG=BASE+0x79e450
-SOUND_FILES=['src/pc/host_sound_bank.cpp','src/pc/host_sound_bank_storage.c',part('src/pc/host_sound_decoder.c'),part('src/pc/host_sound_decoder_tables.c'),'src/pc/audio_bank_release.cpp','src/pc/host_sound_channel_storage.cpp','src/pc/sound_bank_storage.cpp','src/pc/host_sound_scratch_storage.c']
+SOUND_FILES=[part('src/pc/host_sound_bank.cpp'),part('src/pc/host_sound_bank_storage.c'),part('src/pc/host_sound_decoder.c'),part('src/pc/host_sound_decoder_tables.c'),part('src/pc/audio_bank_release.cpp'),part('src/pc/host_sound_channel_storage.cpp'),part('src/pc/sound_bank_storage.cpp'),part('src/pc/host_sound_scratch_storage.c')]
 PROFILE={**ap.PROFILE,'constructor':('_host_sound_bank_initialize_f3d0',0xf3d0,832),'decoder':('_host_sound_decode_2410',0x2410,288),'release':('_cleanup_native_f710',0xf710,80)}
 EXTRA_DATA=[('_g_host_sound_header_699838',0x699838,16),('_g_host_sound_bank_counters_698ed8',0x698ed8,2400),('_g_host_sound_scratch_699848',0x699848,0x100000),('_g_host_sound_loop_flags_698a18',0x698a18,1200),('_g_exe_799908',0x799908,19200),('_g_exe_79e440',0x79e440,4),('_g_audio_cleanup_iteration_flag',0x79e450,1),('_g_host_sound_filename_format',0x3a510,len(b'm:\\language\\sonix\\pc_%ld.esf')+1),('_g_host_sound_create_error',0x3a500,16),('_g_host_sound_index_deltas_35e08',0x35e08,64),('_g_host_sound_steps_35e48',0x35e48,356)]
+TEXTS=('_g_host_sound_filename_format','_g_host_sound_create_error')
+if not any('g_host_sound_filename_format['in p.read_text('utf-8')for p in SOUND_FILES):   # texts at their use in the unit
+ ap.STRINGS+=[(rv,n)for name,rv,n in EXTRA_DATA if name in TEXTS];EXTRA_DATA=[x for x in EXTRA_DATA if x[0]not in TEXTS]
 METHODS={'Create':(0xc,12),'Duplicate':(0x14,8),'Stop':(0x48,0),'Release':(8,0),'Position':(0x34,4),'Frequency':(0x44,4),'Pan':(0x40,4),'Volume':(0x3c,4),'Lock':(0x2c,28),'Unlock':(0x4c,16)}
 pack=ap.pack;u32=ap.u32;sha=ap.sha
 
@@ -151,10 +154,10 @@ def main():
   if len(cases)%50==0:print(json.dumps(dict(done=len(cases),index=member['index'])),flush=True)
  negatives=[]
  if args.limit is None:
-  ctor=(ROOT/'src/pc/host_sound_bank.cpp').read_text();decoder=(part('src/pc/host_sound_decoder.c')).read_text();reader=(part('src/pc/archive_read.c')).read_text()
+  ctor=(part('src/pc/host_sound_bank.cpp')).read_text();decoder=(part('src/pc/host_sound_decoder.c')).read_text();reader=(part('src/pc/archive_read.c')).read_text()
   variants=[
-   ('pcm8_bias','src/pc/host_sound_bank.cpp',ctor.replace('(BYTE)(127-','(BYTE)(128-'),ss[0]),
-   ('scratch_offset','src/pc/host_sound_bank.cpp',ctor.replace('+0xfffff-','+0x100000-'),ss[0]),
+   ('pcm8_bias',part('src/pc/host_sound_bank.cpp'),ctor.replace('(BYTE)(127-','(BYTE)(128-'),ss[0]),
+   ('scratch_offset',part('src/pc/host_sound_bank.cpp'),ctor.replace('+0xfffff-','+0x100000-'),ss[0]),
    ('low_nibble_first',part('src/pc/host_sound_decoder.c'),decoder.replace('delta = cached & 15;','__SWAPPED_NIBBLE__').replace('delta = (cached >> 4) & 15;','delta = cached & 15;').replace('__SWAPPED_NIBBLE__','delta = (cached >> 4) & 15;'),ss[0]),
    ('archive_read_offset_off_by_one',part('src/pc/archive_read.c'),reader.replace('.offset + position)', '.offset + position + 1)'),ss[0])]
   for name,owner,code,s in variants:

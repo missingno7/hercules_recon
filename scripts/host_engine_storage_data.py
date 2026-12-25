@@ -10,6 +10,7 @@ sys.path[:0] = [str(ROOT / 'scripts'), 'C:/tools/hercules/python']
 from match import compile_source, DEFAULT_TOOLCHAIN, verify_toolchain
 from coff import COFF
 from pe import PE
+from unit_parts import part
 
 ORACLE_SHA256 = '587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 FIELDS = {
@@ -35,7 +36,7 @@ def main():
     if not out.is_relative_to((ROOT / 'work').resolve()):
         parser.error('--output must remain under ignored work/')
     out.mkdir(parents=True, exist_ok=True)
-    source = ROOT / 'src/pc/host_engine_storage.c'
+    source = part('src/pc/host_engine_storage.c')
     header = ROOT / 'src/pc/host_engine_cells.h'
     oracle = args.native_exe.resolve()
     if sha(oracle) != ORACLE_SHA256:
@@ -55,18 +56,21 @@ def main():
     rows, intervals, used_sections = [], [], set()
     for symbol in definitions:
         rva, size = FIELDS[symbol['name']]
-        if symbol['type'] & 0x20 or symbol['section'] <= 0:
-            raise ValueError('provider must define data in an ordinary zero-fill section')
-        section = coff.sections[symbol['section'] - 1]
+        common = symbol['section'] == 0
+        if symbol['type'] & 0x20 or symbol['section'] < 0 or common and symbol['value'] != size:
+            raise ValueError('provider must define data in zero-fill storage, COMMON only with its exact size')
+        section = dict(name='COMMON', size=size, flags=0x80, relocations=[], data=b'') if common else coff.sections[symbol['section'] - 1]
+        owner = symbol['name'] if common else symbol['section']
         if not section['flags'] & 0x80 or section['flags'] & 0x20 or section['relocations'] or section['data']:
             raise ValueError('provider has code, relocations or initialized data')
-        start, end = symbol['value'], symbol['value'] + size
+        start = 0 if common else symbol['value']
+        end = start + size
         if end > section['size']:
             raise ValueError('field exceeds source contribution')
-        if any(symbol['section'] == sec and start < hi and lo < end for sec, lo, hi in intervals):
+        if any(owner == sec and start < hi and lo < end for sec, lo, hi in intervals):
             raise ValueError('source fields overlap')
-        intervals.append((symbol['section'], start, end))
-        used_sections.add(symbol['section'])
+        intervals.append((owner, start, end))
+        used_sections.add(owner)
         target = next(s for s in pe.sections if s['virtual_address'] <= rva and
                       rva + size <= s['virtual_address'] + s['virtual_size'])
         if not target['characteristics'] & 0x80000000 or rva < target['virtual_address'] + target['raw_size']:

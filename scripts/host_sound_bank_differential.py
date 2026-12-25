@@ -65,11 +65,11 @@ METHODS = {
 def build():
     assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[ROOT/'src/pc/host_sound_bank.cpp',ROOT/'src/pc/host_sound_bank_storage.c',
+    files=[part('src/pc/host_sound_bank.cpp'),part('src/pc/host_sound_bank_storage.c'),
            *[ROOT/p for p in [part('src/pc/host_sound_decoder.c'),
-            part('src/pc/host_sound_decoder_tables.c'),'src/pc/audio_bank_release.cpp',
-            'src/pc/host_sound_channel_storage.cpp','src/pc/sound_bank_storage.cpp',
-            part('src/pc/archive_storage.c'),'src/pc/host_sound_scratch_storage.c']]]
+            part('src/pc/host_sound_decoder_tables.c'),part('src/pc/audio_bank_release.cpp'),
+            part('src/pc/host_sound_channel_storage.cpp'),part('src/pc/sound_bank_storage.cpp'),
+            part('src/pc/archive_storage.c'),part('src/pc/host_sound_scratch_storage.c')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib']]
     assert sha(FS)==FS_SHA
     pins={str(p):sha(p)for p in [*files,*libraries,ORACLE,FS,Path(__file__),
@@ -120,6 +120,9 @@ __declspec(dllexport) void anchor(void) { host_sound_bank_initialize_f3d0(0); }
     original,linked=pefile.PE(str(ORACLE)),pefile.PE(str(dll))
     for symbol,rva,width in [('_g_host_sound_filename_format',0x3a510,len(b'm:\\language\\sonix\\pc_%ld.esf')+1),
                              ('_g_host_sound_create_error',0x3a500,len(b'PC_CreateSFX(1)')+1)]:
+        if symbol not in symbols:   # the pooled literal with these bytes, which a function must use at this address
+            symbol,=[n for n,x in owners.items()if n.startswith('??_C@')and x[0][0].sections[x[0][1]['section']-1]['data']==original.get_data(rva,width)]
+            assert any(int(c['diagnostic']['symbols'].get(symbol,'0'),0)==rva for c in comparisons)
         assert linked.get_data(symbols[symbol]-linked.OPTIONAL_HEADER.ImageBase,width)==original.get_data(rva,width),(symbol,width)
     data=[]
     release_proof=next(c for c in comparisons if c['role']=='release')

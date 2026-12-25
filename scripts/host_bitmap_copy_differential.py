@@ -14,13 +14,14 @@ from coff import COFF
 import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
+from unit_parts import part
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, default=ROOT / 'work/host_bitmap_copy_public')
 args = parser.parse_args()
 OUT = args.output.resolve()
 assert OUT.is_relative_to((ROOT / 'work').resolve())
 OUT.mkdir(parents=True, exist_ok=True)
-SOURCE = ROOT / 'src/pc/host_bitmap_copy.cpp'
+SOURCE = part('src/pc/host_bitmap_copy.cpp')
 ORACLE = Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 LIB = DEFAULT_TOOLCHAIN / 'lib/libcmt.lib'
 MAP = Path('D:/Prog/hercules_recon/work/library_map/library_map.json')

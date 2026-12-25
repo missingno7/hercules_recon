@@ -11,14 +11,14 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'work/host_palette_entries_public');args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_palette_entries.cpp';ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
+SOURCE=part('src/pc/host_palette_entries.cpp');ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 PROFILE={'set':('_graphics_native_06780',0x6780,144),'get':('_host_palette_get_rgb_6810',0x6810,64),'tables':('_graphics_native_071a0',0x71a0,256)}
 PAL=0x61000120;INFO=0x61004020;OUTPUT=0x61007020;STACK=0x62000000;ESP=STACK+0x8000;STOP=STACK+0xf000
 NV=[UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP];SEEDS=[0x11223344,0x22334455,0x33445566,0x44556677]
 def build():
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d';verify_toolchain(DEFAULT_TOOLCHAIN)
- files=[SOURCE,*[ROOT/p for p in['src/pc/host_graphics_tables.cpp','src/pc/host_graphics_table_storage.c',part('src/pc/graphics_storage.cpp')]]]
+ files=[SOURCE,*[ROOT/p for p in[part('src/pc/host_graphics_tables.cpp'),part('src/pc/host_graphics_table_storage.c'),part('src/pc/graphics_storage.cpp')]]]
  watched=[*files,ORACLE,Path(__file__),ROOT/'src/pc/host_graphics_table_storage.h',*[ROOT/p for p in['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']]];pins={str(p):sha(p)for p in watched}
  fixture=OUT/'fixture.c';fixture.write_bytes(b'''extern void __cdecl graphics_native_06780(short,unsigned char,unsigned char,unsigned char);
 extern void __cdecl host_palette_get_rgb_6810(short,unsigned char*,unsigned char*,unsigned char*);

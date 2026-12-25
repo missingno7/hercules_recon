@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from unit_parts import part
 
 SCRIPT = Path(__file__).resolve()
 if SCRIPT.parent.name == "scripts":
@@ -32,11 +33,11 @@ else:
         raise RuntimeError(f"cannot derive repository root from {SCRIPT}")
 WORK = REPO / "work/host_dispatch_differential"
 SOURCE_DIR = REPO / "src/pc"
-LOADER_SOURCE = SOURCE_DIR / "host_engine_loader.c"
-SELECT_SOURCE = SOURCE_DIR / "host_engine_select.c"
+LOADER_SOURCE = part("src/pc/host_engine_loader.c")
+SELECT_SOURCE = part("src/pc/host_engine_select.c")
 HEADER_SOURCE = SOURCE_DIR / "host_engine_cells.h"
-DISPATCH_SOURCE = SOURCE_DIR / "host_engine_dispatch.c"
-STORAGE_SOURCE = SOURCE_DIR / "host_engine_storage.c"
+DISPATCH_SOURCE = part("src/pc/host_engine_dispatch.c")
+STORAGE_SOURCE = part("src/pc/host_engine_storage.c")
 ORIGINAL_DEFAULT = Path(r"D:\Prog\hercules_recon\work\discs\pc_install\HERCULES.EXE")
 DEFAULT_OUTPUT = WORK / "report.json"
 TOOLCHAIN = Path(r"C:\tools\hercules\msvc500-8abf95ce980161ad87b0b02402269cce76988953")
@@ -478,6 +479,7 @@ def link_objects(object_paths, variant):
         "_sprintf": SPRINTF_VA,
         "__splitpath": SPLITPATH_VA,
         "__stricmp": STRICMP_VA,
+        "_stricmp": STRICMP_VA,   # the unit calls it by its old name, an alias in OLDNAMES.LIB
         "_longjmp": LONGJMP_VA,
         "__setjmp3": SETJMP3_VA,
         "_archive_fatal": FATAL_VA,

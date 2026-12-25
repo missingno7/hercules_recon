@@ -10,7 +10,7 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from unit_parts import part
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'work/host_color_fill_public');args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_color_fill.cpp';CACHE_SOURCE=ROOT/'src/pc/host_color_cache.c';HEADER=ROOT/'src/pc/host_color_cache.h';ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
+SOURCE=part('src/pc/host_color_fill.cpp');CACHE_SOURCE=part('src/pc/host_color_cache.c');HEADER=ROOT/'src/pc/host_color_cache.h';ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 PROFILE={'fill':('_graphics_native_06ee0',0x6ee0,272),'search':('_graphics_native_06850',0x6850,112)}
 PIXELS=0x61000020;PAL=0x61014020;SURFACE=0x64000100;VTABLE=0x64000200;BLT=0x64000300;STACK=0x62000000;ESP=STACK+0x8000;STOP=STACK+0xf000

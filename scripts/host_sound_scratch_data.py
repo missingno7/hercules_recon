@@ -13,6 +13,7 @@ from match import compile_source,verify_toolchain,DEFAULT_TOOLCHAIN
 from coff import COFF
 import pefile
 import capstone
+from unit_parts import part
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_sound_scratch_data')
@@ -22,7 +23,7 @@ assert OUT.is_relative_to((ROOT/'work').resolve())
 OUT.mkdir(parents=True,exist_ok=True)
 ORACLE=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE')
 FS=Path('D:/Prog/hercules_recon/assets/pc/HERCULES/HERCULES.FS')
-SOURCE=ROOT/'src/pc/host_sound_scratch_storage.c'
+SOURCE=part('src/pc/host_sound_scratch_storage.c')
 HEADER=ROOT/'src/pc/host_sound_bank.h'
 BASE,WIDTH=0x699848,1048576
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

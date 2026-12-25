@@ -32,12 +32,12 @@ else:
     if REPO is None:
         raise RuntimeError(f"cannot derive repository root from {SCRIPT}")
 LANE = REPO / "work/host_engine_loader_recovery"
-CANONICAL_SOURCE = REPO / "src/pc/host_timing_dispatch_5f20.c"
+CANONICAL_SOURCE = part("src/pc/host_timing_dispatch_5f20.c", REPO)
 POINTER_SOURCE = part("src/pc/host_source_table_pointer_cell_365a0.c", REPO)
 FLAG_SOURCE = part("src/pc/host_dispatch_flag_cell_7a01fc.c", REPO)
 RESET_CELL_SOURCE = part("src/pc/graphics_storage.cpp", REPO)
-ACCUMULATOR_CELL_SOURCE = REPO / "src/pc/host_timing_cell_91c470.c"
-PREVIOUS_TICK_CELL_SOURCE = REPO / "src/pc/host_timing_cell_91c474.c"
+ACCUMULATOR_CELL_SOURCE = part("src/pc/host_timing_cell_91c470.c", REPO)
+PREVIOUS_TICK_CELL_SOURCE = part("src/pc/host_timing_cell_91c474.c", REPO)
 RESET_CELL_MEASUREMENT = REPO / "evidence/host_timing_dispatch_recovery.json"
 PUBLISHED_SOURCE_PINS = REPO / "evidence/host_timing_dispatch_recovery.json"
 PUBLIC_RUNNER = REPO / "scripts/host_dispatch_differential.py"
@@ -426,9 +426,9 @@ def main(argv=None):
     source = CANONICAL_SOURCE.resolve()
     required_canonical = (source, POINTER_SOURCE, FLAG_SOURCE, RESET_CELL_SOURCE,
                           ACCUMULATOR_CELL_SOURCE, PREVIOUS_TICK_CELL_SOURCE,
-                          REPO / "src/pc/host_engine_loader.c",
-                          REPO / "src/pc/host_engine_select.c",
-                          REPO / "src/pc/host_engine_dispatch.c")
+                          part("src/pc/host_engine_loader.c", REPO),
+                          part("src/pc/host_engine_select.c", REPO),
+                          part("src/pc/host_engine_dispatch.c", REPO))
     missing = [str(path) for path in required_canonical if not path.is_file()]
     if missing:
         parser.error("required canonical source missing (private fallback disabled): " +

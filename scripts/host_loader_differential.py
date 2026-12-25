@@ -16,13 +16,14 @@ import sys
 import tempfile
 import traceback
 from pathlib import Path
+from unit_parts import part
 
 SCRIPT = Path(__file__).resolve()
 REPO = SCRIPT.parents[1]
 WORK = REPO / "work/host_loader_differential"
 SOURCE_DIR = REPO / "src/pc"
-LOADER_SOURCE = SOURCE_DIR / "host_engine_loader.c"
-SELECT_SOURCE = SOURCE_DIR / "host_engine_select.c"
+LOADER_SOURCE = part("src/pc/host_engine_loader.c")
+SELECT_SOURCE = part("src/pc/host_engine_select.c")
 HEADER_SOURCE = SOURCE_DIR / "host_engine_cells.h"
 FIXTURE_NAME = "loader_cells_fixture.c"
 PRIMARY = Path(r"D:\Prog\hercules_recon")
@@ -46,7 +47,6 @@ from unicorn.x86_const import (
     UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP,
     UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
-from unit_parts import part
 
 IMAGE_BASE = 0x400000
 SELECT_VA = IMAGE_BASE + 0x5CD0
@@ -96,6 +96,7 @@ EXTERNALS = {
     "_sprintf": SPRINTF_VA,
     "__splitpath": SPLITPATH_VA,
     "__stricmp": STRICMP_VA,
+    "_stricmp": STRICMP_VA,   # the unit calls it by its old name, an alias in OLDNAMES.LIB
     "_longjmp": LONGJMP_VA,
     "_archive_fatal": FATAL_VA,
 }

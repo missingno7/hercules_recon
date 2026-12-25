@@ -111,23 +111,23 @@ SYMBOLS={
 
 
 def build(source=None,out=None,frame_source=None):
-    source=source or ROOT/'src/pc/host_platform_sync.cpp'
+    source=source or part('src/pc/host_platform_sync.cpp')
     out=out or OUT
     out.mkdir(parents=True,exist_ok=True)
     assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
     verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[source,ROOT/'src/pc/host_platform_state_storage.c',
+    files=[source,part('src/pc/host_platform_state_storage.c'),
            frame_source or ROOT/'src/pc/host_frame_messages.cpp',part('src/pc/host_frame_state_storage.c'),
-           *[ROOT/p for p in ['src/pc/host_sound_channels.cpp','src/pc/host_sound_bank.cpp',
+           *[ROOT/p for p in [part('src/pc/host_sound_channels.cpp'),part('src/pc/host_sound_bank.cpp'),
             part('src/pc/host_sound_decoder.c'),part('src/pc/host_sound_decoder_tables.c'),
-            'src/pc/host_sound_bank_storage.c','src/pc/host_sound_scratch_storage.c',
-            'src/pc/audio_bank_release.cpp','src/pc/host_sound_channel_storage.cpp',
-            'src/pc/sound_bank_storage.cpp',part('src/pc/archive_storage.c'),
-            'src/pc/host_warm_delivery.cpp','src/pc/host_warm_delivery_storage.cpp',
+            part('src/pc/host_sound_bank_storage.c'),part('src/pc/host_sound_scratch_storage.c'),
+            part('src/pc/audio_bank_release.cpp'),part('src/pc/host_sound_channel_storage.cpp'),
+            part('src/pc/sound_bank_storage.cpp'),part('src/pc/archive_storage.c'),
+            part('src/pc/host_warm_delivery.cpp'),part('src/pc/host_warm_delivery_storage.cpp'),
             'src/pc/host_callback_storage.c',part('src/shared/registry_storage.c'),
-            'src/pc/audio_small_helpers.c','src/pc/audio_gain_storage.c',
+            part('src/pc/audio_small_helpers.c'),part('src/pc/audio_gain_storage.c'),
             'src/pc/host_cd_resume.c','src/pc/mci_pause.c','src/pc/mci_readiness.cpp',
-            'src/pc/mci_storage.c','src/pc/display_mode_setter.c',
+            'src/pc/mci_storage.c',part('src/pc/display_mode_setter.c'),
             part('src/pc/graphics_storage.cpp'),part('src/pc/host_system_key_storage.c'),
             part('src/pc/host_startup_storage.c'),part('src/pc/audio_suspend.cpp'),
             part('src/pc/audio_priority.cpp'),part('src/pc/audio_storage.cpp'),
@@ -237,6 +237,10 @@ __declspec(dllexport) void anchor(void) { graphics_native_05a50(); }
         data.append(dict(role=role,symbol=name,rva=hex(rva),bytes=width,provider=str(provider),backing='virtual_zero'if zero else'initialized'))
     for name,rva in [('_g_exe_436810',0x36810),('_g_exe_43682c',0x3682c),('_g_exe_43684c',0x3684c)]:
         value=original.get_data(rva,256).split(b'\0')[0]+b'\0'
+        if name not in owners:   # the pooled literal with these bytes, which the function uses at this address
+            name,=[n for n,x in owners.items()if n.startswith('??_C@')and x[0][0].sections[x[0][1]['section']-1]['data']==value]
+            sync=next(x['diagnostic']for x in measurements if x['role']=='sync')
+            assert sync['differing_bytes']or int(sync['symbols'][name],0)==rva   # a negative control is wrong on purpose
         co,symbol,provider=owners[name][0];sec=co.sections[symbol['section']-1]
         assert sec['data'][symbol['value']:symbol['value']+len(value)]==value
     release=next(x for x in measurements if x['role']=='release')

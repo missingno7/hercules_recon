@@ -68,6 +68,20 @@ class UnitPartTests(unittest.TestCase):
         self.assertIn('#include "%s"' % (self.root / 'src/pc/own.h').as_posix(), text)
         self.assertEqual({k: len(v) for k, v in zip('fc', parts.definitions(text))}, dict(f=1, c=0))
 
+    def test_a_cell_above_a_function_stays_declared(self):
+        (self.root / 'src/pc/u2.c').write_text('int g_top[2] = {0};\nint first(void) { return g_top[1]; }\nint g_end = 0;\n', 'utf-8')
+        self.table(old_c=[dict(file='src/pc/u2.c', functions=['first'])])
+        text = parts.part('src/pc/old.c', self.root).read_text('utf-8')
+        self.assertIn('extern int g_top[2];\nint first(void) { return g_top[1]; }\n', text)
+        self.assertNotIn('g_end', text)
+
+    def test_a_cell_part_declares_what_its_value_names(self):
+        (self.root / 'src/pc/u2.c').write_text('extern int g_other;\nextern int g_more;\nint *g_cell = &g_other;\n', 'utf-8')
+        self.table(old_c=[dict(file='src/pc/u2.c', cells=['g_cell'])])
+        text = parts.part('src/pc/old.c', self.root).read_text('utf-8')
+        self.assertIn('extern int g_other;\nint *g_cell = &g_other;\n', text)
+        self.assertNotIn('g_more', text)
+
     def test_a_cell_part_has_its_types_and_no_functions(self):
         self.table(cells_cpp=[dict(file='src/pc/rest.cpp'), dict(file='src/pc/u1.c', cells=['g_slots', 'g_names'])])
         text = parts.part('src/pc/cells.cpp', self.root).read_text('utf-8')

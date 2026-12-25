@@ -59,9 +59,9 @@ source_units = [
     ("cluster", "host_config_helpers", part("src/pc/host_config_helpers.c", source_root)),
     ("context", "host_config_context_setters", part("src/pc/host_config_context_setters.c", source_root)),
     ("cleanup", "cleanup_registry", part("src/pc/cleanup_registry.c", source_root)),
-    ("audio", "audio_small_helpers", source_root / "src/pc/audio_small_helpers.c"),
+    ("audio", "audio_small_helpers", part("src/pc/audio_small_helpers.c", source_root)),
     ("registry_storage", "registry_storage", part("src/shared/registry_storage.c", source_root)),
-    ("audio_storage", "audio_gain_storage", source_root / "src/pc/audio_gain_storage.c"),
+    ("audio_storage", "audio_gain_storage", part("src/pc/audio_gain_storage.c", source_root)),
     ("startup_storage", "host_startup_storage", part("src/pc/host_startup_storage.c", source_root)),
 ]
 for _, _, source in source_units:

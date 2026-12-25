@@ -112,13 +112,16 @@ def definitions(text):
 
 
 def cut(text, functions, cells):
-    """The text with only these definitions; other functions become prototypes, other cells disappear."""
+    """The text with only these definitions; other functions become prototypes. Other cells disappear, but one
+    that stands above a function was its declaration too, so that one stays declared."""
     have, data = definitions(text)
     missing = (set(functions) - set(have)) | (set(cells) - set(data))
     if missing:
         raise ValueError('The unit does not define ' + ', '.join(sorted(missing)))
     edits = [(start, end, head.rstrip() + ';') for name, (start, end, head) in have.items() if name not in functions]
-    edits += [(start, end, '') for name, (start, end) in data.items() if name not in cells]
+    last = max((start for start, _, _ in have.values()), default=0)
+    edits += [(start, end, 'extern ' + text[start:end].split('=')[0].rstrip(' ;') + ';' if start < last else '')
+              for name, (start, end) in data.items() if name not in cells]
     for start, end, new in sorted(edits, reverse=True):
         text = text[:start] + new + text[end:]
     return text
@@ -138,7 +141,7 @@ def c_linkage(text):
 
 
 def cells_only(text, cells, wrap):
-    """The includes, these variable definitions of a unit and the types they name."""
+    """The includes, these variable definitions of a unit, the types they name and the cells their values name."""
     _, data = definitions(text)
     missing = set(cells) - set(data)
     if missing:
@@ -151,6 +154,9 @@ def cells_only(text, cells, wrap):
         names = set(re.findall(r'(\w+)\s*(?:\[[^]]*\])?\s*;\s*$', declared) + re.findall(r'(?:struct|union|enum)\s+(\w+)\s*\{', declared))
         if names & set(re.findall(r'\w+', body)):
             body = declared + body
+    used = set(re.findall(r'\w+', body)) - set(cells)
+    body = ''.join(text[start:end] + '\n' for start, end, head in statements(text) if head is None and text[start:end].startswith('extern ')
+                   and '(' not in text[start:end] and used & set(re.findall(r'(\w+)\s*(?:\[[^]]*\])?\s*;$', text[start:end]))) + body
     return ''.join(lines) + (wrap % body)
 
 

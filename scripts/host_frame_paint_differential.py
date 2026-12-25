@@ -66,7 +66,7 @@ def build(source=None,out=None):
  source=source or SOURCE;out=out or OUT;out.mkdir(parents=True,exist_ok=True)
  assert sha(ORACLE)=='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
  verify_toolchain(DEFAULT_TOOLCHAIN)
- files=[source,*[ROOT/p for p in ['src/pc/graphics_update.cpp',part('src/pc/graphics_storage.cpp'),part('src/pc/fatal_storage.c')]]]
+ files=[source,*[ROOT/p for p in [part('src/pc/graphics_update.cpp'),part('src/pc/graphics_storage.cpp'),part('src/pc/fatal_storage.c')]]]
  # Same pinned historical MFC-first link inputs as the existing host graph.
  inputs=[
   ('mfc/lib/nafxcw.lib', '5d9c3585552412a9b94a9a0b7c3a4208061a76d48a6c3283518bfe9f674c9e22'),

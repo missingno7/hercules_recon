@@ -467,7 +467,7 @@ Related evidence: [renderer_contract/composition_ordering.md](../renderer_contra
 <a id="o24"></a>
 ### O24 — REQUIRED: Frame clear, remap and presentation order
 
-Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180); EXE `graphics_native_069a0` RVA `0x69a0`, [src/pc/graphics_palette.cpp:21](../src/pc/graphics_palette.cpp#L21).
+Sources: EXE `host_0ac60` RVA `0xac60`, [src/pc/host_gpu_0a3a0.c:180](../src/pc/host_gpu_0a3a0.c#L180); EXE `graphics_native_069a0` RVA `0x69a0`, [src/pc/u06440_graphics.cpp:235](../src/pc/u06440_graphics.cpp#L235).
 
 **Mechanism.** AC60 optionally clears, locks, traverses, requests 70C0(0xff) remap, unlocks and presents, then BD80. 69A0 palette application unlocks/clears/presents before applying palette entries. Remap has a guard and can skip pixel work.
 
@@ -582,7 +582,7 @@ Related evidence: [src/title/seq1.c](../src/title/seq1.c).
 <a id="o31"></a>
 ### O31 — REQUIRED: Movies and independent desktop/backbuffer text
 
-Sources: EXE `host_05450` RVA `0x5450`, [src/pc/host_movie_05350.cpp:89](../src/pc/host_movie_05350.cpp#L89); EXE `host_06440` RVA `0x6440`, [src/pc/host_graphics_06440.cpp:30](../src/pc/host_graphics_06440.cpp#L30).
+Sources: EXE `host_05450` RVA `0x5450`, [src/pc/u05350_platform.cpp:91](../src/pc/u05350_platform.cpp#L91); EXE `host_06440` RVA `0x6440`, [src/pc/u06440_graphics.cpp:57](../src/pc/u06440_graphics.cpp#L57).
 
 **Mechanism.** Movie slot148/EXE5450 copies decoded indexed rows directly into the locked view after palette operations, then presents; later restores palette. Slot149/EXE6440 TextOutA targets GetDC(NULL) in windowed mode or attached backbuffer DC fullscreen. These bypass the OT.
 

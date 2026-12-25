@@ -15,7 +15,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=ROOT/'work/host_graphics_startup_public')
 parser.add_argument('--native-exe',type=Path,default=Path('D:/Prog/hercules_recon/work/discs/pc_install/HERCULES.EXE'))
 args=parser.parse_args();OUT=args.output.resolve();assert OUT.is_relative_to((ROOT/'work').resolve());OUT.mkdir(parents=True,exist_ok=True)
-SOURCE=ROOT/'src/pc/host_graphics_startup.cpp';ORACLE=args.native_exe.resolve()
+SOURCE=part('src/pc/host_graphics_startup.cpp');ORACLE=args.native_exe.resolve()
 ORACLE_SHA='587ae2e90fd2d1827dab6a2745340240e500846f974f718278e2a50199769c1d'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pack=lambda v:struct.pack('<I',v&0xffffffff)
 PROFILE={'startup':('_host_service_72a0',0x72a0,544),'mode':('_host_graphics_mode_callback_7170@8',0x7170,48),'lock':('_graphics_native_06ff0',0x6ff0,208)}
@@ -43,7 +43,7 @@ def members(data):
         yield index,payload;position=start+size+(size&1);index+=1
 def build():
     assert sha(ORACLE)==ORACLE_SHA;tool=verify_toolchain(DEFAULT_TOOLCHAIN)
-    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_graphics_startup_storage.c',part('src/pc/graphics_storage.cpp'),'src/pc/graphics_lock.cpp',part('src/pc/graphics_lock_storage.c'),part('src/pc/host_system_key_storage.c'),part('src/pc/fatal_storage.c')]]]
+    files=[SOURCE,*[ROOT/p for p in ['src/pc/host_graphics_startup_storage.c',part('src/pc/graphics_storage.cpp'),part('src/pc/graphics_lock.cpp'),part('src/pc/graphics_lock_storage.c'),part('src/pc/host_system_key_storage.c'),part('src/pc/fatal_storage.c')]]]
     libraries=[DEFAULT_TOOLCHAIN/'lib'/p for p in ['libcmt.lib','kernel32.lib','user32.lib','gdi32.lib','ddraw.lib']]
     map_path=Path('D:/Prog/hercules_recon/work/library_map/library_map.json')
     watched=[*files,*libraries,ORACLE,map_path,Path(__file__),*[ROOT/p for p in ['scripts/coff.py','scripts/match.py','scripts/masked.py','scripts/pe.py','scripts/env.py','toolchains/manifest.json']],DEFAULT_TOOLCHAIN/'include/ddraw.h',DEFAULT_TOOLCHAIN/'include/wingdi.h']
