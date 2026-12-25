@@ -1,0 +1,107 @@
+{
+ "evidence_files": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "evidence/g_26110_bindings_2026_10_26.json": "41d0e12420a75ba9fa18a7711c49c08aeb13bb25f1803d2a88d8e518f77c9e6c",
+  "evidence/scale_resource_callbacks_bindings_2026_10_25.json": "7cad6a927b941c159de5dfba8cbfd1fcf52dc0c6b6ff2c950cf9b2400886115e",
+  "evidence/velocity_y_orefs2_reference_review.json": "c2ca53d6aa921a6c3fb359cc29726a3212226271457551a462433bf8fd1bf8ad",
+  "src/eng1/resource_callbacks.c": "b2bfcd617f8a50b476368f24bbcaa8ce1733dd50d2d945652ad47e923570857c",
+  "src/title/r04d80.c": "d10826fb5198025cea26adc93ccc2828056806b3ac0ca3c6626ee9406e203fe4"
+ },
+ "function_identities": {
+  "eng1.resource_reset": {
+   "accepted_proof": {
+    "bindings_path": "evidence/scale_resource_callbacks_bindings_2026_10_25.json",
+    "bindings_sha256": "d28c930c64021704ad91f691f903a69c3ef8417425521368b8feebfd1df921bb",
+    "compiled_sha256": "148d0a2f479a0bff46d7e79d2df27c40fe9148c60a2d38206955c96fe276a23a"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "recovery.json#functions.eng1.resource_reset; accepted row of the called entry, not derived from the pending caller",
+   "rva": 13600,
+   "size": 32,
+   "source": "src/eng1/resource_callbacks.c",
+   "source_sha256": "b2bfcd617f8a50b476368f24bbcaa8ce1733dd50d2d945652ad47e923570857c",
+   "symbol": "_resource_reset",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  },
+  "eng1.shared_037a0": {
+   "accepted_proof": {
+    "bindings_path": "evidence/g_26110_bindings_2026_10_26.json",
+    "bindings_sha256": "11ac4bdaabf1a8adecba5826def52aa6cd4e63f6a7c6501226aef3498c3f856a",
+    "compiled_sha256": "3cd0010be9e85e6a6cb79f4b51be01f20933207fa200813941a3884cb785048a"
+   },
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "origin": "recovery.json#functions.eng1.shared_037a0; the FUNCTION_MATCH_RELOCATED ledger row is the independent identity source, not derived from the pending caller",
+   "rva": 14240,
+   "size": 112,
+   "source": "src/title/r04d80.c",
+   "source_sha256": "d10826fb5198025cea26adc93ccc2828056806b3ac0ca3c6626ee9406e203fe4",
+   "symbol": "_title_04dd0",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "target_sha256": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757"
+  }
+ },
+ "functions": {
+  "eng1.shared_03750": {
+   "symbols": {
+    "_g_26110": {
+     "evidence": [
+      "evidence/g_26110_review_2026_10_26.json#module_storage.ENG1.DLL",
+      "evidence/g_26110_review_2026_10_26.json#module_storage.ENG1.DLL",
+      "evidence/resource_data_source.json#rows",
+      "evidence/fx_graph_controls_2026_10_11.json#resource_binding"
+     ],
+     "kind": "data",
+     "references": [
+      {
+       "addend": 16,
+       "offset": 16,
+       "type": 6
+      },
+      {
+       "addend": 18,
+       "offset": 57,
+       "type": 6
+      }
+     ],
+     "rva": 380640,
+     "sha256": "4ba542e0c2ac3b325b4ac9a1a9e68699cfd9ec288b80b17abe6885509bdcd4be",
+     "size": 1620
+    },
+    "_title_04b50": {
+     "evidence": [
+      "evidence/velocity_y_orefs2_reference_review.json#callee_identities.ENG1.DLL:_title_04b50",
+      "function_identities:eng1.resource_reset"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 47,
+       "type": 20
+      }
+     ],
+     "rva": 13600,
+     "size": 32
+    },
+    "_title_04dd0": {
+     "evidence": [
+      "function_identities:eng1.shared_037a0"
+     ],
+     "kind": "function",
+     "references": [
+      {
+       "addend": 0,
+       "offset": 32,
+       "type": 20
+      }
+     ],
+     "rva": 14240,
+     "size": 112
+    }
+   }
+  }
+ },
+ "schema": 1,
+ "scope": "Focused references binding for eng1.shared_03750: symbol records copied from accepted bindings or issued from unique accepted/masked-equal ledger rows; 0 opaque indirect transfer site(s) claim instruction identity only. No acceptance claim."
+}

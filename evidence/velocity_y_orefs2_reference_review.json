@@ -1,0 +1,313 @@
+{
+ "schema": 1,
+ "task_id": "velocity_j/orefs2",
+ "profile": "opaque-indirect-call-v1",
+ "scope": "Native review of near indirect CALL sites admitted as opaque-indirect-call-v1: instruction identity only. Every target is explicitly unidentified and no calling convention, argument use or runtime ABI compatibility is claimed. Static bytes only; no original execution.",
+ "targets": {
+  "assets/pc/HERCULES/ENG1.DLL": "01b78ae814892007bb6031b2470f10e09bdd912fdb8d30de9f4cfea7c638f757",
+  "assets/pc/HERCULES/ENG3.DLL": "aefa1147deae55c4cb2290282f5142df00baa49a9cd59f671f7a3ce5b8b7fca7"
+ },
+ "call_sites": {
+  "eng3.13860@0x3f": {
+   "row": "eng3.13860",
+   "offset": 63,
+   "rva": "0x1389f",
+   "bytes": "ff903c030000",
+   "disassembly": "call dword ptr [eax + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "eax",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.13860@0x7d": {
+   "row": "eng3.13860",
+   "offset": 125,
+   "rva": "0x138dd",
+   "bytes": "ff913c030000",
+   "disassembly": "call dword ptr [ecx + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "ecx",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.13860@0xc5": {
+   "row": "eng3.13860",
+   "offset": 197,
+   "rva": "0x13925",
+   "bytes": "ff923c030000",
+   "disassembly": "call dword ptr [edx + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "edx",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.13860@0x10c": {
+   "row": "eng3.13860",
+   "offset": 268,
+   "rva": "0x1396c",
+   "bytes": "ff903c030000",
+   "disassembly": "call dword ptr [eax + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "eax",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.13860@0x154": {
+   "row": "eng3.13860",
+   "offset": 340,
+   "rva": "0x139b4",
+   "bytes": "ff913c030000",
+   "disassembly": "call dword ptr [ecx + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "ecx",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.13860@0x1a8": {
+   "row": "eng3.13860",
+   "offset": 424,
+   "rva": "0x13a08",
+   "bytes": "ff923c030000",
+   "disassembly": "call dword ptr [edx + 0x33c]",
+   "operand": {
+    "form": "memory",
+    "base": "edx",
+    "index": null,
+    "scale": 1,
+    "disp": 828
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  },
+  "eng3.29ea0@0xbc": {
+   "row": "eng3.29ea0",
+   "offset": 188,
+   "rva": "0x29f5c",
+   "bytes": "ff5110",
+   "disassembly": "call dword ptr [ecx + 0x10]",
+   "operand": {
+    "form": "memory",
+    "base": "ecx",
+    "index": null,
+    "scale": 1,
+    "disp": 16
+   },
+   "target": "unidentified",
+   "abi": "unclaimed"
+  }
+ },
+ "callee_identities": {
+  "ENG1.DLL:_eng1_native_code_target_002a880": {
+   "symbol": "_eng1_native_code_target_002a880",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "rva": "0x2a880",
+   "size": 208,
+   "native_span_sha256": "d414b3b121bc82b26edbc5f47a6e0c596e13d0c3db8e0f4ef8905680ce02ee24",
+   "direct_callers_outside_batch": [
+    {
+     "rva": "0x2a3df",
+     "bytes": "e89c040000",
+     "host": "eng1.2a3d0",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    },
+    {
+     "rva": "0x2a46f",
+     "bytes": "e80c040000",
+     "host": "eng1.2a460",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    },
+    {
+     "rva": "0x2a66f",
+     "bytes": "e80c020000",
+     "host": "eng1.2a660",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    }
+   ],
+   "scope": "Entry identity only; nothing about the callee is accepted here.",
+   "prior_review": "evidence/spatial_predicates_references_2026_10_25.json#function_entries._actor_bounds_2a880",
+   "basis": "Accepted bindings already use this reviewed native entry under its other name; the caller spells the entry by its address."
+  },
+  "ENG1.DLL:_title_04b50": {
+   "symbol": "_title_04b50",
+   "target": "assets/pc/HERCULES/ENG1.DLL",
+   "rva": "0x3520",
+   "size": 32,
+   "native_span_sha256": "6aa1ca86d36db469b15590c8b307b41dae8f931a9b1cdc688d5aa0f8a953f42d",
+   "direct_callers_outside_batch": [
+    {
+     "rva": "0x3861",
+     "bytes": "e8bafcffff",
+     "host": "eng1.resource_load_failed",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    },
+    {
+     "rva": "0x282cb",
+     "bytes": "e850b2fdff",
+     "host": "eng1.resource_action_dispatch",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    },
+    {
+     "rva": "0xbb6f",
+     "bytes": "e8ac79ffff",
+     "host": "eng1.native_code_target_00bb10",
+     "host_status": "FUNCTION_MATCH_RELOCATED"
+    }
+   ],
+   "scope": "Entry identity only; nothing about the callee is accepted here.",
+   "ledger_row": "eng1.resource_reset",
+   "ledger_status": "FUNCTION_MATCH_RELOCATED",
+   "ledger_symbol": "_resource_reset",
+   "body": {
+    "source": "src/title/u02b70.c",
+    "flags": [
+     "/O2"
+    ],
+    "symbol": "_title_04b50",
+    "source_sha256": "0be560c92f2b5ab51fdc9b36dc9b4fd2a15246ede1d1a49420668c196a1b7def",
+    "places_in_all_code": [
+     "0x3520"
+    ],
+    "equal_outside_relocations": true,
+    "loader_fixups_equal_dir32_fields": true
+   },
+   "basis": "The canonical function with exactly this name compiles to the original bytes at this entry and at no other place in the executable code; the same entry has its own ledger row under the name the module uses."
+  }
+ },
+ "symbols": {
+  "ENG1.DLL:$SG528": {
+   "kind": "initialized data",
+   "rva": "0x4dbec",
+   "size": 8,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 4,
+   "sha256": "8bebdd01c4470a20344d577bc2e4926c0843916c589e893ba026b8fd479639d0",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:$SG531": {
+   "kind": "initialized data",
+   "rva": "0x4dbf4",
+   "size": 24,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 21,
+   "sha256": "917206e3700296febc3f6bd16637f61fd3c5e056eb5e75099e2b3c8f1e23673b",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:$SG532": {
+   "kind": "initialized data",
+   "rva": "0x4dc0c",
+   "size": 28,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 26,
+   "sha256": "79030bfd48790256c052534ba56a7d7b6a90eb8e8760fd6f455e172f2dca9340",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:$SG534": {
+   "kind": "initialized data",
+   "rva": "0x4dc28",
+   "size": 11,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 10,
+   "sha256": "ddcc2e7ded72524c02d5ac5b492838f9ca56050aaa85643271d7272b54300050",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_attachments_66a20": {
+   "kind": "initialized data",
+   "rva": "0x66a20",
+   "size": 304,
+   "source": "src/eng1/high_actor_attachment_66a20_data.c",
+   "nonzero_bytes": 52,
+   "sha256": "9c0b2f1815ce83df4f47853f33b0e5bad620541be4724aa4a6d74dc88ae67b0f",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_program_670a8": {
+   "kind": "initialized data",
+   "rva": "0x670a8",
+   "size": 20,
+   "source": "src/eng1/high_actor_program_670a8_data.c",
+   "nonzero_bytes": 12,
+   "sha256": "a36972e2c7e039d123808c2ef5dc5c50e2553d68283c4d33150c8a51247e2c64",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG1.DLL:_g_eng1_program_670c0": {
+   "kind": "initialized data",
+   "rva": "0x670c0",
+   "size": 20,
+   "source": "src/eng1/high_actor_program_670c0_data.c",
+   "nonzero_bytes": 13,
+   "sha256": "0776fea107c64d011b168db72140e085d04df8398839ab0190b0f48ad48eac55",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG3.DLL:$SG526": {
+   "kind": "initialized data",
+   "rva": "0x35470",
+   "size": 8,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 4,
+   "sha256": "8bebdd01c4470a20344d577bc2e4926c0843916c589e893ba026b8fd479639d0",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG3.DLL:$SG529": {
+   "kind": "initialized data",
+   "rva": "0x35478",
+   "size": 24,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 21,
+   "sha256": "917206e3700296febc3f6bd16637f61fd3c5e056eb5e75099e2b3c8f1e23673b",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG3.DLL:$SG530": {
+   "kind": "initialized data",
+   "rva": "0x35490",
+   "size": 28,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 26,
+   "sha256": "79030bfd48790256c052534ba56a7d7b6a90eb8e8760fd6f455e172f2dca9340",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  },
+  "ENG3.DLL:$SG532": {
+   "kind": "initialized data",
+   "rva": "0x354ac",
+   "size": 11,
+   "source": "src/eng1/sound_od.c",
+   "nonzero_bytes": 10,
+   "sha256": "ddcc2e7ded72524c02d5ac5b492838f9ca56050aaa85643271d7272b54300050",
+   "placements_in_image": 1,
+   "basis": "The complete relocation-free allocation of the canonical definition occurs exactly once in the original image, at this address."
+  }
+ }
+}
