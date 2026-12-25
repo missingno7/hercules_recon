@@ -2584,7 +2584,7 @@
     {
       "rva": "0x3870",
       "symbol": "_resource_cancel",
-      "source": "src/title/r04d80.c",
+      "source": "src/title/u048a0.c",
       "implementation_status": "plausible_unverified",
       "evidence": "recovery.json eng1.shared_03870; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Three provider-installed callbacks/state dependencies; historical TU unknown.",
@@ -2612,7 +2612,7 @@
     {
       "rva": "0x38d0",
       "symbol": "_resource_destroy",
-      "source": "src/title/r04d80.c",
+      "source": "src/title/u048a0.c",
       "implementation_status": "plausible_unverified",
       "evidence": "recovery.json eng1.shared_038d0; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "One bounded destroy helper using the independently writer-backed 20-byte resource record and observed free callback wrapper; original source/TU ownership is unknown.",
@@ -2622,7 +2622,7 @@
     {
       "rva": "0x3750",
       "symbol": "_title_04d80",
-      "source": "src/title/r04d80.c",
+      "source": "src/title/u048a0.c",
       "implementation_status": "plausible_unverified",
       "evidence": "recovery.json eng1.shared_03750; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Two directly connected ENG1 readiness dependencies with independently bounded spans; the larger resource-loading source unit remains unknown.",
@@ -2632,7 +2632,7 @@
     {
       "rva": "0x37a0",
       "symbol": "_resource_metadata_scan",
-      "source": "src/title/r04d80.c",
+      "source": "src/title/u048a0.c",
       "implementation_status": "plausible_unverified",
       "evidence": "recovery.json eng1.shared_037a0; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Two directly connected ENG1 readiness dependencies with independently bounded spans; the larger resource-loading source unit remains unknown.",
@@ -3931,7 +3931,7 @@
     {
       "rva": "0x5660",
       "symbol": "_dispatch_local_05660",
-      "source": "src/title/u02b70.c",
+      "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_05660; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Metadata follows the existing reviewed omission/provider selection; no new body or matching claim.",
@@ -3940,7 +3940,7 @@
     {
       "rva": "0x56c0",
       "symbol": "_dispatch_local_056c0",
-      "source": "src/title/u02b70.c",
+      "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_056c0; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status FUNCTION_MATCH_RELOCATED is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Metadata follows the existing reviewed omission/provider selection; no new body or matching claim.",
@@ -3949,7 +3949,7 @@
     {
       "rva": "0x5710",
       "symbol": "_title_04760",
-      "source": "src/title/u02b70.c",
+      "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_05710; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Selected native ENG1 token reset provider uses the existing matching-ledger spelling; no new function body or acceptance.",
@@ -3958,7 +3958,7 @@
     {
       "rva": "0x5780",
       "symbol": "_dispatch_local_05780",
-      "source": "src/title/u02b70.c",
+      "source": "src/title/u046b0.c",
       "implementation_status": "reconstructed",
       "evidence": "recovery.json eng1.shared_05780; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "contract": "Metadata follows the existing reviewed omission/provider selection; no new body or matching claim.",
@@ -4284,7 +4284,7 @@
     {
       "rva": "0x3410",
       "symbol": "_title_04a40",
-      "source": "src/title/u02b70.c",
+      "source": "src/title/u048a0.c",
       "evidence": "recovery.json eng1.shared_03410; shared_function_projections selects its canonical donor body and recorded link_symbols. Existing ledger status CODEGEN_SIMILAR is unchanged; this metadata selects a runtime provider and grants no matching acceptance.",
       "implementation_status": "behaviorally_validated_limited",
       "contract": "Two-arg cdecl FF-byte scan; eachmatching id withNULLreferences invokes source3540(id,0), thenauxWORD2.",
@@ -8121,6 +8121,11 @@
         "function": "eng1_color_profile_5dc0",
         "provider": "src/eng1/color.c",
         "reason": "Retain one existing real provider; omitted body becomes its typed declaration in derived source. The recorded provider elsewhere is kept; lane x2 region copy omitted (2026-10-20)."
+      },
+      {
+        "function": "title_04760",
+        "provider": "src/title/u046b0.c",
+        "reason": "shared_function_projections takes this function from the provider; the body here is retained for proof."
       }
     ],
     "src/eng1/color.c": [
@@ -8318,17 +8323,25 @@
         "ledger_id": "eng1.od_07cde",
         "reason": "Select the exact recovery.json body once at this native RVA; replace this distinct-symbol duplicate with its typed declaration. Provider reconciliation2026-12-06."
       }
+    ],
+    "src/eng1/descriptor_resource_reload.c": [
+      {
+        "function": "title_04a40",
+        "provider": "src/title/u048a0.c",
+        "reason": "shared_function_projections takes this function from the provider; the body here is retained for proof."
+      }
+    ],
+    "src/shared/resource_readiness.c": [
+      {
+        "function": "title_04d80",
+        "provider": "src/title/u048a0.c",
+        "reason": "shared_function_projections takes this function from the provider; the body here is retained for proof."
+      }
     ]
   },
   "shared_function_projections": {
     "src/title/u02b70.c": {
       "functions": [
-        {
-          "id": "eng1.shared_03410",
-          "provider": "title_04a40",
-          "omit_source": "src/eng1/descriptor_resource_reload.c",
-          "omit_function": "title_04a40"
-        },
         {
           "id": "eng1.shared_03cd0",
           "provider": "title_02dc0",
@@ -8364,37 +8377,9 @@
           "provider": "title_04410",
           "omit_source": "src/eng1/sprite_unit_03cd0.c",
           "omit_function": "title_04410"
-        },
-        {
-          "id": "eng1.shared_05660",
-          "provider": "dispatch_local_05660",
-          "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_05660"
-        },
-        {
-          "id": "eng1.shared_056c0",
-          "provider": "title_04710",
-          "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_056c0"
-        },
-        {
-          "id": "eng1.shared_05710",
-          "provider": "title_04760",
-          "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "title_04760"
-        },
-        {
-          "id": "eng1.shared_05780",
-          "provider": "dispatch_local_05780",
-          "omit_source": "src/eng1/sprite_unit_03cd0.c",
-          "omit_function": "dispatch_local_05780"
         }
       ],
       "code_bindings": {
-        "title_04b70": {
-          "provider": "title_04b70",
-          "rva": "0x3540"
-        },
         "title_03050": {
           "provider": "eng1_03f60",
           "rva": "0x3f60"
@@ -8454,13 +8439,19 @@
         "title_042d0": {
           "provider": "release_actor_resource_state",
           "rva": "0x51d0"
-        },
-        "title_04710": {
-          "provider": "title_04710",
-          "rva": "0x56c0"
         }
       },
       "context_before_function": "title_02b70",
+      "types": [
+        "TitleCell"
+      ],
+      "declarations": "extern TitleCell g_render_cells[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_29590[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
+      "context_edits": [
+        {
+          "before": "void title_047d0(int a, int v, int b);",
+          "after": "void title_047d0(unsigned short *src, int row, int n);"
+        }
+      ],
       "extern_storage": [
         "g_2df40",
         "g_display_draw_flag",
@@ -8476,11 +8467,50 @@
         "g_2dfa0",
         "g_2dfa4",
         "g_objects_800"
+      ]
+    },
+    "src/title/u046b0.c": {
+      "functions": [
+        {
+          "id": "eng1.shared_05660",
+          "provider": "dispatch_local_05660",
+          "omit_source": "src/eng1/sprite_unit_03cd0.c",
+          "omit_function": "dispatch_local_05660"
+        },
+        {
+          "id": "eng1.shared_056c0",
+          "provider": "title_04710",
+          "omit_source": "src/eng1/sprite_unit_03cd0.c",
+          "omit_function": "dispatch_local_056c0"
+        },
+        {
+          "id": "eng1.shared_05710",
+          "provider": "title_04760",
+          "omit_source": "src/eng1/sprite_unit_03cd0.c",
+          "omit_function": "title_04760"
+        },
+        {
+          "id": "eng1.shared_05780",
+          "provider": "dispatch_local_05780",
+          "omit_source": "src/eng1/sprite_unit_03cd0.c",
+          "omit_function": "dispatch_local_05780"
+        }
       ],
-      "types": [
-        "TitleCell"
-      ],
-      "declarations": "extern TitleCell g_render_cells[256];\nextern signed char g_264f8[];\nextern signed char g_264f0[4];\nextern unsigned char g_26508[0x70];\nextern unsigned char g_29590[0x400];\nvoid title_0c6d0(int);\nvoid title_041d0(void);\nint title_04b70(int, int);\n",
+      "code_bindings": {
+        "title_046b0": {
+          "provider": "dispatch_local_05660",
+          "rva": "0x5660"
+        },
+        "title_047d0": {
+          "provider": "dispatch_local_05780",
+          "rva": "0x5780"
+        },
+        "title_04710": {
+          "provider": "title_04710",
+          "rva": "0x56c0"
+        }
+      },
+      "context_before_function": "title_046b0",
       "context_edits": [
         {
           "before": "void title_047d0(int a, int v, int b);",
@@ -8488,8 +8518,14 @@
         }
       ]
     },
-    "src/title/r04d80.c": {
+    "src/title/u048a0.c": {
       "functions": [
+        {
+          "id": "eng1.shared_03410",
+          "provider": "title_04a40",
+          "omit_source": "src/eng1/descriptor_resource_reload.c",
+          "omit_function": "title_04a40"
+        },
         {
           "id": "eng1.shared_03870",
           "provider": "resource_cancel",
@@ -8516,6 +8552,10 @@
         }
       ],
       "code_bindings": {
+        "title_04b70": {
+          "provider": "title_04b70",
+          "rva": "0x3540"
+        },
         "title_04b50": {
           "provider": "resource_reset",
           "rva": "0x3520"
@@ -8545,7 +8585,7 @@
         "title_engine.h",
         "title_slots.h"
       ],
-      "declarations": "void title_04b50(int);\nint title_04dd0(int, int);\nvoid title_0c2d0(void);\nvoid title_0c330(int);\n"
+      "declarations": "void title_04b50(int);\nint title_04dd0(int, int);\nvoid title_0c2d0(void);\nvoid title_0c330(int);\nint title_04b70(int, int);\n"
     },
     "src/title/u0c1f0.c": {
       "functions": [

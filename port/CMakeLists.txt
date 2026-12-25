@@ -44,7 +44,7 @@ add_subdirectory("${HERCULES_ROOT}/renderer_contract" renderer_contract EXCLUDE_
 
 set(compat_title_units r16110 u0cc90)
 if(MINGW)
-    list(APPEND compat_title_units u02b70 u0c1f0)
+    list(APPEND compat_title_units u02b70 u046b0 u0c1f0)
     set(compat_title_options --mingw)
 endif()
 foreach(unit IN LISTS compat_title_units)

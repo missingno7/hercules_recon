@@ -1,5 +1,5 @@
 /* TITLE 0x2a80: initializes both display buffers' drawing and display environments. Its unit is
-   open: it lies between the 0x1de0..0x28c0 unit and the 0x2b70..0x4b70 unit (u02b70.c). */
+   open: it lies between the 0x1de0..0x28c0 unit and the 0x2b70..0x4660 unit (u02b70.c). */
 #include "title_screen.h"
 #include "title_gpu.h"
 

@@ -1,9 +1,9 @@
-/* TITLE unit 0x2b70..0x4b70 (C): one object by its private .bss (0x29590..0x29da0, shared by 0x2b70,
-   0x3da0, 0x41d0, 0x48a0, 0x4b70) and its .data (0x220d0..0x2214b with 0x4b70's literals last).
-   Consolidated from the region files r02a80.c, r03d10.c and r04610.c; functions in address order.
-   Measured VC5 compiler steering: <string.h> supplies memset. The additional
-   <wchar.h> preserves the cell shift order in 0x3740 and the existing matches
-   including 0x3da0. Original include choices are unknown. */
+/* TITLE.DLL 0x2b70..0x469f: the sprite object (ENG1 0x3cd0.., ENG3 0x8ca0..). Its initialized data are 0x220d0..0x220ff, its
+   object zeros 0x29590..0x29d97. The palette cache (u046b0.c) and the resources (u048a0.c) follow it in TITLE only.
+   The variables without a value at 0x2d2a0..0x2dfb7 are one group in the order of their names, with the palette cells and
+   g_title_frame_loading_slot among those of the sprites. So this file declares them all, as a common header would.
+   Measured VC5 compiler steering: <string.h> supplies memset. <wchar.h> and the declarations of the palette cells, which this
+   file does not use, keep the operand order of 0x3100, 0x3420, 0x3740, 0x39b0 and 0x3da0. Original include choices are unknown. */
 #include <string.h>
 #include <wchar.h>
 /* The enhanced ENG1 projection supplies the typed scene_notify.h interface as a
@@ -1166,8 +1166,6 @@ void title_04410(TitleObject *p)
 }
 
 void clear_actor(TitleObject *p);
-int title_04b70(int idx, int flag);
-void title_04f00(int i);
 void title_0c690(void *p, int n);
 void title_0c890(void *p, int n);
 
@@ -1264,320 +1262,14 @@ void title_04660(void)
     else
         g_2df40 = (TitlePrim *)g_2bb24;
 }
-
-/* f_46b0 */
-unsigned char title_046b0(unsigned short key, unsigned int f)
-{
-    unsigned int flag = ((f & 0x80) | 2) >> 1;
-    struct TitleTabEntry *p;
-    int i;
-    for (p = g_sprite_clut_cache, i = 0; i < 0x20; p++, i++) {
-        if (p->b_02 == key) {
-            p->a_00++;
-            return (unsigned char)i;
-        }
-    }
-    for (p = g_sprite_clut_cache, i = 0; i < 0x20; p++, i++) {
-        if (p->a_00 == 0) {
-            g_sprite_clut_cache[i].b_02 = key;
-            g_sprite_clut_cache[i].a_00 = (unsigned short)flag;
-            return (unsigned char)(i | 0x80);
-        }
-    }
-    return (unsigned char)(i | 0xff);
-}
-
-unsigned char title_04710(char *p, int b, int c, int d)
-{
-    unsigned int v = title_046b0(b, d);
-    if ((v & 0x80) == 0x80) {
-        v &= 0x7f;
-        title_047d0((int)p, v, c);
-    }
-    return v;
-}
-
-/* f_4760 */
-void title_04760(void)
-{
-    struct TitleTabEntry *p = g_sprite_clut_cache;
-    int i = 0x20;
-    do {
-        p->b_02 = 0xffff;
-        p->a_00 = 0;
-        p++;
-    } while (--i != 0);
-    g_default_palette = title_04710((char *)g_22108, 0x7641, 0x20, 5);
-}
-
-/* f_47a0 (integrator) */
-struct TitleTabEntry *title_047a0(TitleObject *c)
-{
-    struct TitleTabEntry *entry;
-    if (c->unknown_01e != 0xff) {
-        entry = &g_sprite_clut_cache[c->unknown_01e];
-        entry->a_00--;
-        c->unknown_01e = 0xff;
-        c->unknown_01d = 0xff;
-        return entry;
-    }
-}
-
-/* f_47d0 */
-void title_047d0(unsigned short *src, int row, int n)
-{
-    unsigned short *dst;
-    int i;
-    dst = (unsigned short *)(g_2df44 + (row << 9));
-    if (n != 0x100) {
-        *dst++ = 0;
-        for (i = 1; i < n; i++)
-            *dst++ = src[i] | 0x8000;
-    } else {
-        for (i = 0x100; i != 0; i--)
-            *dst++ = *src++;
-    }
-    if (n != 0x100 && n < 0x100) {
-        i = 0x100 - n;
-        do {
-            *dst = dst[-n];
-            dst++;
-        } while (--i != 0);
-    }
-    g_title_palette_dirty = 1;
-}
-
-/* f_4870 */
-void title_04870(void)
-{
-    if (g_title_palette_dirty) {
-        title_0c890(&g_22100, g_2df44);
-        g_title_palette_dirty = 0;
-    }
-}
-
-/* 0x48a0: reset the title animation state and rebuild every loaded slot's frame index.
-   For each loaded slot (state 3) the count+1 index words are cleared; then each entry i whose
-   descriptor word (in the descriptor array that follows the index, d = table + (count + 2) * 4)
-   has bit 0x40 and a nonzero part count gets index flag 0x40 and the result of 0x3da0 over its
-   part list, after the slot's 8-byte header entry (d + d[0].w * 4 + 4) is copied to *g_2bb50. */
-int title_0c310(int a);
-void title_04f40(const unsigned char *a, const unsigned char *b);
-void title_04a10(const unsigned char *a, const unsigned char *b);
-void title_04fe0(void);
-void title_0c6f0(void);
 void title_0c6d0(int a);
-void title_0c700(void);
 unsigned short title_03da0(unsigned char *q, int n, int m);
 
-void title_048a0(const unsigned char *a, const unsigned char *b)
-{
-    int j;
-    unsigned short *p;
-    long *d;
-    long *src;
-    unsigned char *s;
-    unsigned char *q;
-    unsigned short *e;
-    unsigned char n;
-    int i;
 
-    g_29d94 = 0;
-    g_29d90 = 0;
-    title_04f40(a, b);
-    title_0c310(0);
-    title_04fe0();
-    title_04a10(a, b);
-    if (g_sprite_view.shape_count_22)
-        g_26110[0].state_10 = 3;
-    for (j = 1; j < 18; j++) {
-        p = (unsigned short *)g_26110[j].table_0c;
-        if (p != 0 && g_26110[j].state_10 == 3) {
-            for (i = 0; i <= g_26110[j].count_04; i++) {
-                p[0] = 0;
-                p[1] = 0;
-                p += 2;
-            }
-            for (i = 1; i <= g_26110[j].count_04; i++) {
-                d = (long *)g_26110[j].table_0c + g_26110[j].count_04 + 2;
-                if (d[i] & 0x40) {
-                    s = (unsigned char *)d + (d[i] >> 8);
-                    n = *s++;
-                    if (n != 0) {
-                        e = (unsigned short *)g_26110[j].table_0c + i * 2;
-                        e[0] = 0x40;
-                        q = s + (signed char)*s * 6 + 5;
-                        src = d + *(unsigned short *)d + 1;
-                        ((long *)g_engine_interface.data_010)[0] = src[0];
-                        ((long *)g_engine_interface.data_010)[1] = src[1];
-                        e[1] = title_03da0(q + 2, n, 0x40);
-                    }
-                }
-            }
-        }
-    }
-    title_0c6f0();
-    title_041d0();
-    title_0c6d0(0);
-    title_0c700();
-}
-
-/* 0x4a10, moved from calibration/title_control.c */
-void title_04a40(const unsigned char *s, int x);
-
-void title_04a10(const unsigned char *first, const unsigned char *second)
-{
-    int index;
-    for (index = 0; index < 18; ++index) {
-        title_04a40(first, index);
-        title_04a40(second, index);
-    }
-}
-
-/* f_4a40 */
-void title_04a40(const unsigned char *s, int x)
-{
-    unsigned int c;
-    if (s == 0)
-        return;
-    c = *s++;
-    if (c == 0xff)
-        return;
-    do {
-        if (c == (unsigned int)x && g_26110[c].table_0c == 0) {
-            title_04b70(c, 0);
-            g_26110[c].state_12 = 2;
-        }
-        c = *s++;
-    } while (c != 0xff);
-}
-
-/* 0x4aa0 96 */
-/* 0x4aa0: start the asynchronous load of the next requested slot (state 1) after the last one. */
-/* The three slot cells follow the decoder counters at 29d98..29da3.
-   VC5 emits explicit zeros in definition order. */
-static unsigned long g_29d98 = 0;
-static unsigned long g_29d9c = 0;
-static int g_29da0 = 0;
-
-void title_04aa0(void)
-{
-    int n;
-
-    if (g_engine_interface.context_004->mode_09c != 0 || g_engine_interface.context_004->blocked_0df != 0)
-        return;
-    for (n = 1; n < 18; n++) {
-        g_29da0++;
-        if (g_29da0 >= 18)
-            g_29da0 = 1;
-        if (g_26110[g_29da0].state_10 == 1) {
-            title_04b70(g_29da0, 1);
-            return;
-        }
-    }
-}
-
-/* f_4b00 */
-void title_04b00(void)
-{
-    int i;
-    for (i = 1; i < 18; i++) {
-        int s = g_26110[i].state_10;
-        if (s == 4)
-            title_04f00(i);
-        if (s == 7) {
-            title_04f00(i);
-            g_26110[i].state_10 = 6;
-        }
-    }
-}
-
-/* f_4b50 */
-void title_04b50(int idx)
-{
-    if (g_26110[idx].state_10 == 0)
-        g_26110[idx].state_10 = 1;
-}
-
-
-/* f_4b70 */
+/* The resource that 0x4b70 (u048a0.c) loads. */
 TitleRecord *g_title_frame_loading_slot;
-extern int g_22148;
-int title_016e0(const char *fmt, ...);
-int title_0c350(char *path, const char *archive);
-int title_0c450(unsigned char **slot, unsigned long size, int align);
-void title_1d770(int a);
-int title_0c2a0(char *path, const char *archive, int a, unsigned char *dst, void *pos);
-int title_0c3f0(char *path, const char *archive, unsigned char *dst, void *pos);
-void title_04e40(void);
-void title_04e60(void);
-void title_04ea0(int idx);
 
-int title_04b70(int idx, int flag)
-{
-    unsigned long size;
-    unsigned long end;
-    unsigned short *p;
-    void *pos;
-    int i;
-
-    if (idx >= 18) {
-        title_016e0("Illegal Dbase %d \n", idx);
-        return 1;
-    }
-    if (g_engine_interface.context_004->mode_09c == 1) {
-        return 0;
-    }
-    if (g_engine_interface.context_004->blocked_0df != 0) {
-        return 0;
-    }
-    if (g_26110[idx].state_10 == 3) {
-        return 0;
-    }
-    g_title_frame_loading_slot = &g_26110[idx];
-    size = g_title_frame_loading_slot->count_04 * 4 + 4;
-    pos = g_title_frame_loading_slot->unknown_08;
-    if (pos == 0) {
-        pos = (void *)title_0c350(g_title_frame_loading_slot->path_00, "\\ANIMPSX.BIN");
-        g_title_frame_loading_slot->unknown_08 = pos;
-    }
-    end = (unsigned long)pos + size;
-    p = (unsigned short *)title_0c450(&g_26110[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
-    if (p == 0) {
-        title_1d770(0);
-        p = (unsigned short *)title_0c450(&g_26110[idx].table_0c, (end & ~0x7ff) + 0x1000, 0x20);
-    }
-    if (p != 0) {
-        for (i = 0; i < g_title_frame_loading_slot->count_04 + 1; i++) {
-            p[i * 2] = 0;
-            p[i * 2 + 1] = 0;
-        }
-        g_26110[idx].state_10 = 2;
-        g_29d98 = end;
-        g_22148 = idx;
-        g_26110[idx].state_12 = 1;
-        g_29d9c = g_engine_interface.context_004->tick_038;
-        if (flag != 0) {
-            g_engine_interface.context_004->load_complete = title_04e40;
-            g_engine_interface.context_004->load_failed = title_04e60;
-            title_0c2a0(g_title_frame_loading_slot->path_00, "\\ANIMPSX.BIN", 0, g_title_frame_loading_slot->table_0c + size, pos);
-            return -1;
-        }
-        if (title_0c3f0(g_title_frame_loading_slot->path_00, "\\ANIMPSX.BIN", g_title_frame_loading_slot->table_0c + size, pos) != 0) {
-            title_04e40();
-            return 0;
-        }
-        title_04ea0(idx);
-        return 0;
-    }
-    if (flag == 0) {
-        g_26110[idx].state_10 = 0;
-    }
-    return 1;
-}
-
-/* Initialized data of this unit (TITLE.DLL .data 0x220d0..0x2214b), in address order; the literals
-   of 0x4b70 follow it. */
+/* Initialized data of this unit (TITLE.DLL .data 0x220d0..0x220ff), in address order. */
 void title_03100();
 void title_17b90();
 void title_17bf0();
@@ -1590,17 +1282,6 @@ void (*g_220d0[8])() = {
 };
 /* Screen clip rectangles of the two display buffers (read by 0x2b70). */
 TitleRect g_220f0[2] = {{0, 0, 0x140, 0xf0}, {0, 0, 0x140, 0xf0}};
-/* VRAM rectangle of the palette upload (0x4870). */
-TitleRect g_22100 = {0x300, 0xe0, 0x100, 0x20};
-/* 32-entry palette uploaded through 0x4710 (0x4760). */
-unsigned short g_22108[32] = {
-    0x0000, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-};
-/* Slot of the database being loaded asynchronously (-1: none; 0x4b70, 0x4e40, 0x4e60). */
-int g_22148 = -1;
 
 void *g_sprite_buffer_2dfa8;
 char *g_normal_pool_start;

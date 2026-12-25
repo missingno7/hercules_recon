@@ -11,6 +11,10 @@ DECLARATIONS = {
          "void title_047d0(unsigned short *src, int row, int n);"),
         ("\nvoid title_03100();\n", "\n"),
     ),
+    "u046b0.c": (
+        ("void title_047d0(int a, int v, int b);",
+         "void title_047d0(unsigned short *src, int row, int n);"),
+    ),
     "u0c1f0.c": (("unsigned int random_limit(unsigned int a);\n", ""),),
     "r16110.c": (("extern unsigned short g_25f50[];", "extern short g_25f50[];"),),
 }

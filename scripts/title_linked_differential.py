@@ -117,7 +117,7 @@ def verify_target_rows(recovery, oracle_sha):
     rows = {row['symbol']: row for row in build.get('functions', [])}
     for name, rva, symbol, source in (
         ('object reset', 0x94c0, '_initialize_alternate_actor', 'src/shared/actor_pools.cpp'),
-        ('cell initializer', 0x4fe0, '_title_04fe0', 'src/title/r04d80.c'),
+        ('cell initializer', 0x4fe0, '_title_04fe0', 'src/title/u048a0.c'),
     ):
         row = rows.get(symbol)
         if not row or int(row['rva'], 0) != rva or row.get('source') != source:

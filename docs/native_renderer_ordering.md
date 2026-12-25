@@ -137,7 +137,7 @@ Sources: ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](..
 <a id="o04"></a>
 ### O04 — REQUIRED: Actor depth override and screen-coordinate actors
 
-Sources: ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:90](../src/title/u02b70.c#L90); ENG1 `eng1_30a20` RVA `0x30a20`, [src/eng1/render_unit_30010.cpp:702](../src/eng1/render_unit_30010.cpp#L702); ENG3 `eng3_17130` RVA `0x17130`, [src/eng3/handlers_16240.cpp:873](../src/eng3/handlers_16240.cpp#L873).
+Sources: ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:101](../src/title/u02b70.c#L101); ENG1 `eng1_30a20` RVA `0x30a20`, [src/eng1/render_unit_30010.cpp:702](../src/eng1/render_unit_30010.cpp#L702); ENG3 `eng3_17130` RVA `0x17130`, [src/eng3/handlers_16240.cpp:873](../src/eng3/handlers_16240.cpp#L873).
 
 **Mechanism.** ENG3 flag 0x2000 copies object+0x3e to depth+0x10 before masked OT selection. Screen-coordinate actors use 0x40000000 and direct XY; TITLE forces depth 4 in its draw loop. ENG3 UI-like actor initialization sets 0xc0000000 and +0x3e=4.
 
@@ -301,7 +301,7 @@ Sources: ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](..
 <a id="o14"></a>
 ### O14 — APPROXIMATION: Screen-edge bounds and raster clipping
 
-Sources: ENG3 `eng3_23720` RVA `0x23720`, [src/eng3/render_unit_22f00.cpp:581](../src/eng3/render_unit_22f00.cpp#L581); ENG3 `title_19570` RVA `0x24a00`, [src/eng3/render_unit_22f00.cpp:1423](../src/eng3/render_unit_22f00.cpp#L1423); ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:214](../src/title/u02b70.c#L214).
+Sources: ENG3 `eng3_23720` RVA `0x23720`, [src/eng3/render_unit_22f00.cpp:581](../src/eng3/render_unit_22f00.cpp#L581); ENG3 `title_19570` RVA `0x24a00`, [src/eng3/render_unit_22f00.cpp:1423](../src/eng3/render_unit_22f00.cpp#L1423); ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:221](../src/title/u02b70.c#L221).
 
 **Mechanism.** Sprite dispatcher uses 320x240 tests and a frame-box predicate unless flag 0x80000 bypasses it; flags&8 permit a second pass=1 extent test. Mesh extent helper uses focal, scale and depth. Host rasterizers crop final pixel loops.
 
@@ -318,7 +318,7 @@ Related evidence: [renderer_contract/sprite_geometry.md](../renderer_contract/sp
 <a id="o15"></a>
 ### O15 — REQUIRED: Object clip-band bracketing
 
-Sources: ENG3 `eng1_058e0` RVA `0xa760`, [src/eng1/sprite_unit_03cd0.c:1454](../src/eng1/sprite_unit_03cd0.c#L1454); ENG3 `eng1_059f0` RVA `0xa870`, [src/eng1/sprite_unit_03cd0.c:1496](../src/eng1/sprite_unit_03cd0.c#L1496); ENG3 `eng3_08ca0` RVA `0x8ca0`, [src/title/u02b70.c:171](../src/title/u02b70.c#L171); ENG1 `eng1_058e0` RVA `0x58e0`, [src/eng1/sprite_unit_03cd0.c:1454](../src/eng1/sprite_unit_03cd0.c#L1454).
+Sources: ENG3 `eng1_058e0` RVA `0xa760`, [src/eng1/sprite_unit_03cd0.c:1509](../src/eng1/sprite_unit_03cd0.c#L1509); ENG3 `eng1_059f0` RVA `0xa870`, [src/eng1/sprite_unit_03cd0.c:1551](../src/eng1/sprite_unit_03cd0.c#L1551); ENG3 `eng3_08ca0` RVA `0x8ca0`, [src/title/u02b70.c:171](../src/title/u02b70.c#L171); ENG1 `eng1_058e0` RVA `0x58e0`, [src/eng1/sprite_unit_03cd0.c:1509](../src/eng1/sprite_unit_03cd0.c#L1509).
 
 **Mechanism.** Flag 0x10000 brackets drawing with F3 drawing-area records. Projected object Y/offset determines a band, clamped to 0..0xef; 0x20000 selects upper/lower behavior and 0x40000 can adjust sprite Y. Due to prepend, the last emitted band packet is consumed before draw and the earlier full-area packet after it.
 
@@ -335,7 +335,7 @@ Related evidence: [renderer_contract/state.md](../renderer_contract/state.md).
 <a id="o16"></a>
 ### O16 — REQUIRED: Ground shadow / planar sprite projection
 
-Sources: ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:214](../src/title/u02b70.c#L214); ENG3 `eng3_231a0` RVA `0x231a0`, [src/eng3/render_unit_22f00.cpp:354](../src/eng3/render_unit_22f00.cpp#L354); ENG1 `eng1_30790` RVA `0x30790`, [src/eng1/render_unit_30010.cpp:599](../src/eng1/render_unit_30010.cpp#L599); TITLE `title_17f50` RVA `0x17f50`, [src/title/u17cb0.cpp:359](../src/title/u17cb0.cpp#L359).
+Sources: ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:221](../src/title/u02b70.c#L221); ENG3 `eng3_231a0` RVA `0x231a0`, [src/eng3/render_unit_22f00.cpp:354](../src/eng3/render_unit_22f00.cpp#L354); ENG1 `eng1_30790` RVA `0x30790`, [src/eng1/render_unit_30010.cpp:599](../src/eng1/render_unit_30010.cpp#L599); TITLE `title_17f50` RVA `0x17f50`, [src/title/u17cb0.cpp:359](../src/title/u17cb0.cpp#L359).
 
 **Mechanism.** After the normal sprite, flags&8 emits a second FT4 pass through 0x231a0. Matrix 0x394b8 rotates sprite XY into the ground plane (X scale 8192; Y maps to -Z); local Z=0, translation includes +0x28*2. Color/tag is 0x2e000000. Both passes select the actor bucket, so prepend places this pass before the normal sprite.
 
@@ -352,7 +352,7 @@ Related evidence: [src/eng3/matrix_initializers_394b8.c](../src/eng3/matrix_init
 <a id="o17"></a>
 ### O17 — REQUIRED: Paired-frame and attached-part order tricks
 
-Sources: ENG3 `eng3_08ca0` RVA `0x8ca0`, [src/title/u02b70.c:171](../src/title/u02b70.c#L171); ENG3 `eng1_05370` RVA `0xa470`, [src/eng1/sprite_unit_03cd0.c:1202](../src/eng1/sprite_unit_03cd0.c#L1202); TITLE `title_02cc0` RVA `0x2cc0`, [src/title/u02b70.c:129](../src/title/u02b70.c#L129); TITLE `title_04470` RVA `0x4470`, [src/title/u02b70.c:1130](../src/title/u02b70.c#L1130).
+Sources: ENG3 `eng3_08ca0` RVA `0x8ca0`, [src/title/u02b70.c:171](../src/title/u02b70.c#L171); ENG3 `eng1_05370` RVA `0xa470`, [src/eng1/sprite_unit_03cd0.c:1263](../src/eng1/sprite_unit_03cd0.c#L1263); TITLE `title_02cc0` RVA `0x2cc0`, [src/title/u02b70.c:129](../src/title/u02b70.c#L129); TITLE `title_04470` RVA `0x4470`, [src/title/u02b70.c:1182](../src/title/u02b70.c#L1182).
 
 **Mechanism.** Flags 0x8000000/0x4000000 choose which of two frame identities is emitted first, with saved/restored +0x34/+0x46 and alternate +0x36/+0x48. Pool flag 0x800000 links an attached +0x60 partner before or after its owner according to partner 0x4000000. List prepend and OT prepend both affect final order.
 
@@ -433,7 +433,7 @@ Sources: ENG3 `dispatch_local_1f40` RVA `0x7330`, [src/eng1/level_frame_01e50.c:
 <a id="o22"></a>
 ### O22 — REQUIRED: Distance shading, palette state and opening fades
 
-Sources: ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](../src/eng3/track_unit_20010.cpp#L601); ENG3 `eng3_23b00` RVA `0x23b00`, [src/eng3/render_unit_22f00.cpp:779](../src/eng3/render_unit_22f00.cpp#L779); ENG3 `eng1_color_fade_step_5d50` RVA `0xacb0`, [src/eng1/sprite_unit_03cd0.c:1623](../src/eng1/sprite_unit_03cd0.c#L1623); ENG1 `eng1_color_profile_5dc0` RVA `0x5dc0`, [src/eng1/color.c:185](../src/eng1/color.c#L185).
+Sources: ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](../src/eng3/track_unit_20010.cpp#L601); ENG3 `eng3_23b00` RVA `0x23b00`, [src/eng3/render_unit_22f00.cpp:779](../src/eng3/render_unit_22f00.cpp#L779); ENG3 `eng1_color_fade_step_5d50` RVA `0xacb0`, [src/eng1/sprite_unit_03cd0.c:1685](../src/eng1/sprite_unit_03cd0.c#L1685); ENG1 `eng1_color_profile_5dc0` RVA `0x5dc0`, [src/eng1/color.c:185](../src/eng1/color.c#L185).
 
 **Mechanism.** Cell depth selects a clamped shade level and LUT inputs independently of OT. Actor lighting uses cell flags/shade corners/ambient and +0x4a. ENG3 fade step updates color grids and host shade slot before frame building. G001 is nearly black while the same palette is used at G100.
 
@@ -548,7 +548,7 @@ Sources: ENG1 `title_195f0` RVA `0x320d0`, [src/eng1/render_unit_30010.cpp:1685]
 <a id="o29"></a>
 ### O29 — REQUIRED: TITLE screen cards, overlays and authored depth slots
 
-Sources: TITLE `title_01de0` RVA `0x1de0`, [src/title/u01de0.c:92](../src/title/u01de0.c#L92); TITLE `title_02090` RVA `0x2090`, [src/title/u01de0.c:154](../src/title/u01de0.c#L154); TITLE `title_028c0` RVA `0x28c0`, [src/title/u01de0.c:354](../src/title/u01de0.c#L354); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:90](../src/title/u02b70.c#L90).
+Sources: TITLE `title_01de0` RVA `0x1de0`, [src/title/u01de0.c:92](../src/title/u01de0.c#L92); TITLE `title_02090` RVA `0x2090`, [src/title/u01de0.c:154](../src/title/u01de0.c#L154); TITLE `title_028c0` RVA `0x28c0`, [src/title/u01de0.c:354](../src/title/u01de0.c#L354); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:101](../src/title/u02b70.c#L101).
 
 **Mechanism.** Background split sprites, overlay sprites and flat blended rectangles accept explicit depth/slot, prepend E1 before their draw, and use direct screen XY. TITLE controller/sequence code requests low-slot cards and high-slot 0x4fe overlay transitions. Character screen actors use depth4.
 
@@ -599,7 +599,7 @@ Related evidence: [renderer_contract/movie_writer.md](../renderer_contract/movie
 <a id="o32"></a>
 ### O32 — REQUIRED: Actor enable/resource/state hiding
 
-Sources: ENG3 `eng1_05370` RVA `0xa470`, [src/eng1/sprite_unit_03cd0.c:1202](../src/eng1/sprite_unit_03cd0.c#L1202); ENG3 `eng3_23ef0` RVA `0x23ef0`, [src/eng3/render_unit_22f00.cpp:959](../src/eng3/render_unit_22f00.cpp#L959); ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:214](../src/title/u02b70.c#L214); TITLE `title_04470` RVA `0x4470`, [src/title/u02b70.c:1130](../src/title/u02b70.c#L1130).
+Sources: ENG3 `eng1_05370` RVA `0xa470`, [src/eng1/sprite_unit_03cd0.c:1263](../src/eng1/sprite_unit_03cd0.c#L1263); ENG3 `eng3_23ef0` RVA `0x23ef0`, [src/eng3/render_unit_22f00.cpp:959](../src/eng3/render_unit_22f00.cpp#L959); ENG3 `title_02dc0` RVA `0x8da0`, [src/title/u02b70.c:221](../src/title/u02b70.c#L221); TITLE `title_04470` RVA `0x4470`, [src/title/u02b70.c:1182](../src/title/u02b70.c#L1182).
 
 **Mechanism.** Live-kind/0x80000000/frame-valid tests select draw lists; flags 0x800 and 0x10000000 select separate paths. Missing/unready resource, zero frame/count and context+0x40 suppress emission. Rejected/disabled objects can invoke clear/release helpers; this is not only frustum work.
 

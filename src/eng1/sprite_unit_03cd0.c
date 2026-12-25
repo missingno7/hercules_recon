@@ -1366,7 +1366,7 @@ void dispatch_local_05600(void)
 }
 
 /* 0x5660 (TITLE 0x46b0) */
-/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
 unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
 {
     unsigned int flag = ((f & 0x80) | 2) >> 1;
@@ -1388,7 +1388,7 @@ unsigned char dispatch_local_05660(unsigned short key, unsigned int f)
     return (unsigned char)(i | 0xff);
 }
 
-/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
 unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 {
     unsigned int v = dispatch_local_05660(b, d);
@@ -1400,7 +1400,7 @@ unsigned char dispatch_local_056c0(char *p, int b, int c, int d)
 }
 
 /* 0x5710 (TITLE 0x4760) */
-/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
 void title_04760(void)
 {
     struct TitleTabEntry *p = ((struct TitleTabEntry *)(void *)g_actor_token_references);
@@ -1414,7 +1414,7 @@ void title_04760(void)
 }
 
 /* 0x5750 (TITLE 0x47a0) */
-/* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical providers: src/eng1/cleanup_helpers_writers.c, src/title/u046b0.c. */
 struct TitleTabEntry *release_actor_token(TitleObject *c)
 {
     struct TitleTabEntry *entry;
@@ -1428,7 +1428,7 @@ struct TitleTabEntry *release_actor_token(TitleObject *c)
 }
 
 /* 0x5780 (TITLE 0x47d0) */
-/* Duplicate retained for proof; canonical provider: src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical provider: src/title/u046b0.c. */
 void dispatch_local_05780(unsigned short *src, int row, int n)
 {
     unsigned short *dst;
@@ -1479,7 +1479,7 @@ void eng1_05820(unsigned short *src, int row, int n)
 
 
 /* 0x58b0 (TITLE 0x4870) */
-/* Duplicate retained for proof; canonical providers: src/eng1/frame_commands.c, src/title/u02b70.c. */
+/* Duplicate retained for proof; canonical providers: src/eng1/frame_commands.c, src/title/u046b0.c. */
 void dispatch_local_058b0(void)
 {
     if (g_frame_global_73498) {

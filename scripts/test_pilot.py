@@ -51,8 +51,8 @@ SUITES = {
     "resource_cleanup": ["src/eng1/cleanup_helpers_writers.c"],
     "resource_callbacks": ["src/eng1/resource_callbacks.c", "src/shared/resource_context.h"],
     "resource_metadata": ["src/shared/render_unit.cpp", "src/shared/resource_record.h"],
-    "resource_destroy": ["src/title/r04d80.c", "src/title/title_slots.h"],
-    "resource_readiness": ["src/title/r04d80.c", "src/title/title_engine.h", "src/shared/resource_context.h"],
+    "resource_destroy": ["src/title/u048a0.c", "src/title/title_slots.h"],
+    "resource_readiness": ["src/title/u048a0.c", "src/title/title_engine.h", "src/shared/resource_context.h"],
     "resource_provider": ["src/shared/resource_provider.c", "src/shared/resource_record.h", "src/shared/resource_context.h"],
     "virtual_file": ["src/pc/virtual_file.c"],
     "archive_positions": ["src/pc/archive_positions.c"],
@@ -92,8 +92,8 @@ EXTRA_UNITS = {
     "frame_chain_pipeline": ["src/pc/frame_chain_write.c", "src/eng1/frame_chain_bridge.c"],
     "frame_chain_writer": ["src/pc/frame_chain_write.c"],
     "engine_control": ["src/eng1/sound_od.c"],
-    "resource_destroy": ["src/title/r04d80.c"],
-    "resource_readiness": ["src/title/r04d80.c"],
+    "resource_destroy": ["src/title/u048a0.c"],
+    "resource_readiness": ["src/title/u048a0.c"],
     "callback_pipeline": ["src/eng1/dispatcher_bridges.c", "src/pc/host_callback_protocol.c"],
     "host_callback_protocol": ["src/pc/host_callback_protocol.c"],
     "engine_dispatch": ["src/shared/engine_dispatch.c"],
@@ -396,7 +396,7 @@ def run(toolchain, suite="pilot"):
                                 projection_sha256=digest(projected.read_bytes()), functions=functions,
                                 projection='tested definitions of the shared unit; the others are prototypes'))
     if suite == 'resource_destroy':
-        owner = ROOT / 'src/title/r04d80.c'
+        owner = ROOT / 'src/title/u048a0.c'
         projected = resource_destroy_fixture(owner, output)
         units[units.index(owner)] = projected
         projections.append(dict(source=owner.relative_to(ROOT).as_posix(),
@@ -405,7 +405,7 @@ def run(toolchain, suite="pilot"):
                                 function='title_04f00',
                                 projection='canonical donor body selected as resource_destroy'))
     if suite == 'resource_readiness':
-        owner = ROOT / 'src/title/r04d80.c'
+        owner = ROOT / 'src/title/u048a0.c'
         projected = resource_readiness_fixture(owner, output)
         units[units.index(owner)] = projected
         projections.append(dict(source=owner.relative_to(ROOT).as_posix(),

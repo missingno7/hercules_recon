@@ -2,7 +2,7 @@
 
 /* ENG1 /Od translation unit 0x5ea0..0x83d8 (one non-/Gy .text contribution), ascending RVA.
  * Demo playback / game-state helpers followed by the sound-effect module whose optimized TITLE
- * copies are title_05080..title_05c60 (calibration/title/r04d80.c). Candidate source; names are
+ * copies are title_05080..title_05c60 (src/title/u048a0.c, u050b0.c). Candidate source; names are
  * address-backed views, not original identifiers. Compile: cl /c /Od (no /Gy for the real layout).
  * The same source is the ENG3 unit 0xae00..0xd27f when compiled with /DENGINE3 (macro name
  * invented): ENG3 lacks the engine-start block of game_state_60f9 case 1/2 but keeps its local.
