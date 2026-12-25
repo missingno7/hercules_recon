@@ -414,13 +414,23 @@
       "ledger_rows": 14
     },
     {
-      "source": "src/eng1/level_frame_01e50.c",
+      "source": "src/shared/level_start_01e50.c",
       "flags": [
         "/O2"
       ],
       "role": "code_unit",
       "evidence": "recovery.json module contribution",
       "first_rva": "0x19b0",
+      "ledger_rows": 1
+    },
+    {
+      "source": "src/eng1/level_frame_01e50.c",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "recovery.json module contribution",
+      "first_rva": "0x7330",
       "ledger_rows": 11
     },
     {
@@ -432,16 +442,6 @@
       "evidence": "recovery.json module contribution",
       "first_rva": "0x1aa0",
       "ledger_rows": 56
-    },
-    {
-      "source": "src/eng1/frame_runtime_callees.c",
-      "flags": [
-        "/O2"
-      ],
-      "role": "code_unit",
-      "evidence": "recovery.json module contribution",
-      "first_rva": "0x78c0",
-      "ledger_rows": 1
     },
     {
       "source": "src/title/u02b70.c",
@@ -1283,64 +1283,6 @@
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
       }
     ],
-    "src/eng1/frame_runtime_callees.c": [
-      {
-        "function": "add_x_wrap",
-        "native_rva": null,
-        "provider": null,
-        "provider_symbol": null,
-        "reason": "Private ENG1 guard helper used only by omitted functions; not an ENG3 provider."
-      },
-      {
-        "function": "dispatch_local_1f40",
-        "native_rva": "0x7330",
-        "provider": "src/eng1/level_frame_01e50.c",
-        "provider_symbol": "_dispatch_local_1f40",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "dispatch_local_2450",
-        "native_rva": "0x7840",
-        "provider": "src/eng1/level_frame_01e50.c",
-        "provider_symbol": "_dispatch_local_2450",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "dispatch_local_2c60",
-        "native_rva": "0x8000",
-        "provider": "src/eng1/level_frame_01e50.c",
-        "provider_symbol": "_dispatch_local_2c60",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "dispatch_local_2c9b0",
-        "native_rva": "0x1ffd0",
-        "provider": "src/title/u0c1f0.c",
-        "provider_symbol": "_dispatch_local_2c9b0",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "measured_script_prefix_length",
-        "native_rva": null,
-        "provider": null,
-        "provider_symbol": null,
-        "reason": "Private ENG1 guard helper used only by omitted functions; not an ENG3 provider."
-      },
-      {
-        "function": "read_u32",
-        "native_rva": null,
-        "provider": null,
-        "provider_symbol": null,
-        "reason": "Private ENG1 guard helper used only by omitted functions; not an ENG3 provider."
-      },
-      {
-        "function": "write_u32",
-        "native_rva": null,
-        "provider": null,
-        "provider_symbol": null,
-        "reason": "Private ENG1 guard helper used only by omitted functions; not an ENG3 provider."
-      }
-    ],
     "src/title/u02b70.c": [
       {
         "function": "title_02b70",
@@ -2158,13 +2100,6 @@
         "reason": "The shared interface storage unit is the sole selected storage owner; this borrowed export unit only consumes it."
       }
     ],
-    "src/eng1/frame_runtime_callees.c": [
-      {
-        "before": "static const MeasuredScriptPrefix g_measured_script_prefixes[] = {\n    { g_eng1_dialog_script_0, sizeof(g_eng1_dialog_script_0) },\n    { g_eng1_dialog_script_1, sizeof(g_eng1_dialog_script_1) },\n    { g_eng1_dialog_script_2, sizeof(g_eng1_dialog_script_2) },\n    { g_eng1_dialog_script_3, sizeof(g_eng1_dialog_script_3) },\n    { g_eng1_dialog_script_4, sizeof(g_eng1_dialog_script_4) },\n    { g_eng1_dialog_script_5, sizeof(g_eng1_dialog_script_5) },\n    { g_eng1_dialog_script_6, sizeof(g_eng1_dialog_script_6) },\n    { g_eng1_dialog_script_7, sizeof(g_eng1_dialog_script_7) },\n    { g_eng1_dialog_script_8, sizeof(g_eng1_dialog_script_8) },\n    { g_eng1_dialog_script_9, sizeof(g_eng1_dialog_script_9) },\n    { g_eng1_dialog_script_10, sizeof(g_eng1_dialog_script_10) },\n    { g_eng1_dialog_script_11, sizeof(g_eng1_dialog_script_11) },\n    { g_eng1_dialog_script_12, sizeof(g_eng1_dialog_script_12) },\n    { g_eng1_dialog_script_13, sizeof(g_eng1_dialog_script_13) },\n    { g_eng1_dialog_script_14, sizeof(g_eng1_dialog_script_14) },\n};",
-        "after": "",
-        "reason": "ENG1 diagnostic prefix metadata is unused by the sole selected ENG3 forwarding function. It has no ENG3 native address and must not introduce fifteen foreign script dependencies."
-      }
-    ],
     "src/title/u02b70.c": [
       {
         "before": "\nint g_22148 = -1;",
@@ -2423,7 +2358,7 @@
     },
     {
       "rva": "0x19b0",
-      "source": "src/eng1/level_frame_01e50.c",
+      "source": "src/shared/level_start_01e50.c",
       "symbol": "_eng1_call_01e50",
       "ledger_ids": [
         "eng3.shared_019b0"
@@ -2921,7 +2856,7 @@
     },
     {
       "rva": "0x78c0",
-      "source": "src/eng1/frame_runtime_callees.c",
+      "source": "src/eng1/level_frame_01e50.c",
       "symbol": "_dispatch_local_24d0",
       "ledger_ids": [
         "eng3.shared_078c0"

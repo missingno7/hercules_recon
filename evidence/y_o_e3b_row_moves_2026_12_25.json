@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "ENG1 0x1e50 (ENG3 0x19b0) stands alone between the first level object and the next one in both engines (src/shared/level_start_01e50.c); ENG1 0x24d0 (ENG3 0x78c0) stands between the functions of the frame unit in both. Every function keeps its bytes, relocations and target addresses; only the source that provides it changes.",
+ "moves": {
+  "eng1.dispatch_local_24d0": {
+   "from_source": "src/eng1/frame_runtime_callees.c",
+   "to_source": "src/eng1/level_frame_01e50.c",
+   "from_symbol": "_dispatch_local_24d0",
+   "to_symbol": "_dispatch_local_24d0"
+  },
+  "eng3.shared_078c0": {
+   "from_source": "src/eng1/frame_runtime_callees.c",
+   "to_source": "src/eng1/level_frame_01e50.c",
+   "from_symbol": "_dispatch_local_24d0",
+   "to_symbol": "_dispatch_local_24d0"
+  },
+  "eng1.call_01e50": {
+   "from_source": "src/eng1/level_frame_01e50.c",
+   "to_source": "src/shared/level_start_01e50.c",
+   "from_symbol": "_eng1_call_01e50",
+   "to_symbol": "_eng1_call_01e50"
+  },
+  "eng3.shared_019b0": {
+   "from_source": "src/eng1/level_frame_01e50.c",
+   "to_source": "src/shared/level_start_01e50.c",
+   "from_symbol": "_eng1_call_01e50",
+   "to_symbol": "_eng1_call_01e50"
+  }
+ },
+ "created_sources": {
+  "src/shared/level_start_01e50.c": "75af1d4fe9a2e297f03183df787eba0b398bb61c077d0686384b4db6b9581fb7"
+ },
+ "removed_sources": {}
+}

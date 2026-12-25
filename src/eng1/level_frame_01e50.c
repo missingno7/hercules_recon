@@ -6,7 +6,7 @@
  * immutable locals. These measured source forms preserve the original unit's
  * declaration count and all protected instruction/relocation bytes; they do
  * not establish original source spelling or translation-unit boundaries. */
-/* ENG1.DLL 0x1e50..0x2f30: level start, dialog text, level-state gate and
+/* ENG1.DLL 0x1f40..0x2f30: dialog text, level-state gate and
  * the scrolling particle/texture effect helpers. Region lane x1.
  * Local views only cover offsets observed in these bodies. */
 
@@ -50,53 +50,12 @@ typedef struct EngineInterfaceHead {
 
 extern EngineInterfaceHead g_engine_interface;
 
-/* Pipeline actor. */
-typedef struct PipelineActor {
-    long x;
-    long y;
-    long z;
-    u8 unknown_0c[0x22 - 0x0c];
-    u8 category;                /* 0x22 */
-    u8 unknown_23[0x2e - 0x23];
-    u16 kind;                   /* 0x2e */
-} PipelineActor;
-
-typedef struct ActorKindCallbacks {
-    void (*init)(PipelineActor *);
-    void (*update)(PipelineActor *);
-    void (*start)(PipelineActor *);
-} ActorKindCallbacks;
-
-typedef struct LevelStart {
-    u8 unknown_00[0x10];
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 kind;
-} LevelStart;
-
-typedef struct DescriptorRow {
-    void *pointer_000;
-    u32 field_004;
-    u32 field_008;
-    LevelStart *starts;
-    void *pointer_010;
-    void *pointer_014;
-} DescriptorRow;
-
-extern void *g_title_frame_main_pool;
-extern PipelineActor *g_pipeline_actor_7200c;
-extern long g_camera_x_70ca0;
-extern long g_camera_y_70ca4;
-extern ActorKindCallbacks *g_title_object_normal_callbacks;
-extern DescriptorRow eng1_descriptor_rows_5a690[];
-extern void initialize_normal_actor(PipelineActor *actor);
-
 /* Dialog text. */
 extern int g_context_sequence_phase;
 extern char *g_eng1_dialog_scripts_4d720[];
 extern u8 g_eng1_dialog_operations_4d760[][3];
 extern void dispatch_local_24d0(int x, int y, int u, int v, int w, int h, int mode);
+extern void dispatch_local_33620(int x, int y, int u, int v, int w, int h, int mode);
 
 /* Level state. */
 extern long g_eng1_setup_dword_6efac;
@@ -253,28 +212,6 @@ void dispatch_local_2450(int x, int y, int script, int mode);
 void eng1_02a10(Effect *e);
 void eng1_02b30(Effect *e, int rows);
 void dispatch_local_2c60(Rect16 *rect, int x, int y);
-
-/* 0x1e50 */
-void eng1_call_01e50(void)
-{
-    LevelStart *start;
-
-    g_pipeline_actor_7200c = (PipelineActor *)((u8 *)g_title_frame_main_pool + 0x134);
-    initialize_normal_actor(g_pipeline_actor_7200c);
-    start = &eng1_descriptor_rows_5a690[g_engine_interface.context->level]
-                 .starts[g_engine_interface.context->sublevel];
-    if (start->kind != 0) {
-        g_pipeline_actor_7200c->x = start->x << 16;
-        g_pipeline_actor_7200c->y = start->y << 16;
-        g_pipeline_actor_7200c->z = start->z << 16;
-        g_camera_x_70ca0 = start->x;
-        g_camera_y_70ca4 = start->y;
-        g_pipeline_actor_7200c->kind = start->kind;
-        g_pipeline_actor_7200c->category = 1;
-        g_title_object_normal_callbacks[g_pipeline_actor_7200c->kind & 0x3ff].init(g_pipeline_actor_7200c);
-        g_title_object_normal_callbacks[g_pipeline_actor_7200c->kind & 0x3ff].start(g_pipeline_actor_7200c);
-    }
-}
 
 /* 0x1f40 */
 void dispatch_local_1f40(void)
@@ -469,6 +406,12 @@ void dispatch_local_2450(int x, int y, int script, int mode)
             x += 0x10;
         }
     }
+}
+
+/* 0x24d0 (ENG3 0x78c0): one row of a script goes to the draw routine unchanged. */
+void dispatch_local_24d0(int x, int y, int u, int v, int w, int h, int mode)
+{
+    dispatch_local_33620(x, y, u, v, w, h, mode);
 }
 
 /* 0x2500 */

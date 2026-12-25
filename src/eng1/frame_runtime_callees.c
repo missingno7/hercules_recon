@@ -109,13 +109,10 @@ void __cdecl dispatch_local_2c60(const u16 rectangle[4], u32 mode, u32 key)
     g_2df40 = (u32)(unsigned long)(record + 0x18);
 }
 
-void __cdecl dispatch_local_24d0(s32 x, s32 y, s32 operation0,
+/* src/eng1/level_frame_01e50.c */
+extern void __cdecl dispatch_local_24d0(s32 x, s32 y, s32 operation0,
                                   s32 operation1, s32 operation2,
-                                  s32 height, s32 mode)
-{
-    dispatch_local_33620(x, y, operation0, operation1, operation2,
-                         height, mode);
-}
+                                  s32 height, s32 mode);
 
 /* Duplicate retained for proof; canonical provider: src/eng1/level_frame_01e50.c. */
 void __cdecl dispatch_local_2450(s32 x, s32 y, u32 script_id, s32 mode)
