@@ -16,6 +16,7 @@ function, or none. The review holds, and the transaction may change, exactly:
                    plain macro appended (reviewed-append-define-v1), as /DHERCULES_ENGINE3 of a shared unit.
                    A LINKED_MATCH row moves only together with its module's link plan (link_plans). It may also stay
                    in its unit and take a new name there (from_source == to_source): the same fresh link proves it.
+                   So may a CODEGEN_SIMILAR or RECONSTRUCTED row, under the same comparison as a moved one.
                    Refused: retained RAW proofs, and rows whose proof covers their complete old unit
                    (unit_inventory_sha256) unless that unit disappears and the row is its only one: the row then
                    keeps an ordinary strict RAW proof, compiled and compared afresh in the new unit.
@@ -214,8 +215,8 @@ class Moves:
             linked = row['status'] == LINKED and self.link_plan(module_of(row)) in self.plans
             if row['status'] not in STRICT + DIAGNOSTIC and not linked or row.get('prior_raw_proof'):
                 raise ValueError('Linked or retained RAW rows do not move here: ' + row_id)
-            if move['from_source'] == move['to_source'] and not linked:
-                raise ValueError('Only a linked row is renamed in its unit here; use the binding review: ' + row_id)
+            if move['from_source'] == move['to_source'] and not linked and row['status'] not in DIAGNOSTIC:
+                raise ValueError('An accepted row is renamed in its unit by the binding review: ' + row_id)
             if 'unit_inventory_sha256' in row.get('proof', {}) and not (
                     row['status'] == 'FUNCTION_MATCH' and row['source'] in gone and
                     [r['id'] for r in state['functions'] if r['source'] == row['source']] == [row_id]):

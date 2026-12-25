@@ -297,7 +297,7 @@ class RowMoveTests(unittest.TestCase):
                 ('as the ledger records it', {'m.callee': dict(good, from_source='src/home.c', to_source='src/callee.c')}),
                 ('as the ledger records it', {'m.callee': dict(good, from_symbol='_stay')}),
                 ('Unknown moved row', {'m.nobody': good}),
-                ('Only a linked row is renamed', {'m.callee': dict(good, to_source='src/callee.c')}),
+                ('An accepted row is renamed', {'m.callee': dict(good, to_source='src/callee.c')}),
                 ('Invalid row move', {'m.callee': dict(good, to_source='src/callee.c', to_symbol='_old_callee')}),
                 ('Invalid row move', {'m.callee': dict(good, rva='0x1000')}),
                 ('C or C\\+\\+ units', {'m.callee': dict(good, to_source='src/home.h')})):
@@ -427,14 +427,40 @@ class RowMoveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'needs linked rows'):
             moved.open_gate(Gate(), dict(functions=[]))
 
-    def test_only_a_linked_row_takes_a_new_name_in_its_unit_here(self):
+    def renamed_here(self, status='CODEGEN_SIMILAR', code=RET, defined='_later'):
+        """A masked row late() of home.c stays there and becomes later()."""
+        old, new = HOME_BEFORE + b'int late(void) {}\n', HOME_AFTER + b'int later(void) {}\n'
+        self.fx.write('src/home.c', old)
+        self.fx.object(old, [('_home', RET, []), ('_late', RET, [])], [])
+        self.fx.object(new, [('_home', RET, []), ('_new_callee', RET, []), CALLER, (defined, code, [])], [('_cell', 0)])
+        row = next(r for r in self.fx.state['functions'] if r['id'] == 'm.home')
+        row['proof'].update(source_sha256=sha(old), context_sha256={'src/home.c': sha(old)})
+        self.fx.state['functions'].append(self.fx.row('m.late', '_late', 'src/home.c', status, 0x3000))
+        self.save_state()
+        plan = self.fx.move_plan(home=new)
+        review = json.loads((self.root / 'evidence/moves.json').read_bytes())
+        review['moves']['m.late'] = dict(from_source='src/home.c', to_source='src/home.c', from_symbol='_late', to_symbol='_later')
+        self.fx.declare(plan, 'evidence/moves.json', **review)
+        return plan
+
+    def test_a_row_without_acceptance_takes_a_new_name_in_its_unit(self):
+        self.run_apply(self.renamed_here())
+        row = self.rows()['m.late']
+        self.assertEqual((row['source'], row['symbol'], row['status']), ('src/home.c', '_later', 'CODEGEN_SIMILAR'))
+
+    def test_a_renamed_row_with_other_code_or_no_definition_is_refused(self):
+        self.refuse('diagnostic function compiles differently: m.late', plan=self.renamed_here(code=RET[:-1] + b'\xcc'))
+        self.tearDown(); self.setUp()
+        self.refuse('_later', plan=self.renamed_here(defined='_other'))
+
+    def test_an_accepted_row_takes_no_new_name_in_its_unit_here(self):
         def plan(to='_attach', **change):
             p = self.fx.move_plan()
             review = json.loads((self.root / 'evidence/moves.json').read_bytes())
             move = dict(review['moves']['m.callee'], to_source='src/callee.c', from_symbol='_old_callee', to_symbol=to, **change)
             self.fx.declare(p, 'evidence/moves.json', **dict(review, moves={'m.callee': move}))
             return p
-        with self.assertRaisesRegex(ValueError, 'Only a linked row is renamed in its unit here'):
+        with self.assertRaisesRegex(ValueError, 'An accepted row is renamed in its unit by the binding review'):
             row_moves.load(plan()).place(copy.deepcopy(self.fx.state))
         for change in (dict(to='_old_callee'), dict(to_flags=['/O2', '/DX'])):
             with self.assertRaisesRegex(ValueError, 'Invalid row move'):
