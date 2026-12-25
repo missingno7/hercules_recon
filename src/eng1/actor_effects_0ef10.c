@@ -107,9 +107,8 @@ typedef struct TrailPoint {
 
 
 /* ENG1.DLL counterparts of ENG3 0x15340, 0x145d0, 0x14850 (cross-check only). */
-extern unsigned short g_eng1_setup_word_718e0;
-extern short g_pipeline_dword_716a8;
-extern long g_pipeline_dword_71718;
+/* Actor pipeline block: water level +0x4a0, wave step +0x268, wave height +0x2d8. */
+extern unsigned short g_actor_pipeline_storage_71440[];
 extern long grid_scan_20b50(long, long, long, int);
 extern int eng1_299d0(Actor *);
 
@@ -198,23 +197,23 @@ void eng1_native_code_target_00f180(Actor *o)
     o->scale = o->unknown_3c = p->scale - (h >> 17);
     o->speed = p->speed - 0xff;
     o->step = 0x40;
-    if (g_eng1_setup_word_718e0) {
-        if (o->y > g_eng1_setup_word_718e0 << 16) {
+    if (g_actor_pipeline_storage_71440[0x4a0 / 2]) {
+        if (o->y > g_actor_pipeline_storage_71440[0x4a0 / 2] << 16) {
             o->speed = p->speed + 0xff;
-            o->step = g_pipeline_dword_716a8;
-            o->unknown_3c += g_pipeline_dword_71718 + 0x20;
+            o->step = ((short *)g_actor_pipeline_storage_71440)[0x268 / 2];
+            o->unknown_3c += ((long *)(void *)g_actor_pipeline_storage_71440)[0x2d8 / 4] + 0x20;
             o->render_flags |= 1;
             o->z = p->z - 0x40000;
-            d = (p->y >> 16) - g_eng1_setup_word_718e0;
+            d = (p->y >> 16) - g_actor_pipeline_storage_71440[0x4a0 / 2];
             if (d > 0) {
                 p->unknown_26 = d;
                 o->render_flags |= 0x50000;
                 p->render_flags |= 0x30000;
                 o->unknown_26 = p->unknown_26 - 1;
-                o->y = (g_eng1_setup_word_718e0 + o->unknown_26) << 16;
+                o->y = (g_actor_pipeline_storage_71440[0x4a0 / 2] + o->unknown_26) << 16;
                 return;
             }
-            o->y = g_eng1_setup_word_718e0 << 16;
+            o->y = g_actor_pipeline_storage_71440[0x4a0 / 2] << 16;
             return;
         }
         o->unknown_4a = 0;

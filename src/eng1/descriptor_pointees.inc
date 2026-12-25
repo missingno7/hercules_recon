@@ -13,12 +13,6 @@ typedef struct Eng1ObservedDescriptorChildRow24 {
 } Eng1ObservedDescriptorChildRow24;
 typedef char eng1_observed_descriptor_child_row24_size[
     (sizeof(Eng1ObservedDescriptorChildRow24) == 24) ? 1 : -1];
-typedef struct Eng1ObservedDescriptorPointerRow24 {
-    void *pointer_000; void *pointer_004; void *pointer_008;
-    void *pointer_00c; void *pointer_010; void *pointer_014;
-} Eng1ObservedDescriptorPointerRow24;
-typedef char eng1_observed_descriptor_pointer_row24_size[
-    (sizeof(Eng1ObservedDescriptorPointerRow24) == 24) ? 1 : -1];
 extern unsigned char eng1_frame_target_04fec0[];
 extern unsigned char eng1_frame_target_050d88[];
 #include "initial_unreadable_identities.h"
@@ -175,19 +169,21 @@ Eng1DescriptorPayload_6b178 g_eng1_descriptor_payload_6b178 = {
 typedef struct Eng1DescriptorPayload_4f350 {
     eng1_u8 header_04f350[16];
     Eng1ObservedDescriptorChildRow24 first_child_row;
-    Eng1ObservedDescriptorPointerRow24 following_pointer_record;
 } Eng1DescriptorPayload_4f350;
 Eng1DescriptorPayload_4f350 g_eng1_descriptor_payload_4f350 = {
     {
         0x01U, 0x02U, 0x04U, 0xffU, 0x27U, 0xffU, 0x00U, 0x00U, 0x04U, 0x63U, 0x11U, 0xffU,
         0x00U, 0x00U, 0x00U, 0x00U
     },
-    { 0x02801340UL, 0x00000000UL, &g_eng1_descriptor_payload_4f350.header_04f350[4], 0x00000000UL, 0x00000000UL, 0x00000000UL },
-    {
-        &eng1_frame_target_04fec0[0], &eng1_frame_target_04fec0[0],
-        &eng1_frame_target_050d88[0], &eng1_frame_target_04fec0[0],
-        &eng1_frame_target_04fec0[0], 0
-    }
+    { 0x02801340UL, 0x00000000UL, &g_eng1_descriptor_payload_4f350.header_04f350[4], 0x00000000UL, 0x00000000UL, 0x00000000UL }
+};
+
+/* RVA 0x4f378, after the child row and no part of it: script pointers which
+ * 0x084d0 indexes by the actor's counter. The sixth cell is zero. */
+void *g_actor_scripts_4f378[6] = {
+    &eng1_frame_target_04fec0[0], &eng1_frame_target_04fec0[0],
+    &eng1_frame_target_050d88[0], &eng1_frame_target_04fec0[0],
+    &eng1_frame_target_04fec0[0], 0
 };
 
 /* Same-translation-unit target aliases; no independent storage. */
@@ -204,7 +200,6 @@ Eng1DescriptorPayload_4f350 g_eng1_descriptor_payload_4f350 = {
 #define eng1_frame_target_04f354 ((eng1_u8 *)&g_eng1_descriptor_payload_4f350.header_04f350[4])
 #define eng1_frame_target_04f358 ((eng1_u8 *)&g_eng1_descriptor_payload_4f350.header_04f350[8])
 #define eng1_frame_target_04f360 ((eng1_u8 *)&g_eng1_descriptor_payload_4f350.first_child_row)
-#define eng1_frame_target_04f378 ((eng1_u8 *)&g_eng1_descriptor_payload_4f350.following_pointer_record)
 #define eng1_frame_target_058860 ((eng1_u8 *)&g_eng1_descriptor_payload_58878.header_058860[0])
 #define eng1_frame_target_058868 ((eng1_u8 *)&g_eng1_descriptor_payload_58878.header_058860[8])
 #define eng1_frame_target_058870 ((eng1_u8 *)&g_eng1_descriptor_payload_58878.header_058860[16])

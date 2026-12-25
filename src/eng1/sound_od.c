@@ -130,8 +130,12 @@ extern FxRow g_engine_fx_records[24];
  * for data RVAs 0x35470/0x35478/0x35490/0x354ac (see review.json). */
 extern unsigned char g_eng3_records_39548[];
 #define g_slots_5cef0 ((SlotState *)(g_eng3_records_39548 + 16))
+/* 0x4144c: the frame pair of ENG3 (frame_buffer_setup_0a700.c). */
+#define g_dispatch_frame_base_71ec8 g_eng3_frame_4144c
 #else
-extern SlotState g_slots_5cef0[];
+/* The same residency_state view of ENG1's resource table at 0x5cee0. */
+extern unsigned char g_actor_resources[];
+#define g_slots_5cef0 ((SlotState *)(g_actor_resources + 16))
 #endif
 extern char *g_demo_paths[8];
 extern CtxMasks g_demo_masks;
