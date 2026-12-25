@@ -4,7 +4,7 @@
     {
       "rva": "0x1010",
       "symbol": "_eng3_01010",
-      "source": "src/eng3/rng_state_01010.c",
+      "source": "src/eng3/level_front_01010.c",
       "evidence": "evidence/u1_source_families_2026_12_01.json: original x86 control/data flow and existing-source reuse. New local arrays cover exactly the two initialized camera coordinates or three WORD deltas observed through the callee. No local array capacity is inferred from stack-frame size. No raw, masked, behavioral-equivalence or original-source acceptance is claimed.",
       "flags": [
         "/O2"
@@ -14,7 +14,7 @@
     {
       "rva": "0x1190",
       "symbol": "_eng3_01190",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "evidence": "evidence/u1_source_families_2026_12_01.json: original x86 control/data flow and existing-source reuse. New local arrays cover exactly the two initialized camera coordinates or three WORD deltas observed through the callee. No local array capacity is inferred from stack-frame size. No raw, masked, behavioral-equivalence or original-source acceptance is claimed.",
       "flags": [
         "/O2"
@@ -24,7 +24,7 @@
     {
       "rva": "0x1260",
       "symbol": "_eng3_01260",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "evidence": "evidence/u1_source_families_2026_12_01.json: original x86 control/data flow and existing-source reuse. New local arrays cover exactly the two initialized camera coordinates or three WORD deltas observed through the callee. No local array capacity is inferred from stack-frame size. No raw, masked, behavioral-equivalence or original-source acceptance is claimed.",
       "flags": [
         "/O2"
@@ -34,7 +34,7 @@
     {
       "rva": "0x1300",
       "symbol": "_eng3_01300",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "evidence": "evidence/u1_source_families_2026_12_01.json: original x86 control/data flow and existing-source reuse. New local arrays cover exactly the two initialized camera coordinates or three WORD deltas observed through the callee. No local array capacity is inferred from stack-frame size. No raw, masked, behavioral-equivalence or original-source acceptance is claimed.",
       "flags": [
         "/O2"
@@ -404,34 +404,14 @@
       "ledger_rows": 1
     },
     {
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "flags": [
         "/O2"
       ],
       "role": "code_unit",
       "evidence": "recovery.json module contribution",
-      "first_rva": "0x1050",
-      "ledger_rows": 9
-    },
-    {
-      "source": "src/eng3/counted_dispatch.c",
-      "flags": [
-        "/O2"
-      ],
-      "role": "code_unit",
-      "evidence": "recovery.json module contribution",
-      "first_rva": "0x13a0",
-      "ledger_rows": 2
-    },
-    {
-      "source": "src/eng3/actor_transition_01460.c",
-      "flags": [
-        "/O2"
-      ],
-      "role": "code_unit",
-      "evidence": "recovery.json module contribution",
-      "first_rva": "0x1460",
-      "ledger_rows": 2
+      "first_rva": "0x1010",
+      "ledger_rows": 14
     },
     {
       "source": "src/eng1/level_frame_01e50.c",
@@ -594,7 +574,27 @@
       "role": "code_unit",
       "evidence": "recovery.json module contribution",
       "first_rva": "0x16240",
-      "ledger_rows": 83
+      "ledger_rows": 61
+    },
+    {
+      "source": "src/eng3/handlers_1aac0.cpp",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "recovery.json module contribution",
+      "first_rva": "0x1aac0",
+      "ledger_rows": 18
+    },
+    {
+      "source": "src/eng3/handlers_1c290.cpp",
+      "flags": [
+        "/O2"
+      ],
+      "role": "code_unit",
+      "evidence": "recovery.json module contribution",
+      "first_rva": "0x1c290",
+      "ledger_rows": 4
     },
     {
       "source": "src/shared/actor_pools.cpp",
@@ -1027,14 +1027,6 @@
       "evidence": "Canonical src/eng3 unit"
     },
     {
-      "source": "src/eng3/rng_state_01010.c",
-      "flags": [
-        "/O2"
-      ],
-      "role": "additional_unit",
-      "evidence": "Canonical src/eng3 unit"
-    },
-    {
       "source": "src/eng3/scalar_3803c.c",
       "flags": [
         "/O2"
@@ -1252,36 +1244,6 @@
         "provider": null,
         "provider_symbol": null,
         "reason": "Extra whole-unit contribution lacks an established ENG3 provider; omit it and retain any resulting dependency as explicit debt."
-      }
-    ],
-    "src/eng3/actor_handlers.c": [
-      {
-        "function": "init_defaults_13840",
-        "native_rva": "0x13840",
-        "provider": "src/eng3/handlers_121c0.c",
-        "provider_symbol": "_init_defaults_13840",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "init_flags_12190",
-        "native_rva": "0x12190",
-        "provider": "src/eng3/handlers_121c0.c",
-        "provider_symbol": "_init_flags_12190",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "set_field34_121b0",
-        "native_rva": "0x121b0",
-        "provider": "src/eng3/handlers_121c0.c",
-        "provider_symbol": "_set_field34_121b0",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
-      },
-      {
-        "function": "set_field34_121f0",
-        "native_rva": "0x121f0",
-        "provider": "src/eng3/handlers_121c0.c",
-        "provider_symbol": "_set_field34_121f0",
-        "reason": "Retain exactly one evidenced contribution at the ENG3 entry."
       }
     ],
     "src/eng1/level_frame_01e50.c": [
@@ -2369,13 +2331,13 @@
     },
     {
       "rva": "0x1010",
-      "source": "src/eng3/rng_state_01010.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01010",
       "ledger_ids": []
     },
     {
       "rva": "0x1050",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01050",
       "ledger_ids": [
         "eng3.01050"
@@ -2383,7 +2345,7 @@
     },
     {
       "rva": "0x1140",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_within_radius_1140",
       "ledger_ids": [
         "eng3.within_radius_1140"
@@ -2391,13 +2353,13 @@
     },
     {
       "rva": "0x1190",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01190",
       "ledger_ids": []
     },
     {
       "rva": "0x13a0",
-      "source": "src/eng3/counted_dispatch.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_dispatch_primary",
       "ledger_ids": [
         "eng3.dispatch_primary"
@@ -2405,7 +2367,7 @@
     },
     {
       "rva": "0x13e0",
-      "source": "src/eng3/counted_dispatch.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_dispatch_secondary",
       "ledger_ids": [
         "eng3.dispatch_secondary"
@@ -2413,7 +2375,7 @@
     },
     {
       "rva": "0x1420",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_vec_diff_fixed_1420",
       "ledger_ids": [
         "eng3.vec_diff_fixed_1420"
@@ -2421,7 +2383,7 @@
     },
     {
       "rva": "0x1460",
-      "source": "src/eng3/actor_transition_01460.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01460",
       "ledger_ids": [
         "eng3.01460"
@@ -2429,7 +2391,7 @@
     },
     {
       "rva": "0x1600",
-      "source": "src/eng3/actor_transition_01460.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01600",
       "ledger_ids": [
         "eng3.01600"
@@ -2437,7 +2399,7 @@
     },
     {
       "rva": "0x1870",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01870",
       "ledger_ids": [
         "eng3.01870"
@@ -2445,7 +2407,7 @@
     },
     {
       "rva": "0x1880",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01880",
       "ledger_ids": [
         "eng3.01880"
@@ -2453,7 +2415,7 @@
     },
     {
       "rva": "0x1890",
-      "source": "src/eng3/actor_handlers.c",
+      "source": "src/eng3/level_front_01010.c",
       "symbol": "_eng3_01890",
       "ledger_ids": [
         "eng3.01890"
@@ -4695,7 +4657,7 @@
     },
     {
       "rva": "0x1aac0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1aac0",
       "ledger_ids": [
         "eng3.1aac0"
@@ -4703,7 +4665,7 @@
     },
     {
       "rva": "0x1aaf0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1aaf0",
       "ledger_ids": [
         "eng3.1aaf0"
@@ -4711,7 +4673,7 @@
     },
     {
       "rva": "0x1ab20",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1ab20",
       "ledger_ids": [
         "eng3.1ab20"
@@ -4719,7 +4681,7 @@
     },
     {
       "rva": "0x1abb0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1abb0",
       "ledger_ids": [
         "eng3.eng3_1abb0"
@@ -4727,7 +4689,7 @@
     },
     {
       "rva": "0x1af10",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1af10",
       "ledger_ids": [
         "eng3.1af10"
@@ -4735,7 +4697,7 @@
     },
     {
       "rva": "0x1b100",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b100",
       "ledger_ids": [
         "eng3.eng3_1b100"
@@ -4743,7 +4705,7 @@
     },
     {
       "rva": "0x1b2e0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_grid_scan_20b50",
       "ledger_ids": [
         "eng3.eng3_1b2e0"
@@ -4751,7 +4713,7 @@
     },
     {
       "rva": "0x1b4a0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_grid_query_20d30",
       "ledger_ids": [
         "eng3.eng3_1b4a0"
@@ -4759,7 +4721,7 @@
     },
     {
       "rva": "0x1b650",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b650",
       "ledger_ids": [
         "eng3.eng3_1b650"
@@ -4767,7 +4729,7 @@
     },
     {
       "rva": "0x1b7f0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b7f0",
       "ledger_ids": [
         "eng3.1b7f0"
@@ -4775,7 +4737,7 @@
     },
     {
       "rva": "0x1b890",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b890",
       "ledger_ids": [
         "eng3.1b890"
@@ -4783,7 +4745,7 @@
     },
     {
       "rva": "0x1b8c0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b8c0",
       "ledger_ids": [
         "eng3.1b8c0"
@@ -4791,7 +4753,7 @@
     },
     {
       "rva": "0x1b8f0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b8f0",
       "ledger_ids": [
         "eng3.1b8f0"
@@ -4799,7 +4761,7 @@
     },
     {
       "rva": "0x1b920",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b920",
       "ledger_ids": [
         "eng3.1b920"
@@ -4807,7 +4769,7 @@
     },
     {
       "rva": "0x1b9c0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b9c0",
       "ledger_ids": [
         "eng3.1b9c0"
@@ -4815,7 +4777,7 @@
     },
     {
       "rva": "0x1b9e0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_engine_shutdown",
       "ledger_ids": [
         "eng3.1b9e0"
@@ -4823,7 +4785,7 @@
     },
     {
       "rva": "0x1b9f0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1b9f0",
       "ledger_ids": [
         "eng3.eng3_1b9f0"
@@ -4831,7 +4793,7 @@
     },
     {
       "rva": "0x1bd40",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1aac0.cpp",
       "symbol": "_eng3_1bd40",
       "ledger_ids": [
         "eng3.1bd40"
@@ -4845,7 +4807,7 @@
     },
     {
       "rva": "0x1c290",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1c290.cpp",
       "symbol": "_eng3_1c290",
       "ledger_ids": [
         "eng3.1c290"
@@ -4853,7 +4815,7 @@
     },
     {
       "rva": "0x1c430",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1c290.cpp",
       "symbol": "_eng3_1c430",
       "ledger_ids": [
         "eng3.1c430"
@@ -4861,7 +4823,7 @@
     },
     {
       "rva": "0x1c5c0",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1c290.cpp",
       "symbol": "_eng3_1c5c0",
       "ledger_ids": [
         "eng3.1c5c0"
@@ -4869,7 +4831,7 @@
     },
     {
       "rva": "0x1c720",
-      "source": "src/eng3/handlers_16240.cpp",
+      "source": "src/eng3/handlers_1c290.cpp",
       "symbol": "_eng3_1c720",
       "ledger_ids": [
         "eng3.1c720"

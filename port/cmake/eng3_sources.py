@@ -88,20 +88,7 @@ void title_0ca00(void);
         if row["target"] == entry["target"] and row["source"] == entry["source"] and row is not entry:
             body += "\n" + function_text(source, row["symbol"].lstrip("_")) + "\n"
     write_changed(build_entry, body)
-    # These four providers are accepted in handlers_121c0.c. The older
-    # copies in actor_handlers.c have no separate native entry.
-    actor_path = "src/eng3/actor_handlers.c"
-    actor_unit = replacements.get(actor_path, root / actor_path)
-    actor_source = actor_unit.read_text(encoding="utf-8")
-    for symbol in ("init_defaults_13840", "init_flags_12190", "set_field34_121b0", "set_field34_121f0"):
-        if not any(row["symbol"] == f"_{symbol}" and row["source"] == "src/eng3/handlers_121c0.c"
-                   and row["status"] == "FUNCTION_MATCH" for row in ledger):
-            raise ValueError(f"review the selected provider for {symbol}")
-        actor_source = replace_function(actor_source, symbol, f"void {symbol}(Actor *o);")
-    actor_view = output / actor_unit.name
-    write_changed(actor_view, f'#line 1 "{actor_unit.as_posix()}"\n' + actor_source)
-    sources.remove(actor_path)
-    paths = [build_entry, actor_view]
+    paths = [build_entry]
     dependencies = set(replacements.values()) | set(headers.values())
     replaces_canonical_headers = any((root / source).is_file() for source in headers)
     for source in sorted(sources):

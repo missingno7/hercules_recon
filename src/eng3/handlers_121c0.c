@@ -11,8 +11,6 @@
  * handlers_10370.c: Actor.state unsigned short).
  * +0x118/+0x120 hold attached actors in most handlers here; +0x120 is a pending-action
  * group in 0x12500/0x12820 and in handlers_10370.c. OV10 NStype calls this slot Aux3Ptr.
- * 0x12190, 0x121b0, 0x121f0 and 0x13840 are already matched in src/eng3/actor_handlers.c and
- * are repeated here only as unit context.
  * 0x12820 (frame slot order) and 0x130e0 (commutative add destination) also have a
  * merged-unit closure hypothesis with handlers_10370.c (lane tunits). The standalone
  * header context above is measured separately; it does not establish a unit boundary. */

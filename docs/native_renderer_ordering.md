@@ -137,7 +137,7 @@ Sources: ENG3 `eng3_206f0` RVA `0x206f0`, [src/eng3/track_unit_20010.cpp:601](..
 <a id="o04"></a>
 ### O04 — REQUIRED: Actor depth override and screen-coordinate actors
 
-Sources: ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:90](../src/title/u02b70.c#L90); ENG1 `eng1_30a20` RVA `0x30a20`, [src/eng1/render_unit_30010.cpp:702](../src/eng1/render_unit_30010.cpp#L702); ENG3 `eng3_17130` RVA `0x17130`, [src/eng3/handlers_16240.cpp:864](../src/eng3/handlers_16240.cpp#L864).
+Sources: ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](../src/eng3/render_unit_22f00.cpp#L457); TITLE `title_02b70` RVA `0x2b70`, [src/title/u02b70.c:90](../src/title/u02b70.c#L90); ENG1 `eng1_30a20` RVA `0x30a20`, [src/eng1/render_unit_30010.cpp:702](../src/eng1/render_unit_30010.cpp#L702); ENG3 `eng3_17130` RVA `0x17130`, [src/eng3/handlers_16240.cpp:873](../src/eng3/handlers_16240.cpp#L873).
 
 **Mechanism.** ENG3 flag 0x2000 copies object+0x3e to depth+0x10 before masked OT selection. Screen-coordinate actors use 0x40000000 and direct XY; TITLE forces depth 4 in its draw loop. ENG3 UI-like actor initialization sets 0xc0000000 and +0x3e=4.
 
@@ -152,7 +152,7 @@ Sources: ENG3 `eng3_23440` RVA `0x23440`, [src/eng3/render_unit_22f00.cpp:457](.
 <a id="o05"></a>
 ### O05 — REQUIRED: Gauntlet backdrop before geometry
 
-Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:725](../src/eng3/handlers_16240.cpp#L725); ENG3 `eng3_072a0` RVA `0x72a0`, [src/eng3/handlers_023a0.c:2656](../src/eng3/handlers_023a0.c#L2656).
+Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:731](../src/eng3/handlers_16240.cpp#L731); ENG3 `eng3_072a0` RVA `0x72a0`, [src/eng3/handlers_023a0.c:2656](../src/eng3/handlers_023a0.c#L2656).
 
 **Mechanism.** The level-2 after_draw callback wraps a 512-wide scrolling source, emits up to three 0x64 rectangles into bucket 0, and prepends E1 page records at ot[1]/ot[2]. Camera-relative XY and page boundaries are explicit.
 
@@ -169,7 +169,7 @@ Related evidence: [src/eng3/level_config_data_39870.c](../src/eng3/level_config_
 <a id="o06"></a>
 ### O06 — MIXED: Conditional backdrop bands and live-head insertion
 
-Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:725](../src/eng3/handlers_16240.cpp#L725); EXE `host_callback_ac50` RVA `0xac50`, [src/pc/host_callback_leaves.c:9](../src/pc/host_callback_leaves.c#L9).
+Sources: ENG3 `eng3_16c40` RVA `0x16c40`, [src/eng3/handlers_16240.cpp:731](../src/eng3/handlers_16240.cpp#L731); EXE `host_callback_ac50` RVA `0xac50`, [src/pc/host_callback_leaves.c:9](../src/pc/host_callback_leaves.c#L9).
 
 **Mechanism.** When 0x3fb8c is nonzero, rectangle packets use 0x35110/0x35118, bounded vertical endpoints and bucket-1 backdrop pieces. At original 0x16d41/0x16d49 and 0x16dec/0x16df4, AC50 receives the VALUE of ot[3]/ot[2], not their address. AC50 inserts through that address token.
 
@@ -222,7 +222,7 @@ Related evidence: [renderer_contract/fixtures/viewport_visibility/viewport_visib
 <a id="o09"></a>
 ### O09 — MIXED: Range table also owns spawn/removal decisions
 
-Sources: ENG3 `eng3_16550` RVA `0x16550`, [src/eng3/handlers_16240.cpp:525](../src/eng3/handlers_16240.cpp#L525); ENG3 `eng3_1c430` RVA `0x1c430`, [src/eng3/handlers_16240.cpp:3807](../src/eng3/handlers_16240.cpp#L3807); ENG3 `eng3_1c290` RVA `0x1c290`, [src/eng3/handlers_16240.cpp:3764](../src/eng3/handlers_16240.cpp#L3764).
+Sources: ENG3 `eng3_16550` RVA `0x16550`, [src/eng3/handlers_16240.cpp:531](../src/eng3/handlers_16240.cpp#L531); ENG3 `eng3_1c430` RVA `0x1c430`, [src/eng3/handlers_1c290.cpp:297](../src/eng3/handlers_1c290.cpp#L297); ENG3 `eng3_1c290` RVA `0x1c290`, [src/eng3/handlers_1c290.cpp:254](../src/eng3/handlers_1c290.cpp#L254).
 
 **Mechanism.** range_first/end require the current tick, clamp negative rows then shift by 7. 0x16550 tests actor X against this range plus 0x100. 0x1c290/0x1c430 traverse placement records using it and dispatch creation/resource helpers with authored flags.
 

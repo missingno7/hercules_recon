@@ -30,7 +30,7 @@ Existing definitions reused directly:
 | Copied engine interface/context | `src/title/title_engine.h`, `src/shared/resource_context.h` |
 | Normal/middle/alternate pool records | `src/shared/actor_pools.cpp`, `actor_types.h` |
 | Tracks, layer streams, ranges | `src/eng3/track_unit_20010.cpp`: 20190, 204C0, 22690, 22710, 22790 |
-| Decoded map bindings | `src/eng3/handlers_16240.cpp`: 1AF10 |
+| Decoded map bindings | `src/eng3/handlers_1aac0.cpp`: 1AF10 |
 | Sprite cache and part interpretation | `src/shared/resource_data.c`; `src/shared/render_unit.cpp`: 231A0; `src/eng1/sprite_unit_03cd0.c`: 03CD0 (shared ENG3 projection) |
 | Live host VRAM | `port/indexed_texture.h`, `src/pc/host_gpu_storage.c` (18 x 64 KiB, actual modern host storage) |
 | Palette, CLUT, shade/blends | `port/cpu_video.c`, `src/pc/host_graphics_table_storage.h`, `.c` |
