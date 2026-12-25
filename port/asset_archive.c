@@ -130,7 +130,7 @@ bool asset_archive_read(const char *prefix, const char *suffix, void *destinatio
 }
 
 /* Canonical fatal control, reentry gate, shutdown and exit codes stay in
- * archive_fatal.c. The native host reports the message without a modal GDI UI. */
+ * u10460_system.c. The native host reports the message without a modal GDI UI. */
 int __cdecl native_archive_message(void *window, const char *message, const char *caption, unsigned int type)
 {
     (void)window;

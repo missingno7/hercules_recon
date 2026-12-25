@@ -5,7 +5,7 @@
 enum { config_bytes = 0x48 };
 static wchar_t profile_directory[MAX_PATH];
 static wchar_t config_path[MAX_PATH];
-/* The key and value name of cleanup_registry.c and host_config_readers.c. */
+/* The key and value name of u04a30_registry.c. */
 static const char registry_key[] = "Software\\Disney Interactive\\Hercules\\1.00";
 static const char registry_value_name[] = "Config";
 extern _Noreturn void __cdecl archive_fatal(const char *message);

@@ -1,0 +1,169 @@
+{
+ "schema": 1,
+ "profile": "reviewed-row-moves-v1",
+ "reason": "HERCULES.EXE original objects 0x4a30..0x4e10, 0x7aa0..0x8090, 0x10460..0x10690 and 0x10690..0x107c0 become one source unit each. The 23 functions keep address, size and compiled bytes; the initialized and zero storage of the four objects moves from separate storage files into the unit that contains it in the original, in original address order.",
+ "moves": {
+  "exe.archive_fatal": {
+   "from_source": "src/pc/archive_fatal.c",
+   "to_source": "src/pc/u10460_system.c",
+   "from_symbol": "_archive_fatal",
+   "to_symbol": "_archive_fatal"
+  },
+  "exe.cleanup_native_4b00": {
+   "from_source": "src/pc/cleanup_registry.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4b00",
+   "to_symbol": "_cleanup_native_4b00"
+  },
+  "exe.cleanup_native_4cc0": {
+   "from_source": "src/pc/cleanup_registry.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4cc0",
+   "to_symbol": "_cleanup_native_4cc0"
+  },
+  "exe.host_packed_code_04bc0": {
+   "from_source": "src/pc/host_packed_code.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_host_packed_code_04bc0",
+   "to_symbol": "_host_packed_code_04bc0"
+  },
+  "exe.host_registry_read_config": {
+   "from_source": "src/pc/host_config_readers.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_host_registry_read_config",
+   "to_symbol": "_host_registry_read_config"
+  },
+  "exe.host_input_sample": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_sample_7c50",
+   "to_symbol": "_host_input_sample_7c50"
+  },
+  "exe.restart_selector_4b50": {
+   "from_source": "src/pc/host_restart_selector.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4b50",
+   "to_symbol": "_cleanup_native_4b50"
+  },
+  "exe.host_cd_validate_10520": {
+   "from_source": "src/pc/host_cd_startup.c",
+   "to_source": "src/pc/u10460_system.c",
+   "from_symbol": "_host_cd_validate_10520",
+   "to_symbol": "_host_cd_validate_10520"
+  },
+  "exe.host_setup_10690": {
+   "from_source": "src/pc/host_setup.c",
+   "to_source": "src/pc/u10690_setup.c",
+   "from_symbol": "_host_service_10690",
+   "to_symbol": "_host_service_10690"
+  },
+  "exe.host_resource_reset_10760": {
+   "from_source": "src/pc/host_setup.c",
+   "to_source": "src/pc/u10690_setup.c",
+   "from_symbol": "_host_resource_reset_10760",
+   "to_symbol": "_host_resource_reset_10760"
+  },
+  "exe.host_normal_exit_104d0": {
+   "from_source": "src/pc/host_normal_exit.c",
+   "to_source": "src/pc/u10460_system.c",
+   "from_symbol": "_host_normal_exit_104d0",
+   "to_symbol": "_host_normal_exit_104d0"
+  },
+  "exe.host_04b10": {
+   "from_source": "src/pc/host_registry_04b10.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_host_04b10",
+   "to_symbol": "_host_04b10"
+  },
+  "exe.host_config_apply": {
+   "from_source": "src/pc/host_config_helpers.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4ac0",
+   "to_symbol": "_cleanup_native_4ac0"
+  },
+  "exe.host_input_mapping_build": {
+   "from_source": "src/pc/host_config_helpers.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_cleanup_native_7aa0",
+   "to_symbol": "_cleanup_native_7aa0"
+  },
+  "exe.host_input_mapping_append": {
+   "from_source": "src/pc/host_config_helpers.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_cleanup_native_7b70",
+   "to_symbol": "_cleanup_native_7b70"
+  },
+  "exe.host_config_defaults": {
+   "from_source": "src/pc/host_config_helpers.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4be0",
+   "to_symbol": "_cleanup_native_4be0"
+  },
+  "exe.host_input_initialize": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_initialize_7bb0",
+   "to_symbol": "_host_input_initialize_7bb0"
+  },
+  "exe.host_input_joystick": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_joystick_7e90",
+   "to_symbol": "_host_input_joystick_7e90"
+  },
+  "exe.host_input_keyboard": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_keyboard_7f30",
+   "to_symbol": "_host_input_keyboard_7f30"
+  },
+  "exe.host_input_set_last_state": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_set_last_state_7f10",
+   "to_symbol": "_host_input_set_last_state_7f10"
+  },
+  "exe.host_input_collect": {
+   "from_source": "src/pc/host_input.c",
+   "to_source": "src/pc/u07aa0_input.c",
+   "from_symbol": "_host_input_collect_8040",
+   "to_symbol": "_host_input_collect_8040"
+  },
+  "exe.cleanup_native_4da0": {
+   "from_source": "src/pc/cleanup_registry.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_cleanup_native_4da0",
+   "to_symbol": "_cleanup_native_4da0"
+  },
+  "exe.host_registry_read_path": {
+   "from_source": "src/pc/host_config_readers.c",
+   "to_source": "src/pc/u04a30_registry.c",
+   "from_symbol": "_host_registry_read_path",
+   "to_symbol": "_host_registry_read_path"
+  }
+ },
+ "created_sources": {
+  "src/pc/u04a30_registry.c": "ccc0588c40ae9cedccadb9b92b281aec210a64fcc9bee27f946c2417f654e221",
+  "src/pc/u07aa0_input.c": "e45f3455dfe6a2c49b6e697246e882d3aec81752b73d990c1ed7500a566bc95f",
+  "src/pc/u10460_system.c": "e9a36e55d4cbcc60a55ad9e3bacf1951475756993788743346ba3986399fabdf",
+  "src/pc/u10690_setup.c": "59c50db71c9ef3a6ecf3e1c081f8ee2275379db83feece7b574402dd7429cb85"
+ },
+ "removed_sources": {
+  "src/pc/archive_fatal.c": "0ad4c3924473ca13eeb8e1a6722c80b7d1e792c21c7887eec8b74cdc94a8aa91",
+  "src/pc/fatal_storage.c": "c69df3c20891c6229e061b74bebe2f8880948b34d356c7f4ce8124f13d9e562c",
+  "src/pc/graphics_lock_storage.c": "c119bf8dc3de3f444328c83ea4ec86ff8d16b703f81a0c373373c76d448b8318",
+  "src/pc/host_app_storage.c": "a8421956827c7f12f1507844b0cd66552096d68ffe77522cc23d38aa502c1237",
+  "src/pc/host_config_helpers.c": "724a15c5f065eda08d00eedf8eced666f7cc6eff6bc3f5a15ab0afbb7c2f4166",
+  "src/pc/host_config_readers.c": "f859813a9d2f3264ddd57e2ccb9598095279a0608872bc8ce1818ff28f152c6a",
+  "src/pc/host_dispatch_flag_cell_7a01fc.c": "8ed7e316296b7bef9391690050d855a09a519da18929f22e830dbb63ce09f579",
+  "src/pc/host_frame_state_storage.c": "931ac2079dd27462785e44facf6bbe6181eeb26f4fcc4b2181cabb066c202ec3",
+  "src/pc/host_input.c": "35682fb912933c65c5021f554bdd7dcd91c4562b9fc89dff5143a6f32a4c5881",
+  "src/pc/host_normal_exit.c": "8c4a82cc9a19e233f747611d5ea676fbf8158223504f198258d179ed5bdce41b",
+  "src/pc/host_packed_code.c": "185177cc02fef199523a2a67a766d538b06e285baec641700c272176c6e7c41d",
+  "src/pc/host_registry_04b10.c": "d3eebc32e3e3f293a9863e6210be01271992d547a984faee36ca8f4d4a67daa3",
+  "src/pc/host_restart_selector.c": "c1c39e0b972323aa232a73c83f6d38596c0c2c8488352bd1ff1f5d791e271bc6",
+  "src/pc/host_restart_state.c": "388c0073e711d8d7805ec64818fea6aa3cfb3d4fc3cf71a828b062cb877a14d4",
+  "src/pc/loader_zero_cells_disp32.c": "5f51f3d6ad493795fb4af85132817c632c4dead83b288d18e63045ec7d993c3b",
+  "src/shared/registry_storage.c": "e9f7c60fd443f486260a622e2beb5cde2be2d7a500b2cd486afab6ccbe35eda7"
+ }
+}

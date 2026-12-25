@@ -10,7 +10,16 @@ SELECTIONS = {
     "host_rnc_02530.c": ("rnc_bits1", ("reset_slots", "reverse_low_bits")),
     "exe_helpers.c": ("reset_slots", ("name_hash", "identity_value", "return_true", "return_false")),
     "archive_lifecycle.c": ("archive_initialize", ("archive_initialize",)),
-    "archive_fatal.c": ("archive_fatal", ("archive_fatal",)),
+    "u10460_system.c": ("archive_fatal", ("archive_fatal", "host_normal_exit_104d0")),
+    "u10690_setup.c": ("host_service_10690", ("host_resource_reset_10760",)),
+    "u04a30_registry.c": ("host_registry_read_path",
+                          ("cleanup_native_4ac0", "cleanup_native_4b00", "host_04b10", "cleanup_native_4b50",
+                           "host_packed_code_04bc0", "cleanup_native_4be0", "cleanup_native_4cc0",
+                           "host_registry_read_config", "cleanup_native_4da0")),
+    "u07aa0_input.c": ("cleanup_native_7aa0", ("cleanup_native_7aa0", "cleanup_native_7b70",
+                                               "host_input_initialize_7bb0", "host_input_sample_7c50",
+                                               "host_input_joystick_7e90", "host_input_set_last_state_7f10",
+                                               "host_input_keyboard_7f30", "host_input_collect_8040")),
     "mci_readiness.cpp": ("cleanup_native_9c30", ("cleanup_native_9c30",)),
     "cleanup_services.c": ("cleanup_native_74c0", ("cleanup_native_74c0", "cleanup_native_a120", "cleanup_native_ff70")),
     "host_palette_entries.cpp": ("graphics_native_06780", ("graphics_native_06780", "host_palette_get_rgb_6810")),
@@ -26,7 +35,7 @@ SELECTIONS = {
     "host_psx_shim_01bd0.c": ("host_01bd0", ("host_01bd0", "host_01d00", "host_01d30", "host_01d80",
                                             "host_01dd0", "host_01e90", "host_01ee0", "host_01f40", "host_01f50")),
     "host_setup.c": ("host_input_packets_initialize_4180",
-                     ("host_input_packets_initialize_4180", "host_resource_reset_10760", "host_frame_notify_zero")),
+                     ("host_input_packets_initialize_4180", "host_frame_notify_zero")),
     "host_gpu_0a3a0.c": ("host_0ac60", ()),
     "host_movie_05350.cpp": ("host_05350", ("host_05760",)),
     "host_graphics_06440.cpp": ("host_06440", ("host_068c0", "host_070c0")),
@@ -50,9 +59,6 @@ SELECTIONS = {
     "host_sound_channels.cpp": ("host_sound_bank_restore_f760", ("host_sound_bank_restore_f760", "audio_native_fa10",
                                 "host_sound_pause_ffb0", "host_sound_resume_10030")),
     "audio_bank_release.cpp": ("cleanup_native_f710", ("cleanup_native_f710",)),
-    "host_input.c": ("host_input_initialize_7bb0", ("host_input_initialize_7bb0", "host_input_sample_7c50",
-                                                   "host_input_joystick_7e90", "host_input_set_last_state_7f10",
-                                                   "host_input_keyboard_7f30", "host_input_collect_8040")),
     "audio_small_helpers.c": ("audio_native_10010", ("audio_native_fdd0",)),
     "audio_cleanup_dependencies.c": ("cleanup_native_9e10", ("cleanup_native_9e10", "cleanup_native_ff40")),
     "host_timing_dispatch_5f20.c": ("host_timing_dispatch_5f20", ("host_timing_dispatch_5f20",)),
@@ -60,9 +66,7 @@ SELECTIONS = {
     "host_cd_play.c": ("host_cd_play_9e60", ("host_cd_play_9e60",)),
     "mci_pause.c": ("cleanup_native_9d60", ("cleanup_native_9d60",)),
     "host_cd_resume.c": ("host_cd_unpause_9db0", ("host_cd_unpause_9db0", "host_cd_resume_9f60")),
-    "host_config_readers.c": ("host_registry_read_path", ("host_registry_read_config",)),
-    "cleanup_registry.c": ("cleanup_native_1fe0", ("cleanup_native_1fe0", "cleanup_native_4b00",
-                                                    "cleanup_native_4cc0", "cleanup_native_4da0")),
+    "cleanup_registry.c": ("cleanup_native_1fe0", ("cleanup_native_1fe0",)),
 }
 
 GRAPHICS_LEAVES = {
@@ -86,6 +90,12 @@ def definition(text, name):
     return begin, end
 
 
+def storage(text):
+    """Offset of a unit's own initialized and zero storage, which follows its functions, or the end of the text."""
+    found = [at for at in (text.find(b"/* @data begin"), text.find(b"/* @zero-storage begin")) if at >= 0]
+    return min(found, default=len(text))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -96,11 +106,6 @@ def main():
     split, _ = definition(source, boundary)
     path = args.source.resolve().as_posix()
     prefix = source[:split]
-    if args.source.name == "cleanup_registry.c":
-        # Replace only the Win32 declarations/types. The canonical profile
-        # serialization, checksum and context field remain unchanged.
-        prefix = prefix[:prefix.index(b"typedef unsigned char BYTE;")] + prefix[prefix.index(b"extern BYTE g_registry_config") :]
-        prefix = b"#include <windows.h>\n" + prefix
     selected = [f'#line 1 "{path}"\n'.encode("utf-8"), prefix]
     if args.source.name in GRAPHICS_LEAVES:
         header = (Path(__file__).resolve().parent / "native_graphics.h").as_posix()
@@ -110,10 +115,10 @@ def main():
     if args.source.name == "archive_lifecycle.c":
         selected.append(b"\nextern FILE *__cdecl native_archive_fopen(const char *, const char *);\n"
                         b"#define fopen native_archive_fopen\n")
-    if args.source.name == "archive_fatal.c":
-        selected.append(b"\nextern int __cdecl native_archive_message(FatalWindow, const char *, const char *, FatalUINT);\n"
+    if args.source.name == "u10460_system.c":
+        selected.append(b"\nextern int __cdecl native_archive_message(void *, const char *, const char *, unsigned int);\n"
                         b"#define MessageBoxA native_archive_message\n")
-    if args.source.name in {"host_config_readers.c", "cleanup_registry.c"}:
+    if args.source.name == "u04a30_registry.c":
         selected.append(b'\n#include "native_profile.h"\n'
                         b"#define RegOpenKeyExA native_profile_open_key\n"
                         b"#define RegCreateKeyExA native_profile_create_key\n"
@@ -139,7 +144,7 @@ def main():
                         b"#define host_input_collect_8040 native_input_poll\n")
     if args.source.name == "host_psx_shim_01bd0.c":
         selected.append(b"\nextern int __cdecl host_crt_rand(void);\n#define rand host_crt_rand\n")
-    if args.source.name == "host_input.c":
+    if args.source.name == "u07aa0_input.c":
         selected.append(b"\nextern SHORT __cdecl window_virtual_key(int);\n"
                         b"#define GetAsyncKeyState window_virtual_key\n")
     for name in names:
@@ -157,6 +162,10 @@ def main():
                 body = body.replace(before, b"((const unsigned char *)&g_host_graphics_tables_52c490)[(" +
                                     row + b") * 256 + i]")
         selected.extend((f'\n#line {line} "{path}"\n'.encode("utf-8"), body))
+    tail = storage(source)
+    if tail < len(source):
+        line = source.count(b"\n", 0, tail) + 1
+        selected.extend((f'\n#line {line} "{path}"\n'.encode("utf-8"), source[tail:]))
     if args.source.suffix == ".cpp" and args.source.name not in {"host_movie_05350.cpp", "host_graphics_06440.cpp",
                                                               "graphics_palette.cpp"}:
         selected.append(b"\n} /* extern C */\n")

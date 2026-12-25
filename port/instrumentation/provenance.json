@@ -86,7 +86,7 @@
         "port/audio_bank.c",
         "port/host_clock.c",
         "port/host_clock.h",
-        "src/pc/host_dispatch_flag_cell_7a01fc.c",
+        "src/pc/u10460_system.c",
         "src/pc/host_timing_cell_91c470.c",
         "src/pc/host_timing_cell_91c474.c"
       ],
@@ -110,7 +110,7 @@
     "input": {
       "owner": "Host control sampling and callback delivery",
       "watch": [
-        "src/pc/host_input.c",
+        "src/pc/u07aa0_input.c",
         "src/pc/host_warm_delivery.cpp",
         "src/pc/host_psx_shim_041a0.c",
         "port/title_host.c",
@@ -348,15 +348,14 @@
     "profile_save": {
       "owner": "Host configuration, user paths and TITLE persistence",
       "watch": [
-        "src/pc/host_config_readers.c",
-        "src/pc/host_registry_04b10.c",
+        "src/pc/u04a30_registry.c",
         "src/shared/resource_context.h",
         "port/title_host.c",
         "port/compat/title_card_io.h",
         "port/native_profile.c",
         "port/native_profile.h",
         "src/pc/fatal_cleanup_chain.c",
-        "src/pc/host_normal_exit.c",
+        "src/pc/u10460_system.c",
         "src/shared/registry_literals.c"
       ],
       "receipts": [
@@ -431,20 +430,17 @@
     "src/pc/archive_storage.c": "9f03160e1de3559ade75e8690c21601c648808e878b17b027a05f16be08695bd",
     "src/pc/display_mode_transition.cpp": "a18cf02df2a12b7b957e5e952664a7f75c4cf4d02c1e09c3950ba1486ef665f2",
     "src/pc/host_cd_timer.c": "e26c33c62b4b21e10b435884cae9430a4b9bc88753831504b83c53803b6787ad",
-    "src/pc/host_config_readers.c": "e896d29f1f93f5b012887548b4787cf793abd0dc6aaaf23d804b565f762cd606",
     "src/pc/host_context_bootstrap.c": "358c87740dd279f6baf19c94c972e2badb6031cb5a14484f77a1cf459b4e2e34",
     "src/pc/host_engine_dispatch.c": "6da457b7a6f13676bb0c354b159b24abb85f58cc33728e83f53e05b73331565e",
     "src/pc/host_engine_switch.c": "6e71544907146c19ac07bcc414b79c348c3aeb9a96a8c472f910c16083973cd5",
     "src/pc/host_gpu_storage.c": "f61c9bf338bc1dfce477f4a9ac2a40389eab6b9e61ee284ac5b42e8255781d23",
     "src/pc/host_gte_lookup_storage.c": "609d4a6b46795b08ae563b7062e74ddbffcd33dbb1db844c92262a5e4e7cfa03",
-    "src/pc/host_input.c": "62797e9a9cbe5043b104905ddfb7851c8c9260fc9a29a816bbcd4537e1d25eed",
     "src/pc/host_input_packet_storage.c": "88fc5b5958c374a67b3ad9ceb3f94d3312045a0a74a74b3a9090997ecc5481a6",
     "src/pc/host_libsnd_storage.c": "befc3c903726d74c32b383a6a1bd015e36bd1de0edbb0b71ece18df3c28965a3",
     "src/pc/host_movie_player_03140.cpp": "77556122072a6937b8187c9c48dbbe369e12b2fb38042782ad0ca59519fe133f",
     "src/pc/host_psx_shim_041a0.c": "c0247b8c7b9ba283cd056ea68609405a09ca91c7d4514a5990c9a1de1580e351",
     "src/pc/host_psx_storage.c": "baa0c13135bbcc0fb56e176ec59c6c72b21de896aaef14da321cf53d115656a9",
     "src/pc/host_raster_0c2e0.c": "e493d1fc6feaf4649e73812aa722f35f6e3dd860cd5c98fc34cb12e085595996",
-    "src/pc/host_registry_04b10.c": "d3eebc32e3e3f293a9863e6210be01271992d547a984faee36ca8f4d4a67daa3",
     "src/pc/host_sound_channels.cpp": "149301a9fc599e10d2020d3f6c01fca764822b2b3ccaf1b59181d34688357985",
     "src/pc/host_sound_decoder.c": "b7ffbc16ef332706736df410188a1af478f5cca29ad029799e8adbcb9d8a99b8",
     "src/pc/host_source_backing_storage.c": "32909a817bff71bb794d5a8c8994c484b09d843a9199da1e60056eac0c41bccb",
@@ -461,7 +457,7 @@
     "port/native_cd.h": "ac12e19803735345ab9703b2835a46c989c6022935ef14d7109134c30f12db13",
     "port/window_video.c": "423d4ca8450dff7245758d6950b94ffbcc50a157274d1926b52c0ca524be6d75",
     "port/window_video.h": "c9a976f9535f0ba87d59d40b263805147471bcf160e721179d4d17b2b9fb8df1",
-    "src/pc/host_cd_startup.c": "0c39c6212f6e5357bc9e673fbde117c1d49d14c3654985021be2dcd883eac950",
+    "src/pc/host_cd_startup.c": "048c64195726871b37399d90af1511217df5b4d9e314725acf792680432800d8",
     "port/cmake/Eng1InitProbe.cmake": "1b7d941d262ec27e7da576f85488297e2879a064c7dc13d9d8b84ab30c496b6e",
     "port/cmake/Eng1Sources.cmake": "2a044282f39db23e3ef3ad16b18f1cc7855c1535dde7f95b09700639bac959bf",
     "port/cmake/eng1_sources.py": "81b9c6e4f318b83ee6b0fb1dcac0afd9c73670dcfdc6addc0f12d4f9987bc8ee",
@@ -485,7 +481,7 @@
     "src/eng1/actor_region.h": "8b7226d38c405e98448a6525e6fdf3437a754712f24a09fc0d5486a34bfd4534",
     "src/eng1/player_unit_36030.c": "97aac82d81fe56d2784f67ceed73150f9286b34930771c817f59921bb65eba0f",
     "src/eng1/camera.c": "7eed6fd9bee228fe1ffedc4e9982f184a8c340129f7c57499f84f5267ab08484",
-    "src/pc/host_startup_storage.c": "654dd90ddb9133cd45dfd434d347067082b4bd2772d4fa25b8e92071d7834c6e",
+    "src/pc/host_startup_storage.c": "098d56446fa19c241d8a761acf1d1b24c6a982094d8232d68faed5fc33caaab4",
     "port/cmake/Eng3SweepProbe.cmake": "b4bf7c7af809f6a6c35963880c333edf0df82539f240615228e1e1165bee3487",
     "port/cmake/eng3_sources.py": "400bcca1fc21c81edb9c4e992f2466098aea611f16fe7938be51ec2f6cf5dc5b",
     "port/instrumentation/title_password_probe.c": "ed5306d77644649ebdcf660580d41519c7e8db495b21c41c975eb27536a751f2",
@@ -501,7 +497,6 @@
     "src/pc/host_sound_015d0.cpp": "4a6bd91f5daa514c90e6d6ca5f99837d5b69e1cbbb1787093fe59797083e2892",
     "port/host_clock.c": "8fdb057b2f7dfb62ff98c22c02365b240cf880a201606584ce98f9d17efda1ee",
     "port/host_clock.h": "fd097d05ac62bfe4d0ae94a7f36bbfe9ab7fe5c81393bc24853ebe67ae6d1ca9",
-    "src/pc/host_dispatch_flag_cell_7a01fc.c": "8ed7e316296b7bef9391690050d855a09a519da18929f22e830dbb63ce09f579",
     "src/pc/host_timing_cell_91c470.c": "70900439ea70073c52fc5cc7c0fce523c7379c453e15f1b0e3b86cd40b3e3ed3",
     "src/pc/host_timing_cell_91c474.c": "0703a0fcd8c724ccb59259d465bb6725037ff03636cf7cf410490e4c91b55768",
     "port/native_rng.c": "38ff002e7e71a292bca1c0f561197259a05fee32e1d497735352154a67b1127d",
@@ -519,9 +514,11 @@
     "port/native_profile.c": "b7e82f99196377a9d0a08606be5dd74a689bc3bb5a13c57fb3bd7eded39d9698",
     "port/native_profile.h": "bb15ba714191ec2748e89144fa2a0778f159a22072a27c4be4dee2158ecc1cda",
     "src/pc/fatal_cleanup_chain.c": "e60a7c553dea3d468994fe8e844a01026642f80911d8633329b422a079818066",
-    "src/pc/host_normal_exit.c": "8c4a82cc9a19e233f747611d5ea676fbf8158223504f198258d179ed5bdce41b",
     "src/shared/registry_literals.c": "6e5afe589a440c634e0360c86be138a71a711c482ad00c08c75bc5a072e89d8e",
     "port/instrumentation/oracle_probe.c": "f9b7646cc34605a5bd0472ee4433647ecd9e58cd4417a7843e70af62bafff250",
-    "port/instrumentation/oracle_probe.h": "862a605876d9953736fb18e5e449c4b287169297446ede980ec5868837e9fca5"
+    "port/instrumentation/oracle_probe.h": "862a605876d9953736fb18e5e449c4b287169297446ede980ec5868837e9fca5",
+    "src/pc/u10460_system.c": "e9a36e55d4cbcc60a55ad9e3bacf1951475756993788743346ba3986399fabdf",
+    "src/pc/u07aa0_input.c": "62797e9a9cbe5043b104905ddfb7851c8c9260fc9a29a816bbcd4537e1d25eed",
+    "src/pc/u04a30_registry.c": "e896d29f1f93f5b012887548b4787cf793abd0dc6aaaf23d804b565f762cd606"
   }
 }

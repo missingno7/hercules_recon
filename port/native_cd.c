@@ -63,7 +63,7 @@ bool native_cd_mount(const char *cue_path, SDL_AudioDeviceID device)
     unsigned int track = 0;
     const SDL_AudioSpec format = {SDL_AUDIO_S16LE, 2, 44100};
 
-    /* EXE 0x10520, host_cd_startup.c. The Hercules disc has one data track
+    /* EXE 0x10520, u10460_system.c. The Hercules disc has one data track
      * followed by track 2 audio. Accept its single-image BIN/CUE layout. */
     cue = SDL_LoadFile(cue_path, NULL);
     if (!cue)

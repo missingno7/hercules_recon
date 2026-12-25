@@ -240,7 +240,7 @@ void probe_eng1_seeded_controls(unsigned long tick, unsigned long seed)
 
 void probe_eng1_training_controls(unsigned long tick)
 {
-    /* Default virtual keys from EXE 0x36158 (host_startup_storage.c):
+    /* Default virtual keys from EXE 0x36158 (u04a30_registry.c):
      * Right, Z (Jump), X (Sword). Send transitions through the same SDL
      * queue and EXE 0x7f30 keyboard filter as the TITLE walk. */
     static const struct { unsigned long tick; SDL_Scancode key; bool down; } tape[] = {

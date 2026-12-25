@@ -19,9 +19,6 @@ typedef char sdk_placement_show_8[(offsetof(WINDOWPLACEMENT,showCmd)==8)?1:-1];
 typedef char sdk_rect_16[(sizeof(RECT)==16)?1:-1];
 
 extern "C" {
-/* Native initialized writable byte, not a loader-zero flag. */
-BYTE g_exe_43a590 = 1;
-
 /* Signed state/dirty views match existing consumers and actual dword accesses. */
 int g_exe_91c44c = 0;
 int g_exe_91c46c = 0;
@@ -44,9 +41,4 @@ HBITMAP g_exe_96e404 = 0;
 int g_exe_96e40c = 0;
 BYTE g_exe_96e410 = 0;
 HMENU g_exe_96e414 = 0;
-
-BYTE *g_exe_ba0210 = 0;
-DWORD g_exe_ba0214 = 0;
-int g_exe_ba0220 = 0;
-int g_exe_ba0224 = 0;
 }

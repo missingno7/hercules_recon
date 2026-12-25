@@ -63,7 +63,7 @@ Punch), and S (Weapon); START is Enter. `training-coins` and `hydra-sword`
 `startup_probe.c` sends those events through the same SDL queue used by the
 TITLE walk; `window_video.c` turns them into virtual-key samples;
 `compat/host_units.py` routes `GetAsyncKeyState` to `window_virtual_key`;
-`src/pc/host_input.c` performs the `host_input_keyboard_7f30` / `8040` input
+`src/pc/u07aa0_input.c` performs the `host_input_keyboard_7f30` / `8040` input
 collection, and the canonical warm-delivery path sends the resulting packet.
 The tape starts only after an engine is active and does not write engine state.
 

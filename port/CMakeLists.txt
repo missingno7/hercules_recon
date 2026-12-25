@@ -90,17 +90,21 @@ endforeach()
 file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/title_host_slots.inc" CONTENT "${slot_declarations}")
 
 set(host_compat_sources "")
-foreach(unit host_rnc_02530.c exe_helpers.c archive_lifecycle.c archive_fatal.c
+foreach(unit host_rnc_02530.c exe_helpers.c archive_lifecycle.c
         mci_readiness.cpp cleanup_services.c host_engine_select.c host_engine_dispatch.c
         host_palette_entries.cpp graphics_palette.cpp graphics_palette_helpers.cpp
         host_color_fill.cpp graphics_lock.cpp graphics_unlock.cpp graphics_update.cpp display_mode_setter.c
         host_psx_shim_01bd0.c host_setup.c host_gpu_0a3a0.c
         host_movie_05350.cpp host_graphics_06440.cpp
         host_sound_015d0.cpp host_music.c host_libsnd_0bf20.c audio_cleanup_dependencies.c
-        host_sound_voice_0f7c0.cpp host_warm_delivery.cpp host_input.c audio_small_helpers.c
-        host_timing_dispatch_5f20.c host_cd_timer.c host_config_readers.c cleanup_registry.c
+        host_sound_voice_0f7c0.cpp host_warm_delivery.cpp audio_small_helpers.c
+        host_timing_dispatch_5f20.c host_cd_timer.c cleanup_registry.c
         host_sound_bank.cpp host_sound_channels.cpp audio_bank_release.cpp
-        host_cd_play.c mci_pause.c host_cd_resume.c)
+        host_cd_play.c mci_pause.c host_cd_resume.c
+        u10460_system.c
+        u10690_setup.c
+        u04a30_registry.c
+        u07aa0_input.c)
     set(original "${HERCULES_ROOT}/src/pc/${unit}")
     set(compat "${CMAKE_CURRENT_BINARY_DIR}/compat/${unit}")
     add_custom_command(OUTPUT "${compat}"
@@ -175,28 +179,19 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_sound_decoder_tables.c"
     "${HERCULES_ROOT}/src/pc/host_callback_protocol.c"
     "${HERCULES_ROOT}/src/pc/host_callback_storage.c"
-    "${HERCULES_ROOT}/src/pc/fatal_storage.c"
     "${HERCULES_ROOT}/src/pc/fatal_cleanup_chain.c"
-    "${HERCULES_ROOT}/src/pc/host_normal_exit.c"
     "${HERCULES_ROOT}/src/pc/host_warm_delivery_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_input_packet_storage.c"
     "${HERCULES_ROOT}/src/pc/host_libsnd_storage.c"
     "${HERCULES_ROOT}/src/pc/host_startup_storage.c"
     "${HERCULES_ROOT}/src/pc/host_startup_guard.c"
-    "${HERCULES_ROOT}/src/pc/host_config_helpers.c"
     "${HERCULES_ROOT}/src/pc/host_config_context_setters.c"
     "${HERCULES_ROOT}/src/pc/host_engine_switch.c"
     "${HERCULES_ROOT}/src/pc/host_engine_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_dispatch_flag_cell_7a01fc.c"
     "${HERCULES_ROOT}/src/pc/host_timing_cell_91c470.c"
     "${HERCULES_ROOT}/src/pc/host_timing_cell_91c474.c"
     "${HERCULES_ROOT}/src/pc/host_engine_buffer_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_restart_selector.c"
-    "${HERCULES_ROOT}/src/pc/host_restart_state.c"
-    "${HERCULES_ROOT}/src/pc/host_packed_code.c"
-    "${HERCULES_ROOT}/src/pc/host_registry_04b10.c"
     "${HERCULES_ROOT}/src/pc/audio_gain_storage.c"
-    "${HERCULES_ROOT}/src/shared/registry_storage.c"
     "${HERCULES_ROOT}/src/pc/host_zero_callback.c"
     "${HERCULES_ROOT}/src/pc/host_sequence.c"
     "${HERCULES_ROOT}/src/pc/host_sequence_storage.c"
@@ -217,7 +212,6 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/mci_storage.c"
     "${HERCULES_ROOT}/src/pc/host_graphics_table_storage.c"
     "${HERCULES_ROOT}/src/pc/host_graphics_startup_storage.c"
-    "${HERCULES_ROOT}/src/pc/graphics_lock_storage.c"
     "${HERCULES_ROOT}/src/pc/host_color_cache.c"
     "${HERCULES_ROOT}/src/pc/graphics_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_graphics_tables.cpp"

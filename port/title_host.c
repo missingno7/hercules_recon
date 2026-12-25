@@ -361,7 +361,7 @@ static int __cdecl reinitialize_title_pool(int address)
 
 static int __cdecl reset_title_resources(void)
 {
-    /* EXE 0x10760 (src/pc/host_setup.c); its extra formal is ignored. */
+    /* EXE 0x10760 (src/pc/u10690_setup.c); its extra formal is ignored. */
     host_resource_reset_10760(0);
     return 0;
 }
@@ -1089,16 +1089,16 @@ static void initialize_title_host(void)
     host_table.slot_208 = upload_title_page;
     host_table.slot_20c = move_title_rect;
     host_table.slot_210 = identity_value; /* EXE 0xbce0, exe_helpers.c */
-    host_table.slot_224 = cleanup_native_4b50; /* EXE 0x4b50, host_restart_selector.c */
+    host_table.slot_224 = cleanup_native_4b50; /* EXE 0x4b50, u04a30_registry.c */
     host_table.slot_22c = (TitleSlot)host_sound_bank_initialize_f3d0; /* EXE 0xf3d0, host_sound_bank.cpp */
     host_table.slot_230 = (TitleSlot)cleanup_native_f710; /* EXE 0xf710, audio_bank_release.cpp */
     host_table.slot_234 = (TitleSlot)host_set_config_apply_guard_5750; /* EXE 0x5750, host_startup_guard.c */
     host_table.slot_238 = normal_title_exit;
     host_table.slot_23c = port_renderer_shade;
-    host_table.slot_240 = (TitleSlot)host_04b10; /* EXE 0x4b10, host_registry_04b10.c */
+    host_table.slot_240 = (TitleSlot)host_04b10; /* EXE 0x4b10, u04a30_registry.c */
     host_table.slot_244 = apply_title_palette;
-    host_table.slot_248 = (TitleSlot)host_packed_code_04bc0; /* EXE 0x4bc0, host_packed_code.c */
-    host_table.slot_24c = (TitleSlot)host_input_set_last_state_7f10; /* EXE 0x7f10, host_input.c */
+    host_table.slot_248 = (TitleSlot)host_packed_code_04bc0; /* EXE 0x4bc0, u04a30_registry.c */
+    host_table.slot_24c = (TitleSlot)host_input_set_last_state_7f10; /* EXE 0x7f10, u07aa0_input.c */
     host_table.slot_250 = play_title_movie;
     host_table.slot_258 = (TitleSlot)host_warm_delivery_bcf0; /* EXE 0xbcf0, host_warm_delivery.cpp */
     host_table.slot_27c = host_zero_callback;
