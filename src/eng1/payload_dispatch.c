@@ -21,7 +21,7 @@ typedef struct Eng1PayloadLinkRow {
 
 extern Eng1PayloadLinkRow g_actor_link_rows[256];
 extern signed char g_actor_link_map[16];
-extern Eng1Byte g_actor_group_sequence_5e138[112];
+extern Eng1Byte g_actor_group_sequence_5e138[172];
 extern void *g_frame_owner_72870;
 extern Eng1Word g_frame_upload_coordinates_734a0[32];
 extern int g_29d94;

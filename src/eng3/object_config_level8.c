@@ -148,8 +148,6 @@ extern unsigned char g_eng3_script_33710[];
 extern unsigned char g_eng3_script_33188[];
 extern unsigned char g_eng3_script_33744[];
 extern unsigned char g_eng3_script_33668[];
-extern unsigned char g_eng3_script_3f210[];
-extern unsigned char g_eng3_script_3f214[];
 typedef struct Eng3CommandPair { short opcode, operand; } Eng3CommandPair;
 Eng3CommandPair g_eng3_script_33748[9] = {
     { 85, 2 },
@@ -207,6 +205,9 @@ Eng3CommandPair g_eng3_script_337d0[9] = {
 
 Eng3CommandPair g_eng3_script_337f4 = { -1, 0 };
 Eng3CommandPair g_eng3_script_337f8 = { -1, 0 };
+/* All-zero programs, so the compiler puts them in .bss. Entries 37 and 40 of the table below point to them (cells 33894, 338a0). */
+Eng3CommandPair g_eng3_script_3f210 = { 0, 0 };
+Eng3CommandPair g_eng3_script_3f214 = { 0, 0 };
 void *g_eng3_frames_337fc = g_eng3_script_33770;
 void *g_eng3_frames_33800[46] = {
     g_eng3_script_330b8,
@@ -246,10 +247,10 @@ void *g_eng3_frames_33800[46] = {
     g_eng3_script_33668,
     &g_eng3_script_337a4,
     &g_eng3_script_337f8,
-    g_eng3_script_3f210,
+    &g_eng3_script_3f210,
     0,
     0,
-    g_eng3_script_3f214,
+    &g_eng3_script_3f214,
     0,
     g_eng3_script_337a8,
     g_eng3_script_337d0,

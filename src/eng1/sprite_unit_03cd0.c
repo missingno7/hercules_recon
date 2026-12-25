@@ -934,7 +934,7 @@ void eng1_04c10(unsigned char *stream, TitleObject *obj, unsigned long count)
 /* 0x4ca0 (TITLE 0x3da0): place n sprite parts (4-byte headers at q, RLE pixel data after them) into free
    quadrants of the 0x2d340 cells; returns the first link (cell * 16 + quadrant bits). */
 extern signed char g_5e120[4];
-extern unsigned char g_actor_group_sequence_5e138[0x70];
+extern unsigned char g_actor_group_sequence_5e138[172];
 extern unsigned char g_frame_decode_scratch_6e660[0x400];
 void title_0c6d0(int a);
 void title_041d0(void);

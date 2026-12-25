@@ -12,7 +12,7 @@ typedef char query_20990_requires_32bit_pointer[(sizeof(void *) == 4) ? 1 : -1];
 typedef char query_20990_requires_32bit_ulong[(sizeof(query_u32) == 4) ? 1 : -1];
 
 extern query_u32 g_eng1_grid_query_coefficient_prefix_5e0d0[26];
-extern query_u8 g_actor_group_sequence_5e138[0x70];
+extern query_u8 g_actor_group_sequence_5e138[172];
 
 static query_u32 query_20990_sar8(query_u32 bits)
 {
