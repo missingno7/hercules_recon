@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <dsound.h>
 
-unsigned char g_exe_43f754[0x3fffc] = {0};
+unsigned char g_movie_unpacked[0x40000] = {0};
 unsigned char g_exe_47f810[256][256] = {0};
 DWORD g_exe_4a3820[2] = {0};
 BYTE g_exe_601b88[0x14000] = {0};

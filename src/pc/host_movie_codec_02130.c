@@ -9,7 +9,7 @@ extern int g_exe_47f750[47];
 extern BYTE g_exe_47f810[256][256];
 /* File-local noise phase: the original reloads it with the static-object dword idiom. */
 static BYTE g_exe_4a3818;
-extern BYTE g_exe_43f754[];
+extern BYTE g_movie_unpacked[0x40000];      /* the unpacked frame starts 4 bytes in */
 extern unsigned long __cdecl host_02530(BYTE *, BYTE *);
 
 void __cdecl host_02130(const BYTE *mask)
@@ -36,12 +36,12 @@ void __cdecl host_021e0(BYTE *screen, BYTE *packed)
     BYTE *data;
     DWORD value;
 
-    host_02530(packed + 4, g_exe_43f754);
-    data = g_exe_43f754 + g_exe_4a3814 * g_exe_4a3810 / 64;
+    host_02530(packed + 4, (g_movie_unpacked + 4));
+    data = (g_movie_unpacked + 4) + g_exe_4a3814 * g_exe_4a3810 / 64;
     row = 0;
     for (y = 0; y < g_exe_4a3814; y += 4) {
         for (x = 0; x < g_exe_4a3810; x += 4) {
-            switch ((g_exe_43f754[(g_exe_4a3810 >> 4) * (y >> 2) + (x >> 4)] >> ((x >> 1) & 6)) & 3) {
+            switch (((g_movie_unpacked + 4)[(g_exe_4a3810 >> 4) * (y >> 2) + (x >> 4)] >> ((x >> 1) & 6)) & 3) {
             case 0:
                 offset = row + x;
                 for (i = 0; i < 4; i++) {
@@ -70,7 +70,7 @@ void __cdecl host_021e0(BYTE *screen, BYTE *packed)
     row = g_exe_4a3810 * 4;
     for (y = 4; y < g_exe_4a3814 - 4; y += 4) {
         for (x = 4; x < g_exe_4a3810 - 4; x += 4) {
-            if (((g_exe_43f754[(g_exe_4a3810 >> 4) * (y >> 2) + (x >> 4)] >> ((x >> 1) & 6)) & 3) == 2) {
+            if ((((g_movie_unpacked + 4)[(g_exe_4a3810 >> 4) * (y >> 2) + (x >> 4)] >> ((x >> 1) & 6)) & 3) == 2) {
                 offset = row + x;
                 for (j = 0; j < 4; j++) {
                     for (i = 0; i < 4; i++) {
