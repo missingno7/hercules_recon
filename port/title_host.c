@@ -177,7 +177,7 @@ extern long __cdecl host_packed_code_04bc0(long);
 extern int __cdecl host_service_4040(const char *, const char *);
 extern unsigned long __cdecl host_input_collect_8040(void);
 extern void native_video_cleanup(void);
-extern char g_host_engine_path_91bbd8[1024];
+extern char g_dll_name[1024];
 extern unsigned char pad_buffer1[];
 extern short *g_exe_4361cc;
 void bind_host_context(ResourceCallbackContext *, void *, unsigned long);
@@ -674,7 +674,7 @@ static int __cdecl submit_title_frame(unsigned long *table)
 static int __cdecl apply_title_palette(int level, const char *path)
 {
     extern void __cdecl host_05760(int, const char *);
-    port_renderer_palette(level, path); /* EXE 0x5760, host_movie_05350.cpp. */
+    port_renderer_palette(level, path); /* EXE 0x5760, u05350_platform.cpp. */
     return 0; /* The original writer's caller ignores EAX. */
 }
 
@@ -684,7 +684,7 @@ static int __cdecl play_title_movie(int movie, unsigned long trigger)
     SDL_IOStream *file;
     (void)trigger;
 
-    /* EXE 0x5450/0x5350 (host_movie_05350.cpp, movie_writer.md).
+    /* EXE 0x5450/0x5350 (u05350_platform.cpp, movie_writer.md).
      * The supplied asset root is the only media root in headless mode. */
     cleanup_native_9e10();
     if (SDL_asprintf(&path, "%s/data/%d.etv", asset_root, movie) < 0)
@@ -729,9 +729,9 @@ void __cdecl native_engine_resolve(void)
 {
     bool was_engine = engine_active;
     bool returned_eng3 = eng3_active;
-    bool eng1 = strstr(g_host_engine_path_91bbd8, "\\eng1.dll") != NULL;
-    bool eng3 = strstr(g_host_engine_path_91bbd8, "\\eng3.dll") != NULL;
-    probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
+    bool eng1 = strstr(g_dll_name, "\\eng1.dll") != NULL;
+    bool eng3 = strstr(g_dll_name, "\\eng3.dll") != NULL;
+    probe_report_engine("engine.resolve", g_dll_name, "");
     if (was_engine) {
         unsigned int mode = context->unknown_000[3];
         unsigned int initial_lives = context->unknown_000[0xb];
@@ -865,7 +865,8 @@ static BOOL WINAPI native_engine_free_library(HMODULE module)
 
 #define FreeLibrary native_engine_free_library
 #define LoadLibraryA native_engine_load_library
-#include "../src/pc/host_engine_loader.c"
+extern void __cdecl archive_fatal(const char *message);
+#include "compat/host_engine_resolve.c"
 #undef LoadLibraryA
 #undef FreeLibrary
 #undef HOST_ENGINE_MODULE_RELOAD
@@ -874,11 +875,11 @@ static BOOL WINAPI native_engine_free_library(HMODULE module)
 void __cdecl native_engine_resolve(void)
 {
 #ifdef HERCULES_TRACE_BOOT
-    bool eng1 = SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng1\\release\\eng1.dll") == 0;
-    probe_report_engine("engine.resolve", g_host_engine_path_91bbd8, "");
+    bool eng1 = SDL_strcmp(g_dll_name, "m:\\pc\\eng1\\release\\eng1.dll") == 0;
+    probe_report_engine("engine.resolve", g_dll_name, "");
 #ifdef HERCULES_TRACE_ENG1
     bool eng3 = (eng1_sweep_seed || eng3_password_idle) &&
-        SDL_strcmp(g_host_engine_path_91bbd8, "m:\\pc\\eng3\\release\\eng3.dll") == 0;
+        SDL_strcmp(g_dll_name, "m:\\pc\\eng3\\release\\eng3.dll") == 0;
     if ((eng1_sweep_seed || eng3_password_idle || eng1_password_idle) && script_walk && (eng1 || eng3)) {
         printf("{\"title_level_selection\":{\"level\":%u,\"difficulty\":%u,\"module\":\"%s\"}}\n",
                (unsigned int)context->unknown_000[0], (unsigned int)context->unknown_000[0xe],
@@ -915,7 +916,7 @@ void __cdecl native_engine_resolve(void)
             probe_report_slot_trace();
 #ifdef HERCULES_TRACE_ENG1
         REPORT_STATE(eng3 ? "eng3_handoff" : "eng1_handoff");
-        /* EXE 0x5c10, host_engine_loader.c. Resume the active dispatcher
+        /* EXE 0x5c10, u05350_platform.cpp. Resume the active dispatcher
          * with the resolved entry of the separate source-built image. */
         /* Resolving and formatting a PDB line for every geometry call can
          * stall the window for seconds. Keep the first caller and final
@@ -1090,9 +1091,9 @@ static void initialize_title_host(void)
     host_table.slot_20c = move_title_rect;
     host_table.slot_210 = identity_value; /* EXE 0xbce0, exe_helpers.c */
     host_table.slot_224 = cleanup_native_4b50; /* EXE 0x4b50, u04a30_registry.c */
-    host_table.slot_22c = (TitleSlot)host_sound_bank_initialize_f3d0; /* EXE 0xf3d0, host_sound_bank.cpp */
-    host_table.slot_230 = (TitleSlot)cleanup_native_f710; /* EXE 0xf710, audio_bank_release.cpp */
-    host_table.slot_234 = (TitleSlot)host_set_config_apply_guard_5750; /* EXE 0x5750, host_startup_guard.c */
+    host_table.slot_22c = (TitleSlot)host_sound_bank_initialize_f3d0; /* EXE 0xf3d0, u0f3d0_dsound.cpp */
+    host_table.slot_230 = (TitleSlot)cleanup_native_f710; /* EXE 0xf710, u0f3d0_dsound.cpp */
+    host_table.slot_234 = (TitleSlot)host_set_config_apply_guard_5750; /* EXE 0x5750, u05350_platform.cpp */
     host_table.slot_238 = normal_title_exit;
     host_table.slot_23c = port_renderer_shade;
     host_table.slot_240 = (TitleSlot)host_04b10; /* EXE 0x4b10, u04a30_registry.c */

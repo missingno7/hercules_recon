@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "profile": "reviewed-binding-rename-v1",
+  "reason": "A unit reconstruction gives one address one name: a wrapper keeps the name that most callers use. The accepted rows compile to the same bytes with the same relocation offsets, types and destinations. VC5 numbers the labels of the whole unit, so changed neighbours renumbered their switch labels. Old and new names are paired by the relocation offset in the two objects, and every record keeps its address, size and uses. Zero storage of the reconstructed units: each accepted cell keeps address, extent, uses and native anchor; its owner is now the unit that contains it in the original, or the same provider after other cells left it, and the complete .bss layout of that object is proved again. The module path, the jump buffer and the error text get names whose identifier hash gives the original order among the uninitialized cells of their unit.",
+  "evidence_files": {},
+  "bindings": {
+    "exe.host_05760": {
+      "bindings_path": "evidence/velocity_y_refsx_exe_host_05760_bindings.json",
+      "bindings_sha256": "3a7831326bedccdeaa17c13fefd6997ffce3b9ca41da36645fcc4bc0535bce7c",
+      "renames": {
+        "$L29912": "$L30147",
+        "$L29813": "$L29852",
+        "$L29811": "$L29850",
+        "$L29809": "$L29848",
+        "$L29807": "$L29846",
+        "$L29805": "$L29844",
+        "$L29803": "$L29842",
+        "$L29835": "$L29874",
+        "$L29815": "$L29854",
+        "$L29831": "$L29870",
+        "$L29817": "$L29856",
+        "$L29819": "$L29858",
+        "$L29821": "$L29860",
+        "$L29823": "$L29862",
+        "$L29833": "$L29872",
+        "$L29825": "$L29864",
+        "$L29829": "$L29868",
+        "$L29827": "$L29866"
+      }
+    },
+    "exe.restart_close_97f0": {
+      "bindings_path": "evidence/rename_aafac2ea2d8e_9999188c4c41.json",
+      "bindings_sha256": "6bc395ba98f35fb6384716ceb8f297a2155c39dd186a7e14351268759c82240f",
+      "storage_renames": {
+        "_g_exe_91c44c": {
+          "symbol": "_g_exe_91c44c",
+          "owner_source": "src/pc/u05350_platform.cpp",
+          "section_member": {
+            "offset": 2164,
+            "section_size": 2216,
+            "offsets": [
+              0,
+              1024,
+              1088,
+              1116,
+              1120,
+              1128,
+              2156,
+              2160,
+              2164,
+              2168,
+              2172,
+              2176,
+              2180,
+              2184,
+              2188,
+              2192,
+              2196,
+              2200,
+              2204,
+              2208
+            ]
+          }
+        }
+      }
+    }
+  }
+}

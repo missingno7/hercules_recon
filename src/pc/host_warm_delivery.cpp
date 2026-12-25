@@ -5,38 +5,6 @@
 extern "C" {
 extern DWORD __cdecl host_input_collect_8040(void);
 
-void __cdecl host_audio_poll_f820(void)
-{
-    int slot;
-    DWORD id;
-    DWORD status;
-    DWORD write_cursor;
-    IDirectSoundBuffer *buffer;
-
-    for (slot = 0; slot < 24; ++slot) {
-        id = g_host_audio_channel_ids_799848[slot];
-        if (id != 0xffffffffUL) {
-            g_host_audio_channel_cursors_7998a8[slot] = 0;
-            buffer = g_exe_799908[(id & 0xffffUL) + (id >> 16) * 4];
-            if (buffer == 0) {
-                g_host_audio_channel_ids_799848[slot] = 0xffffffffUL;
-            } else if (g_registry_config[0x0e] != 0) {
-                buffer->GetStatus(&status);
-                if ((status & DSBSTATUS_PLAYING) == 0) {
-                    g_host_audio_channel_ids_799848[slot] = 0xffffffffUL;
-                } else {
-                    /* Native reloads the channel id and sound-bank entry after
-                     * GetStatus, before invoking GetCurrentPosition. */
-                    id = g_host_audio_channel_ids_799848[slot];
-                    buffer = g_exe_799908[(id & 0xffffUL) + (id >> 16) * 4];
-                    buffer->GetCurrentPosition(
-                        &g_host_audio_channel_cursors_7998a8[slot], &write_cursor);
-                }
-            }
-        }
-    }
-}
-
 void __cdecl host_notify_secondary_be40(void)
 {
     EngineNoArgCallback callback;

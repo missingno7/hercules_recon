@@ -131,4 +131,5 @@ void smoke_loader_shutdown(void)
 
 #define FreeLibrary smoke_free_library
 #define LoadLibraryA smoke_load_library
-#include "../../src/pc/host_engine_loader.c"
+extern void __cdecl archive_fatal(const char *message);
+#include "compat/host_engine_resolve.c"

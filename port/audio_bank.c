@@ -84,13 +84,13 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
         host_sound_bank_initialize_f3d0(index);
         return;
     }
-    /* EXE 0xf3d0, host_sound_bank.cpp. Decode the ESF payload via EXE 2410. */
+    /* EXE 0xf3d0, u0f3d0_dsound.cpp. Decode the ESF payload via EXE 2410. */
     if (index >= bank_count || banks[index].pcm)
         return;
-    SDL_snprintf(name, sizeof(name), g_host_sound_filename_format, (long)index);
+    SDL_snprintf(name, sizeof(name), "m:\\language\\sonix\\pc_%ld.esf", (long)index);
     file = archive_open(name, "rb");
     if (archive_read(header, sizeof(*header), 1, file) != 1 || header->magic != 0x03465345)
-        archive_fatal(g_host_sound_create_error);
+        archive_fatal("PC_CreateSFX(1)");
     bytes = header->sample_bytes;
     if (!bytes || bytes > 0xffffe || (bytes & 1) || !(header->rate_word & 0xffff))
         archive_fatal("ESF has an unsupported decoded size or rate");
@@ -99,7 +99,7 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
     compressed = SDL_calloc(bytes / 4 + 1, 1);
     decoded = SDL_malloc(bytes);
     if (!compressed || !decoded || archive_read(compressed, 1, bytes / 4, file) != bytes / 4)
-        archive_fatal(g_host_sound_create_error);
+        archive_fatal("PC_CreateSFX(1)");
     archive_close(file);
     host_sound_decode_2410(compressed, decoded, (int)bytes, &decoder_state);
     SDL_free(compressed);
@@ -122,7 +122,7 @@ void __cdecl fixture_host_sound_bank_initialize_f3d0(unsigned int index)
 void initialize_headless_audio(void)
 {
     unsigned int index;
-    /* EXE 0xfdf0, host_sound_startup.cpp. All lanes start unassigned. */
+    /* EXE 0xfdf0, u0f3d0_dsound.cpp. All lanes start unassigned. */
     memset(g_host_audio_channel_ids_799848, 0xff, sizeof(g_host_audio_channel_ids_799848));
     memset(g_host_sound_channel_lanes_79e408, 0xff, sizeof(g_host_sound_channel_lanes_79e408));
     g_host_sound_volume_table_690a18[0] = -10000;
@@ -294,7 +294,7 @@ void __cdecl fixture_host_audio_poll_f820(void)
         host_audio_poll_f820();
         return;
     }
-    /* EXE 0xf820, host_warm_delivery.cpp. Publish status and cursors to
+    /* EXE 0xf820, u0f3d0_dsound.cpp. Publish status and cursors to
      * the same canonical channel map as the libsnd-style callbacks. */
     for (voice = 0; voice < voice_count; ++voice) {
         unsigned long id = g_host_audio_channel_ids_799848[voice];
@@ -309,7 +309,7 @@ void __cdecl fixture_host_audio_poll_f820(void)
     }
 }
 
-/* EXE 0xf7c0, host_sound_voice_0f7c0.cpp. */
+/* EXE 0xf7c0, u0f3d0_dsound.cpp. */
 int __cdecl fixture_host_0f7c0(unsigned int bank)
 {
     unsigned int lane;
@@ -331,7 +331,7 @@ short __cdecl fixture_host_0f940(unsigned int bank)
 
     if (original_sound)
         return host_0f940(bank);
-    /* EXE 0xf940, host_sound_voice_0f7c0.cpp. F900 owns voice selection. */
+    /* EXE 0xf940, u0f3d0_dsound.cpp. F900 owns voice selection. */
     if (bank >= bank_count || !banks[bank].pcm ||
         (!g_registry_config[14] && !g_host_sound_loop_flags_698a18[bank]))
         return -1;
@@ -372,7 +372,7 @@ void __cdecl fixture_audio_native_fa10(int bank, short voice)
         audio_native_fa10(bank, voice);
         return;
     }
-    /* EXE 0xfa10, host_sound_channels.cpp. Treat bank 824 as reserved
+    /* EXE 0xfa10, u0f3d0_dsound.cpp. Treat bank 824 as reserved
      * both for a single voice release and for a bank-wide stop. */
     if (bank == -1) {
         unsigned long id;
@@ -409,7 +409,7 @@ void __cdecl fixture_host_0fbf0(int bank, short voice, short left, short right)
         if (!lane)
             return;
         apply_lane_levels(lane, host_0fb10(left, right));
-        /* EXE 0xfbf0, host_sound_voice_0f7c0.cpp. Creation and Play are
+        /* EXE 0xfbf0, u0f3d0_dsound.cpp. Creation and Play are
          * separate. Start the deferred buffer only on the first update. */
         if (g_registry_config[14] && g_host_sound_channel_lanes_79e408[voice] != -1) {
             if (!lane->playing) {
@@ -426,7 +426,7 @@ void __cdecl fixture_host_0fbf0(int bank, short voice, short left, short right)
     }
 }
 
-/* EXE 0xf710, src/pc/audio_bank_release.cpp. The reserved index 824 is
+/* EXE 0xf710, src/pc/u0f3d0_dsound.cpp. The reserved index 824 is
  * kept for ordinary resets. Mix output already submitted remains queued. */
 void __cdecl fixture_cleanup_native_f710(unsigned int bank)
 {

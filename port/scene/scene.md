@@ -179,7 +179,7 @@ colour, hidden state, the actual palette/LUTs, and the host shade scalar.
 `host_070c0` initializes the scalar to 0x80 and stores only non-FF arguments.
 The only direct host invocation outside the slot is FF (remap, no scalar write).
 No surface remap is replayed by extraction. Read
-`src/pc/host_graphics_06440.cpp::host_070c0`, ENG3 `handlers_16240.cpp` and
+`src/pc/u06440_graphics.cpp::host_070c0`, ENG3 `handlers_16240.cpp` and
 `handlers_26b40.c`, and renderer-contract composition/writer inventories next.
 ENG1 and TITLE have no L2 reader yet. Their diagnostic runs test that enabling
 the boundary leaves their existing output unchanged; they do not prove ENG1

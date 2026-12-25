@@ -91,15 +91,11 @@ file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/title_host_slots.inc" CONTENT
 
 set(host_compat_sources "")
 foreach(unit
-        mci_readiness.cpp cleanup_services.c host_engine_select.c host_engine_dispatch.c
-        host_palette_entries.cpp graphics_palette.cpp graphics_palette_helpers.cpp
-        host_color_fill.cpp graphics_lock.cpp graphics_unlock.cpp graphics_update.cpp display_mode_setter.c
+        mci_readiness.cpp cleanup_services.c
         host_setup.c host_gpu_0a3a0.c
-        host_movie_05350.cpp host_graphics_06440.cpp
         host_libsnd_0bf20.c audio_cleanup_dependencies.c
-        host_sound_voice_0f7c0.cpp host_warm_delivery.cpp audio_small_helpers.c
-        host_timing_dispatch_5f20.c host_cd_timer.c
-        host_sound_bank.cpp host_sound_channels.cpp audio_bank_release.cpp
+        host_warm_delivery.cpp
+        host_cd_timer.c
         host_cd_play.c mci_pause.c host_cd_resume.c
         u10460_system.c
         u10690_setup.c
@@ -107,7 +103,9 @@ foreach(unit
         u07aa0_input.c
         u01000_sound.c
         u01fb0_context.c
-        u04e10_archive.c)
+        u04e10_archive.c
+        u05350_platform.cpp
+        u06440_graphics.cpp)
     set(original "${HERCULES_ROOT}/src/pc/${unit}")
     set(compat "${CMAKE_CURRENT_BINARY_DIR}/compat/${unit}")
     add_custom_command(OUTPUT "${compat}"
@@ -120,6 +118,16 @@ foreach(unit
         INCLUDE_DIRECTORIES "${HERCULES_ROOT}/src/pc;${CMAKE_CURRENT_SOURCE_DIR}")
     list(APPEND host_compat_sources "${compat}")
 endforeach()
+
+# The two hosts include the resolver below their module-loading redirections.
+set(engine_resolve "${CMAKE_CURRENT_BINARY_DIR}/compat/host_engine_resolve.c")
+add_custom_command(OUTPUT "${engine_resolve}"
+    COMMAND Python3::Interpreter -B "${CMAKE_CURRENT_SOURCE_DIR}/compat/host_units.py" --only host_engine_resolve
+        "${HERCULES_ROOT}/src/pc/u05350_platform.cpp" "${engine_resolve}"
+    DEPENDS "${HERCULES_ROOT}/src/pc/u05350_platform.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/compat/host_units.py"
+    VERBATIM)
+set_source_files_properties("${engine_resolve}" PROPERTIES HEADER_FILE_ONLY TRUE)
+list(APPEND host_compat_sources "${engine_resolve}")
 
 set(raster_original "${HERCULES_ROOT}/src/pc/host_raster_0c2e0.c")
 set(raster_view "${CMAKE_CURRENT_BINARY_DIR}/compat/host_raster_0c2e0.c")
@@ -153,6 +161,7 @@ endif()
 add_library(hercules_title_host_services STATIC
     ${host_compat_sources}
     "${raster_provider}"
+    "${HERCULES_ROOT}/src/pc/u0f3d0_dsound.cpp"
     "${HERCULES_ROOT}/src/pc/host_music.c"
     "${HERCULES_ROOT}/src/pc/exe_helpers.c"
     "${HERCULES_ROOT}/src/pc/u02410_adpcm.c"
@@ -165,24 +174,10 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/public_file_handles.c"
     "${HERCULES_ROOT}/src/pc/host_music_storage.c"
     "${HERCULES_ROOT}/src/pc/host_sfx.c"
-    "${HERCULES_ROOT}/src/pc/host_sound_bank_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_sound_scratch_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_sound_channel_storage.cpp"
-    "${HERCULES_ROOT}/src/pc/host_sound_startup_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_sound_startup.cpp"
-    "${HERCULES_ROOT}/src/pc/sound_bank_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_callback_protocol.c"
     "${HERCULES_ROOT}/src/pc/host_callback_storage.c"
-    "${HERCULES_ROOT}/src/pc/fatal_cleanup_chain.c"
     "${HERCULES_ROOT}/src/pc/host_warm_delivery_storage.cpp"
     "${HERCULES_ROOT}/src/pc/host_libsnd_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_startup_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_startup_guard.c"
-    "${HERCULES_ROOT}/src/pc/host_engine_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_timing_cell_91c470.c"
-    "${HERCULES_ROOT}/src/pc/host_timing_cell_91c474.c"
-    "${HERCULES_ROOT}/src/pc/host_engine_buffer_storage.c"
-    "${HERCULES_ROOT}/src/pc/audio_gain_storage.c"
     "${HERCULES_ROOT}/src/pc/host_zero_callback.c"
     "${HERCULES_ROOT}/src/pc/host_sequence.c"
     "${HERCULES_ROOT}/src/pc/host_sequence_storage.c"
@@ -198,11 +193,7 @@ add_library(hercules_title_host_services STATIC
     "${HERCULES_ROOT}/src/pc/host_callback_leaves.c"
     "${HERCULES_ROOT}/src/pc/host_cd_shim_0a150.c"
     "${HERCULES_ROOT}/src/pc/mci_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_graphics_table_storage.c"
     "${HERCULES_ROOT}/src/pc/host_graphics_startup_storage.c"
-    "${HERCULES_ROOT}/src/pc/host_color_cache.c"
-    "${HERCULES_ROOT}/src/pc/graphics_storage.cpp"
-    "${HERCULES_ROOT}/src/pc/host_graphics_tables.cpp"
     "${HERCULES_ROOT}/src/pc/packet_command_setters.c"
     "${HERCULES_ROOT}/src/pc/packet_field_neighbors.c"
     "${HERCULES_ROOT}/src/pc/host_diagnostic.c"
