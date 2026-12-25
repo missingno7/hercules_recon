@@ -1,4 +1,10 @@
 #include <windows.h>
+#include <stdio.h>
+#include <process.h>
+/* Measured compiler steering (owner ruling 2026-12-24): stdio.h and process.h
+ * beside windows.h give the register order of 26770 and keep every equal peer.
+ * This does not identify the original translation-unit includes. */
+#include "../shared/vc5_compat.h"
 
 /* ENG3.DLL 0x25040..0x26b40: HUD/primitive helpers and actor handlers (lane y3 candidate).
  * Actor offsets are provisional shared names, not recovered original types. */
@@ -773,6 +779,11 @@ void eng3_26770(Actor *o)
                                o->z + ((eng3_01010(0xf) - eng3_01010(0xf)) << 16), 0x3b);
             if (child) {
                 g_title_object_normal_callbacks->method_2c4(child);
+#if HERC_VC5
+                /* ENG3.DLL 0x26841, 0x26850: the subtracted value is drawn first. */
+                child->unknown_b8 = child->unknown_bc =
+                    ((eng3_01010(0x10) + 0x14) << 16) - (eng3_01010(0x10) << 16);
+#else
                 {
                     unsigned int negative, positive;
                     negative = eng3_01010(0x10) << 16;
@@ -780,6 +791,7 @@ void eng3_26770(Actor *o)
                     child->unknown_b8 = child->unknown_bc =
                         ((positive + 0x14) << 16) - negative;
                 }
+#endif
                 child->unknown_a8 = 0;
                 child->unknown_c8 = 0;
                 child->category = 4;

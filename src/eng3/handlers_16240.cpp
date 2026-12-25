@@ -11,7 +11,6 @@ extern "C" {
  * (lane y11 candidate; follows calibration/eng3/handlers_14190.cpp at 0x14190..0x16240).
  * One C++ unit (functions in extern "C"): C++ is 17/20 masked equal, C 14/20 (0x16f30, 0x17090,
  * 0x17130 base/index order only in C++; 0x16c40's /2 vs /10 evaluation order only in C).
- * memset in 0x171a0 requires a memory declaration.
  * Type views follow handlers_14190.cpp, widened at unchanged offsets: Actor +0x21, +0x3e, +0x11e,
  * +0x126 and size 0x134 (array stride of g_title_frame_main_pool); LevelContext +0x03..+0x05, +0x0d,
  * +0x10, +0x26..+0x2c, +0x30, +0x38 (tick), +0x65.  Offsets are provisional shared names.
@@ -894,18 +893,21 @@ void eng3_17130(void)
 
 void eng3_171a0(void)
 {
-    g_eng3_41c70 = 0xb9;
+    int i;
+
+    g_eng3_hud_40110.unknown_0a = 0;
     g_eng3_hud_40110.cell[0] = 0x7d;
     g_eng3_hud_40110.cell[1] = 0xb9;
-    memset(g_eng3_41d20, 0, 6 * sizeof(long));
+    g_eng3_41c70 = 0xb9;
     g_eng3_41c6e = 0x7d;
     g_eng3_41cfc = 0;
     g_eng3_41cfe = 0;
-    g_eng3_hud_40110.unknown_0a = 0;
     g_eng3_41c6c = 0;
     g_eng3_41d00 = 0x64;
     g_eng3_38140 = 0;
     g_eng3_41c72 = 0;
+    for (i = 0; i < 6; i++)
+        g_eng3_41d20[i] = 0;
 }
 
 void eng3_17210(void)

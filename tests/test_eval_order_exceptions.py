@@ -95,6 +95,7 @@ SITE_COVERAGE = (
     ("src/eng3/handlers_0e020.cpp", "eng3_0eeb0", "ENG3.DLL 0xf16e, 0xf17d, 0xf195", "eng3_0eeb0.json"),
     ("src/eng3/handlers_023a0.c", "eng3.06ca0", "ENG3.DLL 0x6dbd..0x6e26", "eng3_06ca0.json"),
     ("src/eng3/pending_group_dc20.c", "eng3_dc20", "ENG3.DLL 0xdede, 0xdef1, 0xdf02", "eng3_dc20.json"),
+    ("src/eng3/handlers_25040.c", "eng3_26770", "ENG3.DLL 0x26841, 0x26850", "eng3_26770.json"),
 )
 
 

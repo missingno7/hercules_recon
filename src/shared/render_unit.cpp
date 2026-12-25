@@ -3,15 +3,15 @@
  * own camera transforms (ENG1 0x31fd0.., ENG3 0x24ac0..). TITLE.DLL has the same functions in u17cb0.cpp and r17ad0.c.
  *
  * Measured compiler steering: the operand order of VC5 depends on the number of names declared before a function.
- * The headers are the smallest measured set with which every function of both modules compiles as it did in its
- * former unit, and three prototypes stand behind title_17cb0 for the same reason. The original includes and
- * declarations are not known. ENG3 title_196c0, make_colour and title_184c0 are not equal yet; title_184c0 is equal
- * without io.h and new.h in ENG3, but title_196c0 then compiles to other, equally unequal code. */
+ * The headers are the smallest measured set with which every function of both modules except ENG3 make_colour is
+ * equal: io.h in ENG1, locale.h in ENG3. Three prototypes stand behind title_17cb0 and the shape tables behind
+ * title_18b20, where they are first used, for the same reason. The original includes and declarations are not known. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <io.h>
 #ifdef HERCULES_ENGINE3
-#include <new.h>
+#include <locale.h>
+#else
+#include <io.h>
 #endif
 #include "../title/title_engine.h"
 
@@ -35,15 +35,6 @@
 extern "C" {
 
 typedef struct TitleObj TitleObj;
-
-#ifdef HERCULES_ENGINE3
-#include "../eng3/map_hud_storage.h"
-extern Eng3Map g_eng3_map_40650;
-#define SHAPE_TABLE g_eng3_map_40650.table_50
-#else
-extern unsigned int *g_header_pointer_70d28;
-#define SHAPE_TABLE g_header_pointer_70d28
-#endif
 
 typedef struct TitleRect {
     short x, y, w, h;
@@ -1345,9 +1336,14 @@ void title_18b20(TitleObj *o)
 typedef void (*TitleHandler)(TitleObj *o, unsigned char *p, int n);
 
 #ifdef HERCULES_ENGINE3
+#include "../eng3/map_hud_storage.h"
+extern Eng3Map g_eng3_map_40650;
+#define SHAPE_TABLE g_eng3_map_40650.table_50
 extern unsigned char *g_eng3_uvs_40658;       /* g_eng3_map_40650.uvs_58 */
 #define SHAPE_UVS g_eng3_uvs_40658
 #else
+extern unsigned int *g_header_pointer_70d28;
+#define SHAPE_TABLE g_header_pointer_70d28
 extern unsigned char *g_header_pointer_70d30;
 #define SHAPE_UVS g_header_pointer_70d30
 #endif
@@ -2297,89 +2293,93 @@ int title_196c0(TitleObj *o)
 {
     short angles[3];
     short *v;
-    int col;
     Eng3Cell *cell;
-    Eng3Cell *pc;
+    Eng3Cell *pivot;
+    unsigned int start;
+    int col;
+    int layer;
+    int dx;
     int curve;
-    int pivot;
     int yaw;
-    int a;
-    int dx, dz;
-    int s, c;
-    int x, y;
-    int k;
     int r;
-    int s2, c2;
-    int half;
-    int dist;
+    int dz;
+    int x;
+    int z;
+    int radius;
+    int angle;
 
     v = (short *)g_engine_interface.data_010;
     col = (short)(o->pos_000.x >> 16) >> 7;
     if (col < 0) {
         col = 0;
     }
-    cell = g_eng3_cells_40540[o->w_038] + col;
+    layer = o->w_038;
+    cell = &g_eng3_cells_40540[layer][col];
     o->w_02c = 0;
     yaw = g_eng3_view_405a0.yaw;
-    pivot = cell->start;
+    start = cell->start;
     curve = cell->curve;
     if (curve == 0) {
-        dx = (cell->x - g_eng3_view_405a0.x) >> 6;
         r = -(cell->angle_08 + yaw);
-        c = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
-        s = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        dx = (cell->x - g_eng3_view_405a0.x) >> 6;
         dz = (cell->z - g_eng3_view_405a0.z) >> 6;
-        g_eng3_matrix_394f8.t[0] = ((dx * s - dz * c) >> 18) << 1;
+        z = dz * ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        z += dx * ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
+        x = dx * ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        x -= dz * ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
+        z >>= 18;
+        x >>= 18;
+        z += g_eng3_height_40640;
+        g_eng3_matrix_394f8.t[0] = x << 1;
         g_eng3_matrix_394f8.t[1] = 0;
-        g_eng3_matrix_394f8.t[2] = (((dz * s + dx * c) >> 18) + g_eng3_height_40640) << 1;
+        g_eng3_matrix_394f8.t[2] = z * 2;
         angles[0] = (short)g_eng3_view_405a0.pitch;
-        angles[1] = (short)r;
         angles[2] = 0;
+        angles[1] = (short)r;
         title_0ca40(angles, &g_eng3_matrix_394f8);
         title_0ca60(&g_eng3_matrix_394f8, g_mesh_scale_5ceb0);
         title_0c7d0(&g_eng3_matrix_394f8);
         dispatch_engine_2c710(&g_eng3_matrix_394f8);
         v[0] = (short)(o->z_008 >> 16);
-        v[2] = (short)((o->pos_000.x >> 16) - (pivot << 7));
+        v[2] = (short)((o->pos_000.x >> 16) - start * 128);
     } else {
-        a = -(cell->angle_0a + yaw);
-        pc = &g_eng3_cells_40540[o->w_038][pivot];
-        dx = (pc->x - g_eng3_view_405a0.x) >> 6;
-        dz = (pc->z - g_eng3_view_405a0.z) >> 6;
-        s2 = ((short *)g_engine_interface.data_014)[yaw & 0xfff];
-        c2 = ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
-        y = (dz * s2 + dx * c2) >> 6;
-        x = (dx * s2 - dz * c2) >> 6;
+        r = -(cell->angle_0a + yaw);
+        pivot = &g_eng3_cells_40540[layer][start];
+        dx = (pivot->x - g_eng3_view_405a0.x) >> 6;
+        dz = (pivot->z - g_eng3_view_405a0.z) >> 6;
+        z = dz * ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        z += dx * ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
+        x = dx * ((short *)g_engine_interface.data_014)[yaw & 0xfff];
+        x -= dz * ((short *)g_engine_interface.data_014)[(yaw - 0x400) & 0xfff];
+        z >>= 6;
+        x >>= 6;
         if (curve == 1) {
-            x += ((short *)g_engine_interface.data_014)[a & 0xfff] * 0x518;
-            k = a + 0x400;
+            x += ((short *)g_engine_interface.data_014)[r & 0xfff] * 0x518;
+            z += ((short *)g_engine_interface.data_014)[(r + 0x400) & 0xfff] * 0x518;
         } else {
-            x += ((short *)g_engine_interface.data_014)[(a - 0x800) & 0xfff] * 0x518;
-            k = a - 0x400;
+            x += ((short *)g_engine_interface.data_014)[(r - 0x800) & 0xfff] * 0x518;
+            z += ((short *)g_engine_interface.data_014)[(r - 0x400) & 0xfff] * 0x518;
         }
         g_eng3_matrix_394d8.t[0] = (x >> 12) << 1;
         g_eng3_matrix_394d8.t[1] = 0;
-        y += ((short *)g_engine_interface.data_014)[k & 0xfff] * 0x518;
-        g_eng3_matrix_394d8.t[2] = ((y >> 12) + g_eng3_height_40640) << 1;
+        g_eng3_matrix_394d8.t[2] = ((z >> 12) + g_eng3_height_40640) << 1;
         angles[0] = (short)g_eng3_view_405a0.pitch;
-        angles[1] = 0;
         angles[2] = 0;
+        angles[1] = 0;
         title_0ca40(angles, &g_eng3_matrix_394d8);
         title_0ca60(&g_eng3_matrix_394d8, g_mesh_scale_5ceb0);
         title_0c7d0(&g_eng3_matrix_394d8);
         dispatch_engine_2c710(&g_eng3_matrix_394d8);
         if (curve == 1) {
-            dist = 0x518 - (short)(o->z_008 >> 16);
-            half = ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2;
-            a += half - 0x400;
+            radius = 0x518 - (short)(o->z_008 >> 16);
+            angle = r + (int)((short)(o->pos_000.x >> 16) - start * 128) / 2 - 0x400;
         } else {
-            dist = (short)(o->z_008 >> 16) + 0x518;
-            half = ((short)(o->pos_000.x >> 16) - (pivot << 7)) / 2;
-            a -= half - 0x400;
+            radius = (short)(o->z_008 >> 16) + 0x518;
+            angle = r - (int)((short)(o->pos_000.x >> 16) - start * 128) / 2 + 0x400;
         }
         r = -(cell->angle_08 + yaw);
-        v[0] = (short)((((short *)g_engine_interface.data_014)[(a - 0x400) & 0xfff] * dist) >> 12);
-        v[2] = (short)((((short *)g_engine_interface.data_014)[a & 0xfff] * dist) >> 12);
+        v[0] = (short)((((short *)g_engine_interface.data_014)[(angle - 0x400) & 0xfff] * radius) >> 12);
+        v[2] = (short)((((short *)g_engine_interface.data_014)[angle & 0xfff] * radius) >> 12);
     }
     v[1] = (short)((o->pos_000.y >> 16) - g_eng3_view_405a0.y);
     title_0c760(v);

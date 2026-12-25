@@ -1,6 +1,10 @@
 /* ENG3 address-based recovery for targets in the 0x7ee0..0x8a80 region.
  * This is a new owner unit; the original compiler-unit identity is unknown.
  * Instruction-level evidence is in work/m3a/packets/. */
+/* Measured compiler steering (owner ruling 2026-12-24): one whole-unit context, <windows.h>, closes 0x8a80
+ * and preserves all equal rows. It does not identify the original includes. */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 #include "../shared/engine_interface.h"
 #include "../shared/resource_record.h"
 
@@ -25,7 +29,7 @@ long g_eng3_resource_scan_index_3fa34;
 
 /* The native initializer touches mask_00/w_02 at each 12-byte stride for
  * indices 0..255; the renderer reads those records at the same stride. */
-Eng3SpriteCell g_eng3_sprite_cells_42560[256];
+Eng3SpriteCell g_render_cells[256];
 
 extern void title_04a40(const unsigned char *values, int index);
 extern void title_04ea0(int index);
@@ -35,7 +39,7 @@ extern void *title_0c450(void **address, unsigned long bytes, unsigned long flag
 
 extern ActorResource g_26110[10];
 extern void __cdecl eng3_07d10(void *owner, int offset);
-extern void __cdecl eng3_08610(int index, int mode);
+extern int title_04b70(int resource_id, int async_mode);
 
 void __cdecl eng3_07ee0(void *owner, int coordinate)
 {
@@ -74,26 +78,23 @@ void __cdecl eng3_084b0(const unsigned char *first, const unsigned char *second)
     }
 }
 
+/* Start loading the next requested resource kind, round robin. The twin of TITLE 0x4aa0. */
 void __cdecl eng3_08540(void)
 {
-    int candidate;
-    int probes;
+    int n;
 
     if (g_engine_interface.context_004->mode_09c != 0 ||
         g_engine_interface.context_004->blocked_0df != 0)
         return;
-
-    candidate = (int)g_eng3_resource_scan_index_3fa34;
-    for (probes = 1; probes < 10; ++probes) {
-        if (++candidate >= 10)
-            candidate = 1;
-        if (g_26110[candidate].residency_state == 1) {
-            g_eng3_resource_scan_index_3fa34 = candidate;
-            eng3_08610(candidate, 1);
+    for (n = 1; n < 10; n++) {
+        g_eng3_resource_scan_index_3fa34++;
+        if (g_eng3_resource_scan_index_3fa34 >= 10)
+            g_eng3_resource_scan_index_3fa34 = 1;
+        if (g_26110[g_eng3_resource_scan_index_3fa34].residency_state == 1) {
+            title_04b70(g_eng3_resource_scan_index_3fa34, 1);
             return;
         }
     }
-    g_eng3_resource_scan_index_3fa34 = candidate;
 }
 
 void __cdecl eng3_085a0(void)
@@ -141,27 +142,25 @@ void __cdecl eng3_089e0(const unsigned char *keep_first,
 }
 
 /* Arithmetic of the PSX getTPage() libgpu macro. */
-#define ENG3_TPAGE(tp, abr, x, y) \
+#define getTPage(tp, abr, x, y) \
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | \
      (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
 
 void __cdecl eng3_08a80(void)
 {
-    int index;
-    Eng3SpriteCell *cell = g_eng3_sprite_cells_42560;
+    int i;
+    int c;
+    Eng3SpriteCell *p;
 
-    for (index = 0; index < 256; ++index, ++cell) {
-        int band;
-
-        cell->mask_00 = 0;
-        band = ((index / 8) & 1) + ((index / 64) & 2);
-        /* Native 0x8abd..0x8ac2 keeps the row sign at the 0x100 place. */
-        cell->w_02 = (unsigned short)ENG3_TPAGE(1, 0, (band / 2) * 128 + 768,
-                                             -((band & 1) << 8) & 0x100);
+    p = g_render_cells;
+    for (i = 0; i < 256; i++) {
+        p->mask_00 = 0;
+        c = ((i / 64) & 2) + ((i / 8) & 1);
+        p->w_02 = getTPage(1, 0, (c / 2) * 128 + 768, (c & 1) * 256);
+        p++;
     }
-
-    g_eng3_sprite_cells_42560[0].mask_00 = 15;
-    g_eng3_sprite_cells_42560[16].mask_00 = 15;
-    g_eng3_sprite_cells_42560[4].mask_00 = 15;
-    g_eng3_sprite_cells_42560[1].mask_00 = 15;
+    g_render_cells[0].mask_00 = 15;
+    g_render_cells[16].mask_00 = 15;
+    g_render_cells[4].mask_00 = 15;
+    g_render_cells[1].mask_00 = 15;
 }

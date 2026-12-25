@@ -1,12 +1,11 @@
-#include <math.h>
-#include <windows.h>
-/* Measured compiler steering (owner ruling 2026-12-24): math.h and the view
- * declaration beside the camera globals keep 071a0's operand order while
- * preserving every equal peer, including 06ca0. This does not identify the
- * original translation-unit includes or declaration order. */
+#include <stdio.h>
+#include <process.h>
+/* Measured compiler steering (owner ruling 2026-12-24): the two standard
+ * headers and the view declaration beside the camera globals give the operand
+ * order of 01e10, 042a0, 05b40, 066c0, 06ca0 and 071a0. This does not identify
+ * the original translation-unit includes or declaration order. */
 #include "view_state_405a0.h"
 #include "../shared/vc5_compat.h"
-#include "../shared/resource_record.h"   /* TU context: VC5 operand order in 06ca0 */
 /* ENG3.DLL 0x23a0..0x6150: level actor handler family (lane y15 candidate).
  * Extended through 0x7330 by q10. Actor offsets are provisional shared names (from calibration/eng3/handlers_10370.c), not recovered types. */
 typedef struct Actor Actor;
@@ -2094,7 +2093,7 @@ void eng3_05b40(Actor *o)
             o->unknown_116 = 0;
             o->unknown_cc = (random_limit(3) + 3) << 16;
             o->unknown_96 = 0;
-        } else {
+        } else if (spawn->z >= 0) {
             o->unknown_116 = 1;
             o->unknown_cc = (random_limit(3) + 3) << 16;
             o->unknown_96 = 0xff;
@@ -2404,11 +2403,12 @@ int eng3_066c0(Actor *o, Actor *c)
 {
     long x, y, z;
     long offsets[4][4];
-    int angle, i;
-    long dx, dy, oy, oz;
+    long angle;
+    long dx, dy;
+    short *table;
+
     offsets[0][0] = 0;
     offsets[0][1] = 0;
-    y = o->y;
     offsets[0][2] = 0;
     offsets[1][0] = 0;
     offsets[1][1] = -0x80;
@@ -2420,14 +2420,13 @@ int eng3_066c0(Actor *o, Actor *c)
     offsets[3][1] = -0x10b;
     offsets[3][2] = 0;
     z = o->z;
+    y = o->y;
     x = o->x;
     angle = o->unknown_116;
     c->speed = -(angle >> 2);
-    i = o->ticks;
-    oy = offsets[i][1];
-    oz = offsets[i][2];
-    dy = (g_eng3_table_407b4[angle & 0xfff] * oy + g_eng3_table_407b4[(angle - 0x400) & 0xfff] * oz) >> 12;
-    dx = (g_eng3_table_407b4[angle & 0xfff] * oz - g_eng3_table_407b4[(angle - 0x400) & 0xfff] * oy) >> 12;
+    table = g_eng3_table_407b4;
+    dx = (table[angle & 0xfff] * offsets[o->ticks][2] - table[(angle - 0x400) & 0xfff] * offsets[o->ticks][1]) >> 12;
+    dy = (table[(angle - 0x400) & 0xfff] * offsets[o->ticks][2] + table[angle & 0xfff] * offsets[o->ticks][1]) >> 12;
     c->z = z;
     c->y = (dy << 16) + y;
     c->x = (dx << 16) + x;

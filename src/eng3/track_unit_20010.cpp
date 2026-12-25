@@ -1,10 +1,12 @@
+#include <windows.h>
 #include <memory.h>
 #include <io.h>
 #include "map_hud_storage.h"
-/* Measured compiler steering (owner ruling 2026-12-24): this whole-unit CRT
- * context closes 0x20190 and preserves all equal peers. 0x222c0 is equal only
- * with an x/y camera structure that the accepted scalar users do not share.
- * This selection does not identify the original includes. */
+/* Measured compiler steering (owner ruling 2026-12-24): this whole-unit
+ * standard-header context makes 0x20b60, 0x21200, 0x21a10, 0x22070 and
+ * 0x22790 equal and preserves all equal peers. 0x222c0 is equal only with an x/y camera structure that the
+ * accepted scalar users do not share. This selection does not identify the
+ * original includes. */
 /* solZ2: canonical owner names replace loader-zero aliases; storage unchanged. */
 /* ENG3.DLL 0x20190..0x22e40 (lane y6m merge of lane y6 and its sub-lanes, 2026-10-20; the interface
  * wrappers 0x1f830..0x20190 are in src/title/u0c1f0.c, the unit the three modules share).
@@ -237,7 +239,7 @@ extern long g_eng3_unknown_38520;
 extern Eng3Cell *g_eng3_cells_40540[];
 extern Eng3View g_eng3_view_405a0;
 extern long g_eng3_camera_x_405e0;
-extern long g_eng3_camera_y_405e4;
+extern long g_camera_y_70ca4;
 extern long g_eng3_view_column_405ec;
 extern long g_eng3_view_angle_40614;
 extern signed char g_special_frame_index;
@@ -266,13 +268,13 @@ extern Actor *g_eng3_actor_431d4;
 
 extern void title_0c740(long a, long b, long c);
 extern void title_0c7a0(void);
-extern void eng3_slot_1b0(void *matrix);
-extern void eng3_slot_1b4(void *matrix);
+extern void title_0c7d0(void *matrix);
+extern void dispatch_engine_2c710(void *matrix);
 extern void title_0c800(long *out);
 extern void title_0c820(void *prim);
 extern void dispatch_engine_2c790(void *prim);
-extern void eng3_slot_290(short *angles, void *matrix);
-extern void eng3_slot_294(void *matrix, long *scale);
+extern void title_0ca40(short *angles, void *matrix);
+extern void title_0ca60(void *matrix, long *scale);
 extern int dispatch_local_2a170(long x, long y, long z, int mode);
 extern Actor *spawn_normal(long x, long y, long z, int kind);
 extern Actor *spawn_middle(long x, long y, long z, int kind);
@@ -290,9 +292,9 @@ void eng3_204c0(Eng3Visit *visit, unsigned char *entries, int layer, int start, 
 
 /* GTE-style vertex/depth wrappers and the debug hook (projectors 0x20c50..0x21a10). */
 extern void title_0c760(short *vec);
-extern void eng3_slot_1a4(void);
+extern void eng3_1fcf0(void);
 extern void title_0c7b0(void);
-extern void eng3_slot_1c4(short *vec);
+extern void dispatch_engine_2c750(short *vec);
 extern void title_0c810(void *out);
 extern void title_0c850(short *out);
 extern void eng3_empty_2390(const char *);
@@ -311,7 +313,7 @@ extern long g_eng3_camera_z_405e8;
 extern long g_eng3_view_row_405f0;
 extern long g_eng3_view_depth_405f4;
 extern long g_eng3_offset_x_405f8;
-extern long g_eng3_offset_y_405fc;
+extern long g_eng3_405fc;
 extern long g_eng3_offset_z_40600;
 extern long g_eng3_prior_x_40604;
 extern long g_eng3_prior_y_40608;
@@ -326,7 +328,7 @@ extern unsigned char g_eng3_camera_flags_4063a;
 extern short g_eng3_adjust_y_40642;
 extern short g_eng3_adjust_z_40644;
 
-extern void eng3_slot_2b8(long a, long b);
+extern void title_0cb10(long a, long b);
 extern long grid_scan_20b50(long x, long y, short z, int layer);
 extern int eng3_1b650(short *bounds, int id, int mode, long x);
 
@@ -718,47 +720,43 @@ int eng3_206f0(Eng3Visit *visit, int lane)
 
 int eng3_20b60(Eng3Visit *visit)
 {
-    Eng3Matrix *m;
     long a;
+    Eng3Matrix *m;
+    long yaw;
+    Eng3Cell *cell;
+    long tz;
+    long x;
+    long tx;
+    long z;
 
     m = (Eng3Matrix *)g_engine_interface.scratch;
-    {
-        short *sine;
-        long s;
-        long x;
-        long c;
-        long tx;
-        long yaw;
-        long tz;
-        Eng3Cell *cell;
-        long z;
-
-        cell = visit->cell;
-        yaw = visit->view.yaw;
-        x = (cell->x - visit->view.x) >> 12;
-        z = (cell->z - visit->view.z) >> 12;
-        sine = g_engine_interface.sine;
-        c = sine[(yaw - 0x400) & 0xfff];
-        s = sine[yaw & 0xfff];
-        tz = ((x * c + z * s) >> 12) + g_eng3_height_40640;
-        tx = (x * s - z * c) >> 11;
-        m->t[0] = tx & ~1;
-        m->t[1] = 0;
-        m->t[2] = tz * 2;
-        a = -(cell->angle_08 + visit->view.yaw);
-    }
+    cell = visit->cell;
+    yaw = visit->view.yaw;
+    x = (cell->x - visit->view.x) >> 12;
+    z = (cell->z - visit->view.z) >> 12;
+    tz = z * g_engine_interface.sine[yaw & 0xfff];
+    tz += x * g_engine_interface.sine[(yaw - 0x400) & 0xfff];
+    tx = x * g_engine_interface.sine[yaw & 0xfff];
+    tx -= z * g_engine_interface.sine[(yaw - 0x400) & 0xfff];
+    tz >>= 12;
+    tx >>= 12;
+    tz += g_eng3_height_40640;
+    m->t[0] = tx << 1;
+    m->t[1] = 0;
+    m->t[2] = tz << 1;
+    a = -(cell->angle_08 + visit->view.yaw);
     {
         short angles[3];
 
-        angles[0] = (short)visit->view.pitch;
+        angles[0] = visit->view.pitch;
         angles[2] = 0;
-        angles[1] = (short)a;
-        eng3_slot_290(angles, m);
+        angles[1] = a;
+        title_0ca40(angles, m);
     }
-    eng3_slot_294(m, g_mesh_scale_5ceb0);
-    eng3_slot_1b0(m);
+    title_0ca60(m, g_mesh_scale_5ceb0);
+    title_0c7d0(m);
     visit->angle = a;
-    eng3_slot_1b4(m);
+    dispatch_engine_2c710(m);
     return 0;
 }
 
@@ -925,30 +923,30 @@ int eng3_20ed0(long *stream, Eng3Visit *visit, int count)
 
 int eng3_21200(Eng3Visit *visit)
 {
-    long yaw;
-    long a;
-    long z;
-    long s;
-    long x;
-    long c;
-    long tx;
-    long tz;
     Eng3Cell *pivot;
+    long z;
+    long x;
     Eng3Cell *cell;
-    short angles[3];
+    long tx;
+    Eng3Cell *cells;
+    long tz;
+    long a;
     Eng3Matrix *m;
 
     cell = visit->cell;
-    yaw = visit->view.yaw;
     m = (Eng3Matrix *)(g_engine_interface.scratch + 0x20);
-    a = -(cell->angle_0a + yaw);
-    pivot = g_eng3_cells_40540[visit->layer] + cell->start;
+    a = -cell->angle_0a;
+    a -= visit->view.yaw;
+    cells = g_eng3_cells_40540[visit->layer];
+    pivot = &cells[cell->start];
     x = (pivot->x - visit->view.x) >> 6;
     z = (pivot->z - visit->view.z) >> 6;
-    c = g_engine_interface.sine[(yaw - 0x400) & 0xfff];
-    s = g_engine_interface.sine[yaw & 0xfff];
-    tz = (x * c + z * s) >> 6;
-    tx = (x * s - z * c) >> 6;
+    tz = z * g_engine_interface.sine[visit->view.yaw & 0xfff];
+    tz += x * g_engine_interface.sine[(visit->view.yaw - 0x400) & 0xfff];
+    tx = x * g_engine_interface.sine[visit->view.yaw & 0xfff];
+    tx -= z * g_engine_interface.sine[(visit->view.yaw - 0x400) & 0xfff];
+    tz >>= 6;
+    tx >>= 6;
     if (visit->curve == 1) {
         tx += g_engine_interface.sine[a & 0xfff] * 1304;
         tz += g_engine_interface.sine[(a + 0x400) & 0xfff] * 1304;
@@ -957,16 +955,20 @@ int eng3_21200(Eng3Visit *visit)
         tz += g_engine_interface.sine[(a - 0x400) & 0xfff] * 1304;
     }
     tz += g_eng3_height_40640 << 12;
-    m->t[0] = (tx >> 11) & ~1;
+    m->t[0] = (tx >> 12) << 1;
     m->t[1] = 0;
-    m->t[2] = (tz >> 11) & ~1;
-    angles[2] = 0;
-    angles[1] = 0;
-    angles[0] = (short)visit->view.pitch;
-    eng3_slot_290(angles, m);
-    eng3_slot_294(m, g_mesh_scale_5ceb0);
-    eng3_slot_1b4(m);
-    eng3_slot_1b0(m);
+    m->t[2] = (tz >> 12) << 1;
+    {
+        short angles[3];
+
+        angles[0] = visit->view.pitch;
+        angles[2] = 0;
+        angles[1] = 0;
+        title_0ca40(angles, m);
+    }
+    title_0ca60(m, g_mesh_scale_5ceb0);
+    dispatch_engine_2c710(m);
+    title_0c7d0(m);
     visit->angle = a & 0xfff;
     visit->pivot = cell->start;
     return 0;
@@ -1125,212 +1127,201 @@ int eng3_21390(long *stream, Eng3Visit *visit, int count)
  * corner shades, sv[1] the centre vector. */
 int eng3_21a10(long *stream, Eng3Visit *visit, int count)
 {
-    short sv[2][4];
-    short *v;
+    short v[4];
+    short c[4];
+    short *out;
     unsigned long *colors;
-    unsigned long corner;
-    long w;
+    unsigned long corners;
+    long value;
     long ybase;
+    long left;
     long pivot;
 
-    corner = g_eng3_shades_40678[visit->flags >> 4];
-    colors = &g_eng3_colors_41460[(visit->flags & 7) << 6];
-    sv[0][0] = corner & 0xff;
-    sv[0][1] = (corner >> 8) & 0xff;
-    sv[0][2] = (corner >> 16) & 0xff;
-    sv[0][3] = (corner >> 24) & 0xff;
-    v = (short *)(g_engine_interface.scratch + 0x40);
-    w = *stream++;
+    corners = g_eng3_shades_40678[visit->flags >> 4];
+    colors = &g_eng3_colors_41460[(visit->flags & 7) * 64];
+    c[0] = corners & 0xff;
+    c[1] = (corners >> 8) & 0xff;
+    c[2] = (corners >> 16) & 0xff;
+    c[3] = (corners >> 24) & 0xff;
+    out = (short *)(g_engine_interface.scratch + 0x40);
+    value = *stream++;
     ybase = visit->lateral - (((signed char)(visit->packed >> 24) >> 1) << 2) - g_eng3_view_405a0.y;
     pivot = visit->pivot;
     if (visit->curve == 1) {
         long r, a;
-        short x, t, ang, rad;
-        long lo, b0, d0, b1, d1;
+        short z, ang, d;
 
-        r = 0x7d8 - visit->column * 128;
+        r = visit->column * 128;
+        r = 0x7d8 - r;
         a = ((visit->row - pivot + 0x10) << 6) + visit->angle;
-        sv[1][0] = -(g_engine_interface.sine[(a - 0x400) & 0xfff] * r) >> 12;
-        sv[1][2] = -(g_engine_interface.sine[a & 0xfff] * r) >> 12;
+        v[0] = -(g_engine_interface.sine[(a - 0x400) & 0xfff] * r) >> 12;
+        v[2] = -(g_engine_interface.sine[a & 0xfff] * r) >> 12;
         if (visit->winding) {
-            b0 = sv[0][1];
-            d0 = sv[0][0] - sv[0][1];
-            b1 = sv[0][3];
-            d1 = sv[0][2] - sv[0][3];
             do {
-                x = (signed char)w * 2;
-                t = w >> 24;
-                ang = a + t;
-                rad = x - r;
-                v[0] = g_engine_interface.sine[(ang - 0x400) & 0xfff] * rad >> 12;
-                v[2] = g_engine_interface.sine[ang & 0xfff] * rad >> 12;
-                v[1] = ((w >> 8) << 1) + ybase;
-                title_0c760(v);
+                short x;
+
+                x = (signed char)value * 2;
+                z = value >> 24;
+                ang = a + z;
+                d = x - r;
+                out[0] = (g_engine_interface.sine[(ang - 0x400) & 0xfff] * d) >> 12;
+                out[2] = (g_engine_interface.sine[ang & 0xfff] * d) >> 12;
+                out[1] = ((value >> 8) << 1) + ybase;
+                title_0c760(out);
                 title_0c7b0();
                 x += 0x40;
-                lo = x * d0 / 128 + b0;
-                *(unsigned long *)(v + 2) = colors[((d1 * x / 128 - lo + b1) * t / 64 + lo) >> 2];
-                title_0c810(v);
-                w = *stream++;
-                v += 4;
+                left = c[1] + (c[0] - c[1]) * x / 128;
+                *(unsigned long *)(out + 2) = colors[(left + (c[3] + (c[2] - c[3]) * x / 128 - left) * z / 64) >> 2];
+                title_0c810(out);
+                value = *stream++;
+                out += 4;
             } while (--count);
         } else {
-            b0 = sv[0][0];
-            d0 = sv[0][1] - sv[0][0];
-            b1 = sv[0][2];
-            d1 = sv[0][3] - sv[0][2];
             do {
-                x = (signed char)w * 2;
-                t = w >> 24;
-                ang = a + t;
-                rad = -(r + x);
-                v[0] = g_engine_interface.sine[(ang - 0x400) & 0xfff] * rad >> 12;
-                v[2] = g_engine_interface.sine[ang & 0xfff] * rad >> 12;
-                v[1] = ((w >> 8) << 1) + ybase;
-                title_0c760(v);
+                short x;
+
+                x = (signed char)value * 2;
+                z = value >> 24;
+                ang = a + z;
+                d = -r - x;
+                out[0] = (g_engine_interface.sine[(ang - 0x400) & 0xfff] * d) >> 12;
+                out[2] = (g_engine_interface.sine[ang & 0xfff] * d) >> 12;
+                out[1] = ((value >> 8) << 1) + ybase;
+                title_0c760(out);
                 title_0c7b0();
                 x += 0x40;
-                lo = x * d0 / 128 + b0;
-                *(unsigned long *)(v + 2) = colors[((d1 * x / 128 - lo + b1) * t / 64 + lo) >> 2];
-                title_0c810(v);
-                w = *stream++;
-                v += 4;
+                left = c[0] + (c[1] - c[0]) * x / 128;
+                *(unsigned long *)(out + 2) = colors[(left + (c[2] + (c[3] - c[2]) * x / 128 - left) * z / 64) >> 2];
+                title_0c810(out);
+                value = *stream++;
+                out += 4;
             } while (--count);
         }
     } else {
         long r, a;
-        short x, t, ang, rad;
-        long lo, b0, d0, b1, d1;
+        short z, ang, d;
 
-        r = -0x258 - visit->column * 128;
+        r = visit->column * 128;
+        r = -0x258 - r;
         a = ((pivot - visit->row - 0x10) << 6) + visit->angle;
-        sv[1][0] = g_engine_interface.sine[(a - 0x400) & 0xfff] * r >> 12;
-        sv[1][2] = g_engine_interface.sine[a & 0xfff] * r >> 12;
+        v[0] = g_engine_interface.sine[(a - 0x400) & 0xfff] * r >> 12;
+        v[2] = g_engine_interface.sine[a & 0xfff] * r >> 12;
         if (visit->winding) {
-            b0 = sv[0][1];
-            d0 = sv[0][0] - sv[0][1];
-            b1 = sv[0][3];
-            d1 = sv[0][2] - sv[0][3];
             do {
-                x = (signed char)w * 2;
-                t = w >> 24;
-                ang = a - t;
-                rad = r - x;
-                v[0] = g_engine_interface.sine[(ang - 0x400) & 0xfff] * rad >> 12;
-                v[2] = g_engine_interface.sine[ang & 0xfff] * rad >> 12;
-                v[1] = ((w >> 8) << 1) + ybase;
-                title_0c760(v);
+                short x;
+
+                x = (signed char)value * 2;
+                z = value >> 24;
+                ang = a - z;
+                d = r - x;
+                out[0] = (g_engine_interface.sine[(ang - 0x400) & 0xfff] * d) >> 12;
+                out[2] = (g_engine_interface.sine[ang & 0xfff] * d) >> 12;
+                out[1] = ((value >> 8) << 1) + ybase;
+                title_0c760(out);
                 title_0c7b0();
                 x += 0x40;
-                lo = x * d0 / 128 + b0;
-                *(unsigned long *)(v + 2) = colors[((d1 * x / 128 - lo + b1) * t / 64 + lo) >> 2];
-                title_0c810(v);
-                w = *stream++;
-                v += 4;
+                left = c[1] + (c[0] - c[1]) * x / 128;
+                *(unsigned long *)(out + 2) = colors[(left + (c[3] + (c[2] - c[3]) * x / 128 - left) * z / 64) >> 2];
+                title_0c810(out);
+                value = *stream++;
+                out += 4;
             } while (--count);
         } else {
-            b0 = sv[0][0];
-            d0 = sv[0][1] - sv[0][0];
-            b1 = sv[0][2];
-            d1 = sv[0][3] - sv[0][2];
             do {
-                x = (signed char)w * 2;
-                t = w >> 24;
-                ang = a - t;
-                rad = r + x;
-                v[0] = g_engine_interface.sine[(ang - 0x400) & 0xfff] * rad >> 12;
-                v[2] = g_engine_interface.sine[ang & 0xfff] * rad >> 12;
-                v[1] = ((w >> 8) << 1) + ybase;
-                title_0c760(v);
+                short x;
+
+                x = (signed char)value * 2;
+                z = value >> 24;
+                ang = a - z;
+                d = r + x;
+                out[0] = (g_engine_interface.sine[(ang - 0x400) & 0xfff] * d) >> 12;
+                out[2] = (g_engine_interface.sine[ang & 0xfff] * d) >> 12;
+                out[1] = ((value >> 8) << 1) + ybase;
+                title_0c760(out);
                 title_0c7b0();
                 x += 0x40;
-                lo = x * d0 / 128 + b0;
-                *(unsigned long *)(v + 2) = colors[((d1 * x / 128 - lo + b1) * t / 64 + lo) >> 2];
-                title_0c810(v);
-                w = *stream++;
-                v += 4;
+                left = c[0] + (c[1] - c[0]) * x / 128;
+                *(unsigned long *)(out + 2) = colors[(left + (c[2] + (c[3] - c[2]) * x / 128 - left) * z / 64) >> 2];
+                title_0c810(out);
+                value = *stream++;
+                out += 4;
             } while (--count);
         }
     }
-    title_0c760(sv[1]);
-    eng3_slot_1a4();
-    eng3_slot_1c4(sv[1]);
-    if (sv[1][2] < 0x20)
+    title_0c760(v);
+    eng3_1fcf0();
+    dispatch_engine_2c750(v);
+    if (v[2] < 0x20)
         return -1;
-    visit->depth = sv[1][2] >> 2;
+    visit->depth = v[2] >> 2;
     return 0;
 }
 
 void eng3_22070(void)
 {
-    long px;
-    long pz;
-    long ox;
-    long oz;
-    long sn;
-    long frac;
-    long cs;
-    int layer;
-    long x;
-    long y;
-    long top;
-    long column;
     long row;
-    long grid_y;
-    long a0;
-    long a1;
     long angle;
-    long d;
-    Eng3Cell *cells;
+    long first;
+    long dx;
+    int layer;
+    long grid_y;
+    long y;
     Eng3Cell *cell;
-    unsigned short delta;
+    long column;
+    long dz;
+    long pz;
+    long x;
+    long base;
+    long px;
     unsigned short *p;
+    long top;
+    long cosine;
 
     x = g_eng3_camera_x_405e0;
-    y = g_eng3_camera_y_405e4;
+    y = g_camera_y_70ca4;
     layer = g_special_frame_index;
-    column = x >> 7;
-    row = column;
     g_eng3_unknown_40580 = -0x8a;
-    grid_y = y >> 7;
+    row = x >> 7;
+    grid_y = g_camera_y_70ca4 >> 7;
     if (row < 0)
         row = 0;
-    cells = g_eng3_cells_40540[layer];
-    a0 = -cells[row].angle_08;
-    frac = x & 0x7f;
-    top = y - 0x74;
-    cell = &cells[row + 1];
-    a1 = -cell->angle_08;
-    angle = (((a1 - a0) << 20 >> 20) * frac >> 7) + a0;
+    base = -g_eng3_cells_40540[layer][row].angle_08;
+    cell = &g_eng3_cells_40540[layer][row + 1];
+    first = -cell->angle_08;
+    angle = base + (((first - base) << 20 >> 20) * (x & 0x7f) >> 7);
     px = cell->x;
     pz = cell->z;
+    top = y - 0x74;
     if (cell->curve == 0) {
-        d = (column - cell->start + 1) << 7;
-        px += g_engine_interface.sine[(a1 - 0x400) & 0xfff] * d;
-        pz += g_engine_interface.sine[a1 & 0xfff] * d;
+        column = (x >> 7) - cell->start + 1;
+        column <<= 7;
+        px += g_engine_interface.sine[(first - 0x400) & 0xfff] * column;
+        pz += g_engine_interface.sine[first & 0xfff] * column;
     }
-    ox = g_eng3_offset_x_405f8 >> 10;
-    oz = g_eng3_offset_z_40600 >> 10;
-    cs = g_engine_interface.sine[(angle - 0x400) & 0xfff];
-    sn = g_engine_interface.sine[angle & 0xfff];
-    g_eng3_view_405a0.z = sn * frac + pz + (((ox * cs + oz * sn) >> 6)
-        + g_engine_interface.sine[(angle + 0x400) & 0xfff] * g_eng3_camera_z_405e8);
-    g_eng3_view_405a0.y = (g_eng3_offset_y_405fc >> 16) + top;
-    g_eng3_view_405a0.x = cs * frac + (g_eng3_camera_z_405e8 * sn + px + ((ox * sn - oz * cs) >> 6));
-    d = (angle << 20 >> 20) - (g_eng3_angle_3fc78 << 20 >> 20);
-    if (d < 0)
-        d = -d;
-    delta = (unsigned short)d;
-    for (p = g_eng3_damp_y_39a18; *p++ < delta;)
+    cosine = angle - 0x400;
+    dx = g_eng3_offset_x_405f8 >> 10;
+    dz = g_eng3_offset_z_40600 >> 10;
+    px += g_engine_interface.sine[angle & 0xfff] * g_eng3_camera_z_405e8;
+    pz += ((g_engine_interface.sine[cosine & 0xfff] * dx + g_engine_interface.sine[angle & 0xfff] * dz) >> 6) + g_engine_interface.sine[angle & 0xfff] * (x & 0x7f);
+    px += g_engine_interface.sine[cosine & 0xfff] * (x & 0x7f);
+    pz += g_engine_interface.sine[(angle + 0x400) & 0xfff] * g_eng3_camera_z_405e8;
+    px += ((-g_engine_interface.sine[cosine & 0xfff] * dz + g_engine_interface.sine[angle & 0xfff] * dx) >> 6);
+    g_eng3_view_405a0.x = px;
+    g_eng3_view_405a0.z = pz;
+    g_eng3_view_405a0.y = top + (g_eng3_405fc >> 16);
+    column = (angle << 20 >> 20) - (g_eng3_angle_3fc78 << 20 >> 20);
+    if (column < 0)
+        column = -column;
+    for (p = g_eng3_damp_y_39a18; *p++ < (unsigned short)column;)
         ;
     g_eng3_angle_3fc78 = angle;
-    g_eng3_view_405a0.yaw = angle + g_eng3_view_angle_40614;
-    g_eng3_view_405a0.unknown_18 = row;
     g_eng3_view_405a0.pitch = 0;
+    g_eng3_view_405a0.yaw = angle + g_eng3_view_angle_40614;
     g_eng3_view_405a0.unknown_14 = 0;
+    g_eng3_view_405a0.unknown_18 = row;
     g_eng3_view_405a0.unknown_1c = grid_y;
     g_eng3_view_405a0.column = ((g_eng3_camera_z_405e8 + 0x40) >> 7) + 6;
-    eng3_slot_2b8(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
+    title_0cb10(g_eng3_center_x_4061c, g_eng3_center_y_40620 - 0x8a);
     title_0cb30(g_camera_focal_70ce4);
 }
 
@@ -1354,7 +1345,7 @@ void eng3_222c0(void)
 
     bounded = 0;
     g_eng3_prior_x_40604 = g_eng3_camera_x_405e0;
-    g_eng3_prior_y_40608 = g_eng3_camera_y_405e4;
+    g_eng3_prior_y_40608 = g_camera_y_70ca4;
     if (g_eng3_camera_flags_4063a & 0x20) {
         bounded = eng3_1b650(bounds, g_eng3_bounds_id_40639, 0x1a, g_eng3_camera_x_405e0);
         g_eng3_spread_4063c = (signed char)bounds[5];
@@ -1392,7 +1383,7 @@ void eng3_222c0(void)
     for (count = g_eng3_iterations_y_40636; count > 0; count--) {
         adj = g_eng3_adjust_y_40642;
         if (g_eng3_camera_flags_4063a & 4) {
-            distance = adj + ((short)(g_eng3_actor_431d4->y >> 16) - g_eng3_camera_y_405e4 + g_eng3_center_y_40620) * 2 - 0x168;
+            distance = adj + ((short)(g_eng3_actor_431d4->y >> 16) - g_camera_y_70ca4 + g_eng3_center_y_40620) * 2 - 0x168;
             delta = distance;
             if (distance < 0)
                 distance = -distance;
@@ -1401,18 +1392,18 @@ void eng3_222c0(void)
             step = p - g_eng3_damp_y_39a18 - 1;
             if (step != 0) {
                 if (delta > 0)
-                    g_eng3_camera_y_405e4 += step;
+                    g_camera_y_70ca4 += step;
                 else
-                    g_eng3_camera_y_405e4 -= step;
+                    g_camera_y_70ca4 -= step;
             }
         } else {
-            g_eng3_camera_y_405e4 = (g_eng3_actor_431d4->y >> 16) + adj;
+            g_camera_y_70ca4 = (g_eng3_actor_431d4->y >> 16) + adj;
         }
     }
     h = grid_scan_20b50(g_eng3_camera_x_405e0 - ((g_engine_interface.context->level == 8) << 7),
-        g_eng3_camera_y_405e4 - 0x14, (short)g_eng3_camera_z_405e8, g_special_frame_index) >> 16;
+        g_camera_y_70ca4 - 0x14, (short)g_eng3_camera_z_405e8, g_special_frame_index) >> 16;
     if (h != 0x7fff)
-        g_eng3_camera_y_405e4 -= h;
+        g_camera_y_70ca4 -= h;
     z = (short)(g_eng3_actor_431d4->z >> 16);
     if (bounded) {
         if (z < bounds[0])
@@ -1441,7 +1432,7 @@ void eng3_222c0(void)
         }
     }
     g_eng3_view_column_405ec = g_eng3_camera_x_405e0 >> 7;
-    g_eng3_view_row_405f0 = g_eng3_camera_y_405e4 >> 7;
+    g_eng3_view_row_405f0 = g_camera_y_70ca4 >> 7;
     g_eng3_view_depth_405f4 = g_eng3_camera_z_405e8 >> 7;
 }
 
@@ -1515,8 +1506,7 @@ void eng3_22790(void)
         }
         g_eng3_track_40794 = (Eng3Cell *)title_0c450((void **)&g_eng3_cells_40540[layer], rows * 16, 0);
         g_eng3_ranges_4078c[layer].tick = -1;
-        ep = &g_eng3_layers_40674[layer].shape;
-        shape = (signed char *)ep + *ep;
+        shape = (signed char *)relative_list(&g_eng3_layers_40674[layer].shape);
         link = g_eng3_layers_40674[layer].MapLink;
         if (link == 0x7f) {
             x = 0;

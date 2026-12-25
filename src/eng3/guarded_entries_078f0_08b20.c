@@ -1,5 +1,9 @@
 /* ENG3 original-backed offset views. Original compiler-unit boundary unknown.
  * These accesses describe effects, not inferred payload capacities. */
+/* Measured compiler steering (owner ruling 2026-12-24): the whole-unit context <math.h> closes 0x7d10 and
+ * preserves all equal rows; the ENG1 unit with the twins of these functions needs the same header.
+ * It does not identify the original includes. */
+#include <math.h>
 #include "../shared/engine_interface.h"
 #include "../shared/resource_record.h"
 #include <string.h>
@@ -26,15 +30,12 @@ extern void title_0c7b0(void);
 extern int title_0c810(void *);
 extern int title_0c840(void *);
 extern int title_0c890(const void *, const void *);
-extern unsigned char *g_header_pointer_70d38;
-extern signed char g_root_count_70ed1;
 #include "map_hud_storage.h"
 extern Eng3Map g_eng3_map_40650;
 extern void dispatch_local_2c60(short *, int, int);
 extern unsigned char g_eng3_4254c;
 extern long g_effect_level_6ee64;
 extern unsigned long g_e3g_draw_count_3fa28;
-extern unsigned short g_e3g_rect_35100[4];
 extern void eng1_02a10(void *);
 extern int title_195f0(void *);
 extern void title_0c790(void);
@@ -46,6 +47,7 @@ extern int g_display_draw_flag;
 extern unsigned char *g_frame_resource_list_734e4, *g_frame_owner_list_73490, *g_frame_actor_list_734f8;
 typedef struct Eng3Rect { short x, y, w, h; } Eng3Rect;
 extern Eng3Rect g_4d800[2];
+extern Eng3Rect g_e3g_rect_35100;
 extern void eng1_05370(void *, unsigned int, unsigned int);
 extern void title_189e0(void *);
 extern void title_02dc0(void *);
@@ -71,66 +73,128 @@ extern void title_04ea0(int);
 #define EP(p,o) (*(unsigned char **)((unsigned char *)(p)+(o)))
 
 
-void eng3_07d10(void *owner, int offset)
+typedef struct E3gPolyFT3 {
+    void *tag;
+    unsigned char r0, g0, b0, code;
+    short x0, y0;
+    unsigned char u0, v0;
+    unsigned short clut;
+    short x1, y1;
+    unsigned char u1, v1;
+    unsigned short tpage;
+    short x2, y2;
+    unsigned char u2, v2;
+    unsigned short pad;
+} E3gPolyFT3;
+
+typedef struct E3gSVector {
+    short x, y, z, pad;
+} E3gSVector;
+
+typedef void (__cdecl *E3gActorIndexCallback)(void *, int);
+
+typedef struct E3gEmitterDescriptor {
+    unsigned short prims, count;
+    unsigned char scroll, period, density, blend;
+    short x, y, z;
+    unsigned char red, green, blue, unknown_11, unknown_12, unknown_13;
+    unsigned long place, update, unknown_1c, texture;
+} E3gEmitterDescriptor;
+
+typedef struct E3gEmitter {
+    long x, y, z;
+    short sx, sy;
+    unsigned char unknown_010[0x0e];
+    unsigned char clut_row, flags, unknown_020, scroll;
+    unsigned char unknown_022[0x0e];
+    unsigned short unknown_030, red, unknown_034, v_range;
+    unsigned char unknown_038[2];
+    unsigned short range;
+    unsigned char unknown_03c[4];
+    unsigned short count, blend, prims, green, blue;
+    unsigned char unknown_04a[2];
+    long offset;
+    unsigned char unknown_050[8];
+    E3gPolyFT3 *polys;
+    E3gSVector *verts;
+    unsigned char unknown_060[4];
+    long *image;
+    unsigned char unknown_068[4];
+    unsigned long unknown_06c;
+    unsigned char unknown_070[0x8c];
+    unsigned long texture, clut;
+    unsigned char unknown_104[0x0c];
+    E3gActorIndexCallback place;
+    unsigned char unknown_114[4];
+    E3gActorIndexCallback update;
+    unsigned char unknown_11c[4];
+    const E3gEmitterDescriptor *descriptor;
+} E3gEmitter;
+
+/* Vertical strip triangles of an effect; the twin of ENG1 0x2920. */
+void eng3_07d10(E3gEmitter *e, int width)
 {
-    unsigned char *primitive = EP(owner,0x58);
-    unsigned char *frame = g_title_draw_buffer;
-    unsigned char *commands = EP(owner,0x5c);
-    unsigned char *chain;
-    int count;
-    short screen[4];    /* 8-byte record in the frame; only the pair at +4 is written */
-    if (frame == g_eng3_frame_4144c)
-        primitive += E16(owner,0x44) * 32;
-    count = E16(owner,0x40) + 1;
-    chain = frame + 0x2080;
-    title_0c760(commands);
+    struct {
+        void **unused_00;
+        long z;
+    } locals;
+    E3gSVector *v;
+    E3gPolyFT3 *p;
+    int n;
+    int d;
+
+    v = e->verts;
+    p = e->polys;
+    if (g_title_draw_buffer == g_eng3_frame_4144c)
+        p += e->prims;
+    n = e->count + 1;
+    e = (E3gEmitter *)(void *)(g_title_draw_buffer + 0x2080);
+    title_0c760(v);
     title_0c7b0();
-    commands += 8;
-    while (--count != 0) {
-        unsigned short x;
-        int depth;
-        unsigned char *link;
-        title_0c810(primitive + 8);
-        title_0c840(screen + 2);
-        x = E16(primitive,8);
-        E16(primitive,0x10) = (unsigned short)(x - screen[2] / 2048 + 2);
-        E16(primitive,0x18) = (unsigned short)(offset + x);
-        E16(primitive,0x12) = E16(primitive,0xa);
-        depth = screen[2] & ~3;
-        if (depth < 0) depth = 0;
-        else if (depth > 0x1ff4) depth = 0x1ff4;
-        link = chain - depth;
-        E32(primitive,0) = E32(link,0);
-        EP(link,0) = primitive;
-        primitive += 32;
-        title_0c760(commands);
+    v++;
+    while (--n) {
+        title_0c810(&p->x0);
+        title_0c840(&locals.z);
+        p->x1 = p->x0 - (short)locals.z / 0x800 + 2;
+        p->x2 = p->x0 + width;
+        p->y1 = p->y0;
+        d = (short)locals.z & ~3;
+        if (d < 0)
+            d = 0;
+        else if (d > 0x1ff4)
+            d = 0x1ff4;
+        p->tag = *(void **)((unsigned char *)e - d);
+        *(void **)((unsigned char *)e - d) = p;
+        p++;
+        title_0c760(v);
         title_0c7b0();
-        commands += 8;
+        v++;
     }
 }
 
+/* Animated texture blocks: each entry is a self-relative offset to
+ * { frame count, period, rectangle, pixels of all frames }. The twin of ENG1 0x2cb0. */
 void eng3_08050(void)
 {
-    unsigned char *table = g_header_pointer_70d38;
-    int index;
-    for (index = 0; index < g_root_count_70ed1; ++index) {
-        unsigned short *stream = (unsigned short *)(table + E32(table,0));
-        unsigned int frames = *stream++;
-        unsigned int period = *stream++;
-        table += 4;
-        if (period != 0 && (long)g_engine_interface.context_004->tick_038 % (int)period == 0) {
-            short rectangle[4];
-            long tick;
-            int frame_index;
-            unsigned long pixels;
-            rectangle[0] = (short)*stream++;
-            rectangle[1] = (short)*stream++;
-            rectangle[2] = (short)*stream++;
-            rectangle[3] = (short)*stream++;
-            tick = g_engine_interface.context_004->tick_038;
-            frame_index = (tick / (int)period) % (int)frames;
-            pixels = (unsigned long)frame_index * (long)rectangle[2] * (long)rectangle[3];
-            title_0c890(rectangle,stream + pixels);
+    long *entry;
+    int i;
+    unsigned short *p;
+    int frames;
+    int period;
+    Eng3Rect r;
+
+    entry = (long *)g_eng3_map_40650.table_60;
+    for (i = 0; i < g_eng3_map_40650.count_189; i++) {
+        p = (unsigned short *)((unsigned char *)entry + *entry);
+        entry++;
+        frames = *p++;
+        period = *p++;
+        if (period != 0 && (long)g_engine_interface.context_004->tick_038 % period == 0) {
+            r.x = *p++;
+            r.y = *p++;
+            r.w = *p++;
+            r.h = *p++;
+            title_0c890(&r, p + (long)g_engine_interface.context_004->tick_038 / period % frames * r.w * r.h);
         }
     }
 }
@@ -194,59 +258,6 @@ void eng3_08120(int index, int delta_x, int delta_y)
     dispatch_local_2c60(rectangle, sx + width - x, sy + height - y);
 }
 
-typedef struct E3gPolyFT3 {
-    unsigned long tag;
-    unsigned char r0, g0, b0, code;
-    short x0, y0;
-    unsigned char u0, v0;
-    unsigned short clut;
-    short x1, y1;
-    unsigned char u1, v1;
-    unsigned short tpage;
-    short x2, y2;
-    unsigned char u2, v2;
-    unsigned short pad;
-} E3gPolyFT3;
-
-typedef void (__cdecl *E3gActorIndexCallback)(void *, int);
-
-typedef struct E3gEmitterDescriptor {
-    unsigned short count, unknown_02;
-    unsigned char unknown_04, period, unknown_06, unknown_07;
-    short x, y, z;
-    unsigned char red, green, blue, unknown_11, unknown_12, unknown_13;
-    unsigned long callback, unknown_18, unknown_1c, texture;
-} E3gEmitterDescriptor;
-
-typedef struct E3gEmitter {
-    long x, y, z;
-    unsigned char unknown_00c[0x12];
-    unsigned char clut_row, unknown_01f, unknown_020, unknown_021;
-    unsigned char unknown_022[0x0e];
-    unsigned short unknown_030, red, unknown_034, v_range;
-    unsigned char unknown_038[2];
-    unsigned short unknown_03a;
-    unsigned char unknown_03c[4];
-    unsigned short unknown_040, kind, count, green, blue;
-    unsigned char unknown_04a[2];
-    unsigned long unknown_04c;
-    unsigned char unknown_050[8];
-    unsigned char *prims;
-    E3gPolyFT3 *second_prims;
-    unsigned char unknown_060[4];
-    unsigned char *records;
-    unsigned char unknown_068[4];
-    unsigned long unknown_06c;
-    unsigned char unknown_070[0x8c];
-    unsigned long texture, clut;
-    unsigned char unknown_104[0x0c];
-    E3gActorIndexCallback callback;
-    unsigned char unknown_114[4];
-    unsigned long unknown_118;
-    unsigned char unknown_11c[4];
-    const E3gEmitterDescriptor *descriptor;
-} E3gEmitter;
-
 int eng3_078f0(E3gEmitter *owner, const E3gEmitterDescriptor *descriptor)
 {
     E3gPolyFT3 *first, *second;
@@ -257,32 +268,32 @@ int eng3_078f0(E3gEmitter *owner, const E3gEmitterDescriptor *descriptor)
     owner->red = descriptor->red;
     owner->green = descriptor->green;
     owner->blue = descriptor->blue;
+    owner->prims = descriptor->prims;
     owner->count = descriptor->count;
-    owner->unknown_040 = descriptor->unknown_02;
-    owner->unknown_021 = descriptor->unknown_04;
-    owner->kind = descriptor->unknown_07;
-    owner->unknown_03a = 0x240;
-    owner->unknown_04c = 0;
+    owner->scroll = descriptor->scroll;
+    owner->blend = descriptor->blend;
+    owner->range = 0x240;
+    owner->offset = 0;
     owner->unknown_034 = 0;
     owner->unknown_030 = 0;
-    owner->callback = (E3gActorIndexCallback)descriptor->callback;
-    owner->unknown_118 = descriptor->unknown_18;
+    owner->place = (E3gActorIndexCallback)descriptor->place;
+    owner->update = (E3gActorIndexCallback)descriptor->update;
     owner->unknown_06c = descriptor->unknown_1c;
     owner->texture = descriptor->texture;
     owner->descriptor = descriptor;
     quotient = 256 / descriptor->period;
-    count = owner->count;
+    count = owner->prims;
     owner->v_range = (unsigned short)quotient;
     rec_bytes = count * 8;
     prim_bytes = count * 2 * sizeof(E3gPolyFT3);
-    if (title_0c450((void **)&owner->prims, rec_bytes + prim_bytes + 0x400, 0) == 0)
+    if (title_0c450((void **)&owner->polys, rec_bytes + prim_bytes + 0x400, 0) == 0)
         return 0;
-    first = (E3gPolyFT3 *)owner->prims;
-    owner->second_prims = (E3gPolyFT3 *)((unsigned char *)owner->prims + prim_bytes);
-    owner->records = (unsigned char *)owner->second_prims + rec_bytes;
+    first = owner->polys;
+    owner->verts = (E3gSVector *)((unsigned char *)owner->polys + prim_bytes);
+    owner->image = (long *)((unsigned char *)owner->verts + rec_bytes);
     memset(first, 0, rec_bytes + prim_bytes + 0x400);
-    eng1_02b30(owner, descriptor->unknown_06);
-    page = ((owner->kind & 3) << 5) | 0x195;
+    eng1_02b30(owner, descriptor->density);
+    page = ((owner->blend & 3) << 5) | 0x195;
     second = first + count;
     owner->clut_row = title_04710((void *)owner->texture, 0x7650, 256, 0);
     owner->clut = (unsigned short)dispatch_engine_2c7c0(0x300, owner->clut_row + 0xe0);
@@ -319,50 +330,50 @@ int eng3_078f0(E3gEmitter *owner, const E3gEmitterDescriptor *descriptor)
         ++first;
     }
     for (i = 0; i < count; ++i)
-        owner->callback(owner, i);
+        owner->place(owner, i);
     return 1;
 }
 
-void eng3_07b90(void *owner)
+/* Draw and advance one scrolling effect. The twin of ENG1 0x27a0. */
+void eng3_07b90(E3gEmitter *e)
 {
-    unsigned short *rectangle = g_e3g_rect_35100;
-    int coordinate;
-    int remainder;
+    int depth;
     int i;
+    int h;
+
     if (g_eng3_4254c != 0 || g_effect_level_6ee64 != 0x80)
-        eng1_02a10(owner);
-    if (E16(owner,0x40) == 0)
+        eng1_02a10(e);
+    if (e->count == 0)
         return;
-    if (E16(owner,0x40) > 20)
-        E16(owner,0x40) = 20;
-    coordinate = title_195f0(owner);
-    if (coordinate == -1)
-        E8(owner,0x1f) |= 8;
-    if ((unsigned int)((int)(short)E16(owner,0xc)+128) > 0x240 ||
-        (unsigned int)((int)(short)E16(owner,0xe)+128) > 0x1f0)
+    if (e->count > 20)
+        e->count = 20;
+    depth = title_195f0(e);
+    if (depth == -1)
+        e->flags |= 8;
+    if ((unsigned int)(e->sx + 0x80) > 0x240)
+        return;
+    if ((unsigned int)(e->sy + 0x80) > 0x1f0)
         return;
     title_0c790();
-    title_196f0(owner,g_e3g_draw_count_3fa28 + (unsigned long)coordinate);
-    (*(E3gActorIndexCallback *)((unsigned char *)owner+0x118))(owner,(coordinate/2)&0xfff);
-    if (E8(g_engine_interface.context_004,4) != 0)
+    title_196f0(e, depth + g_e3g_draw_count_3fa28);
+    e->update(e, (depth / 2) & 0xfff);
+    if (E8(g_engine_interface.context_004, 4) != 0)
         return;
-    ++g_e3g_draw_count_3fa28;
-    remainder = (int)(0x100UL-E32(owner,0x4c));
-    rectangle[1] = (unsigned short)(E16(owner,0x4c)+0x100);
-    rectangle[3] = (unsigned short)remainder;
-    rectangle[0] = 0x7f;
-    rectangle[1] += 0x100;
-    title_0c890(rectangle,EP(owner,0x64));
-    rectangle[1] = 0x100;
-    rectangle[3] = E16(owner,0x4c);
-    rectangle[0] = 0x7f;
-    rectangle[1] += 0x100;
-    title_0c890(rectangle,EP(owner,0x64)+(unsigned long)(remainder/2)*4);
-    E32(owner,0x4c) = (E8(owner,0x21)+E32(owner,0x4c)) & 0xff;
-    for (i=0;i<4;++i) {
-        (*(E3gActorIndexCallback *)((unsigned char *)owner+0x110))(owner,
-            (long)(g_engine_interface.context_004->tick_038*8 + i) % (int)E16(owner,0x44));
-    }
+    g_e3g_draw_count_3fa28++;
+    h = 0x100 - e->offset;
+    g_e3g_rect_35100.y = e->offset + 0x100;
+    g_e3g_rect_35100.h = h;
+    g_e3g_rect_35100.x = 0x7f;
+    g_e3g_rect_35100.y += 0x100;
+    title_0c890(&g_e3g_rect_35100, e->image);
+    g_e3g_rect_35100.y = 0x100;
+    g_e3g_rect_35100.h = e->offset;
+    g_e3g_rect_35100.x = 0x7f;
+    g_e3g_rect_35100.y += 0x100;
+    title_0c890(&g_e3g_rect_35100, e->image + h / 2);
+    e->offset = (e->scroll + e->offset) & 0xff;
+    for (i = 0; i < 4; i++)
+        e->place(e, (long)(i + g_engine_interface.context_004->tick_038 * 8) % e->prims);
 }
 
 
@@ -388,7 +399,7 @@ void eng3_08b20(void)
     node = g_frame_actor_list_734f8;
     while (node != (unsigned char *)-1) {
         if (E32(g_engine_interface.context_004,0x40) == 0)
-            eng3_07b90(node);
+            eng3_07b90((E3gEmitter *)(void *)node);
         node = EP(node,0x68);
     }
     node = g_frame_resource_list_734e4;
@@ -473,54 +484,52 @@ int title_04b70(int resource_id, int async_mode)
     return 1;
 }
 
+/* Resource list change: unload, upload the shape cells of every resident kind. The twin of TITLE 0x48a0. */
 void eng3_08340(const unsigned char *first, const unsigned char *second)
 {
-    ActorResource *record;
-    int index;
-    unsigned short *clear;
+    int j;
+    unsigned short *p;
+    long *d;
+    long *src;
+    unsigned char *s;
+    unsigned char *q;
+    unsigned short *e;
+    unsigned char n;
+    int i;
+
     g_29d94 = 0;
     g_29d90 = 0;
     eng3_089e0(first, second);
     title_0c310(0);
     eng3_08a80();
     eng3_084b0(first, second);
-    if (g_eng3_shape_count_40788 != 0)
+    if (g_eng3_shape_count_40788)
         g_26110[0].residency_state = 3;
-    /* Native 0x847b..0x8485 uses a signed address comparison. ptrdiff_t keeps
-     * the address width on the modern host as well as the original Win32 ABI. */
-    for (record = g_26110 + 1;
-         (ptrdiff_t)record < (ptrdiff_t)(g_26110 + 10); ++record) {
-        clear = (unsigned short *)record->references;
-        if (clear == 0 || record->residency_state != 3)
-            continue;
-        for (index = 0; index <= record->entry_count; ++index) {
-            clear[0] = 0;
-            clear[1] = 0;
-            clear += 2;
-        }
-        index = 1;
-        if (record->entry_count >= 1) do {
-            unsigned char *base = (unsigned char *)record->references +
-                                  record->entry_count * 4 + 8;
-            long packed = ((long *)base)[index];
-            if (packed & 0x40) {
-                const unsigned char *frame = base + (packed >> 8);
-                unsigned char count = *frame++;
-                if (count != 0) {
-                    unsigned short *slot =
-                        (unsigned short *)record->references + index * 2;
-                    const unsigned char *payload;
-                    const unsigned long *pair;
-                    slot[0] = 0x40;
-                    payload = frame + *(const signed char *)frame * 6 + 5;
-                    pair = (const unsigned long *)(base +
-                        *(const unsigned short *)base * 4 + 4);
-                    ((unsigned long *)g_engine_interface.opaque_010[0])[0] = pair[0];
-                    ((unsigned long *)g_engine_interface.opaque_010[0])[1] = pair[1];
-                    slot[1] = eng3_9da0(payload + 2, count, 0x40);
+    for (j = 1; j < 10; j++) {
+        p = (unsigned short *)g_26110[j].references;
+        if (p != 0 && g_26110[j].residency_state == 3) {
+            for (i = 0; i <= g_26110[j].entry_count; i++) {
+                p[0] = 0;
+                p[1] = 0;
+                p += 2;
+            }
+            for (i = 1; i <= g_26110[j].entry_count; i++) {
+                d = (long *)g_26110[j].references + g_26110[j].entry_count + 2;
+                if (d[i] & 0x40) {
+                    s = (unsigned char *)d + (d[i] >> 8);
+                    n = *s++;
+                    if (n != 0) {
+                        e = (unsigned short *)g_26110[j].references + i * 2;
+                        e[0] = 0x40;
+                        q = s + (signed char)*s * 6 + 5;
+                        src = d + *(unsigned short *)d + 1;
+                        ((long *)g_engine_interface.opaque_010[0])[0] = src[0];
+                        ((long *)g_engine_interface.opaque_010[0])[1] = src[1];
+                        e[1] = eng3_9da0(q + 2, n, 0x40);
+                    }
                 }
             }
-        } while (++index <= record->entry_count);
+        }
     }
     title_0c6f0();
     title_041d0();
