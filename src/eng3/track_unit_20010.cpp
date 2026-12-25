@@ -1,6 +1,6 @@
-#include <stdlib.h>
-#include <stddef.h>
-#include <ctype.h>
+#include <memory.h>
+#include <io.h>
+#include "map_hud_storage.h"
 /* Measured compiler steering (owner ruling 2026-12-24): this whole-unit CRT
  * context closes 0x20190 and preserves all equal peers. 0x222c0 is equal only
  * with an x/y camera structure that the accepted scalar users do not share.
@@ -330,8 +330,8 @@ extern void eng3_slot_2b8(long a, long b);
 extern long eng3_1b2e0(long x, long y, short z, int layer);
 extern int eng3_1b650(short *bounds, int id, int mode, long x);
 
-/* track rebuild: layer count byte, allocator wrappers */
-extern signed char g_eng3_layer_count_40786;
+/* track rebuild: layer count byte of the map object, allocator wrappers */
+extern Eng3Map g_eng3_map_40650;
 extern void title_0cb30(unsigned long a);
 extern void title_0c330(void *block);
 extern void *title_0c450(void **block, unsigned long size, unsigned long flags);
@@ -925,19 +925,18 @@ int eng3_20ed0(long *stream, Eng3Visit *visit, int count)
 
 int eng3_21200(Eng3Visit *visit)
 {
-    long tx;
-    long c;
-    long tz;
-    long b;
-    long x;
-    Eng3Cell *pivot;
-    long s;
-    Eng3Cell *cell;
-    long z;
+    long yaw;
     long a;
+    long z;
+    long s;
+    long x;
+    long c;
+    long tx;
+    long tz;
+    Eng3Cell *pivot;
+    Eng3Cell *cell;
     short angles[3];
     Eng3Matrix *m;
-    long yaw;
 
     cell = visit->cell;
     yaw = visit->view.yaw;
@@ -952,14 +951,15 @@ int eng3_21200(Eng3Visit *visit)
     tx = (x * s - z * c) >> 6;
     if (visit->curve == 1) {
         tx += g_engine_interface.sine[a & 0xfff] * 1304;
-        b = a + 0x400;
+        tz += g_engine_interface.sine[(a + 0x400) & 0xfff] * 1304;
     } else {
         tx += g_engine_interface.sine[(a - 0x800) & 0xfff] * 1304;
-        b = a - 0x400;
+        tz += g_engine_interface.sine[(a - 0x400) & 0xfff] * 1304;
     }
-    m->t[2] = ((g_engine_interface.sine[b & 0xfff] * 1304 + tz + (g_eng3_height_40640 << 12)) >> 11) & ~1;
+    tz += g_eng3_height_40640 << 12;
     m->t[0] = (tx >> 11) & ~1;
     m->t[1] = 0;
+    m->t[2] = (tz >> 11) & ~1;
     angles[2] = 0;
     angles[1] = 0;
     angles[0] = (short)visit->view.pitch;
@@ -1506,8 +1506,8 @@ void eng3_22790(void)
     if (g_eng3_ranges_4078c != 0) {
         title_0c330(g_eng3_ranges_4078c);
     }
-    title_0c450((void **)&g_eng3_ranges_4078c, g_eng3_layer_count_40786 * sizeof(Eng3Range), 0);
-    for (layer = 0; layer < g_eng3_layer_count_40786; layer++) {
+    title_0c450((void **)&g_eng3_ranges_4078c, g_eng3_map_40650.layer_count_186 * sizeof(Eng3Range), 0);
+    for (layer = 0; layer < g_eng3_map_40650.layer_count_186; layer++) {
         ep = &g_eng3_layers_40674[layer].entries;
         rows = g_eng3_lane_rows_40704[((unsigned char *)ep + *ep)[1]];
         if (g_eng3_cells_40540[layer] != 0) {

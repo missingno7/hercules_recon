@@ -3682,21 +3682,12 @@ void eng3_1bd40(void)
     }
 }
 
-/* Continuation 0x1c010..0x1c8a0, bracketed by 1bd40 and the shared pool helpers.
- * Placement expansion reuses ENG1 actor_pipeline_255f0.cpp:eng1_call_26040,
- * with ENG3 layer-relative records and per-layer counters. */
-typedef struct SpatialType {
-    short x, y, z;
-    unsigned short flags, kind;
-} SpatialType;
-typedef struct ForestPlacement {
-    unsigned short x, y, z, type;
-} ForestPlacement;
+/* Continuation 0x1c290..0x1c8a0, bracketed by 1bd40 and the shared pool helpers.
+ * 0x1c010 between them is in placements_1c010.c. */
 typedef struct ForestRecord {
     long x, y, z;
     unsigned short flags, state, kind, unused;
 } ForestRecord;
-extern SpatialType *g_actor_spatial_types;
 extern long g_eng3_40610;
 extern long g_eng3_40648;
 extern long g_eng3_center_x_4061c;
@@ -3715,79 +3706,6 @@ extern void eng3_1c9f0(ForestRecord *, int);
 extern void eng3_1d050(ForestRecord *, int);
 extern void eng3_1d570(ForestRecord *, int);
 extern void eng3_1db50(unsigned int);
-
-/* Duplicate retained for proof; canonical provider: src/eng3/placements_1c010.c. */
-void eng3_1c010(void)
-{
-    SpatialType *types = g_actor_spatial_types;
-    int group, i;
-    int count2, count4;
-    unsigned char *block;
-    unsigned char *allocated;
-    ForestPlacement *place;
-    ForestRecord *record;
-    SpatialType *type;
-    if (!types)
-        return;
-    if (!g_eng3_40bc6) {
-        g_eng3_40bc6 = g_eng3_map_40650.layer_count_186;
-        for (group = 0; group < g_eng3_40bc6; group++) {
-            block = (unsigned char *)&g_eng3_map_40650.layers_74[group];
-            g_kind_info[group].owner = 0;
-            count2 = count4 = 0;
-            g_kind_info[group].unknown = *(unsigned short *)(block + 12);
-            if (g_kind_info[group].unknown) {
-                allocated = (unsigned char *)title_0c450((void **)&g_kind_info[group],
-                    (g_kind_info[group].unknown + 1) * 20, 0);
-                if (allocated) {
-                    record = (ForestRecord *)(allocated + 20);
-                    block = (unsigned char *)&g_eng3_map_40650.layers_74[group];
-                    block += 14;
-                    place = (ForestPlacement *)(block + *(short *)block);
-                    for (i = 0; i < g_kind_info[group].unknown; i++) {
-                        type = &types[place->type];
-                        record->x = (place->x + type->x) << 16;
-                        record->y = (place->y + type->y) << 16;
-                        record->z = (place->z + type->z) << 16;
-                        record->flags = type->flags;
-                        record->state = 0;
-                        record->kind = type->kind;
-                        if (record->kind == 6 && (unsigned char)record->flags == 2)
-                            count2++;
-                        if (record->kind == 6 && (unsigned char)record->flags == 4)
-                            count4++;
-                        record++;
-                        place++;
-                    }
-                }
-            }
-            g_eng3_offsets_40c40[group].dx = count4;
-            g_eng3_offsets_40c40[group].dy = count2;
-        }
-        return;
-    }
-    for (group = 0; group < g_eng3_40bc6; group++) {
-        if (!g_kind_info[group].owner)
-            continue;
-        record = (ForestRecord *)(g_kind_info[group].owner + 20);
-        block = (unsigned char *)&g_eng3_map_40650.layers_74[group];
-        block += 14;
-        place = (ForestPlacement *)(block + *(short *)block);
-        for (i = 0; i < g_kind_info[group].unknown; i++) {
-            type = &types[place->type];
-            if (type->flags & 0x200) {
-                record->x = (place->x + type->x) << 16;
-                record->y = (place->y + type->y) << 16;
-                record->z = (place->z + type->z) << 16;
-                record->flags = type->flags;
-                record->state = 0;
-                record->kind = type->kind;
-            }
-            record++;
-            place++;
-        }
-    }
-}
 
 void eng3_1c290(void)
 {
