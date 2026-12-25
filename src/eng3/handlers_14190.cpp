@@ -116,12 +116,6 @@ extern TrailPoint *g_eng3_trail_cursor_37b60;
 /* Reuse the exact canonical frame_program_37ca0.c typedef; checked by the lane generator.
  * Signed opcode/operand word pairs, not serialized byte storage. */
 typedef struct Eng3CommandPair { short opcode; short operand; } Eng3CommandPair;
-Eng3CommandPair g_eng3_image_pair_37b24[2] = {
-    { 2, -1 },
-    { 6, -1 }
-};
-
-/* Eight observed frame command pairs through the {-1,0} restart record. */
 Eng3CommandPair g_eng3_image_37658[8] = {
     { 284, 0 },
     { 285, 0 },
@@ -132,6 +126,12 @@ Eng3CommandPair g_eng3_image_37658[8] = {
     { 290, 0 },
     { -1, 0 }
 };
+Eng3CommandPair g_eng3_image_pair_37b24[2] = {
+    { 2, -1 },
+    { 6, -1 }
+};
+
+/* Eight observed frame command pairs through the {-1,0} restart record. */
 extern unsigned char g_eng3_image_375f0[];
 extern unsigned char g_eng3_image_37618[];
 extern unsigned char g_eng3_image_37678[];

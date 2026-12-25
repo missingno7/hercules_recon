@@ -225,7 +225,7 @@ extern int g_frame_owner_72870;
 extern unsigned short g_frame_upload_coordinates_734a0[0x20];
 void title_0c890(void *p, int n);
 
-extern TitleRect g_4d800[2];
+extern TitleRect g_220f0[2];
 static int g_6ee78;
 extern unsigned short g_713a0;
 extern unsigned short g_713a8;
@@ -1499,7 +1499,7 @@ extern Eng3View g_eng3_view_405a0;
 #else
 extern long g_render_transform_70c60[8];
 #endif
-extern TitleRect g_4d800[2];
+extern TitleRect g_220f0[2];
 void title_0c650(unsigned long *ot, TitlePrim *prim);
 void title_0c760(TitleRect *r);
 void title_0c7b0(void);
@@ -1533,24 +1533,24 @@ void eng1_058e0(TitleObject *p, unsigned long *ot)
             y = 0;
         else if (y > 0xef)
             y = 0xef;
-        g_4d800[1].h = y;
-        g_4d800[1].y = g_4d800[0].y;
+        g_220f0[1].h = y;
+        g_220f0[1].y = g_220f0[0].y;
     } else {
         y = r.y;
         if (y < 0)
             y = 0;
         else if (y > 0xef)
             y = 0xef;
-        g_4d800[1].y = y + g_4d800[0].y;
-        g_4d800[1].h = g_4d800[0].h - y;
+        g_220f0[1].y = y + g_220f0[0].y;
+        g_220f0[1].h = g_220f0[0].h - y;
     }
-    dispatch_engine_2c960(g_2df40, g_4d800);
+    dispatch_engine_2c960(g_2df40, g_220f0);
     g_2df40 = (TitlePrim *)((char *)g_2df40 + 12);
 }
 
 void eng1_059f0(TitleObject *p, unsigned long *ot)
 {
-    dispatch_engine_2c960(g_2df40, &g_4d800[1]);
+    dispatch_engine_2c960(g_2df40, &g_220f0[1]);
     title_0c650(ot, g_2df40);
     g_2df40 = (TitlePrim *)((char *)g_2df40 + 12);
 }

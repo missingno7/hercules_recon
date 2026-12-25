@@ -247,7 +247,7 @@ extern long g_eng3_center_y_40620;
 extern long g_eng3_unknown_3fb88;
 extern long g_eng3_unknown_3fb8c;
 extern long g_eng3_unknown_38520;
-extern Rect16 g_4d800[2];
+extern Rect16 g_220f0[2];
 extern long g_eng3_3803c;
 extern long g_eng3_38040;
 /* Six adjacent native DWORD one-shot flags at 37b8c..37ba3.
@@ -748,20 +748,20 @@ void eng3_16c40(void)
             g_eng3_unknown_3fb88 = 0xf0;
         if (g_eng3_unknown_3fb88 > 0xf0)
             g_eng3_unknown_3fb88 = 0xf0;
-        g_4d800[0].y = (g_title_draw_buffer != g_eng3_frame_4144c) * 0x100;
-        dispatch_engine_2c960(g_2df40, &g_4d800[0]);
+        g_220f0[0].y = (g_title_draw_buffer != g_eng3_frame_4144c) * 0x100;
+        dispatch_engine_2c960(g_2df40, &g_220f0[0]);
         title_0c650(g_title_draw_buffer->ot[3], g_2df40);
         g_2df40 += 0xc;
         eng3_072a0(0, y + 0x100, w, 0x100, x, 0, 1);
         eng3_072a0(w, y + 0x100, 0x100, 0x100, 0, 0, 1);
-        g_4d800[1].x = 0;
-        g_4d800[1].w = 0x140;
+        g_220f0[1].x = 0;
+        g_220f0[1].w = 0x140;
         {
             short top = g_eng3_unknown_38520;
-            g_4d800[1].y = top + g_4d800[0].y;
+            g_220f0[1].y = top + g_220f0[0].y;
         }
-        g_4d800[1].h = g_eng3_unknown_3fb88 - g_eng3_unknown_38520;
-        dispatch_engine_2c960(g_2df40, &g_4d800[1]);
+        g_220f0[1].h = g_eng3_unknown_3fb88 - g_eng3_unknown_38520;
+        dispatch_engine_2c960(g_2df40, &g_220f0[1]);
         title_0c650(g_title_draw_buffer->ot[2], g_2df40);
         g_2df40 += 0xc;
     }
